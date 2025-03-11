@@ -75,7 +75,10 @@ export enum Enums {
   STRATEGY_DETAIL = 25,
 
   /** 上級反水 */
-  REFERRAL_REBATE = 26
+  REFERRAL_REBATE = 26,
+
+  /** 會員層級 */
+  MEMBER_LEVEL = 27
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -104,5 +107,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.AGENT_COLLABORATION_STRATEGY]: "menu.collaboration_management",
   [Enums.MEMBER_STRATEGY]: "permission_menu.affiliate_management",
   [Enums.STRATEGY_DETAIL]: "menu.agentDetails",
-  [Enums.REFERRAL_REBATE]: "menu.referral_commission_management"
+  [Enums.REFERRAL_REBATE]: "menu.referral_commission_management",
+  [Enums.MEMBER_LEVEL]: "menu.member_level"
 }

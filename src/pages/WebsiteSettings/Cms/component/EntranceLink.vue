@@ -249,7 +249,7 @@
 
   const internalList = computed(() => {
     return queryStore.cmsInternalList.map((option) => ({
-      label: t(CMS_INTERNALPAGE.I18nKeys[option.value as CMS_INTERNALPAGE.Enums]),
+      label: t(CMS_INTERNALPAGE.I18nKeys[option.value as CMS_INTERNALPAGE.Enums] || "common.unknow"),
       value: option.value
     }))
   })
