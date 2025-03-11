@@ -336,6 +336,8 @@ export default {
     "cash": "Cash",
     "get_currency": "Get currency",
     "cash_gift_distribution": "Cash Gift Distribution",
+    "level_num": "Level {num}",
+    "rebate_level_configuration": "Rebate Level Configuration",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -634,7 +636,7 @@ export default {
     "set_commission_settlement_rules": "Set Rebate Distribution Rules",
     "set_commission_distribution_rules_1": "Set Rebate Distribution Rules 1",
     "set_commission_distribution_rules_2": "Set Rebate Distribution Rules 2",
-    "set_commission_rates_all_products": "Set commission rates for all products",
+    "set_commission_rates_all_products": "Set the rebate ratio for all products",
     "general_agent_basic_information_settings": "General Agent Basic Information Settings",
     "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites",
     "set_name_setting": "Set name and service settings",
@@ -645,7 +647,7 @@ export default {
     "commission_distribution_rules_setting": "Set Rebate Distribution Rules Setting",
     "commission_distribution_rules_setting_1": "Set Rebate Distribution Rules Setting 1",
     "commission_distribution_rules_setting_2": "Set Rebate Distribution Rules Setting 2",
-    "product_commission_ratio_setting": "Product Commission Ratio Setting"
+    "product_commission_ratio_setting": "Set the rebate ratio for all products"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -1396,7 +1398,9 @@ export default {
     "please_enter_the_distribution_time": "Please enter the distribution time.",
     "please_upload_file": "Please upload the file",
     "date_error_dispatch": "The overdue time cannot be earlier than the current time.",
-    "date_error_expiration": "The expiration time cannot be earlier than the dispatch time"
+    "date_error_expiration": "The expiration time cannot be earlier than the dispatch time",
+    "please_select_channel": "Please select a channel",
+    "please_select_bank": "Please select a bank"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1554,7 +1558,9 @@ export default {
     "automatic_time": "Automatic Dispatch Time",
     "rebate_switch": "Rebate Toggle",
     "gateway": "Gateway",
-    "sample_download": "Sample Download"
+    "sample_download": "Sample Download",
+    "fixed_bonus": "Fixed Bonus",
+    "percentage_bonus": "Percentage Bonus"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

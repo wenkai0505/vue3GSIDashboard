@@ -336,6 +336,8 @@ export default {
     "cash": "現金",
     "get_currency": "領取幣別",
     "cash_gift_distribution": "禮金派發",
+    "level_num": "第{num}層",
+    "rebate_level_configuration": "返水層級配置",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -634,7 +636,7 @@ export default {
     "set_commission_settlement_rules": "設定返水派發規則",
     "set_commission_distribution_rules_1": "設定返水派發規則1",
     "set_commission_distribution_rules_2": "設定返水派發規則2",
-    "set_commission_rates_all_products": "設定所有產品佣金比例",
+    "set_commission_rates_all_products": "設定所有產品返水比例",
     "general_agent_basic_information_settings": "總代理基本資訊設置",
     "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別",
     "set_name_setting": "設定名稱及服務設定",
@@ -645,7 +647,7 @@ export default {
     "commission_distribution_rules_setting": "設定返水派發規則",
     "commission_distribution_rules_setting_1": "設定返水派發規則1",
     "commission_distribution_rules_setting_2": "設定返水派發規則2",
-    "product_commission_ratio_setting": "設定所有產品佣金比例"
+    "product_commission_ratio_setting": "設定所有產品返水比例"
   },
   "step_input_tip": {
     "account": "請輸入ID,小寫英數4字內",
@@ -1396,7 +1398,9 @@ export default {
     "please_enter_the_distribution_time": "請輸入派發時間",
     "please_upload_file": "請匯入檔案",
     "date_error_dispatch": "逾期時間不可早於目前時間",
-    "date_error_expiration": "逾期時間不可早於派發時間"
+    "date_error_expiration": "逾期時間不可早於派發時間",
+    "please_select_channel": "請選擇渠道",
+    "please_select_bank": "請選擇銀行"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1554,7 +1558,9 @@ export default {
     "automatic_time": "自動派發時間",
     "rebate_switch": "返水開關",
     "gateway": "渠道",
-    "sample_download": "範例下載"
+    "sample_download": "範例下載",
+    "fixed_bonus": "固定獎金",
+    "percentage_bonus": "比例獎金"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

@@ -336,6 +336,8 @@ export default {
     "cash": "tiền mặt",
     "get_currency": "Nhận tiền tệ",
     "cash_gift_distribution": "Phát tiền mừng",
+    "level_num": "Tầng {num}",
+    "rebate_level_configuration": "Cấu hình cấp độ hoàn trả",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -634,7 +636,7 @@ export default {
     "set_commission_settlement_rules": "Cài đặt quy tắc phân phối hoàn tiền",
     "set_commission_distribution_rules_1": "Cài đặt quy tắc phân phối hoàn tiền 1",
     "set_commission_distribution_rules_2": "Cài đặt quy tắc phân phối hoàn tiền 2",
-    "set_commission_rates_all_products": "Đặt tỷ lệ hoa hồng cho tất cả các sản phẩm",
+    "set_commission_rates_all_products": "Thiết lập tỷ lệ hoàn trả cho tất cả sản phẩm.",
     "general_agent_basic_information_settings": "Cài đặt thông tin cơ bản của Tổng đại lý",
     "set_general_agent_currencies": "Đặt các loại tiền tệ có thể được mở bởi các trang web của tổng đại lý",
     "set_name_setting": "Đặt cài đặt tên và dịch vụ",
@@ -645,7 +647,7 @@ export default {
     "commission_distribution_rules_setting": "Cài đặt quy tắc phân phối hoàn tiền",
     "commission_distribution_rules_setting_1": "Cài đặt quy tắc phân phối hoàn tiền 1",
     "commission_distribution_rules_setting_2": "Cài đặt quy tắc phân phối hoàn tiền 2",
-    "product_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng sản phẩm"
+    "product_commission_ratio_setting": "Thiết lập tỷ lệ hoàn trả cho tất cả sản phẩm."
   },
   "step_input_tip": {
     "account": "Vui lòng nhập ID của bạn, trong vòng 4 ký tự bằng chữ thường",
@@ -1396,7 +1398,9 @@ export default {
     "please_enter_the_distribution_time": "Vui lòng nhập thời gian phát thưởng.",
     "please_upload_file": "Vui lòng tải lên tệp tin",
     "date_error_dispatch": "Thời gian quá hạn không được sớm hơn thời gian hiện tại.",
-    "date_error_expiration": "Thời gian hết hạn không được sớm hơn thời gian phát."
+    "date_error_expiration": "Thời gian hết hạn không được sớm hơn thời gian phát.",
+    "please_select_channel": "Vui lòng chọn kênh",
+    "please_select_bank": "Vui lòng chọn ngân hàng"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1554,7 +1558,9 @@ export default {
     "automatic_time": "Thời gian phát tự động",
     "rebate_switch": "Công tắc hoàn tiền",
     "gateway": "kênh rút",
-    "sample_download": "Tải xuống mẫu"
+    "sample_download": "Tải xuống mẫu",
+    "fixed_bonus": "Thưởng cố định",
+    "percentage_bonus": "Thưởng theo tỷ lệ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
