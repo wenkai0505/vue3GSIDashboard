@@ -336,6 +336,8 @@ export default {
     "cash": "เงินสด",
     "get_currency": "รับสกุลเงิน",
     "cash_gift_distribution": "การแจกจ่ายเงินของขวัญ",
+    "level_num": "ชั้นที่ {num}",
+    "rebate_level_configuration": "การตั้งค่าระดับเงินคืน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -634,7 +636,7 @@ export default {
     "set_commission_settlement_rules": "กำหนดกฎการแจกจ่ายเงินคืน",
     "set_commission_distribution_rules_1": "กำหนดกฎการแจกจ่ายเงินคืน 1",
     "set_commission_distribution_rules_2": "กำหนดกฎการแจกจ่ายเงินคืน 2",
-    "set_commission_rates_all_products": "กำหนดอัตราค่าคอมมิชชันสำหรับผลิตภัณฑ์ทั้งหมด",
+    "set_commission_rates_all_products": "กำหนดอัตราคืนเงินสำหรับสินค้าทั้งหมด",
     "general_agent_basic_information_settings": "การตั้งค่าข้อมูลพื้นฐานของตัวแทนทั่วไป",
     "set_general_agent_currencies": "กำหนดสกุลเงินที่สามารถเปิดได้โดยไซต์ของตัวแทนทั่วไป",
     "set_name_setting": "ตั้งชื่อและการตั้งค่าบริการ",
@@ -645,7 +647,7 @@ export default {
     "commission_distribution_rules_setting": "กำหนดกฎการแจกจ่ายเงินคืน",
     "commission_distribution_rules_setting_1": "กำหนดกฎการแจกจ่ายเงินคืน 1",
     "commission_distribution_rules_setting_2": "กำหนดกฎการแจกจ่ายเงินคืน 2",
-    "product_commission_ratio_setting": "การตั้งค่าอัตราส่วนค่าคอมมิชชั่นผลิตภัณฑ์"
+    "product_commission_ratio_setting": "กำหนดอัตราคืนเงินสำหรับสินค้าทั้งหมด"
   },
   "step_input_tip": {
     "account": "กรุณากรอก ID ของคุณภายใน 4 ตัวอักษรเป็นตัวพิมพ์เล็ก",
@@ -1396,7 +1398,9 @@ export default {
     "please_enter_the_distribution_time": "กรุณากรอกเวลาการแจกจ่าย",
     "please_upload_file": "กรุณาอัปโหลดไฟล์",
     "date_error_dispatch": "เวลาหมดอายุไม่สามารถเร็วกว่าปัจจุบันได้",
-    "date_error_expiration": "เวลาหมดอายุไม่สามารถก่อนเวลาส่งได้"
+    "date_error_expiration": "เวลาหมดอายุไม่สามารถก่อนเวลาส่งได้",
+    "please_select_channel": "กรุณาเลือกช่องทาง",
+    "please_select_bank": "กรุณาเลือกธนาคาร"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1554,7 +1558,9 @@ export default {
     "automatic_time": "เวลาส่งอัตโนมัติ",
     "rebate_switch": "เปิด/ปิดการคืนเงิน",
     "gateway": "ช่องทาง",
-    "sample_download": "ดาวน์โหลดตัวอย่าง"
+    "sample_download": "ดาวน์โหลดตัวอย่าง",
+    "fixed_bonus": "โบนัสคงที่",
+    "percentage_bonus": "โบนัสตามสัดส่วน"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

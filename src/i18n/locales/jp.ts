@@ -336,6 +336,8 @@ export default {
     "cash": "現金",
     "get_currency": "通貨を取得する",
     "cash_gift_distribution": "ご祝儀配布",
+    "level_num": "第{num}層",
+    "rebate_level_configuration": "リベートレベル設定",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -634,7 +636,7 @@ export default {
     "set_commission_settlement_rules": "リベート配布ルールの設定",
     "set_commission_distribution_rules_1": "リベート配布ルール1の設定",
     "set_commission_distribution_rules_2": "リベート配布ルール2の設定",
-    "set_commission_rates_all_products": "すべての製品のコミッション率を設定する",
+    "set_commission_rates_all_products": "すべての製品のリベート率を設定する。",
     "general_agent_basic_information_settings": "総代理店の基本情報設定",
     "set_general_agent_currencies": "総代理店のサイトで開放できる通貨を設定する",
     "set_name_setting": "名前とサービス設定を設定する",
@@ -645,7 +647,7 @@ export default {
     "commission_distribution_rules_setting": "リベート配布ルールの設定",
     "commission_distribution_rules_setting_1": "リベート配布ルール1の設定",
     "commission_distribution_rules_setting_2": "リベート配布ルール2の設定",
-    "product_commission_ratio_setting": "すべての製品のコミッション率を設定する"
+    "product_commission_ratio_setting": "すべての製品のリベート率を設定する。"
   },
   "step_input_tip": {
     "account": "IDを入力してください。小文字英数字で4文字以内",
@@ -1396,7 +1398,9 @@ export default {
     "please_enter_the_distribution_time": "配布時間を入力してください",
     "please_upload_file": "ファイルをアップロードしてください",
     "date_error_dispatch": "期限超過の時間は現在の時間より前にできません。",
-    "date_error_expiration": "期限時間は配信時間より早くすることはできません"
+    "date_error_expiration": "期限時間は配信時間より早くすることはできません",
+    "please_select_channel": "チャネルを選択してください",
+    "please_select_bank": "銀行を選択してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1554,7 +1558,9 @@ export default {
     "automatic_time": "自動配信時間",
     "rebate_switch": "リベート切替",
     "gateway": "チャネル",
-    "sample_download": "サンプルダウンロード"
+    "sample_download": "サンプルダウンロード",
+    "fixed_bonus": "固定ボーナス",
+    "percentage_bonus": "比例ボーナス"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
