@@ -193,7 +193,7 @@
     console.log(form.value.levelData)
   }
   const minusLv = () => {
-    if (form.value.levelData.length > 0) {
+    if (form.value.levelData.length > 1) {
       form.value.levelData.pop() // 刪除最後一個 lv 對象
     }
   }
