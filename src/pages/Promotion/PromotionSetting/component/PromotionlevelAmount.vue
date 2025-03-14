@@ -243,6 +243,22 @@
 
     return !isNaN(conditionValue) && conditionValue !== null && conditionValue !== ""
   }
+
+  watch(
+    () => form.value.rewardType,
+    (newVal) => {
+      console.log(form.value.levelData)
+      if (newVal === PROMOTION_REWARD_TYPE.Enums.Magnification) {
+        form.value.levelData = form.value.levelData.map((level) => ({
+          ...level,
+          currency: level.currency.map((cur) => ({
+            ...cur,
+            amount: typeof cur.amount === "number" && cur.amount > 100 ? 0 : cur.amount
+          }))
+        }))
+      }
+    }
+  )
 </script>
 
 <style lang="scss" scoped>
