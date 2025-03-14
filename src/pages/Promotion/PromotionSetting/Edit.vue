@@ -151,7 +151,7 @@
           form.value.mode = "edit"
           form.value.reward = tableData.value.reward
           form.value.settlement_type = tableData.value.settlement_type
-          form.value.settlement_week = tableData.value.settlement_week
+          form.value.settlement_week = tableData.value.settlement_week === 0 ? 1 : tableData.value.settlement_week
           form.value.game_type = JSON.parse(tableData.value.game_type_json)
           form.value.product_code = JSON.parse(tableData.value.product_code_json)
         }
