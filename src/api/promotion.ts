@@ -1,7 +1,7 @@
 import { get, post, put, deleteData } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE, EVENT_TYPE } from "@/utils/constants"
+import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE, EVENT_TYPE, SETTLEMENT_CYCLE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 import { usePromotionStore } from "@/stores/promotionStore"
 import { useLanguageStore } from "src/stores/languageStore"
@@ -82,7 +82,11 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
       payload.game_type = []
     }
     payload.settlement_type = params.settlement_type
-    payload.settlement_week = params.settlement_week
+    if (params.settlement_week === SETTLEMENT_CYCLE.Enums.Daily) {
+      payload.settlement_week = 0
+    } else {
+      payload.settlement_week = params.settlement_week
+    }
     payload.reward = []
     params.levelData.forEach((item) => {
       item.currency.forEach((currency: any) => {
@@ -157,7 +161,11 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
       payload.game_type = []
     }
     payload.settlement_type = params.settlement_type
-    payload.settlement_week = params.settlement_week
+    if (params.settlement_type === SETTLEMENT_CYCLE.Enums.Daily) {
+      payload.settlement_week = 0
+    } else {
+      payload.settlement_week = params.settlement_week
+    }
   }
   return post(`promotions`, payload, { name: "AddPromotionItem" })
 }
