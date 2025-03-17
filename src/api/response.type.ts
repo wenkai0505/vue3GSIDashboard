@@ -2261,6 +2261,7 @@ export type CmsItem = {
   icon_path: string
   display_login: CMS_DISPLAY_LOGIN.Enums
   did: string
+  is_editable: boolean
 }
 
 export type CmsList = CmsItem[]
@@ -2322,6 +2323,7 @@ export type CmsDetail = {
   setting: CmsSettingItem
   entrance: CmsEntranceItem[]
   page: CmsPageItem[]
+  is_editable: boolean
 }
 
 export type CustomerServiceLink = {

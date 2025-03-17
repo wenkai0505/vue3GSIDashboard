@@ -27,7 +27,7 @@
               class="sort-input"
               @blur="handleSortInput(props.row)"
               placeholder=""
-              :disable="isLoading || !permission.edit"
+              :disable="isLoading || !permission.edit || !props.row.is_editable"
             />
           </q-td>
           <!-- 標題 -->
@@ -52,7 +52,7 @@
               :true-value="true"
               keep-color
               @click="updateStatus(props.row)"
-              :disable="isLoading || !permission.edit"
+              :disable="isLoading || !permission.edit || !props.row.is_editable"
             />
           </q-td>
           <!-- 功能 -->
@@ -60,7 +60,7 @@
             <q-btn flat fab-mini color="blue" :to="{ name: 'CmsHomeEdit', params: { id: props.row.id } }">
               {{ $t("btn.edit") }}
             </q-btn>
-            <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+            <q-btn flat fab-mini color="red" @click="onRemove(props.row)" v-if="props.row.is_editable">
               {{ $t("btn.remove") }}
             </q-btn>
           </q-td>
@@ -194,6 +194,13 @@
   }
 
   function handleSortInput(row: Response.CmsItem) {
+    //如果有鎖定的資料 禁止輸入0跟1
+    const hasEditable = cmsList.value.some((item) => item.is_editable)
+    if (hasEditable) {
+      if (Number(row.sort) === 0 || Number(row.sort) === 1) {
+        row.sort = 2
+      }
+    }
     const params: Request.UpdateCmsItemSort = {
       id: row.id,
       sort: Number(row.sort),
@@ -204,12 +211,14 @@
   }
 
   function updateStatus(row: Response.CmsItem) {
-    const params: Request.UpdateCmsItemStatus = {
-      id: row.id,
-      enabled: row.enabled,
-      type: CMS_TYPE.Enums.HOME
+    if (row.is_editable) {
+      const params: Request.UpdateCmsItemStatus = {
+        id: row.id,
+        enabled: row.enabled,
+        type: CMS_TYPE.Enums.HOME
+      }
+      handleCmsItemStatus(params)
     }
-    handleCmsItemStatus(params)
   }
 
   onMounted(() => {

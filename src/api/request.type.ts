@@ -1645,6 +1645,7 @@ export type CmsEntranceItem = {
   }
   lang: CmsLangTitle
   img: string
+  is_editable: boolean
 }
 
 export type CmsPageItem = {
@@ -1661,6 +1662,7 @@ export type CmsForm = {
   setting: CmsSettingItem
   entrance: CmsEntranceItem[]
   page: CmsPageItem[]
+  is_editable: boolean
 }
 
 export type KycSettingLangItem = {

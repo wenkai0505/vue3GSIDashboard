@@ -241,7 +241,8 @@ export function useCms() {
         title: "",
         content: ""
       }
-    })
+    }),
+    is_editable: true
   })
 
   function initCmsForm(type: CMS_TYPE.Enums) {
@@ -277,7 +278,8 @@ export function useCms() {
           title: "",
           content: ""
         }
-      })
+      }),
+      is_editable: true
     }
   }
 
@@ -436,6 +438,8 @@ export function useCms() {
     }
 
     cmsForm.value.page = item.page
+
+    cmsForm.value.is_editable = item.is_editable ?? true
   }
 
   function checkLangList() {
