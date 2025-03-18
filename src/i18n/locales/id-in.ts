@@ -1400,7 +1400,8 @@ export default {
     "date_error_dispatch": "Waktu keterlambatan tidak boleh lebih awal dari waktu saat ini.",
     "date_error_expiration": "Waktu kedaluwarsa tidak boleh lebih awal dari waktu distribusi.",
     "please_select_channel": "Silakan pilih saluran",
-    "please_select_bank": "Silakan pilih bank"
+    "please_select_bank": "Silakan pilih bank",
+    "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0."
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",

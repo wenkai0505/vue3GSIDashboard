@@ -1400,7 +1400,8 @@ export default {
     "date_error_dispatch": "The overdue time cannot be earlier than the current time.",
     "date_error_expiration": "The expiration time cannot be earlier than the dispatch time",
     "please_select_channel": "Please select a channel",
-    "please_select_bank": "Please select a bank"
+    "please_select_bank": "Please select a bank",
+    "the_audit_greater_than_0": "The audit multiple amount must be greater than 0."
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

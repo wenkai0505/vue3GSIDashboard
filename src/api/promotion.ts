@@ -88,26 +88,28 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
       payload.settlement_week = params.settlement_week
     }
     payload.reward = []
+
     params.levelData.forEach((item) => {
       item.currency.forEach((currency: any) => {
-        if (currency.condition !== "" || currency.amount !== "") {
-          const rewardItem = {
-            currency: currency.currency,
-            condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
-            amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
-            level: item.level
-          }
-          payload.reward.push(
-            rewardItem as {
-              currency: string
-              condition: number | string
-              type: PROMOTION_REWARD_TYPE.Enums
-              amount: number | string
-              limit?: string | number | undefined
-              level: number
-            }
-          )
+        //if (currency.condition !== "" || currency.amount !== "") {
+        const rewardItem = {
+          currency: currency.currency,
+          condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
+          amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
+          level: item.level,
+          type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
         }
+        payload.reward.push(
+          rewardItem as {
+            currency: string
+            condition: number | string
+            type: PROMOTION_REWARD_TYPE.Enums
+            amount: number | string
+            limit?: string | number | undefined
+            level: number
+          }
+        )
+        //}
       })
     })
   }

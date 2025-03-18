@@ -1400,7 +1400,8 @@ export default {
     "date_error_dispatch": "Thời gian quá hạn không được sớm hơn thời gian hiện tại.",
     "date_error_expiration": "Thời gian hết hạn không được sớm hơn thời gian phát.",
     "please_select_channel": "Vui lòng chọn kênh",
-    "please_select_bank": "Vui lòng chọn ngân hàng"
+    "please_select_bank": "Vui lòng chọn ngân hàng",
+    "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

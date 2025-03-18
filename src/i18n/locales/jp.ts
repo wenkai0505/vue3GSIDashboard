@@ -1400,7 +1400,8 @@ export default {
     "date_error_dispatch": "期限超過の時間は現在の時間より前にできません。",
     "date_error_expiration": "期限時間は配信時間より早くすることはできません",
     "please_select_channel": "チャネルを選択してください",
-    "please_select_bank": "銀行を選択してください"
+    "please_select_bank": "銀行を選択してください",
+    "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

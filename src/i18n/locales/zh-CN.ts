@@ -1400,7 +1400,8 @@ export default {
     "date_error_dispatch": "逾期时间不可早于当前时间",
     "date_error_expiration": "逾期时间不可早于派发时间",
     "please_select_channel": "请选择渠道",
-    "please_select_bank": "请选择银行"
+    "please_select_bank": "请选择银行",
+    "the_audit_greater_than_0": "稽核倍数金额需大于0"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
