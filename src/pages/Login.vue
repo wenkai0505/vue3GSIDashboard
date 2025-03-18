@@ -10,7 +10,10 @@
   import { defineAsyncComponent, computed, onMounted } from "vue"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { authWhiteIp } from "@/api/systemSettings"
+  import { useMetaData } from "@/hook/useMetaData"
+
   const { envData } = useEnv()
+  const { getMetaData } = useMetaData()
 
   const envMode = computed(() => envData().VITE_APP_MODE)
   const loginPage = computed(() => {
@@ -26,6 +29,7 @@
 
   onMounted(async () => {
     await authWhiteIp()
+    await getMetaData()
   })
 </script>
 

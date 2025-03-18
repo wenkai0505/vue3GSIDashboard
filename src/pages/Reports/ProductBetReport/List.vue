@@ -93,6 +93,7 @@
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
   import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { useUserInfo } from "@/hook/useUserInfo"
 
   const { permission } = usePermission()
 
@@ -102,6 +103,7 @@
   const queryStore = useQueryStore()
   const { walletSwitch } = useWalletBouns()
   const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
+  const { isAnibetAgent } = useUserInfo()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -233,7 +235,7 @@
       },
       {
         name: "profit",
-        label: t("table_header.winlose_amount"),
+        label: isAnibetAgent.value ? t("table_header.ggr_amount") : t("table_header.winlose"),
         field: "profit",
         sortable: false,
         align: "center",
@@ -243,7 +245,7 @@
       },
       {
         name: "profit_rate",
-        label: t("table_header.winrate_count"),
+        label: isAnibetAgent.value ? t("table_header.ggr_ratio") : t("table_header.winrate_count"),
         field: "profit_rate",
         sortable: false,
         align: "center",
