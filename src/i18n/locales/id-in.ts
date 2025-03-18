@@ -580,7 +580,8 @@ export default {
     "has_locked": "Telah Terkunci",
     "add_gift_money": "Tambah uang hadiah",
     "single_distribution": "Distribusi tunggal",
-    "batch_distribution": "Distribusi batch"
+    "batch_distribution": "Distribusi batch",
+    "sub_details": "Detail bawahan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1398,7 +1399,10 @@ export default {
     "please_enter_the_distribution_time": "Harap masukkan waktu distribusi",
     "please_upload_file": "Harap unggah file",
     "date_error_dispatch": "Waktu keterlambatan tidak boleh lebih awal dari waktu saat ini.",
-    "date_error_expiration": "Waktu kedaluwarsa tidak boleh lebih awal dari waktu distribusi."
+    "date_error_expiration": "Waktu kedaluwarsa tidak boleh lebih awal dari waktu distribusi.",
+    "please_select_channel": "Silakan pilih saluran",
+    "please_select_bank": "Silakan pilih bank",
+    "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0."
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1556,7 +1560,9 @@ export default {
     "automatic_time": "Waktu Pengiriman Otomatis",
     "rebate_switch": "Switch Rebate",
     "gateway": "Gerbang",
-    "sample_download": "Unduh Contoh"
+    "sample_download": "Unduh Contoh",
+    "fixed_bonus": "Bonus Tetap",
+    "percentage_bonus": "Bonus Persentase"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

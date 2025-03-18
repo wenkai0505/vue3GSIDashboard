@@ -168,6 +168,21 @@ export const getReferralCommssionDetail = async (params: Request.GetCommissionDe
   })
 }
 
+//下級明細
+export const getReferralCommssionNestedDetail = async (params: Request.GetCommissionDetailDetail) => {
+  const payload = {
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCommissionDetailList>(
+    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/statements`,
+    payload,
+    {
+      name: "getReferralCommssionNestedDetail"
+    }
+  )
+}
+
 // 全部派發
 export const postReferralCommssionDetailDistAll = async (params: Request.postCommssionDistributeAll) => {
   /*const payload = {

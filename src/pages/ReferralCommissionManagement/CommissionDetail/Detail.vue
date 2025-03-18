@@ -46,10 +46,7 @@
               <q-td key="amount" :props="props">
                 {{ moneyFormat(props.row.amount) }}
               </q-td>
-              <!--返佣層級 -->
-              <q-td key="hierarchy_level" :props="props">
-                {{ props.row.hierarchy_level }}
-              </q-td>
+
               <!-- 阻擋派發標籤 -->
               <q-td key="block_label_count" :props="props">
                 {{ props.row.block_label_count }}
@@ -66,7 +63,7 @@
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn
                   v-if="props.row.block_label_count > 0"
-                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'success'"
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'green'"
                   :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
                   @click="onDistribution(props.row)"
@@ -75,7 +72,7 @@
                 </q-btn>
                 <q-btn
                   v-else
-                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'success'"
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'green'"
                   :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
                   @click="onDistributionSingle(props.row)"
@@ -89,6 +86,9 @@
                   @click="onCancel(props.row)"
                 >
                   {{ $t("btn.cancel") }}
+                </q-btn>
+                <q-btn style="background-color: #2196f3; color: white" class="q-mr-md" @click="onAction(props.row)">
+                  {{ $t("btn.sub_details") }}
                 </q-btn>
               </q-td>
             </q-tr>
@@ -197,13 +197,6 @@
         name: "amount",
         label: t("table_header.commission_amount"),
         field: "amount",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "hierarchy_level",
-        label: t("table_header.rebate_levels"),
-        field: "hierarchy_level",
         sortable: false,
         align: "center"
       },
@@ -439,6 +432,22 @@
       disId.value = -1
     }
     openbatchDialog()
+  }
+
+  function onAction(row: any) {
+    const { start, end } = route.query
+    router.push({
+      name: "ReferralCommissionNestedDetail",
+      params: {
+        event_id: row.event_id,
+        entry_id: row.id
+      },
+      query: {
+        start,
+        end,
+        id: route.params.id
+      }
+    })
   }
 </script>
 

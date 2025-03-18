@@ -580,7 +580,8 @@ export default {
     "has_locked": "已被锁定",
     "add_gift_money": "新增礼金",
     "single_distribution": "单笔派发",
-    "batch_distribution": "批次派发"
+    "batch_distribution": "批次派发",
+    "sub_details": "下级明细"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1398,7 +1399,10 @@ export default {
     "please_enter_the_distribution_time": "请输入派发时间",
     "please_upload_file": "请上传文件",
     "date_error_dispatch": "逾期时间不可早于当前时间",
-    "date_error_expiration": "逾期时间不可早于派发时间"
+    "date_error_expiration": "逾期时间不可早于派发时间",
+    "please_select_channel": "请选择渠道",
+    "please_select_bank": "请选择银行",
+    "the_audit_greater_than_0": "稽核倍数金额需大于0"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1556,7 +1560,9 @@ export default {
     "automatic_time": "自动派发时间",
     "rebate_switch": "返水开关",
     "gateway": "渠道",
-    "sample_download": "范例下载"
+    "sample_download": "范例下载",
+    "fixed_bonus": "固定奖金",
+    "percentage_bonus": "比例奖金"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

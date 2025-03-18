@@ -580,7 +580,8 @@ export default {
     "has_locked": "Has Been Locked",
     "add_gift_money": "Add gift money",
     "single_distribution": "Single distribution",
-    "batch_distribution": "Batch distribution"
+    "batch_distribution": "Batch distribution",
+    "sub_details": "Sub-details"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1398,7 +1399,10 @@ export default {
     "please_enter_the_distribution_time": "Please enter the distribution time.",
     "please_upload_file": "Please upload the file",
     "date_error_dispatch": "The overdue time cannot be earlier than the current time.",
-    "date_error_expiration": "The expiration time cannot be earlier than the dispatch time"
+    "date_error_expiration": "The expiration time cannot be earlier than the dispatch time",
+    "please_select_channel": "Please select a channel",
+    "please_select_bank": "Please select a bank",
+    "the_audit_greater_than_0": "The audit multiple amount must be greater than 0."
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1556,7 +1560,9 @@ export default {
     "automatic_time": "Automatic Dispatch Time",
     "rebate_switch": "Rebate Toggle",
     "gateway": "Gateway",
-    "sample_download": "Sample Download"
+    "sample_download": "Sample Download",
+    "fixed_bonus": "Fixed Bonus",
+    "percentage_bonus": "Percentage Bonus"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

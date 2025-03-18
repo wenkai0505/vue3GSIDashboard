@@ -580,7 +580,8 @@ export default {
     "has_locked": "ロックされています",
     "add_gift_money": "ギフトマネーを追加",
     "single_distribution": "単一配信",
-    "batch_distribution": "バッチ配信"
+    "batch_distribution": "バッチ配信",
+    "sub_details": "下位明細"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1398,7 +1399,10 @@ export default {
     "please_enter_the_distribution_time": "配布時間を入力してください",
     "please_upload_file": "ファイルをアップロードしてください",
     "date_error_dispatch": "期限超過の時間は現在の時間より前にできません。",
-    "date_error_expiration": "期限時間は配信時間より早くすることはできません"
+    "date_error_expiration": "期限時間は配信時間より早くすることはできません",
+    "please_select_channel": "チャネルを選択してください",
+    "please_select_bank": "銀行を選択してください",
+    "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1556,7 +1560,9 @@ export default {
     "automatic_time": "自動配信時間",
     "rebate_switch": "リベート切替",
     "gateway": "チャネル",
-    "sample_download": "サンプルダウンロード"
+    "sample_download": "サンプルダウンロード",
+    "fixed_bonus": "固定ボーナス",
+    "percentage_bonus": "比例ボーナス"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

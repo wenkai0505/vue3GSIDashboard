@@ -614,6 +614,15 @@ export const routes: RouteRecordRaw[] = [
                   backRouteName: "ReferralCommissionDetail",
                   disableTabs: true
                 }
+              },
+              {
+                path: "NestedDetail/:event_id/:entry_id",
+                name: "ReferralCommissionNestedDetail",
+                component: () => import("pages/ReferralCommissionManagement/CommissionDetail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "ReferralCommissionDetail",
+                  disableTabs: true
+                }
               }
             ]
           }
