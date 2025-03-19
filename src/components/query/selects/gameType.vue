@@ -20,6 +20,9 @@
   import { GAME_TYPE } from "@/utils/constants"
   import { getProductGameType } from "@/api/product"
   import { useQueryStore } from "src/stores/queryStore"
+  import { useUserInfo } from "@/hook/useUserInfo"
+
+  const { isAnibet } = useUserInfo()
 
   const queryStore = useQueryStore()
   const props = defineProps({
@@ -56,7 +59,15 @@
     //   return
     // }
     dropdownData.list = queryStore.gameTypeList.map((e) => {
-      const label = GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
+      let label = GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
+
+      if (isAnibet) {
+        if (e.value === GAME_TYPE.Enums.LIVECASINO) {
+          label = "common.ecasino"
+        } else if (e.value === GAME_TYPE.Enums.SPORTBOOK) {
+          label = "common.sports_betting"
+        }
+      }
       const value = e.value as number
       return {
         label,
