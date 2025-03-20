@@ -33,7 +33,7 @@
               </q-td>
               <!--產品-->
               <q-td key="name" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums] || "") }}
+                {{ getGameLabel(props.row.game_type) }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
@@ -118,6 +118,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
+  import { useSiteStore } from "src/stores/siteStore"
   import { getGameTypes, updateGameType } from "@/api/gameType"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
@@ -127,6 +128,8 @@
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  const siteStore = useSiteStore()
 
   const { permission } = usePermission()
   const { t } = useI18n()
@@ -190,6 +193,17 @@
       return resultTableList.filter((e) => e.game_type === gameType)
     }
     return resultTableList
+  })
+
+  const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
+    if (siteStore.agent_code === "anib") {
+      if (gameType === GAME_TYPE.Enums.LIVECASINO) {
+        return t("common.ecasino")
+      } else if (gameType === GAME_TYPE.Enums.SPORTBOOK) {
+        return t("common.sports_betting")
+      }
+    }
+    return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
   })
 
   async function getGameTypeList() {
