@@ -509,7 +509,8 @@ export default {
     "collaboration_management": "合營代理",
     "collaboration_setting": "合營計畫設定",
     "collaboration_review": "合營計畫審核",
-    "collaboration_detail": "合營計畫明細"
+    "collaboration_detail": "合營計畫明細",
+    "session_log": "玩家日誌"
   },
   "btn": {
     "query": "篩選",
@@ -580,7 +581,8 @@ export default {
     "has_locked": "已被鎖定",
     "add_gift_money": "新增禮金",
     "single_distribution": "單筆派發",
-    "batch_distribution": "批次派發"
+    "batch_distribution": "批次派發",
+    "sub_details": "下級明細"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1135,7 +1137,11 @@ export default {
     "kyc_status": "KYC狀態",
     "distribution_amount": "派發金額",
     "currency_distribution": "派發幣別",
-    "claim_amount": "領取金額"
+    "claim_amount": "領取金額",
+    "access_point": "存取點",
+    "login_time": "登入時間",
+    "location": "位置",
+    "device_browser": "設備/瀏覽器資訊"
   },
   "message": {
     "success": "成功",

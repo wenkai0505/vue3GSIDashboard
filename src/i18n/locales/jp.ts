@@ -509,7 +509,8 @@ export default {
     "collaboration_management": "エージェント協業戦略",
     "collaboration_setting": "合作プログラム設定",
     "collaboration_review": "合作プログラム審査",
-    "collaboration_detail": "合作プログラム明細"
+    "collaboration_detail": "合作プログラム明細",
+    "session_log": "プレイヤージャーナル"
   },
   "btn": {
     "query": "フィルター",
@@ -580,7 +581,8 @@ export default {
     "has_locked": "ロックされています",
     "add_gift_money": "ギフトマネーを追加",
     "single_distribution": "単一配信",
-    "batch_distribution": "バッチ配信"
+    "batch_distribution": "バッチ配信",
+    "sub_details": "下位明細"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1135,7 +1137,11 @@ export default {
     "kyc_status": "KYCステータス",
     "distribution_amount": "配布金額",
     "currency_distribution": "通貨配布",
-    "claim_amount": "受取金額"
+    "claim_amount": "受取金額",
+    "access_point": "アクセスポイント",
+    "login_time": "ログイン時間",
+    "location": "位置",
+    "device_browser": "デバイス/ブラウザ情報"
   },
   "message": {
     "success": "成功",

@@ -509,7 +509,8 @@ export default {
     "collaboration_management": "Agent Collaboration Strategy",
     "collaboration_setting": "Affiliate Program Setup",
     "collaboration_review": "Affiliate Program Review",
-    "collaboration_detail": "Affiliate Program Details"
+    "collaboration_detail": "Affiliate Program Details",
+    "session_log": "Session Log"
   },
   "btn": {
     "query": "params",
@@ -580,7 +581,8 @@ export default {
     "has_locked": "Has Been Locked",
     "add_gift_money": "Add gift money",
     "single_distribution": "Single distribution",
-    "batch_distribution": "Batch distribution"
+    "batch_distribution": "Batch distribution",
+    "sub_details": "Sub-details"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1135,7 +1137,11 @@ export default {
     "kyc_status": "KYC Status",
     "distribution_amount": "Bonus",
     "currency_distribution": "Currency Distribution",
-    "claim_amount": "Claim Amount"
+    "claim_amount": "Claim Amount",
+    "access_point": "Access Point",
+    "login_time": "Login Time",
+    "location": "Location",
+    "device_browser": "Device/Browser Info"
   },
   "message": {
     "success": "Success",

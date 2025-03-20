@@ -509,7 +509,8 @@ export default {
     "collaboration_management": "กลยุทธ์ความร่วมมือของตัวแทน",
     "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
     "collaboration_review": "การตรวจสอบแผนพันธมิตร",
-    "collaboration_detail": "รายละเอียดแผนพันธมิตร"
+    "collaboration_detail": "รายละเอียดแผนพันธมิตร",
+    "session_log": "บันทึกผู้เล่น"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -580,7 +581,8 @@ export default {
     "has_locked": "ถูกล็อกแล้ว",
     "add_gift_money": "เพิ่มเงินของขวัญ",
     "single_distribution": "การแจกจ่ายเดี่ยว",
-    "batch_distribution": "การแจกจ่ายเป็นชุด"
+    "batch_distribution": "การแจกจ่ายเป็นชุด",
+    "sub_details": "รายละเอียดระดับล่าง"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1135,7 +1137,11 @@ export default {
     "kyc_status": "สถานะ KYC",
     "distribution_amount": "จำนวนการจำหน่าย",
     "currency_distribution": "การแจกจ่ายสกุลเงิน",
-    "claim_amount": "รับจำนวนเงิน"
+    "claim_amount": "รับจำนวนเงิน",
+    "access_point": "จุดเข้าใช้งาน",
+    "login_time": "เวลาล็อกอิน",
+    "location": "ตำแหน่ง",
+    "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์"
   },
   "message": {
     "success": "ความสำเร็จ",

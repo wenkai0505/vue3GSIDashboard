@@ -267,12 +267,6 @@ export const routes: RouteRecordRaw[] = [
                     component: () => import("pages/MemberManagement/MemberList/Edit/PrivateMessage.vue"),
                     meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.mail_box" }
                   },
-                  /* {
-                    path: "OperationReport",
-                    name: "EditOperationReport",
-                    component: () => import("pages/MemberManagement/MemberList/Edit/OperationReport.vue"),
-                    meta: { menuShow: ["agent", , "amusevip"], i18nKey: "menu.operation_report" }
-                  },*/
                   {
                     path: "Remark",
                     name: "EditRemark",
@@ -284,6 +278,12 @@ export const routes: RouteRecordRaw[] = [
                     name: "EditCollaborationDomain",
                     component: () => import("pages/MemberManagement/MemberList/Edit/CollaborationDomain.vue"),
                     meta: { menuShow: ["agent"], i18nKey: "menu.collaborationDomain" }
+                  },
+                  {
+                    path: "SessionLog",
+                    name: "EditSessionLog",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/SessionLog.vue"),
+                    meta: { menuShow: ["agent"], i18nKey: "menu.session_log" }
                   }
                 ]
               }

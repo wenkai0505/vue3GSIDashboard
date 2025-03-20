@@ -509,7 +509,8 @@ export default {
     "collaboration_management": "Chiến lược hợp tác đại lý",
     "collaboration_setting": "Thiết lập chương trình liên kết",
     "collaboration_review": "Xét duyệt chương trình liên kết",
-    "collaboration_detail": "Chi tiết chương trình liên kết"
+    "collaboration_detail": "Chi tiết chương trình liên kết",
+    "session_log": "Nhật ký người chơi"
   },
   "btn": {
     "query": "thông số",
@@ -580,7 +581,8 @@ export default {
     "has_locked": "Đã Bị Khóa",
     "add_gift_money": "Thêm tiền quà tặng",
     "single_distribution": "Phân phối đơn lẻ",
-    "batch_distribution": "Phân phối theo lô"
+    "batch_distribution": "Phân phối theo lô",
+    "sub_details": "Chi tiết cấp dưới"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1135,7 +1137,11 @@ export default {
     "kyc_status": "Trạng thái KYC",
     "distribution_amount": "Số tiền phân phối",
     "currency_distribution": "Phân phối tiền tệ",
-    "claim_amount": "Nhận số tiền"
+    "claim_amount": "Nhận số tiền",
+    "access_point": "Điểm truy cập",
+    "login_time": "Thời gian đăng nhập",
+    "location": "Vị trí",
+    "device_browser": "Thông tin thiết bị/trình duyệt"
   },
   "message": {
     "success": "Thành công",
