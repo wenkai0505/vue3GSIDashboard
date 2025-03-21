@@ -509,6 +509,9 @@
   })
 
   function getGameSite(gameSiteId: string) {
+    if (gameSiteId === "-1") {
+      return t(`member_customize_column.all`)
+    }
     for (const item of queryStore.gameSiteDropdown) {
       if (item.value === parseInt(gameSiteId)) {
         return t(`member_customize_column.${item.label}`)
