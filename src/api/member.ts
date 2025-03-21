@@ -40,7 +40,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     gaming_site: params.gaming_site,
     order_type: params.order_type,
     sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : TABLE_SORT_TYPE.Enums.ASC,
-    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
+    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined,
+    phone: params.phone
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",

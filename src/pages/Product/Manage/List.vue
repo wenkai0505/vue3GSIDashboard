@@ -45,7 +45,14 @@
                 >
                   {{ $t("btn.settings") }}
                 </q-btn>
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
+                <q-btn
+                  v-if="isAgentMode"
+                  flat
+                  fab-mini
+                  color="blue"
+                  @click="onEdit(props.row)"
+                  :disable="!permission.edit"
+                >
                   {{ $t("btn.entrance_image") }}
                 </q-btn>
               </q-td>
@@ -107,6 +114,7 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
   import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "src/stores/queryStore"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
@@ -124,7 +132,8 @@
   const { t } = useI18n()
   const router = useRouter()
   const route = useRoute()
-  const { envData } = useEnv()
+  const queryStore = useQueryStore()
+  const { envData, isAgentMode } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   const $q = useQuasar()
 
@@ -135,43 +144,57 @@
     useKeyword: true
   })
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "position",
-      label: t("table_header.id"),
-      field: "position",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "name",
-      label: t("table_header.name"),
-      field: "name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const baseColumn: QTableProps["columns"] = [
+      {
+        name: "name",
+        label: t("table_header.name"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    if (isAgentMode) {
+      baseColumn.unshift({
+        name: "position",
+        label: t("table_header.id"),
+        field: "position",
+        sortable: false,
+        align: "center"
+      })
     }
-  ])
+
+    return baseColumn
+  })
 
   const tableList = ref<Response.GameTypes>([])
 
   const { search, tableData } = useSearch(getGameTypes)
 
   const showTableList = computed(() => {
+    const resultTableList = isAgentMode
+      ? tableList.value
+      : queryStore.gameTypeList.map((e) => {
+          return { game_type: e.value }
+        })
     if (route.query.game_type) {
       const gameType = parseInt(route.query.game_type as string)
-      return tableList.value.filter((e) => e.game_type === gameType)
+      return resultTableList.filter((e) => e.game_type === gameType)
     }
-    return tableList.value
+    return resultTableList
   })
 
   async function getGameTypeList() {
+    if (!isAgentMode) return
+
     await search()
     const searchResult = tableData.value as Response.GameTypes
     tableList.value = searchResult.map((e) => {

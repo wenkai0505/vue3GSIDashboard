@@ -68,6 +68,10 @@
                   type="checkbox"
                 />
               </div>
+              <!--日期類型-(建立時間/派發時間/領取時間/逾期時間) -->
+              <div v-else-if="config === 'useReceiveDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+                <q-option-group v-model="queryForm.dateType" :options="ReceiveDateTypeList" color="primary" inline />
+              </div>
               <div v-else-if="config === 'useDepositMethod'" :class="initialEveryColumnClass">
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.deposit_method" />
               </div>
@@ -176,7 +180,8 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat, genDate } = useCommon()
+  const { genTimeFormat, genDate, numberEnumToArray } = useCommon()
+
   const store = useQueryStore()
   const eventbus = injectStrict(EventBusKey)
   const timezoneStore = useTimeZoneStore()
@@ -233,7 +238,8 @@
   // 下拉選單資料
   let dropdownData = reactive({
     dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[],
-    betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[]
+    betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[],
+    ReceiveDateTypeList: [] as IDropdownItem<CONSTANTS.RECEIVE_DATE_TYPE.Enums>[]
   })
 
   // 分頁資料
@@ -288,6 +294,7 @@
       props.configs.useDatePicker ||
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
+      props.configs.useReceiveDateType ||
       props.configs.useMultiDateType
     ) {
       if (!props.configs.dateTimeIsUnnecessary && (!dateTimeSelector.from || !dateTimeSelector.to)) {
@@ -473,6 +480,7 @@
     useMultiDateType: "dateType",
     useMultiBetReportDateType: "dateType",
     useBetReportDateType: "dateType",
+    useReceiveDateType: "dateType",
     useQuotaType: "quotaType",
     useOrderNumber: "orderNumber",
     useQuotaModifyReason: "quotaModifyReason",
@@ -518,6 +526,7 @@
     useTradingActionType: "tradingActionType",
     useGroupName: "groupName",
     useGiftType: "giftType",
+    useGiftName: "giftName",
     useReceiveStatus: "receiveStatus",
     useUsername: "username",
     useAccount: "account",
@@ -623,9 +632,12 @@
     }
 
     if (props.configs.useDateType || props.configs.useBetReportDateType) {
-      queryForm.dateTyp = CONSTANTS.DATE_TYPE.Enums.Apply
+      queryForm.dateType = CONSTANTS.DATE_TYPE.Enums.Apply
     }
 
+    if (props.configs.useReceiveDateType) {
+      queryForm.dateType = CONSTANTS.RECEIVE_DATE_TYPE.Enums.Created
+    }
     if (props.configs.useMultiDateType && !queryForm.multiDateType) {
       queryForm.multiDateType = []
     }
@@ -637,6 +649,7 @@
       props.configs.useDatePicker ||
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
+      props.configs.useReceiveDateType ||
       props.configs.useMultiDateType
     ) {
       const now = new Date()
@@ -644,7 +657,7 @@
       daysAgo.setDate(
         now.getDate() -
           (props.configs.initialDateRange === undefined || props.configs.initialDateRange === null
-            ? 7
+            ? 0
             : props.configs.initialDateRange)
       )
       if (route.query.start) {
@@ -745,6 +758,21 @@
       })
     })
     return list.slice(0, 2)
+  })
+
+  //日期類型-(建立時間/派發時間/領取時間/逾期時間)
+  const ReceiveDateTypeList = computed(() => {
+    const list: IDropdownItem<CONSTANTS.RECEIVE_DATE_TYPE.Enums>[] = []
+    numberEnumToArray(CONSTANTS.RECEIVE_DATE_TYPE.Enums).forEach((item) => {
+      list.push({
+        label: t(
+          CONSTANTS.RECEIVE_DATE_TYPE.I18nKeys[item as keyof typeof CONSTANTS.RECEIVE_DATE_TYPE.I18nKeys] ||
+            "common.unknow"
+        ),
+        value: item as number
+      })
+    })
+    return list
   })
 
   /*function onQueryForm() {

@@ -85,11 +85,13 @@
   import { useSearch } from "@/hook/useSearch"
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import { useRoute, useRouter } from "vue-router"
+  import { useUserInfo } from "@/hook/useUserInfo"
 
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
   const { walletSwitch } = useWalletBouns()
+  const { isAnibetAgent } = useUserInfo()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -191,7 +193,7 @@
       },
       {
         name: "profit",
-        label: t("table_header.winlose_amount"),
+        label: isAnibetAgent.value ? t("table_header.ggr_amount") : t("table_header.winlose"),
         field: "profit",
         sortable: false,
         align: "right",
@@ -201,7 +203,7 @@
       },
       {
         name: "profit_rate",
-        label: t("table_header.winrate_count"),
+        label: isAnibetAgent.value ? t("table_header.ggr_ratio") : t("table_header.winrate_count"),
         field: "profit_rate",
         sortable: false,
         align: "right",

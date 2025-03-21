@@ -108,18 +108,20 @@
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import { useSiteStore } from "src/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useUserInfo } from "@/hook/useUserInfo"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
   const siteStore = useSiteStore()
   const queryStore = useQueryStore()
+  const { isAnibetAgent } = useUserInfo()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       useExport: permission.value.export,
       allowSameSubmit: true,
-      submitOnLoaded: false,
+      submitOnLoaded: true,
       usePagination: true,
       useCurrency: true,
       useBetNumber: true,
@@ -130,7 +132,7 @@
       useDatePicker: true,
       useTimePicker: true,
       useMultiBetReportDateType: true,
-      initialDateRange: 7,
+      initialDateRange: 0,
       dateRangeLimit: 30
     }
 
@@ -259,7 +261,7 @@
       },
       {
         name: "profit",
-        label: t("table_header.winlose_amount"),
+        label: isAnibetAgent.value ? t("table_header.ggr_amount") : t("table_header.winlose"),
         field: "profit",
         sortable: false,
         align: "center",

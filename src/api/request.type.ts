@@ -60,6 +60,7 @@ export type GetMemberList = BaseRequest & {
   order_type?: string
   sort_type?: number
   currency_id?: number
+  phone?: string
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -934,7 +935,7 @@ export type GatewayConfig = {
   fee_type: number
   fee_amount: string
   fee_rate: string
-  usdt_rate?: string
+  usdt_rate?: string | number
 }
 
 export type GatewayExtraContent = {
@@ -1582,8 +1583,10 @@ export type agentCommissionInfo = {
 export type GetGiftDetailList = BaseRequest & {
   memberAccount?: string
   currency?: CURRENCY_TYPE.Enums
-  giftType?: GIFT_TYPE.Enums
+  giftName?: GIFT_TYPE.Enums
   receiveStatus?: RECEIVE_STATUS.Enums
+  dateType?: number
+  event_id?: number
   start_date?: string
   end_date?: string
   start?: number

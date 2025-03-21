@@ -150,8 +150,13 @@
           //投注優惠
           form.value.mode = "edit"
           form.value.reward = tableData.value.reward
+
+          const rewardList = tableData.value.reward.filter((item: { condition: string }) => item.condition !== "0")
+          if (rewardList.length > 0) {
+            form.value.rewardType = rewardList[0].type
+          }
           form.value.settlement_type = tableData.value.settlement_type
-          form.value.settlement_week = tableData.value.settlement_week
+          form.value.settlement_week = tableData.value.settlement_week === 0 ? 1 : tableData.value.settlement_week
           form.value.game_type = JSON.parse(tableData.value.game_type_json)
           form.value.product_code = JSON.parse(tableData.value.product_code_json)
         }

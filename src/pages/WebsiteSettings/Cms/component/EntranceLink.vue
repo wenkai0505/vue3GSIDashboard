@@ -18,7 +18,7 @@
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="queryStore.gameTypeList"
+        :options="gameTypeList"
         dense
         options-dense
         outlined
@@ -68,13 +68,7 @@
         </template>
       </q-select>
     </div>
-    <div
-      class="entrance-link"
-      v-if="
-        entrance.payload.game_type !== GAME_TYPE.Enums.LIVECASINO &&
-        entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT
-      "
-    >
+    <div class="entrance-link" v-if="entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT">
       <q-select
         v-model="entrance.payload.game_code"
         :options="filterGameList"
@@ -118,7 +112,7 @@
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="queryStore.gameTypeList"
+        :options="gameTypeList"
         dense
         options-dense
         outlined
@@ -213,7 +207,7 @@
 
   import type * as Request from "src/api/request.type"
 
-  const { entranceTypeList, openingMethodList, handleEntranceType } = useCms()
+  const { entranceTypeList, openingMethodList, handleEntranceType, gameTypeList } = useCms()
   const queryStore = useQueryStore()
   const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums>()
 
@@ -262,7 +256,7 @@
 
   async function getProductList() {
     const game_type = props.entrance.payload.game_type
-    const { data } = await getProductDropdown({ game_type, only_actived: true })
+    const { data } = await getProductDropdown({ game_type, only_actived: false })
     if (!data || !data.length) {
       productList.value.length = 0
       return
@@ -280,10 +274,7 @@
 
   async function handleProductCode() {
     props.entrance.payload.game_code = ""
-    if (
-      props.entrance.payload.game_type !== GAME_TYPE.Enums.LIVECASINO &&
-      props.entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT
-    ) {
+    if (props.entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT) {
       await getGameList()
     } else {
       props.entrance.payload.game_code = ""
@@ -298,15 +289,17 @@
       gameList.value.length = 0
       return
     }
-    gameList.value = data.map((e) => {
-      return {
+
+    gameList.value = [
+      {
+        label: t("table_header.please_select"),
+        value: ""
+      },
+      ...data.map((e) => ({
         label: e.game_name,
         value: e.game_code
-      }
-    })
-    if (!props.entrance.payload.game_code) {
-      props.entrance.payload.game_code = data[0].game_code
-    }
+      }))
+    ]
   }
 
   async function updateEntranceType(item: Request.CmsEntranceItem) {
@@ -351,7 +344,6 @@
     initGameLinkPayload()
   })
 </script>
-
 <style scoped lang="scss">
   @import "../../../../css/_variable.sass";
   @import "../../../../css/cms.scss";

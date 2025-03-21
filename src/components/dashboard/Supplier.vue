@@ -63,7 +63,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { CURRENCY_TYPE } from "@/utils/constants"
   import { startOfDay, endOfDay } from "date-fns"
-
+  import { useUserInfo } from "@/hook/useUserInfo"
   import * as Response from "@/api/response.type"
 
   interface IDatas {
@@ -73,6 +73,7 @@
 
   const { moneyFormat } = useCommon()
   const { t } = useI18n()
+  const { isAnibetAgent } = useUserInfo()
 
   const props = defineProps({
     datas: {
@@ -111,7 +112,7 @@
     },
     {
       name: "profit",
-      label: t("table_header.winlose"),
+      label: isAnibetAgent.value ? t("table_header.ggr_amount") : t("table_header.winlose"),
       field: "profit",
       sortable: false,
       align: "center"

@@ -2024,3 +2024,4 @@ export default {
     "custom2": "Fitur promosi kustom hanya menampilkan teks yang relevan di halaman promosi di sisi anggota. Anggota harus secara aktif menghubungi layanan pelanggan atau bertanya kepada afiliasi untuk mengajukan atau menanyakan tentang promosi ini, dan sistem tidak memiliki fungsionalitas untuk penyelesaian atau distribusi otomatis."
   }
 };
+

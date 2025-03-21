@@ -258,8 +258,11 @@ export type IQueryConfig = {
   /**群組名稱**/
   useGroupName?: boolean
 
-  /**禮金名稱**/
+  /**禮金類別**/
   useGiftType?: boolean
+
+  /**禮金名稱**/
+  useGiftName?: boolean
 
   /*帳號*/
   useUsername?: boolean
@@ -361,6 +364,7 @@ export type IQueryParams = {
   displayObjectType?: CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
   tradingActionType?: CONSTANTS.TRADING_ACTION_TYPE.Enums
   giftType?: CONSTANTS.GIFT_TYPE.Enums
+  giftName?: string
   receiveStatus?: CONSTANTS.RECEIVE_STATUS.Enums
   walletType?: number
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
