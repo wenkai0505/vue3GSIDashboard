@@ -1005,8 +1005,10 @@ export const getMemberColumn = async (type: MEMBER_COLUMN_TYPE.Enums) => {
   )
 }
 
-export const getGameSiteList = () => {
-  return get<Response.GetGameSiteList[]>("/member/gaming_site/dropdown", null, {
+export const getGameSiteList = (displayAllOption = false) => {
+  const payload = displayAllOption ? { displayAllOption: true } : null
+
+  return get<Response.GetGameSiteList[]>("/member/gaming_site/dropdown", payload, {
     name: "getGameSiteList",
     needToken: true
   })

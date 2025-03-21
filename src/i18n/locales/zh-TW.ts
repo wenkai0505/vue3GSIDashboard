@@ -52,9 +52,11 @@ export default {
     "slot": "老虎機",
     "casino": "視訊",
     "casino_premium": "尊榮視訊",
+    "ecasino": "視訊",
     "poker": "棋牌",
     "fishing": "捕魚機",
     "sport": "體育",
+    "sports_betting": "體育",
     "esport": "電競",
     "sport_book": "體育",
     "cock_fight": "鬥雞",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "合營代理",
     "collaboration_setting": "合營計畫設定",
     "collaboration_review": "合營計畫審核",
-    "collaboration_detail": "合營計畫明細"
+    "collaboration_detail": "合營計畫明細",
+    "session_log": "玩家日誌"
   },
   "btn": {
     "query": "篩選",
@@ -580,7 +583,8 @@ export default {
     "has_locked": "已被鎖定",
     "add_gift_money": "新增禮金",
     "single_distribution": "單筆派發",
-    "batch_distribution": "批次派發"
+    "batch_distribution": "批次派發",
+    "sub_details": "下級明細"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1135,7 +1139,12 @@ export default {
     "kyc_status": "KYC狀態",
     "distribution_amount": "派發金額",
     "currency_distribution": "派發幣別",
-    "claim_amount": "領取金額"
+    "claim_amount": "領取金額",
+    "access_point": "存取點",
+    "login_time": "登入時間",
+    "location": "位置",
+    "device_browser": "設備/瀏覽器資訊",
+    "gaming_site": "遊戲場地"
   },
   "message": {
     "success": "成功",
@@ -1956,7 +1965,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "優惠設定功能說明",

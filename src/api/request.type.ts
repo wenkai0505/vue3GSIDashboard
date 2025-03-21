@@ -489,6 +489,7 @@ export type GetDailyOverviewtReportList = BaseRequest & {
   currency_id: number
   start?: string
   start_date: string
+  gaming_site?: number
   end?: string
   end_date: string
 }

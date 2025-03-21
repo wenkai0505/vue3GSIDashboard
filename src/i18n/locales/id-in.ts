@@ -52,9 +52,11 @@ export default {
     "slot": "Mesin Slot",
     "casino": "Kasino",
     "casino_premium": "Kasino Premium",
+    "ecasino": "Kasino",
     "poker": "Poker",
     "fishing": "Memancing",
     "sport": "Olahraga",
+    "sports_betting": "Olahraga",
     "esport": "Esports",
     "sport_book": "Buku Olahraga",
     "cock_fight": "Pertarungan Ayam",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "Strategi Kolaborasi Agen",
     "collaboration_setting": "Pengaturan Program Afiliasi",
     "collaboration_review": "Ulasan Program Afiliasi",
-    "collaboration_detail": "Rincian Program Afiliasi"
+    "collaboration_detail": "Rincian Program Afiliasi",
+    "session_log": "Jurnal Pemain"
   },
   "btn": {
     "query": "parameter",
@@ -580,7 +583,8 @@ export default {
     "has_locked": "Telah Terkunci",
     "add_gift_money": "Tambah uang hadiah",
     "single_distribution": "Distribusi tunggal",
-    "batch_distribution": "Distribusi batch"
+    "batch_distribution": "Distribusi batch",
+    "sub_details": "Detail bawahan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1135,7 +1139,12 @@ export default {
     "kyc_status": "Status KYC",
     "distribution_amount": "Bonus",
     "currency_distribution": "Distribusi Mata Uang",
-    "claim_amount": "Jumlah Klaim"
+    "claim_amount": "Jumlah Klaim",
+    "access_point": "Titik Akses",
+    "login_time": "Waktu Masuk",
+    "location": "Lokasi",
+    "device_browser": "Informasi Perangkat/Browser",
+    "gaming_site": "Situs Permainan"
   },
   "message": {
     "success": "Sukses",
@@ -1956,7 +1965,8 @@ export default {
     "+886": "886",
     "+81": "81",
     "+63": "63",
-    "+66": "66"
+    "+66": "66",
+    "all": "Semua"
   },
   "promotion": {
     "promotion_guide": "Panduan Pengaturan Promosi",
