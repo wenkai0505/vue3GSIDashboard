@@ -156,19 +156,29 @@ export const getReferralCommissionDetailList = async (params: Request.GetCommiss
 
 export const getReferralCommssionDetail = async (params: Request.GetCommissionDetailDetail) => {
   const { genTimeFormat } = useCommon()
-  /* const payload = {
-    group_name: params.group_name,
-    currency_id: params.currency,
+  const payload = {
+    /* currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),*/
     offset: params.offset,
     size: params.size
-  }*/
+  }
+  return await get<Response.GetCommissionDetailList>(`/referral_rebate/events/${params.id}/entries`, payload, {
+    name: "getReferralCommssionDetail"
+  })
+}
+
+//下級明細
+export const getReferralCommssionNestedDetail = async (params: Request.GetCommissionDetailDetail) => {
+  const payload = {
+    offset: params.offset,
+    size: params.size
+  }
   return await get<Response.GetCommissionDetailList>(
-    `/referral_rebate/events/${params.id}/entries`,
-    {},
+    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/statements`,
+    payload,
     {
-      name: "getReferralCommssionDetail"
+      name: "getReferralCommssionNestedDetail"
     }
   )
 }
@@ -188,13 +198,23 @@ export const postReferralCommssionDetailDistAll = async (params: Request.postCom
   )
 }
 
-// 強制派發
+// 強制派發+派發
 export const postReferralCommssionDetailMandatoryDist = async (params: Request.postCommssionMandatoryDistribution) => {
+  const payload = {
+    force: params.force
+  }
+  return post(`/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/dispatch`, payload, {
+    name: "postReferralCommssionDetailMandatoryDist"
+  })
+}
+
+// 取消
+export const referralCommssionDetailCancel = async (params: Request.postCommssionMandatoryDistribution) => {
   return post(
-    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/dispatch`,
+    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/cancel`,
     {},
     {
-      name: "postReferralCommssionDetailMandatoryDist"
+      name: "referralCommssionDetailCancel"
     }
   )
 }

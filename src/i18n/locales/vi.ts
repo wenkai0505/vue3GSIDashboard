@@ -580,7 +580,8 @@ export default {
     "has_locked": "Đã Bị Khóa",
     "add_gift_money": "Thêm tiền quà tặng",
     "single_distribution": "Phân phối đơn lẻ",
-    "batch_distribution": "Phân phối theo lô"
+    "batch_distribution": "Phân phối theo lô",
+    "sub_details": "Chi tiết cấp dưới"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",

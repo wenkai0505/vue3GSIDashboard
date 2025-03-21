@@ -580,7 +580,8 @@ export default {
     "has_locked": "已被锁定",
     "add_gift_money": "新增礼金",
     "single_distribution": "单笔派发",
-    "batch_distribution": "批次派发"
+    "batch_distribution": "批次派发",
+    "sub_details": "下级明细"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
