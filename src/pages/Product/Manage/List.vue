@@ -196,7 +196,8 @@
   })
 
   const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
-    if (siteStore.agent_code === "anib") {
+    const agent_code = siteStore.agent_code.toLocaleLowerCase()
+    if (agent_code === "dobt" || agent_code === "anip") {
       if (gameType === GAME_TYPE.Enums.LIVECASINO) {
         return t("common.ecasino")
       } else if (gameType === GAME_TYPE.Enums.SPORTBOOK) {
