@@ -1144,7 +1144,8 @@ export default {
     "login_time": "登录时间",
     "location": "位置",
     "device_browser": "设备/浏览器信息",
-    "gaming_site": "游戏场地"
+    "gaming_site": "游戏场地",
+    "login_status": "登录状态"
   },
   "message": {
     "success": "成功",

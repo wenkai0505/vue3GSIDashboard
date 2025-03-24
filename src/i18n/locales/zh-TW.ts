@@ -1144,7 +1144,8 @@ export default {
     "login_time": "登入時間",
     "location": "位置",
     "device_browser": "設備/瀏覽器資訊",
-    "gaming_site": "遊戲場地"
+    "gaming_site": "遊戲場地",
+    "login_status": "登入狀態"
   },
   "message": {
     "success": "成功",

@@ -1144,7 +1144,8 @@ export default {
     "login_time": "Waktu Masuk",
     "location": "Lokasi",
     "device_browser": "Informasi Perangkat/Browser",
-    "gaming_site": "Situs Permainan"
+    "gaming_site": "Situs Permainan",
+    "login_status": "Status Login"
   },
   "message": {
     "success": "Sukses",

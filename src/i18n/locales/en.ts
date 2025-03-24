@@ -1144,7 +1144,8 @@ export default {
     "login_time": "Login Time",
     "location": "Location",
     "device_browser": "Device/Browser Info",
-    "gaming_site": "Gaming Site"
+    "gaming_site": "Gaming Site",
+    "login_status": "Login Status"
   },
   "message": {
     "success": "Success",

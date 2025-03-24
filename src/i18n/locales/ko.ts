@@ -509,7 +509,8 @@ export default {
     "collaboration_management": "",
     "collaboration_setting": "",
     "collaboration_review": "",
-    "collaboration_detail": ""
+    "collaboration_detail": "",
+    "session_log": ""
   },
   "btn": {
     "query": "",
@@ -580,7 +581,8 @@ export default {
     "has_locked": "",
     "add_gift_money": "",
     "single_distribution": "",
-    "batch_distribution": ""
+    "batch_distribution": "",
+    "sub_details": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1135,7 +1137,11 @@ export default {
     "kyc_status": "",
     "distribution_amount": "",
     "currency_distribution": "",
-    "claim_amount": ""
+    "claim_amount": "",
+    "access_point": "",
+    "login_time": "",
+    "location": "",
+    "device_browser": ""
   },
   "message": {
     "success": "",
@@ -1400,7 +1406,8 @@ export default {
     "date_error_dispatch": "",
     "date_error_expiration": "",
     "please_select_channel": "",
-    "please_select_bank": ""
+    "please_select_bank": "",
+    "the_audit_greater_than_0": ""
   },
   "page_log_type": {
     "general_agent_management": "",
