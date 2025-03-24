@@ -885,15 +885,13 @@ export const addMemberRemark = async (params: Request.GetMemberRemarkList) => {
   })
 }
 
-export const getMemberOperationReportList = (params: Request.GetMemberOperationReportList) => {
+export const getMemberSessionLogtList = (params: Request.GetMemberOperationReportList) => {
   const payload = {
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
 
-  return get<Response.GetUserActionLog>("/operation_log/list", payload, {
+  return get<Response.GetUserActionLog>(`/member/${params.member_id}/session/list`, payload, {
     name: "getUserActionLog"
   })
 }
