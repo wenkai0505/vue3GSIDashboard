@@ -29,6 +29,10 @@
               <q-td key="device_info" :props="props">
                 {{ props.row.device_info }}
               </q-td>
+              <q-td key="is_successful" :props="props">
+                <span v-if="!props.row.is_successful">{{ $t("save_status_type.fail") }}</span>
+                <span v-else>{{ $t("save_status_type.success") }}</span>
+              </q-td>
             </q-tr>
           </template>
 
@@ -106,6 +110,13 @@
       name: "device_info",
       label: t("table_header.device_browser"),
       field: "device_info",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "is_successful",
+      label: t("table_header.login_status"),
+      field: "is_successful",
       sortable: false,
       align: "center"
     }

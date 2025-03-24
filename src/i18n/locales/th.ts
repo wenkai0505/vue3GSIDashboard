@@ -52,9 +52,11 @@ export default {
     "slot": "slot",
     "casino": "คาสิโน",
     "casino_premium": "คาสิโนพรีเมียม",
+    "ecasino": "slot",
     "poker": "โป้กเก้อร์",
     "fishing": "ตกปลา",
     "sport": "กีฬา",
+    "sports_betting": "กีฬา",
     "esport": "อีสปอร์ท",
     "sport_book": "Sportbook",
     "cock_fight": "ชนไก่",
@@ -1141,7 +1143,9 @@ export default {
     "access_point": "จุดเข้าใช้งาน",
     "login_time": "เวลาล็อกอิน",
     "location": "ตำแหน่ง",
-    "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์"
+    "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
+    "gaming_site": "พื้นเกม",
+    "login_status": "สถานะการเข้าสู่ระบบ"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1962,7 +1966,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "ทั้งหมด"
   },
   "promotion": {
     "promotion_guide": "คำแนะนำการตั้งค่าการส่งเสริมการขาย",
