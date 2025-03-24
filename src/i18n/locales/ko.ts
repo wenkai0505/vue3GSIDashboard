@@ -52,9 +52,11 @@ export default {
     "slot": "",
     "casino": "",
     "casino_premium": "",
+    "ecasino": "",
     "poker": "",
     "fishing": "",
     "sport": "",
+    "sports_betting": "",
     "esport": "",
     "sport_book": "",
     "cock_fight": "",
@@ -1141,7 +1143,8 @@ export default {
     "access_point": "",
     "login_time": "",
     "location": "",
-    "device_browser": ""
+    "device_browser": "",
+    "gaming_site": ""
   },
   "message": {
     "success": "",
@@ -1962,7 +1965,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "전부"
   },
   "promotion": {
     "promotion_guide": "",

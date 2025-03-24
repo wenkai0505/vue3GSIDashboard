@@ -447,7 +447,8 @@
     "walletType",
     "selfExclusionStatus",
     "activeStatus",
-    "gamingSite"
+    "gamingSite",
+    "gamingSiteAll"
   ]
 
   // 映射配置和相應的name值
@@ -535,7 +536,8 @@
     useSelfExclusionStatus: "selfExclusionStatus",
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
-    useGamingSite: "gaming_site"
+    useGamingSite: "gaming_site",
+    useGamingSiteAll: "gaming_site"
   }
 
   const resetFields = Object.keys(configToNameMap)
