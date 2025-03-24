@@ -52,7 +52,7 @@ export default {
     "slot": "スロット",
     "casino": "ライブ",
     "casino_premium": "カジノプレミアム",
-    "ecasino": "ライブ",
+    "ecasino": "スロット",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",
@@ -1144,7 +1144,8 @@ export default {
     "login_time": "ログイン時間",
     "location": "位置",
     "device_browser": "デバイス/ブラウザ情報",
-    "gaming_site": "ゲームグラウンド"
+    "gaming_site": "ゲームグラウンド",
+    "login_status": "ログイン状態"
   },
   "message": {
     "success": "成功",

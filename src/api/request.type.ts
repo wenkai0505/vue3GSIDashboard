@@ -1412,6 +1412,7 @@ export type GetMemberRemarkList = BaseRequest & {
 }
 
 export type GetMemberOperationReportList = BaseRequest & {
+  member_id?: number | string
   start?: number
   end?: number
 }

@@ -52,7 +52,7 @@ export default {
     "slot": "slot",
     "casino": "คาสิโน",
     "casino_premium": "คาสิโนพรีเมียม",
-    "ecasino": "คาสิโน",
+    "ecasino": "slot",
     "poker": "โป้กเก้อร์",
     "fishing": "ตกปลา",
     "sport": "กีฬา",
@@ -1144,7 +1144,8 @@ export default {
     "login_time": "เวลาล็อกอิน",
     "location": "ตำแหน่ง",
     "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
-    "gaming_site": "พื้นเกม"
+    "gaming_site": "พื้นเกม",
+    "login_status": "สถานะการเข้าสู่ระบบ"
   },
   "message": {
     "success": "ความสำเร็จ",

@@ -52,7 +52,7 @@ export default {
     "slot": "老虎機",
     "casino": "視訊",
     "casino_premium": "尊榮視訊",
-    "ecasino": "視訊",
+    "ecasino": "老虎机",
     "poker": "棋牌",
     "fishing": "捕魚機",
     "sport": "體育",
@@ -1144,7 +1144,8 @@ export default {
     "login_time": "登入時間",
     "location": "位置",
     "device_browser": "設備/瀏覽器資訊",
-    "gaming_site": "遊戲場地"
+    "gaming_site": "遊戲場地",
+    "login_status": "登入狀態"
   },
   "message": {
     "success": "成功",

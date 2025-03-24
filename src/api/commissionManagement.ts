@@ -62,6 +62,18 @@ export const postCommssionDetailMandatoryDistribution = async (params: Request.p
   )
 }
 
+//匯出
+export const commssionDetailExport = async (id: number) => {
+  const response = await get<any>(
+    `/rebate/event/${id}/entry/list/export`,
+    {},
+    {
+      name: "commssionDetailExport",
+      responseType: "blob"
+    }
+  )
+  return response
+}
 // CommissionSetting
 export const getCommssionSettingList = async (params: Request.GetCommissionSettingList) => {
   const { genTimeFormat } = useCommon()

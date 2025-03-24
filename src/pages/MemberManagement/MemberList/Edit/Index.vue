@@ -90,8 +90,8 @@
           i18nKey: "menu.mail_box"
         },
         {
-          routerName: "EditOperationReport",
-          i18nKey: "menu.operation_report"
+          routerName: "EditSessionLog",
+          i18nKey: "menu.session_log"
         },
         {
           routerName: "EditRemark",

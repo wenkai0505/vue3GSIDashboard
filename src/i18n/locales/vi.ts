@@ -1144,7 +1144,8 @@ export default {
     "login_time": "Thời gian đăng nhập",
     "location": "Vị trí",
     "device_browser": "Thông tin thiết bị/trình duyệt",
-    "gaming_site": "Sân chơi"
+    "gaming_site": "Sân chơi",
+    "login_status": "Trạng thái đăng nhập"
   },
   "message": {
     "success": "Thành công",

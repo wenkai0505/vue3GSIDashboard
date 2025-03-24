@@ -52,7 +52,7 @@ export default {
     "slot": "Mesin Slot",
     "casino": "Kasino",
     "casino_premium": "Kasino Premium",
-    "ecasino": "Kasino",
+    "ecasino": "Mesin Slot",
     "poker": "Poker",
     "fishing": "Memancing",
     "sport": "Olahraga",
@@ -1144,7 +1144,8 @@ export default {
     "login_time": "Waktu Masuk",
     "location": "Lokasi",
     "device_browser": "Informasi Perangkat/Browser",
-    "gaming_site": "Situs Permainan"
+    "gaming_site": "Situs Permainan",
+    "login_status": "Status Login"
   },
   "message": {
     "success": "Sukses",
