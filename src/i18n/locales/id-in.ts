@@ -52,7 +52,7 @@ export default {
     "slot": "Mesin Slot",
     "casino": "Kasino",
     "casino_premium": "Kasino Premium",
-    "ecasino": "Kasino",
+    "ecasino": "Mesin Slot",
     "poker": "Poker",
     "fishing": "Memancing",
     "sport": "Olahraga",
@@ -1143,7 +1143,8 @@ export default {
     "access_point": "Titik Akses",
     "login_time": "Waktu Masuk",
     "location": "Lokasi",
-    "device_browser": "Informasi Perangkat/Browser"
+    "device_browser": "Informasi Perangkat/Browser",
+    "gaming_site": "Situs Permainan"
   },
   "message": {
     "success": "Sukses",
@@ -1964,7 +1965,8 @@ export default {
     "+886": "886",
     "+81": "81",
     "+63": "63",
-    "+66": "66"
+    "+66": "66",
+    "all": "Semua"
   },
   "promotion": {
     "promotion_guide": "Panduan Pengaturan Promosi",

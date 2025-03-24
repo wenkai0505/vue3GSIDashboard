@@ -52,7 +52,7 @@ export default {
     "slot": "老虎機",
     "casino": "視訊",
     "casino_premium": "尊榮視訊",
-    "ecasino": "視訊",
+    "ecasino": "老虎機",
     "poker": "棋牌",
     "fishing": "捕魚機",
     "sport": "體育",
@@ -1143,7 +1143,8 @@ export default {
     "access_point": "存取點",
     "login_time": "登入時間",
     "location": "位置",
-    "device_browser": "設備/瀏覽器資訊"
+    "device_browser": "設備/瀏覽器資訊",
+    "gaming_site": "遊戲場地"
   },
   "message": {
     "success": "成功",
@@ -1964,7 +1965,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "優惠設定功能說明",

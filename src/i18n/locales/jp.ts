@@ -52,7 +52,7 @@ export default {
     "slot": "スロット",
     "casino": "ライブ",
     "casino_premium": "カジノプレミアム",
-    "ecasino": "ライブ",
+    "ecasino": "スロット",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",
@@ -1143,7 +1143,8 @@ export default {
     "access_point": "アクセスポイント",
     "login_time": "ログイン時間",
     "location": "位置",
-    "device_browser": "デバイス/ブラウザ情報"
+    "device_browser": "デバイス/ブラウザ情報",
+    "gaming_site": "ゲームグラウンド"
   },
   "message": {
     "success": "成功",
@@ -1964,7 +1965,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "プロモーション設定ガイド",

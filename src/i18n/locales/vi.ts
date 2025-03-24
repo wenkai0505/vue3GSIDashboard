@@ -1143,7 +1143,8 @@ export default {
     "access_point": "Điểm truy cập",
     "login_time": "Thời gian đăng nhập",
     "location": "Vị trí",
-    "device_browser": "Thông tin thiết bị/trình duyệt"
+    "device_browser": "Thông tin thiết bị/trình duyệt",
+    "gaming_site": "Sân chơi"
   },
   "message": {
     "success": "Thành công",
@@ -1964,7 +1965,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "Tất cả"
   },
   "promotion": {
     "promotion_guide": "Hướng dẫn cài đặt khuyến mãi",

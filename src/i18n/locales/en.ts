@@ -1143,7 +1143,8 @@ export default {
     "access_point": "Access Point",
     "login_time": "Login Time",
     "location": "Location",
-    "device_browser": "Device/Browser Info"
+    "device_browser": "Device/Browser Info",
+    "gaming_site": "Gaming Site"
   },
   "message": {
     "success": "Success",
@@ -1964,7 +1965,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "All"
   },
   "promotion": {
     "promotion_guide": "Promotion Setting Guide",

@@ -63,8 +63,8 @@
     dropdownData.list = queryStore.gameTypeList.map((e) => {
       let label = GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
 
-      if (agent_code === "dobt" || agent_code === "anip") {
-        if (e.value === GAME_TYPE.Enums.LIVECASINO) {
+      if (agent_code === "anip") {
+        if (e.value === GAME_TYPE.Enums.SLOT) {
           label = "common.ecasino"
         } else if (e.value === GAME_TYPE.Enums.SPORTBOOK) {
           label = "common.sports_betting"

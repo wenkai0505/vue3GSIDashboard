@@ -121,11 +121,21 @@ export function useCms() {
   )
 
   //遊戲類別
+  const agent_code = siteStore.agent_code.toLocaleLowerCase()
   const gameTypeList = computed(() =>
     queryStore.gameTypeList.map((item) => {
+      let label = t(GAME_TYPE.I18nKeys[item.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+
+      if (agent_code === "anip") {
+        if (item.value === GAME_TYPE.Enums.SLOT) {
+          label = t("common.ecasino")
+        } else if (item.value === GAME_TYPE.Enums.SPORTBOOK) {
+          label = t("common.sports_betting")
+        }
+      }
       return {
         ...item,
-        label: t(GAME_TYPE.I18nKeys[item.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+        label
       }
     })
   )

@@ -52,7 +52,7 @@ export default {
     "slot": "老虎机",
     "casino": "视讯",
     "casino_premium": "尊荣视讯",
-    "ecasino": "视讯",
+    "ecasino": "老虎机",
     "poker": "棋牌",
     "fishing": "捕鱼机",
     "sport": "体育",
@@ -1143,7 +1143,8 @@ export default {
     "access_point": "存取点",
     "login_time": "登录时间",
     "location": "位置",
-    "device_browser": "设备/浏览器信息"
+    "device_browser": "设备/浏览器信息",
+    "gaming_site": "游戏场地"
   },
   "message": {
     "success": "成功",
@@ -1964,7 +1965,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "优惠设定功能说明",
