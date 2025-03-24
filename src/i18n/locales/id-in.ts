@@ -580,8 +580,7 @@ export default {
     "has_locked": "Telah Terkunci",
     "add_gift_money": "Tambah uang hadiah",
     "single_distribution": "Distribusi tunggal",
-    "batch_distribution": "Distribusi batch",
-    "sub_details": "Detail bawahan"
+    "batch_distribution": "Distribusi batch"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -2024,4 +2023,3 @@ export default {
     "custom2": "Fitur promosi kustom hanya menampilkan teks yang relevan di halaman promosi di sisi anggota. Anggota harus secara aktif menghubungi layanan pelanggan atau bertanya kepada afiliasi untuk mengajukan atau menanyakan tentang promosi ini, dan sistem tidak memiliki fungsionalitas untuk penyelesaian atau distribusi otomatis."
   }
 };
-

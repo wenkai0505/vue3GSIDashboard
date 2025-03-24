@@ -580,8 +580,7 @@ export default {
     "has_locked": "ถูกล็อกแล้ว",
     "add_gift_money": "เพิ่มเงินของขวัญ",
     "single_distribution": "การแจกจ่ายเดี่ยว",
-    "batch_distribution": "การแจกจ่ายเป็นชุด",
-    "sub_details": "รายละเอียดระดับล่าง"
+    "batch_distribution": "การแจกจ่ายเป็นชุด"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",

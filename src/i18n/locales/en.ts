@@ -580,8 +580,7 @@ export default {
     "has_locked": "Has Been Locked",
     "add_gift_money": "Add gift money",
     "single_distribution": "Single distribution",
-    "batch_distribution": "Batch distribution",
-    "sub_details": "Sub-details"
+    "batch_distribution": "Batch distribution"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",

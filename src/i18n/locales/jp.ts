@@ -580,8 +580,7 @@ export default {
     "has_locked": "ロックされています",
     "add_gift_money": "ギフトマネーを追加",
     "single_distribution": "単一配信",
-    "batch_distribution": "バッチ配信",
-    "sub_details": "下位明細"
+    "batch_distribution": "バッチ配信"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
