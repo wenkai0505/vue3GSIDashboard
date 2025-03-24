@@ -283,7 +283,7 @@ export const routes: RouteRecordRaw[] = [
                     path: "SessionLog",
                     name: "EditSessionLog",
                     component: () => import("pages/MemberManagement/MemberList/Edit/SessionLog.vue"),
-                    meta: { menuShow: ["agent"], i18nKey: "menu.session_log" }
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.session_log" }
                   }
                 ]
               }
