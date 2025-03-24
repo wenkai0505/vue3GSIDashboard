@@ -86,6 +86,7 @@ export type GetSettings = {
   age_confirmation: number
   withdraw_kyc_verify: number
   is_bulk_data: number
+  agent_code: string
 }
 
 export type GetLanSettings = {

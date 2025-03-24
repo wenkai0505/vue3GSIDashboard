@@ -52,7 +52,7 @@ export default {
     "slot": "老虎機",
     "casino": "視訊",
     "casino_premium": "尊榮視訊",
-    "ecasino": "老虎机",
+    "ecasino": "老虎機",
     "poker": "棋牌",
     "fishing": "捕魚機",
     "sport": "體育",
