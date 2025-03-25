@@ -52,9 +52,11 @@ export default {
     "slot": "スロット",
     "casino": "ライブ",
     "casino_premium": "カジノプレミアム",
+    "ecasino": "スロット",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",
+    "sports_betting": "スポーツ",
     "esport": "eスポーツ",
     "sport_book": "スポーツ",
     "cock_fight": "チキンファイト",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "エージェント協業戦略",
     "collaboration_setting": "合作プログラム設定",
     "collaboration_review": "合作プログラム審査",
-    "collaboration_detail": "合作プログラム明細"
+    "collaboration_detail": "合作プログラム明細",
+    "session_log": "プレイヤージャーナル"
   },
   "btn": {
     "query": "フィルター",
@@ -1136,7 +1139,13 @@ export default {
     "kyc_status": "KYCステータス",
     "distribution_amount": "配布金額",
     "currency_distribution": "通貨配布",
-    "claim_amount": "受取金額"
+    "claim_amount": "受取金額",
+    "access_point": "アクセスポイント",
+    "login_time": "ログイン時間",
+    "location": "位置",
+    "device_browser": "デバイス/ブラウザ情報",
+    "gaming_site": "ゲームグラウンド",
+    "login_status": "ログイン状態"
   },
   "message": {
     "success": "成功",
@@ -1402,7 +1411,8 @@ export default {
     "date_error_expiration": "期限時間は配信時間より早くすることはできません",
     "please_select_channel": "チャネルを選択してください",
     "please_select_bank": "銀行を選択してください",
-    "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。"
+    "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
+    "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1957,7 +1967,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "プロモーション設定ガイド",

@@ -52,9 +52,11 @@ export default {
     "slot": "老虎机",
     "casino": "视讯",
     "casino_premium": "尊荣视讯",
+    "ecasino": "老虎机",
     "poker": "棋牌",
     "fishing": "捕鱼机",
     "sport": "体育",
+    "sports_betting": "体育",
     "esport": "电竞",
     "sport_book": "体育",
     "cock_fight": "斗鸡",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "合营代理",
     "collaboration_setting": "合营计划设置",
     "collaboration_review": "合营计划审核",
-    "collaboration_detail": "合营计划明细"
+    "collaboration_detail": "合营计划明细",
+    "session_log": "玩家日志"
   },
   "btn": {
     "query": "筛选",
@@ -1136,7 +1139,13 @@ export default {
     "kyc_status": "KYC状态",
     "distribution_amount": "派发金额",
     "currency_distribution": "派发币别",
-    "claim_amount": "领取金额"
+    "claim_amount": "领取金额",
+    "access_point": "存取点",
+    "login_time": "登录时间",
+    "location": "位置",
+    "device_browser": "设备/浏览器信息",
+    "gaming_site": "游戏场地",
+    "login_status": "登录状态"
   },
   "message": {
     "success": "成功",
@@ -1402,7 +1411,8 @@ export default {
     "date_error_expiration": "逾期时间不可早于派发时间",
     "please_select_channel": "请选择渠道",
     "please_select_bank": "请选择银行",
-    "the_audit_greater_than_0": "稽核倍数金额需大于0"
+    "the_audit_greater_than_0": "稽核倍数金额需大于0",
+    "member_marked_tag": "此会员目前已标记阻挡派发标签"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1957,7 +1967,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "优惠设定功能说明",

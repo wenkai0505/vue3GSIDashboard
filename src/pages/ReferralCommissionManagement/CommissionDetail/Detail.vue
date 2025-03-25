@@ -302,6 +302,12 @@
         closebatchLoading()
         closebatch()
       } else if (response?.code === 309010) {
+        $q.notify({
+          type: "positive",
+          message: t("error_msg.member_marked_tag"),
+          position: "top",
+          timeout: 300
+        })
         onSubmit(catchQueryForm)
         closebatchLoading()
         closebatch()

@@ -52,9 +52,11 @@ export default {
     "slot": "老虎機",
     "casino": "視訊",
     "casino_premium": "尊榮視訊",
+    "ecasino": "老虎機",
     "poker": "棋牌",
     "fishing": "捕魚機",
     "sport": "體育",
+    "sports_betting": "體育",
     "esport": "電競",
     "sport_book": "體育",
     "cock_fight": "鬥雞",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "合營代理",
     "collaboration_setting": "合營計畫設定",
     "collaboration_review": "合營計畫審核",
-    "collaboration_detail": "合營計畫明細"
+    "collaboration_detail": "合營計畫明細",
+    "session_log": "玩家日誌"
   },
   "btn": {
     "query": "篩選",
@@ -1136,7 +1139,13 @@ export default {
     "kyc_status": "KYC狀態",
     "distribution_amount": "派發金額",
     "currency_distribution": "派發幣別",
-    "claim_amount": "領取金額"
+    "claim_amount": "領取金額",
+    "access_point": "存取點",
+    "login_time": "登入時間",
+    "location": "位置",
+    "device_browser": "設備/瀏覽器資訊",
+    "gaming_site": "遊戲場地",
+    "login_status": "登入狀態"
   },
   "message": {
     "success": "成功",
@@ -1402,7 +1411,8 @@ export default {
     "date_error_expiration": "逾期時間不可早於派發時間",
     "please_select_channel": "請選擇渠道",
     "please_select_bank": "請選擇銀行",
-    "the_audit_greater_than_0": "稽核倍數金額需大於0"
+    "the_audit_greater_than_0": "稽核倍數金額需大於0",
+    "member_marked_tag": "此會員目前有標記阻擋派發標籤"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1957,7 +1967,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "優惠設定功能說明",

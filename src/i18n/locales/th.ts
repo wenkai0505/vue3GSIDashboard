@@ -52,9 +52,11 @@ export default {
     "slot": "slot",
     "casino": "คาสิโน",
     "casino_premium": "คาสิโนพรีเมียม",
+    "ecasino": "slot",
     "poker": "โป้กเก้อร์",
     "fishing": "ตกปลา",
     "sport": "กีฬา",
+    "sports_betting": "กีฬา",
     "esport": "อีสปอร์ท",
     "sport_book": "Sportbook",
     "cock_fight": "ชนไก่",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "กลยุทธ์ความร่วมมือของตัวแทน",
     "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
     "collaboration_review": "การตรวจสอบแผนพันธมิตร",
-    "collaboration_detail": "รายละเอียดแผนพันธมิตร"
+    "collaboration_detail": "รายละเอียดแผนพันธมิตร",
+    "session_log": "บันทึกผู้เล่น"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1136,7 +1139,13 @@ export default {
     "kyc_status": "สถานะ KYC",
     "distribution_amount": "จำนวนการจำหน่าย",
     "currency_distribution": "การแจกจ่ายสกุลเงิน",
-    "claim_amount": "รับจำนวนเงิน"
+    "claim_amount": "รับจำนวนเงิน",
+    "access_point": "จุดเข้าใช้งาน",
+    "login_time": "เวลาล็อกอิน",
+    "location": "ตำแหน่ง",
+    "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
+    "gaming_site": "พื้นเกม",
+    "login_status": "สถานะการเข้าสู่ระบบ"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1402,7 +1411,8 @@ export default {
     "date_error_expiration": "เวลาหมดอายุไม่สามารถก่อนเวลาส่งได้",
     "please_select_channel": "กรุณาเลือกช่องทาง",
     "please_select_bank": "กรุณาเลือกธนาคาร",
-    "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0"
+    "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
+    "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1957,7 +1967,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "ทั้งหมด"
   },
   "promotion": {
     "promotion_guide": "คำแนะนำการตั้งค่าการส่งเสริมการขาย",

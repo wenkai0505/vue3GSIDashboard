@@ -52,9 +52,11 @@ export default {
     "slot": "slots",
     "casino": "casino",
     "casino_premium": "Casino Premium",
+    "ecasino": "eCasino",
     "poker": "poker",
     "fishing": "máy bắn cá",
     "sport": "Thể thao",
+    "sports_betting": "Thể thao",
     "esport": "Thể thao điện tử",
     "sport_book": "thể thao",
     "cock_fight": "chọi gà",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "Chiến lược hợp tác đại lý",
     "collaboration_setting": "Thiết lập chương trình liên kết",
     "collaboration_review": "Xét duyệt chương trình liên kết",
-    "collaboration_detail": "Chi tiết chương trình liên kết"
+    "collaboration_detail": "Chi tiết chương trình liên kết",
+    "session_log": "Nhật ký người chơi"
   },
   "btn": {
     "query": "thông số",
@@ -1136,7 +1139,13 @@ export default {
     "kyc_status": "Trạng thái KYC",
     "distribution_amount": "Số tiền phân phối",
     "currency_distribution": "Phân phối tiền tệ",
-    "claim_amount": "Nhận số tiền"
+    "claim_amount": "Nhận số tiền",
+    "access_point": "Điểm truy cập",
+    "login_time": "Thời gian đăng nhập",
+    "location": "Vị trí",
+    "device_browser": "Thông tin thiết bị/trình duyệt",
+    "gaming_site": "Sân chơi",
+    "login_status": "Trạng thái đăng nhập"
   },
   "message": {
     "success": "Thành công",
@@ -1402,7 +1411,8 @@ export default {
     "date_error_expiration": "Thời gian hết hạn không được sớm hơn thời gian phát.",
     "please_select_channel": "Vui lòng chọn kênh",
     "please_select_bank": "Vui lòng chọn ngân hàng",
-    "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0."
+    "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
+    "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1957,7 +1967,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "Tất cả"
   },
   "promotion": {
     "promotion_guide": "Hướng dẫn cài đặt khuyến mãi",

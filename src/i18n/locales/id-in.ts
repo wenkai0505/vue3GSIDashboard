@@ -52,9 +52,11 @@ export default {
     "slot": "Mesin Slot",
     "casino": "Kasino",
     "casino_premium": "Kasino Premium",
+    "ecasino": "Mesin Slot",
     "poker": "Poker",
     "fishing": "Memancing",
     "sport": "Olahraga",
+    "sports_betting": "Olahraga",
     "esport": "Esports",
     "sport_book": "Buku Olahraga",
     "cock_fight": "Pertarungan Ayam",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "Strategi Kolaborasi Agen",
     "collaboration_setting": "Pengaturan Program Afiliasi",
     "collaboration_review": "Ulasan Program Afiliasi",
-    "collaboration_detail": "Rincian Program Afiliasi"
+    "collaboration_detail": "Rincian Program Afiliasi",
+    "session_log": "Jurnal Pemain"
   },
   "btn": {
     "query": "parameter",
@@ -1136,7 +1139,13 @@ export default {
     "kyc_status": "Status KYC",
     "distribution_amount": "Bonus",
     "currency_distribution": "Distribusi Mata Uang",
-    "claim_amount": "Jumlah Klaim"
+    "claim_amount": "Jumlah Klaim",
+    "access_point": "Titik Akses",
+    "login_time": "Waktu Masuk",
+    "location": "Lokasi",
+    "device_browser": "Informasi Perangkat/Browser",
+    "gaming_site": "Situs Permainan",
+    "login_status": "Status Login"
   },
   "message": {
     "success": "Sukses",
@@ -1402,7 +1411,8 @@ export default {
     "date_error_expiration": "Waktu kedaluwarsa tidak boleh lebih awal dari waktu distribusi.",
     "please_select_channel": "Silakan pilih saluran",
     "please_select_bank": "Silakan pilih bank",
-    "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0."
+    "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
+    "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi."
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1957,7 +1967,8 @@ export default {
     "+886": "886",
     "+81": "81",
     "+63": "63",
-    "+66": "66"
+    "+66": "66",
+    "all": "Semua"
   },
   "promotion": {
     "promotion_guide": "Panduan Pengaturan Promosi",
@@ -2024,4 +2035,3 @@ export default {
     "custom2": "Fitur promosi kustom hanya menampilkan teks yang relevan di halaman promosi di sisi anggota. Anggota harus secara aktif menghubungi layanan pelanggan atau bertanya kepada afiliasi untuk mengajukan atau menanyakan tentang promosi ini, dan sistem tidak memiliki fungsionalitas untuk penyelesaian atau distribusi otomatis."
   }
 };
-

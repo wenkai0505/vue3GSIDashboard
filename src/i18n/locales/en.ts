@@ -52,9 +52,11 @@ export default {
     "slot": "Slots",
     "casino": "Casino",
     "casino_premium": "Casino Premium",
+    "ecasino": "eCasino",
     "poker": "Poker",
     "fishing": "Fishing",
     "sport": "Sport",
+    "sports_betting": "Sports Betting",
     "esport": "Esports",
     "sport_book": "Sportbook",
     "cock_fight": "Cock Fight",
@@ -509,7 +511,8 @@ export default {
     "collaboration_management": "Agent Collaboration Strategy",
     "collaboration_setting": "Affiliate Program Setup",
     "collaboration_review": "Affiliate Program Review",
-    "collaboration_detail": "Affiliate Program Details"
+    "collaboration_detail": "Affiliate Program Details",
+    "session_log": "Session Log"
   },
   "btn": {
     "query": "params",
@@ -1136,7 +1139,13 @@ export default {
     "kyc_status": "KYC Status",
     "distribution_amount": "Bonus",
     "currency_distribution": "Currency Distribution",
-    "claim_amount": "Claim Amount"
+    "claim_amount": "Claim Amount",
+    "access_point": "Access Point",
+    "login_time": "Login Time",
+    "location": "Location",
+    "device_browser": "Device/Browser Info",
+    "gaming_site": "Gaming Site",
+    "login_status": "Login Status"
   },
   "message": {
     "success": "Success",
@@ -1402,7 +1411,8 @@ export default {
     "date_error_expiration": "The expiration time cannot be earlier than the dispatch time",
     "please_select_channel": "Please select a channel",
     "please_select_bank": "Please select a bank",
-    "the_audit_greater_than_0": "The audit multiple amount must be greater than 0."
+    "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
+    "member_marked_tag": "This member is currently marked to block distribution tags"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1957,7 +1967,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "All"
   },
   "promotion": {
     "promotion_guide": "Promotion Setting Guide",
