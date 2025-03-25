@@ -301,6 +301,10 @@
         onSubmit(catchQueryForm)
         closebatchLoading()
         closebatch()
+      } else if (response?.code === 309010) {
+        onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
       } else {
         $q.notify({
           type: "negative",
