@@ -49,7 +49,10 @@
 
               <!-- 阻擋派發標籤 -->
               <q-td key="block_label_count" :props="props">
-                {{ props.row.block_label_count }}
+                <span v-if="props.row.block_label_count > 0">
+                  {{ $t("first_deposit_type.yes") }}
+                </span>
+                <span v-else> {{ $t("first_deposit_type.no") }}</span>
               </q-td>
 
               <q-td key="dispatch_at" :props="props">
@@ -132,7 +135,7 @@
     GetCommissionDetailDetail
   } from "@/api/request.type"
   import type { GetCommissionDetailList } from "@/api/response.type"
-  import { REWARD_STATUS, SEND_TYPE } from "@/utils/constants"
+  import { REWARD_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -296,6 +299,18 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
+      } else if (response?.code === 309010) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.member_marked_tag"),
+          position: "top",
+          timeout: 2000
+        })
+        onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
       } else {
         $q.notify({
           type: "negative",
@@ -303,6 +318,7 @@
           position: "top",
           timeout: 300
         })
+        closebatchLoading()
       }
     } catch {
       $q.notify({
@@ -332,6 +348,8 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
       } else {
         $q.notify({
           type: "negative",
@@ -339,6 +357,7 @@
           position: "top",
           timeout: 300
         })
+        closebatchLoading()
       }
     } catch {
       $q.notify({

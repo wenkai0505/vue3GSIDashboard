@@ -1144,7 +1144,8 @@ export default {
     "login_time": "",
     "location": "",
     "device_browser": "",
-    "gaming_site": ""
+    "gaming_site": "",
+    "login_status": ""
   },
   "message": {
     "success": "",
@@ -1410,7 +1411,8 @@ export default {
     "date_error_expiration": "",
     "please_select_channel": "",
     "please_select_bank": "",
-    "the_audit_greater_than_0": ""
+    "the_audit_greater_than_0": "",
+    "member_marked_tag": ""
   },
   "page_log_type": {
     "general_agent_management": "",
