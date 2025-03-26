@@ -1411,7 +1411,8 @@ export default {
     "date_error_expiration": "Thời gian hết hạn không được sớm hơn thời gian phát.",
     "please_select_channel": "Vui lòng chọn kênh",
     "please_select_bank": "Vui lòng chọn ngân hàng",
-    "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0."
+    "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
+    "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

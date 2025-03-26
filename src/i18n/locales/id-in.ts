@@ -1411,7 +1411,8 @@ export default {
     "date_error_expiration": "Waktu kedaluwarsa tidak boleh lebih awal dari waktu distribusi.",
     "please_select_channel": "Silakan pilih saluran",
     "please_select_bank": "Silakan pilih bank",
-    "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0."
+    "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
+    "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi."
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",

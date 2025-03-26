@@ -1411,7 +1411,8 @@ export default {
     "date_error_expiration": "เวลาหมดอายุไม่สามารถก่อนเวลาส่งได้",
     "please_select_channel": "กรุณาเลือกช่องทาง",
     "please_select_bank": "กรุณาเลือกธนาคาร",
-    "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0"
+    "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
+    "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

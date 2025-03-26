@@ -1411,7 +1411,8 @@ export default {
     "date_error_expiration": "逾期時間不可早於派發時間",
     "please_select_channel": "請選擇渠道",
     "please_select_bank": "請選擇銀行",
-    "the_audit_greater_than_0": "稽核倍數金額需大於0"
+    "the_audit_greater_than_0": "稽核倍數金額需大於0",
+    "member_marked_tag": "此會員目前有標記阻擋派發標籤"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

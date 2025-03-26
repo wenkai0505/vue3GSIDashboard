@@ -1411,7 +1411,8 @@ export default {
     "date_error_expiration": "期限時間は配信時間より早くすることはできません",
     "please_select_channel": "チャネルを選択してください",
     "please_select_bank": "銀行を選択してください",
-    "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。"
+    "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
+    "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
