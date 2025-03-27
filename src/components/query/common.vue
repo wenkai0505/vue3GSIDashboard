@@ -646,6 +646,9 @@
     if (props.configs.useMultiBetReportDateType && !queryForm.multiDateType) {
       queryForm.multiDateType = []
     }
+    if (props.configs.useGamingSiteAll) {
+      queryForm.gaming_site = -1
+    }
 
     if (
       props.configs.useDatePicker ||
