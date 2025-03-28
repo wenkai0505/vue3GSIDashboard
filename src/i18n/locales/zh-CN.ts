@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "确认批次派发吗?",
     "confirm_batch_reject_distribution": "确认批次拒绝派发吗?",
     "confirm_distribution_of_all": "确认全部派发吗?",
-    "distributed_cannot_cancel": "＊派发后无法取消",
+    "distributed_cannot_cancel": "派发后无法取消，请问是否仍要派发？",
     "suto_to_reject_event": "请问确认拒绝派发此活动奖励？",
     "sure_to_delete_commission": "确认删除此返水设置吗？",
     "edit_commission_group": "编辑返水群组",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "礼金派发",
     "level_num": "第{num}层",
     "rebate_level_configuration": "返水层级配置",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "欢迎来到后台系统",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -512,7 +515,8 @@ export default {
     "collaboration_setting": "合营计划设置",
     "collaboration_review": "合营计划审核",
     "collaboration_detail": "合营计划明细",
-    "session_log": "玩家日志"
+    "session_log": "玩家日志",
+    "dashboard": "仪表板"
   },
   "btn": {
     "query": "筛选",

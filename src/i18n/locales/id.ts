@@ -342,6 +342,7 @@ export default {
     "rebate_level_configuration": "Konfigurasi Tingkat Cashback",
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "Selamat datang di sistem backend",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -514,7 +515,8 @@ export default {
     "collaboration_setting": "Pengaturan Program Afiliasi",
     "collaboration_review": "Ulasan Program Afiliasi",
     "collaboration_detail": "Rincian Program Afiliasi",
-    "session_log": "Jurnal Pemain"
+    "session_log": "Jurnal Pemain",
+    "dashboard": "Dasbor"
   },
   "btn": {
     "query": "parameter",

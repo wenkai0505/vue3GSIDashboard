@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "確認批次派發嗎?",
     "confirm_batch_reject_distribution": "確認批次拒絕派發嗎? ",
     "confirm_distribution_of_all": "確認全部派發嗎?",
-    "distributed_cannot_cancel": "＊派發後無法取消",
+    "distributed_cannot_cancel": "派發後無法取消，請問是否仍要派發？",
     "suto_to_reject_event": "請問確認拒絕派發此活動獎勵？",
     "sure_to_delete_commission": "確認刪除此返水設定嗎？",
     "edit_commission_group": "編輯返水群組",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "禮金派發",
     "level_num": "第{num}層",
     "rebate_level_configuration": "返水層級配置",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "歡迎來到後台系統",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -512,7 +515,8 @@ export default {
     "collaboration_setting": "合營計畫設定",
     "collaboration_review": "合營計畫審核",
     "collaboration_detail": "合營計畫明細",
-    "session_log": "玩家日誌"
+    "session_log": "玩家日誌",
+    "dashboard": "儀表板"
   },
   "btn": {
     "query": "篩選",

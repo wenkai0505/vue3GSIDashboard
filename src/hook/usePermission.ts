@@ -8,8 +8,8 @@ export function usePermission() {
   const route = useRoute()
   const permissionStore = usePermissionStore()
   const pId = route.meta.permission as number[]
-  const pType = [PERMISSION_TYPE.Enums.Edit, PERMISSION_TYPE.Enums.Export]
-  const permission = ref<{ edit?: boolean; export?: boolean }>({})
+  const pType = [PERMISSION_TYPE.Enums.Edit, PERMISSION_TYPE.Enums.Export, PERMISSION_TYPE.Enums.View]
+  const permission = ref<{ edit?: boolean; export?: boolean; view?: boolean }>({})
   const { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
   const result: { [key: string]: boolean } = {}
@@ -33,14 +33,13 @@ export function usePermission() {
       }
     }
   }
-
   //permission.value = { edit: true, export: true }
   //暫時關閉
   permission.value = result
 
   //總控暫時關閉功能
   if (appMode === ENV_MODE_ENUM.ADMIN) {
-    permission.value = { edit: true, export: true }
+    permission.value = { edit: true, export: true, view: true }
   }
 
   //console.log(result)

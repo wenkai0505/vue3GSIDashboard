@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "ยืนยันการแจกจ่ายเป็นชุด?",
     "confirm_batch_reject_distribution": "ยืนยันการปฏิเสธการแจกจ่ายเป็นชุด?",
     "confirm_distribution_of_all": "ยืนยันการแจกจ่ายทั้งหมด?",
-    "distributed_cannot_cancel": "＊ไม่สามารถยกเลิกได้หลังการจำหน่าย",
+    "distributed_cannot_cancel": "แจกจ่ายแล้วจะไม่สามารถยกเลิกได้ คุณยังต้องการแจกจ่ายหรือไม่？",
     "suto_to_reject_event": "โปรดยืนยันว่าคุณปฏิเสธที่จะแจกจ่ายรางวัลสำหรับกิจกรรมนี้หรือไม่?",
     "sure_to_delete_commission": "กรุณายืนยันการลบการตั้งค่าการคืนเงินนี้หรือไม่?",
     "edit_commission_group": "แก้ไขกลุ่มการคืนเงิน",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "การแจกจ่ายเงินของขวัญ",
     "level_num": "ชั้นที่ {num}",
     "rebate_level_configuration": "การตั้งค่าระดับเงินคืน",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "ยินดีต้อนรับเข้าสู่ระบบแบ็กเอนด์",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -512,7 +515,8 @@ export default {
     "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
     "collaboration_review": "การตรวจสอบแผนพันธมิตร",
     "collaboration_detail": "รายละเอียดแผนพันธมิตร",
-    "session_log": "บันทึกผู้เล่น"
+    "session_log": "บันทึกผู้เล่น",
+    "dashboard": "แผงควบคุม"
   },
   "btn": {
     "query": "พารามิเตอร์",
