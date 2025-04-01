@@ -19,7 +19,13 @@
               <q-td key="settled_at" :props="props">
                 {{ genTimeFormat(props.row.settled_at, "yyyy-MM-dd") }}
               </q-td>
-
+              <q-td key="calculate_type" :props="props">
+                {{
+                  props.row.calculate_type === CALCULATE_TYPE.Enums.ValidBet
+                    ? $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet])
+                    : $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose])
+                }}
+              </q-td>
               <!-- 派發人數 -->
               <q-td key="dispatch_count" :props="props">
                 {{ moneyFormat(props.row.dispatch_count) }}
@@ -67,7 +73,7 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { SEND_TYPE, REFERRAL_COMMISSION_STATUS, LANGUAGE_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, REFERRAL_COMMISSION_STATUS, CALCULATE_TYPE } from "@/utils/constants"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -82,6 +88,7 @@
     usePagination: true,
     useCurrency: true,
     useRewardType: true,
+    useCalculateType: true,
     useDatePicker: true
   })
   let { search, tableData, totalSize } = useSearch(getReferralCommissionDetailList)
@@ -111,7 +118,13 @@
       sortable: false,
       align: "center"
     },
-
+    {
+      name: "calculate_type",
+      label: t("table_header.calculate_mode"),
+      field: "calculate_type",
+      sortable: false,
+      align: "center"
+    },
     {
       name: "dispatch_count",
       label: t("table_header.reward_count"),

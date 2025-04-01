@@ -285,6 +285,9 @@ export type IQueryConfig = {
   /*啟用合營網域名稱 */
   useCollaborationDomain?: boolean
 
+  /*啟用佣金計算模式 */
+  useCalculateType?: boolean
+
   [key: string]: boolean | string | string[] | undefined | number | Array<(val: string) => string | boolean>
 }
 

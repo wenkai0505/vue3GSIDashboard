@@ -158,6 +158,7 @@ export const getReferralCommissionDetailList = async (params: Request.GetCommiss
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     dispatch_type: params.rewardType,
+    calculate_type: params.calculate_type,
     offset: params.offset,
     size: params.size
   }

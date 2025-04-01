@@ -1530,6 +1530,7 @@ export type GetReferralCommissionSettingList = BaseRequest & {
   label_ids: number[]
   rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
   level: number
+  calculate_type: number
 }
 
 export type TypeNewBannerForm = {

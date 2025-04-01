@@ -448,7 +448,8 @@
     "selfExclusionStatus",
     "activeStatus",
     "gamingSite",
-    "gamingSiteAll"
+    "gamingSiteAll",
+    "calculateType"
   ]
 
   // 映射配置和相應的name值
@@ -537,7 +538,8 @@
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
     useGamingSite: "gaming_site",
-    useGamingSiteAll: "gaming_site"
+    useGamingSiteAll: "gaming_site",
+    useCalculateType: "calculate_type"
   }
 
   const resetFields = Object.keys(configToNameMap)
