@@ -342,6 +342,7 @@ export default {
     "rebate_level_configuration": "Konfigurasi Tingkat Cashback",
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "Selamat datang di sistem backend",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -514,7 +515,9 @@ export default {
     "collaboration_setting": "Pengaturan Program Afiliasi",
     "collaboration_review": "Ulasan Program Afiliasi",
     "collaboration_detail": "Rincian Program Afiliasi",
-    "session_log": "Jurnal Pemain"
+    "session_log": "Jurnal Pemain",
+    "dashboard": "Dasbor",
+    "gcashHome": "Gcash Beranda"
   },
   "btn": {
     "query": "parameter",
@@ -1147,7 +1150,8 @@ export default {
     "location": "Lokasi",
     "device_browser": "Informasi Perangkat/Browser",
     "gaming_site": "Situs Permainan",
-    "login_status": "Status Login"
+    "login_status": "Status Login",
+    "calculate_mode": "Mode Komisi"
   },
   "message": {
     "success": "Sukses",
@@ -1494,6 +1498,7 @@ export default {
     "edit_commission_group": "Edit Grup Komisi",
     "single_settlement_distribution_limit": "Batas distribusi penyelesaian tunggal",
     "distribution_threshold": "Ambang distribusi (Taruhan Valid)",
+    "distribution_threshold_win": "Ambang distribusi (Jumlah Menang/Kalah)",
     "commission_ratio_setting": "Pengaturan rasio komisi",
     "import_settings": "Pengaturan impor",
     "download_sample_file": "Unduh file contoh",

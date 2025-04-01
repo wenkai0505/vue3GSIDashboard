@@ -1140,6 +1140,33 @@ export const routes: RouteRecordRaw[] = [
                 ]
               },
               {
+                path: "GcashHome",
+                name: "CmsGcashHome",
+                component: () => import("pages/WebsiteSettings/Cms/GcashHome/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/GcashHome/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/GcashHome/List.vue"),
+                    name: "GcashHomeList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/GcashHome/AddEdit.vue"),
+                    name: "GcashHomeAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/GcashHome/AddEdit.vue"),
+                    name: "GcashHomeEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
                 path: "NavigationBar",
                 name: "CmsNavigationBar",
                 component: () => import("pages/WebsiteSettings/Cms/NavigationBar/Index.vue"),

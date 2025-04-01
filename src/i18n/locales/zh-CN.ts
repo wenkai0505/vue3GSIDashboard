@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "确认批次派发吗?",
     "confirm_batch_reject_distribution": "确认批次拒绝派发吗?",
     "confirm_distribution_of_all": "确认全部派发吗?",
-    "distributed_cannot_cancel": "＊派发后无法取消",
+    "distributed_cannot_cancel": "派发后无法取消，请问是否仍要派发？",
     "suto_to_reject_event": "请问确认拒绝派发此活动奖励？",
     "sure_to_delete_commission": "确认删除此返水设置吗？",
     "edit_commission_group": "编辑返水群组",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "礼金派发",
     "level_num": "第{num}层",
     "rebate_level_configuration": "返水层级配置",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "欢迎来到后台系统",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -512,7 +515,9 @@ export default {
     "collaboration_setting": "合营计划设置",
     "collaboration_review": "合营计划审核",
     "collaboration_detail": "合营计划明细",
-    "session_log": "玩家日志"
+    "session_log": "玩家日志",
+    "dashboard": "仪表板",
+    "gcashHome": "Gcash首页"
   },
   "btn": {
     "query": "筛选",
@@ -1145,7 +1150,8 @@ export default {
     "location": "位置",
     "device_browser": "设备/浏览器信息",
     "gaming_site": "游戏场地",
-    "login_status": "登录状态"
+    "login_status": "登录状态",
+    "calculate_mode": "佣金计算模式"
   },
   "message": {
     "success": "成功",
@@ -1492,6 +1498,7 @@ export default {
     "edit_commission_group": "编辑返水群组",
     "single_settlement_distribution_limit": "单次结算派发上限",
     "distribution_threshold": "派發门槛（有效投注）",
+    "distribution_threshold_win": "派發门槛（盈亏）",
     "commission_ratio_setting": "返水比例设置",
     "import_settings": "汇入设定",
     "download_sample_file": "下載範例檔案",
