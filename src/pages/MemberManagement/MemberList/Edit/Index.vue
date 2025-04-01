@@ -104,12 +104,19 @@
       ]
     }
 
-    return route.map((e: any) => {
-      return {
-        routerName: e.name,
-        i18nKey: e.meta.i18nKey
-      }
-    })
+    let appMode = envData().VITE_APP_MODE
+    if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
+      appMode = ENV_MODE_ENUM.ANIBET_AGENT
+    }
+
+    return route
+      .filter((e: any) => e.meta.menuShow.includes(appMode))
+      .map((e: any) => {
+        return {
+          routerName: e.name,
+          i18nKey: e.meta.i18nKey
+        }
+      })
   })
 
   const route = useRoute()
