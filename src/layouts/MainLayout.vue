@@ -248,7 +248,7 @@
       const { envInfo } = useEnvInfoStore()
       const queryStore = useQueryStore()
       const siteStore = useSiteStore()
-      const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
+      const { userInfo, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
@@ -294,9 +294,7 @@
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
           let appMode = envData().VITE_APP_MODE
-          if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
-            appMode = ENV_MODE_ENUM.ANIBET_AGENT
-          }
+
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
@@ -368,9 +366,7 @@
         const filteredChildren = parentRoute?.children?.filter((child: any) => {
           if (child.meta?.menuShow) {
             let appMode = envData().VITE_APP_MODE
-            if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
-              appMode = ENV_MODE_ENUM.ANIBET_AGENT
-            }
+
             if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
               appMode = ENV_MODE_ENUM.AMUSEVIP
             }
