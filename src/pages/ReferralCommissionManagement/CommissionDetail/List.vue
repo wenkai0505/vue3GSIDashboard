@@ -20,11 +20,7 @@
                 {{ genTimeFormat(props.row.settled_at, "yyyy-MM-dd") }}
               </q-td>
               <q-td key="calculate_type" :props="props">
-                {{
-                  props.row.calculate_type === CALCULATE_TYPE.Enums.ValidBet
-                    ? $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet])
-                    : $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose])
-                }}
+                {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}
               </q-td>
               <!-- 派發人數 -->
               <q-td key="dispatch_count" :props="props">
