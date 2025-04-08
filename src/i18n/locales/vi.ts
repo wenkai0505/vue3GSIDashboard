@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "Xác nhận phân phối theo lô?",
     "confirm_batch_reject_distribution": "Xác nhận từ chối phân phối theo lô?",
     "confirm_distribution_of_all": "Xác nhận phân phối tất cả?",
-    "distributed_cannot_cancel": "＊Không thể hủy sau khi phân phối",
+    "distributed_cannot_cancel": "Sau khi phân phát sẽ không thể hủy, bạn có chắc chắn muốn phân phát không?",
     "suto_to_reject_event": "Vui lòng xác nhận việc bạn từ chối phân phối phần thưởng cho hoạt động này?",
     "sure_to_delete_commission": "Bạn có xác nhận xóa cài đặt hoàn tiền này không?",
     "edit_commission_group": "Chỉnh sửa nhóm hoàn tiền",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "Phát tiền mừng",
     "level_num": "Tầng {num}",
     "rebate_level_configuration": "Cấu hình cấp độ hoàn trả",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "Chào mừng đến với hệ thống backend",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -512,7 +515,13 @@ export default {
     "collaboration_setting": "Thiết lập chương trình liên kết",
     "collaboration_review": "Xét duyệt chương trình liên kết",
     "collaboration_detail": "Chi tiết chương trình liên kết",
-    "session_log": "Nhật ký người chơi"
+    "session_log": "Nhật ký người chơi",
+    "dashboard": "Bảng điều khiển",
+    "gcashHome": "Gcash Trang chủ",
+    "shareholder_proxy": "Đại lý cổ đông",
+    "commission_rate_setting": "Cài đặt tỷ lệ hoa hồng",
+    "account _settings": "Cài đặt tài khoản",
+    "commission_details": "Chi tiết hoa hồng"
   },
   "btn": {
     "query": "thông số",
@@ -1145,7 +1154,8 @@ export default {
     "location": "Vị trí",
     "device_browser": "Thông tin thiết bị/trình duyệt",
     "gaming_site": "Sân chơi",
-    "login_status": "Trạng thái đăng nhập"
+    "login_status": "Trạng thái đăng nhập",
+    "calculate_mode": "Chế độ hoa hồng"
   },
   "message": {
     "success": "Thành công",
@@ -1492,6 +1502,7 @@ export default {
     "edit_commission_group": "Chỉnh sửa nhóm hoàn tiền",
     "single_settlement_distribution_limit": "Giới hạn phân phối thanh toán đơn",
     "distribution_threshold": "Ngưỡng phân phối (Cược hợp lệ)",
+    "distribution_threshold_win": "Ngưỡng phân phối (Số tiền thắng/thua)",
     "commission_ratio_setting": "Cài đặt tỷ lệ hoàn tiền",
     "import_settings": "Nhập cài đặt",
     "download_sample_file": "Tải tập tin mẫu",
@@ -1572,7 +1583,21 @@ export default {
     "gateway": "kênh rút",
     "sample_download": "Tải xuống mẫu",
     "fixed_bonus": "Thưởng cố định",
-    "percentage_bonus": "Thưởng theo tỷ lệ"
+    "percentage_bonus": "Thưởng theo tỷ lệ",
+    "settlement_switch": "Công tắc kết toán",
+    "agent_details_entry": "Lối vào chi tiết đại lý",
+    "active_member_condition": "Cài đặt tiêu chí thành viên hoạt động",
+    "active_member_condition_tip": "Cần đáp ứng tất cả điều kiện cùng loại tiền tệ mới tính là thành viên hoạt động",
+    "accumulated_deposit": "Tiền gửi tích lũy",
+    "accumulated_valid_bet": "Tổng cược hợp lệ tích lũy",
+    "commission_payout_cap": "Giới hạn chi hoa hồng",
+    "shareholder_commission_setting": "Thiết lập chia hoa hồng cổ đông",
+    "active_commission_setting": "Thiết lập chia hoa hồng hoạt động",
+    "active_level": "Cấp độ hoạt động",
+    "total_active_members": "Tổng số thành viên hoạt động",
+    "maximum_commission_rate": "Tỷ lệ chia hoa hồng tối đa",
+    "starting_commission_shareholder": "Cổ đông cấp 0 bắt đầu chia hoa hồng",
+    "decreases_each_level": "Giảm dần theo từng cấp"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

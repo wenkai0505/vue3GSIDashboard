@@ -162,6 +162,72 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/ShareholdersProxy",
+        redirect: "/ShareholdersProxy/ShareholdersSetting",
+        meta: {
+          breadcrumb: [{ name: "股東代理", i18nKey: "menu.shareholder_proxy", link: "/" }],
+          icon: "money management",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/ShareholdersProxy/ShareholdersSetting",
+            component: () => import("pages/ShareholdersProxy/ShareholdersSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "佔成設定", i18nKey: "menu.commission_rate_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
+            },
+            children: [
+              {
+                path: "",
+                name: "ShareholdersProxyEdit",
+                component: () => import("pages/ShareholdersProxy/ShareholdersSetting/Edit.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/ShareholdersProxy/ShareholdersDetail",
+            component: () => import("pages/ShareholdersProxy/ShareholdersDetail/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_details", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_DETAIL]
+            },
+            children: [
+              {
+                path: "",
+                name: "ReferralCommissionDetailList",
+                component: () => import("pages/ShareholdersProxy/ShareholdersDetail/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "ReferralCommissionDetail",
+                component: () => import("pages/ShareholdersProxy/ShareholdersDetail/Detail.vue"),
+                meta: {
+                  backRouteName: "ReferralCommissionDetail",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "NestedDetail/:event_id/:entry_id",
+                name: "ReferralCommissionNestedDetail",
+                component: () => import("pages/ShareholdersProxy/ShareholdersDetail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "ReferralCommissionDetail",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/MemberManagement",
         redirect: "/MemberManagement/List/",
         name: "MemberManagement",

@@ -1748,3 +1748,23 @@ export type GetCollaborationDomain = BaseRequest & {
   offset: number
   size: number
 }
+
+export type AddShareholderProxyItem = {
+  settlement_switch: boolean
+  agent_details_entry: boolean
+  auto_payout: boolean
+  audit_rate: number
+  info: PromotionInfo[]
+  label_ids: number[]
+  member_levels: number[]
+  settlement_type?: SETTLEMENT_CYCLE.Enums
+  settlement_week?: number
+  levelData: PromotionLevelItem[]
+  accumulated_deposit: CurrencySetting[]
+  accumulated_valid_bet: CurrencySetting[]
+  commission_payout_cap: CurrencySetting[]
+}
+
+export type UpdateShareholderProxyItem = AddShareholderProxyItem & {
+  id?: number
+}

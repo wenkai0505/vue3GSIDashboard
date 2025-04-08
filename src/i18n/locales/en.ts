@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "Confirm batch distribution?",
     "confirm_batch_reject_distribution": "Confirm batch rejection of distribution?",
     "confirm_distribution_of_all": "Confirm distribution of all?",
-    "distributed_cannot_cancel": "＊Cannot be canceled after distribution",
+    "distributed_cannot_cancel": "Once issued, it cannot be canceled. Do you still want to proceed?",
     "suto_to_reject_event": "Please confirm your refusal to distribute rewards for this event?",
     "sure_to_delete_commission": "Do you confirm the deletion of this rebate setting?",
     "edit_commission_group": "Edit Rebate Group",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "Cash Gift Distribution",
     "level_num": "Level {num}",
     "rebate_level_configuration": "Rebate Level Configuration",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "Welcome to the Backend System ",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -512,7 +515,13 @@ export default {
     "collaboration_setting": "Affiliate Program Setup",
     "collaboration_review": "Affiliate Program Review",
     "collaboration_detail": "Affiliate Program Details",
-    "session_log": "Session Log"
+    "session_log": "Session Log",
+    "dashboard": "Dashboard",
+    "gcashHome": "Gcash Home",
+    "shareholder_proxy": "Shareholder Proxy",
+    "commission_rate_setting": "Commission Rate Setting",
+    "account _settings": "Account Settings",
+    "commission_details": "Commission Details"
   },
   "btn": {
     "query": "params",
@@ -1145,7 +1154,8 @@ export default {
     "location": "Location",
     "device_browser": "Device/Browser Info",
     "gaming_site": "Gaming Site",
-    "login_status": "Login Status"
+    "login_status": "Login Status",
+    "calculate_mode": "Commission Mode"
   },
   "message": {
     "success": "Success",
@@ -1492,6 +1502,7 @@ export default {
     "edit_commission_group": "Edit Rebate Group",
     "single_settlement_distribution_limit": "Single settlement distribution limit",
     "distribution_threshold": "Distribution threshold (Valid Bets)",
+    "distribution_threshold_win": "Distribution threshold (Win/Lose amount)",
     "commission_ratio_setting": "Set Rebate Percentage",
     "import_settings": "Import settings",
     "download_sample_file": "Download sample file",
@@ -1572,7 +1583,21 @@ export default {
     "gateway": "Gateway",
     "sample_download": "Sample Download",
     "fixed_bonus": "Fixed Bonus",
-    "percentage_bonus": "Percentage Bonus"
+    "percentage_bonus": "Percentage Bonus",
+    "settlement_switch": "Settlement Switch",
+    "agent_details_entry": "Agent Details Entry",
+    "active_member_condition": "Active Member Condition",
+    "active_member_condition_tip": "Must meet all conditions of same currency to be an active member",
+    "accumulated_deposit": "Accumulated Deposit",
+    "accumulated_valid_bet": "Accumulated Valid Bet",
+    "commission_payout_cap": "Commission Payout Cap",
+    "shareholder_commission_setting": "Shareholder Commission Setting",
+    "active_commission_setting": "Active Commission Setting",
+    "active_level": "Active Level",
+    "total_active_members": "Total Active Members",
+    "maximum_commission_rate": "Maximum Commission Rate",
+    "starting_commission_shareholder": "Starting Commission for Level 0 Shareholder",
+    "decreases_each_level": "Decreases at Each Level"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

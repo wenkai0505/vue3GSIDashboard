@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "ยืนยันการแจกจ่ายเป็นชุด?",
     "confirm_batch_reject_distribution": "ยืนยันการปฏิเสธการแจกจ่ายเป็นชุด?",
     "confirm_distribution_of_all": "ยืนยันการแจกจ่ายทั้งหมด?",
-    "distributed_cannot_cancel": "＊ไม่สามารถยกเลิกได้หลังการจำหน่าย",
+    "distributed_cannot_cancel": "แจกจ่ายแล้วจะไม่สามารถยกเลิกได้ คุณยังต้องการแจกจ่ายหรือไม่？",
     "suto_to_reject_event": "โปรดยืนยันว่าคุณปฏิเสธที่จะแจกจ่ายรางวัลสำหรับกิจกรรมนี้หรือไม่?",
     "sure_to_delete_commission": "กรุณายืนยันการลบการตั้งค่าการคืนเงินนี้หรือไม่?",
     "edit_commission_group": "แก้ไขกลุ่มการคืนเงิน",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "การแจกจ่ายเงินของขวัญ",
     "level_num": "ชั้นที่ {num}",
     "rebate_level_configuration": "การตั้งค่าระดับเงินคืน",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "ยินดีต้อนรับเข้าสู่ระบบแบ็กเอนด์",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -512,7 +515,13 @@ export default {
     "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
     "collaboration_review": "การตรวจสอบแผนพันธมิตร",
     "collaboration_detail": "รายละเอียดแผนพันธมิตร",
-    "session_log": "บันทึกผู้เล่น"
+    "session_log": "บันทึกผู้เล่น",
+    "dashboard": "แผงควบคุม",
+    "gcashHome": "Gcas hบ้าน",
+    "shareholder_proxy": "ตัวแทนผู้ถือหุ้น",
+    "commission_rate_setting": "การตั้งค่าส่วนแบ่ง",
+    "account _settings": "การตั้งค่าบัญชี",
+    "commission_details": "รายละเอียดคอมมิชชั่น"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1145,7 +1154,8 @@ export default {
     "location": "ตำแหน่ง",
     "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
     "gaming_site": "พื้นเกม",
-    "login_status": "สถานะการเข้าสู่ระบบ"
+    "login_status": "สถานะการเข้าสู่ระบบ",
+    "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1492,6 +1502,7 @@ export default {
     "edit_commission_group": "แก้ไขกลุ่มการคืนเงิน",
     "single_settlement_distribution_limit": "ขีดจำกัดการกระจายการชำระเงินครั้งเดียว",
     "distribution_threshold": "เกณฑ์การกระจาย (เดิมพันที่ถูกต้อง)",
+    "distribution_threshold_win": "เกณฑ์การกระจาย (จำนวนเงินชนะ/แพ้)",
     "commission_ratio_setting": "การตั้งค่าสัดส่วนการคืนเงิน",
     "import_settings": "นำเข้าการตั้งค่า",
     "download_sample_file": "ดาวน์โหลดไฟล์ตัวอย่าง",
@@ -1572,7 +1583,21 @@ export default {
     "gateway": "ช่องทาง",
     "sample_download": "ดาวน์โหลดตัวอย่าง",
     "fixed_bonus": "โบนัสคงที่",
-    "percentage_bonus": "โบนัสตามสัดส่วน"
+    "percentage_bonus": "โบนัสตามสัดส่วน",
+    "settlement_switch": "สวิตช์การตัดยอด",
+    "agent_details_entry": "หน้ารายละเอียดตัวแทน",
+    "active_member_condition": "การตั้งค่าข้อกำหนดสมาชิกที่ใช้งาน",
+    "active_member_condition_tip": "ต้องผ่านเงื่อนไขสกุลเงินเดียวกันทั้งหมดถึงจะนับว่าเป็นสมาชิกที่ใช้งานอยู่",
+    "accumulated_deposit": "ยอดฝากสะสม",
+    "accumulated_valid_bet": "ยอดเดิมพันสะสมที่ใช้ได้",
+    "commission_payout_cap": "ขีดจำกัดการจ่ายค่าคอมมิชชั่น",
+    "shareholder_commission_setting": "การตั้งค่าส่วนแบ่งผู้ถือหุ้น",
+    "active_commission_setting": "การตั้งค่าส่วนแบ่งผู้ใช้งาน",
+    "active_level": "ระดับผู้ใช้งาน",
+    "total_active_members": "จำนวนผู้ใช้งานทั้งหมด",
+    "maximum_commission_rate": "อัตราส่วนแบ่งสูงสุด",
+    "starting_commission_shareholder": "ส่วนแบ่งเริ่มต้นของผู้ถือหุ้นระดับ 0",
+    "decreases_each_level": "ลดลงในแต่ละระดับ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

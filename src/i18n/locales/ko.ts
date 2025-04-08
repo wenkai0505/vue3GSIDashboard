@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "",
     "level_num": "",
     "rebate_level_configuration": "",
+    "game_type_ecasino": "",
+    "game_type_sport_betting": "",
+    "welcome_backend_system": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -512,7 +515,13 @@ export default {
     "collaboration_setting": "",
     "collaboration_review": "",
     "collaboration_detail": "",
-    "session_log": ""
+    "session_log": "",
+    "dashboard": "",
+    "gcashHome": "",
+    "shareholder_proxy": "",
+    "commission_rate_setting": "",
+    "account _settings": "",
+    "commission_details": ""
   },
   "btn": {
     "query": "",
@@ -1145,7 +1154,8 @@ export default {
     "location": "",
     "device_browser": "",
     "gaming_site": "",
-    "login_status": ""
+    "login_status": "",
+    "calculate_mode": ""
   },
   "message": {
     "success": "",
@@ -1492,6 +1502,7 @@ export default {
     "edit_commission_group": "",
     "single_settlement_distribution_limit": "",
     "distribution_threshold": "",
+    "distribution_threshold_win": "",
     "commission_ratio_setting": "",
     "import_settings": "",
     "download_sample_file": "",
@@ -1572,7 +1583,21 @@ export default {
     "gateway": "",
     "sample_download": "",
     "fixed_bonus": "",
-    "percentage_bonus": ""
+    "percentage_bonus": "",
+    "settlement_switch": "",
+    "agent_details_entry": "",
+    "active_member_condition": "",
+    "active_member_condition_tip": "",
+    "accumulated_deposit": "",
+    "accumulated_valid_bet": "",
+    "commission_payout_cap": "",
+    "shareholder_commission_setting": "",
+    "active_commission_setting": "",
+    "active_level": "",
+    "total_active_members": "",
+    "maximum_commission_rate": "",
+    "starting_commission_shareholder": "",
+    "decreases_each_level": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
