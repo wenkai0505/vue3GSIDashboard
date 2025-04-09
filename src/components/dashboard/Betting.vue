@@ -148,7 +148,7 @@
   :deep(.q-table) {
     thead tr th {
       position: sticky;
-      z-index: 9999;
+      z-index: 1999;
       background: #652DCC !important;
     }
 
