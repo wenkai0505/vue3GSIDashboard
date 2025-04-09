@@ -1,54 +1,10 @@
 <template>
   <div>
     <!-- 前端資訊tabs -->
-    <q-card-section class="q-pb-xs">
-      <div class="row tab-container">
-        <div class="col-6">
-          <q-tabs v-model="language.current" class="justify-start">
-            <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.label" :label="lang.label" />
-          </q-tabs>
-        </div>
-
-        <div class="q-pl-lg col-6 row items-center q-col-gutter-md">
-          <span>{{ $t("edit_form.apply_to_other_languages") }}</span>
-          <div class="col-4">
-            <q-select
-              v-model="language.apply"
-              :options="language.list"
-              class="edit-input"
-              borderless
-              dense
-              emit-value
-              map-options
-              standout="bg-white text-black"
-            />
-          </div>
-          <div>
-            <q-btn color="primary" size="16px" outline @click="applyToOtherLanguage">{{ $t("btn.apply") }}</q-btn>
-          </div>
-        </div>
-      </div>
-      <q-tab-panels v-model="language.current" animated class="q-mt-md">
-        <q-tab-panel v-for="item in form.info" :name="item.lang" class="q-px-none">
-          <div class="row q-col-gutter-xl">
-            <div class="col-6">
-              <div>{{ $t("edit_form.detailed_description_page") }}</div>
-              <div>
-                <Editor :model-value="item.content" @update:model-value="handelEditor($event, item)" />
-              </div>
-            </div>
-          </div>
-        </q-tab-panel>
-      </q-tab-panels>
-    </q-card-section>
     <q-card-section>
-      <q-separator />
-    </q-card-section>
-    <!-- 活動資訊 -->
-    <q-card-section class="q-pt-s">
-      <div class="row q-col-gutter-md q-mt-md">
+      <div class="row q-col-gutter-md">
         <!-- 結算開關-->
-        <div class="col-2">
+        <div class="col-3">
           <div class="q-pb-xs">{{ $t("edit_form.settlement_switch") }}</div>
           <q-btn-toggle
             v-model="form.settlement_switch"
@@ -64,7 +20,7 @@
           />
         </div>
         <!-- 代理詳情路口-->
-        <div class="col-2">
+        <div class="col-3">
           <div class="q-pb-xs">{{ $t("edit_form.agent_details_entry") }}</div>
           <q-btn-toggle
             v-model="form.agent_details_entry"
@@ -79,8 +35,13 @@
             ]"
           />
         </div>
+      </div>
+    </q-card-section>
+    <!-- 活動資訊 -->
+    <q-card-section class="q-pt-s">
+      <div class="row q-col-gutter-md q-mt-md">
         <!-- 結算週期 -->
-        <div class="col-3">
+        <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
           <div class="q-pt-sm">
             <div class="row items-center col-12">
@@ -116,14 +77,14 @@
           </div>
         </div>
         <!-- 派發方式 -->
-        <div class="col-2">
+        <div class="col-3">
           <div>{{ $t("query_params.distribution_type") }}</div>
           <div class="q-pt-sm">
             <q-option-group v-model="form.auto_payout" :options="autoPayoutOptions" color="primary" inline />
           </div>
         </div>
         <!-- 流水倍數 -->
-        <div class="col-2">
+        <div class="col-3">
           <div>{{ $t("table_header.turnover") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
             <q-btn size="md" square flat @click="subStep">-</q-btn>
@@ -137,6 +98,29 @@
             />
             <q-btn size="md" square flat @click="addStep">+</q-btn>
           </div>
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section class="q-pb-xs">
+      <div class="row q-col-gutter-md">
+        <div class="col-6">
+          <div class="tab-container">
+            <q-tabs v-model="language.current" class="justify-start">
+              <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.label" :label="lang.label" />
+            </q-tabs>
+          </div>
+          <q-tab-panels v-model="language.current" animated class="q-mt-md">
+            <q-tab-panel v-for="item in form.info" :name="item.lang" class="q-px-none">
+              <div class="row q-col-gutter-xl">
+                <div class="col-6">
+                  <div>{{ $t("edit_form.detailed_description_page") }}</div>
+                  <div>
+                    <Editor :model-value="item.content" @update:model-value="handelEditor($event, item)" />
+                  </div>
+                </div>
+              </div>
+            </q-tab-panel>
+          </q-tab-panels>
         </div>
       </div>
     </q-card-section>

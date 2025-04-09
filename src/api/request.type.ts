@@ -1763,6 +1763,8 @@ export type AddShareholderProxyItem = {
   accumulated_deposit: CurrencySetting[]
   accumulated_valid_bet: CurrencySetting[]
   commission_payout_cap: CurrencySetting[]
+  starting_commission_shareholder: number
+  decreases_each_level: number
 }
 
 export type UpdateShareholderProxyItem = AddShareholderProxyItem & {
