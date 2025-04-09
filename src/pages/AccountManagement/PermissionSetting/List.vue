@@ -27,6 +27,10 @@
                 {{ props.row.name }}
               </q-td>
 
+              <!--備註-->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
               <!--權限內容-->
               <q-td key="perm_count" :props="props">
                 <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
@@ -56,10 +60,6 @@
                 <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
                   {{ $t("btn.copy") }}
                 </q-btn>
-              </q-td>
-              <!--備註-->
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
               </q-td>
             </q-tr>
           </template>
@@ -191,6 +191,13 @@
         align: "center"
       },
       {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "perm_count",
         label: t("table_header.permission_content"),
         field: "perm_count",
@@ -208,13 +215,6 @@
         name: "actions",
         label: t("table_header.function"),
         field: "actions",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "remark",
-        label: t("table_header.remark"),
-        field: "remark",
         sortable: false,
         align: "center"
       }
