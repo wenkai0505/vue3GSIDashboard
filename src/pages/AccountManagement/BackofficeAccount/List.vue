@@ -201,10 +201,11 @@
     allowSameSubmit: true,
     usePagination: true,
     useAccount: true,
+    useName: true,
+
+    usePermissionLevel: true,
     useEnableStatus: true,
     useFrozenStatus: true,
-    usePermissionLevel: true,
-    useName: true,
     usePhone: true,
     useEmail: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"

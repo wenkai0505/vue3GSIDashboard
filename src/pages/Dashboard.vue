@@ -181,6 +181,9 @@
   import * as Response from "@/api/response.type"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { useUserInfo } from "@/hook/useUserInfo"
+  import { useLanguageStore } from "src/stores/languageStore"
+
+  const languageStore = useLanguageStore()
 
   const { moneyFormat, roundDown } = useCommon()
   const timezoneStore = useTimeZoneStore()
@@ -196,7 +199,6 @@
     if (isAnibetAgent.value && i18nKey === ChartColumn.Winloss) {
       return t("table_header.ggr")
     }
-
     return t(`chart_header.${i18nKey}`)
   }
 
@@ -540,6 +542,15 @@
       router.push(location).then(async () => {
         search()
       })
+    }
+  )
+  watch(
+    () => languageStore.currentLanguage,
+    async () => {
+      window.location.reload()
+    },
+    {
+      deep: true
     }
   )
 
