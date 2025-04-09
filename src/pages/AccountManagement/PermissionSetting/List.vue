@@ -28,12 +28,12 @@
               </q-td>
 
               <!--備註-->
-              <q-td key="remark" :props="props">
+              <q-td class="remark" key="remark" :props="props">
                 {{ props.row.remark }}
               </q-td>
               <!--權限內容-->
               <q-td key="perm_count" :props="props">
-                <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
+                <q-btn class="q-mr-xs btn-purple count-btn" outline @click="openPermissionDialog(props.row)">{{
                   props.row.perm_count
                 }}</q-btn>
               </q-td>
@@ -462,5 +462,13 @@
   }
   .btn_red {
     color: #ff4343;
+  }
+
+  .remark {
+    min-width: 300px;
+  }
+
+  .count-btn {
+    width: 55px;
   }
 </style>
