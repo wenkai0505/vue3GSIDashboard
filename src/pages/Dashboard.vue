@@ -547,7 +547,30 @@
   watch(
     () => languageStore.currentLanguage,
     async () => {
-      window.location.reload()
+      await nextTick()
+      chartOptions.legend.data = [
+        getChartColumnTitle(ChartColumn.Betting),
+        getChartColumnTitle(ChartColumn.Winloss),
+        getChartColumnTitle(ChartColumn.Trend)
+      ]
+      // yAxis
+      chartOptions.yAxis[0].id = getChartColumnTitle(ChartColumn.Betting)
+      chartOptions.yAxis[0].name = getChartColumnTitle(ChartColumn.Betting)
+
+      chartOptions.yAxis[1].id = getChartColumnTitle(ChartColumn.Winloss)
+      chartOptions.yAxis[1].name = getChartColumnTitle(ChartColumn.Winloss)
+
+      // series
+      chartOptions.series[0].id = getChartColumnTitle(ChartColumn.Betting)
+      chartOptions.series[0].name = getChartColumnTitle(ChartColumn.Betting)
+
+      chartOptions.series[1].id = getChartColumnTitle(ChartColumn.Winloss)
+      chartOptions.series[1].name = getChartColumnTitle(ChartColumn.Winloss)
+
+      chartOptions.series[2].id = getChartColumnTitle(ChartColumn.Trend)
+      chartOptions.series[2].name = getChartColumnTitle(ChartColumn.Trend)
+      chart && chart.setOption(chartOptions, true)
+      chart.resize()
     },
     {
       deep: true
