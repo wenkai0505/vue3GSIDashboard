@@ -179,4 +179,7 @@
     justify-content: flex-end;
     display: flex;
   }
+  ::v-deep(.q-field__control) {
+    border-radius: 7px;
+  }
 </style>

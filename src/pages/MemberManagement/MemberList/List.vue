@@ -68,23 +68,13 @@
               </q-td>
 
               <!-- 活躍狀態 -->
-              <q-td key="active_status" :props="props">
+              <q-td key="active_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
                 {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
               </q-td>
 
               <!-- 推薦人 -->
               <q-td key="ref_account" :props="props">
                 {{ props.row.ref_account || "-" }}
-              </q-td>
-
-              <!-- 註冊時間 -->
-              <q-td key="created_at" :props="props">
-                {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
-              </q-td>
-
-              <!-- 最後登入 -->
-              <q-td key="last_login" :props="props">
-                {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
               </q-td>
 
               <!-- 會員層級 -->
@@ -98,8 +88,23 @@
                 {{ props.row.labels }}
               </q-td>
               <!-- 遊戲場地 -->
-              <q-td key="gaming_site" :props="props">
+              <q-td key="gaming_site" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
                 {{ getGameSite(props.row.gaming_site) }}
+              </q-td>
+              <!-- 排除會員標籤 -->
+              <q-td key="self_exclusion_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
+                {{
+                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
+                }}
+              </q-td>
+              <!-- 最後登入 -->
+              <q-td key="last_login" :props="props">
+                {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
+              </q-td>
+
+              <!-- 註冊時間 -->
+              <q-td key="created_at" :props="props">
+                {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
               </q-td>
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
@@ -114,21 +119,16 @@
                 />
               </q-td>
 
-              <!-- 排除會員標籤 -->
-              <q-td key="self_exclusion_status" :props="props">
-                {{
-                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
-                }}
-              </q-td>
-
               <!-- 帳號凍結 -->
               <q-td key="block" :props="props">
-                <template v-if="props.row.block">
-                  <q-btn flat text :ripple="false" color="red" :label="$t('common.frozen')" />
-                </template>
-                <template v-else>
-                  <q-btn flat text :ripple="false" color="green" :label="$t('common.un_frozen')" />
-                </template>
+                <q-toggle
+                  v-model="props.row.block"
+                  color="green"
+                  :false-value="false"
+                  :true-value="true"
+                  keep-color
+                  :disable="true"
+                />
               </q-td>
 
               <!-- 編輯 -->
@@ -195,6 +195,7 @@
   const $q = useQuasar()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
+
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
       dialogLabelI18nKey: "btn.tip",
@@ -280,26 +281,34 @@
   }
   const { t } = useI18n()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useMemberAccount: true,
-    useEnableStatus: true,
-    useFrozenStatus: true,
-    useRecommender: true,
-    useMemberTag: true,
-    useExcludeMemberTag: true,
-    useMemberLevel: true,
-    useExcludeMemberLevel: true,
-    useSelfExclusionStatus: true,
-    useActiveStatus: true,
-    useGamingSite: true,
-    useDatePicker: true,
-    customDateTimeLabelI18nKey: "table_header.registration_time",
-    dateTimeIsUnnecessary: true,
-    usePhone: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useMemberAccount: true,
+      useEnableStatus: true,
+      useFrozenStatus: true,
+      useRecommender: true,
+      useMemberTag: true,
+      useExcludeMemberTag: true,
+      useMemberLevel: true,
+      useExcludeMemberLevel: true,
+      customDateTimeLabelI18nKey: "table_header.registration_time",
+      dateTimeIsUnnecessary: true
+    }
+
+    if (agent_code === "anip" || agent_code === "fp1a") {
+      baseConfig.useSelfExclusionStatus = true
+      baseConfig.useActiveStatus = true
+      baseConfig.useGamingSite = true
+    }
+    baseConfig.useDatePicker = true
+    baseConfig.usePhone = true
+
+    return baseConfig
   })
+
   const currentCurrency = ref(0)
 
   const languageStore = useLanguageStore()
@@ -307,6 +316,7 @@
   const { genTimeFormat, moneyFormat } = useCommon()
   const siteStore = useSiteStore()
   const { orderType, sortType, handleSort } = useTableSort()
+  const agent_code = siteStore.agent_code.toLocaleLowerCase()
 
   let catchQueryForm: GetMemberList
   async function onSubmit(queryForm: GetMemberList) {
@@ -342,6 +352,8 @@
   }
 */
   const tableColumn = computed<QTableProps["columns"]>(() => {
+    const showSpecialColumns = agent_code === "anip" || agent_code === "fp1a"
+
     const columns: QTableProps["columns"] = [
       {
         name: "account",
@@ -350,13 +362,17 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "active_status",
-        label: t("table_header.active_status"),
-        field: "active_status",
-        sortable: false,
-        align: "center"
-      },
+      ...(showSpecialColumns
+        ? [
+            {
+              name: "active_status",
+              label: t("table_header.active_status"),
+              field: "active_status",
+              sortable: false,
+              align: "center"
+            }
+          ]
+        : []),
       {
         name: "ref_account",
         label: t("table_header.recommender"),
@@ -364,20 +380,7 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "created_at",
-        label: t("table_header.registration_time"),
-        field: "created_at",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "last_login",
-        label: t("table_header.last_login_time"),
-        field: "last_login",
-        sortable: false,
-        align: "center"
-      },
+
       {
         name: "member_level",
         label: t("table_header.member_level"),
@@ -399,10 +402,36 @@
         sortable: false,
         align: "center"
       },
+      ...(showSpecialColumns
+        ? [
+            {
+              name: "gaming_site",
+              label: t("table_header.game_site"),
+              field: "gaming_site",
+              sortable: false,
+              align: "center"
+            },
+            {
+              name: "self_exclusion_status",
+              label: t("query_params.self_exclusion_status"),
+              field: "self_exclusion_status",
+              sortable: false,
+              align: "center"
+            }
+          ]
+        : []),
+
       {
-        name: "gaming_site",
-        label: t("table_header.game_site"),
-        field: "gaming_site",
+        name: "last_login",
+        label: t("table_header.last_login_time"),
+        field: "last_login",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "created_at",
+        label: t("table_header.registration_time"),
+        field: "created_at",
         sortable: false,
         align: "center"
       },
@@ -413,13 +442,7 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "self_exclusion_status",
-        label: t("query_params.self_exclusion_status"),
-        field: "self_exclusion_status",
-        sortable: false,
-        align: "center"
-      },
+
       {
         name: "block",
         label: t("table_header.account_frozen"),
@@ -554,3 +577,9 @@
     { immediate: false }
   )
 </script>
+
+<style scoped>
+  ::v-deep(.q-field__control) {
+    border-radius: 7px;
+  }
+</style>

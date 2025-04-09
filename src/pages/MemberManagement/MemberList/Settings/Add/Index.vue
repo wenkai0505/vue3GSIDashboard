@@ -61,4 +61,9 @@
     width: 43.75rem;
     margin: 0 auto;
   }
+  ::v-deep(.q-stepper) {
+    border: 1px solid #ababab;
+    background: white !important;
+    border-radius: 0.3125rem;
+  }
 </style>
