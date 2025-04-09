@@ -25,7 +25,7 @@
               </div>
               <div
                 v-else-if="config === 'useDatePicker'"
-                class="datePickerWrapper"
+                class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3"
                 :class="configs.useTimePicker ? 'col-12 col-sm-9 col-md-6 col-lg-3' : ''"
               >
                 <DateTimePicker
@@ -96,11 +96,11 @@
               </div>
             </template>
             <!-- 重設 -->
-            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
             </div>
             <!-- 查詢 -->
-            <div class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <div class="col-6 col-sm-3 col-md-3">
               <q-btn
                 color="success"
                 class="full-width full-height"
@@ -599,7 +599,7 @@
     })
   }
 
-  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3")
   const { visible, spinShow } = storeToRefs(store)
 
   // 初始化元件

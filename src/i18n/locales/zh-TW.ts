@@ -209,7 +209,7 @@ export default {
     "please_enter_agent_account": "請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "please_enter_account": "請輸入帳號",
     "please_enter_password": "請輸入密碼",
-    "please_enter_recaptcha": "請輸入動態驗證碼",
+    "please_enter_recaptcha": "請輸入動態驗證碼 (選填)",
     "please_enter_name": "請輸入名稱",
     "please_enter_phone": "請輸入手機號碼",
     "please_enter_email": "請輸入電子郵件",
@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "確認批次派發嗎?",
     "confirm_batch_reject_distribution": "確認批次拒絕派發嗎? ",
     "confirm_distribution_of_all": "確認全部派發嗎?",
-    "distributed_cannot_cancel": "＊派發後無法取消",
+    "distributed_cannot_cancel": "派發後無法取消，請問是否仍要派發？",
     "suto_to_reject_event": "請問確認拒絕派發此活動獎勵？",
     "sure_to_delete_commission": "確認刪除此返水設定嗎？",
     "edit_commission_group": "編輯返水群組",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "禮金派發",
     "level_num": "第{num}層",
     "rebate_level_configuration": "返水層級配置",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "歡迎來到後台系統",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -512,7 +515,13 @@ export default {
     "collaboration_setting": "合營計畫設定",
     "collaboration_review": "合營計畫審核",
     "collaboration_detail": "合營計畫明細",
-    "session_log": "玩家日誌"
+    "session_log": "玩家日誌",
+    "dashboard": "儀表板",
+    "gcashHome": "Gcash首頁",
+    "shareholder_proxy": "股東代理",
+    "commission_rate_setting": "佔成設定",
+    "account _settings": "帳號設定",
+    "commission_details": "佣金明細"
   },
   "btn": {
     "query": "篩選",
@@ -1145,7 +1154,9 @@ export default {
     "location": "位置",
     "device_browser": "設備/瀏覽器資訊",
     "gaming_site": "遊戲場地",
-    "login_status": "登入狀態"
+    "login_status": "登入狀態",
+    "calculate_mode": "佣金計算模式",
+    "role": "身分"
   },
   "message": {
     "success": "成功",
@@ -1492,6 +1503,7 @@ export default {
     "edit_commission_group": "編輯返水群組",
     "single_settlement_distribution_limit": "單次結算派發上限",
     "distribution_threshold": "派發门槛（有效投注）",
+    "distribution_threshold_win": "派發门槛（盈虧）",
     "commission_ratio_setting": "返水比例設定",
     "import_settings": "匯入設定",
     "download_sample_file": "下載範例檔案",
@@ -1572,7 +1584,21 @@ export default {
     "gateway": "渠道",
     "sample_download": "範例下載",
     "fixed_bonus": "固定獎金",
-    "percentage_bonus": "比例獎金"
+    "percentage_bonus": "比例獎金",
+    "settlement_switch": "結算開關",
+    "agent_details_entry": "代理詳情路口",
+    "active_member_condition": "活躍會員條件",
+    "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
+    "accumulated_deposit": "累積存款",
+    "accumulated_valid_bet": "累積有效投注",
+    "commission_payout_cap": "佣金派發上限",
+    "shareholder_commission_setting": "股東佔成設定",
+    "active_commission_setting": "活躍佔成設定",
+    "active_level": "活躍等級",
+    "total_active_members": "累計活躍人數",
+    "maximum_commission_rate": "最高佔成比例",
+    "starting_commission_shareholder": "0級股東起始佔成",
+    "decreases_each_level": "每級遞減"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

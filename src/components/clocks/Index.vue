@@ -46,7 +46,7 @@
     line-height: 1.25rem;
     span:first-child {
       text-align: start;
-      width: 8.5rem;
+      width: 8.75rem;
     }
     span:last-child {
       width: 3.75rem;

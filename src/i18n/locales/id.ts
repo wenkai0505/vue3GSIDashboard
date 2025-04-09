@@ -342,6 +342,7 @@ export default {
     "rebate_level_configuration": "Konfigurasi Tingkat Cashback",
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "Selamat datang di sistem backend",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -514,7 +515,13 @@ export default {
     "collaboration_setting": "Pengaturan Program Afiliasi",
     "collaboration_review": "Ulasan Program Afiliasi",
     "collaboration_detail": "Rincian Program Afiliasi",
-    "session_log": "Jurnal Pemain"
+    "session_log": "Jurnal Pemain",
+    "dashboard": "Dasbor",
+    "gcashHome": "Gcash Beranda",
+    "shareholder_proxy": "Perwakilan Pemegang Saham",
+    "commission_rate_setting": "Pengaturan Persentase Komisi",
+    "account _settings": "Pengaturan Akun",
+    "commission_details": "Rincian Komisi"
   },
   "btn": {
     "query": "parameter",
@@ -1147,7 +1154,9 @@ export default {
     "location": "Lokasi",
     "device_browser": "Informasi Perangkat/Browser",
     "gaming_site": "Situs Permainan",
-    "login_status": "Status Login"
+    "login_status": "Status Login",
+    "calculate_mode": "Mode Komisi",
+    "role": "identitas"
   },
   "message": {
     "success": "Sukses",
@@ -1494,6 +1503,7 @@ export default {
     "edit_commission_group": "Edit Grup Komisi",
     "single_settlement_distribution_limit": "Batas distribusi penyelesaian tunggal",
     "distribution_threshold": "Ambang distribusi (Taruhan Valid)",
+    "distribution_threshold_win": "Ambang distribusi (Jumlah Menang/Kalah)",
     "commission_ratio_setting": "Pengaturan rasio komisi",
     "import_settings": "Pengaturan impor",
     "download_sample_file": "Unduh file contoh",
@@ -1574,7 +1584,21 @@ export default {
     "gateway": "Gerbang",
     "sample_download": "Unduh Contoh",
     "fixed_bonus": "Bonus Tetap",
-    "percentage_bonus": "Bonus Persentase"
+    "percentage_bonus": "Bonus Persentase",
+    "settlement_switch": "Tombol Penyelesaian",
+    "agent_details_entry": "Masuk Rincian Agen",
+    "active_member_condition": "Pengaturan Syarat Anggota Aktif",
+    "active_member_condition_tip": "Harus memenuhi semua syarat mata uang yang sama untuk dianggap anggota aktif",
+    "accumulated_deposit": "Setoran yang Diakumulasi",
+    "accumulated_valid_bet": "Akumulasi Taruhan Sah",
+    "commission_payout_cap": "Batas Pembayaran Komisi",
+    "shareholder_commission_setting": "Pengaturan Komisi Pemegang Saham",
+    "active_commission_setting": "Pengaturan Komisi Aktif",
+    "active_level": "Tingkat Aktif",
+    "total_active_members": "Total Anggota Aktif",
+    "maximum_commission_rate": "Rasio Komisi Maksimum",
+    "starting_commission_shareholder": "Komisi Awal untuk Pemegang Saham Level 0",
+    "decreases_each_level": "Menurun di Setiap Tingkat"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

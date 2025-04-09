@@ -185,7 +185,7 @@
       },
       {
         name: "name",
-        label: t("table_header.name"),
+        label: t("table_header.role"),
         field: "name",
         sortable: false,
         align: "center"
