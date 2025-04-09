@@ -26,7 +26,7 @@
               <div
                 v-else-if="config === 'useDatePicker'"
                 class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3"
-                :class="configs.useTimePicker ? 'col-12 col-sm-9 col-md-6 col-lg-3' : ''"
+                :class="configs.useTimePicker ? 'col-12 col-sm-9 col-md-6 col-lg-4' : ''"
               >
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
