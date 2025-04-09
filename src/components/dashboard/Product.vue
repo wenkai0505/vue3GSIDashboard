@@ -2,8 +2,8 @@
   <!-- 今日熱門產品 -->
   <q-card>
     <q-card-section class="q-pb-none">
-      <div class="text-h5 text-grey-8 text-bold row">
-        {{ datas && datas.label ? $t(datas.label) : $t("common.unknow") }}
+      <div class="text-h5 text-grey-8 text-bold row items-center">
+        <span>{{ datas && datas.label ? $t(datas.label) : $t("common.unknow") }}</span>
         <q-space />
         <q-btn outline color="success" @click="onDetails()">
           {{ $t("btn.view_details") }}
@@ -14,6 +14,7 @@
 
     <q-card-section class="q-pa-md">
       <q-table
+        class="table"
         flat
         hide-pagination
         :rows-per-page-options="[0]"
@@ -133,3 +134,32 @@
     })
   }
 </script>
+<style lang="scss" scoped>
+.h-100 {
+  height: 100%;
+}
+
+.table {
+  height: 750px;
+
+  :deep(.q-table) {
+    thead tr th {
+      position: sticky;
+      z-index: 9999;
+      background: #652DCC !important;
+    }
+
+    thead tr:first-child th {
+      top: 0;
+    }
+
+    &.q-table--loading thead tr:last-child th {
+      top: 48px;
+    }
+
+    tbody {
+      scroll-margin-top: 48px;
+    }
+  }
+}
+</style>
