@@ -2,12 +2,12 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <!--<div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
-        </div>
+        </div>-->
 
         <q-table
           square
@@ -208,7 +208,8 @@
     useFrozenStatus: true,
     usePhone: true,
     useEmail: true,
-    customDateTimeLabelI18nKey: "query_params.date_time_range"
+    customDateTimeLabelI18nKey: "query_params.date_time_range",
+    routeName: "BackofficeAccountListAdd"
   })
 
   let { search, tableData, totalSize } = useSearch(getAdminAccount)

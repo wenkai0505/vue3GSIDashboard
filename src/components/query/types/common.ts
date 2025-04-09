@@ -39,6 +39,9 @@ export type IQueryConfig = {
   /** 初始的時間區間天數間隔(0:代表當天) */
   initialDateRange?: number
 
+  /*add路由*/
+  routeName?: string
+
   /*日期選擇限制區間*/
   dateRangeLimit?: number
 

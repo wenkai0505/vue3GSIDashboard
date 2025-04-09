@@ -110,6 +110,13 @@
                 >{{ $t("btn.search") }}</q-btn
               >
             </div>
+            <!-- 新增 -->
+            <div class="row justify-start">
+              <q-btn outline color="main-color" @click="onAdd">
+                {{ $t("btn.add") }}
+                <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+              </q-btn>
+            </div>
           </div>
         </q-slide-transition>
       </q-form>
@@ -815,6 +822,12 @@
   onUnmounted(() => {
     eventbus.off("toggleVisibles")
   })
+
+  function onAdd() {
+    router.push({
+      name: props.configs.routeName
+    })
+  }
 </script>
 
 <style lang="scss" scoped>
