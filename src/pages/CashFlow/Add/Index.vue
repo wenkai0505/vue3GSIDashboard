@@ -62,13 +62,8 @@
 </script>
 
 <style lang="scss" scoped>
+  @import "@/css/subPage.scss";
   .add_card {
-    width: 1000px;
-    margin: 0 auto;
-  }
-  ::v-deep(.q-stepper) {
-    border: 1px solid #ababab;
-    background: white !important;
-    border-radius: 0.3125rem;
+    width: 1000px !important;
   }
 </style>

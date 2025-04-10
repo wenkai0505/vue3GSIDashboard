@@ -351,115 +351,101 @@
     catchQueryForm = params
   }
 */
+
+  const allColumnsMap: Record<string, QTableProps["columns"][number]> = {
+    account: {
+      name: "account",
+      label: t("table_header.member_account"),
+      field: "account",
+      sortable: false,
+      align: "center"
+    },
+    active_status: {
+      name: "active_status",
+      label: t("table_header.active_status"),
+      field: "active_status",
+      sortable: false,
+      align: "center"
+    },
+    ref_account: {
+      name: "ref_account",
+      label: t("table_header.recommender"),
+      field: "ref_account",
+      sortable: false,
+      align: "center"
+    },
+    member_level: {
+      name: "member_level",
+      label: t("table_header.member_level"),
+      field: "member_level",
+      sortable: false,
+      align: "center"
+    },
+    balance: {
+      name: "balance",
+      label: t("common.balance"),
+      field: "balance",
+      sortable: siteStore.isCredit,
+      align: "center"
+    },
+    labels: { name: "labels", label: t("table_header.member_tag"), field: "labels", sortable: false, align: "center" },
+    gaming_site: {
+      name: "gaming_site",
+      label: t("table_header.game_site"),
+      field: "gaming_site",
+      sortable: false,
+      align: "center"
+    },
+    self_exclusion_status: {
+      name: "self_exclusion_status",
+      label: t("query_params.self_exclusion_status"),
+      field: "self_exclusion_status",
+      sortable: false,
+      align: "center"
+    },
+    last_login: {
+      name: "last_login",
+      label: t("table_header.last_login_time"),
+      field: "last_login",
+      sortable: false,
+      align: "center"
+    },
+    created_at: {
+      name: "created_at",
+      label: t("table_header.registration_time"),
+      field: "created_at",
+      sortable: false,
+      align: "center"
+    },
+    enabled: {
+      name: "enabled",
+      label: t("table_header.enable_or_disable"),
+      field: "enabled",
+      sortable: false,
+      align: "center"
+    },
+    block: { name: "block", label: t("table_header.account_frozen"), field: "block", sortable: false, align: "center" },
+    actions: { name: "actions", label: t("table_header.function"), field: "actions", sortable: false, align: "center" }
+  }
+
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const showSpecialColumns = agent_code === "anip" || agent_code === "fp1a"
-
-    const columns: QTableProps["columns"] = [
-      {
-        name: "account",
-        label: t("table_header.member_account"),
-        field: "account",
-        sortable: false,
-        align: "center"
-      },
-      ...(showSpecialColumns
-        ? [
-            {
-              name: "active_status",
-              label: t("table_header.active_status"),
-              field: "active_status",
-              sortable: false,
-              align: "center"
-            }
-          ]
-        : []),
-      {
-        name: "ref_account",
-        label: t("table_header.recommender"),
-        field: "ref_account",
-        sortable: false,
-        align: "center"
-      },
-
-      {
-        name: "member_level",
-        label: t("table_header.member_level"),
-        field: "member_level",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "balance",
-        label: t("common.balance"),
-        field: "balance",
-        sortable: siteStore.isCredit,
-        align: "center"
-      },
-      {
-        name: "labels",
-        label: t("table_header.member_tag"),
-        field: "labels",
-        sortable: false,
-        align: "center"
-      },
-      ...(showSpecialColumns
-        ? [
-            {
-              name: "gaming_site",
-              label: t("table_header.game_site"),
-              field: "gaming_site",
-              sortable: false,
-              align: "center"
-            },
-            {
-              name: "self_exclusion_status",
-              label: t("query_params.self_exclusion_status"),
-              field: "self_exclusion_status",
-              sortable: false,
-              align: "center"
-            }
-          ]
-        : []),
-
-      {
-        name: "last_login",
-        label: t("table_header.last_login_time"),
-        field: "last_login",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "created_at",
-        label: t("table_header.registration_time"),
-        field: "created_at",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "enabled",
-        label: t("table_header.enable_or_disable"),
-        field: "enabled",
-        sortable: false,
-        align: "center"
-      },
-
-      {
-        name: "block",
-        label: t("table_header.account_frozen"),
-        field: "block",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "actions",
-        label: t("table_header.function"),
-        field: "actions",
-        sortable: false,
-        align: "center"
-      }
+    const columnOrder = [
+      "account",
+      ...(showSpecialColumns ? ["active_status"] : []),
+      "ref_account",
+      "member_level",
+      "balance",
+      "labels",
+      ...(showSpecialColumns ? ["gaming_site", "self_exclusion_status"] : []),
+      "last_login",
+      "created_at",
+      "enabled",
+      "block",
+      ...(permission.value.edit ? ["actions"] : [])
     ]
 
-    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+    return columnOrder.map((name) => allColumnsMap[name])
   })
 
   const router = useRouter()

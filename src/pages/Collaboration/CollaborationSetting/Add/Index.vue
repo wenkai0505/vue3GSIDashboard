@@ -114,10 +114,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .addWrapper {
-    .add-container {
-      margin: 0 auto;
-      width: 90%;
-    }
-  }
+  @import "@/css/subPage.scss";
 </style>

@@ -1,7 +1,7 @@
 <template>
   <SubPage action-label-i18n-key="btn.add" />
 
-  <q-card class="q-pa-md no-shadow bg-transparent editWrapper">
+  <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
     <q-card-section>
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
@@ -47,13 +47,4 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
-  .add_card {
-    width: 800px;
-    margin: 0 auto;
-  }
-  ::v-deep(.q-stepper) {
-    border: 1px solid #ababab;
-    background: white !important;
-    border-radius: 0.3125rem;
-  }
 </style>
