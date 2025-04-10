@@ -119,6 +119,18 @@
               </div>
             </template>
           </q-select>
+          <q-select
+            v-model="selectedCurrency"
+            :options="dropdownData.currencyList"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            style="min-width: 4.6875rem"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+            @update:model-value="updateCurrency"
+          />
         </div>
       </q-toolbar>
 
@@ -203,16 +215,17 @@
   import { useImage } from "src/hook/useImage"
   import { RouteMeta } from "src/interface/common"
   import { useLanguageStore } from "src/stores/languageStore"
-  import { computed, defineComponent, onMounted, ref, watch, provide } from "vue"
+  import { useCurrencyStore } from "src/stores/currencyStore"
+  import { computed, defineComponent, onMounted, ref, watch, provide, reactive } from "vue"
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
   import { useEnvInfoStore } from "src/stores/envStore"
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
-  import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE } from "src/utils/constants"
+  import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE, CURRENCY_TYPE } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { authWhiteIp } from "@/api/systemSettings"
-  import { getSiteLogo } from "@/api/common"
+  import { getSiteLogo, getCurrencyList } from "@/api/common"
   import { useLanguage } from "src/composables/useLanguage"
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
@@ -237,6 +250,7 @@
       let router = useRouter()
       let route = useRoute()
       const { getAgentSetting, availableLanguages } = useLanguage()
+
       // In the parent component
 
       const username = sessionStorage.getItem("account")
@@ -250,6 +264,8 @@
       const siteStore = useSiteStore()
       const { userInfo, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
+      const currencyStore = useCurrencyStore()
+
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
       const { getMetaData } = useMetaData()
@@ -261,11 +277,25 @@
         selectedLanguage.value = newLanguage
         languageStore.setLanguage(newLanguage)
       }
+
+      const selectedCurrency = ref(Number(currencyStore.currentCurrency))
+      const updateCurrency = (newCurrency: any) => {
+        selectedCurrency.value = newCurrency
+        currencyStore.setCurrency(newCurrency)
+      }
+      let dropdownData = reactive<{
+        currencyList: {
+          label: string
+          value: number
+        }[]
+      }>({
+        currencyList: []
+      })
       const webSiteLogo = ref("")
       const isLoading = ref(false)
       onMounted(async () => {
-        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo()])
-          .then(([permissionListRes, agentSettingRes, siteLogoRes]) => {
+        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo(), getCurrencyList()])
+          .then(([permissionListRes, agentSettingRes, siteLogoRes, currencyData]) => {
             if (siteLogoRes.code === 0) {
               const { bo_logo, bo_ico, updated_time } = siteLogoRes.data
               if (bo_logo !== "") {
@@ -276,6 +306,22 @@
                   baseUrl: envData().VITE_APP_BASE_API,
                   rel: "icon"
                 })
+              }
+            }
+
+            if (!currencyData.data || !Object.keys(currencyData.data).length) {
+              return
+            }
+            Object.keys(currencyData.data).forEach((item) => {
+              const currencyValue: CURRENCY_TYPE.Enums = currencyData.data[item]
+              dropdownData.currencyList.push({
+                label: CURRENCY_TYPE.I18nKeys[currencyValue],
+                value: currencyValue
+              })
+            })
+            if (dropdownData.currencyList && dropdownData.currencyList.length) {
+              if (currencyStore.currentCurrency === 0) {
+                updateCurrency(dropdownData.currencyList[0].value)
               }
             }
           })
@@ -502,7 +548,10 @@
         availableLanguages,
         LANGUAGE_TYPE,
         siteStore,
-        webSiteLogo
+        webSiteLogo,
+        selectedCurrency,
+        updateCurrency,
+        dropdownData
       }
     }
   })

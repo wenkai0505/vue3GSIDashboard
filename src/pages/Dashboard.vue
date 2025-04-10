@@ -172,6 +172,7 @@
   import Product from "@/components/dashboard/Product.vue"
   import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useCurrencyStore } from "src/stores/currencyStore"
   import { getCurrencyList, getDashboard } from "@/api/common"
   import { STATISTICS, CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -186,6 +187,7 @@
   const timezoneStore = useTimeZoneStore()
   const { isAnibetAgent } = useUserInfo()
   const { t } = useI18n()
+  const currencyStore = useCurrencyStore()
   enum ChartColumn {
     Betting = "total_betting",
     Winloss = "total_winloss",
@@ -570,6 +572,20 @@
     }
   )
 
+  watch(
+    () => currencyStore.currentCurrency,
+    (newValue) => {
+      console.log(newValue)
+      if (!newValue) {
+        return
+      }
+      statisticsCurrency.value = newValue
+    },
+    {
+      deep: true
+    }
+  )
+
   onMounted(async () => {
     chart = echarts.init(chartRef.value)
 
@@ -588,14 +604,16 @@
       })
     })
 
-    if (dropdownData.currencyList && dropdownData.currencyList.length) {
+    /*if (dropdownData.currencyList && dropdownData.currencyList.length) {
       let { currency_id } = route.query
       if (currency_id && dropdownData.currencyList.some((item) => item.value === parseInt(currency_id as string))) {
         statisticsCurrency.value = parseInt(currency_id as string)
       } else {
         statisticsCurrency.value = dropdownData.currencyList[0].value
       }
-    }
+    }*/
+    const currency = parseInt(currencyStore.currentCurrency)
+    statisticsCurrency.value = currency !== 0 ? currency : dropdownData.currencyList[0].value
 
     let { range } = route.query
     if (range && statisticsRangeList.value.some((item) => item === parseInt(range as string))) {
