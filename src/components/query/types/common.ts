@@ -22,6 +22,9 @@ export type IQueryConfig = {
   /** 是否啟用「頁碼」 */
   usePagination?: boolean
 
+  /** 時間快選按鈕清單 */
+  dateTimeQuickSelectors?: CONSTANTS.DATE_TIME_QUICK_SELECTOR.Enums[]
+
   /** 是否啟用「日期選擇器」 */
   useDatePicker?: boolean
 
@@ -285,7 +288,14 @@ export type IQueryConfig = {
   /*啟用合營網域名稱 */
   useCollaborationDomain?: boolean
 
-  [key: string]: boolean | string | string[] | undefined | number | Array<(val: string) => string | boolean>
+  [key: string]:
+    | boolean
+    | string
+    | string[]
+    | undefined
+    | number
+    | Array<(val: string) => string | boolean>
+    | CONSTANTS.DATE_TIME_QUICK_SELECTOR.Enums[]
 }
 
 export type IQueryParams = {
