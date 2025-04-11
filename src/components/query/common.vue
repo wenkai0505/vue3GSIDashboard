@@ -837,6 +837,7 @@
     display: flex;
 
     .date-picker {
+      min-width: 240px;
     }
 
     .time-picker {
