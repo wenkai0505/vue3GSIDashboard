@@ -494,7 +494,7 @@
           queryRef.value?.onSubmit()
           closeEditDialog()
           closeDetailDialog()
-        }, 1000)
+        }, newValue * 1000)
       }
     }
   )
