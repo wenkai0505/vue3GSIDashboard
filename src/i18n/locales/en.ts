@@ -415,7 +415,7 @@ export default {
     "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
     "product_bet_report": "Product Bet Report",
     "member_bet_report": "Member Bet Report",
-    "account_flow_report": "Account Flow Report",
+    "account_flow_report": "Member Balance Record",
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
     "bet_report": "Bet Report",
@@ -751,7 +751,11 @@ export default {
     "self_exclusion_status": "Self-Exclusion Status",
     "collaboration_domain": "Domain Name",
     "ref_trans_code": "Merchant ID",
-    "gift_name": "Gift Name"
+    "gift_name": "Gift Name",
+    "shareholder_level": "Shareholder Level",
+    "shareholder_account": "Shareholder Account",
+    "x_second": "{num} seconds",
+    "no_reload": "No Reload"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -1158,7 +1162,9 @@ export default {
     "gaming_site": "Gaming Site",
     "login_status": "Login Status",
     "calculate_mode": "Commission Mode",
-    "role": "Identity"
+    "role": "Identity",
+    "capped_commission": "Capped Commission",
+    "shareholder_level": "Shareholder Level"
   },
   "message": {
     "success": "Success",
@@ -1600,7 +1606,8 @@ export default {
     "total_active_members": "Total Active Members",
     "maximum_commission_rate": "Maximum Commission Rate",
     "starting_commission_shareholder": "Starting Commission for Level 0 Shareholder",
-    "decreases_each_level": "Decreases at Each Level"
+    "decreases_each_level": "Decreases at Each Level",
+    "edit_shareholder": "Edit Shareholder"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1821,7 +1828,7 @@ export default {
     "deposit_record_inquiry": "Deposit Record Inquiry",
     "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
     "product_bet_report": "Product Bet Report",
-    "account_flow_report": "Account Flow Report",
+    "account_flow_report": "Member Balance Record",
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
     "bet_report": "Bet Report",

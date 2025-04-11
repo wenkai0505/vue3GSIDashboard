@@ -751,7 +751,11 @@ export default {
     "self_exclusion_status": "自我排除狀態",
     "collaboration_domain": "網域名稱",
     "ref_trans_code": "支付商編號",
-    "gift_name": "禮金名稱"
+    "gift_name": "禮金名稱",
+    "shareholder_level": "股東級數",
+    "shareholder_account": "股東帳號",
+    "x_second": "{num} 秒",
+    "no_reload": "不更新"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -1158,7 +1162,9 @@ export default {
     "gaming_site": "遊戲場地",
     "login_status": "登入狀態",
     "calculate_mode": "佣金計算模式",
-    "role": "身分"
+    "role": "身分",
+    "capped_commission": "封頂佔成",
+    "shareholder_level": "股東級數"
   },
   "message": {
     "success": "成功",
@@ -1600,7 +1606,8 @@ export default {
     "total_active_members": "累計活躍人數",
     "maximum_commission_rate": "最高佔成比例",
     "starting_commission_shareholder": "0級股東起始佔成",
-    "decreases_each_level": "每級遞減"
+    "decreases_each_level": "每級遞減",
+    "edit_shareholder": "編輯股東"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

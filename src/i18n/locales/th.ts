@@ -751,7 +751,11 @@ export default {
     "self_exclusion_status": "สถานะการยกเว้นตนเอง",
     "collaboration_domain": "ชื่อโดเมน",
     "ref_trans_code": "รหัสชำระเงิน",
-    "gift_name": "ชื่อของขวัญ"
+    "gift_name": "ชื่อของขวัญ",
+    "shareholder_level": "ระดับผู้ถือหุ้น",
+    "shareholder_account": "บัญชีผู้ถือหุ้น",
+    "x_second": "{num} giây",
+    "no_reload": "ไม่รีโหลด"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -1158,7 +1162,9 @@ export default {
     "gaming_site": "พื้นเกม",
     "login_status": "สถานะการเข้าสู่ระบบ",
     "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
-    "role": "ตัวตน"
+    "role": "ตัวตน",
+    "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
+    "shareholder_level": "ระดับผู้ถือหุ้น"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1600,7 +1606,8 @@ export default {
     "total_active_members": "จำนวนผู้ใช้งานทั้งหมด",
     "maximum_commission_rate": "อัตราส่วนแบ่งสูงสุด",
     "starting_commission_shareholder": "ส่วนแบ่งเริ่มต้นของผู้ถือหุ้นระดับ 0",
-    "decreases_each_level": "ลดลงในแต่ละระดับ"
+    "decreases_each_level": "ลดลงในแต่ละระดับ",
+    "edit_shareholder": "แก้ไขผู้ถือหุ้น"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

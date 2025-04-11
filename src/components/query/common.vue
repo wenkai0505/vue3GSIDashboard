@@ -216,7 +216,8 @@
   const queryForm = reactive<Partial<IQueryParams>>({})
 
   defineExpose({
-    queryForm
+    queryForm,
+    onSubmit
   })
 
   function standoutColor(c) {

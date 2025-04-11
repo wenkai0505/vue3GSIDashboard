@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "",
     "game_type_sport_betting": "",
     "welcome_backend_system": "",
+    "allow": "",
+    "deny": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -749,7 +751,11 @@ export default {
     "self_exclusion_status": "",
     "collaboration_domain": "",
     "ref_trans_code": "",
-    "gift_name": ""
+    "gift_name": "",
+    "shareholder_level": "",
+    "shareholder_account": "",
+    "x_second": "{num} segundos",
+    "no_reload": "Tidak memuat ulang"
   },
   "table_header": {
     "before_after_login": "",
@@ -1156,7 +1162,9 @@ export default {
     "gaming_site": "",
     "login_status": "",
     "calculate_mode": "",
-    "role": ""
+    "role": "",
+    "capped_commission": "",
+    "shareholder_level": ""
   },
   "message": {
     "success": "",
@@ -1598,7 +1606,8 @@ export default {
     "total_active_members": "",
     "maximum_commission_rate": "",
     "starting_commission_shareholder": "",
-    "decreases_each_level": ""
+    "decreases_each_level": "",
+    "edit_shareholder": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

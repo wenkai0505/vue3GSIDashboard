@@ -751,7 +751,11 @@ export default {
     "self_exclusion_status": "自己排除ステータス",
     "collaboration_domain": "ドメイン名 ",
     "ref_trans_code": "決済事業者番号",
-    "gift_name": "プロモーション名"
+    "gift_name": "プロモーション名",
+    "shareholder_level": "株主レベル",
+    "shareholder_account": "株主アカウント",
+    "x_second": "{num} วินาที",
+    "no_reload": "リロードしない"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1158,7 +1162,9 @@ export default {
     "gaming_site": "ゲームグラウンド",
     "login_status": "ログイン状態",
     "calculate_mode": "手数料モード",
-    "role": "身元"
+    "role": "身元",
+    "capped_commission": "上限コミッション",
+    "shareholder_level": "株主レベル"
   },
   "message": {
     "success": "成功",
@@ -1600,7 +1606,8 @@ export default {
     "total_active_members": "累計アクティブ人数",
     "maximum_commission_rate": "最大配分率",
     "starting_commission_shareholder": "レベル0株主の初期配分",
-    "decreases_each_level": "各レベルで減少"
+    "decreases_each_level": "各レベルで減少",
+    "edit_shareholder": "株主を編集"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

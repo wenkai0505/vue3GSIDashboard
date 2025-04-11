@@ -1,12 +1,24 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query ref="queryRef" v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
           </q-btn>
+          <q-select
+            v-model="reloadInterval"
+            :options="queryStore.reloadIntervalDropdown"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            class="q-ml-md"
+            style="min-width: 4.6875rem"
+            :option-label="(item) => !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })"
+          />
           <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
         </div>
         <q-table
@@ -394,10 +406,11 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, onMounted } from "vue"
+  import { ref, reactive, computed, onMounted, watch } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
 
+  import { useQueryStore } from "@/stores/queryStore"
   import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, FIRST_DEPOSIT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -423,6 +436,46 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
   import { useEnv } from "src/hook/useEnv"
+  import { useNotifyStore } from "@/stores/notifyStore"
+
+  const reloadInterval = ref(0)
+  const queryStore = useQueryStore()
+  const notifyStore = useNotifyStore()
+  const queryRef = ref(null)
+  let reloadTiimer: any
+  watch(
+    () => notifyStore.newPendingTransactions,
+    (newValue, oldValue) => {
+      console.log(reloadInterval.value, newValue)
+      if (newValue && reloadInterval.value > 0) {
+        console.log(reloadInterval.value, newValue)
+        queryRef.value?.onSubmit()
+        notifyStore.updateNewPendingTransactions(false) // 更新狀態
+      }
+    }
+  )
+
+  watch(
+    () => reloadInterval.value,
+    (newValue, oldValue) => {
+      if (newValue === 0) {
+        console.log('close', newValue)
+        clearInterval(reloadTiimer)
+      }
+      if (newValue > 0) {
+        console.log('start', newValue)
+        clearInterval(reloadTiimer)
+        notifyStore.updateNewPendingTransactions(false) // 更新狀態
+        queryRef.value?.onSubmit()
+        reloadTiimer = setInterval(() => {
+          queryRef.value?.onSubmit()
+          closeEditDialog()
+          closeDetailLoading()
+          closeremarkDialog()
+        }, newValue * 1000)
+      }
+    }
+  )
 
   const { permission } = usePermission()
   const { envData } = useEnv()

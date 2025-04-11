@@ -751,7 +751,11 @@ export default {
     "self_exclusion_status": "Status pengecualian diri",
     "collaboration_domain": "Nama domain",
     "ref_trans_code": "ID pedagang",
-    "gift_name": "Nama hadiah"
+    "gift_name": "Nama hadiah",
+    "shareholder_level": "Tingkat Pemegang Saham",
+    "shareholder_account": "Akun Pemegang Saham",
+    "x_second": "{num} segundos",
+    "no_reload": "No recargar"
   },
   "table_header": {
     "before_after_login": "Sebelum/setelah login",
@@ -1158,7 +1162,9 @@ export default {
     "gaming_site": "Situs Permainan",
     "login_status": "Status Login",
     "calculate_mode": "Mode Komisi",
-    "role": "identitas"
+    "role": "identitas",
+    "capped_commission": "Komisi Maksimal",
+    "shareholder_level": "Tingkat Pemegang Saham"
   },
   "message": {
     "success": "Sukses",
@@ -1600,7 +1606,8 @@ export default {
     "total_active_members": "Total Anggota Aktif",
     "maximum_commission_rate": "Rasio Komisi Maksimum",
     "starting_commission_shareholder": "Komisi Awal untuk Pemegang Saham Level 0",
-    "decreases_each_level": "Menurun di Setiap Tingkat"
+    "decreases_each_level": "Menurun di Setiap Tingkat",
+    "edit_shareholder": "Edit Pemegang Saham"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
