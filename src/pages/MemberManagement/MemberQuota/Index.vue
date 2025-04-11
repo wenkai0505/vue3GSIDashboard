@@ -161,6 +161,10 @@
                     </p>
                   </div>
                 </q-td>
+                <!--會員姓名-->
+                <q-td key="fullname" :props="props">
+                  <span>{{ props.row.fullname }}</span>
+                </q-td>
               </q-tr>
             </template>
           </q-table>
@@ -383,6 +387,10 @@
                       {{ item.name }}
                     </p>
                   </div>
+                </q-td>
+                <!--會員姓名-->
+                <q-td key="fullname" :props="props">
+                  <span>{{ props.row.fullname }}</span>
                 </q-td>
               </q-tr>
             </template>
@@ -630,6 +638,7 @@
       member_level: 0,
       enable: 0,
       member_tag: [] as Tag[],
+      fullname: '',
       wallets: []
     }
   ])
@@ -736,6 +745,13 @@
       name: "member_tag",
       label: t("table_header.member_tag"),
       field: "member_tag",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "fullname",
+      label: t("website_settings_reg.fullname"),
+      field: "fullname",
       sortable: false,
       align: "center"
     }
@@ -1175,6 +1191,7 @@
       dialogMemberData[0].member_level = memberData.member_level
       dialogMemberData[0].enable = memberData.enabled
       dialogMemberData[0].wallets = memberData.wallets
+      dialogMemberData[0].fullname = memberData.fullname
     }
   }
   //取得會員餘額
@@ -1281,7 +1298,7 @@
   }
 
   //取得該會員的詳細
-  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [] })
+  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [], fullname: '' })
   interface Tag {
     id: number
   }
