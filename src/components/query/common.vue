@@ -24,17 +24,13 @@
                 </div>
               </div>
               <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper q-gutter-x-md">
-                <DateTimeQuickSelector
-                  v-model="dateTimeSelector"
-                  :quick-selectors="configs.dateTimeQuickSelectors"
-                  class="mr-4"
-                />
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
                   :use-time-picker="configs.useTimePicker"
                   :date-range-limit="configs.dateRangeLimit"
+                  :quick-selectors="configs.dateTimeQuickSelectors"
                   :class="configs.useTimePicker ? 'time-picker' : 'date-picker'"
                 />
               </div>

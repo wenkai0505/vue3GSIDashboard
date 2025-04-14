@@ -24,8 +24,8 @@
           v-if="!readonly"
         >
           <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
-            <template v-if="bindDateRange && useTimePicker" #default>
-              <div class="q-gutter-md" style="max-width: 100%">
+            <template #default>
+              <div v-if="bindDateRange && useTimePicker" class="q-gutter-md" style="max-width: 100%">
                 <q-card flat>
                   <!-- 開始時間 -->
                   <div class="text-overline">
@@ -97,6 +97,15 @@
                   </q-card-section>
                 </q-card>
               </div>
+
+              <!-- 日期快速選擇 -->
+              <div v-if="bindDateRange" class="q-gutter-md q-mt-md">
+                <DateTimeQuickSelector
+                  v-model="props.dateTimeModel"
+                  :quick-selectors="props.quickSelectors"
+                  class="mr-4"
+                />
+              </div>
             </template>
           </q-date>
         </q-popup-proxy>
@@ -110,6 +119,9 @@
   import { useCommon } from "@/hook/useCommon"
   import { QPopupProxy, QInput } from "quasar"
   import { differenceInCalendarDays } from "date-fns"
+  import DateTimeQuickSelector from "@/components/query/buttons/dateTimeQuickSelector.vue"
+  import { DATE_TIME_QUICK_SELECTOR } from "@/utils/constants"
+
   const { genTimeFormat } = useCommon()
 
   const props = defineProps({
@@ -161,6 +173,19 @@
       type: Number,
       required: false,
       default: () => 0
+    },
+    quickSelectors: {
+      type: Array as PropType<DATE_TIME_QUICK_SELECTOR.Enums[]>,
+      required: false,
+      default: () => [
+        DATE_TIME_QUICK_SELECTOR.Enums.Today,
+        DATE_TIME_QUICK_SELECTOR.Enums.Yesterday,
+        DATE_TIME_QUICK_SELECTOR.Enums.ThreeDaysBefore,
+        DATE_TIME_QUICK_SELECTOR.Enums.ThisWeek,
+        DATE_TIME_QUICK_SELECTOR.Enums.LastWeek,
+        DATE_TIME_QUICK_SELECTOR.Enums.ThisMonth,
+        DATE_TIME_QUICK_SELECTOR.Enums.LastMonth
+      ]
     }
   })
 

@@ -206,12 +206,16 @@
 </script>
 
 <style lang="scss" scoped>
-  .quick-select-wrapper {
-    display: flex;
-    flex-direction: row;
-
-    .btn-quick-select {
-      height: 100%;
+  :deep(.q-btn-group) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid #c2c2ca;
+    .q-btn {
+      border: 0px;
+      border-radius: 0px !important;
+      &::before {
+        border: 0px;
+      }
     }
   }
 </style>
