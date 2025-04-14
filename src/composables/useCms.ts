@@ -17,7 +17,9 @@ import {
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
-  LANGUAGE_TYPE
+  CMS_VIEW_SHOW,
+  LANGUAGE_TYPE,
+  GAME_TYPE
 } from "src/utils/constants"
 import {
   getCmsList,
@@ -118,6 +120,36 @@ export function useCms() {
     })
   )
 
+  //遊戲類別
+  const agent_code = siteStore.agent_code.toLocaleLowerCase()
+  const gameTypeList = computed(() =>
+    queryStore.gameTypeList.map((item) => {
+      let label = t(GAME_TYPE.I18nKeys[item.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+
+      if (agent_code === "anip") {
+        if (item.value === GAME_TYPE.Enums.SLOT) {
+          label = t("common.ecasino")
+        } else if (item.value === GAME_TYPE.Enums.SPORTBOOK) {
+          label = t("common.sports_betting")
+        }
+      }
+      return {
+        ...item,
+        label
+      }
+    })
+  )
+
+  // view_all
+  const viewAllList = computed(() =>
+    numberEnumToArray(CMS_VIEW_SHOW.Enums).map((e) => {
+      const value = e as CMS_VIEW_SHOW.Enums
+      return {
+        label: t(CMS_VIEW_SHOW.I18nKeys[value]),
+        value
+      }
+    })
+  )
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns = [
       {
@@ -200,13 +232,17 @@ export function useCms() {
       entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
       display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
       display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
+      view_all: CMS_VIEW_SHOW.Enums.HIDE,
       opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
       row_show_pc: 0,
       row_show_mob: 0,
       logo_sort: [],
       img_lang: clone(titleLangObj.value),
       icon_lang: clone(titleLangObj.value),
-      contact_img_lang: clone(titleLangObj.value)
+      contact_img_lang: clone(titleLangObj.value),
+      pop_up_img: [],
+      comfirm_button_lang: clone(titleLangObj.value),
+      reject_button_lang: clone(titleLangObj.value)
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -215,7 +251,8 @@ export function useCms() {
         title: "",
         content: ""
       }
-    })
+    }),
+    is_editable: true
   })
 
   function initCmsForm(type: CMS_TYPE.Enums) {
@@ -232,13 +269,17 @@ export function useCms() {
         entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
         display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
         display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
+        view_all: CMS_VIEW_SHOW.Enums.HIDE,
         opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
         row_show_pc: 0,
         row_show_mob: 0,
         logo_sort: [],
         img_lang: clone(titleLangObj.value),
         icon_lang: clone(titleLangObj.value),
-        contact_img_lang: clone(titleLangObj.value)
+        contact_img_lang: clone(titleLangObj.value),
+        pop_up_img: [],
+        comfirm_button_lang: clone(titleLangObj.value),
+        reject_button_lang: clone(titleLangObj.value)
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -247,7 +288,8 @@ export function useCms() {
           title: "",
           content: ""
         }
-      })
+      }),
+      is_editable: true
     }
   }
 
@@ -330,15 +372,29 @@ export function useCms() {
       path: item.setting.selected_icon_path,
       updatedTime: item.setting.updated_time
     })
+    cmsForm.value.setting.pop_up_img[0] = formatImg({
+      base64: "",
+      path: item.setting.pop_up_img[0],
+      updatedTime: item.setting.updated_time
+    })
+    cmsForm.value.setting.pop_up_img[1] = formatImg({
+      base64: "",
+      path: item.setting.pop_up_img[1],
+      updatedTime: item.setting.updated_time
+    })
 
     cmsForm.value.setting.arrangement = item.setting.payload.arrangement
     cmsForm.value.setting.entrance_sort = item.setting.payload.entrance_sort
     cmsForm.value.setting.display_login = item.setting.payload.display_login
     cmsForm.value.setting.display_device = item.setting.payload.display_device
+    cmsForm.value.setting.view_all = item.setting.payload.view_all ?? 0
     cmsForm.value.setting.opening_method = item.setting.payload.opening_method
     cmsForm.value.setting.row_show_pc = item.setting.payload.row_show_pc ?? 0
     cmsForm.value.setting.row_show_mob = item.setting.payload.row_show_mob ?? 0
     cmsForm.value.setting.logo_sort = item.setting.logo_sort
+    cmsForm.value.setting.comfirm_button_lang = item.setting.comfirm_button_lang
+    cmsForm.value.setting.reject_button_lang = item.setting.reject_button_lang
+
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {
         e.payload = {}
@@ -392,6 +448,8 @@ export function useCms() {
     }
 
     cmsForm.value.page = item.page
+
+    cmsForm.value.is_editable = item.is_editable ?? true
   }
 
   function checkLangList() {
@@ -558,8 +616,14 @@ export function useCms() {
     /** 顯示裝置 */
     displayDeviceList,
 
+    /** 顯示View all */
+    viewAllList,
+
     /** 開啟連結方式 */
     openingMethodList,
+
+    /** 遊戲類別 */
+    gameTypeList,
 
     /** NavigationBar, Menu, H5置底選單共用表格欄位*/
     tableColumn,

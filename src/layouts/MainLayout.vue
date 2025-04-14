@@ -28,19 +28,7 @@
           </q-btn>
 
           <!-- notification(alert) -->
-          <!--<q-btn :ripple="false" round flat color="grey" icon="notifications">
-            <q-badge color="red" text-color="white" floating> 5 </q-badge>
-            <q-menu class="dropdownWrapper">
-              <q-list>
-                <q-item v-close-popup clickable>
-                  <q-item-section avatar>
-                    <q-icon size="md" name="read_more" />
-                  </q-item-section>
-                  <q-item-section @click="">{{ "View All" }}</q-item-section>
-                </q-item>
-              </q-list>
-            </q-menu>
-          </q-btn>-->
+          <SoundNotify />
 
           <!-- settings -->
           <q-btn :ripple="false" round flat color="grey" icon="settings">
@@ -203,6 +191,7 @@
 <script lang="ts">
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
+  import SoundNotify from "@/components/SoundNotify.vue"
   import Clock from "@/components/clocks/Index.vue"
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
   import { useI18n } from "vue-i18n"
@@ -228,6 +217,7 @@
   import { authWhiteIp } from "@/api/systemSettings"
   import { getSiteLogo } from "@/api/common"
   import { useLanguage } from "src/composables/useLanguage"
+  import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
 
   export default defineComponent({
@@ -236,7 +226,8 @@
     components: {
       BreadcrumbBar,
       Clock,
-      ChangePassword
+      ChangePassword,
+      SoundNotify
       // EssentialLink,
       // Messages
     },
@@ -260,10 +251,11 @@
       const { envInfo } = useEnvInfoStore()
       const queryStore = useQueryStore()
       const siteStore = useSiteStore()
-      const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
+      const { userInfo, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
+      const { getMetaData } = useMetaData()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -305,9 +297,7 @@
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
           let appMode = envData().VITE_APP_MODE
-          if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
-            appMode = ENV_MODE_ENUM.ANIBET_AGENT
-          }
+
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
@@ -379,9 +369,7 @@
         const filteredChildren = parentRoute?.children?.filter((child: any) => {
           if (child.meta?.menuShow) {
             let appMode = envData().VITE_APP_MODE
-            if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
-              appMode = ENV_MODE_ENUM.ANIBET_AGENT
-            }
+
             if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
               appMode = ENV_MODE_ENUM.AMUSEVIP
             }
@@ -441,6 +429,7 @@
 
       onMounted(async () => {
         await authWhiteIp()
+        await getMetaData()
         tabModel.value = route.path
       })
 

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="row q-mb-md custom-hide">
-      <q-form class="col queryForm">
+      <q-form ref="formRef" class="col queryForm">
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
             <template v-for="config in Object.keys(configs)">
@@ -33,6 +33,7 @@
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
                   :use-time-picker="configs.useTimePicker"
+                  :date-range-limit="configs.dateRangeLimit"
                 />
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
@@ -67,6 +68,10 @@
                   type="checkbox"
                 />
               </div>
+              <!--日期類型-(建立時間/派發時間/領取時間/逾期時間) -->
+              <div v-else-if="config === 'useReceiveDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+                <q-option-group v-model="queryForm.dateType" :options="ReceiveDateTypeList" color="primary" inline />
+              </div>
               <div v-else-if="config === 'useDepositMethod'" :class="initialEveryColumnClass">
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.deposit_method" />
               </div>
@@ -85,6 +90,8 @@
                   :label="config === 'useIp' ? 'IP' : $t('query_params.' + camelToSnake(config.substring(3)))"
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
+                  :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
+                  lazy-rules="blur"
                 />
               </div>
             </template>
@@ -94,9 +101,14 @@
             </div>
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-              <q-btn color="success" class="full-width full-height" @click="onSubmit()" :loading="spinShow">{{
-                $t("btn.search")
-              }}</q-btn>
+              <q-btn
+                color="success"
+                class="full-width full-height"
+                style="max-height: 2.5rem"
+                @click="onSubmit()"
+                :loading="spinShow"
+                >{{ $t("btn.search") }}</q-btn
+              >
             </div>
           </div>
         </q-slide-transition>
@@ -141,7 +153,7 @@
   import * as CONSTANTS from "@/utils/constants"
   import { injectStrict } from "@/utils/injectTyped"
   import { storeToRefs } from "pinia"
-  import { useQuasar } from "quasar"
+  import { useQuasar, type QForm } from "quasar"
   import { equals } from "ramda"
   import {
     PropType,
@@ -168,7 +180,8 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat, genSevenDay } = useCommon()
+  const { genTimeFormat, genDate, numberEnumToArray } = useCommon()
+
   const store = useQueryStore()
   const eventbus = injectStrict(EventBusKey)
   const timezoneStore = useTimeZoneStore()
@@ -196,6 +209,7 @@
 
   const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
 
+  const formRef = ref<QForm | null>(null)
   const queryForm = reactive<Partial<IQueryParams>>({})
 
   defineExpose({
@@ -224,7 +238,8 @@
   // 下拉選單資料
   let dropdownData = reactive({
     dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[],
-    betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[]
+    betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[],
+    ReceiveDateTypeList: [] as IDropdownItem<CONSTANTS.RECEIVE_DATE_TYPE.Enums>[]
   })
 
   // 分頁資料
@@ -272,10 +287,14 @@
   }
 
   async function handleSubmit() {
+    const formValidate = await formRef.value?.validate()
+    if (!formValidate) return
+
     if (
       props.configs.useDatePicker ||
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
+      props.configs.useReceiveDateType ||
       props.configs.useMultiDateType
     ) {
       if (!props.configs.dateTimeIsUnnecessary && (!dateTimeSelector.from || !dateTimeSelector.to)) {
@@ -428,7 +447,8 @@
     "walletType",
     "selfExclusionStatus",
     "activeStatus",
-    "gamingSite"
+    "gamingSite",
+    "gamingSiteAll"
   ]
 
   // 映射配置和相應的name值
@@ -461,6 +481,7 @@
     useMultiDateType: "dateType",
     useMultiBetReportDateType: "dateType",
     useBetReportDateType: "dateType",
+    useReceiveDateType: "dateType",
     useQuotaType: "quotaType",
     useOrderNumber: "orderNumber",
     useQuotaModifyReason: "quotaModifyReason",
@@ -506,6 +527,7 @@
     useTradingActionType: "tradingActionType",
     useGroupName: "groupName",
     useGiftType: "giftType",
+    useGiftName: "giftName",
     useReceiveStatus: "receiveStatus",
     useUsername: "username",
     useAccount: "account",
@@ -514,7 +536,8 @@
     useSelfExclusionStatus: "selfExclusionStatus",
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
-    useGamingSite: "gaming_site"
+    useGamingSite: "gaming_site",
+    useGamingSiteAll: "gaming_site"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -534,6 +557,8 @@
         queryForm[fieldName] = resetValues[fieldName] !== undefined ? resetValues[fieldName] : undefined
       }
     })
+
+    formRef.value?.resetValidation()
   }
 
   function onExport() {
@@ -609,31 +634,43 @@
     }
 
     if (props.configs.useDateType || props.configs.useBetReportDateType) {
-      queryForm.dateTyp = CONSTANTS.DATE_TYPE.Enums.Apply
+      queryForm.dateType = CONSTANTS.DATE_TYPE.Enums.Apply
     }
 
+    if (props.configs.useReceiveDateType) {
+      queryForm.dateType = CONSTANTS.RECEIVE_DATE_TYPE.Enums.Created
+    }
     if (props.configs.useMultiDateType && !queryForm.multiDateType) {
       queryForm.multiDateType = []
     }
     if (props.configs.useMultiBetReportDateType && !queryForm.multiDateType) {
       queryForm.multiDateType = []
     }
+    if (props.configs.useGamingSiteAll) {
+      queryForm.gaming_site = -1
+    }
 
     if (
       props.configs.useDatePicker ||
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
+      props.configs.useReceiveDateType ||
       props.configs.useMultiDateType
     ) {
       const now = new Date()
-      const sevenDaysAgo = new Date(now)
-      sevenDaysAgo.setDate(now.getDate() - 7)
+      const daysAgo = new Date(now)
+      daysAgo.setDate(
+        now.getDate() -
+          (props.configs.initialDateRange === undefined || props.configs.initialDateRange === null
+            ? 0
+            : props.configs.initialDateRange)
+      )
       if (route.query.start) {
         try {
           dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd", false)
           console.log(dateTimeSelector.from)
         } catch (e: any) {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
+          dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
         }
 
         if (props.configs.useTimePicker) {
@@ -648,7 +685,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.from = undefined
         } else {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
+          dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.fromHms = "00:00:00"
@@ -726,6 +763,21 @@
       })
     })
     return list.slice(0, 2)
+  })
+
+  //日期類型-(建立時間/派發時間/領取時間/逾期時間)
+  const ReceiveDateTypeList = computed(() => {
+    const list: IDropdownItem<CONSTANTS.RECEIVE_DATE_TYPE.Enums>[] = []
+    numberEnumToArray(CONSTANTS.RECEIVE_DATE_TYPE.Enums).forEach((item) => {
+      list.push({
+        label: t(
+          CONSTANTS.RECEIVE_DATE_TYPE.I18nKeys[item as keyof typeof CONSTANTS.RECEIVE_DATE_TYPE.I18nKeys] ||
+            "common.unknow"
+        ),
+        value: item as number
+      })
+    })
+    return list
   })
 
   /*function onQueryForm() {

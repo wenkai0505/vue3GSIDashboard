@@ -3,14 +3,22 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div
-          class="row q-mb-md justify-start m-12-t"
-          v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()"
-        >
-          <q-btn outline color="main-color" @click="onBatch">
+        <div class="row q-mb-md justify-start m-12-t">
+          <q-btn outline color="main-color" @click="onExport" class="q-mr-md">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
+          <q-btn
+            outline
+            color="main-color"
+            @click="onBatch"
+            v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()"
+          >
             {{ $t("btn.distribute_all") }}
           </q-btn>
-          <span class="q-pt-sm q-ml-md">{{ $t("common.sure_to_distribute_all_tip") }}</span>
+          <span class="q-pt-sm q-ml-md" v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()">{{
+            $t("common.sure_to_distribute_all_tip")
+          }}</span>
         </div>
         <q-table
           square
@@ -92,7 +100,7 @@
 <script lang="ts" setup>
   import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar, Notify } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -101,7 +109,8 @@
   import {
     getCommssionDetailDetail,
     postCommssionDetailDistributeAll,
-    postCommssionDetailMandatoryDistribution
+    postCommssionDetailMandatoryDistribution,
+    commssionDetailExport
   } from "@/api/commissionManagement"
   import type {
     postCommssionDistributeAll,
@@ -115,6 +124,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
   const $q = useQuasar()
@@ -297,6 +307,23 @@
 
   function onBatch() {
     openbatchDialog()
+  }
+
+  // 匯出
+  const { getExportPath } = useExport()
+  const onExport = async (params: GetCommissionDetailDetail) => {
+    const response: any = await commssionDetailExport(catchQueryForm.id as number)
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    }
   }
 </script>
 

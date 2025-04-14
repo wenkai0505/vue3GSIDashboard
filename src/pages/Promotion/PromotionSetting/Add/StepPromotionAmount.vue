@@ -106,7 +106,8 @@
             currency: currency.currency,
             condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
             amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
-            level: item.level
+            level: item.level,
+            type: form.value.rewardType as PROMOTION_REWARD_TYPE.Enums
           }
           form.value.reward.push(
             rewardItem as {

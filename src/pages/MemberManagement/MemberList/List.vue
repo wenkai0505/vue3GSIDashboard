@@ -67,6 +67,11 @@
                 {{ props.row.account }}
               </q-td>
 
+              <!-- 活躍狀態 -->
+              <q-td key="active_status" :props="props">
+                {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
+              </q-td>
+
               <!-- 推薦人 -->
               <q-td key="ref_account" :props="props">
                 {{ props.row.ref_account || "-" }}
@@ -92,7 +97,10 @@
               <q-td key="labels" :props="props">
                 {{ props.row.labels }}
               </q-td>
-
+              <!-- 遊戲場地 -->
+              <q-td key="gaming_site" :props="props">
+                {{ getGameSite(props.row.gaming_site) }}
+              </q-td>
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
                 <q-toggle
@@ -104,6 +112,13 @@
                   :disable="!permission.edit"
                   @update:model-value="updateStatus(props.row)"
                 />
+              </q-td>
+
+              <!-- 排除會員標籤 -->
+              <q-td key="self_exclusion_status" :props="props">
+                {{
+                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
+                }}
               </q-td>
 
               <!-- 帳號凍結 -->
@@ -156,7 +171,7 @@
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
 
-  import { ERROR_CODE } from "@/utils/constants"
+  import { ERROR_CODE, ACTIVE_STATUS_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -282,7 +297,8 @@
     useGamingSite: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
-    dateTimeIsUnnecessary: true
+    dateTimeIsUnnecessary: true,
+    usePhone: true
   })
   const currentCurrency = ref(0)
 
@@ -335,6 +351,13 @@
         align: "center"
       },
       {
+        name: "active_status",
+        label: t("table_header.active_status"),
+        field: "active_status",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "ref_account",
         label: t("table_header.recommender"),
         field: "ref_account",
@@ -377,9 +400,23 @@
         align: "center"
       },
       {
+        name: "gaming_site",
+        label: t("table_header.game_site"),
+        field: "gaming_site",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "enabled",
         label: t("table_header.enable_or_disable"),
         field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "self_exclusion_status",
+        label: t("query_params.self_exclusion_status"),
+        field: "self_exclusion_status",
         sortable: false,
         align: "center"
       },
@@ -424,6 +461,7 @@
   onMounted(async () => {
     await queryStore.getMemberLevel()
     await queryStore.getCurrencyList()
+    await queryStore.getGameSiteDropdown()
 
     if (route.query.currency_id) {
       currentCurrency.value = parseInt(route.query.currency_id as string)
@@ -454,6 +492,15 @@
   function getBalance(wallets: Wallet[]) {
     const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
     return moneyFormat(format?.balance) || ""
+  }
+
+  function getGameSite(gameSiteId: number) {
+    for (const item of queryStore.gameSiteDropdown) {
+      if (item.value === gameSiteId) {
+        return t(`member_customize_column.${item.label}`)
+      }
+    }
+    return "-"
   }
 
   const onExport = async () => {

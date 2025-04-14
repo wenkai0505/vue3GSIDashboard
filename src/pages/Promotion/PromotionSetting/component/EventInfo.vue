@@ -357,7 +357,7 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const { preciseAdd, preciseSubtract } = useDecimal()
-  const { genWeeksStartSun, numberEnumToArray } = useCommon()
+  const { genWeeks, numberEnumToArray } = useCommon()
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
@@ -389,7 +389,7 @@
     })
   })
   const weekDropdownList = computed(() => {
-    const weeks = genWeeksStartSun()
+    const weeks = genWeeks()
     return weeks.map((e) => {
       const label = t(e.label)
       return {

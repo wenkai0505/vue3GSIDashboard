@@ -57,5 +57,14 @@ export const availableLanguages = [
     key: "th",
     i18nKey: "th",
     backendKey: "th"
+  },
+  {
+    label: "Bahasa Indonesia",
+    value: "id",
+    path: "../assets/images/common/flag-id.png",
+    imgFile: "flag-id.png",
+    key: "id",
+    i18nKey: "id",
+    backendKey: "id"
   }
 ]
