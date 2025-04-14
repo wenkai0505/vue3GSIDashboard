@@ -1749,6 +1749,11 @@ export type GetCollaborationDomain = BaseRequest & {
   size: number
 }
 
+export type ShareholderProxyLevelItem = {
+  active_account: number
+  rate: number | string
+}
+
 export type AddShareholderProxyItem = {
   settlement_switch: boolean
   agent_details_entry: boolean
@@ -1759,12 +1764,13 @@ export type AddShareholderProxyItem = {
   member_levels: number[]
   settlement_type?: SETTLEMENT_CYCLE.Enums
   settlement_week?: number
-  levelData: PromotionLevelItem[]
+  levelData: ShareholderProxyLevelItem[]
   accumulated_deposit: CurrencySetting[]
   accumulated_valid_bet: CurrencySetting[]
   commission_payout_cap: CurrencySetting[]
   starting_commission_shareholder: number
   decreases_each_level: number
+  rebate_settings: ShareholderProxyLevelItem[]
 }
 
 export type UpdateShareholderProxyItem = AddShareholderProxyItem & {

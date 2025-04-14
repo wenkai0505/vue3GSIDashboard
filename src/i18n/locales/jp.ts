@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
     "welcome_backend_system": "バックエンドシステムへようこそ",
+    "allow": "許可する",
+    "deny": "拒否する",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -749,7 +751,9 @@ export default {
     "self_exclusion_status": "自己排除ステータス",
     "collaboration_domain": "ドメイン名 ",
     "ref_trans_code": "決済事業者番号",
-    "gift_name": "プロモーション名"
+    "gift_name": "プロモーション名",
+    "shareholder_level": "株主レベル",
+    "shareholder_account": "株主アカウント"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -942,8 +946,8 @@ export default {
     "delete_membertag_content": "この操作はタグを永久に削除します。続行しますか？",
     "cancel_gift_content": "この操作はボーナスをキャンセルします。続行しますか？",
     "unbind_msg": "この操作はバインドを解除します。続行しますか？",
-    "batch_member_enable_state": "このアクションにより、すべてのメンバーが有効になります。続行しますか?",
-    "batch_member_disabled_state": "この操作を行うとすべてのメンバーが非アクティブになります。続行しますか?",
+    "batch_member_enable_state": "この操作は、上記の検索条件に基づいてすべての会員を有効にします。続行しますか？",
+    "batch_member_disabled_state": "この操作は、上記の検索条件に基づいてすべての会員を無効にします。続行しますか？",
     "authenticate_account": "アカウントバインド",
     "authenticate_account_content": "この操作はこのアカウントのGoogle Authenticatorを解除します。続行しますか？",
     "unbind_account_content": "この操作は {account} のGoogle Authenticatorのバインドを解除します。続行しますか？",
@@ -1155,7 +1159,10 @@ export default {
     "device_browser": "デバイス/ブラウザ情報",
     "gaming_site": "ゲームグラウンド",
     "login_status": "ログイン状態",
-    "calculate_mode": "手数料モード"
+    "calculate_mode": "手数料モード",
+    "role": "身元",
+    "capped_commission": "上限コミッション",
+    "shareholder_level": "株主レベル"
   },
   "message": {
     "success": "成功",
@@ -1597,7 +1604,8 @@ export default {
     "total_active_members": "累計アクティブ人数",
     "maximum_commission_rate": "最大配分率",
     "starting_commission_shareholder": "レベル0株主の初期配分",
-    "decreases_each_level": "各レベルで減少"
+    "decreases_each_level": "各レベルで減少",
+    "edit_shareholder": "株主を編集"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

@@ -285,6 +285,12 @@ export type IQueryConfig = {
   /*啟用合營網域名稱 */
   useCollaborationDomain?: boolean
 
+  /** 是否啟用股東帳號 */
+  useShareholderAccount?: boolean
+
+  /** 是否啟用股東級數 */
+  useShareholderLevel?: boolean
+
   [key: string]: boolean | string | string[] | undefined | number | Array<(val: string) => string | boolean>
 }
 
@@ -369,6 +375,9 @@ export type IQueryParams = {
   walletType?: number
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
+  shareholderAccount?: string
+  shareholderLevel?: number
+
   [key: string]:
     | string
     | string[]

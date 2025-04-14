@@ -1,0 +1,38 @@
+.q-markup-table.q-table__container {
+  thead {
+    tr {
+      th {
+        border: none !important;
+        text-align: end;
+        padding: 0;
+        padding-right: 18px !important;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      td {
+        padding: 0 !important;
+        border-right: none !important;
+        border-bottom: 1px solid #666 !important;
+        background-color: #fff !important;
+      }
+    }
+  }
+}
+
+.threshold {
+  display: flex;
+  align-items: center;
+}
+
+::v-deep(.q-markup-table td:hover),
+::v-deep(.q-markup-table th:hover) {
+  background-color: transparent !important;
+  transition: none !important;
+}
+
+::v-deep(input.q-field__input) {
+  text-align: end;
+}

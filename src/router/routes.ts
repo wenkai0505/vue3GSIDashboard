@@ -190,6 +190,24 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
+            path: "/ShareholdersProxy/ShareholdersAccountSetting",
+            component: () => import("pages/ShareholdersProxy/ShareholdersAccountSetting/List.vue"),
+            meta: {
+              breadcrumb: [{ name: "帳號設定", i18nKey: "menu.account _settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
+            },
+            children: [
+              {
+                path: "",
+                name: "ShareholdersAccountSettingList",
+                component: () => import("pages/ShareholdersProxy/ShareholdersAccountSetting/List.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
             path: "/ShareholdersProxy/ShareholdersDetail",
             component: () => import("pages/ShareholdersProxy/ShareholdersDetail/Index.vue"),
             meta: {
@@ -201,25 +219,25 @@ export const routes: RouteRecordRaw[] = [
             children: [
               {
                 path: "",
-                name: "ReferralCommissionDetailList",
+                name: "ShareholdersDetailList",
                 component: () => import("pages/ShareholdersProxy/ShareholdersDetail/List.vue"),
                 meta: {}
               },
               {
                 path: "Detail/:id",
-                name: "ReferralCommissionDetail",
+                name: "ShareholdersDetail",
                 component: () => import("pages/ShareholdersProxy/ShareholdersDetail/Detail.vue"),
                 meta: {
-                  backRouteName: "ReferralCommissionDetail",
+                  backRouteName: "ShareholdersDetail",
                   disableTabs: true
                 }
               },
               {
                 path: "NestedDetail/:event_id/:entry_id",
-                name: "ReferralCommissionNestedDetail",
+                name: "ShareholdersDetailNestedDetail",
                 component: () => import("pages/ShareholdersProxy/ShareholdersDetail/NestedDetail.vue"),
                 meta: {
-                  backRouteName: "ReferralCommissionDetail",
+                  backRouteName: "ShareholdersDetail",
                   disableTabs: true
                 }
               }

@@ -35,16 +35,6 @@
                 {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
               </q-td>
 
-              <!-- 結算狀態-->
-              <q-td key="status" :props="props">
-                {{
-                  $t(
-                    REFERRAL_COMMISSION_STATUS.I18nKeys[props.row.status as REFERRAL_COMMISSION_STATUS.Enums] ||
-                      "common.unknow"
-                  )
-                }}
-              </q-td>
-
               <!-- 明細 -->
               <q-td key="actions" :props="props">
                 <q-btn color="primary" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
@@ -80,8 +70,9 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useMemberAccount: true,
     useCurrency: true,
-    useRewardType: true,
+    /*useRewardType: true,*/
     useDatePicker: true
   })
   let { search, tableData, totalSize } = useSearch(getReferralCommissionDetailList)
@@ -133,13 +124,7 @@
       sortable: false,
       align: "center"
     },
-    {
-      name: "status",
-      label: t("table_header.settlement_status"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
+
     {
       name: "actions",
       label: t("table_header.actions"),

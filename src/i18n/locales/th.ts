@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
     "welcome_backend_system": "ยินดีต้อนรับเข้าสู่ระบบแบ็กเอนด์",
+    "allow": "อนุญาต",
+    "deny": "ปฏิเสธ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -749,7 +751,9 @@ export default {
     "self_exclusion_status": "สถานะการยกเว้นตนเอง",
     "collaboration_domain": "ชื่อโดเมน",
     "ref_trans_code": "รหัสชำระเงิน",
-    "gift_name": "ชื่อของขวัญ"
+    "gift_name": "ชื่อของขวัญ",
+    "shareholder_level": "ระดับผู้ถือหุ้น",
+    "shareholder_account": "บัญชีผู้ถือหุ้น"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -942,8 +946,8 @@ export default {
     "delete_membertag_content": "การดำเนินการนี้จะลบป้ายกำกับอย่างถาวร คุณต้องการดำเนินการต่อหรือไม่?",
     "cancel_gift_content": "การดำเนินการนี้จะยกเลิกของขวัญ คุณต้องการดำเนินการต่อหรือไม่?",
     "unbind_msg": "การดำเนินการนี้จะเลิกผูก คุณต้องการดำเนินการต่อหรือไม่",
-    "batch_member_enable_state": "การดำเนินการนี้จะปิดใช้งานสมาชิกทั้งหมด คุณต้องการดำเนินการต่อหรือไม่?",
-    "batch_member_disabled_state": "การรับรองความถูกต้องของบัญชี",
+    "batch_member_enable_state": "การดำเนินการนี้จะเปิดใช้งานสมาชิกทั้งหมดตามเงื่อนไขการค้นหาด้านบน คุณต้องการดำเนินการต่อหรือไม่?",
+    "batch_member_disabled_state": "การดำเนินการนี้จะปิดใช้งานสมาชิกทั้งหมดตามเงื่อนไขการค้นหาด้านบน คุณต้องการดำเนินการต่อหรือไม่?",
     "authenticate_account": "คุณแน่ใจหรือไม่ว่าต้องการปลดล็อกการตรวจสอบสิทธิ์ Google ของบัญชีนี้",
     "authenticate_account_content": "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการผูกมัดการรับรองความถูกต้องของ Google ของ {account}",
     "unbind_account_content": "รหัสผ่าน",
@@ -1155,7 +1159,10 @@ export default {
     "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
     "gaming_site": "พื้นเกม",
     "login_status": "สถานะการเข้าสู่ระบบ",
-    "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น"
+    "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
+    "role": "ตัวตน",
+    "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
+    "shareholder_level": "ระดับผู้ถือหุ้น"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1597,7 +1604,8 @@ export default {
     "total_active_members": "จำนวนผู้ใช้งานทั้งหมด",
     "maximum_commission_rate": "อัตราส่วนแบ่งสูงสุด",
     "starting_commission_shareholder": "ส่วนแบ่งเริ่มต้นของผู้ถือหุ้นระดับ 0",
-    "decreases_each_level": "ลดลงในแต่ละระดับ"
+    "decreases_each_level": "ลดลงในแต่ละระดับ",
+    "edit_shareholder": "แก้ไขผู้ถือหุ้น"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

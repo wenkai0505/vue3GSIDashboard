@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
     "welcome_backend_system": "Chào mừng đến với hệ thống backend",
+    "allow": "Cho phép",
+    "deny": "Từ chối",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -749,7 +751,9 @@ export default {
     "self_exclusion_status": "Trạng thái tự loại trừ",
     "collaboration_domain": "Tên miền",
     "ref_trans_code": "Mã thanh toán",
-    "gift_name": "Tên quà tặng"
+    "gift_name": "Tên quà tặng",
+    "shareholder_level": "Cấp bậc cổ đông",
+    "shareholder_account": "Tài khoản cổ đông"
   },
   "table_header": {
     "before_after_login": "Trước/sau khi đăng nhập",
@@ -942,8 +946,8 @@ export default {
     "delete_membertag_content": "Hành động này sẽ xóa vĩnh viễn nhãn. Bạn có muốn tiếp tục không?",
     "cancel_gift_content": "Thao tác này sẽ hủy quà tặng. Bạn có muốn tiếp tục không?",
     "unbind_msg": "Thao tác này sẽ hủy liên kết, bạn có muốn tiếp tục không?",
-    "batch_member_enable_state": "Hành động này sẽ cho phép tất cả các thành viên. Bạn có muốn tiếp tục không?",
-    "batch_member_disabled_state": "Hành động này sẽ vô hiệu hóa tất cả các thành viên. Bạn có muốn tiếp tục không?",
+    "batch_member_enable_state": "Thao tác này sẽ kích hoạt tất cả thành viên dựa trên điều kiện tìm kiếm ở trên. Bạn có muốn tiếp tục không?",
+    "batch_member_disabled_state": "Thao tác này sẽ vô hiệu hóa tất cả thành viên dựa trên điều kiện tìm kiếm ở trên. Bạn có muốn tiếp tục không?",
     "authenticate_account": "Xác thực tài khoản",
     "authenticate_account_content": "Bạn có chắc chắn muốn mở khóa Xác thực Google của tài khoản này không?",
     "unbind_account_content": "Bạn có chắc chắn muốn hủy liên kết Xác thực Google của {account} không?",
@@ -1155,7 +1159,10 @@ export default {
     "device_browser": "Thông tin thiết bị/trình duyệt",
     "gaming_site": "Sân chơi",
     "login_status": "Trạng thái đăng nhập",
-    "calculate_mode": "Chế độ hoa hồng"
+    "calculate_mode": "Chế độ hoa hồng",
+    "role": "danh tính",
+    "capped_commission": "Hoa hồng tối đa",
+    "shareholder_level": "Cấp bậc cổ đông"
   },
   "message": {
     "success": "Thành công",
@@ -1597,7 +1604,8 @@ export default {
     "total_active_members": "Tổng số thành viên hoạt động",
     "maximum_commission_rate": "Tỷ lệ chia hoa hồng tối đa",
     "starting_commission_shareholder": "Cổ đông cấp 0 bắt đầu chia hoa hồng",
-    "decreases_each_level": "Giảm dần theo từng cấp"
+    "decreases_each_level": "Giảm dần theo từng cấp",
+    "edit_shareholder": "Chỉnh sửa cổ đông"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

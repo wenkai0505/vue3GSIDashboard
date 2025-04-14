@@ -537,7 +537,9 @@
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
     useGamingSite: "gaming_site",
-    useGamingSiteAll: "gaming_site"
+    useGamingSiteAll: "gaming_site",
+    useShareholderAccount: "shareholder_account",
+    useShareholderLevel: "shareholder_level"
   }
 
   const resetFields = Object.keys(configToNameMap)

@@ -15,29 +15,27 @@
         <div class="first_row">Lv{{ lvKey + 1 }}</div>
         <div class="first_row">
           <q-number
-            v-model.number="lvData.active_members"
+            v-model.number="lvData.active_account"
             dense
             borderless
             square
             :options="generalOptions"
-            @update:model-value="handleInput(lvKey, 'active_members')"
-            @focus="clearIfZero(lvData, 'active_members')"
+            @update:model-value="handleInput(lvKey, 'active_account')"
+            @focus="clearIfZero(lvData, 'active_account')"
           />
         </div>
         <div class="first_row">
           <q-number
-            v-model="lvData.commission_rate"
+            v-model="lvData.rate"
             dense
             borderless
             square
             :options="generalOptions"
-            @update:model-value="handleInput(lvKey, 'commission_rate')"
-            @focus="clearIfZero(lvData, 'commission_rate')"
+            @update:model-value="handleInput(lvKey, 'rate')"
+            @focus="clearIfZero(lvData, 'rate')"
           />%
         </div>
       </div>
-
-      
     </div>
 
     <div class="d-flex q-pt-md q-pb-lg" style="text-align: center">
@@ -84,113 +82,27 @@
   type CurrencyList = { [currency: string]: number }
   const currencyList = ref<CurrencyList>({})
   const defaultEntry = () => {
-    const currencyMap = Object.entries(currencyList.value)
     return {
-      active_members: 0,
-      commission_rate: "0",
-      net_profit: currencyMap.map(([currency, id]) => ({
-        currency_id: id,
-        currency: currency,
-        amount: 0
-      })),
-      platform_fee: currencyMap.map(([currency, id]) => ({
-        currency_id: id,
-        currency: currency,
-        amount: 0
-      }))
+      active_account: 0,
+      rate: "0"
     }
   }
-  onMounted(async () => {
-    const { data } = await getCurrencyList()
-    currencyList.value = data
-
+  onMounted(() => {
     // 防呆：如果是空陣列，新增一筆預設數據
     if (form.value.rebate_settings.length === 0) {
       form.value.rebate_settings.push(defaultEntry())
     }
 
-    const result = form.value.rebate_settings.map((item) => {
-      const currencyMap = Object.entries(currencyList.value)
-
-      // 深拷貝 item，避免直接修改原數據
-      const updatedItem = { ...item }
-
-      // 處理 net_profit 和 platform_fee
-      ;["net_profit", "platform_fee"].forEach((key) => {
-        updatedItem[key] = currencyMap.map(([currency, id]) => {
-          const existing = item[key]?.find((cid) => cid.currency_id === id)
-          return {
-            currency_id: id,
-            currency: currency,
-            amount: existing ? existing.amount : 0
-          }
-        })
-      })
+    /*const result = form.value.rebate_settings.map((item) => {
 
       return updatedItem
     })
-    /*const result = Object.entries(form.value.rebate_settings).map(([level, levelSettings]) => {
-      const defaultEntry = levelSettings[0] || {
-        active_members: 0,
-        commission_rate: 0
-      }
 
-      const currencyData = Object.entries(data).map(([currencyName, currencyId]) => {
-        const existingEntry = levelSettings.find((entry) => entry.currency_id === currencyId)
-
-        if (existingEntry) {
-          return {
-            currency: currencyName,
-            currency_id: currencyId,
-            level: existingEntry.level,
-            net_profit: existingEntry.net_profit,
-            active_members: existingEntry.active_members,
-            platform_fee: existingEntry.platform_fee,
-            commission_rate: existingEntry.commission_rate
-          }
-        }
-
-        // If not existing, add default entry
-        return {
-          currency: currencyName,
-          currency_id: currencyId,
-          level: parseInt(level, 10),
-          net_profit: 0,
-          active_members: defaultEntry.active_members,
-          platform_fee: 0,
-          commission_rate: defaultEntry.commission_rate
-        }
-      })
-
-      return {
-        level: parseInt(level, 10),
-        active_members: parseInt(defaultEntry.active_members),
-        commission_rate: parseInt(defaultEntry.commission_rate),
-        currency: currencyData
-      }
-    })*/
-    form.value.levelData = result
+    form.value.levelData = result*/
   })
 
   const addLv = () => {
-    const addDefaultEntry = () => {
-      const currencyMap = Object.entries(currencyList.value)
-      return {
-        active_members: 0,
-        commission_rate: "0",
-        net_profit: currencyMap.map(([currency, id]) => ({
-          currency_id: id,
-          currency: currency,
-          amount: 0
-        })),
-        platform_fee: currencyMap.map(([currency, id]) => ({
-          currency_id: id,
-          currency: currency,
-          amount: 0
-        }))
-      }
-    }
-    form.value.levelData.push(addDefaultEntry())
+    form.value.levelData.push(defaultEntry())
     console.log(form.value.levelData)
   }
   const minusLv = () => {
@@ -198,7 +110,7 @@
       form.value.levelData.pop() // 刪除最後一個 lv 對象
     }
   }
-  type CurrencyField = "active_members" | "commission_rate" | "net_profit" | "platform_fee" | "amount"
+  type CurrencyField = "active_account" | "rate"
 
   const clearIfZero = (item: any, field: CurrencyField) => {
     if (item[field] <= 0) {
@@ -341,129 +253,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .q-markup-table.q-table__container {
-    thead {
-      tr {
-        th {
-          border: none !important;
-          text-align: end;
-          padding: 0;
-          padding-right: 18px !important;
-        }
-      }
-    }
-
-    tbody {
-      tr {
-        td {
-          padding: 0 !important;
-          border-right: none !important;
-          border-bottom: 1px solid #666 !important;
-          background-color: #fff !important;
-        }
-      }
-    }
-  }
-  .threshold {
-    display: flex;
-    align-items: center;
-  }
-  ::v-deep(.q-markup-table td:hover),
-  ::v-deep(.q-markup-table th:hover) {
-    background-color: transparent !important;
-    transition: none !important;
-  }
-</style>
-<style scoped>
-  ::v-deep(input.q-field__input) {
-    text-align: end;
-  }
-  /* ::v-deep(.q-field) {
-    width: 10%;
-  }*/
-  .containers {
-    width: 100%;
-    background-color: white;
-    border: 1px solid #ddd;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-
-  .header {
-    display: flex;
-    background-color: #652dcc; /* 紫色背景 */
-    color: white;
-    padding: 10px;
-    align-items: center;
-  }
-
-  .header div {
-    flex: 1;
-    text-align: center;
-  }
-
-  .header div:first-child {
-    flex: 1;
-  }
-
-  .row {
-    display: flex;
-  }
-
-  .row div {
-    flex: 1;
-    padding: 10px;
-    text-align: center;
-    border-right: 1px solid #ddd;
-  }
-
-  .row div:last-child {
-    border-right: none;
-  }
-  .first_row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .section-title {
-    background-color: #652dcc; /* 深紫色背景 */
-    color: white;
-    text-align: center;
-    padding: 10px;
-    border-top: 1px solid #ddd;
-  }
-
-  .currency-row {
-    display: flex;
-    background-color: #652dcc; /* 更深紫色 */
-    color: white;
-    border-top: 1px solid #ddd;
-  }
-
-  .currency-row div {
-    flex: 1;
-    padding: 10px;
-    text-align: center;
-    border-right: 1px solid white;
-  }
-
-  .currency-row div:last-child {
-    border-right: none;
-  }
-
-  .currency-row-input {
-    display: flex;
-    color: white;
-  }
-
-  .currency-row-input div {
-    flex: 1;
-    padding: 10px;
-    text-align: center;
-    ::v-deep(.q-field__control) {
-      &::before {
-        border: 0 !important;
-      }
-    }
-  }
+  @import "@/css/table.scss";
 </style>

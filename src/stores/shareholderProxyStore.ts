@@ -33,7 +33,8 @@ export const useShareholderProxyStore = defineStore("shareholderProxyStore", {
         accumulated_valid_bet: [],
         commission_payout_cap: [],
         starting_commission_shareholder: 0,
-        decreases_each_level: 0
+        decreases_each_level: 0,
+        rebate_settings: []
       }
     }
   },

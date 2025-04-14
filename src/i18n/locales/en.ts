@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
     "welcome_backend_system": "Welcome to the Backend System ",
+    "allow": "Allow",
+    "deny": "Deny",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -674,7 +676,7 @@ export default {
     "general_agent_account": "General agent account",
     "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
-    "status": "Game access",
+    "status": "Betting",
     "deposit_status": "Deposit status",
     "withdraw_status": "Withdraw status",
     "product_name": "Product",
@@ -749,7 +751,9 @@ export default {
     "self_exclusion_status": "Self-Exclusion Status",
     "collaboration_domain": "Domain Name",
     "ref_trans_code": "Merchant ID",
-    "gift_name": "Gift Name"
+    "gift_name": "Gift Name",
+    "shareholder_level": "Shareholder Level",
+    "shareholder_account": "Shareholder Account"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -772,7 +776,7 @@ export default {
     "member_level": "Membership level",
     "member_new_level": "Modified membership level",
     "member_tag": "member tag",
-    "enable_or_disable": "Game access",
+    "enable_or_disable": "Betting",
     "account_frozen": "Admin Ban",
     "function": "Function",
     "deposit_number": "Deposit Number",
@@ -942,8 +946,8 @@ export default {
     "delete_membertag_content": "This action will permanently delete the label. Do you want to continue?",
     "cancel_gift_content": "This operation will cancel the gift. Do you want to continue?",
     "unbind_msg": "This operation will unbind, do you want to continue?",
-    "batch_member_enable_state": "This action will enable all members. Do you want to continue?",
-    "batch_member_disabled_state": "This action will deactivate all members. Do you want to continue?",
+    "batch_member_enable_state": "This action will enable all members based on the above search criteria. Do you want to continue?",
+    "batch_member_disabled_state": "This action will disable all members based on the above search criteria. Do you want to continue?",
     "authenticate_account": "Account authentication",
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
     "unbind_account_content": "Are you sure you want to unbind the Google Authentication of {account}?",
@@ -1155,7 +1159,10 @@ export default {
     "device_browser": "Device/Browser Info",
     "gaming_site": "Gaming Site",
     "login_status": "Login Status",
-    "calculate_mode": "Commission Mode"
+    "calculate_mode": "Commission Mode",
+    "role": "Identity",
+    "capped_commission": "Capped Commission",
+    "shareholder_level": "Shareholder Level"
   },
   "message": {
     "success": "Success",
@@ -1597,7 +1604,8 @@ export default {
     "total_active_members": "Total Active Members",
     "maximum_commission_rate": "Maximum Commission Rate",
     "starting_commission_shareholder": "Starting Commission for Level 0 Shareholder",
-    "decreases_each_level": "Decreases at Each Level"
+    "decreases_each_level": "Decreases at Each Level",
+    "edit_shareholder": "Edit Shareholder"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
     "welcome_backend_system": "欢迎来到后台系统",
+    "allow": "允许",
+    "deny": "拒绝",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -674,7 +676,7 @@ export default {
     "general_agent_account": "总代帐号",
     "agent_account": "代理帐号",
     "account_flow_type": "帐变类型",
-    "status": "启/停用",
+    "status": "可否投注",
     "deposit_status": "存款方式",
     "withdraw_status": "取款方式",
     "product_name": "产品",
@@ -749,7 +751,9 @@ export default {
     "self_exclusion_status": "自我排除状态",
     "collaboration_domain": "网域名称",
     "ref_trans_code": "支付商编号",
-    "gift_name": "礼金名称"
+    "gift_name": "礼金名称",
+    "shareholder_level": "股东级数",
+    "shareholder_account": "股东账号"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -772,7 +776,7 @@ export default {
     "member_level": "会员层级",
     "member_new_level": "异动后层级",
     "member_tag": "会员标签",
-    "enable_or_disable": "启/停用",
+    "enable_or_disable": "可否投注",
     "account_frozen": "帐号冻结",
     "function": "功能",
     "deposit_number": "存款编号",
@@ -942,8 +946,8 @@ export default {
     "delete_membertag_content": "此操作将永久删除标签，是否继续？",
     "cancel_gift_content": "此操作将取消礼金，是否继续？",
     "unbind_msg": "此操作将解除绑定，是否继续？",
-    "batch_member_enable_state": "此操作将启用所有会员，是否继续？",
-    "batch_member_disabled_state": "此操作将停用所有会员，是否继续？",
+    "batch_member_enable_state": "此操作会根据上方搜索条件启用所有会员，是否继续？",
+    "batch_member_disabled_state": "此操作会根据上方搜索条件停用所有会员，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的谷歌身份验证器，是否继续？",
     "unbind_account_content": "此操作将解綁 {account} 的谷歌身份验证器，是否继续？",
@@ -1155,7 +1159,10 @@ export default {
     "device_browser": "设备/浏览器信息",
     "gaming_site": "游戏场地",
     "login_status": "登录状态",
-    "calculate_mode": "佣金计算模式"
+    "calculate_mode": "佣金计算模式",
+    "role": "身分",
+    "capped_commission": "封顶占成",
+    "shareholder_level": "股东级数"
   },
   "message": {
     "success": "成功",
@@ -1597,7 +1604,8 @@ export default {
     "total_active_members": "累计活跃人数",
     "maximum_commission_rate": "最高占成比例",
     "starting_commission_shareholder": "0级股东起始占成",
-    "decreases_each_level": "每级递减"
+    "decreases_each_level": "每级递减",
+    "edit_shareholder": "编辑股东"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
