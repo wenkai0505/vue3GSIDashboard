@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "",
     "level_num": "",
     "rebate_level_configuration": "",
+    "game_type_ecasino": "",
+    "game_type_sport_betting": "",
+    "welcome_backend_system": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -512,7 +515,8 @@ export default {
     "collaboration_setting": "",
     "collaboration_review": "",
     "collaboration_detail": "",
-    "session_log": ""
+    "session_log": "",
+    "dashboard": ""
   },
   "btn": {
     "query": "",

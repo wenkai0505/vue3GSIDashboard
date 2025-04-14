@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "Confirm batch distribution?",
     "confirm_batch_reject_distribution": "Confirm batch rejection of distribution?",
     "confirm_distribution_of_all": "Confirm distribution of all?",
-    "distributed_cannot_cancel": "＊Cannot be canceled after distribution",
+    "distributed_cannot_cancel": "Once issued, it cannot be canceled. Do you still want to proceed?",
     "suto_to_reject_event": "Please confirm your refusal to distribute rewards for this event?",
     "sure_to_delete_commission": "Do you confirm the deletion of this rebate setting?",
     "edit_commission_group": "Edit Rebate Group",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "Cash Gift Distribution",
     "level_num": "Level {num}",
     "rebate_level_configuration": "Rebate Level Configuration",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "Welcome to the Backend System ",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -512,7 +515,8 @@ export default {
     "collaboration_setting": "Affiliate Program Setup",
     "collaboration_review": "Affiliate Program Review",
     "collaboration_detail": "Affiliate Program Details",
-    "session_log": "Session Log"
+    "session_log": "Session Log",
+    "dashboard": "Dashboard"
   },
   "btn": {
     "query": "params",

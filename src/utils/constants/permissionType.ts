@@ -3,5 +3,8 @@ export enum Enums {
   Edit = "edit",
 
   /** 匯出 */
-  Export = "export"
+  Export = "export",
+
+  /** 查看 */
+  View = "view"
 }

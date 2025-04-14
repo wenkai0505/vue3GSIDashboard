@@ -225,7 +225,7 @@ export default {
     "confirm_batch_distribution": "一括配布を確認しますか？",
     "confirm_batch_reject_distribution": "一括配布の拒否を確認しますか？",
     "confirm_distribution_of_all": "すべての配布を確認しますか？",
-    "distributed_cannot_cancel": "発行後は取り消せません",
+    "distributed_cannot_cancel": "配布後はキャンセルできませんが、本当に配布しますか？",
     "suto_to_reject_event": "このプロモーションのリワード発行を拒否しますか？",
     "sure_to_delete_commission": "このリベート設定を削除しますか？",
     "edit_commission_group": "リベートグループの編集",
@@ -340,6 +340,9 @@ export default {
     "cash_gift_distribution": "ご祝儀配布",
     "level_num": "第{num}層",
     "rebate_level_configuration": "リベートレベル設定",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "バックエンドシステムへようこそ",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -512,7 +515,8 @@ export default {
     "collaboration_setting": "合作プログラム設定",
     "collaboration_review": "合作プログラム審査",
     "collaboration_detail": "合作プログラム明細",
-    "session_log": "プレイヤージャーナル"
+    "session_log": "プレイヤージャーナル",
+    "dashboard": "ダッシュボード"
   },
   "btn": {
     "query": "フィルター",

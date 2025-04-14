@@ -302,8 +302,9 @@
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           let menuShows = route.meta.menuShow.includes(appMode)
+
           //權限管理-主選單,總控暫時不判斷
-          if (route.meta.permission && menuShows && appMode !== ENV_MODE_ENUM.ADMIN) {
+          if (route.meta.permission && menuShows && appMode !== ENV_MODE_ENUM.ADMIN && route.path !== "/Home") {
             const permission = route.meta.permission
             menuShows = permission.some((permissionId: number) => {
               if (permissionStore.permission.hasOwnProperty(permissionId)) {
