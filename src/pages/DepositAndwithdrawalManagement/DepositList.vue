@@ -406,7 +406,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, onMounted, watch } from "vue"
+  import { ref, reactive, computed, onMounted, watch, onBeforeUnmount } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
 
@@ -527,6 +527,10 @@
 
     //取得remark
     getRemarkTemplate()
+  })
+
+  onBeforeUnmount(() => {
+    clearInterval(reloadTiimer)
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
