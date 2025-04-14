@@ -1,14 +1,17 @@
 <template>
   <q-layout view="lHh Lpr lFf">
     <q-header elevated class="custom-flex page-header">
-      <div
-        class="q-mini-drawer-hide absolute q-px-lg"
-        style="top: calc(0rem + 10px); left: calc(0rem - 5px); z-index: 1"
-      >
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
-      </div>
       <q-toolbar class="q-px-lg">
-        <q-toolbar-title class="text-bold">
+        <q-toolbar-title class="text-bold q-toolbar-title">
+          <q-btn
+            flat
+            dense
+            round
+            icon="menu"
+            aria-label="Menu"
+            @click="toggleLeftDrawer"
+            style="left: calc(0rem - 5px); z-index: 1"
+          />
           <BreadcrumbBar v-if="breadcrumbList !== undefined" :list="breadcrumbList" />
         </q-toolbar-title>
 
@@ -637,6 +640,10 @@
         font-weight: light;
         font-size: 1.125rem;
       }
+    }
+    .q-toolbar-title {
+      display: flex;
+      overflow: unset;
     }
   }
 </style>
