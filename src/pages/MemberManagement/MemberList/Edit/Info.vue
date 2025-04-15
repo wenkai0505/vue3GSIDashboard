@@ -1,9 +1,111 @@
 <template>
-  <q-card ref="observedElement" class="q-py-xl no-shadow editWrapper">
+  <q-card ref="observedElement" class="q-py-sm no-shadow editWrapper">
     <q-form @submit="onSubmit" @reset="onCancel">
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
       </q-card-section>
+      <div class="row justify-between q-mb-sm q-px-md">
+        <!-- 出款密碼 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm  q-px-none">
+            <div>{{ $t("website_settings.withdrawal_password") }}</div>
+          </q-card-section>
+
+          <q-card-actions class="q-px-none" align="left">
+            <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
+              {{ $t("website_settings.not_set") }}
+            </q-btn>
+            <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
+              {{ $t("website_settings.remove") }}
+            </q-btn>
+          </q-card-actions>
+        </q-card>
+
+        <!-- 啟停用 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm  q-px-none">
+            <div>{{ $t("query_params.status") }}</div>
+          </q-card-section>
+          <q-card-actions class="q-px-none" align="left">
+            <div class="enable">
+              <q-toggle
+                v-model="formData.enabled"
+                :color="formData.enabled ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                stack-label
+                map-options
+                :loading="spinShow"
+                :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
+              />
+            </div>
+          </q-card-actions>
+        </q-card>
+
+        <!-- 凍結 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm  q-px-none">
+            <div>{{ $t("query_params.member_frozen_status") }}</div>
+          </q-card-section>
+
+          <q-card-actions class="q-px-none" align="left">
+            <q-btn-toggle
+              v-model="formData.is_ban"
+              toggle-color="main-color"
+              map-options
+              :options="[
+                { label: t('common.un_frozen'), value: false },
+                { label: t('common.frozen'), value: true }
+              ]"
+            />
+          </q-card-actions>
+        </q-card>
+
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm  q-px-none">
+            <div>{{ $t("table_header.active_status") }} ： </div>
+          </q-card-section>
+          <q-card-actions class="q-px-none" align="left">
+            {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}
+          </q-card-actions>
+        </q-card>
+
+        <!-- 自我排除 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm q-px-none">
+            <div>{{ $t("query_params.self_exclusion_status") }}</div>
+          </q-card-section>
+
+          <q-card-actions class="q-px-none" align="left">
+            <div class="flex items-center no-wrap">
+              <q-input class="q-mr-sm" dense filled :model-value="formattedDate">
+                <template v-slot:append>
+                  <q-icon name="event" class="cursor-pointer">
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                      <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
+                        <div class="row items-center justify-end">
+                          <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
+                        </div>
+                      </q-date>
+                    </q-popup-proxy>
+                  </q-icon>
+                </template>
+              </q-input>
+
+              <q-btn-toggle
+                readonly
+                :model-value="isSelfExcluded()"
+                toggle-color="main-color"
+                map-options
+                :options="[
+                  { label: $t('common.self_active'), value: false },
+                  { label: $t('common.self_excluded'), value: true }
+                ]"
+              />
+            </div>
+          </q-card-actions>
+        </q-card>
+      </div>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
           <template v-for="item in memberColumnList" :key="item.column_name">
@@ -43,103 +145,7 @@
 
           <div class="col-12"></div>
 
-          <!-- 出款密碼 -->
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("website_settings.withdrawal_password") }}</div>
-            </q-card-section>
 
-            <q-card-actions align="left">
-              <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
-                {{ $t("website_settings.not_set") }}
-              </q-btn>
-              <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
-                {{ $t("website_settings.remove") }}
-              </q-btn>
-            </q-card-actions>
-          </q-card>
-
-          <!-- 啟停用 -->
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.status") }}</div>
-            </q-card-section>
-            <q-card-actions align="left">
-              <div class="enable">
-                <q-toggle
-                  v-model="formData.enabled"
-                  :color="formData.enabled ? 'positive' : 'negative'"
-                  :false-value="false"
-                  :true-value="true"
-                  stack-label
-                  map-options
-                  :loading="spinShow"
-                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-                />
-              </div>
-            </q-card-actions>
-          </q-card>
-
-          <!-- 凍結 -->
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.member_frozen_status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
-            </q-card-actions>
-          </q-card>
-
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("table_header.active_status") }} ： {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}</div>
-            </q-card-section>
-          </q-card>
-
-          <!-- 自我排除 -->
-          <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.self_exclusion_status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <div class="flex items-center no-wrap">
-                <q-input class="q-mr-sm" dense filled :model-value="formattedDate">
-                  <template v-slot:append>
-                    <q-icon name="event" class="cursor-pointer">
-                      <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                        <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
-                          <div class="row items-center justify-end">
-                            <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
-                          </div>
-                        </q-date>
-                      </q-popup-proxy>
-                    </q-icon>
-                  </template>
-                </q-input>
-
-                <q-btn-toggle
-                  readonly
-                  :model-value="isSelfExcluded()"
-                  toggle-color="main-color"
-                  map-options
-                  :options="[
-                    { label: $t('common.self_active'), value: false },
-                    { label: $t('common.self_excluded'), value: true }
-                  ]"
-                />
-              </div>
-            </q-card-actions>
-          </q-card>
         </div>
       </q-card-section>
 
@@ -960,6 +966,7 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
+  @import "@/css/odin-issue.scss";
 
   /*::v-deep(.q-textarea .q-field__control) {
     height: 56px;
