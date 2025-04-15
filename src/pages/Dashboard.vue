@@ -4,7 +4,6 @@
       v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
       class="col-12 row"
     >
-
       <!-- 今日存提款統計板 -->
       <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard q-mr-auto">
         <q-card-section class="q-pb-none">
@@ -71,24 +70,6 @@
     </div>
     <div class="row">
       <q-card class="chartCard q-mr-auto">
-        <q-card-section class="q-pb-none">
-          <div class="text-h5 text-grey-8 text-bold row items-center">
-            <span>{{ $t("reward_type.today_bet_details") }}</span>
-            <q-space />
-            <q-select
-              v-model="statisticsCurrency"
-              :options="dropdownData.currencyList"
-              outlined
-              dense
-              emit-value
-              map-options
-              color="primary"
-              style="min-width: 4.6875rem"
-              :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
-            />
-          </div>
-        </q-card-section>
-
         <!-- 投注詳情統計 -->
         <q-card-section class="q-pa-md">
           <div class="row q-col-gutter-md">
@@ -122,8 +103,6 @@
       </q-card>
 
       <div class="row q-col-gutter-md SupplierCard">
-
-
         <!-- 排行榜 -->
         <!-- 今日熱門供應商 -->
         <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
@@ -131,27 +110,26 @@
         </div>
 
         <!-- 今日流量排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12  h-100">
+        <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
           <Traffic :datas="rankTableData[RankEnum.Traffic]" class="h-100" />
         </div>
 
         <!-- 今日存款排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12  h-100">
+        <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
           <Deposit :datas="rankTableData[RankEnum.Deposit]" class="h-100" />
         </div>
 
         <!-- 今日投注排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12  h-100">
+        <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
           <Betting :datas="rankTableData[RankEnum.Betting]" class="h-100" />
         </div>
 
         <!-- 今日熱門產品排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12  h-100">
+        <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
           <Product :datas="rankTableData[RankEnum.Product]" class="h-100" />
         </div>
       </div>
     </div>
-
   </div>
 </template>
 
@@ -177,6 +155,7 @@
   import Product from "@/components/dashboard/Product.vue"
   import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useCurrencyStore } from "src/stores/currencyStore"
   import { getCurrencyList, getDashboard } from "@/api/common"
   import { STATISTICS, CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -194,6 +173,7 @@
   const timezoneStore = useTimeZoneStore()
   const { isAnibetAgent } = useUserInfo()
   const { t } = useI18n()
+  const currencyStore = useCurrencyStore()
   enum ChartColumn {
     Betting = "total_betting",
     Winloss = "total_winloss",
@@ -408,7 +388,9 @@
 
   const store = useQueryStore()
 
-  const statisticsCurrency = ref<number>(0)
+  const statisticsCurrency = computed(() => {
+    return currencyStore.currentCurrency || ""
+  })
   const statisticsRangeList = ref<number[]>([7, 14, 30])
   const statisticsRange = ref<number>(7)
   let dropdownData = reactive<{
@@ -626,15 +608,6 @@
         value: currencyValue
       })
     })
-
-    if (dropdownData.currencyList && dropdownData.currencyList.length) {
-      let { currency_id } = route.query
-      if (currency_id && dropdownData.currencyList.some((item) => item.value === parseInt(currency_id as string))) {
-        statisticsCurrency.value = parseInt(currency_id as string)
-      } else {
-        statisticsCurrency.value = dropdownData.currencyList[0].value
-      }
-    }
 
     let { range } = route.query
     if (range && statisticsRangeList.value.some((item) => item === parseInt(range as string))) {

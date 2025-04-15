@@ -185,6 +185,7 @@
   import { useLanguageStore } from "@/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
   import { useEnv } from "src/hook/useEnv"
+  import { useCurrencyStore } from "src/stores/currencyStore"
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -195,7 +196,7 @@
   const $q = useQuasar()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-
+  const currencyStore = useCurrencyStore()
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
       dialogLabelI18nKey: "btn.tip",
@@ -321,21 +322,20 @@
   let catchQueryForm: GetMemberList
   async function onSubmit(queryForm: GetMemberList) {
     catchQueryForm = queryForm
-    if (currentCurrency.value) {
-      catchQueryForm.currency_id = currentCurrency.value
+    if (!currentCurrency.value) {
+      const currency = parseInt(currencyStore.currentCurrency)
+      currentCurrency.value = currency !== 0 ? currency : queryStore.currencyList[0].value
     }
+    catchQueryForm.currency_id = currentCurrency.value
+
     catchQueryForm.order_type = orderType.value
     catchQueryForm.sort_type = sortType.value
     await search(catchQueryForm)
   }
 
   function handleCurrency(currency_id: number) {
-    router.replace({
-      query: {
-        ...route.query,
-        currency_id
-      }
-    })
+    currentCurrency.value = currency_id
+    catchQueryForm.currency_id = currency_id
     onSubmit(catchQueryForm)
   }
 
@@ -471,24 +471,6 @@
     await queryStore.getMemberLevel()
     await queryStore.getCurrencyList()
     await queryStore.getGameSiteDropdown()
-
-    if (route.query.currency_id) {
-      currentCurrency.value = parseInt(route.query.currency_id as string)
-      catchQueryForm.currency_id = currentCurrency.value
-      return
-    }
-
-    if (queryStore.currencyList.length > 0) {
-      currentCurrency.value = queryStore.currencyList[0].value
-      const currency_id = currentCurrency.value
-      router.replace({
-        query: {
-          ...route.query,
-          currency_id
-        }
-      })
-      catchQueryForm.currency_id = currentCurrency.value
-    }
   })
   function getLevel(memberLevel: number) {
     for (const item of queryStore.memberLevel) {
@@ -561,6 +543,16 @@
       queryStore.getMemberLevel()
     },
     { immediate: false }
+  )
+  watch(
+    () => currencyStore.currentCurrency,
+    (newValue) => {
+      if (!newValue) {
+        return
+      }
+      currentCurrency.value = newValue
+      onSubmit(catchQueryForm)
+    }
   )
 </script>
 
