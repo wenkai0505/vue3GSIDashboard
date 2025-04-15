@@ -758,6 +758,7 @@ export default {
     "no_reload": "No Reload"
   },
   "table_header": {
+    "member": "member",
     "before_after_login": "Before/after login",
     "member_account": "Member Account",
     "account_flow_number": "ID",

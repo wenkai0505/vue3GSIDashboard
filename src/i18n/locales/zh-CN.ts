@@ -758,6 +758,7 @@ export default {
     "no_reload": "不更新"
   },
   "table_header": {
+    "member": "会员",
     "before_after_login": "登入前/后",
     "member_account": "会员帐号",
     "account_flow_number": "帐变编号",

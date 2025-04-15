@@ -758,6 +758,7 @@ export default {
     "no_reload": "リロードしない"
   },
   "table_header": {
+    "member": "会員",
     "before_after_login": "ログイン前/後",
     "member_account": "会員アカウント",
     "account_flow_number": "取引番号",
