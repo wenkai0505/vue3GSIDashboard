@@ -532,7 +532,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted, ref, reactive, computed, watchEffect } from "vue"
+  import { onMounted, ref, reactive, computed, watchEffect, watch } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
@@ -569,6 +569,7 @@
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { usePermission } from "@/hook/usePermission"
   import { useSiteStore } from "@/stores/siteStore"
+  import { useCurrencyStore } from "src/stores/currencyStore"
 
   const siteStore = useSiteStore()
   const { t } = useI18n()
@@ -579,6 +580,7 @@
   const languageStore = useLanguageStore()
   const store = useQueryStore()
   const { permission } = usePermission()
+  const currencyStore = useCurrencyStore()
 
   const allowEdit = ref(false)
   const levelSettings = reactive({
@@ -884,7 +886,9 @@
 
   onMounted(async () => {
     await store.getCurrencyList()
-    levelSettings.currentCurrency = store.currencyList[0].value
+
+    const currency = parseInt(currencyStore.currentCurrency)
+    levelSettings.currentCurrency = currency !== 0 ? currency : store.currencyList[0].value
     //取得上方的層級編輯資料
     if (!siteStore.isCredit) {
       getLevelDefaultSettings()
@@ -1057,6 +1061,16 @@
       max: ""
     }
   }
+
+  watch(
+    () => currencyStore.currentCurrency,
+    (newValue) => {
+      if (!newValue) {
+        return
+      }
+      levelSettings.currentCurrency = newValue
+    }
+  )
 </script>
 
 <style lang="scss" scoped>
