@@ -1120,4 +1120,10 @@
       }
     }
   }
+
+  .reloadInterval {
+    :deep(.q-field__control) {
+      border-radius: 6px;
+    }
+  }
 </style>

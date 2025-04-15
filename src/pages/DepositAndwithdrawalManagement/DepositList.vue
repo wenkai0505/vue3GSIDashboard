@@ -15,8 +15,8 @@
             emit-value
             map-options
             color="primary"
-            class="q-ml-md"
-            style="min-width: 4.6875rem"
+            class="q-ml-md reloadInterval"
+            style="min-width: 4.6875rem;"
             :option-label="(item) => !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })"
           />
           <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
@@ -43,54 +43,56 @@
               </q-td>
               <!-- <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)"> -->
               <q-td key="member_account" :props="props">
-                <!-- <q-btn flat fab-mini color="blue">
-                  {{ props.row.member_account }}
-                </q-btn> -->
+                <div class="column">
+                  <span>{{ props.row.member_account }}</span>
+                  <span>{{ props.row.member_name }}</span>
+                </div>
 
-                {{ props.row.member_account }}
               </q-td>
-              <q-td key="member_name" :props="props">
-                {{ props.row.member_name }}
-              </q-td>
-              <q-td key="level_name" :props="props">
+              <!-- <q-td key="level_name" :props="props">
                 {{ getDynamicLangValue(props.row.level_name) }}
-              </q-td>
+              </q-td> -->
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="payment_gateway_name" :props="props">
-                {{ props.row.payment_gateway_name }}
+                <div class="column">
+                  <span>{{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}</span>
+                  <span>{{ props.row.payment_gateway_name }}</span>
+                </div>
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
               <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount, 2) }}
+                <div class="column">
+                  <span v-if="parseFloat(props.row.deduction_fee) !== 0">{{ moneyFormat(props.row.actual_amount, 2) }}</span>
+                  <span>{{ parseFloat(props.row.deduction_fee) === 0 ? moneyFormat(props.row.amount, 2) : `${moneyFormat(props.row.amount, 2)} - ${parseFloat(props.row.deduction_fee)}` }}</span>
+
+                </div>
               </q-td>
-              <q-td key="deduction_fee" :props="props">
+              <!-- <q-td key="deduction_fee" :props="props">
                 {{ props.row.deduction_fee }}
               </q-td>
               <q-td key="actual_amount" :props="props">
                 {{ moneyFormat(props.row.actual_amount, 2) }}
-              </q-td>
+              </q-td> -->
               <q-td key="audit_amount" :props="props">
                 {{ props.row.audit_amount }}
               </q-td>
               <q-td key="promotion_amount" :props="props">
-                <span style="display: block;">
+                <span v-if="props.row.promotion_id" style="display: block;">
                   {{ props.row.promotion_amount }}
                 </span>
-                <span>
+                <span v-if="props.row.promotion_id">
                   {{ props.row.promotion_title || 'N/A' }}
                 </span>
+                <span v-else>- </span>
               </q-td>
               <q-td key="crypto" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
                 <template v-else>
-                  {{ props.row.crypto }}
+                  {{ props.row.crypto }}{{ props.row.crypto_amount }}
                 </template>
               </q-td>
-              <q-td key="crypto_amount" :props="props">
+              <!-- <q-td key="crypto_amount" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
                 <template v-else>
                   {{ props.row.crypto_amount }}
@@ -101,20 +103,35 @@
                 <template v-else>
                   {{ props.row.crypto_rate }}
                 </template>
-              </q-td>
-              <q-td key="is_first" :props="props">
+              </q-td> -->
+              <!-- <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
-              </q-td>
+              </q-td> -->
               <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
+                <div class="column">
+                  <span class="text-bold" :class="{'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success, 'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail }">{{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}</span>
+                  <span v-if="props.row.remark">[{{ props.row.remark }}]</span>
+                </div>
+
+
               </q-td>
               <!-- 失敗訊息 -->
-              <q-td key="remark" :props="props">
+              <!-- <q-td key="remark" :props="props">
                 {{ props.row.remark }}
-              </q-td>
-              <q-td key="label_count" :props="props">
+              </q-td> -->
+              <!-- <q-td key="label_count" :props="props">
                 {{ props.row.label_count }}
+              </q-td> -->
+              <!-- 審核日期 -->
+              <q-td key="verified_date" :props="props">
+                <div class="column">
+                  <span>{{ genTimeFormat(props.row.submit_date) }}</span>
+                  <span>{{ genTimeFormat(props.row.verified_date) }}</span>
+                </div>
+              </q-td>
+              <q-td key="operator" :props="props">
+                {{ props.row.operator }}
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
@@ -124,16 +141,6 @@
                 <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row)">{{
                   $t("btn.reject")
                 }}</q-btn>
-              </q-td>
-              <!-- 審核日期 -->
-              <q-td key="verified_date" :props="props">
-                {{ genTimeFormat(props.row.verified_date) }}
-              </q-td>
-              <q-td key="submit_date" :props="props">
-                {{ genTimeFormat(props.row.submit_date) }}
-              </q-td>
-              <q-td key="operator" :props="props">
-                {{ props.row.operator }}
               </q-td>
             </q-tr>
           </template>
@@ -544,39 +551,39 @@
       },
       {
         name: "member_account",
-        label: t("table_header.member_account"),
+        label: t("table_header.member"),
         field: "member_account",
         sortable: false,
         align: "center"
       },
-      {
-        name: "member_name",
-        label: t("table_header.member_name"),
-        field: "member_name",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "level_name",
-        label: t("table_header.tier_when_depositing"),
-        field: "level_name",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "member_name",
+      //   label: t("table_header.member_name"),
+      //   field: "member_name",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "level_name",
+      //   label: t("table_header.tier_when_depositing"),
+      //   field: "level_name",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "payment_type",
-        label: t("table_header.fund_method"),
+        label: t("table_header.payment_gateway"),
         field: "payment_type",
         sortable: false,
         align: "center"
       },
-      {
-        name: "payment_gateway_name",
-        label: t("table_header.payment_provider"),
-        field: "payment_gateway_name",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "payment_gateway_name",
+      //   label: t("table_header.payment_provider"),
+      //   field: "payment_gateway_name",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "currency",
         label: t("table_header.currency"),
@@ -586,25 +593,25 @@
       },
       {
         name: "amount",
-        label: t("table_header.deposit"),
+        label: t("table_header.amount"),
         field: "amount",
         sortable: false,
         align: "center"
       },
-      {
-        name: "deduction_fee",
-        label: t("table_header.handle_fee"),
-        field: "deduction_fee",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "actual_amount",
-        label: t("table_header.actual_deposit"),
-        field: "actual_amount",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "deduction_fee",
+      //   label: t("table_header.handle_fee"),
+      //   field: "deduction_fee",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "actual_amount",
+      //   label: t("table_header.actual_deposit"),
+      //   field: "actual_amount",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "audit_amount",
         label: t("table_header.audit"),
@@ -626,27 +633,27 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "crypto_amount",
-        label: t("table_header.amount"),
-        field: "crypto_amount",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "crypto_rate",
-        label: t("table_header.exchange_rate"),
-        field: "crypto_rate",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "is_first",
-        label: t("table_header.first_deposit"),
-        field: "is_first",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "crypto_amount",
+      //   label: t("table_header.amount"),
+      //   field: "crypto_amount",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "crypto_rate",
+      //   label: t("table_header.exchange_rate"),
+      //   field: "crypto_rate",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "is_first",
+      //   label: t("table_header.first_deposit"),
+      //   field: "is_first",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "status",
         label: t("table_header.save_status"),
@@ -654,17 +661,38 @@
         sortable: false,
         align: "center"
       },
+      // {
+      //   name: "remark",
+      //   label: t("table_header.failure_message"),
+      //   field: "remark",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "label_count",
+      //   label: t("table_header.member_tag"),
+      //   field: "label_count",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
-        name: "remark",
-        label: t("table_header.failure_message"),
-        field: "remark",
+        name: "verified_date",
+        label: t("table_header.date"),
+        field: "verified_date",
         sortable: false,
         align: "center"
       },
+      // {
+      //   name: "submit_date",
+      //   label: t("table_header.date_of_application"),
+      //   field: "submit_date",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
-        name: "label_count",
-        label: t("table_header.member_tag"),
-        field: "label_count",
+        name: "operator",
+        label: t("table_header.operator"),
+        field: "operator",
         sortable: false,
         align: "center"
       },
@@ -672,27 +700,6 @@
         name: "actions",
         label: t("table_header.actions"),
         field: "actions",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "verified_date",
-        label: t("table_header.review_date"),
-        field: "verified_date",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "submit_date",
-        label: t("table_header.date_of_application"),
-        field: "submit_date",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "operator",
-        label: t("table_header.operator"),
-        field: "operator",
         sortable: false,
         align: "center"
       }
@@ -1112,3 +1119,15 @@
     }
   }
 </script>
+
+<style lang="scss" scoped>
+
+.reloadInterval {
+  :deep(.q-field__control) {
+    border-radius: 6px;
+  }
+}
+:deep(.datePickerWrapper) {
+  display: block;
+}
+</style>
