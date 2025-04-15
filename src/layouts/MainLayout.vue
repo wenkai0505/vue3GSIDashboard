@@ -91,7 +91,6 @@
               </q-list>
             </q-menu>
           </q-btn>
-
           <q-select
             v-model="selectedLanguage"
             :options="availableLanguages"
