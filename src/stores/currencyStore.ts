@@ -7,7 +7,6 @@ export const useCurrencyStore = defineStore({
   }),
   actions: {
     setCurrency(newCurrency: any) {
-      console.log(newCurrency)
       this.currentCurrency = newCurrency
       localStorage.setItem("currency", newCurrency)
     }

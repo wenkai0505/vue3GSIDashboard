@@ -130,6 +130,7 @@
             style="min-width: 4.6875rem"
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="updateCurrency"
+            v-if="dropdownData.currencyList.length > 1"
           />
         </div>
       </q-toolbar>

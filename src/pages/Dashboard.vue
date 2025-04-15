@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <q-card class="q-mb-md col-12">
-      <q-card-section class="q-pb-none">
+      <!--<q-card-section class="q-pb-none">
         <div class="text-h5 text-grey-8 text-bold row">
           {{ $t("reward_type.today_bet_details") }}
           <q-space />
@@ -17,7 +17,7 @@
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
           />
         </div>
-      </q-card-section>
+      </q-card-section>-->
 
       <!-- 投注詳情統計 -->
       <q-card-section class="q-pa-md">
@@ -403,7 +403,9 @@
 
   const store = useQueryStore()
 
-  const statisticsCurrency = ref<number>(0)
+  const statisticsCurrency = computed(() => {
+    return currencyStore.currentCurrency || ""
+  })
   const statisticsRangeList = ref<number[]>([7, 14, 30])
   const statisticsRange = ref<number>(7)
   let dropdownData = reactive<{
@@ -572,20 +574,6 @@
     }
   )
 
-  watch(
-    () => currencyStore.currentCurrency,
-    (newValue) => {
-      console.log(newValue)
-      if (!newValue) {
-        return
-      }
-      statisticsCurrency.value = newValue
-    },
-    {
-      deep: true
-    }
-  )
-
   onMounted(async () => {
     chart = echarts.init(chartRef.value)
 
@@ -603,17 +591,6 @@
         value: currencyValue
       })
     })
-
-    /*if (dropdownData.currencyList && dropdownData.currencyList.length) {
-      let { currency_id } = route.query
-      if (currency_id && dropdownData.currencyList.some((item) => item.value === parseInt(currency_id as string))) {
-        statisticsCurrency.value = parseInt(currency_id as string)
-      } else {
-        statisticsCurrency.value = dropdownData.currencyList[0].value
-      }
-    }*/
-    const currency = parseInt(currencyStore.currentCurrency)
-    statisticsCurrency.value = currency !== 0 ? currency : dropdownData.currencyList[0].value
 
     let { range } = route.query
     if (range && statisticsRangeList.value.some((item) => item === parseInt(range as string))) {
