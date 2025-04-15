@@ -1888,7 +1888,8 @@ export default {
     "received": "Đã nhận",
     "unaccalimed": "Không được đánh giá",
     "cancel": "Hủy bỏ",
-    "overdue": "Quá hạn"
+    "overdue": "Quá hạn",
+    "receive_status": "Trạng thái nhận"
   },
   "account_flow_type": {
     "deposit": "Tiền gửi",

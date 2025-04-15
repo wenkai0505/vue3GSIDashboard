@@ -419,7 +419,7 @@ export default {
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
     "bet_report": "Bet Report",
-    "bet_record_inquiry": "Bet Record Inquiry",
+    "bet_record_inquiry": "Bet Record",
     "user_report": "User Report",
     "day_report": "Day Report",
     "daily_comprehensive_report": "Daily Comprehensive Report",
@@ -1832,7 +1832,7 @@ export default {
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
     "bet_report": "Bet Report",
-    "bet_record_inquiry": "Bet Record Inquiry",
+    "bet_record_inquiry": "Bet Record",
     "user_report": "User Report",
     "day_report": "Day Report",
     "file_management": "File Management",
@@ -1888,7 +1888,8 @@ export default {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
     "cancel": "Cancel",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "receive_status": "Receive Status"
   },
   "account_flow_type": {
     "deposit": "Deposit",

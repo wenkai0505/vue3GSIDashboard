@@ -1561,8 +1561,8 @@ export default {
     "rebate_ratio": "การตั้งค่าสัดส่วนการคืนเงิน กำไรของสมาชิกในแพลตฟอร์ม (ขาดทุน) * สัดส่วนการคืนเงิน%",
     "single_commission_limit": "ขีดจำกัดค่าคอมมิชชั่นการชำระครั้งเดียว",
     "add_document_tip": "ขนาดไฟล์ไม่เกิน 100MB",
-    "image_dimensions": "ขนาด: {กว้าง}*{สูง} {หน่วย}",
-    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {หน่วย}",
+    "image_dimensions": "ขนาด: {width}*{height} {unit}",
+    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {unit}",
     "recommended_square": "ขอแนะนำให้ใช้อัตราส่วนสี่เหลี่ยมจัตุรัสสำหรับรูปภาพทางเข้า",
     "image_file_size": "ขนาดไฟล์ต่ำกว่า {limit}",
     "px": "พิกเซล",
@@ -1888,7 +1888,8 @@ export default {
     "received": "ได้รับ",
     "unaccalimed": "ไม่คุ้นเคย",
     "cancel": "ยกเลิก",
-    "overdue": "เกินกำหนด"
+    "overdue": "เกินกำหนด",
+    "receive_status": "สถานะการรับ"
   },
   "account_flow_type": {
     "deposit": "เงินฝาก",

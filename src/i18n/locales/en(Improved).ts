@@ -1888,7 +1888,8 @@ export default {
     "received": "",
     "unaccalimed": "",
     "cancel": "",
-    "overdue": ""
+    "overdue": "",
+    "receive_status": ""
   },
   "account_flow_type": {
     "deposit": "",

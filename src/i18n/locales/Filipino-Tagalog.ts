@@ -67,7 +67,9 @@ export default {
   "chart_header": {},
   "repeat_distribution_type": {},
   "level_up_type": {},
-  "receive_status": {},
+  "receive_status": {
+    "receive_status": "Katayuan ng Pagtanggap"
+  },
   "account_flow_type": {},
   "kyc_type": {},
   "kyc_status": {},

@@ -1888,7 +1888,8 @@ export default {
     "received": "Diterima",
     "unaccalimed": "Belum Diambil",
     "cancel": "Dibatalkan",
-    "overdue": "Lewat Batas Waktu"
+    "overdue": "Lewat Batas Waktu",
+    "receive_status": "Status Penerimaan"
   },
   "account_flow_type": {
     "deposit": "Deposit",

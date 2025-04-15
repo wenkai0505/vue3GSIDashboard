@@ -1888,7 +1888,8 @@ export default {
     "received": "已领取",
     "unaccalimed": "未领取",
     "cancel": "取消",
-    "overdue": "逾期"
+    "overdue": "逾期",
+    "receive_status": "接收狀態"
   },
   "account_flow_type": {
     "deposit": "存款",

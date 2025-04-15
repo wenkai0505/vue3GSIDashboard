@@ -1888,7 +1888,8 @@ export default {
     "received": "受領済み",
     "unaccalimed": "未受領",
     "cancel": "取消",
-    "overdue": "延滞"
+    "overdue": "延滞",
+    "receive_status": "受取状況"
   },
   "account_flow_type": {
     "deposit": "入金",
