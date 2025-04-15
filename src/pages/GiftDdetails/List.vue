@@ -2,8 +2,8 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-end">
-          <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd()" v-if="permission.edit">
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="amber-9" @click="onAdd()" v-if="permission.edit">
             {{ $t("btn.add_gift_money") }}
             <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>

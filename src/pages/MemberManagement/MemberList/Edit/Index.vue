@@ -1,7 +1,7 @@
 <template>
-  <div class="q-pa-md">
+  <div class="q-px-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
-      <q-card-section>
+      <q-card-section class="q-pa-none">
         <div class="text-h5 text-bold text-dark">
           {{ $t("common.edit_member_account") }} <span style="color: blue">({{ memberAccount }})</span>
         </div>
@@ -140,3 +140,6 @@
     }
   })
 </script>
+<style lang="scss" scoped>
+@import "@/css/odin-issue.scss";
+</style>

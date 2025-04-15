@@ -1,0 +1,17 @@
+::v-deep(.q-field--with-bottom) {
+  padding-bottom: 0px !important;
+}
+
+::v-deep(.q-field--error) {
+  padding-bottom: 20px !important;
+}
+
+:deep(.q-tab--inactive) {
+  .q-tab__label {
+    color: #333;
+  }
+
+}
+:deep(.q-tabs__content) {
+  color: rgba(0, 0, 0, 0.24);
+}

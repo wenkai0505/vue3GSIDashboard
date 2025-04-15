@@ -372,8 +372,9 @@
       </q-form>
     </q-card>
 
-    <div class="row q-mb-md justify-between">
+    <div class="row q-mb-md">
       <q-select
+        class="q-mr-sm"
         v-model="levelSettings.currentCurrency"
         :options="currencyTags"
         dense

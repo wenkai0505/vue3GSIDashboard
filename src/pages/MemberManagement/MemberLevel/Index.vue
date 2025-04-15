@@ -79,3 +79,7 @@
     }
   })
 </script>
+
+<style lang="scss" scoped>
+@import "@/css/odin-issue.scss";
+</style>
