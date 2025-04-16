@@ -557,7 +557,7 @@
 </script>
 
 <style scoped>
-  ::v-deep(.q-field__control) {
+  /* ::v-deep(.q-field__control) {
     border-radius: 7px;
-  }
+  } */
 </style>
