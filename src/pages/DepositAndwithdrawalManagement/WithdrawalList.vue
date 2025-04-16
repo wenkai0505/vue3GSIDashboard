@@ -56,9 +56,9 @@
               <!-- <q-td key="member_name" :props="props">
                 {{ props.row.member_name }}
               </q-td> -->
-              <!-- <q-td key="level_name" :props="props">
+              <q-td key="level_name" :props="props">
                 {{ getDynamicLangValue(props.row.level_name) }}
-              </q-td> -->
+              </q-td>
               <q-td key="payment_type" :props="props">
                 <div class="column">
                   <span>{{
@@ -75,8 +75,8 @@
               </q-td>
               <q-td key="amount" :props="props">
                 <div class="column">
-                  <span>{{ moneyFormat(props.row.actual_amount, 2) }}</span>
-                  <span>{{ moneyFormat(props.row.amount, 2) }}</span>
+                  <span v-if="parseFloat(props.row.deduction_fee) !== 0">{{ moneyFormat(props.row.actual_amount, 2) }}</span>
+                  <span>{{ parseFloat(props.row.deduction_fee) === 0 ? moneyFormat(props.row.amount, 2) : `${moneyFormat(props.row.amount, 2)} - ${parseFloat(props.row.deduction_fee)}` }}</span>
                 </div>
               </q-td>
               <!-- <q-td key="deduction_fee" :props="props">
@@ -93,7 +93,7 @@
               </q-td> -->
               <q-td key="crypto" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else> {{ props.row.crypto }}{{ props.row.crypto_amount }} </template>
+                <template v-else> {{ props.row.crypto }} {{ props.row.crypto_amount }} </template>
               </q-td>
               <!-- <q-td key="crypto_amount" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
@@ -107,10 +107,10 @@
                   {{ props.row.crypto_rate }}
                 </template>
               </q-td> -->
-              <q-td key="approval_status" :props="props">
+              <!-- <q-td key="approval_status" :props="props">
                 <span v-if="props.row.approval_status"> {{ t("kyc_common.verified") }} </span>
                 <span v-else> {{ t("kyc_common.unverified") }} </span>
-              </q-td>
+              </q-td> -->
               <!-- <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
@@ -600,13 +600,13 @@
       //   sortable: false,
       //   align: "center"
       // },
-      // {
-      //   name: "level_name",
-      //   label: t("table_header.tier_when_withdrawal"),
-      //   field: "level_name",
-      //   sortable: false,
-      //   align: "center"
-      // },
+      {
+        name: "level_name",
+        label: t("table_header.tier_when_withdrawal"),
+        field: "level_name",
+        sortable: false,
+        align: "center"
+      },
       {
         name: "payment_type",
         label: t("table_header.payment_gateway"),
@@ -684,13 +684,13 @@
       //   sortable: false,
       //   align: "center"
       // },
-      {
-        name: "approval_status",
-        label: t("table_header.kyc_status"),
-        field: "approval_status",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "approval_status",
+      //   label: t("table_header.kyc_status"),
+      //   field: "approval_status",
+      //   sortable: false,
+      //   align: "center"
+      // },
       // {
       //   name: "is_first",
       //   label: t("table_header.first_withdrawal"),
@@ -1150,9 +1150,4 @@
     }
   }
 
-  .reloadInterval {
-    :deep(.q-field__control) {
-      border-radius: 6px;
-    }
-  }
 </style>
