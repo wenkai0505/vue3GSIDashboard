@@ -463,10 +463,12 @@ export const useQueryStore = defineStore("queryStore", {
         const label = e.product_name
         const value = e.product_code
         const gameType = e.game_type
+        const gameTypeId = e.game_type_id
         return {
           label,
           value,
-          gameType
+          gameType,
+          gameTypeId
         }
       })
 
