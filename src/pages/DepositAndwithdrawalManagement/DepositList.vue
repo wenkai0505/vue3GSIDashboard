@@ -89,7 +89,7 @@
               <q-td key="crypto" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
                 <template v-else>
-                  {{ props.row.crypto }}{{ props.row.crypto_amount }}
+                  {{ props.row.crypto }} {{ props.row.crypto_amount }}
                 </template>
               </q-td>
               <!-- <q-td key="crypto_amount" :props="props">
@@ -1118,11 +1118,3 @@
   }
 </script>
 
-<style lang="scss" scoped>
-
-.reloadInterval {
-  :deep(.q-field__control) {
-    border-radius: 6px;
-  }
-}
-</style>
