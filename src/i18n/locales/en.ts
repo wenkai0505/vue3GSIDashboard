@@ -758,13 +758,16 @@ export default {
     "no_reload": "No Reload"
   },
   "table_header": {
+    "amount": "Amount",
+    "date": "Date",
+    "payment_gateway": "Payment Gateway",
+    "member": "member",
     "before_after_login": "Before/after login",
     "member_account": "Member Account",
     "account_flow_number": "ID",
     "account_flow_time": "Time",
     "account_flow_type": "Type",
     "account_flow_object": "Description",
-    "amount": "Amount",
     "account_flow_before_amount": "Before Balance",
     "account_flow_after_amount": "After Balance",
     "recommender": "recommender",
@@ -853,7 +856,6 @@ export default {
     "email": "E-mail",
     "phone_number": "Phone number",
     "record": "Record",
-    "date": "Date",
     "keyword": "Keyword",
     "site": "Site",
     "browse_quantity": "Visitors Amount",
@@ -1888,7 +1890,8 @@ export default {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
     "cancel": "Cancel",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "receive_status": "Receive Status"
   },
   "account_flow_type": {
     "deposit": "Deposit",

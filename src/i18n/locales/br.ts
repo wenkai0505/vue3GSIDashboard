@@ -690,6 +690,7 @@ export default {
     "self_exclusion_status": "Estado de Autoexclusão"
   },
   "table_header": {
+    "date": "data",
     "before_after_login": "Antes/depois da Entrada",
     "member_account": "Conta do Membro",
     "account_flow_number": "ID",
@@ -780,7 +781,6 @@ export default {
     "email": "E-mail",
     "phone_number": "Número de telefone",
     "record": "Registrar",
-    "date": "data",
     "keyword": "Palavra-chave",
     "site": "Site",
     "browse_quantity": "Número de Visitantes",
@@ -1667,7 +1667,8 @@ export default {
   "receive_status": {
     "received": "Recebido",
     "unaccalimed": "Não reconhecido",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "receive_status": "Status de Recepção"
   },
   "account_flow_type": {
     "deposit": "Depósito",

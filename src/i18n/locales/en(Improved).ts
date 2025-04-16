@@ -758,13 +758,15 @@ export default {
     "no_reload": "No Reload"
   },
   "table_header": {
+    "amount": "",
+    "date": "",
+    "member": "member",
     "before_after_login": "",
     "member_account": "",
     "account_flow_number": "",
     "account_flow_time": "",
     "account_flow_type": "",
     "account_flow_object": "",
-    "amount": "",
     "account_flow_before_amount": "",
     "account_flow_after_amount": "",
     "recommender": "",
@@ -853,7 +855,6 @@ export default {
     "email": "",
     "phone_number": "",
     "record": "",
-    "date": "",
     "keyword": "",
     "site": "",
     "browse_quantity": "",
@@ -1888,7 +1889,8 @@ export default {
     "received": "",
     "unaccalimed": "",
     "cancel": "",
-    "overdue": ""
+    "overdue": "",
+    "receive_status": ""
   },
   "account_flow_type": {
     "deposit": "",

@@ -755,16 +755,19 @@ export default {
     "shareholder_level": "股東級數",
     "shareholder_account": "股東帳號",
     "x_second": "{num} 秒",
-    "no_reload": "不更新"
+    "no_reload": "不自動刷新"
   },
   "table_header": {
+    "amount": "金額",
+    "date": "日期",
+    "payment_gateway": "",
+    "member": "會員",
     "before_after_login": "登入前/後",
     "member_account": "會員帳號",
     "account_flow_number": "帳變編號",
     "account_flow_time": "帳變時間",
     "account_flow_type": "帳變類型",
     "account_flow_object": "帳變對象",
-    "amount": "金額",
     "account_flow_before_amount": "帳變前金額",
     "account_flow_after_amount": "帳變後金額",
     "recommender": "推薦人",
@@ -853,7 +856,6 @@ export default {
     "email": "電子郵件",
     "phone_number": "手機",
     "record": "記錄",
-    "date": "日期",
     "keyword": "關鍵字",
     "site": "站點",
     "browse_quantity": "瀏覽數",
@@ -1888,7 +1890,8 @@ export default {
     "received": "已領取",
     "unaccalimed": "未領取",
     "cancel": "取消",
-    "overdue": "逾期"
+    "overdue": "逾期",
+    "receive_status": "接收狀態"
   },
   "account_flow_type": {
     "deposit": "存款",

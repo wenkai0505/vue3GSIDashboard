@@ -755,16 +755,19 @@ export default {
     "shareholder_level": "股东级数",
     "shareholder_account": "股东账号",
     "x_second": "{num} 秒",
-    "no_reload": "不更新"
+    "no_reload": "不自動刷新"
   },
   "table_header": {
+    "amount": "金额",
+    "date": "日期",
+    "payment_gateway": "",
+    "member": "会员",
     "before_after_login": "登入前/后",
     "member_account": "会员帐号",
     "account_flow_number": "帐变编号",
     "account_flow_time": "帐变时间",
     "account_flow_type": "帐变类型",
     "account_flow_object": "帐变对象",
-    "amount": "金额",
     "account_flow_before_amount": "帐变前金额",
     "account_flow_after_amount": "帐变后金额",
     "recommender": "推荐人",
@@ -853,7 +856,6 @@ export default {
     "email": "电子邮件",
     "phone_number": "手机",
     "record": "记录",
-    "date": "日期",
     "keyword": "关键字",
     "site": "站点",
     "browse_quantity": "浏览数",
@@ -1888,7 +1890,8 @@ export default {
     "received": "已领取",
     "unaccalimed": "未领取",
     "cancel": "取消",
-    "overdue": "逾期"
+    "overdue": "逾期",
+    "receive_status": "接收狀態"
   },
   "account_flow_type": {
     "deposit": "存款",
