@@ -120,26 +120,27 @@
                 <div class="col-3 row justify-between no-wrap">
                   <SelectColumn
                     v-if="columnCountryCode"
+                    :hide-bottom-space="true"
                     v-model="accountInfoForm[columnCountryCode.column_name]"
                     :item="columnCountryCode"
                     class="col-4"
                   />
-                  <InputColumn v-model="accountInfoForm[item.column_name]" :item="item" class="col-7" />
+                  <InputColumn v-model="accountInfoForm[item.column_name]" :hide-bottom-space="true" :item="item" class="col-7" />
                 </div>
               </template>
             </template>
 
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-3">
-              <RefAccountColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+              <RefAccountColumn v-model="accountInfoForm[item.column_name]" :hide-bottom-space="true" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.INPUT" class="col-3">
-              <InputColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+              <InputColumn v-model="accountInfoForm[item.column_name]" :hide-bottom-space="true" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.SELECT" class="col-3">
-              <SelectColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+              <SelectColumn v-model="accountInfoForm[item.column_name]" :hide-bottom-space="true" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.DATE" class="col-3">
-              <DateColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+              <DateColumn v-model="accountInfoForm[item.column_name]" :hide-bottom-space="true" :item="item" />
             </div>
           </template>
 
@@ -966,21 +967,6 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
-  @import "@/css/odin-issue.scss";
-
-  /*::v-deep(.q-textarea .q-field__control) {
-    height: 56px;
-  }
-    ::v-deep(.q-select .q-field__control) {
-    min-height: auto;
-  }
-  ::v-deep(.q-field--auto-height.q-field--labeled .q-field__control-container) {
-    padding-top: 18px;
-  }
-
-  ::v-deep(.q-field__marginal) {
-    height: auto;
-  }*/
   .bg-transparent {
     box-shadow: none;
     background-color: transparent;

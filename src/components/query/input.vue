@@ -1,5 +1,5 @@
 <template>
-  <q-input v-bind="attrs" v-model="model" />
+  <q-input :hide-bottom-space="true" v-bind="attrs" v-model="model" />
 </template>
 
 <script lang="ts" setup>

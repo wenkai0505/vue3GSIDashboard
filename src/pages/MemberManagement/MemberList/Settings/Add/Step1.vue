@@ -8,6 +8,7 @@
             <span>{{ $t("table_header.enable_or_disable") }}</span>
             <div class="enable">
               <q-toggle
+                :hide-bottom-space="true"
                 v-model="memberAddForm.enabled"
                 :color="memberAddForm.enabled ? 'positive' : 'negative'"
                 :false-value="false"
@@ -23,6 +24,7 @@
           <div class="col-6">
             <span style="display: block">{{ $t("table_header.status") }}</span>
             <q-btn-toggle
+              :hide-bottom-space="true"
               v-model="memberAddForm.block"
               toggle-color="main-color"
               map-options
@@ -44,12 +46,14 @@
               <template v-if="item.column_name === MEMBER_COLUMN_NAME.Enums.PHONE">
                 <div class="col-6 row no-wrap">
                   <SelectColumn
+                    :hide-bottom-space="true"
                     v-if="columnCountryCode"
                     v-model="memberAddForm[columnCountryCode.column_name]"
                     :item="columnCountryCode"
                     class="col-4 q-mr-sm"
                   />
                   <InputColumn
+                    :hide-bottom-space="true"
                     v-model="memberAddForm[item.column_name]"
                     :item="item"
                     class="col-8"
@@ -59,16 +63,16 @@
               </template>
             </template>
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-6">
-              <RefAccountColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <RefAccountColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.INPUT" class="col-6">
-              <InputColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <InputColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.SELECT" class="col-6">
-              <SelectColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <SelectColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.DATE" class="col-6">
-              <DateColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <DateColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
           </template>
 
@@ -182,12 +186,5 @@
         height: 18px;
       }
     }
-  }
-
-  ::v-deep(.q-field--with-bottom) {
-    padding-bottom: 0px !important;
-  }
-  ::v-deep(.q-field--error) {
-    padding-bottom: 20px !important;
   }
 </style>

@@ -7,6 +7,7 @@
             <template v-for="config in Object.keys(configs)">
               <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
                 <dynamicComponent
+                  :hide-bottom-space="true"
                   :componentName="getComponentName(config)"
                   :name="configToNameMap[config]"
                   outlined

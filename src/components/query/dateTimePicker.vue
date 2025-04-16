@@ -1,6 +1,7 @@
 <template>
   <div>
     <q-input
+      :hide-bottom-space="true"
       ref="inputElement"
       v-model="dateTimeRangeLabel"
       dense
@@ -9,7 +10,6 @@
       :readonly="readonly"
       :label="label ? $t(label) : ''"
       @click="openDateTimePicker"
-      hide-bottom-space
       :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
     >
       <template #prepend>
