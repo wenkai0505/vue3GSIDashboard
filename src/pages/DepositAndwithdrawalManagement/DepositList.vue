@@ -113,8 +113,6 @@
                   <span class="text-bold" :class="{'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success, 'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail }">{{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}</span>
                   <span v-if="props.row.remark">[{{ props.row.remark }}]</span>
                 </div>
-
-
               </q-td>
               <!-- 失敗訊息 -->
               <!-- <q-td key="remark" :props="props">
@@ -135,10 +133,10 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn color="green" :disable="props.row.status !== 1" class="q-mr-xs" @click="onConfirm(props.row)">{{
+                <q-btn v-if="props.row.status === 1" color="green" class="q-mr-xs" @click="onConfirm(props.row)">{{
                   $t("btn.pass")
                 }}</q-btn>
-                <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row)">{{
+                <q-btn v-if="props.row.status === 1" color="red" @click="onReject(props.row)">{{
                   $t("btn.reject")
                 }}</q-btn>
               </q-td>
@@ -1126,8 +1124,5 @@
   :deep(.q-field__control) {
     border-radius: 6px;
   }
-}
-:deep(.datePickerWrapper) {
-  display: block;
 }
 </style>

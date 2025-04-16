@@ -758,13 +758,14 @@ export default {
     "no_reload": "No recargar"
   },
   "table_header": {
+    "amount": "Jumlah",
+    "date": "Tanggal",
     "before_after_login": "Sebelum/setelah login",
     "member_account": "Akun Anggota",
     "account_flow_number": "ID",
     "account_flow_time": "Waktu",
     "account_flow_type": "Tipe",
     "account_flow_object": "Deskripsi",
-    "amount": "Jumlah",
     "account_flow_before_amount": "Saldo Sebelumnya",
     "account_flow_after_amount": "Saldo Setelahnya",
     "recommender": "Pemberi Rekomendasi",
@@ -853,7 +854,6 @@ export default {
     "email": "E-mail",
     "phone_number": "Nomor Telepon",
     "record": "Rekaman",
-    "date": "Tanggal",
     "keyword": "Kata Kunci",
     "site": "Situs",
     "browse_quantity": "Jumlah Pengunjung",

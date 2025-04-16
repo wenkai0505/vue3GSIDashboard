@@ -293,8 +293,4 @@
       padding-top: 0.2rem;
     }
   }
-
-  :deep(.datePickerWrapper) {
-    display: block;
-  }
 </style>

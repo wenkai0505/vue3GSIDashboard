@@ -833,7 +833,7 @@
   }
 
   .datePickerWrapper {
-    display: flex;
+    display: block;
 
     .date-picker {
       min-width: 240px;

@@ -1349,7 +1349,4 @@
       text-align: right;
     }
   }
-  :deep(.datePickerWrapper) {
-    display: block;
-  }
 </style>
