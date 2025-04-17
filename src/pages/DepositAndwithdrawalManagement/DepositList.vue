@@ -17,9 +17,9 @@
             color="primary"
             class="q-ml-md reloadInterval"
             style="min-width: 4.6875rem;"
+            @update:model-value="onReloadIntervalChange"
             :option-label="(item) => !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })"
           />
-          <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
         </div>
         <q-table
           square
@@ -39,9 +39,7 @@
                 <span style="color: orange" v-if="props.row.ref_trans_code !== ''">
                   {{ props.row.ref_trans_code }}
                 </span>
-                <!-- <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn> -->
               </q-td>
-              <!-- <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)"> -->
               <q-td key="member_account" :props="props">
                 <div class="column">
                   <span>{{ props.row.member_account }}</span>
@@ -49,9 +47,6 @@
                 </div>
 
               </q-td>
-              <!-- <q-td key="level_name" :props="props">
-                {{ getDynamicLangValue(props.row.level_name) }}
-              </q-td> -->
               <q-td key="payment_type" :props="props">
                 <div class="column">
                   <span>{{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}</span>
@@ -68,12 +63,6 @@
 
                 </div>
               </q-td>
-              <!-- <q-td key="deduction_fee" :props="props">
-                {{ props.row.deduction_fee }}
-              </q-td>
-              <q-td key="actual_amount" :props="props">
-                {{ moneyFormat(props.row.actual_amount, 2) }}
-              </q-td> -->
               <q-td key="audit_amount" :props="props">
                 {{ props.row.audit_amount }}
               </q-td>
@@ -92,35 +81,12 @@
                   {{ props.row.crypto }} {{ props.row.crypto_amount }}
                 </template>
               </q-td>
-              <!-- <q-td key="crypto_amount" :props="props">
-                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto_amount }}
-                </template>
-              </q-td>
-              <q-td key="crypto_rate" :props="props">
-                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto_rate }}
-                </template>
-              </q-td> -->
-              <!-- <q-td key="is_first" :props="props">
-                <span v-if="props.row.is_first"> Y </span>
-                <span v-else> N </span>
-              </q-td> -->
               <q-td key="status" :props="props">
                 <div class="column">
                   <span class="text-bold" :class="{'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success, 'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail }">{{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}</span>
                   <span v-if="props.row.remark">[{{ props.row.remark }}]</span>
                 </div>
               </q-td>
-              <!-- 失敗訊息 -->
-              <!-- <q-td key="remark" :props="props">
-                {{ props.row.remark }}
-              </q-td> -->
-              <!-- <q-td key="label_count" :props="props">
-                {{ props.row.label_count }}
-              </q-td> -->
               <!-- 審核日期 -->
               <q-td key="verified_date" :props="props">
                 <div class="column">
@@ -411,12 +377,12 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, onMounted, watch, onBeforeUnmount } from "vue"
+  import { shallowRef, ref, reactive, computed, onMounted, watch } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
 
   import { useQueryStore } from "@/stores/queryStore"
-  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, FIRST_DEPOSIT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -442,45 +408,40 @@
   import { usePermission } from "@/hook/usePermission"
   import { useEnv } from "src/hook/useEnv"
   import { useNotifyStore } from "@/stores/notifyStore"
+  import { useIntervalFn } from '@vueuse/core'
 
-  const reloadInterval = ref(0)
+  const reloadInterval = shallowRef(0)
   const queryStore = useQueryStore()
   const notifyStore = useNotifyStore()
   const queryRef = ref(null)
-  let reloadTiimer: any
+  const reloadIntervalMillisecond = computed(() => reloadInterval.value * 1000)
+
+  const { pause, resume, isActive } = useIntervalFn(() => {
+    queryRef.value?.onSubmit()
+    closeEditDialog()
+    closeDetailLoading()
+    closeremarkDialog()
+  }, reloadIntervalMillisecond)
+
   watch(
     () => notifyStore.newPendingTransactions,
     (newValue, oldValue) => {
-      console.log(reloadInterval.value, newValue)
       if (newValue && reloadInterval.value > 0) {
-        console.log(reloadInterval.value, newValue)
         queryRef.value?.onSubmit()
         notifyStore.updateNewPendingTransactions(false) // 更新狀態
       }
     }
   )
 
-  watch(
-    () => reloadInterval.value,
-    (newValue, oldValue) => {
-      if (newValue === 0) {
-        console.log('close', newValue)
-        clearInterval(reloadTiimer)
-      }
-      if (newValue > 0) {
-        console.log('start', newValue)
-        clearInterval(reloadTiimer)
-        notifyStore.updateNewPendingTransactions(false) // 更新狀態
-        queryRef.value?.onSubmit()
-        reloadTiimer = setInterval(() => {
-          queryRef.value?.onSubmit()
-          closeEditDialog()
-          closeDetailLoading()
-          closeremarkDialog()
-        }, newValue * 1000)
-      }
+  function onReloadIntervalChange(value: number) {
+    if (value === 0) {
+      pause()
+    } else {
+      notifyStore.updateNewPendingTransactions(false) // 更新狀態
+      queryRef.value?.onSubmit()
+      resume()
     }
-  )
+  }
 
   const { permission } = usePermission()
   const { envData } = useEnv()
@@ -533,11 +494,6 @@
     //取得remark
     getRemarkTemplate()
   })
-
-  onBeforeUnmount(() => {
-    clearInterval(reloadTiimer)
-  })
-
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
       {
@@ -554,20 +510,6 @@
         sortable: false,
         align: "center"
       },
-      // {
-      //   name: "member_name",
-      //   label: t("table_header.member_name"),
-      //   field: "member_name",
-      //   sortable: false,
-      //   align: "center"
-      // },
-      // {
-      //   name: "level_name",
-      //   label: t("table_header.tier_when_depositing"),
-      //   field: "level_name",
-      //   sortable: false,
-      //   align: "center"
-      // },
       {
         name: "payment_type",
         label: t("table_header.payment_gateway"),
@@ -575,13 +517,6 @@
         sortable: false,
         align: "center"
       },
-      // {
-      //   name: "payment_gateway_name",
-      //   label: t("table_header.payment_provider"),
-      //   field: "payment_gateway_name",
-      //   sortable: false,
-      //   align: "center"
-      // },
       {
         name: "currency",
         label: t("table_header.currency"),
@@ -596,20 +531,6 @@
         sortable: false,
         align: "center"
       },
-      // {
-      //   name: "deduction_fee",
-      //   label: t("table_header.handle_fee"),
-      //   field: "deduction_fee",
-      //   sortable: false,
-      //   align: "center"
-      // },
-      // {
-      //   name: "actual_amount",
-      //   label: t("table_header.actual_deposit"),
-      //   field: "actual_amount",
-      //   sortable: false,
-      //   align: "center"
-      // },
       {
         name: "audit_amount",
         label: t("table_header.audit"),
@@ -631,27 +552,6 @@
         sortable: false,
         align: "center"
       },
-      // {
-      //   name: "crypto_amount",
-      //   label: t("table_header.amount"),
-      //   field: "crypto_amount",
-      //   sortable: false,
-      //   align: "center"
-      // },
-      // {
-      //   name: "crypto_rate",
-      //   label: t("table_header.exchange_rate"),
-      //   field: "crypto_rate",
-      //   sortable: false,
-      //   align: "center"
-      // },
-      // {
-      //   name: "is_first",
-      //   label: t("table_header.first_deposit"),
-      //   field: "is_first",
-      //   sortable: false,
-      //   align: "center"
-      // },
       {
         name: "status",
         label: t("table_header.save_status"),
@@ -659,20 +559,6 @@
         sortable: false,
         align: "center"
       },
-      // {
-      //   name: "remark",
-      //   label: t("table_header.failure_message"),
-      //   field: "remark",
-      //   sortable: false,
-      //   align: "center"
-      // },
-      // {
-      //   name: "label_count",
-      //   label: t("table_header.member_tag"),
-      //   field: "label_count",
-      //   sortable: false,
-      //   align: "center"
-      // },
       {
         name: "verified_date",
         label: t("table_header.date"),
@@ -680,13 +566,6 @@
         sortable: false,
         align: "center"
       },
-      // {
-      //   name: "submit_date",
-      //   label: t("table_header.date_of_application"),
-      //   field: "submit_date",
-      //   sortable: false,
-      //   align: "center"
-      // },
       {
         name: "operator",
         label: t("table_header.operator"),
@@ -831,23 +710,6 @@
       })
       dialogData.remark.trans_code = trans_code
     }
-
-    /* dialogData.remark.trans_code = trans_code
-    dialogData.remark.content = [
-      {
-        title: "存款資訊",
-        content: "66666"
-      },
-      {
-        title: "存款資訊",
-        content: "66666s"
-      }
-    ]
-    dialogData.remark.image = [
-      "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg",
-      "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg",
-      "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg"
-    ]*/
   }
 
   //存款備註 end
@@ -1094,10 +956,6 @@
       })
     }
   }
-
-  // function onExport() {
-  //   console.log("onExport")
-  // }
 
   const onExport = async () => {
     const params: GetDepositAndWithdrawalList = catchQueryForm
