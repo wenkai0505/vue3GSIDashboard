@@ -208,8 +208,9 @@
 <style lang="scss" scoped>
   :deep(.q-btn-group) {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid #c2c2ca;
+    width: 130px;
+    grid-template-columns: repeat(1, 1fr);
+    box-shadow: none;
     .q-btn {
       border: 0px;
       border-radius: 0px !important;

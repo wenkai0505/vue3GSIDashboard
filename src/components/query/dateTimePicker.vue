@@ -22,7 +22,16 @@
           @show="isProxyShow = true"
           @hide="isProxyShow = false"
           v-if="!readonly"
+          class="row"
         >
+          <!-- 日期快速選擇 -->
+          <div v-if="bindDateRange">
+            <DateTimeQuickSelector
+              v-model="props.dateTimeModel"
+              :quick-selectors="props.quickSelectors"
+              class="mr-4"
+            />
+          </div>
           <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
             <template #default>
               <div v-if="bindDateRange && useTimePicker" class="q-gutter-md" style="max-width: 100%">
@@ -96,15 +105,6 @@
                     ></q-select>
                   </q-card-section>
                 </q-card>
-              </div>
-
-              <!-- 日期快速選擇 -->
-              <div v-if="bindDateRange" class="q-gutter-md q-mt-md">
-                <DateTimeQuickSelector
-                  v-model="props.dateTimeModel"
-                  :quick-selectors="props.quickSelectors"
-                  class="mr-4"
-                />
               </div>
             </template>
           </q-date>
