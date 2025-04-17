@@ -16,9 +16,12 @@
             map-options
             color="primary"
             class="q-ml-md reloadInterval"
-            style="min-width: 4.6875rem;"
+            style="min-width: 4.6875rem"
             @update:model-value="onReloadIntervalChange"
-            :option-label="(item) => !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })"
+            :option-label="
+              (item) =>
+                !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })
+            "
           />
         </div>
         <q-table
@@ -32,33 +35,29 @@
         >
           <template v-slot:header="props">
             <q-tr :props="props">
-              <q-th
-                v-for="col in props.cols"
-                :key="col.name"
-                :props="props"
-              >
+              <q-th v-for="col in props.cols" :key="col.name" :props="props">
                 <div class="column" v-if="col.name === 'id'">
                   <span>{{ col.label }}</span>
-                  <span>{{$t("query_params.ref_trans_code")}}</span>
+                  <span>{{ $t("query_params.ref_trans_code") }}</span>
                 </div>
                 <div class="column" v-else-if="col.name === 'member_account'">
                   <span>{{ col.label }}</span>
-                  <span>{{$t("table_header.member_name")}}</span>
+                  <span>{{ $t("table_header.member_name") }}</span>
                 </div>
                 <div class="column" v-else-if="col.name === 'payment_type'">
                   <span>{{ col.label }}</span>
-                  <span>{{$t("table_header.payment_gateway")}}</span>
+                  <span>{{ $t("table_header.payment_gateway") }}</span>
                 </div>
                 <div class="column" v-else-if="col.name === 'amount'">
-                  <span>{{$t("table_header.actual_deposit")}}</span>
+                  <span>{{ $t("table_header.actual_deposit") }}</span>
                   <span>{{ `${col.label} - ${$t("table_header.handle_fee")}` }}</span>
                 </div>
                 <div class="column" v-else-if="col.name === 'status'">
                   <span>{{ col.label }}</span>
-                  <span>{{$t("table_header.failure_message")}}</span>
+                  <span>{{ $t("table_header.failure_message") }}</span>
                 </div>
                 <div class="column" v-else-if="col.name === 'verified_date'">
-                  <span>{{$t("table_header.date_of_application")}}</span>
+                  <span>{{ $t("table_header.date_of_application") }}</span>
                   <span>{{ col.label }}</span>
                 </div>
                 <div v-else>
@@ -85,7 +84,9 @@
               </q-td>
               <q-td key="payment_type" :props="props">
                 <div class="column">
-                  <span>{{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}</span>
+                  <span>{{
+                    $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow")
+                  }}</span>
                   <span>{{ props.row.payment_gateway_name }}</span>
                 </div>
               </q-td>
@@ -94,32 +95,47 @@
               </q-td>
               <q-td key="amount" :props="props">
                 <div class="column">
-                  <span v-if="parseFloat(props.row.deduction_fee) !== 0">{{ moneyFormat(props.row.actual_amount, 2) }}</span>
-                  <span>{{ parseFloat(props.row.deduction_fee) === 0 ? moneyFormat(props.row.amount, 2) : `${moneyFormat(props.row.amount, 2)} - ${parseFloat(props.row.deduction_fee)}` }}</span>
+                  <span v-if="parseFloat(props.row.deduction_fee) !== 0">{{
+                    moneyFormat(props.row.actual_amount, 2)
+                  }}</span>
+                  <span>{{
+                    parseFloat(props.row.deduction_fee) === 0
+                      ? moneyFormat(props.row.amount, 2)
+                      : `${moneyFormat(props.row.amount, 2)} - ${parseFloat(props.row.deduction_fee)}`
+                  }}</span>
                 </div>
               </q-td>
               <q-td key="audit_amount" :props="props">
                 {{ props.row.audit_amount }}
               </q-td>
               <q-td key="promotion_amount" :props="props">
-                <span v-if="props.row.promotion_id" style="display: block;">
+                <span v-if="props.row.promotion_id" style="display: block">
                   {{ props.row.promotion_amount }}
                 </span>
                 <span v-if="props.row.promotion_id">
-                  {{ props.row.promotion_title || 'N/A' }}
+                  {{ props.row.promotion_title || "N/A" }}
                 </span>
                 <span v-else>- </span>
               </q-td>
               <q-td key="crypto" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto }} {{ props.row.crypto_amount }}
-                </template>
+                <template v-else> {{ props.row.crypto }} {{ props.row.crypto_amount }} </template>
               </q-td>
-              <q-td style="max-width: 300px;"  key="status" :props="props">
+              <q-td style="max-width: 300px" key="status" :props="props">
                 <div class="column">
-                  <span class="text-bold" :class="{'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success, 'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail }">{{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}</span>
-                  <span v-if="props.row.remark" style="white-space: break-spaces;width: 100%;word-wrap: break-word;">[{{ props.row.remark }}]</span>
+                  <span
+                    class="text-bold"
+                    :class="{
+                      'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success,
+                      'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail
+                    }"
+                    >{{
+                      $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow")
+                    }}</span
+                  >
+                  <span v-if="props.row.remark" style="white-space: break-spaces; width: 100%; word-wrap: break-word"
+                    >[{{ props.row.remark }}]</span
+                  >
                 </div>
               </q-td>
               <!-- 審核日期 -->
@@ -443,7 +459,7 @@
   import { usePermission } from "@/hook/usePermission"
   import { useEnv } from "src/hook/useEnv"
   import { useNotifyStore } from "@/stores/notifyStore"
-  import { useIntervalFn } from '@vueuse/core'
+  import { useIntervalFn } from "@vueuse/core"
 
   const reloadInterval = shallowRef(0)
   const queryStore = useQueryStore()
@@ -1010,4 +1026,3 @@
     }
   }
 </script>
-
