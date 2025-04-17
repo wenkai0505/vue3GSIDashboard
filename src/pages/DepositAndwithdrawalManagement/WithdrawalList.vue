@@ -563,7 +563,7 @@
       },
       {
         name: "member_account",
-        label: t("table_header.member"),
+        label: t("table_header.member_account"),
         field: "member_account",
         sortable: false,
         align: "center"
