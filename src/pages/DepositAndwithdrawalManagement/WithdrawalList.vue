@@ -33,6 +33,43 @@
           table-header-class="bg-success"
           row-key="id"
         >
+          <template v-slot:header="props">
+            <q-tr :props="props">
+              <q-th
+                v-for="col in props.cols"
+                :key="col.name"
+                :props="props"
+              >
+                <div class="column" v-if="col.name === 'id'">
+                  <span>{{ col.label }}</span>
+                  <span>{{$t("query_params.ref_trans_code")}}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'member_account'">
+                  <span>{{ col.label }}</span>
+                  <span>{{$t("table_header.member_name")}}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'payment_type'">
+                  <span>{{ col.label }}</span>
+                  <span>{{$t("table_header.payment_gateway")}}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'amount'">
+                  <span>{{$t("table_header.actual_withdrawal")}}</span>
+                  <span>{{ `${col.label} - ${$t("table_header.handle_fee")}` }}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'status'">
+                  <span>{{ col.label }}</span>
+                  <span>{{$t("table_header.failure_message")}}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'verified_date'">
+                  <span>{{$t("table_header.date_of_application")}}</span>
+                  <span>{{ col.label }}</span>
+                </div>
+                <div v-else>
+                  {{ col.label }}
+                </div>
+              </q-th>
+            </q-tr>
+          </template>
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
@@ -77,7 +114,7 @@
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
                 <template v-else> {{ props.row.crypto }} {{ props.row.crypto_amount }} </template>
               </q-td>
-              <q-td key="status" :props="props">
+              <q-td style="max-width: 300px;" key="status" :props="props">
                 <div class="column">
                   <span
                     class="text-bold"
@@ -89,7 +126,7 @@
                       $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow")
                     }}</span
                   >
-                  <span v-if="props.row.remark">[{{ props.row.remark }}]</span>
+                  <span v-if="props.row.remark" style="white-space: break-spaces;width: 100%;word-wrap: break-word;">[{{ props.row.remark }}]</span>
                 </div>
               </q-td>
               <!-- 審核日期 -->
