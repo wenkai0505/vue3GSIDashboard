@@ -676,7 +676,7 @@ export default {
     "general_agent_account": "General agent account",
     "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
-    "status": "Betting",
+    "status": "Game access",
     "deposit_status": "Deposit status",
     "withdraw_status": "Withdraw status",
     "product_name": "Product",
@@ -758,6 +758,8 @@ export default {
     "no_reload": "No Reload"
   },
   "table_header": {
+    "payment_gateway": "Payment Gateway",
+    "member": "member",
     "before_after_login": "Before/after login",
     "member_account": "Member Account",
     "account_flow_number": "ID",
@@ -778,7 +780,7 @@ export default {
     "member_level": "Membership level",
     "member_new_level": "Modified membership level",
     "member_tag": "member tag",
-    "enable_or_disable": "Betting",
+    "enable_or_disable": "Game access",
     "account_frozen": "Admin Ban",
     "function": "Function",
     "deposit_number": "Deposit Number",
@@ -916,7 +918,7 @@ export default {
     "content": "Content",
     "announcement_time": "Announcement Time",
     "announcement_target": "Announcement Target",
-    "payer_name": "Player Name",
+    "payer_name": "Payer Name",
     "services": "Services",
     "activate_master_agent": "Activate Master Agent",
     "approval_status": "Deposit Status",
@@ -1164,7 +1166,8 @@ export default {
     "calculate_mode": "Commission Mode",
     "role": "Identity",
     "capped_commission": "Capped Commission",
-    "shareholder_level": "Shareholder Level"
+    "shareholder_level": "Shareholder Level",
+    "rebate_calculation_mode": "Rebate Calculation Mode"
   },
   "message": {
     "success": "Success",
@@ -1888,7 +1891,8 @@ export default {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
     "cancel": "Cancel",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "receive_status": "Receive Status"
   },
   "account_flow_type": {
     "deposit": "Deposit",
