@@ -721,7 +721,7 @@ export default {
     "transaction_number": "Transaction Number",
     "site_operation": "Site Operation",
     "agent_name": "Agent Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "fund_method": "Transaction Type",
     "services": "Services",
     "commission_name": "Rebate Name",
@@ -758,6 +758,8 @@ export default {
     "no_reload": "No Reload"
   },
   "table_header": {
+    "payment_gateway": "Payment Gateway",
+    "member": "member",
     "before_after_login": "Before/after login",
     "member_account": "Member Account",
     "account_flow_number": "ID",
@@ -1888,7 +1890,8 @@ export default {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
     "cancel": "Cancel",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "receive_status": "Receive Status"
   },
   "account_flow_type": {
     "deposit": "Deposit",
