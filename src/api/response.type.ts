@@ -2375,3 +2375,34 @@ export type GiftQuota = {
     dateTime: string
   }
 }
+
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  total_deposit: number
+  total_valid_bet: number
+  commission_cap: number
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+}

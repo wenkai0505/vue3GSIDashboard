@@ -538,8 +538,8 @@
     useCollaborationDomain: "title",
     useGamingSite: "gaming_site",
     useGamingSiteAll: "gaming_site",
-    useShareholderAccount: "shareholder_account",
-    useShareholderLevel: "shareholder_level"
+    useShareholderAccount: "account",
+    useShareholderLevel: "tier"
   }
 
   const resetFields = Object.keys(configToNameMap)

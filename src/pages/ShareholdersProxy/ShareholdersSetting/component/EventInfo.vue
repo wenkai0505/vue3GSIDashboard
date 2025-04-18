@@ -7,7 +7,7 @@
         <div class="col-3">
           <div class="q-pb-xs">{{ $t("edit_form.settlement_switch") }}</div>
           <q-btn-toggle
-            v-model="form.settlement_switch"
+            v-model="form.settlement_enabled"
             toggle-color="primary"
             text-color="primary"
             size="16px"
@@ -23,7 +23,7 @@
         <div class="col-3">
           <div class="q-pb-xs">{{ $t("edit_form.agent_details_entry") }}</div>
           <q-btn-toggle
-            v-model="form.agent_details_entry"
+            v-model="form.show_agent_details"
             toggle-color="primary"
             text-color="primary"
             size="16px"
@@ -45,7 +45,7 @@
           <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
           <div class="q-pt-sm">
             <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_type" :val="1" :label="$t('settlement_cycle.daily')" />
+              <q-radio v-model="form.settlement_cycle" :val="1" :label="$t('settlement_cycle.daily')" />
               <div class="q-ml-md">
                 <q-icon name="schedule" class="q-mr-xs" />
                 00:00
@@ -55,11 +55,11 @@
               </div>
             </div>
             <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_type" :val="2" :label="$t('settlement_cycle.weekly')" />
+              <q-radio v-model="form.settlement_cycle" :val="2" :label="$t('settlement_cycle.weekly')" />
               <div class="q-ml-md row items-center">
                 <span class="">{{ $t("common.every_week") }}</span>
                 <q-select
-                  v-model="form.settlement_week"
+                  v-model="form.settlement_day"
                   :options="weekDropdownList"
                   class="edit-input q-ml-md"
                   borderless
@@ -72,7 +72,7 @@
               </div>
             </div>
             <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_type" :val="3" :label="$t('settlement_cycle.monthly')" />
+              <q-radio v-model="form.settlement_cycle" :val="3" :label="$t('settlement_cycle.monthly')" />
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@
         <div class="col-3">
           <div>{{ $t("query_params.distribution_type") }}</div>
           <div class="q-pt-sm">
-            <q-option-group v-model="form.auto_payout" :options="autoPayoutOptions" color="primary" inline />
+            <q-option-group v-model="form.payout_method" :options="autoPayoutOptions" color="primary" inline />
           </div>
         </div>
         <!-- 流水倍數 -->
@@ -89,7 +89,7 @@
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
             <q-btn size="md" square flat @click="subStep">-</q-btn>
             <q-number
-              v-model="form.audit_rate"
+              v-model="form.turnover_rate"
               :options="generalOptions"
               dense
               borderless
@@ -103,19 +103,19 @@
     </q-card-section>
     <q-card-section class="q-pb-xs">
       <div class="row q-col-gutter-md">
-        <div class="col-6">
-          <div class="tab-container">
+        <div class="col-11">
+          <div class="tab-container" style="width: 50%">
             <q-tabs v-model="language.current" class="justify-start">
               <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.label" :label="lang.label" />
             </q-tabs>
           </div>
           <q-tab-panels v-model="language.current" animated class="q-mt-md">
-            <q-tab-panel v-for="item in form.info" :name="item.lang" class="q-px-none">
+            <q-tab-panel v-for="item in form.i18n" :name="item.language" class="q-px-none">
               <div class="row q-col-gutter-xl">
-                <div class="col-6">
+                <div class="col-12">
                   <div>{{ $t("edit_form.detailed_description_page") }}</div>
                   <div>
-                    <Editor :model-value="item.content" @update:model-value="handelEditor($event, item)" />
+                    <Editor :model-value="item.description_page" @update:model-value="handelEditor($event, item)" />
                   </div>
                 </div>
               </div>
@@ -170,28 +170,7 @@
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   // 沿用設定
-  const inheritEventId = ref(0)
-  const promotionList = ref<Response.GetPromotionList>([])
-  const promotionDetail = ref<Response.PromotionDetail[]>([])
 
-  const promotionDropdownList = computed(() => {
-    if (promotionList.value.length === 0) {
-      return [
-        {
-          value: 0,
-          label: ""
-        }
-      ]
-    }
-    return promotionList.value.map((e) => {
-      const value = e.id
-      const label = getDynamicLangValue(e.title)
-      return {
-        value,
-        label
-      }
-    })
-  })
   const weekDropdownList = computed(() => {
     const weeks = genWeeks()
     return weeks.map((e) => {
@@ -203,19 +182,6 @@
     })
   })
 
-  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
-    if (!data) return ""
-    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
-    if (nowLang in data) {
-      return data[nowLang]
-    } else {
-      // 没有 MYR 的值，则取第一个值
-      for (const key in data) {
-        return data[key as LANGUAGE_TYPE.Enums]
-      }
-    }
-    return ""
-  }
   // 多語系（套用）
   const languageList = computed(() => {
     const languageList = siteStore.langList
@@ -235,29 +201,6 @@
     apply: languageList?.value[0] ? languageList?.value[0].value : 0
   })
 
-  const applyToOtherLanguage = () => {
-    const fromLanguage = language.current
-    const applyValue = Number(language.apply)
-    const toLanguage = languageList.value[applyValue].label
-
-    if (fromLanguage !== toLanguage) {
-      const fromIndex = form.value.info?.findIndex((e) => e.lang === fromLanguage) as number
-      const toIndex = form.value.info?.findIndex((e) => e.lang === toLanguage) as number
-
-      if (form.value.info) {
-        form.value.info[toIndex].title = form.value.info[fromIndex].title
-        form.value.info[toIndex].content = form.value.info[fromIndex].content
-        form.value.info[toIndex].image = form.value.info[fromIndex].image
-      }
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
-
   // 上傳圖片
   const { promotionEventBanner } = useImage()
   const updateImgUrl = (value: string, item: Request.PromotionInfo) => {
@@ -267,19 +210,19 @@
     item.image = ""
   }
   // 編輯器
-  const handelEditor = (value: string, item: Request.PromotionInfo) => {
-    item.content = value
+  const handelEditor = (value: string, item: Request.ShareholderInfo) => {
+    item.description_page = value
   }
 
   // 自動派發
   const autoPayoutOptions = computed(() => [
     {
       label: t("reward_type.auto"),
-      value: true
+      value: 1
     },
     {
       label: t("reward_type.manual"),
-      value: false
+      value: 2
     }
   ])
 
@@ -291,11 +234,11 @@
     nullValue: 0
   }
   function addStep() {
-    form.value.audit_rate = preciseAdd(form.value.audit_rate, auditMultipleStep)
+    form.value.turnover_rate = preciseAdd(form.value.turnover_rate, auditMultipleStep)
   }
   function subStep() {
-    if (form.value.audit_rate) {
-      form.value.audit_rate = preciseSubtract(form.value.audit_rate, auditMultipleStep)
+    if (form.value.turnover_rate) {
+      form.value.turnover_rate = preciseSubtract(form.value.turnover_rate, auditMultipleStep)
     }
   }
   // 派發金額
@@ -346,53 +289,5 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "../../../../css/_variable.sass";
-  .tab-container {
-    border-bottom: 0.0313rem solid #999;
-    ::v-deep(.q-tabs__content) {
-      justify-content: flex-start;
-    }
-    .q-tab--active {
-      color: $mainColor;
-    }
-  }
-  .q-tab-panels {
-    background-color: transparent !important;
-  }
-  .edit-input {
-    border: 0.0625rem solid #c2c2ca;
-    border-radius: 0.25rem;
-    padding: 0.0313rem 0.625rem;
-  }
-  .preview-image {
-    aspect-ratio: 236/132;
-    overflow: auto;
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-end;
-    cursor: pointer;
-    img {
-      width: 100%;
-      height: auto;
-    }
-  }
-  ::v-deep(.q-field__control) {
-    background-color: transparent !important;
-  }
-  .audit-multiple-container {
-    max-width: 175px;
-    border: 0.0625rem solid #999;
-    .q-btn {
-      height: 1.25rem;
-      background-color: #f3f4ff;
-      font-size: 0.625rem;
-    }
-    .audit-multiple {
-      border-left: 0.0625rem solid #999;
-      border-right: 0.0625rem solid #999;
-      ::v-deep(input.q-field__input) {
-        text-align: center;
-      }
-    }
-  }
+  @import "../../../../css/setting.scss";
 </style>

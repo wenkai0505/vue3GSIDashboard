@@ -19,22 +19,18 @@ export const useShareholderProxyStore = defineStore("shareholderProxyStore", {
   actions: {
     initProxyItem() {
       this.proxyItem = {
-        settlement_switch: false,
-        agent_details_entry: false,
-        auto_payout: false,
-        audit_rate: 0,
-        info: [],
-        label_ids: [],
-        member_levels: [],
-        settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
-        settlement_week: 1,
+        settlement_enabled: false,
+        show_agent_details: false,
+        payout_method: 1,
+        turnover_rate: 0,
+        i18n: [],
+        settlement_cycle: SETTLEMENT_CYCLE.Enums.Daily,
+        settlement_day: 1,
         levelData: [],
-        accumulated_deposit: [],
-        accumulated_valid_bet: [],
-        commission_payout_cap: [],
-        starting_commission_shareholder: 0,
-        decreases_each_level: 0,
-        rebate_settings: []
+        metrics: [],
+        base_rate: 0,
+        rate_decay: 0,
+        active_levels: []
       }
     }
   },

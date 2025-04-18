@@ -16,15 +16,15 @@
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
               </q-td>
-              <q-td key="capped_commission" :props="props">
-                {{ props.row.capped_commission }}
+              <q-td key="rate" :props="props">
+                {{ props.row.rate }}
               </q-td>
-              <q-td key="shareholder_level" :props="props">
-                {{ props.row.shareholder_level }}
+              <q-td key="tier" :props="props">
+                {{ props.row.tier }}
               </q-td>
               <!-- 註冊時間 -->
-              <q-td key="registered_at" :props="props">
-                {{ genTimeFormat(props.row.registered_at, "yyyy-MM-dd HH:mm") }}
+              <q-td key="registration_time" :props="props">
+                {{ genTimeFormat(props.row.registration_time, "yyyy-MM-dd HH:mm:ss") }}
               </q-td>
               <!-- 明細 -->
               <q-td key="actions" :props="props">
@@ -71,7 +71,7 @@
 <script lang="ts" setup>
   import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -79,9 +79,11 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getReferralCommissionDetailList } from "@/api/commissionManagement"
+  import { getShareholdersAccountSetting, updateShareholdersAccountSetting } from "@/api/shareholdersSetting"
+  import type { getShareholdersAccountSettings } from "@/api/request.type"
 
   const { t, locale } = useI18n()
+  const $q = useQuasar()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -90,17 +92,17 @@
     useShareholderAccount: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
     useDatePicker: true,
+    useTimePicker: true,
     useShareholderLevel: true
   })
-  let { search, tableData, totalSize } = useSearch(getReferralCommissionDetailList)
+  let { search, tableData, totalSize } = useSearch(getShareholdersAccountSetting)
   const { genTimeFormat, moneyFormat } = useCommon()
-  const status = ref({
-    currency: "",
-    rewardType: 0
-  })
 
-  async function onSubmit(queryForm: any) {
-    status.value = queryForm
+  let catchQueryForm: getShareholdersAccountSettings
+
+  async function onSubmit(queryForm: getShareholdersAccountSettings) {
+    catchQueryForm = queryForm
+
     await search(queryForm)
   }
 
@@ -113,23 +115,23 @@
       align: "center"
     },
     {
-      name: "capped_commission",
+      name: "rate",
       label: t("table_header.capped_commission"),
-      field: "capped_commission",
+      field: "rate",
       sortable: false,
       align: "center"
     },
     {
-      name: "shareholder_level",
+      name: "tier",
       label: t("table_header.shareholder_level"),
-      field: "shareholder_level",
+      field: "tier",
       sortable: false,
       align: "center"
     },
     {
-      name: "registered_at",
+      name: "registration_time",
       label: t("table_header.registration_time"),
-      field: "registered_at",
+      field: "registration_time",
       sortable: false,
       align: "center"
     },
@@ -152,15 +154,15 @@
   })
   const dialogData = reactive<{
     edit: {
-      id: number
+      member_id: number
       account: string
-      rate: string
+      rate: number
     }
   }>({
     edit: {
-      id: 0,
+      member_id: 0,
       account: "",
-      rate: ""
+      rate: 0
     }
   })
 
@@ -173,17 +175,17 @@
     closeLoading: closeEditLoading
   } = useDialog()
 
-  const onAction = (row: NoteSettingItem) => {
-    /*dialogData.edit.id = row.id
+  const onAction = (row: { member_id: number; member_account: string; rate: number }) => {
+    dialogData.edit.member_id = row.member_id
     dialogData.edit.account = row.member_account
     dialogData.edit.rate = row.rate
-*/
+
     openEditDialog()
   }
 
   async function handleEdit() {
-    /* openEditLoading()
-    const res = await updateNoteSetting(dialogData.edit)
+    openEditLoading()
+    const res = await updateShareholdersAccountSetting(dialogData.edit)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -201,7 +203,7 @@
         position: "top",
         timeout: 1000
       })
-    }*/
+    }
   }
 </script>
 

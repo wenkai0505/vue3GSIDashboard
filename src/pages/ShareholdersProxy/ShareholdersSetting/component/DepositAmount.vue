@@ -11,21 +11,21 @@
         <q-markup-table square separator="none">
           <thead class="bg-success">
             <tr>
-              <th v-for="item in form.accumulated_deposit" :key="item.currency_id">
+              <th v-for="item in form.metrics" :key="item.currency_id">
                 {{ item.currency_code }}
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td v-for="item in form.accumulated_deposit" :key="item.currency_id">
+              <td v-for="item in form.metrics" :key="item.currency_id">
                 <q-number
-                  v-model="item.deposit_amount"
+                  v-model="item.total_deposit"
                   :options="generalOptions"
                   dense
                   borderless
                   square
-                  @focus="clearIfZero(item)"
+                  @focus="clearIfZero(item, 'total_deposit')"
                 />
               </td>
             </tr>
@@ -39,21 +39,21 @@
         <q-markup-table square separator="none">
           <thead class="bg-success">
             <tr>
-              <th v-for="item in form.accumulated_valid_bet" :key="item.currency_id">
+              <th v-for="item in form.metrics" :key="item.currency_id">
                 {{ item.currency_code }}
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td v-for="item in form.accumulated_valid_bet" :key="item.currency_id">
+              <td v-for="item in form.metrics" :key="item.currency_id">
                 <q-number
-                  v-model="item.deposit_amount"
+                  v-model="item.total_valid_bet"
                   :options="generalOptions"
                   dense
                   borderless
                   square
-                  @focus="clearIfZero(item)"
+                  @focus="clearIfZero(item, 'total_valid_bet')"
                 />
               </td>
             </tr>
@@ -71,21 +71,21 @@
         <q-markup-table square separator="none">
           <thead class="bg-success">
             <tr>
-              <th v-for="item in form.commission_payout_cap" :key="item.currency_id">
+              <th v-for="item in form.metrics" :key="item.currency_id">
                 {{ item.currency_code }}
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td v-for="item in form.accumulated_deposit" :key="item.currency_id">
+              <td v-for="item in form.metrics" :key="item.currency_id">
                 <q-number
-                  v-model="item.deposit_amount"
+                  v-model="item.commission_cap"
                   :options="generalOptions"
                   dense
                   borderless
                   square
-                  @focus="clearIfZero(item)"
+                  @focus="clearIfZero(item, 'commission_cap')"
                 />
               </td>
             </tr>
@@ -115,22 +115,22 @@
             <tr>
               <td>
                 <q-number
-                  v-model="form.starting_commission_shareholder"
-                  :options="generalOptions"
+                  v-model="form.base_rate"
+                  :options="optionsParcent"
                   dense
                   borderless
                   square
-                  @focus="clearIfZero(form.starting_commission_shareholder)"
+                  @focus="clearIfZero(form, 'base_rate')"
                 />
               </td>
               <td>
                 <q-number
-                  v-model="form.decreases_each_level"
-                  :options="generalOptions"
+                  v-model="form.rate_decay"
+                  :options="optionsParcent"
                   dense
                   borderless
                   square
-                  @focus="clearIfZero(form.decreases_each_level)"
+                  @focus="clearIfZero(form, 'rate_decay')"
                 />
               </td>
             </tr>
@@ -139,9 +139,7 @@
       </div>
     </div>
   </q-card-section>
-  <q-card-section class="q-pb-xs">
-    
-    </q-card-section>
+  <q-card-section class="q-pb-xs"> </q-card-section>
 </template>
 
 <script lang="ts" setup>
@@ -149,6 +147,7 @@
   import { storeToRefs } from "pinia"
   import { computed } from "vue"
   import { useI18n } from "vue-i18n"
+  import { CURRENCY_TYPE } from "@/utils/constants"
 
   const shareholderProxyStore = useShareholderProxyStore()
   const { proxyItem: form } = storeToRefs(shareholderProxyStore)
@@ -158,52 +157,21 @@
     minimumFractionDigits: "2",
     nullValue: ""
   }
-  const clearIfZero = (item: any) => {
-    if (item.deposit_amount <= 0) {
-      item.deposit_amount = ""
+
+  const optionsParcent = {
+    suffix: "%",
+    min: 0,
+    max: 100,
+    minimumFractionDigits: "2",
+    nullValue: ""
+  }
+  const clearIfZero = (item: any, key: string) => {
+    if (item[key] <= 0) {
+      item[key] = ""
     }
   }
 </script>
 
 <style lang="scss" scoped>
-  .q-markup-table.q-table__container {
-    thead {
-      tr {
-        th {
-          border: none !important;
-          text-align: end;
-          padding: 0;
-          padding-right: 5px;
-        }
-      }
-    }
-
-    tbody {
-      tr {
-        &:hover {
-          background-color: #fff !important;
-        }
-        background-color: #fff !important;
-        td {
-          padding: 0 !important;
-          border-right: none !important;
-          border-bottom: 1px solid #666 !important;
-
-          ::v-deep(.q-field__control) {
-            &::before {
-              border: 0 !important;
-            }
-            padding-right: 5px;
-          }
-          ::v-deep(input.q-field__input) {
-            text-align: end;
-          }
-        }
-      }
-    }
-  }
-  .d-flex {
-    display: flex;
-    align-items: center;
-  }
+  @import "@/css/setting.scss";
 </style>

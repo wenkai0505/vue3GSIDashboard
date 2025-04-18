@@ -1750,29 +1750,48 @@ export type GetCollaborationDomain = BaseRequest & {
 }
 
 export type ShareholderProxyLevelItem = {
-  active_account: number
+  level: number
+  required_members: number | string
   rate: number | string
 }
 
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  currency_code: string
+  total_deposit: number | string
+  total_valid_bet: number | string
+  commission_cap: number | string
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
 export type AddShareholderProxyItem = {
-  settlement_switch: boolean
-  agent_details_entry: boolean
-  auto_payout: boolean
-  audit_rate: number
-  info: PromotionInfo[]
-  label_ids: number[]
-  member_levels: number[]
-  settlement_type?: SETTLEMENT_CYCLE.Enums
-  settlement_week?: number
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
   levelData: ShareholderProxyLevelItem[]
-  accumulated_deposit: CurrencySetting[]
-  accumulated_valid_bet: CurrencySetting[]
-  commission_payout_cap: CurrencySetting[]
-  starting_commission_shareholder: number
-  decreases_each_level: number
-  rebate_settings: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
 }
 
 export type UpdateShareholderProxyItem = AddShareholderProxyItem & {
   id?: number
+}
+
+export type getShareholdersAccountSettings = BaseRequest & {
+  account?: string
+  member_id?: number
+  tier?: number
+  start_date?: string
+  end_date?: string
+  start?: number
+  end?: number
+  status?: string
 }
