@@ -918,7 +918,7 @@ export default {
     "content": "Content",
     "announcement_time": "Announcement Time",
     "announcement_target": "Announcement Target",
-    "payer_name": "Player Name",
+    "payer_name": "Payment Provider Name",
     "services": "Services",
     "activate_master_agent": "Activate Master Agent",
     "approval_status": "Deposit Status",
@@ -1166,7 +1166,8 @@ export default {
     "calculate_mode": "Commission Mode",
     "role": "Identity",
     "capped_commission": "Capped Commission",
-    "shareholder_level": "Shareholder Level"
+    "shareholder_level": "Shareholder Level",
+    "rebate_calculation_mode": "Rebate Calculation Mode"
   },
   "message": {
     "success": "Success",
@@ -1521,7 +1522,7 @@ export default {
     "set_by_currency": "Set by currency",
     "set_by_category": "Set by category",
     "commission_name": "Rebate Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "logo": "Logo",
     "services": "Services",
     "deposit": "Deposit",
