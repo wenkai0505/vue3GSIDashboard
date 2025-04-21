@@ -1,4 +1,11 @@
 export const enum Enums {
+  /*首頁*/
+
+  A_M_HOME_MANAGEMENT = 3200000,
+
+  A_F_HOME_SETTING = 3200100,
+  A_A_HOME_SETTING_VIEW = 3200101,
+
   /** 帳號管理 */
   S_M_ACCOUNT_MANAGEMENT = 1010000,
   M_M_ACCOUNT_MANAGEMENT = 2010000,
@@ -565,5 +572,8 @@ export const I18nKeys: Record<Enums | 0, string> = {
 
   [Enums.A_M_REFERRAL_REBATE_MANAGEMENT]: "menu.referral_commission_management",
   [Enums.A_F_REFERRAL_REBATE_SETUP]: "menu.referral_commission_setup",
-  [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail"
+  [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail",
+
+  [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
+  [Enums.A_F_HOME_SETTING]: "menu.dashboard"
 }

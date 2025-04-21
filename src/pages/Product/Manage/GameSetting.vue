@@ -48,6 +48,10 @@
               <q-td key="game_name" :props="props">
                 {{ props.row.name }}
               </q-td>
+              <!--  遊戲代碼 -->
+              <q-td key="code" :props="props">
+                {{ props.row.code }}
+              </q-td>
               <!--hot -->
               <q-td key="hot" :props="props">
                 <q-toggle
@@ -209,6 +213,13 @@
         name: "game_name",
         label: t("table_header.game_name"),
         field: "game_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "code",
+        label: t("table_header.game_code"),
+        field: "code",
         sortable: false,
         align: "center"
       },
