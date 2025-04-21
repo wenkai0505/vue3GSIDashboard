@@ -758,13 +758,15 @@ export default {
     "no_reload": "リロードしない"
   },
   "table_header": {
+    "amount": "金額",
+    "date": "日付",
+    "member": "会員",
     "before_after_login": "ログイン前/後",
     "member_account": "会員アカウント",
     "account_flow_number": "取引番号",
     "account_flow_time": "取引時間",
     "account_flow_type": "取引タイプ",
     "account_flow_object": "取引対象",
-    "amount": "金額",
     "account_flow_before_amount": "取引前の残高",
     "account_flow_after_amount": "取引後の残高",
     "recommender": "紹介者",
@@ -853,7 +855,6 @@ export default {
     "email": "メールアドレス",
     "phone_number": "電話番号",
     "record": "レコード",
-    "date": "日付",
     "keyword": "キーワード",
     "site": "サイト",
     "browse_quantity": "ページビュー数",
@@ -1888,7 +1889,8 @@ export default {
     "received": "受領済み",
     "unaccalimed": "未受領",
     "cancel": "取消",
-    "overdue": "延滞"
+    "overdue": "延滞",
+    "receive_status": "受取状況"
   },
   "account_flow_type": {
     "deposit": "入金",
