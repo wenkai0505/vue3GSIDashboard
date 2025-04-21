@@ -676,7 +676,7 @@ export default {
     "general_agent_account": "总代帐号",
     "agent_account": "代理帐号",
     "account_flow_type": "帐变类型",
-    "status": "可否投注",
+    "status": "启/停用",
     "deposit_status": "存款方式",
     "withdraw_status": "取款方式",
     "product_name": "产品",
@@ -760,7 +760,7 @@ export default {
   "table_header": {
     "amount": "金额",
     "date": "日期",
-    "payment_gateway": "",
+    "payment_gateway": "支付方式",
     "member": "会员",
     "before_after_login": "登入前/后",
     "member_account": "会员帐号",
@@ -781,7 +781,7 @@ export default {
     "member_level": "会员层级",
     "member_new_level": "异动后层级",
     "member_tag": "会员标签",
-    "enable_or_disable": "可否投注",
+    "enable_or_disable": "启/停用",
     "account_frozen": "帐号冻结",
     "function": "功能",
     "deposit_number": "存款编号",
@@ -1166,7 +1166,8 @@ export default {
     "calculate_mode": "佣金计算模式",
     "role": "身分",
     "capped_commission": "封顶占成",
-    "shareholder_level": "股东级数"
+    "shareholder_level": "股东级数",
+    "rebate_calculation_mode": "返水计算模式"
   },
   "message": {
     "success": "成功",
