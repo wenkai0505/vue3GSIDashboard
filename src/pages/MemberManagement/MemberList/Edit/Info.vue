@@ -1,5 +1,5 @@
 <template>
-  <q-card ref="observedElement" class="q-py-sm no-shadow editWrapper">
+  <q-card ref="observedElement" class=" q-pt-sm no-shadow editWrapper">
     <q-form @submit="onSubmit" @reset="onCancel">
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
@@ -1045,5 +1045,8 @@
     position: fixed;
     bottom: 1.875rem;
     z-index: 1;
+  }
+  .editWrapper {
+    padding-bottom: 72px;
   }
 </style>
