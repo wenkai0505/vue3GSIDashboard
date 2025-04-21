@@ -8,6 +8,7 @@
       :borderless="withBorderless"
       :readonly="readonly"
       :label="label ? $t(label) : ''"
+      :disable="disable"
       @click="openDateTimePicker"
       hide-bottom-space
       :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
@@ -148,6 +149,11 @@
       default: false
     },
     useTimePicker: {
+      type: Boolean,
+      required: false,
+      default: () => false
+    },
+    disable: {
       type: Boolean,
       required: false,
       default: () => false

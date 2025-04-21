@@ -5,7 +5,7 @@
         <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="file_upload" />
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
           <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
         </div>
@@ -65,11 +65,11 @@
                 {{ props.row.audit_amount }}
               </q-td>
               <q-td key="promotion_amount" :props="props">
-                <span style="display: block;">
+                <span style="display: block">
                   {{ props.row.promotion_amount }}
                 </span>
                 <span>
-                  {{ props.row.promotion_title || 'N/A' }}
+                  {{ props.row.promotion_title || "N/A" }}
                 </span>
               </q-td>
               <q-td key="crypto" :props="props">

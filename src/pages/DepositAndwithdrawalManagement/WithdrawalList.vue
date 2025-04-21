@@ -5,7 +5,7 @@
         <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="file_upload" />
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
           <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
         </div>
@@ -311,7 +311,7 @@
             </template>
           </q-table>
           <div class="q-my-md">
-            {{ $t("table_header.deposit_details") }}
+            {{ $t("table_header.withdrawal_details") }}
           </div>
           <q-table
             square
