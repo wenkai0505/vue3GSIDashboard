@@ -451,7 +451,8 @@
     "activeStatus",
     "gamingSite",
     "gamingSiteAll",
-    "receiveDateType"
+    "receiveDateType",
+    "bettingStatus"
   ]
 
   // 映射配置和相應的name值
@@ -540,7 +541,8 @@
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
     useGamingSite: "gaming_site",
-    useGamingSiteAll: "gaming_site"
+    useGamingSiteAll: "gaming_site",
+    useBettingStatus: "enable"
   }
 
   const resetFields = Object.keys(configToNameMap)

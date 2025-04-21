@@ -755,7 +755,8 @@ export default {
     "shareholder_level": "Tingkat Pemegang Saham",
     "shareholder_account": "Akun Pemegang Saham",
     "x_second": "{num} segundos",
-    "no_reload": "No recargar"
+    "no_reload": "No recargar",
+    "is_betting": "Apakah bisa bertaruh"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1166,7 +1167,9 @@ export default {
     "calculate_mode": "Mode Komisi",
     "role": "identitas",
     "capped_commission": "Komisi Maksimal",
-    "shareholder_level": "Tingkat Pemegang Saham"
+    "shareholder_level": "Tingkat Pemegang Saham",
+    "rebate_calculation_mode": "Mode Perhitungan Rebate",
+    "is_betting": "Apakah bisa bertaruh"
   },
   "message": {
     "success": "Sukses",

@@ -687,7 +687,8 @@ export default {
     "post_change_level": "Nivel de membresía después del cambio",
     "exclude_member_level": "Excluir niveles de los membrios",
     "wallet_type": "Tipo de monedero",
-    "self_exclusion_status": "Estado de autoexclusión"
+    "self_exclusion_status": "Estado de autoexclusión",
+    "is_betting": "¿Se permite apostar"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1031,7 +1032,9 @@ export default {
     "member_level_id": "ID del nivel de miembro",
     "hot": "Activo",
     "new": "Nuevo",
-    "wallet_type": "Tipo de monedero"
+    "wallet_type": "Tipo de monedero",
+    "rebate_calculation_mode": "Modo de Cálculo de Reembolso",
+    "is_betting": "¿Se permite apostar"
   },
   "message": {
     "success": "Éxito",

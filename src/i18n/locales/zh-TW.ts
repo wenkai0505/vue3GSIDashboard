@@ -676,7 +676,7 @@ export default {
     "general_agent_account": "總代帳號",
     "agent_account": "代理帳號",
     "account_flow_type": "帳變類型",
-    "status": "可否投注",
+    "status": "啟/停用",
     "deposit_status": "存款方式",
     "withdraw_status": "取款方式",
     "product_name": "產品",
@@ -755,7 +755,8 @@ export default {
     "shareholder_level": "股東級數",
     "shareholder_account": "股東帳號",
     "x_second": "{num} 秒",
-    "no_reload": "不自動刷新"
+    "no_reload": "不自動刷新",
+    "is_betting": "可否投注"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -780,7 +781,7 @@ export default {
     "member_level": "會員層級",
     "member_new_level": "異動後層級",
     "member_tag": "會員標籤",
-    "enable_or_disable": "可否投注",
+    "enable_or_disable": "啟/停用",
     "account_frozen": "帳號凍結",
     "function": "功能",
     "deposit_number": "存款編號",
@@ -1166,7 +1167,9 @@ export default {
     "calculate_mode": "佣金計算模式",
     "role": "身分",
     "capped_commission": "封頂佔成",
-    "shareholder_level": "股東級數"
+    "shareholder_level": "股東級數",
+    "rebate_calculation_mode": "返水計算模式",
+    "is_betting": "可否投注"
   },
   "message": {
     "success": "成功",

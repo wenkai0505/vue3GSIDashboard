@@ -755,7 +755,8 @@ export default {
     "shareholder_level": "ระดับผู้ถือหุ้น",
     "shareholder_account": "บัญชีผู้ถือหุ้น",
     "x_second": "{num} giây",
-    "no_reload": "ไม่รีโหลด"
+    "no_reload": "ไม่รีโหลด",
+    "is_betting": "สามารถเดิมพันได้หรือไม่"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1166,7 +1167,9 @@ export default {
     "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
     "role": "ตัวตน",
     "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
-    "shareholder_level": "ระดับผู้ถือหุ้น"
+    "shareholder_level": "ระดับผู้ถือหุ้น",
+    "rebate_calculation_mode": "โหมดคำนวณเงินคืน",
+    "is_betting": "สามารถเดิมพันได้หรือไม่"
   },
   "message": {
     "success": "ความสำเร็จ",

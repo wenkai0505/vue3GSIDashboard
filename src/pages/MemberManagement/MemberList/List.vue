@@ -288,7 +288,7 @@
       allowSameSubmit: true,
       usePagination: true,
       useMemberAccount: true,
-      useEnableStatus: true,
+      useBettingStatus: true,
       useFrozenStatus: true,
       useRecommender: true,
       useMemberTag: true,
@@ -419,7 +419,7 @@
     },
     enabled: {
       name: "enabled",
-      label: t("table_header.enable_or_disable"),
+      label: t("table_header.is_betting"),
       field: "enabled",
       sortable: false,
       align: "center"

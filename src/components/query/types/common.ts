@@ -288,6 +288,9 @@ export type IQueryConfig = {
   /*啟用合營網域名稱 */
   useCollaborationDomain?: boolean
 
+  /*啟用可否投注 */
+  useBettingStatus?: boolean
+
   [key: string]:
     | boolean
     | string
@@ -379,6 +382,7 @@ export type IQueryParams = {
   walletType?: number
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
+  bettingStatus?: CONSTANTS.STATUS.Enums
   [key: string]:
     | string
     | string[]

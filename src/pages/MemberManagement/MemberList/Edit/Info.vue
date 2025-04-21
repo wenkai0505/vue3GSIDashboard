@@ -7,7 +7,7 @@
       <div class="row justify-between q-mb-sm q-px-md">
         <!-- 出款密碼 -->
         <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm  q-px-none">
+          <q-card-section class="text-black q-py-sm q-px-none">
             <div>{{ $t("website_settings.withdrawal_password") }}</div>
           </q-card-section>
 
@@ -21,10 +21,10 @@
           </q-card-actions>
         </q-card>
 
-        <!-- 啟停用 -->
+        <!-- 可否投注 -->
         <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm  q-px-none">
-            <div>{{ $t("query_params.status") }}</div>
+          <q-card-section class="text-black q-py-sm q-px-none">
+            <div>{{ $t("query_params.is_betting") }}</div>
           </q-card-section>
           <q-card-actions class="q-px-none" align="left">
             <div class="enable">
@@ -44,7 +44,7 @@
 
         <!-- 凍結 -->
         <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm  q-px-none">
+          <q-card-section class="text-black q-py-sm q-px-none">
             <div>{{ $t("query_params.member_frozen_status") }}</div>
           </q-card-section>
 
@@ -62,8 +62,8 @@
         </q-card>
 
         <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm  q-px-none">
-            <div>{{ $t("table_header.active_status") }} ： </div>
+          <q-card-section class="text-black q-py-sm q-px-none">
+            <div>{{ $t("table_header.active_status") }} ：</div>
           </q-card-section>
           <q-card-actions class="q-px-none" align="left">
             {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}
@@ -125,7 +125,12 @@
                     :item="columnCountryCode"
                     class="col-4"
                   />
-                  <InputColumn v-model="accountInfoForm[item.column_name]" :hide-bottom-space="true" :item="item" class="col-7" />
+                  <InputColumn
+                    v-model="accountInfoForm[item.column_name]"
+                    :hide-bottom-space="true"
+                    :item="item"
+                    class="col-7"
+                  />
                 </div>
               </template>
             </template>
@@ -145,8 +150,6 @@
           </template>
 
           <div class="col-12"></div>
-
-
         </div>
       </q-card-section>
 

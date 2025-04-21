@@ -676,7 +676,7 @@ export default {
     "general_agent_account": "General agent account",
     "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
-    "status": "Betting",
+    "status": "Game access",
     "deposit_status": "Deposit status",
     "withdraw_status": "Withdraw status",
     "product_name": "Product",
@@ -721,7 +721,7 @@ export default {
     "transaction_number": "Transaction Number",
     "site_operation": "Site Operation",
     "agent_name": "Agent Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "fund_method": "Transaction Type",
     "services": "Services",
     "commission_name": "Rebate Name",
@@ -755,7 +755,8 @@ export default {
     "shareholder_level": "Shareholder Level",
     "shareholder_account": "Shareholder Account",
     "x_second": "{num} seconds",
-    "no_reload": "No Reload"
+    "no_reload": "No Reload",
+    "is_betting": "Betting"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -780,7 +781,7 @@ export default {
     "member_level": "Membership level",
     "member_new_level": "Modified membership level",
     "member_tag": "member tag",
-    "enable_or_disable": "Betting",
+    "enable_or_disable": "Game access",
     "account_frozen": "Admin Ban",
     "function": "Function",
     "deposit_number": "Deposit Number",
@@ -918,7 +919,7 @@ export default {
     "content": "Content",
     "announcement_time": "Announcement Time",
     "announcement_target": "Announcement Target",
-    "payer_name": "Player Name",
+    "payer_name": "Payment Provider Name",
     "services": "Services",
     "activate_master_agent": "Activate Master Agent",
     "approval_status": "Deposit Status",
@@ -1166,7 +1167,9 @@ export default {
     "calculate_mode": "Commission Mode",
     "role": "Identity",
     "capped_commission": "Capped Commission",
-    "shareholder_level": "Shareholder Level"
+    "shareholder_level": "Shareholder Level",
+    "rebate_calculation_mode": "Rebate Calculation Mode",
+    "is_betting": "Betting"
   },
   "message": {
     "success": "Success",
@@ -1521,7 +1524,7 @@ export default {
     "set_by_currency": "Set by currency",
     "set_by_category": "Set by category",
     "commission_name": "Rebate Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "logo": "Logo",
     "services": "Services",
     "deposit": "Deposit",
