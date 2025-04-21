@@ -224,7 +224,6 @@
             :rows="formatTableData.distributionThresholdList.slice(0, 1)"
             row-key="id"
             table-header-class="bg-success"
-            :class="{ 'w-50': true }"
           >
             <template v-slot:body="props">
               <q-tr :key="props.row.currency_id">
