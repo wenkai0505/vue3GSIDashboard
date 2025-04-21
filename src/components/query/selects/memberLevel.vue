@@ -2,6 +2,7 @@
   <!-- 會員層級 -->
   <querySelect
     v-if="store.memberLevel.length"
+    :hide-bottom-space="true"
     v-bind="attrs"
     v-model="model"
     :name="name"

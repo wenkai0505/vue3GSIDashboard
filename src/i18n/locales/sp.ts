@@ -687,16 +687,19 @@ export default {
     "post_change_level": "Nivel de membresía después del cambio",
     "exclude_member_level": "Excluir niveles de los membrios",
     "wallet_type": "Tipo de monedero",
-    "self_exclusion_status": "Estado de autoexclusión"
+    "self_exclusion_status": "Estado de autoexclusión",
+    "is_betting": "¿Se permite apostar"
   },
   "table_header": {
-    "date": "Fecha",
+    "payment_gateway": "Método de Pago",
+    "member": "Miembro",
     "before_after_login": "Antes/después del inicio de sesión",
     "member_account": "Cuenta de miembro",
     "account_flow_number": "ID",
     "account_flow_time": "Hora",
     "account_flow_type": "Tipo",
     "account_flow_object": "Descripción",
+    "amount": "Monto",
     "account_flow_before_amount": "Saldo anterior",
     "account_flow_after_amount": "Saldo posterior",
     "recommender": "Recomendador",
@@ -764,6 +767,7 @@ export default {
     "tag_type": "Tipo de etiqueta",
     "tag_name": "Nombre de etiqueta",
     "settle_cycle": "Ciclo de liquidación",
+    "settlement_status": "Estado de Liquidación",
     "level_up_count": "Número de subidas de nivel",
     "birthday_count": "Número de cumpleaños",
     "reward_count": "Número de personas",
@@ -781,6 +785,7 @@ export default {
     "email": "Correo electrónico",
     "phone_number": "Número de teléfono",
     "record": "Registro",
+    "date": "Fecha",
     "keyword": "Palabra clave",
     "site": "Sitio",
     "browse_quantity": "Número de visitantes",
@@ -830,6 +835,8 @@ export default {
     "sequence": "Secuencia",
     "deposit_status": "Estado del depósito",
     "real_deposit_amount": "Importe real del depósito",
+    "crypto": "Moneda Virtual",
+    "exchange_rate": "Tipo de Cambio",
     "display_target": "Objetivo de visualización",
     "title": "Título",
     "content2": "Contenido",
@@ -1025,7 +1032,9 @@ export default {
     "member_level_id": "ID del nivel de miembro",
     "hot": "Activo",
     "new": "Nuevo",
-    "wallet_type": "Tipo de monedero"
+    "wallet_type": "Tipo de monedero",
+    "rebate_calculation_mode": "Modo de Cálculo de Reembolso",
+    "is_betting": "¿Se permite apostar"
   },
   "message": {
     "success": "Éxito",
@@ -1668,6 +1677,7 @@ export default {
     "received": "Recibido",
     "unaccalimed": "Sin acreditar",
     "cancel": "Cancelar",
+    "overdue": "Vencido",
     "receive_status": "Estado de Recepción"
   },
   "account_flow_type": {

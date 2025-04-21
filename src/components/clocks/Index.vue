@@ -1,5 +1,8 @@
 <template>
-  <span class="text-grey timer"> {{ formattedDateTime }} {{ utcAppendString }} </span>
+  <span class="text-grey timer row">
+    <span>{{ formattedDateTime }}</span>
+    <span>{{ utcAppendString }}</span>
+  </span>
 </template>
 
 <script lang="ts" setup>
@@ -41,5 +44,12 @@
   .timer {
     font-size: 0.875rem;
     line-height: 1.25rem;
+    span:first-child {
+      text-align: start;
+      width: 8.75rem;
+    }
+    span:last-child {
+      width: 3.75rem;
+    }
   }
 </style>

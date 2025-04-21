@@ -2,9 +2,11 @@
   <!-- 統計板 -->
   <div class="statisticsWrapper" v-bind="attrs">
     <q-card round class="no-shadow main-radius" :class="`bg-${datas.bgColor}`">
-      <q-card-section>
-        <q-img class="q-mb-sm" :src="statisticsImg(datas.icon)" width="1.875rem" ratio="1" />
-        <div class="text-subtitle2 text-bold">{{ $t(datas.label || "common.unknow") }}</div>
+      <q-card-section class="statisticsCard">
+        <div class="q-mb-xs row items-center">
+          <q-img :src="statisticsImg(datas.icon)" width="1.875rem" ratio="1" />
+          <div class="text-subtitle2 text-bold q-ml-sm">{{ $t(datas.label || "common.unknow") }}</div>
+        </div>
         <div class="text-h6 row" :class="`text-${datas.color}`">
           {{ quotaMask > 0 ? "+" : quotaMask < 0 ? "-" : "" }}{{ datas.prependString }}
           <span>
@@ -113,5 +115,9 @@
   @media screen and (min-width: 1024px) {
     .statisticsWrapper {
     }
+  }
+
+  .statisticsCard {
+    padding: 12px;
   }
 </style>

@@ -220,7 +220,7 @@
   }
   ::v-deep(.q-field__control) {
     border: 1px solid #c2c2ca;
-    border-radius: 6px;
+    // border-radius: 6px;
     padding: 0;
   }
   ::v-deep(.q-field__prepend) {

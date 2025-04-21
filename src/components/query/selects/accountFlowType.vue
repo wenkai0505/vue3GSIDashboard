@@ -2,6 +2,7 @@
   <!-- 帳變類型 -->
   <querySelect
     v-if="dropdownData.list.length"
+    :hide-bottom-space="true"
     v-bind="attrs"
     v-model="model"
     :name="name"

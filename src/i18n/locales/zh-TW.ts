@@ -755,7 +755,8 @@ export default {
     "shareholder_level": "股東級數",
     "shareholder_account": "股東帳號",
     "x_second": "{num} 秒",
-    "no_reload": "不自動刷新"
+    "no_reload": "不自動刷新",
+    "is_betting": "可否投注"
   },
   "table_header": {
     "amount": "金額",
@@ -1167,7 +1168,8 @@ export default {
     "role": "身分",
     "capped_commission": "封頂佔成",
     "shareholder_level": "股東級數",
-    "rebate_calculation_mode": "返水計算模式"
+    "rebate_calculation_mode": "返水計算模式",
+    "is_betting": "可否投注"
   },
   "message": {
     "success": "成功",

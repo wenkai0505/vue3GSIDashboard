@@ -2,6 +2,7 @@
   <!-- 會員標籤 -->
   <q-select
     v-if="dropdownData.list.length"
+    :hide-bottom-space="true"
     v-model="model"
     borderless
     dense

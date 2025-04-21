@@ -755,9 +755,11 @@ export default {
     "shareholder_level": "株主レベル",
     "shareholder_account": "株主アカウント",
     "x_second": "{num} วินาที",
-    "no_reload": "リロードしない"
+    "no_reload": "リロードしない",
+    "is_betting": "ベット可能か"
   },
   "table_header": {
+    "payment_gateway": "支払い方法",
     "amount": "金額",
     "date": "日付",
     "member": "会員",
@@ -1165,7 +1167,9 @@ export default {
     "calculate_mode": "手数料モード",
     "role": "身元",
     "capped_commission": "上限コミッション",
-    "shareholder_level": "株主レベル"
+    "shareholder_level": "株主レベル",
+    "rebate_calculation_mode": "リベート計算モード",
+    "is_betting": "ベット可能か"
   },
   "message": {
     "success": "成功",

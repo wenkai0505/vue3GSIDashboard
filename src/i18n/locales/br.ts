@@ -687,16 +687,19 @@ export default {
     "post_change_level": "Nível do Membro Após a Alteração",
     "exclude_member_level": "Exluir líveis de membros",
     "wallet_type": "Tipo de Carteira",
-    "self_exclusion_status": "Estado de Autoexclusão"
+    "self_exclusion_status": "Estado de Autoexclusão",
+    "is_betting": "É permitido apostar"
   },
   "table_header": {
-    "date": "data",
+    "payment_gateway": "Método de Pagamento",
+    "member": "Membro",
     "before_after_login": "Antes/depois da Entrada",
     "member_account": "Conta do Membro",
     "account_flow_number": "ID",
     "account_flow_time": "Tempo",
     "account_flow_type": "Tipo",
     "account_flow_object": "Descrição",
+    "amount": "Quantia",
     "account_flow_before_amount": "Saldo antes",
     "account_flow_after_amount": "Saldo depois",
     "recommender": "Recomendação",
@@ -764,6 +767,7 @@ export default {
     "tag_type": "Tipo da Etiqueta",
     "tag_name": "Nome da etiqueta",
     "settle_cycle": "Ciclo de liquidação",
+    "settlement_status": "Status de Liquidação",
     "level_up_count": "Número de Níveis acima",
     "birthday_count": "Número do aniversário",
     "reward_count": "Número das pessoas",
@@ -781,6 +785,7 @@ export default {
     "email": "E-mail",
     "phone_number": "Número de telefone",
     "record": "Registrar",
+    "date": "data",
     "keyword": "Palavra-chave",
     "site": "Site",
     "browse_quantity": "Número de Visitantes",
@@ -830,6 +835,8 @@ export default {
     "sequence": "Sequência",
     "deposit_status": "Estado de Depósitos",
     "real_deposit_amount": "Valor de Depósitos Reais",
+    "crypto": "Moeda Virtual",
+    "exchange_rate": "Taxa de Câmbio",
     "display_target": "Exibir o Destino",
     "title": "Título",
     "content2": "Conteúdo",
@@ -1025,7 +1032,9 @@ export default {
     "member_level_id": "ID do Nível de Membro",
     "hot": "Hot",
     "new": "Novo",
-    "wallet_type": "Tipo de Carteira"
+    "wallet_type": "Tipo de Carteira",
+    "rebate_calculation_mode": "Modo de Cálculo de Reembolso",
+    "is_betting": "É permitido apostar"
   },
   "message": {
     "success": "Sucesso",
@@ -1668,6 +1677,7 @@ export default {
     "received": "Recebido",
     "unaccalimed": "Não reconhecido",
     "cancel": "Cancelar",
+    "overdue": "Vencido",
     "receive_status": "Status de Recepção"
   },
   "account_flow_type": {

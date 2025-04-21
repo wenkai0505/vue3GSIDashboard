@@ -755,9 +755,12 @@ export default {
     "shareholder_level": "",
     "shareholder_account": "",
     "x_second": "{num} segundos",
-    "no_reload": "Tidak memuat ulang"
+    "no_reload": "Tidak memuat ulang",
+    "is_betting": ""
   },
   "table_header": {
+    "payment_gateway": "",
+    "member": "",
     "amount": "",
     "date": "",
     "before_after_login": "",
@@ -1164,7 +1167,9 @@ export default {
     "calculate_mode": "",
     "role": "",
     "capped_commission": "",
-    "shareholder_level": ""
+    "shareholder_level": "",
+    "rebate_calculation_mode": "",
+    "is_betting": ""
   },
   "message": {
     "success": "",

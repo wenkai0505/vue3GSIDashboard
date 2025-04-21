@@ -755,9 +755,12 @@ export default {
     "shareholder_level": "Cấp bậc cổ đông",
     "shareholder_account": "Tài khoản cổ đông",
     "x_second": "{num} 초",
-    "no_reload": "Không tải lại"
+    "no_reload": "Không tải lại",
+    "is_betting": "Có thể đặt cược không"
   },
   "table_header": {
+    "payment_gateway": "Phương thức thanh toán",
+    "member": "Thành viên",
     "amount": "Số tiền",
     "date": "Ngày",
     "before_after_login": "Trước/sau khi đăng nhập",
@@ -1164,7 +1167,9 @@ export default {
     "calculate_mode": "Chế độ hoa hồng",
     "role": "danh tính",
     "capped_commission": "Hoa hồng tối đa",
-    "shareholder_level": "Cấp bậc cổ đông"
+    "shareholder_level": "Cấp bậc cổ đông",
+    "rebate_calculation_mode": "Chế độ tính hoàn trả",
+    "is_betting": "Có thể đặt cược không"
   },
   "message": {
     "success": "Thành công",

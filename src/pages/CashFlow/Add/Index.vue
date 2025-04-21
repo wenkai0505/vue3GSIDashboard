@@ -62,8 +62,8 @@
 </script>
 
 <style lang="scss" scoped>
+  @import "@/css/subPage.scss";
   .add_card {
-    width: 1000px;
-    margin: 0 auto;
+    width: 1000px !important;
   }
 </style>

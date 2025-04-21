@@ -755,7 +755,8 @@ export default {
     "shareholder_level": "Shareholder Level",
     "shareholder_account": "Shareholder Account",
     "x_second": "{num} seconds",
-    "no_reload": "No Reload"
+    "no_reload": "No Reload",
+    "is_betting": "Betting"
   },
   "table_header": {
     "amount": "Amount",
@@ -1167,7 +1168,8 @@ export default {
     "role": "Identity",
     "capped_commission": "Capped Commission",
     "shareholder_level": "Shareholder Level",
-    "rebate_calculation_mode": "Rebate Calculation Mode"
+    "rebate_calculation_mode": "Rebate Calculation Mode",
+    "is_betting": "Betting"
   },
   "message": {
     "success": "Success",
