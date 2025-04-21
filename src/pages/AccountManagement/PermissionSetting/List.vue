@@ -80,14 +80,14 @@
     </template>
   </dialog-comp>
   <!-- 彈窗 -->
-  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
+  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading" max-width="62rem">
     <template #label>
       <div>{{ $t("table_header.permission_content") }}</div>
     </template>
     <template #mainContent>
       <q-card class="custom-modal">
         <div class="q-px-sm">
-          <q-scroll-area style="height: 300px">
+          <q-scroll-area style="height: 400px">
             <div
               class="one-col-grid input-col-grid"
               v-for="(item, index) in dialogData.view.permissionList"
@@ -441,7 +441,6 @@
     margin-bottom: 4px;
     padding: 2px 8px;
     text-align: left;
-    cursor: pointer;
     padding-top: 7px;
     padding-bottom: 7px;
     padding-left: 15px;
@@ -454,7 +453,7 @@
     display: inline-block;
     float: right;
     span {
-      margin-right: 8px;
+      margin-right: 12px;
     }
   }
   .btn_green {
@@ -462,6 +461,12 @@
   }
   .btn_red {
     color: #ff4343;
+  }
+  :deep(.q-scrollarea__content) {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .remark {

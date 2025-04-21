@@ -1,5 +1,13 @@
 <template>
-  <div class="q-pa-md">
+  <div class="q-pa-md" v-if="isAgentMode && !permission.view">
+    <q-card class="q-mb-md col-12 dashboard-card">
+      <div class="welcome-container">
+        <h2 class="welcome-title">{{ $t("common.welcome_backend_system") }}</h2>
+        <img :src="dashboardImg()" class="welcome-image" />
+      </div>
+    </q-card>
+  </div>
+  <div class="q-pa-md" v-else>
     <div
       v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
       class="col-12 row"
@@ -165,6 +173,7 @@
   import * as Response from "@/api/response.type"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { useUserInfo } from "@/hook/useUserInfo"
+  import { usePermission } from "@/hook/usePermission"
   import { useLanguageStore } from "src/stores/languageStore"
 
   const languageStore = useLanguageStore()
@@ -173,6 +182,7 @@
   const timezoneStore = useTimeZoneStore()
   const { isAnibetAgent } = useUserInfo()
   const { t } = useI18n()
+  const { permission } = usePermission()
   const currencyStore = useCurrencyStore()
   enum ChartColumn {
     Betting = "total_betting",
@@ -187,7 +197,7 @@
     return t(`chart_header.${i18nKey}`)
   }
 
-  const { statisticsImg } = useImage()
+  const { dashboardImg } = useImage()
 
   const statisticsData = reactive<{
     [key: string]: {
@@ -664,7 +674,7 @@
     })
   }
 
-  const { envData } = useEnv()
+  const { envData, isAgentMode } = useEnv()
   const envMode = computed(() => envData().VITE_APP_MODE)
 
   const rankCompList = computed<RankEnum[]>(() => {
@@ -839,6 +849,30 @@
     color: #999;
     line-height: 1.5rem;
     padding-bottom: 50px;
+  }
+
+  .dashboard-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: #fff;
+  }
+
+  .welcome-container {
+    text-align: center;
+  }
+
+  .welcome-title {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #6a36ad;
+  }
+
+  .welcome-image {
+    width: 300px;
+    max-width: 100%;
+    margin-top: 1rem;
   }
 
   .rankCard {

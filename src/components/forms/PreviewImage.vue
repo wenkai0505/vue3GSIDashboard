@@ -15,7 +15,7 @@
     :style="{ 'aspect-ratio': aspectRatio, 'max-width': maxWidth }"
     @click="selectFile"
   >
-    <img v-if="imgUrl" :src="imgUrl" alt="" />
+    <img v-if="imgUrl" :src="imgUrl" alt="" :style="{ width: imgWidth ? imgWidth : '100%' }" />
     <img v-else :src="defaultImageUrl" alt="" />
   </div>
   <div class="preview-image-detail" :class="!imgUrl ? 'none-preview-image-icon' : ''">
@@ -82,6 +82,11 @@
       default: () => ({ tipOneSize: "", tipTwoSize: "" })
     },
     maxWidth: {
+      type: String,
+      required: false,
+      default: ""
+    },
+    imgWidth: {
       type: String,
       required: false,
       default: ""
