@@ -7,8 +7,10 @@
             <template v-for="config in Object.keys(configs)">
               <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
                 <dynamicComponent
+                  :hide-bottom-space="true"
                   :componentName="getComponentName(config)"
                   :name="configToNameMap[config]"
+                  outlined
                   v-model="queryForm[configToNameMap[config]]"
                 />
               </div>
@@ -23,21 +25,19 @@
                   />
                 </div>
               </div>
-              <div
-                v-else-if="config === 'useDatePicker'"
-                class="datePickerWrapper"
-                :class="configs.useTimePicker ? 'col-12 col-sm-9 col-md-6 col-lg-3' : ''"
-              >
+              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3">
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
                   :use-time-picker="configs.useTimePicker"
                   :date-range-limit="configs.dateRangeLimit"
+                  :quick-selectors="configs.dateTimeQuickSelectors"
+                  :class="configs.useTimePicker ? 'time-picker' : 'date-picker'"
                 />
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
-              <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+              <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-3 q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
               </div>
               <!-- 複選日期類型(申請日期/核准日期) -->
@@ -68,6 +68,10 @@
                   type="checkbox"
                 />
               </div>
+              <!--日期類型-(建立時間/派發時間/領取時間/逾期時間) -->
+              <!-- <div v-else-if="config === 'useReceiveDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+                <q-option-group v-model="queryForm.dateType" :options="ReceiveDateTypeList" color="primary" inline />
+              </div> -->
               <div v-else-if="config === 'useDepositMethod'" :class="initialEveryColumnClass">
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.deposit_method" />
               </div>
@@ -80,7 +84,7 @@
                   :name="configToNameMap[config]"
                   type="text"
                   class="queryInput"
-                  borderless
+                  outlined
                   clearable
                   dense
                   :label="config === 'useIp' ? 'IP' : $t('query_params.' + camelToSnake(config.substring(3)))"
@@ -92,11 +96,11 @@
               </div>
             </template>
             <!-- 重設 -->
-            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
             </div>
             <!-- 查詢 -->
-            <div class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <div class="col-6 col-sm-3 col-md-3">
               <q-btn
                 color="success"
                 class="full-width full-height"
@@ -105,6 +109,13 @@
                 :loading="spinShow"
                 >{{ $t("btn.search") }}</q-btn
               >
+            </div>
+            <!-- 匯出 -->
+            <div v-if="configs.useExport" class="col-6 col-sm-3 col-md-3">
+              <q-btn class="full-width full-height" outline color="main-color" @click="onExport">
+                {{ $t("btn.export") }}
+                <q-icon class="q-ml-xs" size="xs" name="archive" />
+              </q-btn>
             </div>
           </div>
         </q-slide-transition>
@@ -117,13 +128,7 @@
         </q-btn>
       </div>
     </div>
-    <!-- 匯出 -->
-    <div v-if="configs.useExport" class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" @click="onExport">
-        {{ $t("btn.export") }}
-        <q-icon class="q-ml-xs" size="xs" name="archive" />
-      </q-btn>
-    </div>
+
     <slot name="mainContent"></slot>
 
     <Pagination v-if="configs.usePagination" v-bind="pagination" />
@@ -136,6 +141,7 @@
 </script>
 <script lang="ts" setup>
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import DateTimeQuickSelector from "@/components/query/buttons/dateTimeQuickSelector.vue"
   import dynamicComponent from "@/components/query/dynamicComponent.vue"
   import queryInput from "@/components/query/input.vue"
   import Pagination, {
@@ -176,7 +182,8 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat, genDate } = useCommon()
+  const { genTimeFormat, genDate, numberEnumToArray } = useCommon()
+
   const store = useQueryStore()
   const eventbus = injectStrict(EventBusKey)
   const timezoneStore = useTimeZoneStore()
@@ -208,7 +215,8 @@
   const queryForm = reactive<Partial<IQueryParams>>({})
 
   defineExpose({
-    queryForm
+    queryForm,
+    onSubmit
   })
 
   function standoutColor(c) {
@@ -233,7 +241,8 @@
   // 下拉選單資料
   let dropdownData = reactive({
     dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[],
-    betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[]
+    betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[],
+    ReceiveDateTypeList: [] as IDropdownItem<CONSTANTS.RECEIVE_DATE_TYPE.Enums>[]
   })
 
   // 分頁資料
@@ -288,6 +297,7 @@
       props.configs.useDatePicker ||
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
+      props.configs.useReceiveDateType ||
       props.configs.useMultiDateType
     ) {
       if (!props.configs.dateTimeIsUnnecessary && (!dateTimeSelector.from || !dateTimeSelector.to)) {
@@ -385,7 +395,6 @@
   function getComponentName(cname: string) {
     return cname.substring(3).charAt(0).toLowerCase() + cname.substring(4)
   }
-
   const selectFields = [
     "enableStatus",
     "frozenStatus",
@@ -440,7 +449,10 @@
     "walletType",
     "selfExclusionStatus",
     "activeStatus",
-    "gamingSite"
+    "gamingSite",
+    "gamingSiteAll",
+    "receiveDateType",
+    "bettingStatus"
   ]
 
   // 映射配置和相應的name值
@@ -473,6 +485,7 @@
     useMultiDateType: "dateType",
     useMultiBetReportDateType: "dateType",
     useBetReportDateType: "dateType",
+    useReceiveDateType: "dateType",
     useQuotaType: "quotaType",
     useOrderNumber: "orderNumber",
     useQuotaModifyReason: "quotaModifyReason",
@@ -518,6 +531,7 @@
     useTradingActionType: "tradingActionType",
     useGroupName: "groupName",
     useGiftType: "giftType",
+    useGiftName: "giftName",
     useReceiveStatus: "receiveStatus",
     useUsername: "username",
     useAccount: "account",
@@ -526,7 +540,9 @@
     useSelfExclusionStatus: "selfExclusionStatus",
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
-    useGamingSite: "gaming_site"
+    useGamingSite: "gaming_site",
+    useGamingSiteAll: "gaming_site",
+    useBettingStatus: "enable"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -581,7 +597,7 @@
     })
   }
 
-  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3")
   const { visible, spinShow } = storeToRefs(store)
 
   // 初始化元件
@@ -623,20 +639,27 @@
     }
 
     if (props.configs.useDateType || props.configs.useBetReportDateType) {
-      queryForm.dateTyp = CONSTANTS.DATE_TYPE.Enums.Apply
+      queryForm.dateType = CONSTANTS.DATE_TYPE.Enums.Apply
     }
 
+    if (props.configs.useReceiveDateType) {
+      queryForm.dateType = CONSTANTS.RECEIVE_DATE_TYPE.Enums.Created
+    }
     if (props.configs.useMultiDateType && !queryForm.multiDateType) {
       queryForm.multiDateType = []
     }
     if (props.configs.useMultiBetReportDateType && !queryForm.multiDateType) {
       queryForm.multiDateType = []
     }
+    if (props.configs.useGamingSiteAll) {
+      queryForm.gaming_site = -1
+    }
 
     if (
       props.configs.useDatePicker ||
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
+      props.configs.useReceiveDateType ||
       props.configs.useMultiDateType
     ) {
       const now = new Date()
@@ -644,7 +667,7 @@
       daysAgo.setDate(
         now.getDate() -
           (props.configs.initialDateRange === undefined || props.configs.initialDateRange === null
-            ? 7
+            ? 0
             : props.configs.initialDateRange)
       )
       if (route.query.start) {
@@ -747,6 +770,21 @@
     return list.slice(0, 2)
   })
 
+  //日期類型-(建立時間/派發時間/領取時間/逾期時間)
+  const ReceiveDateTypeList = computed(() => {
+    const list: IDropdownItem<CONSTANTS.RECEIVE_DATE_TYPE.Enums>[] = []
+    numberEnumToArray(CONSTANTS.RECEIVE_DATE_TYPE.Enums).forEach((item) => {
+      list.push({
+        label: t(
+          CONSTANTS.RECEIVE_DATE_TYPE.I18nKeys[item as keyof typeof CONSTANTS.RECEIVE_DATE_TYPE.I18nKeys] ||
+            "common.unknow"
+        ),
+        value: item as number
+      })
+    })
+    return list
+  })
+
   /*function onQueryForm() {
     // 過濾掉 undefined、空字串、null，或是空陣列 的參數
     const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
@@ -795,5 +833,18 @@
   }
   .absolute-right {
     bottom: auto;
+  }
+
+  .datePickerWrapper {
+    display: block;
+
+    .date-picker {
+      min-width: 240px;
+    }
+
+    .time-picker {
+      width: auto;
+      min-width: 370px;
+    }
   }
 </style>

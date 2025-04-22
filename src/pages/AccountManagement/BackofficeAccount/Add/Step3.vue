@@ -1,5 +1,5 @@
 <template>
-  <q-card class="no-shadow bg-transparent">
+  <q-card class="no-shadow bg-transparent add_card">
     <q-card-section align="center" class="q-pt-lg q-pb-lg">
       <img src="~assets/images/common/success.png" />
     </q-card-section>

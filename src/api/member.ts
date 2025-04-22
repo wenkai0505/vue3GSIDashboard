@@ -40,7 +40,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     gaming_site: params.gaming_site,
     order_type: params.order_type,
     sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : TABLE_SORT_TYPE.Enums.ASC,
-    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
+    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined,
+    phone: params.phone
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -75,7 +76,10 @@ export const getMemberListExport = async (params: Request.GetMemberList) => {
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     self_exclusion_status: params.selfExclusionStatus,
     active_status: params.activeStatus,
-    gaming_site: params.gaming_site
+    gaming_site: params.gaming_site,
+    order_type: params.order_type,
+    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : TABLE_SORT_TYPE.Enums.ASC,
+    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
   }
   return get<Response.exportItem>("/member/list/export", payload, {
     name: "getMemberListExport",
@@ -881,15 +885,13 @@ export const addMemberRemark = async (params: Request.GetMemberRemarkList) => {
   })
 }
 
-export const getMemberOperationReportList = (params: Request.GetMemberOperationReportList) => {
+export const getMemberSessionLogtList = (params: Request.GetMemberOperationReportList) => {
   const payload = {
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
 
-  return get<Response.GetUserActionLog>("/operation_log/list", payload, {
+  return get<Response.GetUserActionLog>(`/member/${params.member_id}/session/list`, payload, {
     name: "getUserActionLog"
   })
 }
@@ -1001,8 +1003,10 @@ export const getMemberColumn = async (type: MEMBER_COLUMN_TYPE.Enums) => {
   )
 }
 
-export const getGameSiteList = () => {
-  return get<Response.GetGameSiteList[]>("/member/gaming_site/dropdown", null, {
+export const getGameSiteList = (displayAllOption = false) => {
+  const payload = displayAllOption ? { displayAllOption: true } : null
+
+  return get<Response.GetGameSiteList[]>("/member/gaming_site/dropdown", payload, {
     name: "getGameSiteList",
     needToken: true
   })

@@ -3,6 +3,7 @@
   <q-select
     v-bind="attrs"
     v-model="model"
+    :hide-bottom-space="true"
     clearable
     emit-value
     :option-label="(item) => (item && item.label ? (useI18n ? $t(item.label) : item.label) : item.value)"

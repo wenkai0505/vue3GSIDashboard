@@ -1,4 +1,21 @@
-import { format, addMinutes, subMinutes, addHours, parse, isValid, startOfDay, endOfDay, parseISO } from "date-fns"
+import {
+  format,
+  addMinutes,
+  subMinutes,
+  addHours,
+  parse,
+  isValid,
+  startOfDay,
+  endOfDay,
+  parseISO,
+  addDays,
+  addWeeks,
+  addMonths,
+  startOfWeek,
+  endOfWeek,
+  startOfMonth,
+  endOfMonth
+} from "date-fns"
 import { useTimeZoneStore } from "@/stores/timezoneStore"
 
 export function useCommon() {
@@ -149,6 +166,112 @@ export function useCommon() {
       console.warn(`genTimeFormat error, date: ${date}, message: ${e.message}`)
     }
     return returnValue
+  }
+
+  /**
+   * 取得今天往前推三天前的開始與結束時間
+   */
+  function genThreeDayBefore() {
+    try {
+      const now = new Date()
+      // 當天也計算在內，因此需扣除一天
+      const startOfDate = genTimeFormat(startOfDay(addDays(now, 1 - 3)), "yyyy-MM-dd")
+      const endOfDate = genTimeFormat(endOfDay(now), "yyyy-MM-dd")
+      return {
+        from: startOfDate,
+        to: endOfDate
+      }
+    } catch (e: any) {
+      console.warn(e?.message)
+      return {
+        from: "",
+        to: ""
+      }
+    }
+  }
+
+  /**
+   * 取得當周的開始與結束時間
+   */
+  function genThisWeek() {
+    try {
+      const now = new Date()
+      const startOfDate = genTimeFormat(startOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const endOfDate = genTimeFormat(endOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
+      return {
+        from: startOfDate,
+        to: endOfDate
+      }
+    } catch (e: any) {
+      console.warn(e?.message)
+      return {
+        from: "",
+        to: ""
+      }
+    }
+  }
+
+  /**
+   * 取得今天往前推前一周的開始與結束時間
+   */
+  function genLastWeek() {
+    try {
+      const now = new Date()
+      const startOfDate = genTimeFormat(startOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const endOfDate = genTimeFormat(endOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
+      return {
+        from: startOfDate,
+        to: endOfDate
+      }
+    } catch (e: any) {
+      console.warn(e?.message)
+      return {
+        from: "",
+        to: ""
+      }
+    }
+  }
+
+  /**
+   * 取得當月的開始與結束時間
+   */
+  function genThisMonth() {
+    try {
+      const now = new Date()
+      const startOfDate = genTimeFormat(startOfMonth(now), "yyyy-MM-dd")
+      const endOfDate = genTimeFormat(endOfMonth(now), "yyyy-MM-dd")
+      return {
+        from: startOfDate,
+        to: endOfDate
+      }
+    } catch (e: any) {
+      console.warn(e?.message)
+      return {
+        from: "",
+        to: ""
+      }
+    }
+  }
+
+  /**
+   * 取得今天往前推前一月的開始與結束時間
+   */
+  function genLastMonth(useHms = false) {
+    try {
+      const now = new Date()
+      const startOfDate = genTimeFormat(startOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
+      const endOfDate = genTimeFormat(endOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
+      return {
+        from: startOfDate,
+        to: endOfDate
+      }
+    } catch (e: any) {
+      console.warn(e?.message)
+      return {
+        from: "",
+        to: ""
+      }
+    }
   }
 
   /**
@@ -324,6 +447,11 @@ export function useCommon() {
     numberEnumToArray,
     stringEnumToArray,
     genTimeFormat,
+    genThreeDayBefore,
+    genThisWeek,
+    genLastWeek,
+    genThisMonth,
+    genLastMonth,
     getNowUtc,
     camelCaseConversion,
     debounce,

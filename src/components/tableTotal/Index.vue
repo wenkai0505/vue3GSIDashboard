@@ -35,7 +35,7 @@
 
         <!-- 數值 -->
         <span class="">
-          {{ moneyFormat(subTotalData[column.subTotalColumn]) }}
+          {{ moneyFormat(subTotalData[column.subTotalColumn]) }}<span v-if="column.name === 'profit_rate'">%</span>
         </span>
 
         <!-- 後綴 -->
@@ -59,8 +59,8 @@
 
         <!-- 數值 -->
         <span class="">
-          {{ moneyFormat(totalData[column.totalColumn]) }}
-        </span>
+          {{ moneyFormat(totalData[column.totalColumn]) }}<span v-if="column.name === 'profit_rate'">%</span></span
+        >
 
         <!-- 後綴 -->
         <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>

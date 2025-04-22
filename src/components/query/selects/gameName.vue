@@ -3,6 +3,7 @@
   <querySelect
     v-bind="attrs"
     v-model="model"
+    :hide-bottom-space="true"
     :name="name"
     borderless
     dense

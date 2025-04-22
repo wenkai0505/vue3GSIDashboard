@@ -2,8 +2,8 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template v-slot:mainContent>
-        <div class="row q-mb-md justify-end">
-          <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd('deposit')" v-if="permission.edit">
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="amber-9" @click="onAdd('deposit')" v-if="permission.edit">
             {{ $t("btn.manual_deposit") }}
             <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>
@@ -25,24 +25,22 @@
         >
           <template #body="props">
             <q-tr>
-              <!-- 單號 -->
-              <q-td key="trans_code" :props="props">
-                <span class="order_btn" @click="onEdit(props.row)">{{ props.row.trans_code }}</span>
-              </q-td>
 
-              <!-- 異動時間 -->
-              <q-td key="created_at" :props="props">
-                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
+              <!-- 調整類型 -->
+              <q-td key="action_type" :props="props">
+                {{ t(QUOTA_TYPE.I18nKeys[props.row.action_type as QUOTA_TYPE.Enums]) }}
               </q-td>
-
               <!-- 會員帳號 -->
               <q-td key="account" :props="props">
                 {{ props.row.account }}
               </q-td>
 
-              <!-- 調整類型 -->
-              <q-td key="action_type" :props="props">
-                {{ t(QUOTA_TYPE.I18nKeys[props.row.action_type as QUOTA_TYPE.Enums]) }}
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
               </q-td>
 
               <!-- 幣別 -->
@@ -51,21 +49,6 @@
                   store.currencyList
                     .find((item) => item.value === props.row.currency_id)
                     ?.label.replace("currency.", "")
-                }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{
-                  props.row.wallet_type
-                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
-                    : "-"
-                }}
-              </q-td>
-              <!-- 異動原因 -->
-              <q-td key="reason_id" :props="props">
-                {{
-                  QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]
-                    ? $t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums])
-                    : ""
                 }}
               </q-td>
 
@@ -79,14 +62,25 @@
                 {{ moneyFormat(props.row.audit_amount) }}
               </q-td>
 
-              <!-- 操作人 -->
-              <q-td key="updated_by" :props="props">
-                {{ props.row.updated_by }}
+              <!-- 異動原因 -->
+              <q-td key="reason_id" :props="props">
+                {{
+                  QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]
+                    ? $t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums])
+                    : ""
+                }}
               </q-td>
-
               <!-- 備註 -->
               <q-td key="remark" :props="props">
                 {{ props.row.remark }}
+              </q-td>
+              <!-- 異動時間 -->
+              <q-td key="created_at" :props="props">
+                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
+              </q-td>
+              <!-- 操作人 -->
+              <q-td key="updated_by" :props="props">
+                {{ props.row.updated_by }}
               </q-td>
             </q-tr>
           </template>
@@ -101,7 +95,7 @@
   </div>
 
   <!-- 編輯彈窗 -->
-  <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+  <dialog-comp  v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
     <template #mainContent>
       <div class="row q-col-gutter-md">
         <div class="col-12 q-mb-sm">
@@ -160,6 +154,10 @@
                       {{ item.name }}
                     </p>
                   </div>
+                </q-td>
+                <!--會員姓名-->
+                <q-td key="fullname" :props="props">
+                  <span>{{ props.row.fullname }}</span>
                 </q-td>
               </q-tr>
             </template>
@@ -384,6 +382,10 @@
                     </p>
                   </div>
                 </q-td>
+                <!--會員姓名-->
+                <q-td key="fullname" :props="props">
+                  <span>{{ props.row.fullname }}</span>
+                </q-td>
               </q-tr>
             </template>
           </q-table>
@@ -575,7 +577,7 @@
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
-      submitOnLoaded: false,
+      submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
       useMemberAccount: true,
@@ -588,7 +590,6 @@
       baseConfig.useWalletType = true
     }
     baseConfig.useQuotaModifyReason = true
-    baseConfig.useOrderNumber = true
     baseConfig.useDatePicker = true
     baseConfig.useExport = true
 
@@ -630,22 +631,23 @@
       member_level: 0,
       enable: 0,
       member_tag: [] as Tag[],
+      fullname: '',
       wallets: []
     }
   ])
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const baseColumns: CustomQTableProps["columns"] = [
+      // {
+      //   name: "trans_code",
+      //   label: t("table_header.order_number"),
+      //   field: "trans_code",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
-        name: "trans_code",
-        label: t("table_header.order_number"),
-        field: "trans_code",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "created_at",
-        label: t("table_header.modify_time"),
-        field: "created_at",
+        name: "action_type",
+        label: t("table_header.quota_type"),
+        field: "action_type",
         sortable: false,
         align: "center"
       },
@@ -657,20 +659,6 @@
         align: "center"
       },
       {
-        name: "action_type",
-        label: t("table_header.quota_type"),
-        field: "action_type",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "currency_id",
-        label: t("table_header.currency"),
-        field: "currency_id",
-        sortable: false,
-        align: "center"
-      },
-      {
         name: "wallet_type",
         label: t("table_header.wallet_type"),
         field: "wallet_type",
@@ -678,9 +666,9 @@
         align: "center"
       },
       {
-        name: "reason_id",
-        label: t("table_header.modify_reason"),
-        field: "reason_id",
+        name: "currency_id",
+        label: t("table_header.currency"),
+        field: "currency_id",
         sortable: false,
         align: "center"
       },
@@ -699,9 +687,9 @@
         align: "center"
       },
       {
-        name: "updated_by",
-        label: t("table_header.operator"),
-        field: "updated_by",
+        name: "reason_id",
+        label: t("table_header.modify_reason"),
+        field: "reason_id",
         sortable: false,
         align: "center"
       },
@@ -709,6 +697,20 @@
         name: "remark",
         label: t("table_header.remark"),
         field: "remark",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "created_at",
+        label: t("table_header.modify_time"),
+        field: "created_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "updated_by",
+        label: t("table_header.operator"),
+        field: "updated_by",
         sortable: false,
         align: "center"
       }
@@ -736,6 +738,13 @@
       name: "member_tag",
       label: t("table_header.member_tag"),
       field: "member_tag",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "fullname",
+      label: t("website_settings_reg.fullname"),
+      field: "fullname",
       sortable: false,
       align: "center"
     }
@@ -1175,6 +1184,7 @@
       dialogMemberData[0].member_level = memberData.member_level
       dialogMemberData[0].enable = memberData.enabled
       dialogMemberData[0].wallets = memberData.wallets
+      dialogMemberData[0].fullname = memberData.fullname
     }
   }
   //取得會員餘額
@@ -1281,7 +1291,7 @@
   }
 
   //取得該會員的詳細
-  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [] })
+  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [], fullname: '' })
   interface Tag {
     id: number
   }

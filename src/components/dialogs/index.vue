@@ -3,7 +3,7 @@
     <q-card
       :style="`
         width: ${attrs['width'] ? attrs['width'] : '100%'};
-        max-width: ${attrs['max-width'] ? attrs['max-width'] : '26.75rem'}
+        max-width: ${attrs['max-width'] ? attrs['max-width'] : '50rem'}
       `"
     >
       <!-- 關閉按鈕 -->

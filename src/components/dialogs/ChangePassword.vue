@@ -18,7 +18,7 @@
             <q-input
               v-model="form.old_password"
               type="text"
-              maxlength="20"
+              maxlength="50"
               outlined
               @focus="handleFocus('old_password')"
               @blur="handleBlur('old_password')"
@@ -34,7 +34,7 @@
             <q-input
               v-model="form.new_password"
               type="text"
-              maxlength="20"
+              maxlength="50"
               outlined
               @focus="handleFocus('new_password')"
               @blur="handleBlur('new_password')"
@@ -50,7 +50,7 @@
             <q-input
               v-model="form.confirm_password"
               type="text"
-              maxlength="20"
+              maxlength="50"
               outlined
               @focus="handleFocus('confirm_password')"
               @blur="handleBlur('confirm_password')"

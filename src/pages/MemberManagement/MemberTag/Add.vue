@@ -1,37 +1,21 @@
 <template>
   <div class="q-pa-md">
-    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md" style="width: 880px">
+    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md" style="width: 500px">
       <q-form>
         <q-card-section>
           <div class="text-h5 text-bold text-dark">{{ $t("common.add_tag") }}</div>
         </q-card-section>
-        <q-card-section>
+        <q-card-section class="q-py-none">
           <q-separator />
         </q-card-section>
 
-        <q-card-section class="q-pt-lg">
-          <div class="row q-col-gutter-md">
-            <div class="col-6">
-              <q-select
-                v-model="form.memberTagType"
-                :label="$t('table_header.tag_category')"
-                outlined
-                stack-label
-                :options="dropdownData.memberTagTypeList"
-                map-options
-                emit-value
-              />
-            </div>
-
-            <div class="col-6">
-              <q-input v-model="form.name" outlined type="text" stack-label :label="$t('table_header.name')" />
-            </div>
-
-            <q-card class="my-card col-2 bg-transparent q-pt-lg">
+        <q-card-section>
+          <div class="col q-col-gutter-md">
+            <q-card class="my-card col-12 bg-transparent">
               <q-card-section class="text-black q-pa-xs">
                 <div>{{ $t("table_header.status") }}</div>
               </q-card-section>
-              <q-card-actions align="left" style="padding: 0">
+              <q-card-actions class="full-width" align="left" style="padding: 0">
                 <div class="enable">
                   <q-toggle
                     v-model="form.enableStatus"
@@ -44,8 +28,25 @@
                 </div>
               </q-card-actions>
             </q-card>
+            <div class="col-12">
+              <q-select
+                v-model="form.memberTagType"
+                :label="$t('table_header.tag_category')"
+                outlined
+                stack-label
+                :options="dropdownData.memberTagTypeList"
+                map-options
+                emit-value
+              />
+            </div>
 
-            <div class="col-4 q-pt-xl">
+            <div class="col-12">
+              <q-input v-model="form.name" outlined type="text" stack-label :label="$t('table_header.name')" />
+            </div>
+
+
+
+            <div class="col-12">
               <q-input v-model="form.remark" outlined stack-label :label="$t('table_header.remark')" />
             </div>
           </div>
@@ -172,7 +173,8 @@
 
   .enable {
     border: 1px solid #c2c2ca;
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 7px 25px 3px 0px;
+    width: 100%;
   }
 </style>

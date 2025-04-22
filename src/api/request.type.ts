@@ -22,6 +22,7 @@ import {
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
+  CMS_VIEW_SHOW,
   WITHDRAWAL_PASSWORD,
   OPEN_LOBBY_MODE,
   KYC_TYPE,
@@ -59,6 +60,7 @@ export type GetMemberList = BaseRequest & {
   order_type?: string
   sort_type?: number
   currency_id?: number
+  phone?: string
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -487,6 +489,7 @@ export type GetDailyOverviewtReportList = BaseRequest & {
   currency_id: number
   start?: string
   start_date: string
+  gaming_site?: number
   end?: string
   end_date: string
 }
@@ -644,6 +647,24 @@ export type SetGameCustomImage = {
   id: number
   is_custom_image: boolean
   custom_image: string
+}
+
+export type SetGameTypeForm = {
+  game_type: string
+  use_pc_image: number
+  use_h5_image: number
+  pc_image: string
+  h5_image: string
+  position: number
+}
+
+export type SetGameType = {
+  game_type?: string
+  use_pc_image?: boolean
+  use_h5_image?: boolean
+  pc_image?: string
+  h5_image?: string
+  position?: number
 }
 
 export type GetProductGameSetting = BaseRequest & {
@@ -915,7 +936,7 @@ export type GatewayConfig = {
   fee_type: number
   fee_amount: string
   fee_rate: string
-  usdt_rate?: string
+  usdt_rate?: string | number
 }
 
 export type GatewayExtraContent = {
@@ -1391,6 +1412,7 @@ export type GetMemberRemarkList = BaseRequest & {
 }
 
 export type GetMemberOperationReportList = BaseRequest & {
+  member_id?: number | string
   start?: number
   end?: number
 }
@@ -1469,6 +1491,7 @@ export type postCommssionMandatoryDistribution = BaseRequest & {
   id?: number
   event_id?: number
   entry_id?: number
+  force?: boolean
 }
 
 export type GetCommissionSetting = BaseRequest & {
@@ -1506,6 +1529,7 @@ export type GetReferralCommissionSettingList = BaseRequest & {
   dispatch_amount_limit: { currency_id: number; amount: number | string }[]
   label_ids: number[]
   rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
+  level: number
 }
 
 export type TypeNewBannerForm = {
@@ -1561,8 +1585,10 @@ export type agentCommissionInfo = {
 export type GetGiftDetailList = BaseRequest & {
   memberAccount?: string
   currency?: CURRENCY_TYPE.Enums
-  giftType?: GIFT_TYPE.Enums
+  giftName?: GIFT_TYPE.Enums
   receiveStatus?: RECEIVE_STATUS.Enums
+  dateType?: number
+  event_id?: number
   start_date?: string
   end_date?: string
   start?: number
@@ -1597,6 +1623,7 @@ export type CmsSettingItem = {
   entrance_sort: CMS_ENTRANCE_SORT.Enums
   display_login: CMS_DISPLAY_LOGIN.Enums
   display_device: CMS_DISPLAY_DEVICE.Enums
+  view_all: CMS_VIEW_SHOW.Enums
   opening_method: CMS_OPENING_METHOD.Enums
   row_show_pc: number
   row_show_mob: number
@@ -1622,6 +1649,7 @@ export type CmsEntranceItem = {
   }
   lang: CmsLangTitle
   img: string
+  is_editable: boolean
 }
 
 export type CmsPageItem = {
@@ -1638,6 +1666,7 @@ export type CmsForm = {
   setting: CmsSettingItem
   entrance: CmsEntranceItem[]
   page: CmsPageItem[]
+  is_editable: boolean
 }
 
 export type KycSettingLangItem = {

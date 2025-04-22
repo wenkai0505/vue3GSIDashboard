@@ -1,150 +1,141 @@
 <template>
-  <div class="q-pa-md">
-    <q-card class="q-mb-md col-12">
-      <q-card-section class="q-pb-none">
-        <div class="text-h5 text-grey-8 text-bold row">
-          {{ $t("reward_type.today_bet_details") }}
-          <q-space />
-          <q-select
-            v-model="statisticsCurrency"
-            :options="dropdownData.currencyList"
-            outlined
-            dense
-            emit-value
-            map-options
-            color="primary"
-            style="min-width: 4.6875rem"
-            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
-          />
-        </div>
-      </q-card-section>
-
-      <!-- 投注詳情統計 -->
-      <q-card-section class="q-pa-md">
-        <div class="row q-col-gutter-md">
-          <div v-for="(statistics, key) in statisticsData" :key="key" class="col-xs-12 col-sm-6 col-md-auto">
-            <StatisticsBoard :datas="statistics" :style="{ 'min-width': '14vw' }" />
-          </div>
-        </div>
-      </q-card-section>
-      <q-card-section class="q-pa-md">
-        <q-separator />
-      </q-card-section>
-
-      <!-- 圖表 e-chart -->
-      <q-card-section class="q-pa-md">
-        <div class="q-px-xl">
-          <q-btn
-            v-for="(range, key) in statisticsRangeList"
-            :key="key"
-            color="main-color"
-            class="q-mr-md"
-            :flat="range !== statisticsRange"
-            :text-color="range === statisticsRange ? 'white' : 'main-color'"
-            :label="$t('common.num_day', { num: range })"
-            style="min-width: 5rem"
-            rounded
-            @click="statisticsRange = range"
-          />
-        </div>
-        <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="width: 100%; height: 450px"></div>
-      </q-card-section>
+  <div class="q-pa-md" v-if="isAgentMode && !permission.view">
+    <q-card class="q-mb-md col-12 dashboard-card">
+      <div class="welcome-container">
+        <h2 class="welcome-title">{{ $t("common.welcome_backend_system") }}</h2>
+        <img :src="dashboardImg()" class="welcome-image" />
+      </div>
     </q-card>
-
-    <div class="row q-col-gutter-md">
-      <div
-        v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
-        class="col-12 col-md-6"
-      >
-        <!-- 今日流量統計板 -->
-        <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md col-6">
-          <q-card-section class="q-pb-none">
-            <div class="text-h5 text-grey-8 text-bold row">
-              {{ $t("reward_type.today_traffic") }}
-              <q-space />
-              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
-                {{ $t("btn.view_details") }}
-                <q-icon class="q-ml-sm" size="xs" name="add" />
-              </q-btn>
+  </div>
+  <div class="q-pa-md" v-else>
+    <div
+      v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
+      class="col-12 row"
+    >
+      <!-- 今日存提款統計板 -->
+      <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard q-mr-auto">
+        <q-card-section class="q-pb-none">
+          <div class="text-h5 text-grey-8 text-bold row items-center">
+            <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
+            <q-space />
+            <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)">
+              {{ $t("btn.view_details") }}
+              <q-icon class="q-ml-sm" size="xs" name="add" />
+            </q-btn>
+          </div>
+        </q-card-section>
+        <q-card-section class="q-pa-md">
+          <div class="row q-col-gutter-md">
+            <!-- 存款 -->
+            <div class="col-12 col-3 col-xs-6 col-md-4">
+              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayDeposit]" />
             </div>
-          </q-card-section>
-          <q-card-section class="q-pa-md">
-            <div class="row q-col-gutter-md">
-              <!-- 瀏覽人數 -->
-              <div class="col-12 col-3 col-xs-6 col-md-4">
-                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayViewer]" />
-              </div>
 
-              <!-- 登入人數 -->
-              <div class="col-12 col-3 col-xs-6 col-md-4">
-                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayLogin]" />
-              </div>
-
-              <!-- 下注人數 -->
-              <div class="col-12 col-3 col-xs-6 col-md-4">
-                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayBettingNumber]" />
-              </div>
+            <!-- 提款 -->
+            <div class="col-12 col-3 col-xs-6 col-md-4">
+              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWithdraw]" />
             </div>
-          </q-card-section>
-        </q-card>
 
-        <!-- 今日存提款統計板 -->
-        <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md col-6">
-          <q-card-section class="q-pb-none">
-            <div class="text-h5 text-grey-8 text-bold row">
-              {{ $t("reward_type.today_deposit_withdraw") }}
-              <q-space />
-              <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)">
-                {{ $t("btn.view_details") }}
-                <q-icon class="q-ml-sm" size="xs" name="add" />
-              </q-btn>
+            <!-- 淨出入 -->
+            <div class="col-12 col-3 col-xs-6 col-md-4">
+              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWinlose]" />
             </div>
-          </q-card-section>
-          <q-card-section class="q-pa-md">
-            <div class="row q-col-gutter-md">
-              <!-- 存款 -->
-              <div class="col-12 col-3 col-xs-6 col-md-4">
-                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayDeposit]" />
-              </div>
+          </div>
+        </q-card-section>
+      </q-card>
 
-              <!-- 提款 -->
-              <div class="col-12 col-3 col-xs-6 col-md-4">
-                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWithdraw]" />
-              </div>
-
-              <!-- 淨出入 -->
-              <div class="col-12 col-3 col-xs-6 col-md-4">
-                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWinlose]" />
-              </div>
+      <!-- 今日流量統計板 -->
+      <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard">
+        <q-card-section class="q-pb-none">
+          <div class="text-h5 text-grey-8 text-bold row items-center">
+            <span>{{ $t("reward_type.today_traffic") }}</span>
+            <q-space />
+            <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
+              {{ $t("btn.view_details") }}
+              <q-icon class="q-ml-sm" size="xs" name="add" />
+            </q-btn>
+          </div>
+        </q-card-section>
+        <q-card-section class="q-pa-md">
+          <div class="row q-col-gutter-md">
+            <!-- 瀏覽人數 -->
+            <div class="col-12 col-3 col-xs-6 col-md-4">
+              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayViewer]" />
             </div>
-          </q-card-section>
-        </q-card>
-      </div>
 
-      <!-- 排行榜 -->
-      <!-- 今日熱門供應商 -->
-      <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 col-md-6">
-        <Supplier :datas="rankTableData[RankEnum.Supplier]" />
-      </div>
+            <!-- 登入人數 -->
+            <div class="col-12 col-3 col-xs-6 col-md-4">
+              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayLogin]" />
+            </div>
 
-      <!-- 今日流量排行 -->
-      <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 col-md-6">
-        <Traffic :datas="rankTableData[RankEnum.Traffic]" />
-      </div>
+            <!-- 下注人數 -->
+            <div class="col-12 col-3 col-xs-6 col-md-4">
+              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayBettingNumber]" />
+            </div>
+          </div>
+        </q-card-section>
+      </q-card>
+    </div>
+    <div class="row">
+      <q-card class="chartCard q-mr-auto">
+        <!-- 投注詳情統計 -->
+        <q-card-section class="q-pa-md">
+          <div class="row q-col-gutter-md">
+            <div v-for="(statistics, key) in statisticsData" :key="key" class="col-xs-12 col-sm-6 col-md-auto">
+              <StatisticsBoard :datas="statistics" :style="{ 'min-width': '14vw' }" />
+            </div>
+          </div>
+        </q-card-section>
+        <q-card-section class="q-py-none">
+          <q-separator />
+        </q-card-section>
 
-      <!-- 今日存款排行 -->
-      <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 col-md-6">
-        <Deposit :datas="rankTableData[RankEnum.Deposit]" />
-      </div>
+        <!-- 圖表 e-chart -->
+        <q-card-section class="q-pa-md">
+          <div class="q-px-xl">
+            <q-btn
+              v-for="(range, key) in statisticsRangeList"
+              :key="key"
+              color="main-color"
+              class="q-mr-md"
+              :flat="range !== statisticsRange"
+              :text-color="range === statisticsRange ? 'white' : 'main-color'"
+              :label="$t('common.num_day', { num: range })"
+              style="min-width: 5rem"
+              rounded
+              @click="statisticsRange = range"
+            />
+          </div>
+          <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="width: 100%; height: 450px"></div>
+        </q-card-section>
+      </q-card>
 
-      <!-- 今日投注排行 -->
-      <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 col-md-6">
-        <Betting :datas="rankTableData[RankEnum.Betting]" />
-      </div>
+      <div class="row q-col-gutter-md SupplierCard">
+        <!-- 排行榜 -->
+        <!-- 今日熱門供應商 -->
+        <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
+          <Supplier :datas="rankTableData[RankEnum.Supplier]" class="h-100" />
+        </div>
 
-      <!-- 今日熱門產品排行 -->
-      <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 col-md-6">
-        <Product :datas="rankTableData[RankEnum.Product]" />
+        <!-- 今日流量排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
+          <Traffic :datas="rankTableData[RankEnum.Traffic]" class="h-100" />
+        </div>
+
+        <!-- 今日存款排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
+          <Deposit :datas="rankTableData[RankEnum.Deposit]" class="h-100" />
+        </div>
+
+        <!-- 今日投注排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
+          <Betting :datas="rankTableData[RankEnum.Betting]" class="h-100" />
+        </div>
+
+        <!-- 今日熱門產品排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
+          <Product :datas="rankTableData[RankEnum.Product]" class="h-100" />
+        </div>
       </div>
     </div>
   </div>
@@ -172,6 +163,7 @@
   import Product from "@/components/dashboard/Product.vue"
   import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useCurrencyStore } from "src/stores/currencyStore"
   import { getCurrencyList, getDashboard } from "@/api/common"
   import { STATISTICS, CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -180,17 +172,32 @@
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import * as Response from "@/api/response.type"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
+  import { useUserInfo } from "@/hook/useUserInfo"
+  import { usePermission } from "@/hook/usePermission"
+  import { useLanguageStore } from "src/stores/languageStore"
+
+  const languageStore = useLanguageStore()
 
   const { moneyFormat, roundDown } = useCommon()
   const timezoneStore = useTimeZoneStore()
+  const { isAnibetAgent } = useUserInfo()
   const { t } = useI18n()
+  const { permission } = usePermission()
+  const currencyStore = useCurrencyStore()
   enum ChartColumn {
     Betting = "total_betting",
     Winloss = "total_winloss",
     Trend = "total_trend"
   }
 
-  const { statisticsImg } = useImage()
+  function getChartColumnTitle(i18nKey: string) {
+    if (isAnibetAgent.value && i18nKey === ChartColumn.Winloss) {
+      return t("table_header.ggr")
+    }
+    return t(`chart_header.${i18nKey}`)
+  }
+
+  const { dashboardImg } = useImage()
 
   const statisticsData = reactive<{
     [key: string]: {
@@ -213,7 +220,7 @@
       prependString: undefined
     },
     [STATISTICS.Enums.TodayWinloss]: {
-      label: "statistics_label.today_winloss",
+      label: isAnibetAgent.value ? "table_header.ggr" : "statistics_label.today_winloss",
       icon: STATISTICS.Enums.TodayWinloss,
       bgColor: "green-2",
       color: "green-8",
@@ -231,7 +238,7 @@
       prependString: undefined
     },
     [STATISTICS.Enums.YesterdayWinloss]: {
-      label: "statistics_label.yesterday_winloss",
+      label: isAnibetAgent.value ? "table_header.yesterday_ggr" : "statistics_label.yesterday_winloss",
       icon: STATISTICS.Enums.YesterdayWinloss,
       bgColor: "teal-2",
       color: "teal-5",
@@ -265,9 +272,9 @@
     },
     legend: {
       data: [
-        t(`chart_header.${ChartColumn.Betting}`),
-        t(`chart_header.${ChartColumn.Winloss}`),
-        t(`chart_header.${ChartColumn.Trend}`)
+        getChartColumnTitle(ChartColumn.Betting),
+        getChartColumnTitle(ChartColumn.Winloss),
+        getChartColumnTitle(ChartColumn.Trend)
       ]
     },
     xAxis: [
@@ -281,9 +288,9 @@
     ],
     yAxis: [
       {
-        id: t(`chart_header.${ChartColumn.Betting}`),
+        id: getChartColumnTitle(ChartColumn.Betting),
         type: "value",
-        name: t(`chart_header.${ChartColumn.Betting}`),
+        name: getChartColumnTitle(ChartColumn.Betting),
         nameTextStyle: {
           color: "#F32B57"
         },
@@ -292,9 +299,9 @@
         }
       },
       {
-        id: t(`chart_header.${ChartColumn.Winloss}`),
+        id: getChartColumnTitle(ChartColumn.Winloss),
         type: "value",
-        name: t(`chart_header.${ChartColumn.Winloss}`),
+        name: getChartColumnTitle(ChartColumn.Winloss),
         nameTextStyle: {
           color: "#17B039"
         },
@@ -305,8 +312,8 @@
     ],
     series: [
       {
-        id: t(`chart_header.${ChartColumn.Betting}`),
-        name: t(`chart_header.${ChartColumn.Betting}`),
+        id: getChartColumnTitle(ChartColumn.Betting),
+        name: getChartColumnTitle(ChartColumn.Betting),
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -321,8 +328,8 @@
         data: [] as number[]
       },
       {
-        id: t(`chart_header.${ChartColumn.Winloss}`),
-        name: t(`chart_header.${ChartColumn.Winloss}`),
+        id: getChartColumnTitle(ChartColumn.Winloss),
+        name: getChartColumnTitle(ChartColumn.Winloss),
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -337,8 +344,8 @@
         data: [] as number[]
       },
       {
-        id: t(`chart_header.${ChartColumn.Trend}`),
-        name: t(`chart_header.${ChartColumn.Trend}`),
+        id: getChartColumnTitle(ChartColumn.Trend),
+        name: getChartColumnTitle(ChartColumn.Trend),
         type: "line",
         yAxisIndex: 1,
         symbol: "emptyCircle",
@@ -391,7 +398,9 @@
 
   const store = useQueryStore()
 
-  const statisticsCurrency = ref<number>(0)
+  const statisticsCurrency = computed(() => {
+    return currencyStore.currentCurrency || ""
+  })
   const statisticsRangeList = ref<number[]>([7, 14, 30])
   const statisticsRange = ref<number>(7)
   let dropdownData = reactive<{
@@ -532,6 +541,38 @@
       })
     }
   )
+  watch(
+    () => languageStore.currentLanguage,
+    async () => {
+      await nextTick()
+      chartOptions.legend.data = [
+        getChartColumnTitle(ChartColumn.Betting),
+        getChartColumnTitle(ChartColumn.Winloss),
+        getChartColumnTitle(ChartColumn.Trend)
+      ]
+      // yAxis
+      chartOptions.yAxis[0].id = getChartColumnTitle(ChartColumn.Betting)
+      chartOptions.yAxis[0].name = getChartColumnTitle(ChartColumn.Betting)
+
+      chartOptions.yAxis[1].id = getChartColumnTitle(ChartColumn.Winloss)
+      chartOptions.yAxis[1].name = getChartColumnTitle(ChartColumn.Winloss)
+
+      // series
+      chartOptions.series[0].id = getChartColumnTitle(ChartColumn.Betting)
+      chartOptions.series[0].name = getChartColumnTitle(ChartColumn.Betting)
+
+      chartOptions.series[1].id = getChartColumnTitle(ChartColumn.Winloss)
+      chartOptions.series[1].name = getChartColumnTitle(ChartColumn.Winloss)
+
+      chartOptions.series[2].id = getChartColumnTitle(ChartColumn.Trend)
+      chartOptions.series[2].name = getChartColumnTitle(ChartColumn.Trend)
+      chart && chart.setOption(chartOptions, true)
+      chart.resize()
+    },
+    {
+      deep: true
+    }
+  )
 
   watch(
     () => statisticsRange.value,
@@ -578,21 +619,13 @@
       })
     })
 
-    if (dropdownData.currencyList && dropdownData.currencyList.length) {
-      let { currency_id } = route.query
-      if (currency_id && dropdownData.currencyList.some((item) => item.value === parseInt(currency_id as string))) {
-        statisticsCurrency.value = parseInt(currency_id as string)
-      } else {
-        statisticsCurrency.value = dropdownData.currencyList[0].value
-      }
-    }
-
     let { range } = route.query
     if (range && statisticsRangeList.value.some((item) => item === parseInt(range as string))) {
       statisticsRange.value = parseInt(range as string)
     } else {
       statisticsRange.value = statisticsRangeList.value[0]
     }
+    search()
   })
 
   onBeforeUnmount(() => {
@@ -600,17 +633,17 @@
     chart?.dispose()
   })
 
-  // 重置資料
+  //TODO: 重置資料
   function resetChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
     const currentSeriesBettingIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Betting}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Betting)
     )
     const currentSeriesWinlossIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Winloss}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Winloss)
     )
     const currentSeriesTrendIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Trend}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Trend)
     )
 
     chartOptions.xAxis[currentXAxisIndex].data.length = 0
@@ -623,13 +656,13 @@
   function genDataToChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
     const currentSeriesBettingIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Betting}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Betting)
     )
     const currentSeriesWinlossIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Winloss}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Winloss)
     )
     const currentSeriesTrendIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Trend}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Trend)
     )
 
     // 塞資料
@@ -641,7 +674,7 @@
     })
   }
 
-  const { envData } = useEnv()
+  const { envData, isAgentMode } = useEnv()
   const envMode = computed(() => envData().VITE_APP_MODE)
 
   const rankCompList = computed<RankEnum[]>(() => {
@@ -816,5 +849,45 @@
     color: #999;
     line-height: 1.5rem;
     padding-bottom: 50px;
+  }
+
+  .dashboard-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: #fff;
+  }
+
+  .welcome-container {
+    text-align: center;
+  }
+
+  .welcome-title {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #6a36ad;
+  }
+
+  .welcome-image {
+    width: 300px;
+    max-width: 100%;
+    margin-top: 1rem;
+  }
+
+  .rankCard {
+    width: calc(50% - 8px);
+  }
+
+  .chartCard {
+    width: calc(75% - 8px);
+  }
+
+  .SupplierCard {
+    width: calc(25%);
+  }
+
+  .h-100 {
+    height: 100%;
   }
 </style>

@@ -7,7 +7,7 @@
           class="row q-mb-md justify-start m-12-t"
           v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()"
         >
-          <q-btn outline color="main-color" @click="onBatch">
+          <q-btn outline color="main-color" @click="onDistribution()">
             {{ $t("btn.distribute_all") }}
           </q-btn>
           <span class="q-pt-sm q-ml-md">{{ $t("common.sure_to_distribute_all_tip") }}</span>
@@ -49,7 +49,10 @@
 
               <!-- 阻擋派發標籤 -->
               <q-td key="block_label_count" :props="props">
-                {{ props.row.block_label_count }}
+                <span v-if="props.row.block_label_count > 0">
+                  {{ $t("first_deposit_type.yes") }}
+                </span>
+                <span v-else> {{ $t("first_deposit_type.no") }}</span>
               </q-td>
 
               <q-td key="dispatch_at" :props="props">
@@ -62,12 +65,33 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn
-                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'success'"
+                  v-if="props.row.block_label_count > 0"
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'green'"
                   :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
-                  @click="onMandatoryDistribution(props.row)"
+                  @click="onDistribution(props.row)"
                 >
                   {{ $t("btn.force_send") }}
+                </q-btn>
+                <q-btn
+                  v-else
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'green'"
+                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
+                  class="q-mr-md"
+                  @click="onDistributionSingle(props.row)"
+                >
+                  {{ $t("btn.distribute") }}
+                </q-btn>
+                <q-btn
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'red'"
+                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
+                  class="q-mr-md"
+                  @click="onCancel(props.row)"
+                >
+                  {{ $t("btn.cancel") }}
+                </q-btn>
+                <q-btn style="background-color: #2196f3; color: white" class="q-mr-md" @click="onAction(props.row)">
+                  {{ $t("btn.sub_details") }}
                 </q-btn>
               </q-td>
             </q-tr>
@@ -84,7 +108,8 @@
   <!-- 確認彈窗 -->
   <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading">
     <template #mainContent>
-      <div>{{ $t("common.sure_to_force_all_send_reward") }}</div>
+      <div v-if="disId === -1">{{ $t("common.sure_to_force_all_send_reward") }}</div>
+      <div v-else>{{ $t("common.sure_to_force_send_reward") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -101,7 +126,8 @@
   import {
     getReferralCommssionDetail,
     postReferralCommssionDetailDistAll,
-    postReferralCommssionDetailMandatoryDist
+    postReferralCommssionDetailMandatoryDist,
+    referralCommssionDetailCancel
   } from "@/api/commissionManagement"
   import type {
     postCommssionDistributeAll,
@@ -109,7 +135,7 @@
     GetCommissionDetailDetail
   } from "@/api/request.type"
   import type { GetCommissionDetailList } from "@/api/response.type"
-  import { REWARD_STATUS, SEND_TYPE } from "@/utils/constants"
+  import { REWARD_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -122,6 +148,7 @@
   const router = useRouter()
   const { t } = useI18n()
   const { dispatch_type } = route.query
+  const isBatch = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -176,6 +203,7 @@
         sortable: false,
         align: "center"
       },
+
       {
         name: "block_label_count",
         label: t("common.block_send_tag"),
@@ -210,6 +238,13 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
+  function handleDistribution() {
+    if (disId.value === -1) {
+      handlebatch()
+    } else {
+      onMandatoryDistribution()
+    }
+  }
   async function handlebatch() {
     const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
     const payload: postCommssionDistributeAll = {
@@ -245,10 +280,13 @@
       })
     }
   }
-  async function onMandatoryDistribution(row: GetCommissionDetailDetail) {
+
+  //一般派發
+  async function onDistributionSingle(row?: GetCommissionDetailDetail) {
     const payload: postCommssionMandatoryDistribution = {
-      event_id: row.event_id,
-      entry_id: row.id
+      event_id: row?.event_id,
+      entry_id: row?.id,
+      force: false
     }
     try {
       const response = await postReferralCommssionDetailMandatoryDist(payload)
@@ -257,6 +295,93 @@
         $q.notify({
           type: "positive",
           message: t("message.distributed_success"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
+      } else if (response?.code === 309010) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.member_marked_tag"),
+          position: "top",
+          timeout: 2000
+        })
+        onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
+      } else {
+        $q.notify({
+          type: "negative",
+          message: response.msg,
+          position: "top",
+          timeout: 300
+        })
+        closebatchLoading()
+      }
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.distributed_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  //強制
+  async function onMandatoryDistribution() {
+    const payload: postCommssionMandatoryDistribution = {
+      event_id: disEventId.value,
+      entry_id: disId.value,
+      force: true
+    }
+    try {
+      const response = await postReferralCommssionDetailMandatoryDist(payload)
+
+      if (response?.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.distributed_success"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
+      } else {
+        $q.notify({
+          type: "negative",
+          message: response.msg,
+          position: "top",
+          timeout: 300
+        })
+        closebatchLoading()
+      }
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.distributed_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  //取消
+  async function onCancel(row?: GetCommissionDetailDetail) {
+    const payload: postCommssionMandatoryDistribution = {
+      event_id: row?.event_id,
+      entry_id: row?.id
+    }
+    try {
+      const response = await referralCommssionDetailCancel(payload)
+
+      if (response?.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.cancellation_successful"),
           position: "top",
           timeout: 300
         })
@@ -272,12 +397,13 @@
     } catch {
       $q.notify({
         type: "negative",
-        message: t("message.distributed_failed"),
+        message: t("message.cancellation_failed"),
         position: "top",
         timeout: 300
       })
     }
   }
+
   function onBackTo() {
     const { start, end } = route.query
     router.push({
@@ -295,7 +421,7 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handlebatch
+      submitFunction: handleDistribution
     }
   })
 
@@ -315,8 +441,32 @@
     closeDialog: closebatch
   } = useDialog()
 
-  function onBatch() {
+  const disId = ref(-1)
+  const disEventId = ref(-1)
+  function onDistribution(row?: GetCommissionDetailDetail) {
+    if (row) {
+      disId.value = row.id!
+      disEventId.value = row.event_id!
+    } else {
+      disId.value = -1
+    }
     openbatchDialog()
+  }
+
+  function onAction(row: any) {
+    const { start, end } = route.query
+    router.push({
+      name: "ReferralCommissionNestedDetail",
+      params: {
+        event_id: row.event_id,
+        entry_id: row.id
+      },
+      query: {
+        start,
+        end,
+        id: route.params.id
+      }
+    })
   }
 </script>
 

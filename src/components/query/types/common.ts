@@ -22,6 +22,9 @@ export type IQueryConfig = {
   /** 是否啟用「頁碼」 */
   usePagination?: boolean
 
+  /** 時間快選按鈕清單 */
+  dateTimeQuickSelectors?: CONSTANTS.DATE_TIME_QUICK_SELECTOR.Enums[]
+
   /** 是否啟用「日期選擇器」 */
   useDatePicker?: boolean
 
@@ -258,8 +261,11 @@ export type IQueryConfig = {
   /**群組名稱**/
   useGroupName?: boolean
 
-  /**禮金名稱**/
+  /**禮金類別**/
   useGiftType?: boolean
+
+  /**禮金名稱**/
+  useGiftName?: boolean
 
   /*帳號*/
   useUsername?: boolean
@@ -282,7 +288,17 @@ export type IQueryConfig = {
   /*啟用合營網域名稱 */
   useCollaborationDomain?: boolean
 
-  [key: string]: boolean | string | string[] | undefined | number | Array<(val: string) => string | boolean>
+  /*啟用可否投注 */
+  useBettingStatus?: boolean
+
+  [key: string]:
+    | boolean
+    | string
+    | string[]
+    | undefined
+    | number
+    | Array<(val: string) => string | boolean>
+    | CONSTANTS.DATE_TIME_QUICK_SELECTOR.Enums[]
 }
 
 export type IQueryParams = {
@@ -361,10 +377,12 @@ export type IQueryParams = {
   displayObjectType?: CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
   tradingActionType?: CONSTANTS.TRADING_ACTION_TYPE.Enums
   giftType?: CONSTANTS.GIFT_TYPE.Enums
+  giftName?: string
   receiveStatus?: CONSTANTS.RECEIVE_STATUS.Enums
   walletType?: number
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
+  bettingStatus?: CONSTANTS.STATUS.Enums
   [key: string]:
     | string
     | string[]

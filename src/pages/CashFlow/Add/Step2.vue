@@ -129,13 +129,14 @@
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.usdt_rate") }}</span>
-          <q-number
+          <q-input
+            type="number"
             v-model="form.usdt_rate"
-            :options="generalOptions"
             dense
             square
             borderless
             class="edit-input q-ml-md"
+            @update:model-value="limitDecimalPlaces"
           />
         </div>
       </div>
@@ -517,6 +518,27 @@
     }
 
     nextPrevStep(true)
+  }
+
+  const limitDecimalPlaces = (value: string | number | null) => {
+    if (value === null || value === "") {
+      form.value.usdt_rate = 0
+      return
+    }
+
+    // 確保 value 是數字
+    let num: number
+    if (typeof value === "string") {
+      num = parseFloat(value)
+    } else {
+      num = value
+    }
+
+    if (!isNaN(num)) {
+      // 截斷小數點 6 位，不進位
+      num = Math.floor(num * 1e6) / 1e6
+      form.value.usdt_rate = num
+    }
   }
 </script>
 

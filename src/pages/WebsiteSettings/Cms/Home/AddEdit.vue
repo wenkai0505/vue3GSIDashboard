@@ -134,7 +134,23 @@
                 >
                 </q-select>
               </div>
+              <!-- view_all -->
+              <div>
+                <span>{{ $t("cms.view_all") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.view_all"
+                  :options="viewAllList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
             </q-card-section>
+
             <!-- 自訂入口 -->
             <q-card-section>
               <h3 class="text-subtitle1 text-weight-bold">{{ $t("cms.custom_entrance") }}</h3>
@@ -144,12 +160,19 @@
                   :list="cmsForm.entrance"
                   :disabled="disabledDrag"
                   class="drag-container row items-start q-gutter-md"
+                  :move="checkMove"
+                  item-key="id"
                 >
                   <div
                     v-for="(entrance, entranceIndex) in cmsForm.entrance"
                     :key="`entrance-${entranceIndex}`"
                     class="card-entrance"
                   >
+                    <!--前三筆不可編輯-->
+                    <div
+                      class="mk"
+                      v-if="!cmsForm.is_editable && isEditMode && cmsForm.entrance.length > 3 && entranceIndex <= 2"
+                    ></div>
                     <!-- header -->
                     <div class="entrance-header">
                       <div class="row items-center">
@@ -227,6 +250,7 @@
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
+  import { useSiteStore } from "@/stores/siteStore"
   import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
@@ -234,6 +258,7 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
 
+  const siteStore = useSiteStore()
   const { t } = useI18n()
   const $q = useQuasar()
   const route = useRoute()
@@ -245,6 +270,7 @@
     entranceSortList,
     arrangementList,
     displayDeviceList,
+    viewAllList,
     initCmsForm,
     addCmsFormEntrance,
     handleGetCmsDetail,
@@ -346,6 +372,44 @@
     }
     changeArrangement()
   })
+
+  const checkMove = (event: any) => {
+    //console.log("cmsEditLock" + siteStore.cmsEditLock + ":" + cmsId.value)
+
+    if (isEditMode.value && cmsId.value) {
+      if (cmsForm.value.is_editable) {
+        return true
+      }
+      const toIndex = event.relatedContext.index
+      const fromIndex = event.draggedContext.index
+
+      if (fromIndex <= 2) {
+        return false
+      }
+
+      if (toIndex <= 2) {
+        return false
+      }
+    }
+
+    return true
+    /*const draggedItem = cmsForm.value.entrance[event.draggedContext.index]
+    console.log(draggedItem.is_editable)
+    return draggedItem.is_editable*/
+
+    /*if (isEditMode.value && cmsId.value) {
+      const toIndex = cmsForm.value.entrance[event.relatedContext.index]
+      const fromIndex = cmsForm.value.entrance[event.draggedContext.index]
+
+      if (!fromIndex.is_editable) {
+        return false
+      }
+      if (!toIndex.is_editable) {
+        return false
+      }
+    }
+    return true*/
+  }
 </script>
 
 <style lang="scss" scoped>
