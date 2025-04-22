@@ -448,11 +448,13 @@
         if (options.data.chart.length) {
           const [yesterdayInfo, todayInfo] = options.data.chart.slice(-2)
           statisticsData[STATISTICS.Enums.TodayBetting].quota = todayInfo?.bet_amount ?? "0"
+          statisticsData[STATISTICS.Enums.TodayBetting].percentage = todayInfo?.bet_amount_growth_rate ?? "0"
           statisticsData[STATISTICS.Enums.TodayWinloss].quota = todayInfo?.profit ?? "0"
-          statisticsData[STATISTICS.Enums.TodayWinloss].percentage = todayInfo?.profit_rate ?? "0"
+          statisticsData[STATISTICS.Enums.TodayWinloss].percentage = todayInfo?.profit_growth_rate ?? "0"
           statisticsData[STATISTICS.Enums.YesterdayBetting].quota = yesterdayInfo?.bet_amount ?? "0"
+          statisticsData[STATISTICS.Enums.YesterdayBetting].percentage = yesterdayInfo?.bet_amount_growth_rate ?? "0"
           statisticsData[STATISTICS.Enums.YesterdayWinloss].quota = yesterdayInfo?.profit ?? "0"
-          statisticsData[STATISTICS.Enums.YesterdayWinloss].percentage = yesterdayInfo?.profit_rate ?? "0"
+          statisticsData[STATISTICS.Enums.YesterdayWinloss].percentage = yesterdayInfo?.profit_growth_rate ?? "0"
         } else {
           statisticsData[STATISTICS.Enums.TodayBetting].quota = "0"
           statisticsData[STATISTICS.Enums.TodayWinloss].quota = "0"
