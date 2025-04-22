@@ -116,18 +116,6 @@
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
                 <template v-else> {{ props.row.crypto }} {{ props.row.crypto_amount }} </template>
               </q-td>
-              <q-td key="crypto_amount" :props="props">
-                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto_amount }}
-                </template>
-              </q-td>
-              <q-td key="crypto_rate" :props="props">
-                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto_rate }}
-                </template>
-              </q-td>
               <q-td style="max-width: 300px" key="status" :props="props">
                 <div class="column">
                   <span
