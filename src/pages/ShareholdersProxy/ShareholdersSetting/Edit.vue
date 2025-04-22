@@ -73,43 +73,12 @@
     currencyId: number
     product_code: number
   }
-  type ResultItem = {
-    currencyRate: CurrencyRate[]
-  }
-  type RebateRateConfig = {
-    value: number
-    game_type: number
-    currencyRate: CurrencyRate[]
-  }
-  type DistributionThreshold = {
-    currency_id: string
-    currency_name: string
-    threshold: number | string
-  }
-
-  type DispatchAmountLimit = {
-    currency_id: string
-    currency_name: string
-    amount: number | string
-  }
-  const formatTableData = reactive({
-    distributionThresholdList: [] as DistributionThreshold[],
-    dispatchAmountLimitList: [] as DispatchAmountLimit[],
-    rebateRateConfigList: [] as RebateRateConfig[]
-  })
 
   interface newItemType {
     label?: string
     value?: number
   }
   const currencyDropdownList = reactive<newItemType[]>([])
-
-  interface FormatResultItem {
-    game_type: string
-    product_id: number
-    currency_id: number
-    rate: string
-  }
 
   const getCurrency = async () => {
     const { data } = await getCurrencyList()
@@ -147,9 +116,9 @@
         // form.titles = result
         form.value.settlement_enabled = tableData.value.settlement_enabled
         form.value.show_agent_details = tableData.value.show_agent_details
-        form.value.payout_method = tableData.value.payout_method
+        form.value.payout_method = tableData.value.payout_method === 0 ? 1 : tableData.value.payout_method
         form.value.settlement_cycle = tableData.value.settlement_cycle === 0 ? 1 : tableData.value.settlement_cycle
-        form.value.settlement_day = tableData.value.settlement_day === 0 ? 1 : tableData.value.turnover_rate
+        form.value.settlement_day = tableData.value.settlement_day === 0 ? 1 : tableData.value.settlement_day
         form.value.turnover_rate = tableData.value.turnover_rate
         //API來的資料把沒有的語系資料過濾掉
         const validLangs = siteStore.langList.map((item) => item.label)
@@ -165,7 +134,7 @@
           })
         filtered = [...filtered, ...newEntries]
         form.value.i18n = filtered
-
+        form.value.metrics = tableData.value.metrics || []
         // 補齊 currency 資料中缺少的幣種
         for (const [currencyCode, currencyId] of Object.entries(currency.data)) {
           if (!form.value.metrics.some((setting) => setting.currency_id === currencyId)) {
