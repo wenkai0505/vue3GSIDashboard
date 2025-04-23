@@ -1,14 +1,17 @@
 <template>
   <q-layout view="lHh Lpr lFf">
     <q-header elevated class="custom-flex page-header">
-      <div
-        class="q-mini-drawer-hide absolute q-px-lg"
-        style="top: calc(0rem + 10px); left: calc(0rem - 5px); z-index: 1"
-      >
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
-      </div>
       <q-toolbar class="q-px-lg">
-        <q-toolbar-title class="text-bold">
+        <q-toolbar-title class="text-bold q-toolbar-title">
+          <q-btn
+            flat
+            dense
+            round
+            icon="menu"
+            aria-label="Menu"
+            @click="toggleLeftDrawer"
+            style="left: calc(0rem - 5px); z-index: 1"
+          />
           <BreadcrumbBar v-if="breadcrumbList !== undefined" :list="breadcrumbList" />
         </q-toolbar-title>
 
@@ -88,7 +91,6 @@
               </q-list>
             </q-menu>
           </q-btn>
-
           <q-select
             v-model="selectedLanguage"
             :options="availableLanguages"
@@ -119,6 +121,19 @@
               </div>
             </template>
           </q-select>
+          <q-select
+            v-model="selectedCurrency"
+            :options="dropdownData.currencyList"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            style="min-width: 4.6875rem"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+            @update:model-value="updateCurrency"
+            v-if="dropdownData.currencyList.length > 1"
+          />
         </div>
       </q-toolbar>
 
@@ -203,17 +218,19 @@
   import { useImage } from "src/hook/useImage"
   import { RouteMeta } from "src/interface/common"
   import { useLanguageStore } from "src/stores/languageStore"
-  import { computed, defineComponent, onMounted, ref, watch, provide } from "vue"
+  import { useCurrencyStore } from "src/stores/currencyStore"
+  import { computed, defineComponent, onMounted, ref, watch, provide, reactive } from "vue"
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
   import { useEnvInfoStore } from "src/stores/envStore"
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
-  import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE } from "src/utils/constants"
+  import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE, CURRENCY_TYPE } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { authWhiteIp } from "@/api/systemSettings"
-  import { getSiteLogo } from "@/api/common"
+  import { getSiteLogo, getCurrencyList } from "@/api/common"
   import { useLanguage } from "src/composables/useLanguage"
+  import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
 
   export default defineComponent({
@@ -236,6 +253,7 @@
       let router = useRouter()
       let route = useRoute()
       const { getAgentSetting, availableLanguages } = useLanguage()
+
       // In the parent component
 
       const username = sessionStorage.getItem("account")
@@ -247,10 +265,13 @@
       const { envInfo } = useEnvInfoStore()
       const queryStore = useQueryStore()
       const siteStore = useSiteStore()
-      const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
+      const { userInfo, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
+      const currencyStore = useCurrencyStore()
+
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
+      const { getMetaData } = useMetaData()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -259,11 +280,25 @@
         selectedLanguage.value = newLanguage
         languageStore.setLanguage(newLanguage)
       }
+
+      const selectedCurrency = ref(Number(currencyStore.currentCurrency))
+      const updateCurrency = (newCurrency: any) => {
+        selectedCurrency.value = newCurrency
+        currencyStore.setCurrency(newCurrency)
+      }
+      let dropdownData = reactive<{
+        currencyList: {
+          label: string
+          value: number
+        }[]
+      }>({
+        currencyList: []
+      })
       const webSiteLogo = ref("")
       const isLoading = ref(false)
       onMounted(async () => {
-        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo()])
-          .then(([permissionListRes, agentSettingRes, siteLogoRes]) => {
+        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo(), getCurrencyList()])
+          .then(([permissionListRes, agentSettingRes, siteLogoRes, currencyData]) => {
             if (siteLogoRes.code === 0) {
               const { bo_logo, bo_ico, updated_time } = siteLogoRes.data
               if (bo_logo !== "") {
@@ -274,6 +309,22 @@
                   baseUrl: envData().VITE_APP_BASE_API,
                   rel: "icon"
                 })
+              }
+            }
+
+            if (!currencyData.data || !Object.keys(currencyData.data).length) {
+              return
+            }
+            Object.keys(currencyData.data).forEach((item) => {
+              const currencyValue: CURRENCY_TYPE.Enums = currencyData.data[item]
+              dropdownData.currencyList.push({
+                label: CURRENCY_TYPE.I18nKeys[currencyValue],
+                value: currencyValue
+              })
+            })
+            if (dropdownData.currencyList && dropdownData.currencyList.length) {
+              if (currencyStore.currentCurrency === 0) {
+                updateCurrency(dropdownData.currencyList[0].value)
               }
             }
           })
@@ -292,15 +343,14 @@
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
           let appMode = envData().VITE_APP_MODE
-          if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
-            appMode = ENV_MODE_ENUM.ANIBET_AGENT
-          }
+
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           let menuShows = route.meta.menuShow.includes(appMode)
+
           //權限管理-主選單,總控暫時不判斷
-          if (route.meta.permission && menuShows && appMode !== ENV_MODE_ENUM.ADMIN) {
+          if (route.meta.permission && menuShows && appMode !== ENV_MODE_ENUM.ADMIN && route.path !== "/Home") {
             const permission = route.meta.permission
             menuShows = permission.some((permissionId: number) => {
               if (permissionStore.permission.hasOwnProperty(permissionId)) {
@@ -366,9 +416,7 @@
         const filteredChildren = parentRoute?.children?.filter((child: any) => {
           if (child.meta?.menuShow) {
             let appMode = envData().VITE_APP_MODE
-            if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
-              appMode = ENV_MODE_ENUM.ANIBET_AGENT
-            }
+
             if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
               appMode = ENV_MODE_ENUM.AMUSEVIP
             }
@@ -428,6 +476,7 @@
 
       onMounted(async () => {
         await authWhiteIp()
+        await getMetaData()
         tabModel.value = route.path
       })
 
@@ -503,7 +552,10 @@
         availableLanguages,
         LANGUAGE_TYPE,
         siteStore,
-        webSiteLogo
+        webSiteLogo,
+        selectedCurrency,
+        updateCurrency,
+        dropdownData
       }
     }
   })
@@ -638,6 +690,10 @@
         font-weight: light;
         font-size: 1.125rem;
       }
+    }
+    .q-toolbar-title {
+      display: flex;
+      overflow: unset;
     }
   }
 </style>

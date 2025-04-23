@@ -9,7 +9,7 @@
           <q-separator />
         </q-card-section>
         <q-card-section>
-          <div class="row col-12 col-sm languageTabsWrapper q-pl-md">
+          <div class="row col-12 col-sm languageTabsWrapper">
             <div class="col-6">
               <q-tabs
                 v-model="language.current"
@@ -53,14 +53,14 @@
             </div>
           </div>
           <!-- 結算週期 -->
-          <div class="text-bold row items-baseline q-mt-md q-pl-md">
-            <div class="col-3 col-sm-1">{{ $t("table_header.settle_cycle") }}</div>
-            <div class="col-5">
+          <div class="text-bold row items-center q-mt-md">
+            <div class="q-mr-md">{{ $t("table_header.settle_cycle") }}</div>
+            <div>
               <q-option-group
                 v-model="formData.period_type"
                 color="primary"
                 :options="settlementCycleList"
-                :inline="$q.platform.is.mobile"
+                inline
               >
                 <!-- 日結算 -->
                 <template v-slot:label-0="opt">
@@ -170,71 +170,61 @@
                 </template>
               </q-option-group>
             </div>
-
-            <div class="col-3 q-mr-xl">
-              <div class="q-pt-sm">
-                <!-- 有效时间 -->
-                <label>{{ $t("common.effective_time") }}</label>
-                <div class="d-flex">
-                  <DateTimePicker
-                    :date-time-model="dateTimeSelector"
-                    :use-time-picker="true"
-                    :on-update-date-time="onUpdateDateTime"
-                  />
-                </div>
-                <!-- 派發方式 -->
-                <div class="q-pt-md">
-                  <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
-                  <div class="text-bold row items-baseline q-mb-md">
-                    <div class="col">
-                      <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
-                    </div>
-                  </div>
-                </div>
-              </div>
+          </div>
+          <div class="row items-center q-mt-md">
+            <!-- 有效时间 -->
+            <label class="q-mr-md text-bold">{{ $t("common.effective_time") }}</label>
+            <div class="d-flex">
+              <DateTimePicker
+                :date-time-model="dateTimeSelector"
+                :use-time-picker="true"
+                :on-update-date-time="onUpdateDateTime"
+              />
             </div>
-            <div class="col-2" v-if="walletSwitch">
-              <div class="q-pt-sm">
-                <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
-                <div class="text-bold row items-baseline q-mb-md">
-                  <q-select
-                    v-model="formData.wallet_type"
-                    :options="bounsDropdownList"
-                    class="edit-input"
-                    outlined
-                    dense
-                    emit-value
-                    map-options
-                    standout="bg-white text-black"
-                  />
-                </div>
+          </div>
+          <!-- 派發方式 -->
+          <div class="row items-center q-mt-md">
+            <div class="q-mr-md text-bold">{{ $t("table_header.reward_type") }}</div>
+            <div class="text-bold row items-center">
+              <div class="col">
+                <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
               </div>
             </div>
           </div>
+          <div class="row items-center q-mt-md" v-if="walletSwitch">
+            <div class="q-mr-md text-bold">{{ $t("table_header.wallet_type") }}</div>
+            <div class="text-bold row items-center">
+              <q-select
+                v-model="formData.wallet_type"
+                :options="bounsDropdownList"
+                class="edit-input"
+                outlined
+                dense
+                emit-value
+                map-options
+                standout="bg-white text-black"
+              />
+            </div>
+          </div>
+          <div class="row items-center q-mt-md">
+            <!-- 稽核倍數 -->
+            <label class="q-mr-md text-bold">{{ $t("edit_form.audit_multiple") }}</label>
 
-          <div class="text-bold row items-baseline q-pl-md">
-            <div class="col-4">
-              <!-- 稽核倍數 -->
-              <div class="q-pt-md">
-                <label>{{ $t("edit_form.audit_multiple") }}</label>
-
-                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                  <q-btn size="md" square flat @click="subStep">-</q-btn>
-                  <q-number
-                    v-model="formData.audit_rate"
-                    :options="generalOptions"
-                    dense
-                    borderless
-                    square
-                    class="audit-multiple"
-                  />
-                  <q-btn size="md" square flat @click="addStep">+</q-btn>
-                </div>
-              </div>
+            <div class="row items-center no-wrap audit-multiple-container">
+              <q-btn size="md" square flat @click="subStep">-</q-btn>
+              <q-number
+                v-model="formData.audit_rate"
+                :options="generalOptions"
+                dense
+                borderless
+                square
+                class="audit-multiple"
+              />
+              <q-btn size="md" square flat @click="addStep">+</q-btn>
             </div>
           </div>
         </q-card-section>
-        <q-card-section>
+        <q-card-section class="q-pa-none">
           <MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />
           <BlockTags
             :parent-value="formData.label_ids"
@@ -245,7 +235,7 @@
         </q-card-section>
 
         <q-card-section>
-          <!-- 派發门槛（有效投注） -->
+          <!-- 派發門檻（有效投注） -->
           <q-card-section class="q-pb-xs">
             <div class="text-h6 text-bold title">{{ $t("edit_form.distribution_threshold") }}</div>
           </q-card-section>

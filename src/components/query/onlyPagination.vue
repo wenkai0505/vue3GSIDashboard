@@ -88,7 +88,7 @@
         ..._pagination
       })
     }
-    console.log("aaa")
+
     router.replace(location).then(async () => {
       emit("queryUpdate", {
         ...cacheQuery,
@@ -109,7 +109,7 @@
         size: pagination.perPage
       })
     }
-    console.log("bbb")
+
     router.replace(location).then(async () => {
       emit("queryUpdate", {
         ...cacheQuery,

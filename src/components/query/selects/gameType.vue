@@ -2,6 +2,7 @@
   <!-- 產品類型 -->
   <querySelect
     v-if="dropdownData.list.length"
+    :hide-bottom-space="true"
     v-bind="attrs"
     v-model="model"
     :name="name"
@@ -20,6 +21,9 @@
   import { GAME_TYPE } from "@/utils/constants"
   import { getProductGameType } from "@/api/product"
   import { useQueryStore } from "src/stores/queryStore"
+  import { useSiteStore } from "src/stores/siteStore"
+
+  const siteStore = useSiteStore()
 
   const queryStore = useQueryStore()
   const props = defineProps({
@@ -55,8 +59,18 @@
     //   dropdownData.list.length = 0
     //   return
     // }
+    const agent_code = siteStore.agent_code.toLocaleLowerCase()
+
     dropdownData.list = queryStore.gameTypeList.map((e) => {
-      const label = GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
+      let label = GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
+
+      if (agent_code === "anip") {
+        if (e.value === GAME_TYPE.Enums.SLOT) {
+          label = "common.ecasino"
+        } else if (e.value === GAME_TYPE.Enums.SPORTBOOK) {
+          label = "common.sports_betting"
+        }
+      }
       const value = e.value as number
       return {
         label,

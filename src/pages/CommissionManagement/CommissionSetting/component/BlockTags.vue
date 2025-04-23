@@ -1,7 +1,7 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section>
     <div v-if="showTitle" class="text-subtitle2 text-bold">{{ $t("common.block_send_tag") }}</div>
-
+    
     <!-- 阻擋派發標籤 -->
     <SelectAllOptionGroup
       v-if="depositTags.length > 0"

@@ -80,6 +80,9 @@
                 <span v-if="col.name === 'date'">
                   {{ genTimeFormat(col.value, "yyyy-MM-dd") }}
                 </span>
+                <span v-else-if="col.name === 'gaming_site'">
+                  {{ getGameSite(props.row.gaming_site) }}
+                </span>
                 <span v-else-if="integerColumns.includes(col.name)"> {{ moneyFormat(roundTo(col.value, 0)) }} </span>
                 <span v-else-if="percentColumn.includes(col.name)"> {{ preciseMultiply(col.value, 100) }}% </span>
                 <span v-else> {{ moneyFormat(col.value, 2) }} </span>
@@ -133,7 +136,9 @@
       allowSameSubmit: true,
       usePagination: true,
       useCurrency: true,
-      useDatePicker: true
+      useDatePicker: true,
+      useGamingSiteAll: true,
+      initialDateRange: 7
     }
     return baseConfig
   })
@@ -215,6 +220,13 @@
       name: "date",
       label: t("table_header.date"),
       field: "date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "gaming_site",
+      label: t("table_header.game_site"),
+      field: "gaming_site",
       sortable: false,
       align: "center"
     },
@@ -493,7 +505,20 @@
   onMounted(async () => {
     await getExportColumns()
     await getExportSetting()
+    await queryStore.getGameSiteDropdown()
   })
+
+  function getGameSite(gameSiteId: string) {
+    if (gameSiteId === "-1") {
+      return t(`member_customize_column.all`)
+    }
+    for (const item of queryStore.gameSiteDropdown) {
+      if (item.value === parseInt(gameSiteId)) {
+        return t(`member_customize_column.${item.label}`)
+      }
+    }
+    return "-"
+  }
 </script>
 
 <style lang="scss" scoped>

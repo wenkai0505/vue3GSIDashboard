@@ -52,9 +52,11 @@ export default {
     "slot": "スロット",
     "casino": "ライブ",
     "casino_premium": "カジノプレミアム",
+    "ecasino": "スロット",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",
+    "sports_betting": "スポーツ",
     "esport": "eスポーツ",
     "sport_book": "スポーツ",
     "cock_fight": "チキンファイト",
@@ -223,7 +225,7 @@ export default {
     "confirm_batch_distribution": "一括配布を確認しますか？",
     "confirm_batch_reject_distribution": "一括配布の拒否を確認しますか？",
     "confirm_distribution_of_all": "すべての配布を確認しますか？",
-    "distributed_cannot_cancel": "発行後は取り消せません",
+    "distributed_cannot_cancel": "配布後はキャンセルできませんが、本当に配布しますか？",
     "suto_to_reject_event": "このプロモーションのリワード発行を拒否しますか？",
     "sure_to_delete_commission": "このリベート設定を削除しますか？",
     "edit_commission_group": "リベートグループの編集",
@@ -338,6 +340,11 @@ export default {
     "cash_gift_distribution": "ご祝儀配布",
     "level_num": "第{num}層",
     "rebate_level_configuration": "リベートレベル設定",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "バックエンドシステムへようこそ",
+    "allow": "許可する",
+    "deny": "拒否する",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -509,7 +516,14 @@ export default {
     "collaboration_management": "エージェント協業戦略",
     "collaboration_setting": "合作プログラム設定",
     "collaboration_review": "合作プログラム審査",
-    "collaboration_detail": "合作プログラム明細"
+    "collaboration_detail": "合作プログラム明細",
+    "session_log": "プレイヤージャーナル",
+    "dashboard": "ダッシュボード",
+    "gcashHome": "Gcash ホームページ",
+    "shareholder_proxy": "株主代理人",
+    "commission_rate_setting": "分配率設定",
+    "account _settings": "アカウント設定",
+    "commission_details": "手数料明細"
   },
   "btn": {
     "query": "フィルター",
@@ -580,7 +594,8 @@ export default {
     "has_locked": "ロックされています",
     "add_gift_money": "ギフトマネーを追加",
     "single_distribution": "単一配信",
-    "batch_distribution": "バッチ配信"
+    "batch_distribution": "バッチ配信",
+    "sub_details": "下位明細"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -736,16 +751,24 @@ export default {
     "self_exclusion_status": "自己排除ステータス",
     "collaboration_domain": "ドメイン名 ",
     "ref_trans_code": "決済事業者番号",
-    "gift_name": "プロモーション名"
+    "gift_name": "プロモーション名",
+    "shareholder_level": "株主レベル",
+    "shareholder_account": "株主アカウント",
+    "x_second": "{num} วินาที",
+    "no_reload": "リロードしない",
+    "is_betting": "ベット可能か"
   },
   "table_header": {
+    "payment_gateway": "支払い方法",
+    "amount": "金額",
+    "date": "日付",
+    "member": "会員",
     "before_after_login": "ログイン前/後",
     "member_account": "会員アカウント",
     "account_flow_number": "取引番号",
     "account_flow_time": "取引時間",
     "account_flow_type": "取引タイプ",
     "account_flow_object": "取引対象",
-    "amount": "金額",
     "account_flow_before_amount": "取引前の残高",
     "account_flow_after_amount": "取引後の残高",
     "recommender": "紹介者",
@@ -834,7 +857,6 @@ export default {
     "email": "メールアドレス",
     "phone_number": "電話番号",
     "record": "レコード",
-    "date": "日付",
     "keyword": "キーワード",
     "site": "サイト",
     "browse_quantity": "ページビュー数",
@@ -929,8 +951,8 @@ export default {
     "delete_membertag_content": "この操作はタグを永久に削除します。続行しますか？",
     "cancel_gift_content": "この操作はボーナスをキャンセルします。続行しますか？",
     "unbind_msg": "この操作はバインドを解除します。続行しますか？",
-    "batch_member_enable_state": "このアクションにより、すべてのメンバーが有効になります。続行しますか?",
-    "batch_member_disabled_state": "この操作を行うとすべてのメンバーが非アクティブになります。続行しますか?",
+    "batch_member_enable_state": "この操作は、上記の検索条件に基づいてすべての会員を有効にします。続行しますか？",
+    "batch_member_disabled_state": "この操作は、上記の検索条件に基づいてすべての会員を無効にします。続行しますか？",
     "authenticate_account": "アカウントバインド",
     "authenticate_account_content": "この操作はこのアカウントのGoogle Authenticatorを解除します。続行しますか？",
     "unbind_account_content": "この操作は {account} のGoogle Authenticatorのバインドを解除します。続行しますか？",
@@ -1135,7 +1157,19 @@ export default {
     "kyc_status": "KYCステータス",
     "distribution_amount": "配布金額",
     "currency_distribution": "通貨配布",
-    "claim_amount": "受取金額"
+    "claim_amount": "受取金額",
+    "access_point": "アクセスポイント",
+    "login_time": "ログイン時間",
+    "location": "位置",
+    "device_browser": "デバイス/ブラウザ情報",
+    "gaming_site": "ゲームグラウンド",
+    "login_status": "ログイン状態",
+    "calculate_mode": "手数料モード",
+    "role": "身元",
+    "capped_commission": "上限コミッション",
+    "shareholder_level": "株主レベル",
+    "rebate_calculation_mode": "リベート計算モード",
+    "is_betting": "ベット可能か"
   },
   "message": {
     "success": "成功",
@@ -1400,7 +1434,9 @@ export default {
     "date_error_dispatch": "期限超過の時間は現在の時間より前にできません。",
     "date_error_expiration": "期限時間は配信時間より早くすることはできません",
     "please_select_channel": "チャネルを選択してください",
-    "please_select_bank": "銀行を選択してください"
+    "please_select_bank": "銀行を選択してください",
+    "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
+    "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1480,6 +1516,7 @@ export default {
     "edit_commission_group": "リベートグループの編集",
     "single_settlement_distribution_limit": "一回の清算の派遣上限",
     "distribution_threshold": "配布閾値（有効ベット）",
+    "distribution_threshold_win": "配布閾値（損益）",
     "commission_ratio_setting": "リベート割合の設定",
     "import_settings": "インポート設定",
     "download_sample_file": "サンプルファイルのダウンロード",
@@ -1560,7 +1597,22 @@ export default {
     "gateway": "チャネル",
     "sample_download": "サンプルダウンロード",
     "fixed_bonus": "固定ボーナス",
-    "percentage_bonus": "比例ボーナス"
+    "percentage_bonus": "比例ボーナス",
+    "settlement_switch": "精算スイッチ",
+    "agent_details_entry": "代理詳細ページ",
+    "active_member_condition": "活動会員条件",
+    "active_member_condition_tip": "同一通貨のすべての条件を満たす必要があります",
+    "accumulated_deposit": "累積入金",
+    "accumulated_valid_bet": "有効ベットの累積",
+    "commission_payout_cap": "手数料配布上限",
+    "shareholder_commission_setting": "株主配分設定",
+    "active_commission_setting": "アクティブ配分設定",
+    "active_level": "アクティブレベル",
+    "total_active_members": "累計アクティブ人数",
+    "maximum_commission_rate": "最大配分率",
+    "starting_commission_shareholder": "レベル0株主の初期配分",
+    "decreases_each_level": "各レベルで減少",
+    "edit_shareholder": "株主を編集"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1841,7 +1893,8 @@ export default {
     "received": "受領済み",
     "unaccalimed": "未受領",
     "cancel": "取消",
-    "overdue": "延滞"
+    "overdue": "延滞",
+    "receive_status": "受取状況"
   },
   "account_flow_type": {
     "deposit": "入金",
@@ -1955,7 +2008,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "プロモーション設定ガイド",

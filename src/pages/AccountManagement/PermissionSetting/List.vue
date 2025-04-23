@@ -27,9 +27,13 @@
                 {{ props.row.name }}
               </q-td>
 
+              <!--備註-->
+              <q-td class="remark" key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
               <!--權限內容-->
               <q-td key="perm_count" :props="props">
-                <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
+                <q-btn class="q-mr-xs btn-purple count-btn" outline @click="openPermissionDialog(props.row)">{{
                   props.row.perm_count
                 }}</q-btn>
               </q-td>
@@ -57,10 +61,6 @@
                   {{ $t("btn.copy") }}
                 </q-btn>
               </q-td>
-              <!--備註-->
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
-              </q-td>
             </q-tr>
           </template>
 
@@ -80,14 +80,14 @@
     </template>
   </dialog-comp>
   <!-- 彈窗 -->
-  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
+  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading" max-width="62rem">
     <template #label>
       <div>{{ $t("table_header.permission_content") }}</div>
     </template>
     <template #mainContent>
       <q-card class="custom-modal">
         <div class="q-px-sm">
-          <q-scroll-area style="height: 300px">
+          <q-scroll-area style="height: 400px">
             <div
               class="one-col-grid input-col-grid"
               v-for="(item, index) in dialogData.view.permissionList"
@@ -185,8 +185,15 @@
       },
       {
         name: "name",
-        label: t("table_header.name"),
+        label: t("table_header.role"),
         field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
         sortable: false,
         align: "center"
       },
@@ -208,13 +215,6 @@
         name: "actions",
         label: t("table_header.function"),
         field: "actions",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "remark",
-        label: t("table_header.remark"),
-        field: "remark",
         sortable: false,
         align: "center"
       }
@@ -441,7 +441,6 @@
     margin-bottom: 4px;
     padding: 2px 8px;
     text-align: left;
-    cursor: pointer;
     padding-top: 7px;
     padding-bottom: 7px;
     padding-left: 15px;
@@ -454,7 +453,7 @@
     display: inline-block;
     float: right;
     span {
-      margin-right: 8px;
+      margin-right: 12px;
     }
   }
   .btn_green {
@@ -462,5 +461,19 @@
   }
   .btn_red {
     color: #ff4343;
+  }
+  :deep(.q-scrollarea__content) {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .remark {
+    min-width: 300px;
+  }
+
+  .count-btn {
+    width: 55px;
   }
 </style>

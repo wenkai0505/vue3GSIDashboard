@@ -12,7 +12,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
           icon: "home",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.A_M_HOME_MANAGEMENT]
         },
         children: [
           {
@@ -22,7 +23,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
               icon: "home",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_HOME_SETTING]
             }
           }
         ]
@@ -267,12 +269,6 @@ export const routes: RouteRecordRaw[] = [
                     component: () => import("pages/MemberManagement/MemberList/Edit/PrivateMessage.vue"),
                     meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.mail_box" }
                   },
-                  /* {
-                    path: "OperationReport",
-                    name: "EditOperationReport",
-                    component: () => import("pages/MemberManagement/MemberList/Edit/OperationReport.vue"),
-                    meta: { menuShow: ["agent", , "amusevip"], i18nKey: "menu.operation_report" }
-                  },*/
                   {
                     path: "Remark",
                     name: "EditRemark",
@@ -284,6 +280,12 @@ export const routes: RouteRecordRaw[] = [
                     name: "EditCollaborationDomain",
                     component: () => import("pages/MemberManagement/MemberList/Edit/CollaborationDomain.vue"),
                     meta: { menuShow: ["agent"], i18nKey: "menu.collaborationDomain" }
+                  },
+                  {
+                    path: "SessionLog",
+                    name: "EditSessionLog",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/SessionLog.vue"),
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.session_log" }
                   }
                 ]
               }
@@ -423,14 +425,30 @@ export const routes: RouteRecordRaw[] = [
         children: [
           {
             path: "/GiftDdetails/List",
-            name: "GiftDdetailsList",
-            component: () => import("pages/GiftDdetails/List.vue"),
+            component: () => import("pages/GiftDdetails/Index.vue"),
             meta: {
               breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
-              icon: "description",
+              icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_GIFT_DETAIL]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "GiftDdetailsList",
+                component: () => import("pages/GiftDdetails/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "GiftDdetails",
+                component: () => import("pages/GiftDdetails/Detail.vue"),
+                meta: {
+                  backRouteName: "GiftDdetails",
+                  disableTabs: true
+                }
+              }
+            ]
           }
         ]
       },
@@ -610,6 +628,15 @@ export const routes: RouteRecordRaw[] = [
                 path: "Detail/:id",
                 name: "ReferralCommissionDetail",
                 component: () => import("pages/ReferralCommissionManagement/CommissionDetail/Detail.vue"),
+                meta: {
+                  backRouteName: "ReferralCommissionDetail",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "NestedDetail/:event_id/:entry_id",
+                name: "ReferralCommissionNestedDetail",
+                component: () => import("pages/ReferralCommissionManagement/CommissionDetail/NestedDetail.vue"),
                 meta: {
                   backRouteName: "ReferralCommissionDetail",
                   disableTabs: true

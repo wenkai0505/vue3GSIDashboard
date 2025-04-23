@@ -15,8 +15,8 @@
             <q-tr>
               <!-- 結算週期 -->
               <q-td key="settle_cycle" :props="props">
-                {{ genTimeFormat(props.row.start_date, "yyyy-MM-dd HH:mm") }}~{{
-                  genTimeFormat(props.row.end_date, "yyyy-MM-dd HH:mm")
+                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm") }}~{{
+                  genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm")
                 }}
               </q-td>
 
@@ -48,10 +48,8 @@
               </q-td>
 
               <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="info" color="blue-6" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.detail") }}</q-tooltip>
-                </q-btn>
+              <q-td class="cursor-pointer" key="actions" :props="props">
+                <span class="text-blue" @click="onAction(props.row)">{{ $t("common.detail") }}</span>
               </q-td>
             </q-tr>
           </template>
@@ -166,9 +164,6 @@
     if (nowLang in data) {
       return data[nowLang]
     } else {
-      // Log to check the available keys
-      console.log("Available keys in data:", Object.keys(data))
-      // If the specific language key is not found, return the first value
       for (const key in data) {
         return data[key as LANGUAGE_TYPE.Enums]
       }

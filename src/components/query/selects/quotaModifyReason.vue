@@ -2,6 +2,7 @@
   <!-- 額度異動原因 -->
   <querySelect
     v-if="dropdownData.list.length"
+    :hide-bottom-space="true"
     v-bind="attrs"
     v-model="model"
     :name="name"

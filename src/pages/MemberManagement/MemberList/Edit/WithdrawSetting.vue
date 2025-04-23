@@ -1,13 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-end">
+    <div class="row justify-start">
       <q-btn outline color="main-color" @click="onAdd">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
     <!-- 銀行轉帳 -->
-    <q-card-section>
+    <q-card-section class="q-pa-none q-pt-md">
       <div class="text-h6 text-grey-8 row justify-between align-center">
         {{ $t("table_header.money_transfer") }}
       </div>
@@ -64,7 +64,7 @@
       </template>
     </q-table>
     <!-- 虛擬貨幣 -->
-    <q-card-section>
+    <q-card-section class="q-pa-none q-pt-md">
       <div class="text-h6 text-grey-8">
         {{ $t("common.crypto_wallet") }}
       </div>

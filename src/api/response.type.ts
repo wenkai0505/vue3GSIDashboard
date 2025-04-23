@@ -30,6 +30,7 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   CMS_TYPE,
+  CMS_VIEW_SHOW,
   OPEN_LOBBY_MODE,
   WITHDRAWAL_PASSWORD,
   KYC_TYPE,
@@ -83,6 +84,9 @@ export type GetSettings = {
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   age_confirmation: number
+  withdraw_kyc_verify: number
+  is_bulk_data: number
+  agent_code: string
 }
 
 export type GetLanSettings = {
@@ -114,6 +118,8 @@ export type ChartItem = {
   bet_amount: string
   profit: string
   profit_rate: string
+  bet_amount_growth_rate: string
+  profit_growth_rate: string
 }
 
 export type TrafficDataItem = {
@@ -1085,7 +1091,6 @@ export type ProductDropdown = {
 }
 export type ProductDropdownList = ProductDropdown[]
 
-// TODO: 待文檔修正（產品入口開關）
 export type ProductItem = {
   id: number
   name: string
@@ -1143,6 +1148,19 @@ export type GameItem = {
 }
 
 export type GameList = GameItem[]
+
+export type GameTypeItem = {
+  game_type: number
+  use_pc_image: boolean
+  use_h5_image: boolean
+  pc_image: string
+  h5_image: string
+  position: number
+  origin_position: number
+  updated_at: number
+}
+
+export type GameTypes = GameTypeItem[]
 
 export type productGameSettingItem = {
   id: number
@@ -2249,6 +2267,7 @@ export type CmsItem = {
   icon_path: string
   display_login: CMS_DISPLAY_LOGIN.Enums
   did: string
+  is_editable: boolean
 }
 
 export type CmsList = CmsItem[]
@@ -2270,6 +2289,7 @@ export type CmsSettingItem = {
     entrance_sort: CMS_ENTRANCE_SORT.Enums
     display_login: CMS_DISPLAY_LOGIN.Enums
     display_device: CMS_DISPLAY_DEVICE.Enums
+    view_all: CMS_VIEW_SHOW.Enums
     opening_method: CMS_OPENING_METHOD.Enums
     row_show_pc: number
     row_show_mob: number
@@ -2309,6 +2329,7 @@ export type CmsDetail = {
   setting: CmsSettingItem
   entrance: CmsEntranceItem[]
   page: CmsPageItem[]
+  is_editable: boolean
 }
 
 export type CustomerServiceLink = {
@@ -2332,4 +2353,30 @@ export type KycItem = {
 export type exportItem = {
   export_uuid: string
   path: string
+}
+
+export type GiftQuota = {
+  id: number
+  list: {
+    id?: number
+    account?: string
+    amount?: number
+  }
+  currency_id: number
+  wallet_type: number
+  name: string
+  amount: number
+  rate: number | string
+
+  dispatched_at: {
+    from: string
+    fromHms: string
+    dateTime: string
+  }
+
+  expired_at: {
+    from: string
+    fromHms: string
+    dateTime: string
+  }
 }

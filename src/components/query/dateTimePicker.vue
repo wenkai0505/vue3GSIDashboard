@@ -1,16 +1,20 @@
 <template>
   <div>
     <q-input
+      :hide-bottom-space="true"
       ref="inputElement"
       v-model="dateTimeRangeLabel"
       dense
       :outlined="withOutlined"
       :borderless="withBorderless"
+      :readonly="readonly"
       :label="label ? $t(label) : ''"
+      :disable="disable"
       @click="openDateTimePicker"
+      :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
     >
       <template #prepend>
-        <q-icon name="event" class="cursor-pointer" />
+        <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
         <q-popup-proxy
           ref="proxyPopup"
           cover
@@ -18,10 +22,20 @@
           transition-hide="scale"
           @show="isProxyShow = true"
           @hide="isProxyShow = false"
+          v-if="!readonly"
+          class="row"
         >
+          <!-- 日期快速選擇 -->
+          <div v-if="bindDateRange">
+            <DateTimeQuickSelector
+              v-model="props.dateTimeModel"
+              :quick-selectors="props.quickSelectors"
+              class="mr-4"
+            />
+          </div>
           <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
-            <template v-if="bindDateRange && useTimePicker" #default>
-              <div class="q-gutter-md" style="max-width: 100%">
+            <template #default>
+              <div v-if="bindDateRange && useTimePicker" class="q-gutter-md" style="max-width: 100%">
                 <q-card flat>
                   <!-- 開始時間 -->
                   <div class="text-overline">
@@ -35,6 +49,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                     <span class="dots">：</span>
                     <q-select
@@ -44,6 +59,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                     <span class="dots">：</span>
                     <q-select
@@ -53,6 +69,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                   </q-card-section>
 
@@ -102,6 +119,9 @@
   import { PropType, ref, reactive, computed, watchEffect, Ref, onMounted } from "vue"
   import { useCommon } from "@/hook/useCommon"
   import { QPopupProxy, QInput } from "quasar"
+  import { differenceInCalendarDays } from "date-fns"
+  import DateTimeQuickSelector from "@/components/query/buttons/dateTimeQuickSelector.vue"
+  import { DATE_TIME_QUICK_SELECTOR } from "@/utils/constants"
 
   const { genTimeFormat } = useCommon()
 
@@ -144,6 +164,34 @@
       type: Boolean,
       required: false,
       default: () => false
+    },
+    disable: {
+      type: Boolean,
+      required: false,
+      default: () => false
+    },
+    readonly: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    dateRangeLimit: {
+      type: Number,
+      required: false,
+      default: () => 0
+    },
+    quickSelectors: {
+      type: Array as PropType<DATE_TIME_QUICK_SELECTOR.Enums[]>,
+      required: false,
+      default: () => [
+        DATE_TIME_QUICK_SELECTOR.Enums.Today,
+        DATE_TIME_QUICK_SELECTOR.Enums.Yesterday,
+        DATE_TIME_QUICK_SELECTOR.Enums.ThreeDaysBefore,
+        DATE_TIME_QUICK_SELECTOR.Enums.ThisWeek,
+        DATE_TIME_QUICK_SELECTOR.Enums.LastWeek,
+        DATE_TIME_QUICK_SELECTOR.Enums.ThisMonth,
+        DATE_TIME_QUICK_SELECTOR.Enums.LastMonth
+      ]
     }
   })
 
@@ -292,12 +340,31 @@
   const proxyPopup = ref() as Ref<QPopupProxy>
   const isProxyShow = ref(false)
   const openDateTimePicker = () => {
+    if (props.readonly) return
     if (!isProxyShow.value) {
       proxyPopup.value.show()
     } else {
       inputElement.value.blur()
     }
   }
+
+  const updateDateTime = () => {
+    props.onUpdateDateTime({
+      ...dateRange.value,
+      fromHms: `${bindFromHh.value}:${bindFromMm.value}:${bindFromSs.value}`,
+      toHms: `${bindToHh.value}:${bindToMm.value}:${bindToSs.value}`
+    })
+  }
+  // 計算日期區間不可超過dateRangeLimit
+  const isWithinLimit = computed(() => {
+    if (props.dateRangeLimit === 0) return true // 如果 dateRangeLimit 為 0，不做限制
+    if (dateRange.value.from && dateRange.value.to) {
+      const fromDate = new Date(dateRange.value.from)
+      const toDate = new Date(dateRange.value.to)
+      return differenceInCalendarDays(toDate, fromDate) < props.dateRangeLimit
+    }
+    return true
+  })
 </script>
 
 <style lang="scss" scoped>

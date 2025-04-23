@@ -52,9 +52,11 @@ export default {
     "slot": "老虎机",
     "casino": "视讯",
     "casino_premium": "尊荣视讯",
+    "ecasino": "老虎机",
     "poker": "棋牌",
     "fishing": "捕鱼机",
     "sport": "体育",
+    "sports_betting": "体育",
     "esport": "电竞",
     "sport_book": "体育",
     "cock_fight": "斗鸡",
@@ -223,7 +225,7 @@ export default {
     "confirm_batch_distribution": "确认批次派发吗?",
     "confirm_batch_reject_distribution": "确认批次拒绝派发吗?",
     "confirm_distribution_of_all": "确认全部派发吗?",
-    "distributed_cannot_cancel": "＊派发后无法取消",
+    "distributed_cannot_cancel": "派发后无法取消，请问是否仍要派发？",
     "suto_to_reject_event": "请问确认拒绝派发此活动奖励？",
     "sure_to_delete_commission": "确认删除此返水设置吗？",
     "edit_commission_group": "编辑返水群组",
@@ -338,6 +340,11 @@ export default {
     "cash_gift_distribution": "礼金派发",
     "level_num": "第{num}层",
     "rebate_level_configuration": "返水层级配置",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "欢迎来到后台系统",
+    "allow": "允许",
+    "deny": "拒绝",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -509,7 +516,14 @@ export default {
     "collaboration_management": "合营代理",
     "collaboration_setting": "合营计划设置",
     "collaboration_review": "合营计划审核",
-    "collaboration_detail": "合营计划明细"
+    "collaboration_detail": "合营计划明细",
+    "session_log": "玩家日志",
+    "dashboard": "仪表板",
+    "gcashHome": "Gcash首页",
+    "shareholder_proxy": "股东代理",
+    "commission_rate_setting": "占成设定",
+    "account _settings": "账号设定",
+    "commission_details": "佣金明细"
   },
   "btn": {
     "query": "筛选",
@@ -580,7 +594,8 @@ export default {
     "has_locked": "已被锁定",
     "add_gift_money": "新增礼金",
     "single_distribution": "单笔派发",
-    "batch_distribution": "批次派发"
+    "batch_distribution": "批次派发",
+    "sub_details": "下级明细"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -736,16 +751,24 @@ export default {
     "self_exclusion_status": "自我排除状态",
     "collaboration_domain": "网域名称",
     "ref_trans_code": "支付商编号",
-    "gift_name": "礼金名称"
+    "gift_name": "礼金名称",
+    "shareholder_level": "股东级数",
+    "shareholder_account": "股东账号",
+    "x_second": "{num} 秒",
+    "no_reload": "不自動刷新",
+    "is_betting": "可否投注"
   },
   "table_header": {
+    "amount": "金额",
+    "date": "日期",
+    "payment_gateway": "支付方式",
+    "member": "会员",
     "before_after_login": "登入前/后",
     "member_account": "会员帐号",
     "account_flow_number": "帐变编号",
     "account_flow_time": "帐变时间",
     "account_flow_type": "帐变类型",
     "account_flow_object": "帐变对象",
-    "amount": "金额",
     "account_flow_before_amount": "帐变前金额",
     "account_flow_after_amount": "帐变后金额",
     "recommender": "推荐人",
@@ -834,7 +857,6 @@ export default {
     "email": "电子邮件",
     "phone_number": "手机",
     "record": "记录",
-    "date": "日期",
     "keyword": "关键字",
     "site": "站点",
     "browse_quantity": "浏览数",
@@ -929,8 +951,8 @@ export default {
     "delete_membertag_content": "此操作将永久删除标签，是否继续？",
     "cancel_gift_content": "此操作将取消礼金，是否继续？",
     "unbind_msg": "此操作将解除绑定，是否继续？",
-    "batch_member_enable_state": "此操作将启用所有会员，是否继续？",
-    "batch_member_disabled_state": "此操作将停用所有会员，是否继续？",
+    "batch_member_enable_state": "此操作会根据上方搜索条件启用所有会员，是否继续？",
+    "batch_member_disabled_state": "此操作会根据上方搜索条件停用所有会员，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的谷歌身份验证器，是否继续？",
     "unbind_account_content": "此操作将解綁 {account} 的谷歌身份验证器，是否继续？",
@@ -1135,7 +1157,19 @@ export default {
     "kyc_status": "KYC状态",
     "distribution_amount": "派发金额",
     "currency_distribution": "派发币别",
-    "claim_amount": "领取金额"
+    "claim_amount": "领取金额",
+    "access_point": "存取点",
+    "login_time": "登录时间",
+    "location": "位置",
+    "device_browser": "设备/浏览器信息",
+    "gaming_site": "游戏场地",
+    "login_status": "登录状态",
+    "calculate_mode": "佣金计算模式",
+    "role": "身分",
+    "capped_commission": "封顶占成",
+    "shareholder_level": "股东级数",
+    "rebate_calculation_mode": "返水计算模式",
+    "is_betting": "可否投注"
   },
   "message": {
     "success": "成功",
@@ -1400,7 +1434,9 @@ export default {
     "date_error_dispatch": "逾期时间不可早于当前时间",
     "date_error_expiration": "逾期时间不可早于派发时间",
     "please_select_channel": "请选择渠道",
-    "please_select_bank": "请选择银行"
+    "please_select_bank": "请选择银行",
+    "the_audit_greater_than_0": "稽核倍数金额需大于0",
+    "member_marked_tag": "此会员目前已标记阻挡派发标签"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1480,6 +1516,7 @@ export default {
     "edit_commission_group": "编辑返水群组",
     "single_settlement_distribution_limit": "单次结算派发上限",
     "distribution_threshold": "派發门槛（有效投注）",
+    "distribution_threshold_win": "派發门槛（盈亏）",
     "commission_ratio_setting": "返水比例设置",
     "import_settings": "汇入设定",
     "download_sample_file": "下載範例檔案",
@@ -1560,7 +1597,22 @@ export default {
     "gateway": "渠道",
     "sample_download": "范例下载",
     "fixed_bonus": "固定奖金",
-    "percentage_bonus": "比例奖金"
+    "percentage_bonus": "比例奖金",
+    "settlement_switch": "结算开关",
+    "agent_details_entry": "代理详情路口",
+    "active_member_condition": "活跃会员条件",
+    "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
+    "accumulated_deposit": "累积存款",
+    "accumulated_valid_bet": "累积有效投注",
+    "commission_payout_cap": "佣金派发上限",
+    "shareholder_commission_setting": "股东占成设置",
+    "active_commission_setting": "活跃占成设置",
+    "active_level": "活跃等级",
+    "total_active_members": "累计活跃人数",
+    "maximum_commission_rate": "最高占成比例",
+    "starting_commission_shareholder": "0级股东起始占成",
+    "decreases_each_level": "每级递减",
+    "edit_shareholder": "编辑股东"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1841,7 +1893,8 @@ export default {
     "received": "已领取",
     "unaccalimed": "未领取",
     "cancel": "取消",
-    "overdue": "逾期"
+    "overdue": "逾期",
+    "receive_status": "接收狀態"
   },
   "account_flow_type": {
     "deposit": "存款",
@@ -1955,7 +2008,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "优惠设定功能说明",

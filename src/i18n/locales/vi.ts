@@ -52,9 +52,11 @@ export default {
     "slot": "slots",
     "casino": "casino",
     "casino_premium": "Casino Premium",
+    "ecasino": "eCasino",
     "poker": "poker",
     "fishing": "máy bắn cá",
     "sport": "Thể thao",
+    "sports_betting": "Thể thao",
     "esport": "Thể thao điện tử",
     "sport_book": "thể thao",
     "cock_fight": "chọi gà",
@@ -223,7 +225,7 @@ export default {
     "confirm_batch_distribution": "Xác nhận phân phối theo lô?",
     "confirm_batch_reject_distribution": "Xác nhận từ chối phân phối theo lô?",
     "confirm_distribution_of_all": "Xác nhận phân phối tất cả?",
-    "distributed_cannot_cancel": "＊Không thể hủy sau khi phân phối",
+    "distributed_cannot_cancel": "Sau khi phân phát sẽ không thể hủy, bạn có chắc chắn muốn phân phát không?",
     "suto_to_reject_event": "Vui lòng xác nhận việc bạn từ chối phân phối phần thưởng cho hoạt động này?",
     "sure_to_delete_commission": "Bạn có xác nhận xóa cài đặt hoàn tiền này không?",
     "edit_commission_group": "Chỉnh sửa nhóm hoàn tiền",
@@ -338,6 +340,11 @@ export default {
     "cash_gift_distribution": "Phát tiền mừng",
     "level_num": "Tầng {num}",
     "rebate_level_configuration": "Cấu hình cấp độ hoàn trả",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "Chào mừng đến với hệ thống backend",
+    "allow": "Cho phép",
+    "deny": "Từ chối",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -509,7 +516,14 @@ export default {
     "collaboration_management": "Chiến lược hợp tác đại lý",
     "collaboration_setting": "Thiết lập chương trình liên kết",
     "collaboration_review": "Xét duyệt chương trình liên kết",
-    "collaboration_detail": "Chi tiết chương trình liên kết"
+    "collaboration_detail": "Chi tiết chương trình liên kết",
+    "session_log": "Nhật ký người chơi",
+    "dashboard": "Bảng điều khiển",
+    "gcashHome": "Gcash Trang chủ",
+    "shareholder_proxy": "Đại lý cổ đông",
+    "commission_rate_setting": "Cài đặt tỷ lệ hoa hồng",
+    "account _settings": "Cài đặt tài khoản",
+    "commission_details": "Chi tiết hoa hồng"
   },
   "btn": {
     "query": "thông số",
@@ -580,7 +594,8 @@ export default {
     "has_locked": "Đã Bị Khóa",
     "add_gift_money": "Thêm tiền quà tặng",
     "single_distribution": "Phân phối đơn lẻ",
-    "batch_distribution": "Phân phối theo lô"
+    "batch_distribution": "Phân phối theo lô",
+    "sub_details": "Chi tiết cấp dưới"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -736,16 +751,24 @@ export default {
     "self_exclusion_status": "Trạng thái tự loại trừ",
     "collaboration_domain": "Tên miền",
     "ref_trans_code": "Mã thanh toán",
-    "gift_name": "Tên quà tặng"
+    "gift_name": "Tên quà tặng",
+    "shareholder_level": "Cấp bậc cổ đông",
+    "shareholder_account": "Tài khoản cổ đông",
+    "x_second": "{num} 초",
+    "no_reload": "Không tải lại",
+    "is_betting": "Có thể đặt cược không"
   },
   "table_header": {
+    "payment_gateway": "Phương thức thanh toán",
+    "member": "Thành viên",
+    "amount": "Số tiền",
+    "date": "Ngày",
     "before_after_login": "Trước/sau khi đăng nhập",
     "member_account": "Tài khoản thành viên",
     "account_flow_number": "NHẬN DẠNG",
     "account_flow_time": "Thời gian",
     "account_flow_type": "Kiểu",
     "account_flow_object": "Sự miêu tả",
-    "amount": "Số tiền",
     "account_flow_before_amount": "Trước số dư",
     "account_flow_after_amount": "Sau khi cân bằng",
     "recommender": "người giới thiệu",
@@ -834,7 +857,6 @@ export default {
     "email": "E-mail",
     "phone_number": "Số điện thoại",
     "record": "Ghi",
-    "date": "Ngày",
     "keyword": "Từ khóa",
     "site": "Địa điểm",
     "browse_quantity": "Số lượng khách truy cập",
@@ -929,8 +951,8 @@ export default {
     "delete_membertag_content": "Hành động này sẽ xóa vĩnh viễn nhãn. Bạn có muốn tiếp tục không?",
     "cancel_gift_content": "Thao tác này sẽ hủy quà tặng. Bạn có muốn tiếp tục không?",
     "unbind_msg": "Thao tác này sẽ hủy liên kết, bạn có muốn tiếp tục không?",
-    "batch_member_enable_state": "Hành động này sẽ cho phép tất cả các thành viên. Bạn có muốn tiếp tục không?",
-    "batch_member_disabled_state": "Hành động này sẽ vô hiệu hóa tất cả các thành viên. Bạn có muốn tiếp tục không?",
+    "batch_member_enable_state": "Thao tác này sẽ kích hoạt tất cả thành viên dựa trên điều kiện tìm kiếm ở trên. Bạn có muốn tiếp tục không?",
+    "batch_member_disabled_state": "Thao tác này sẽ vô hiệu hóa tất cả thành viên dựa trên điều kiện tìm kiếm ở trên. Bạn có muốn tiếp tục không?",
     "authenticate_account": "Xác thực tài khoản",
     "authenticate_account_content": "Bạn có chắc chắn muốn mở khóa Xác thực Google của tài khoản này không?",
     "unbind_account_content": "Bạn có chắc chắn muốn hủy liên kết Xác thực Google của {account} không?",
@@ -1135,7 +1157,19 @@ export default {
     "kyc_status": "Trạng thái KYC",
     "distribution_amount": "Số tiền phân phối",
     "currency_distribution": "Phân phối tiền tệ",
-    "claim_amount": "Nhận số tiền"
+    "claim_amount": "Nhận số tiền",
+    "access_point": "Điểm truy cập",
+    "login_time": "Thời gian đăng nhập",
+    "location": "Vị trí",
+    "device_browser": "Thông tin thiết bị/trình duyệt",
+    "gaming_site": "Sân chơi",
+    "login_status": "Trạng thái đăng nhập",
+    "calculate_mode": "Chế độ hoa hồng",
+    "role": "danh tính",
+    "capped_commission": "Hoa hồng tối đa",
+    "shareholder_level": "Cấp bậc cổ đông",
+    "rebate_calculation_mode": "Chế độ tính hoàn trả",
+    "is_betting": "Có thể đặt cược không"
   },
   "message": {
     "success": "Thành công",
@@ -1400,7 +1434,9 @@ export default {
     "date_error_dispatch": "Thời gian quá hạn không được sớm hơn thời gian hiện tại.",
     "date_error_expiration": "Thời gian hết hạn không được sớm hơn thời gian phát.",
     "please_select_channel": "Vui lòng chọn kênh",
-    "please_select_bank": "Vui lòng chọn ngân hàng"
+    "please_select_bank": "Vui lòng chọn ngân hàng",
+    "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
+    "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1480,6 +1516,7 @@ export default {
     "edit_commission_group": "Chỉnh sửa nhóm hoàn tiền",
     "single_settlement_distribution_limit": "Giới hạn phân phối thanh toán đơn",
     "distribution_threshold": "Ngưỡng phân phối (Cược hợp lệ)",
+    "distribution_threshold_win": "Ngưỡng phân phối (Số tiền thắng/thua)",
     "commission_ratio_setting": "Cài đặt tỷ lệ hoàn tiền",
     "import_settings": "Nhập cài đặt",
     "download_sample_file": "Tải tập tin mẫu",
@@ -1560,7 +1597,22 @@ export default {
     "gateway": "kênh rút",
     "sample_download": "Tải xuống mẫu",
     "fixed_bonus": "Thưởng cố định",
-    "percentage_bonus": "Thưởng theo tỷ lệ"
+    "percentage_bonus": "Thưởng theo tỷ lệ",
+    "settlement_switch": "Công tắc kết toán",
+    "agent_details_entry": "Lối vào chi tiết đại lý",
+    "active_member_condition": "Cài đặt tiêu chí thành viên hoạt động",
+    "active_member_condition_tip": "Cần đáp ứng tất cả điều kiện cùng loại tiền tệ mới tính là thành viên hoạt động",
+    "accumulated_deposit": "Tiền gửi tích lũy",
+    "accumulated_valid_bet": "Tổng cược hợp lệ tích lũy",
+    "commission_payout_cap": "Giới hạn chi hoa hồng",
+    "shareholder_commission_setting": "Thiết lập chia hoa hồng cổ đông",
+    "active_commission_setting": "Thiết lập chia hoa hồng hoạt động",
+    "active_level": "Cấp độ hoạt động",
+    "total_active_members": "Tổng số thành viên hoạt động",
+    "maximum_commission_rate": "Tỷ lệ chia hoa hồng tối đa",
+    "starting_commission_shareholder": "Cổ đông cấp 0 bắt đầu chia hoa hồng",
+    "decreases_each_level": "Giảm dần theo từng cấp",
+    "edit_shareholder": "Chỉnh sửa cổ đông"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1841,7 +1893,8 @@ export default {
     "received": "Đã nhận",
     "unaccalimed": "Không được đánh giá",
     "cancel": "Hủy bỏ",
-    "overdue": "Quá hạn"
+    "overdue": "Quá hạn",
+    "receive_status": "Trạng thái nhận"
   },
   "account_flow_type": {
     "deposit": "Tiền gửi",
@@ -1955,7 +2008,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "Tất cả"
   },
   "promotion": {
     "promotion_guide": "Hướng dẫn cài đặt khuyến mãi",

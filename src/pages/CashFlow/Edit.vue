@@ -14,17 +14,18 @@
           </div>
           <div class="row q-col-gutter-md">
             <!-- 支付商名稱 -->
-            <div class="col-6">
+            <div class="col-4 q-mr-xl">
               <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
               <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
             </div>
             <!-- LOGO -->
-            <div v-if="isAgentMode && customizePayment" class="col-6">
+            <div v-if="isAgentMode && customizePayment" class="col-4">
               <div class="q-pb-xs">LOGO</div>
               <PreviewImage
                 :parentImage="form.logoImgUrl"
                 :defaultImage="addPaymentLogoDefault()"
-                :aspectRatio="'200/80'"
+                :aspectRatio="'0/0'"
+                :imgWidth="'unset'"
                 @update:modelValue="updateLogoImgUrl"
                 @update:imgFile="updateLogoImgFile"
                 :maxFileSize="10240000"
@@ -269,13 +270,14 @@
               <div v-if="virtualCurrencyPayment" class="col-6 row q-col-gutter-md items-center">
                 <div class="q-mr-sm">{{ $t("edit_form.usdt_rate") }}</div>
                 <div>
-                  <q-number
+                  <q-input
+                    type="number"
                     v-model="config.usdt_rate"
-                    :options="generalOptions"
                     dense
                     square
                     borderless
                     class="edit-input"
+                    @update:model-value="limitDecimalPlaces"
                   />
                 </div>
               </div>
@@ -1073,6 +1075,27 @@
         // goBack()
       })
   })
+
+  const limitDecimalPlaces = (value: string | number | null) => {
+    if (value === null || value === "") {
+      config.usdt_rate = 0
+      return
+    }
+
+    // 確保 value 是數字
+    let num: number
+    if (typeof value === "string") {
+      num = parseFloat(value)
+    } else {
+      num = value
+    }
+
+    if (!isNaN(num)) {
+      // 截斷小數點 6 位，不進位
+      num = Math.floor(num * 1e6) / 1e6
+      config.usdt_rate = num
+    }
+  }
 </script>
 
 <style lang="scss" scoped>

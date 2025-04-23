@@ -14,6 +14,10 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import zhAudio from "src/assets/audio/zh.mp3"
   import enAudio from "src/assets/audio/en.mp3"
+  import { useNotifyStore } from "@/stores/notifyStore"
+
+  const { updateNewPendingTransactions } = useNotifyStore()
+
 
   const audioRef = ref()
   const notificationStatus = ref(true)
@@ -51,6 +55,7 @@
 
     if (data.pending_deposit_count > 0 || data.pending_withdraw_count > 0) {
       audioRef.value.play()
+      updateNewPendingTransactions(true) // 更新狀態
     }
   }
 

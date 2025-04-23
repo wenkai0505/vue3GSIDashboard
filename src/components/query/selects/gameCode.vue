@@ -2,6 +2,7 @@
   <!-- 產品 -->
   <querySelect
     v-if="queryStore.productDropdown.length"
+    :hide-bottom-space="true"
     v-bind="attrs"
     v-model="model"
     :name="name"

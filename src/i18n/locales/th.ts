@@ -52,9 +52,11 @@ export default {
     "slot": "slot",
     "casino": "คาสิโน",
     "casino_premium": "คาสิโนพรีเมียม",
+    "ecasino": "slot",
     "poker": "โป้กเก้อร์",
     "fishing": "ตกปลา",
     "sport": "กีฬา",
+    "sports_betting": "กีฬา",
     "esport": "อีสปอร์ท",
     "sport_book": "Sportbook",
     "cock_fight": "ชนไก่",
@@ -223,7 +225,7 @@ export default {
     "confirm_batch_distribution": "ยืนยันการแจกจ่ายเป็นชุด?",
     "confirm_batch_reject_distribution": "ยืนยันการปฏิเสธการแจกจ่ายเป็นชุด?",
     "confirm_distribution_of_all": "ยืนยันการแจกจ่ายทั้งหมด?",
-    "distributed_cannot_cancel": "＊ไม่สามารถยกเลิกได้หลังการจำหน่าย",
+    "distributed_cannot_cancel": "แจกจ่ายแล้วจะไม่สามารถยกเลิกได้ คุณยังต้องการแจกจ่ายหรือไม่？",
     "suto_to_reject_event": "โปรดยืนยันว่าคุณปฏิเสธที่จะแจกจ่ายรางวัลสำหรับกิจกรรมนี้หรือไม่?",
     "sure_to_delete_commission": "กรุณายืนยันการลบการตั้งค่าการคืนเงินนี้หรือไม่?",
     "edit_commission_group": "แก้ไขกลุ่มการคืนเงิน",
@@ -338,6 +340,11 @@ export default {
     "cash_gift_distribution": "การแจกจ่ายเงินของขวัญ",
     "level_num": "ชั้นที่ {num}",
     "rebate_level_configuration": "การตั้งค่าระดับเงินคืน",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "ยินดีต้อนรับเข้าสู่ระบบแบ็กเอนด์",
+    "allow": "อนุญาต",
+    "deny": "ปฏิเสธ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -509,7 +516,14 @@ export default {
     "collaboration_management": "กลยุทธ์ความร่วมมือของตัวแทน",
     "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
     "collaboration_review": "การตรวจสอบแผนพันธมิตร",
-    "collaboration_detail": "รายละเอียดแผนพันธมิตร"
+    "collaboration_detail": "รายละเอียดแผนพันธมิตร",
+    "session_log": "บันทึกผู้เล่น",
+    "dashboard": "แผงควบคุม",
+    "gcashHome": "Gcas hบ้าน",
+    "shareholder_proxy": "ตัวแทนผู้ถือหุ้น",
+    "commission_rate_setting": "การตั้งค่าส่วนแบ่ง",
+    "account _settings": "การตั้งค่าบัญชี",
+    "commission_details": "รายละเอียดคอมมิชชั่น"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -580,7 +594,8 @@ export default {
     "has_locked": "ถูกล็อกแล้ว",
     "add_gift_money": "เพิ่มเงินของขวัญ",
     "single_distribution": "การแจกจ่ายเดี่ยว",
-    "batch_distribution": "การแจกจ่ายเป็นชุด"
+    "batch_distribution": "การแจกจ่ายเป็นชุด",
+    "sub_details": "รายละเอียดระดับล่าง"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -736,16 +751,24 @@ export default {
     "self_exclusion_status": "สถานะการยกเว้นตนเอง",
     "collaboration_domain": "ชื่อโดเมน",
     "ref_trans_code": "รหัสชำระเงิน",
-    "gift_name": "ชื่อของขวัญ"
+    "gift_name": "ชื่อของขวัญ",
+    "shareholder_level": "ระดับผู้ถือหุ้น",
+    "shareholder_account": "บัญชีผู้ถือหุ้น",
+    "x_second": "{num} giây",
+    "no_reload": "ไม่รีโหลด",
+    "is_betting": "สามารถเดิมพันได้หรือไม่"
   },
   "table_header": {
+    "payment_gateway": "วิธีการชำระเงิน",
+    "member": "สมาชิก",
+    "amount": "จำนวนเงิน",
+    "date": "วันที่",
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
     "member_account": "บัญชีสมาชิก",
     "account_flow_number": "บัตรประจำตัวประชาชน",
     "account_flow_time": "เวลา",
     "account_flow_type": "พิมพ์",
     "account_flow_object": "คำอธิบาย",
-    "amount": "จำนวนเงิน",
     "account_flow_before_amount": "ก่อนยอดคงเหลือ",
     "account_flow_after_amount": "หลังจากยอดคงเหลือ",
     "recommender": "ผู้แนะนำ",
@@ -834,7 +857,6 @@ export default {
     "email": "อีเมล",
     "phone_number": "หมายเลขโทรศัพท์",
     "record": "บันทึก",
-    "date": "วันที่",
     "keyword": "คำสำคัญ",
     "site": "เว็บไซต์",
     "browse_quantity": "จำนวนผู้เยี่ยมชม",
@@ -929,8 +951,8 @@ export default {
     "delete_membertag_content": "การดำเนินการนี้จะลบป้ายกำกับอย่างถาวร คุณต้องการดำเนินการต่อหรือไม่?",
     "cancel_gift_content": "การดำเนินการนี้จะยกเลิกของขวัญ คุณต้องการดำเนินการต่อหรือไม่?",
     "unbind_msg": "การดำเนินการนี้จะเลิกผูก คุณต้องการดำเนินการต่อหรือไม่",
-    "batch_member_enable_state": "การดำเนินการนี้จะปิดใช้งานสมาชิกทั้งหมด คุณต้องการดำเนินการต่อหรือไม่?",
-    "batch_member_disabled_state": "การรับรองความถูกต้องของบัญชี",
+    "batch_member_enable_state": "การดำเนินการนี้จะเปิดใช้งานสมาชิกทั้งหมดตามเงื่อนไขการค้นหาด้านบน คุณต้องการดำเนินการต่อหรือไม่?",
+    "batch_member_disabled_state": "การดำเนินการนี้จะปิดใช้งานสมาชิกทั้งหมดตามเงื่อนไขการค้นหาด้านบน คุณต้องการดำเนินการต่อหรือไม่?",
     "authenticate_account": "คุณแน่ใจหรือไม่ว่าต้องการปลดล็อกการตรวจสอบสิทธิ์ Google ของบัญชีนี้",
     "authenticate_account_content": "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการผูกมัดการรับรองความถูกต้องของ Google ของ {account}",
     "unbind_account_content": "รหัสผ่าน",
@@ -1135,7 +1157,19 @@ export default {
     "kyc_status": "สถานะ KYC",
     "distribution_amount": "จำนวนการจำหน่าย",
     "currency_distribution": "การแจกจ่ายสกุลเงิน",
-    "claim_amount": "รับจำนวนเงิน"
+    "claim_amount": "รับจำนวนเงิน",
+    "access_point": "จุดเข้าใช้งาน",
+    "login_time": "เวลาล็อกอิน",
+    "location": "ตำแหน่ง",
+    "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
+    "gaming_site": "พื้นเกม",
+    "login_status": "สถานะการเข้าสู่ระบบ",
+    "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
+    "role": "ตัวตน",
+    "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
+    "shareholder_level": "ระดับผู้ถือหุ้น",
+    "rebate_calculation_mode": "โหมดคำนวณเงินคืน",
+    "is_betting": "สามารถเดิมพันได้หรือไม่"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1400,7 +1434,9 @@ export default {
     "date_error_dispatch": "เวลาหมดอายุไม่สามารถเร็วกว่าปัจจุบันได้",
     "date_error_expiration": "เวลาหมดอายุไม่สามารถก่อนเวลาส่งได้",
     "please_select_channel": "กรุณาเลือกช่องทาง",
-    "please_select_bank": "กรุณาเลือกธนาคาร"
+    "please_select_bank": "กรุณาเลือกธนาคาร",
+    "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
+    "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1480,6 +1516,7 @@ export default {
     "edit_commission_group": "แก้ไขกลุ่มการคืนเงิน",
     "single_settlement_distribution_limit": "ขีดจำกัดการกระจายการชำระเงินครั้งเดียว",
     "distribution_threshold": "เกณฑ์การกระจาย (เดิมพันที่ถูกต้อง)",
+    "distribution_threshold_win": "เกณฑ์การกระจาย (จำนวนเงินชนะ/แพ้)",
     "commission_ratio_setting": "การตั้งค่าสัดส่วนการคืนเงิน",
     "import_settings": "นำเข้าการตั้งค่า",
     "download_sample_file": "ดาวน์โหลดไฟล์ตัวอย่าง",
@@ -1529,8 +1566,8 @@ export default {
     "rebate_ratio": "การตั้งค่าสัดส่วนการคืนเงิน กำไรของสมาชิกในแพลตฟอร์ม (ขาดทุน) * สัดส่วนการคืนเงิน%",
     "single_commission_limit": "ขีดจำกัดค่าคอมมิชชั่นการชำระครั้งเดียว",
     "add_document_tip": "ขนาดไฟล์ไม่เกิน 100MB",
-    "image_dimensions": "ขนาด: {กว้าง}*{สูง} {หน่วย}",
-    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {หน่วย}",
+    "image_dimensions": "ขนาด: {width}*{height} {unit}",
+    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {unit}",
     "recommended_square": "ขอแนะนำให้ใช้อัตราส่วนสี่เหลี่ยมจัตุรัสสำหรับรูปภาพทางเข้า",
     "image_file_size": "ขนาดไฟล์ต่ำกว่า {limit}",
     "px": "พิกเซล",
@@ -1560,7 +1597,22 @@ export default {
     "gateway": "ช่องทาง",
     "sample_download": "ดาวน์โหลดตัวอย่าง",
     "fixed_bonus": "โบนัสคงที่",
-    "percentage_bonus": "โบนัสตามสัดส่วน"
+    "percentage_bonus": "โบนัสตามสัดส่วน",
+    "settlement_switch": "สวิตช์การตัดยอด",
+    "agent_details_entry": "หน้ารายละเอียดตัวแทน",
+    "active_member_condition": "การตั้งค่าข้อกำหนดสมาชิกที่ใช้งาน",
+    "active_member_condition_tip": "ต้องผ่านเงื่อนไขสกุลเงินเดียวกันทั้งหมดถึงจะนับว่าเป็นสมาชิกที่ใช้งานอยู่",
+    "accumulated_deposit": "ยอดฝากสะสม",
+    "accumulated_valid_bet": "ยอดเดิมพันสะสมที่ใช้ได้",
+    "commission_payout_cap": "ขีดจำกัดการจ่ายค่าคอมมิชชั่น",
+    "shareholder_commission_setting": "การตั้งค่าส่วนแบ่งผู้ถือหุ้น",
+    "active_commission_setting": "การตั้งค่าส่วนแบ่งผู้ใช้งาน",
+    "active_level": "ระดับผู้ใช้งาน",
+    "total_active_members": "จำนวนผู้ใช้งานทั้งหมด",
+    "maximum_commission_rate": "อัตราส่วนแบ่งสูงสุด",
+    "starting_commission_shareholder": "ส่วนแบ่งเริ่มต้นของผู้ถือหุ้นระดับ 0",
+    "decreases_each_level": "ลดลงในแต่ละระดับ",
+    "edit_shareholder": "แก้ไขผู้ถือหุ้น"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1841,7 +1893,8 @@ export default {
     "received": "ได้รับ",
     "unaccalimed": "ไม่คุ้นเคย",
     "cancel": "ยกเลิก",
-    "overdue": "เกินกำหนด"
+    "overdue": "เกินกำหนด",
+    "receive_status": "สถานะการรับ"
   },
   "account_flow_type": {
     "deposit": "เงินฝาก",
@@ -1955,7 +2008,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "ทั้งหมด"
   },
   "promotion": {
     "promotion_guide": "คำแนะนำการตั้งค่าการส่งเสริมการขาย",

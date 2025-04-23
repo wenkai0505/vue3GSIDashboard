@@ -52,9 +52,11 @@ export default {
     "slot": "老虎機",
     "casino": "視訊",
     "casino_premium": "尊榮視訊",
+    "ecasino": "老虎機",
     "poker": "棋牌",
     "fishing": "捕魚機",
     "sport": "體育",
+    "sports_betting": "體育",
     "esport": "電競",
     "sport_book": "體育",
     "cock_fight": "鬥雞",
@@ -207,7 +209,7 @@ export default {
     "please_enter_agent_account": "請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "please_enter_account": "請輸入帳號",
     "please_enter_password": "請輸入密碼",
-    "please_enter_recaptcha": "請輸入動態驗證碼",
+    "please_enter_recaptcha": "請輸入動態驗證碼 (選填)",
     "please_enter_name": "請輸入名稱",
     "please_enter_phone": "請輸入手機號碼",
     "please_enter_email": "請輸入電子郵件",
@@ -223,7 +225,7 @@ export default {
     "confirm_batch_distribution": "確認批次派發嗎?",
     "confirm_batch_reject_distribution": "確認批次拒絕派發嗎? ",
     "confirm_distribution_of_all": "確認全部派發嗎?",
-    "distributed_cannot_cancel": "＊派發後無法取消",
+    "distributed_cannot_cancel": "派發後無法取消，請問是否仍要派發？",
     "suto_to_reject_event": "請問確認拒絕派發此活動獎勵？",
     "sure_to_delete_commission": "確認刪除此返水設定嗎？",
     "edit_commission_group": "編輯返水群組",
@@ -338,6 +340,11 @@ export default {
     "cash_gift_distribution": "禮金派發",
     "level_num": "第{num}層",
     "rebate_level_configuration": "返水層級配置",
+    "game_type_ecasino": "eCasino",
+    "game_type_sport_betting": "Sports Betting",
+    "welcome_backend_system": "歡迎來到後台系統",
+    "allow": "允許",
+    "deny": "拒絕",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -509,7 +516,14 @@ export default {
     "collaboration_management": "合營代理",
     "collaboration_setting": "合營計畫設定",
     "collaboration_review": "合營計畫審核",
-    "collaboration_detail": "合營計畫明細"
+    "collaboration_detail": "合營計畫明細",
+    "session_log": "玩家日誌",
+    "dashboard": "儀表板",
+    "gcashHome": "Gcash首頁",
+    "shareholder_proxy": "股東代理",
+    "commission_rate_setting": "佔成設定",
+    "account _settings": "帳號設定",
+    "commission_details": "佣金明細"
   },
   "btn": {
     "query": "篩選",
@@ -580,7 +594,8 @@ export default {
     "has_locked": "已被鎖定",
     "add_gift_money": "新增禮金",
     "single_distribution": "單筆派發",
-    "batch_distribution": "批次派發"
+    "batch_distribution": "批次派發",
+    "sub_details": "下級明細"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -736,16 +751,24 @@ export default {
     "self_exclusion_status": "自我排除狀態",
     "collaboration_domain": "網域名稱",
     "ref_trans_code": "支付商編號",
-    "gift_name": "禮金名稱"
+    "gift_name": "禮金名稱",
+    "shareholder_level": "股東級數",
+    "shareholder_account": "股東帳號",
+    "x_second": "{num} 秒",
+    "no_reload": "不自動刷新",
+    "is_betting": "可否投注"
   },
   "table_header": {
+    "amount": "金額",
+    "date": "日期",
+    "payment_gateway": "支付方式",
+    "member": "會員",
     "before_after_login": "登入前/後",
     "member_account": "會員帳號",
     "account_flow_number": "帳變編號",
     "account_flow_time": "帳變時間",
     "account_flow_type": "帳變類型",
     "account_flow_object": "帳變對象",
-    "amount": "金額",
     "account_flow_before_amount": "帳變前金額",
     "account_flow_after_amount": "帳變後金額",
     "recommender": "推薦人",
@@ -834,7 +857,6 @@ export default {
     "email": "電子郵件",
     "phone_number": "手機",
     "record": "記錄",
-    "date": "日期",
     "keyword": "關鍵字",
     "site": "站點",
     "browse_quantity": "瀏覽數",
@@ -929,8 +951,8 @@ export default {
     "delete_membertag_content": "此操作將永久刪除標籤，是否繼續？",
     "cancel_gift_content": "此操作將取消禮金，是否繼續？",
     "unbind_msg": "此操作將解除綁定，是否繼續？",
-    "batch_member_enable_state": "此操作將啟用所有會員，是否繼續？",
-    "batch_member_disabled_state": "此操作將停用所有會員，是否繼續？",
+    "batch_member_enable_state": "此操作會根據上方搜尋條件啟用所有會員，是否繼續？",
+    "batch_member_disabled_state": "此操作會根據上方搜尋條件停用所有會員，是否繼續？",
     "authenticate_account": "綁定帳號",
     "authenticate_account_content": "此操作將解鎖這帳號的谷歌身份驗證器，是否繼續？",
     "unbind_account_content": "此操作將解綁 {account} 的谷歌身份驗證器，是否繼續？",
@@ -1135,7 +1157,19 @@ export default {
     "kyc_status": "KYC狀態",
     "distribution_amount": "派發金額",
     "currency_distribution": "派發幣別",
-    "claim_amount": "領取金額"
+    "claim_amount": "領取金額",
+    "access_point": "存取點",
+    "login_time": "登入時間",
+    "location": "位置",
+    "device_browser": "設備/瀏覽器資訊",
+    "gaming_site": "遊戲場地",
+    "login_status": "登入狀態",
+    "calculate_mode": "佣金計算模式",
+    "role": "身分",
+    "capped_commission": "封頂佔成",
+    "shareholder_level": "股東級數",
+    "rebate_calculation_mode": "返水計算模式",
+    "is_betting": "可否投注"
   },
   "message": {
     "success": "成功",
@@ -1400,7 +1434,9 @@ export default {
     "date_error_dispatch": "逾期時間不可早於目前時間",
     "date_error_expiration": "逾期時間不可早於派發時間",
     "please_select_channel": "請選擇渠道",
-    "please_select_bank": "請選擇銀行"
+    "please_select_bank": "請選擇銀行",
+    "the_audit_greater_than_0": "稽核倍數金額需大於0",
+    "member_marked_tag": "此會員目前有標記阻擋派發標籤"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1480,6 +1516,7 @@ export default {
     "edit_commission_group": "編輯返水群組",
     "single_settlement_distribution_limit": "單次結算派發上限",
     "distribution_threshold": "派發门槛（有效投注）",
+    "distribution_threshold_win": "派發门槛（盈虧）",
     "commission_ratio_setting": "返水比例設定",
     "import_settings": "匯入設定",
     "download_sample_file": "下載範例檔案",
@@ -1560,7 +1597,22 @@ export default {
     "gateway": "渠道",
     "sample_download": "範例下載",
     "fixed_bonus": "固定獎金",
-    "percentage_bonus": "比例獎金"
+    "percentage_bonus": "比例獎金",
+    "settlement_switch": "結算開關",
+    "agent_details_entry": "代理詳情路口",
+    "active_member_condition": "活躍會員條件",
+    "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
+    "accumulated_deposit": "累積存款",
+    "accumulated_valid_bet": "累積有效投注",
+    "commission_payout_cap": "佣金派發上限",
+    "shareholder_commission_setting": "股東佔成設定",
+    "active_commission_setting": "活躍佔成設定",
+    "active_level": "活躍等級",
+    "total_active_members": "累計活躍人數",
+    "maximum_commission_rate": "最高佔成比例",
+    "starting_commission_shareholder": "0級股東起始佔成",
+    "decreases_each_level": "每級遞減",
+    "edit_shareholder": "編輯股東"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1841,7 +1893,8 @@ export default {
     "received": "已領取",
     "unaccalimed": "未領取",
     "cancel": "取消",
-    "overdue": "逾期"
+    "overdue": "逾期",
+    "receive_status": "接收狀態"
   },
   "account_flow_type": {
     "deposit": "存款",
@@ -1955,7 +2008,8 @@ export default {
     "+886": "+886",
     "+81": "+81",
     "+63": "+63",
-    "+66": "+66"
+    "+66": "+66",
+    "all": "全部"
   },
   "promotion": {
     "promotion_guide": "優惠設定功能說明",
