@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "股东代理",
     "commission_rate_setting": "占成设定",
     "account _settings": "账号设定",
-    "commission_details": "佣金明细"
+    "commission_details": "佣金明细",
+    "internal_popup": "内部弹窗"
   },
   "btn": {
     "query": "筛选",
@@ -759,8 +760,6 @@ export default {
     "is_betting": "可否投注"
   },
   "table_header": {
-    "amount": "金额",
-    "date": "日期",
     "payment_gateway": "支付方式",
     "member": "会员",
     "before_after_login": "登入前/后",
@@ -769,6 +768,7 @@ export default {
     "account_flow_time": "帐变时间",
     "account_flow_type": "帐变类型",
     "account_flow_object": "帐变对象",
+    "amount": "金额",
     "account_flow_before_amount": "帐变前金额",
     "account_flow_after_amount": "帐变后金额",
     "recommender": "推荐人",
@@ -857,6 +857,7 @@ export default {
     "email": "电子邮件",
     "phone_number": "手机",
     "record": "记录",
+    "date": "日期",
     "keyword": "关键字",
     "site": "站点",
     "browse_quantity": "浏览数",

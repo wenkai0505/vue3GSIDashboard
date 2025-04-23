@@ -200,7 +200,7 @@
   import { useCms } from "src/composables/useCms"
   import { useI18n } from "vue-i18n"
   import { useQueryStore, DropdownType } from "src/stores/queryStore"
-  import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE } from "src/utils/constants"
+  import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE, CMS_TYPE } from "src/utils/constants"
   import { getGameNameDropdown } from "src/api/game"
   import { getProductDropdown } from "src/api/product"
   import { GAME_TYPE } from "@/utils/constants"
@@ -218,6 +218,11 @@
       default: () => {
         return {}
       }
+    },
+    type: {
+      type: [Number],
+      required: false,
+      default: () => 0
     }
   })
   const { t } = useI18n()
@@ -242,12 +247,15 @@
   })
 
   const internalList = computed(() => {
-    return queryStore.cmsInternalList.map((option) => ({
-      label: t(CMS_INTERNALPAGE.I18nKeys[option.value as CMS_INTERNALPAGE.Enums] || "common.unknow"),
-      value: option.value
-    }))
-  })
+    const shouldExcludePop = props.type === CMS_TYPE.Enums.FLOATING_ICON
 
+    return queryStore.cmsInternalList
+      .filter((option) => shouldExcludePop || option.value !== CMS_INTERNALPAGE.Enums.INTERNAL_POP)
+      .map((option) => ({
+        label: t(CMS_INTERNALPAGE.I18nKeys[option.value as CMS_INTERNALPAGE.Enums] || "common.unknow"),
+        value: option.value
+      }))
+  })
   async function handleGameType() {
     props.entrance.payload.product_code = 0
     await getProductList()

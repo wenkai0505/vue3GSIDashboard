@@ -2296,6 +2296,7 @@ export type CmsSettingItem = {
   pop_up_img: string[]
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
+  pop_up_content: string
 }
 
 export type CmsEntranceItem = {

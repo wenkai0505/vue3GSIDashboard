@@ -242,7 +242,8 @@ export function useCms() {
       contact_img_lang: clone(titleLangObj.value),
       pop_up_img: [],
       comfirm_button_lang: clone(titleLangObj.value),
-      reject_button_lang: clone(titleLangObj.value)
+      reject_button_lang: clone(titleLangObj.value),
+      pop_up_content: ""
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -279,7 +280,8 @@ export function useCms() {
         contact_img_lang: clone(titleLangObj.value),
         pop_up_img: [],
         comfirm_button_lang: clone(titleLangObj.value),
-        reject_button_lang: clone(titleLangObj.value)
+        reject_button_lang: clone(titleLangObj.value),
+        pop_up_content: ""
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -394,6 +396,7 @@ export function useCms() {
     cmsForm.value.setting.logo_sort = item.setting.logo_sort
     cmsForm.value.setting.comfirm_button_lang = item.setting.comfirm_button_lang
     cmsForm.value.setting.reject_button_lang = item.setting.reject_button_lang
+    cmsForm.value.setting.pop_up_content = item.setting.pop_up_content ?? ""
 
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {

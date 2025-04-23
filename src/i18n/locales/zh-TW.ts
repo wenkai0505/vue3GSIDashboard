@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "股東代理",
     "commission_rate_setting": "佔成設定",
     "account _settings": "帳號設定",
-    "commission_details": "佣金明細"
+    "commission_details": "佣金明細",
+    "internal_popup": "內部彈窗"
   },
   "btn": {
     "query": "篩選",
@@ -759,8 +760,6 @@ export default {
     "is_betting": "可否投注"
   },
   "table_header": {
-    "amount": "金額",
-    "date": "日期",
     "payment_gateway": "支付方式",
     "member": "會員",
     "before_after_login": "登入前/後",
@@ -769,6 +768,7 @@ export default {
     "account_flow_time": "帳變時間",
     "account_flow_type": "帳變類型",
     "account_flow_object": "帳變對象",
+    "amount": "金額",
     "account_flow_before_amount": "帳變前金額",
     "account_flow_after_amount": "帳變後金額",
     "recommender": "推薦人",
@@ -857,6 +857,7 @@ export default {
     "email": "電子郵件",
     "phone_number": "手機",
     "record": "記錄",
+    "date": "日期",
     "keyword": "關鍵字",
     "site": "站點",
     "browse_quantity": "瀏覽數",

@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "ตัวแทนผู้ถือหุ้น",
     "commission_rate_setting": "การตั้งค่าส่วนแบ่ง",
     "account _settings": "การตั้งค่าบัญชี",
-    "commission_details": "รายละเอียดคอมมิชชั่น"
+    "commission_details": "รายละเอียดคอมมิชชั่น",
+    "internal_popup": "ป๊อปอัพภายใน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -761,14 +762,13 @@ export default {
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
     "member": "สมาชิก",
-    "amount": "จำนวนเงิน",
-    "date": "วันที่",
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
     "member_account": "บัญชีสมาชิก",
     "account_flow_number": "บัตรประจำตัวประชาชน",
     "account_flow_time": "เวลา",
     "account_flow_type": "พิมพ์",
     "account_flow_object": "คำอธิบาย",
+    "amount": "จำนวนเงิน",
     "account_flow_before_amount": "ก่อนยอดคงเหลือ",
     "account_flow_after_amount": "หลังจากยอดคงเหลือ",
     "recommender": "ผู้แนะนำ",
@@ -857,6 +857,7 @@ export default {
     "email": "อีเมล",
     "phone_number": "หมายเลขโทรศัพท์",
     "record": "บันทึก",
+    "date": "วันที่",
     "keyword": "คำสำคัญ",
     "site": "เว็บไซต์",
     "browse_quantity": "จำนวนผู้เยี่ยมชม",

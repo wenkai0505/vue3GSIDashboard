@@ -109,8 +109,11 @@
               <h3 class="text-subtitle1 text-weight-bold q-mb">{{ $t("common.link") }}</h3>
               <div class="row items-center q-gutter-md">
                 <div v-for="(entrance, entranceIndex) in cmsForm.entrance" :key="`entrance-${entranceIndex}`">
-                  <EntranceLink v-model="entrance.type" :entrance="entrance" />
+                  <EntranceLink v-model="entrance.type" :entrance="entrance" :type="CMS_TYPE.Enums.FLOATING_ICON" />
                 </div>
+              </div>
+              <div class="row items-center q-gutter-md q-mt-md" v-if="isPopLink">
+                <Editor :model-value="cmsForm.setting.pop_up_content" @update:model-value="handelEditorTitle" />
               </div>
             </q-card-section>
 
@@ -145,10 +148,12 @@
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
-  import { CMS_TYPE, LANGUAGE_TYPE, CMS_ENTRANCE_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, LANGUAGE_TYPE, CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE } from "src/utils/constants"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
+  import Editor from "@/components/editor/Editor.vue"
+  import { type } from "os"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -156,7 +161,7 @@
   const { cmsIconUploadDefault } = useImage()
   const Rules = useRule()
   const isCustomLink = ref(false)
-
+  const isPopLink = ref(false)
   const {
     isLoading,
     cmsForm,
@@ -223,10 +228,16 @@
     (newVal) => {
       if (newVal) {
         isCustomLink.value = newVal.type === CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK
+        isPopLink.value =
+          newVal.type === CMS_ENTRANCE_TYPE.Enums.INTERNAL_PAGE &&
+          newVal.payload?.link_id === CMS_INTERNALPAGE.Enums.INTERNAL_POP
       }
     },
     { deep: true }
   )
+  const handelEditorTitle = (value: string) => {
+    cmsForm.value.setting.pop_up_content = value
+  }
 </script>
 
 <style lang="scss" scoped>

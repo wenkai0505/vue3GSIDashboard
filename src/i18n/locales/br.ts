@@ -473,7 +473,8 @@ export default {
     "websiteInformation": "Informações do Site",
     "getMoney": "Obter dinheiro de presente",
     "kyc": "Conheça Seu Cliente (KYC)",
-    "news": "NOTÍCIAS"
+    "news": "NOTÍCIAS",
+    "internal_popup": "Pop-up Interno"
   },
   "btn": {
     "query": "parâmetros",
