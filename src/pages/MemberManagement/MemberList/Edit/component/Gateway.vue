@@ -78,6 +78,7 @@
     () => props.currency,
     (newValue) => {
       console.log("props.currency" + props.currency)
+      selectedOptionComputed.value = 0
       updateFilteredGatewayList()
     }
   )
