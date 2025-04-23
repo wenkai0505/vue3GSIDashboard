@@ -121,13 +121,30 @@
     }
   }
   const handleInput = (lvKey: number, field: CurrencyField) => {
-    /* for (let i = 1; i < form.value.levelData.length; i++) {
-      const currentLevel = form.value.levelData[i]
-      const previousLevel = form.value.levelData[i - 1]
+    for (let i = 1; i < form.value.levelData.length; i++) {
+      const prev = form.value.levelData[i - 1]
+      const curr = form.value.levelData[i]
 
+      if (Number(curr.required_members) < Number(prev.required_members) && field === "required_members") {
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.active_member_count")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+
+      if (Number(curr.rate) < Number(prev.rate) && field === "rate") {
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.commission_rate")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
     }
-
-    return true*/
   }
 </script>
 

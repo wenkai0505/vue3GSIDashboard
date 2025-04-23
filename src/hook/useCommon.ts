@@ -318,6 +318,33 @@ export function useCommon() {
     return isValid(parsedDate) && dateString === format(parsedDate, "yyyy-MM-dd")
   }
 
+  function formatDate(dateStr: string, isEnd: boolean) {
+    const date = new Date(dateStr)
+
+    if (isEnd) {
+      date.setHours(23, 59, 59)
+    } else {
+      date.setHours(0, 0, 0)
+    }
+
+    // 設定時區 +08:00
+    const offset = 8 * 60
+    const tzOffset =
+      (offset >= 0 ? "+" : "-") +
+      String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0") +
+      ":" +
+      String(Math.abs(offset) % 60).padStart(2, "0")
+
+    const isoString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+      date.getDate()
+    ).padStart(2, "0")}T${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(
+      2,
+      "0"
+    )}:${String(date.getSeconds()).padStart(2, "0")}${tzOffset}`
+
+    return isoString
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -338,6 +365,7 @@ export function useCommon() {
     genDate,
     objectFilterEmptyValues,
     convertToTimestamp,
-    isValidDateFormat
+    isValidDateFormat,
+    formatDate
   }
 }

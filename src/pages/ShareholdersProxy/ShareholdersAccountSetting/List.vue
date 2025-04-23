@@ -59,7 +59,7 @@
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">{{ $t("table_header.capped_commission") }}</div>
         <div class="col-12 col-sm-6">
-          <q-input v-model="dialogData.edit.rate" outlined>
+          <q-input v-model="dialogData.edit.rate" outlined type="number">
             <template v-slot:append> % </template>
           </q-input>
         </div>

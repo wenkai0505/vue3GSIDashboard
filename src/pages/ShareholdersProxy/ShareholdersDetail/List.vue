@@ -62,7 +62,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getReferralCommissionDetailList } from "@/api/commissionManagement"
+  import { getShareholdersDetailList } from "@/api/shareholdersSetting"
 
   const { t, locale } = useI18n()
 
@@ -75,7 +75,7 @@
     /*useRewardType: true,*/
     useDatePicker: true
   })
-  let { search, tableData, totalSize } = useSearch(getReferralCommissionDetailList)
+  let { search, tableData, totalSize } = useSearch(getShareholdersDetailList)
   const { genTimeFormat, moneyFormat } = useCommon()
   const status = ref({
     currency: "",

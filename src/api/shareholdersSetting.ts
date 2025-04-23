@@ -15,12 +15,12 @@ export const updateShareholdersSetting = async (params: Request.AddShareholderPr
 }
 
 export const getShareholdersAccountSetting = async (params?: Request.getShareholdersAccountSettings) => {
-  const { genTimeFormat } = useCommon()
+  const { formatDate } = useCommon()
   const payload: Request.getShareholdersAccountSettings = {
     account: params?.account,
     tier: params?.tier,
-    start_date: genTimeFormat(parseInt(params?.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params?.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_time: formatDate(params?.start as any, false),
+    end_time: formatDate(params?.end as any, true),
     offset: params?.offset,
     size: params?.size
   }
@@ -31,4 +31,48 @@ export const getShareholdersAccountSetting = async (params?: Request.getSharehol
 }
 export const updateShareholdersAccountSetting = async (params: Request.getShareholdersAccountSettings) => {
   return put(`shareholders/members/${params.member_id}`, params, { name: "updatePromotionItemStatus" })
+}
+
+// 上級返佣明細
+export const getShareholdersDetailList = async (params: Request.GetCommissionDetailList) => {
+  const { formatDate } = useCommon()
+  const payload = {
+    currency_id: params.currency,
+    start_time: formatDate(params?.start as any, false),
+    end_time: formatDate(params?.end as any, true),
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCommissionDetailList>("/shareholders/events", payload, {
+    name: "getShareholdersDetailList"
+  })
+}
+
+export const getShareholdersDetail = async (params: Request.GetCommissionDetailDetail) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    /* currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),*/
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCommissionDetailList>(`/shareholders/events/${params.id}/entries`, payload, {
+    name: "getShareholdersDetail"
+  })
+}
+
+//下級明細
+export const getShareholdersNestedDetail = async (params: Request.GetCommissionDetailDetail) => {
+  const payload = {
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCommissionDetailList>(
+    `/shareholders/events/${params.event_id}/entries/${params.entry_id}/statement`,
+    payload,
+    {
+      name: "getShareholdersNestedDetail"
+    }
+  )
 }

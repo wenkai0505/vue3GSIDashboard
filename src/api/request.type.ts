@@ -1789,8 +1789,8 @@ export type getShareholdersAccountSettings = BaseRequest & {
   account?: string
   member_id?: number
   tier?: number
-  start_date?: string
-  end_date?: string
+  start_time?: string
+  end_time?: string
   start?: number
   end?: number
   status?: string

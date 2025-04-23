@@ -2,9 +2,9 @@
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <div class="msk" v-if="!permission.edit"></div>
-      <q-form>
+      <q-form v-if="isLoading">
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("menu.referral_commission_setup") }}</div>
+          <div class="text-h5 text-bold text-dark">{{ $t("menu.commission_rate_setting") }}</div>
         </q-card-section>
         <q-card-section>
           <q-separator />
@@ -109,7 +109,7 @@
         if (!isSuccess.value) {
           goBack()
         }
-        isLoading.value = true
+
         //form.titles = result
         // 語系設定
         //const result = siteStore.langList
@@ -120,6 +120,9 @@
         form.value.settlement_cycle = tableData.value.settlement_cycle === 0 ? 1 : tableData.value.settlement_cycle
         form.value.settlement_day = tableData.value.settlement_day === 0 ? 1 : tableData.value.settlement_day
         form.value.turnover_rate = tableData.value.turnover_rate
+
+        form.value.base_rate = tableData.value.base_rate
+        form.value.rate_decay = tableData.value.rate_decay
         //API來的資料把沒有的語系資料過濾掉
         const validLangs = siteStore.langList.map((item) => item.label)
         let filtered = tableData.value.i18n.filter((item: any) => validLangs.includes(item.language))
@@ -161,7 +164,7 @@
         )
 
         form.value.active_levels = tableData.value.active_levels || []
-        console.log(form.value)
+        isLoading.value = true
       })
       .catch((e: any) => {
         console.log(e)
@@ -175,8 +178,6 @@
   }
 
   const onSubmit = async () => {
-    //formData.days_of_week = cycleSettings.week === 7 ? 0 : cycleSettings.week
-    console.log(form.value)
     // 處理 levelData
     form.value.levelData.forEach((item) => {
       if (item.required_members === "" || Number(item.required_members) < 0) {
@@ -199,6 +200,8 @@
         item.commission_cap = 0
       }
     })
+    form.value.base_rate = form.value.base_rate === "" ? 0 : form.value.base_rate
+    form.value.rate_decay = form.value.rate_decay === "" ? 0 : form.value.rate_decay
     form.value.active_levels = form.value.levelData
     try {
       const response = await updateShareholdersSetting(form.value)
@@ -211,8 +214,7 @@
           timeout: 300
         })
         setTimeout(() => {
-          // location.reload()
-          isLoading.value = false
+          location.reload()
         }, 500)
       } else {
         $q.notify({
