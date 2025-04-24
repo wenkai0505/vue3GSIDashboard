@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "ตัวแทนผู้ถือหุ้น",
     "commission_rate_setting": "การตั้งค่าส่วนแบ่ง",
     "account _settings": "การตั้งค่าบัญชี",
-    "commission_details": "รายละเอียดคอมมิชชั่น"
+    "commission_details": "รายละเอียดคอมมิชชั่น",
+    "internal_popup": "ป๊อปอัพภายใน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -753,9 +754,14 @@ export default {
     "ref_trans_code": "รหัสชำระเงิน",
     "gift_name": "ชื่อของขวัญ",
     "shareholder_level": "ระดับผู้ถือหุ้น",
-    "shareholder_account": "บัญชีผู้ถือหุ้น"
+    "shareholder_account": "บัญชีผู้ถือหุ้น",
+    "x_second": "{num} giây",
+    "no_reload": "ไม่รีโหลด",
+    "is_betting": "สามารถเดิมพันได้หรือไม่"
   },
   "table_header": {
+    "payment_gateway": "วิธีการชำระเงิน",
+    "member": "สมาชิก",
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
     "member_account": "บัญชีสมาชิก",
     "account_flow_number": "บัตรประจำตัวประชาชน",
@@ -1162,7 +1168,15 @@ export default {
     "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
     "role": "ตัวตน",
     "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
-    "shareholder_level": "ระดับผู้ถือหุ้น"
+    "shareholder_level": "ระดับผู้ถือหุ้น",
+    "rebate_calculation_mode": "โหมดคำนวณเงินคืน",
+    "is_betting": "สามารถเดิมพันได้หรือไม่",
+    "total_betting": "เดิมพันทั้งหมด",
+    "total_win_loss": "ยอดได้เสียรวม",
+    "subordinate_valid_bet": "ยอดเดิมพันที่ใช้ได้ของสายงาน",
+    "shareholder_commission": "ค่าคอมมิชชันผู้ถือหุ้น",
+    "active_commission": "ค่าคอมมิชชันผู้ใช้งาน",
+    "settlement_commission": "ค่าคอมมิชชันการสรุปยอด"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1208,7 +1222,9 @@ export default {
     "done": "กระจาย",
     "pending": "รอดำเนินการ",
     "pendings": "รอดำเนินการ",
-    "inactive": "ยังไม่ได้เปิดใช้งาน"
+    "inactive": "ยังไม่ได้เปิดใช้งาน",
+    "cancelled": "ยกเลิก",
+    "blocked": "ถูกบล็อค"
   },
   "commission_group": {
     "default": "ค่าคอมมิชชั่นเริ่มต้น",
@@ -1559,8 +1575,8 @@ export default {
     "rebate_ratio": "การตั้งค่าสัดส่วนการคืนเงิน กำไรของสมาชิกในแพลตฟอร์ม (ขาดทุน) * สัดส่วนการคืนเงิน%",
     "single_commission_limit": "ขีดจำกัดค่าคอมมิชชั่นการชำระครั้งเดียว",
     "add_document_tip": "ขนาดไฟล์ไม่เกิน 100MB",
-    "image_dimensions": "ขนาด: {กว้าง}*{สูง} {หน่วย}",
-    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {หน่วย}",
+    "image_dimensions": "ขนาด: {width}*{height} {unit}",
+    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {unit}",
     "recommended_square": "ขอแนะนำให้ใช้อัตราส่วนสี่เหลี่ยมจัตุรัสสำหรับรูปภาพทางเข้า",
     "image_file_size": "ขนาดไฟล์ต่ำกว่า {limit}",
     "px": "พิกเซล",
@@ -1886,7 +1902,8 @@ export default {
     "received": "ได้รับ",
     "unaccalimed": "ไม่คุ้นเคย",
     "cancel": "ยกเลิก",
-    "overdue": "เกินกำหนด"
+    "overdue": "เกินกำหนด",
+    "receive_status": "สถานะการรับ"
   },
   "account_flow_type": {
     "deposit": "เงินฝาก",

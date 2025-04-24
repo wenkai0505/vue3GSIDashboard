@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "股东代理",
     "commission_rate_setting": "占成设定",
     "account _settings": "账号设定",
-    "commission_details": "佣金明细"
+    "commission_details": "佣金明细",
+    "internal_popup": "内部弹窗"
   },
   "btn": {
     "query": "筛选",
@@ -676,7 +677,7 @@ export default {
     "general_agent_account": "总代帐号",
     "agent_account": "代理帐号",
     "account_flow_type": "帐变类型",
-    "status": "可否投注",
+    "status": "启/停用",
     "deposit_status": "存款方式",
     "withdraw_status": "取款方式",
     "product_name": "产品",
@@ -753,9 +754,14 @@ export default {
     "ref_trans_code": "支付商编号",
     "gift_name": "礼金名称",
     "shareholder_level": "股东级数",
-    "shareholder_account": "股东账号"
+    "shareholder_account": "股东账号",
+    "x_second": "{num} 秒",
+    "no_reload": "不自動刷新",
+    "is_betting": "可否投注"
   },
   "table_header": {
+    "payment_gateway": "支付方式",
+    "member": "会员",
     "before_after_login": "登入前/后",
     "member_account": "会员帐号",
     "account_flow_number": "帐变编号",
@@ -776,7 +782,7 @@ export default {
     "member_level": "会员层级",
     "member_new_level": "异动后层级",
     "member_tag": "会员标签",
-    "enable_or_disable": "可否投注",
+    "enable_or_disable": "启/停用",
     "account_frozen": "帐号冻结",
     "function": "功能",
     "deposit_number": "存款编号",
@@ -1162,7 +1168,15 @@ export default {
     "calculate_mode": "佣金计算模式",
     "role": "身分",
     "capped_commission": "封顶占成",
-    "shareholder_level": "股东级数"
+    "shareholder_level": "股东级数",
+    "rebate_calculation_mode": "返水计算模式",
+    "is_betting": "可否投注",
+    "total_betting": "总投注",
+    "total_win_loss": "总输赢",
+    "subordinate_valid_bet": "下级有效投注",
+    "shareholder_commission": "股东占成",
+    "active_commission": "活跃占成",
+    "settlement_commission": "结算占成"
   },
   "message": {
     "success": "成功",
@@ -1208,7 +1222,9 @@ export default {
     "done": "已派发",
     "pending": "未派发",
     "pendings": "待处理",
-    "inactive": "未启用"
+    "inactive": "未启用",
+    "cancelled": "已取消",
+    "blocked": "已阻挡"
   },
   "commission_group": {
     "default": "预设佣金",
@@ -1886,7 +1902,8 @@ export default {
     "received": "已领取",
     "unaccalimed": "未领取",
     "cancel": "取消",
-    "overdue": "逾期"
+    "overdue": "逾期",
+    "receive_status": "接收狀態"
   },
   "account_flow_type": {
     "deposit": "存款",

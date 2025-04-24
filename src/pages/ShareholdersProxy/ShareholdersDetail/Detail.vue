@@ -3,14 +3,10 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div
-          class="row q-mb-md justify-start m-12-t"
-          v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()"
-        >
+        <div class="row q-mb-md justify-start m-12-t" v-if="permission.edit">
           <q-btn outline color="main-color" @click="onDistribution()">
-            {{ $t("btn.distribute_all") }}
+            {{ $t("btn.cancel_all2") }}
           </q-btn>
-          <span class="q-pt-sm q-ml-md">{{ $t("common.sure_to_distribute_all_tip") }}</span>
         </div>
         <q-table
           square
@@ -24,57 +20,61 @@
           <template #body="props">
             <q-tr>
               <!-- 会员账号 -->
-              <q-td key="member_name" :props="props">
-                {{ props.row.member_name }}
+              <q-td key="member_account" :props="props">
+                {{ props.row.member_account }}
               </q-td>
 
-              <!-- 币别 -->
-              <q-td key="currency" :props="props">
-                {{ props.row.currency }}
+              <!-- 總輸贏 -->
+              <q-td key="total_profit" :props="props">
+                {{ moneyFormat(props.row.total_profit) }}
               </q-td>
 
-              <!-- 有效投注 -->
-              <q-td key="valid_bet" :props="props">
-                {{ moneyFormat(props.row.valid_bet) }}
+              <!-- 下級有效投注 -->
+              <q-td key="downline_valid_bet" :props="props">
+                {{ moneyFormat(props.row.downline_valid_bet) }}
               </q-td>
 
-              <!-- 比例 -->
-              <!--<q-td key="rebate_rate" :props="props">
-                {{ props.row.rebate_rate }}
-              </q-td>-->
+              <!-- 總投注 -->
+              <q-td key="total_valid_bet" :props="props">
+                {{ moneyFormat(props.row.total_valid_bet) }}
+              </q-td>
+
+              <!-- 股東佔成 -->
+              <q-td key="base_rate" :props="props"> {{ props.row.base_rate }}% </q-td>
+              <!-- 活耀佔成 -->
+              <q-td key="active_rate" :props="props"> {{ props.row.active_rate }}% </q-td>
+              <!-- 結算佔成 -->
+              <q-td key="settlement_rate" :props="props"> {{ props.row.settlement_rate }}% </q-td>
               <!-- 佣金金額 -->
-              <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount) }}
+              <q-td key="commission" :props="props">
+                {{ moneyFormat(props.row.commission) }}
               </q-td>
-
               <!-- 阻擋派發標籤 -->
-              <q-td key="block_label_count" :props="props">
-                <span v-if="props.row.block_label_count > 0">
-                  {{ $t("first_deposit_type.yes") }}
-                </span>
-                <span v-else> {{ $t("first_deposit_type.no") }}</span>
+              <q-td key="blocked_label_ids" :props="props">
+                {{ props.row.blocked_label_ids.length }}
               </q-td>
 
-              <q-td key="dispatch_at" :props="props">
-                {{ props.row.dispatch_at ? genTimeFormat(props.row.dispatch_at, "yyyy-MM-dd HH:mm") : "-" }}
-              </q-td>
               <!-- 狀態 -->
               <q-td key="status" :props="props">
-                {{ $t(REWARD_STATUS.I18nKeys[props.row.status as REWARD_STATUS.Enums] || $t("reward_status.pending")) }}
+                {{
+                  $t(
+                    SHAREHOLDERS_REWARD_STATUS.I18nKeys[props.row.status as SHAREHOLDERS_REWARD_STATUS.Enums] ||
+                      $t("reward_status.pending")
+                  )
+                }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn
-                  v-if="props.row.block_label_count > 0"
+                <!--<q-btn
+                  v-if="props.row.blocked_label_ids.length > 0"
                   :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'green'"
-                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
+                  :disable="props.row.status !==0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
                   @click="onDistribution(props.row)"
                 >
                   {{ $t("btn.force_send") }}
-                </q-btn>
+                </q-btn>-->
                 <q-btn
-                  v-else
                   :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'green'"
                   :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
@@ -108,7 +108,7 @@
   <!-- 確認彈窗 -->
   <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading">
     <template #mainContent>
-      <div v-if="disId === -1">{{ $t("common.sure_to_force_all_send_reward") }}</div>
+      <div v-if="disId === -1">{{ $t("common.sure_to_cancel") }}</div>
       <div v-else>{{ $t("common.sure_to_force_send_reward") }}</div>
     </template>
   </dialog-comp>
@@ -124,18 +124,20 @@
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import {
-    getReferralCommssionDetail,
-    postReferralCommssionDetailDistAll,
-    postReferralCommssionDetailMandatoryDist,
-    referralCommssionDetailCancel
-  } from "@/api/commissionManagement"
+    getShareholdersDetail,
+    postShareholdersDetailCancelAll,
+    postShareholdersDetailMandatoryDist,
+    shareholdersDetailCancel,
+    getTagList
+  } from "@/api/shareholdersSetting"
+
   import type {
-    postCommssionDistributeAll,
-    postCommssionMandatoryDistribution,
-    GetCommissionDetailDetail
+    postShareholdersCancellAll,
+    postShareholdersSingleDistribution,
+    GetShareholdersDetails
   } from "@/api/request.type"
   import type { GetCommissionDetailList } from "@/api/response.type"
-  import { REWARD_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
+  import { SHAREHOLDERS_REWARD_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -147,7 +149,7 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { dispatch_type } = route.query
+  const { payout_method } = route.query
   const isBatch = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -155,66 +157,103 @@
     usePagination: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getReferralCommssionDetail)
+  let { search, tableData, totalSize } = useSearch(getShareholdersDetail)
   const { genTimeFormat, moneyFormat } = useCommon()
 
-  let catchQueryForm: GetCommissionDetailDetail
+  let catchQueryForm: GetShareholdersDetails
 
-  async function onSubmit(queryForm: GetCommissionDetailDetail) {
+  async function onSubmit(queryForm: GetShareholdersDetails) {
     queryForm.id = Number(route.params.id as string)
     catchQueryForm = queryForm
     await search(queryForm)
   }
+  const dropdownData = reactive<{
+    tag: {
+      label: string
+      value: number
+    }[]
+  }>({
+    tag: []
+  })
+  //取得活動列表
+  const getTaglist = async (currency: number) => {
+    const { data } = await getTagList()
 
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    dropdownData.tag.length = 0
+    dropdownData.tag.push({ label: "", value: 0 })
+    data.list.forEach((item) => {
+      const newItem = {
+        label: item.name,
+        value: item.id
+      }
+      dropdownData.tag.push(newItem)
+    })
+  }
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const columns: CustomQTableProps["columns"] = [
       {
-        name: "member_name",
+        name: "member_account",
         label: t("query_params.member_account"),
-        field: "member_name",
+        field: "member_account",
         sortable: false,
         align: "center"
       },
       {
-        name: "currency",
-        label: t("query_params.currency"),
-        field: "currency",
+        name: "total_profit",
+        label: t("table_header.total_win_loss"),
+        field: "total_profit",
         sortable: false,
         align: "center"
       },
       {
-        name: "valid_bet",
-        label: t("table_header.validate_bet"),
-        field: "valid_bet",
+        name: "downline_valid_bet",
+        label: t("table_header.subordinate_valid_bet"),
+        field: "downline_valid_bet",
         sortable: false,
         align: "center"
       },
-      /*{
-        name: "rebate_rate",
-        label: t("table_header.ratio"),
-        field: "rebate_rate",
+      {
+        name: "total_valid_bet",
+        label: t("table_header.total_betting"),
+        field: "total_valid_bet",
         sortable: false,
         align: "center"
-      },*/
+      },
       {
-        name: "amount",
+        name: "base_rate",
+        label: t("table_header.shareholder_commission"),
+        field: "base_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "active_rate",
+        label: t("table_header.active_commission"),
+        field: "active_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "settlement_rate",
+        label: t("table_header.settlement_commission"),
+        field: "settlement_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "commission",
         label: t("table_header.commission_amount"),
-        field: "amount",
+        field: "commission",
         sortable: false,
         align: "center"
       },
-
       {
-        name: "block_label_count",
+        name: "blocked_label_ids",
         label: t("common.block_send_tag"),
-        field: "block_label_count",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "dispatch_at",
-        label: t("table_header.dispatch_date"),
-        field: "dispatch_at",
+        field: "blocked_label_ids",
         sortable: false,
         align: "center"
       },
@@ -245,13 +284,14 @@
       onMandatoryDistribution()
     }
   }
+
   async function handlebatch() {
-    const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
-    const payload: postCommssionDistributeAll = {
-      id: firstEventId
+    // const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
+    const payload: postShareholdersCancellAll = {
+      id: route.params.id as string
     }
     try {
-      const response = await postReferralCommssionDetailDistAll(payload)
+      const response = await postShareholdersDetailCancelAll(payload)
 
       if (response?.code === 0) {
         $q.notify({
@@ -282,14 +322,14 @@
   }
 
   //一般派發
-  async function onDistributionSingle(row?: GetCommissionDetailDetail) {
-    const payload: postCommssionMandatoryDistribution = {
-      event_id: row?.event_id,
+  async function onDistributionSingle(row?: GetShareholdersDetails) {
+    const payload: postShareholdersSingleDistribution = {
+      event_id: route.params.id as string,
       entry_id: row?.id,
       force: false
     }
     try {
-      const response = await postReferralCommssionDetailMandatoryDist(payload)
+      const response = await postShareholdersDetailMandatoryDist(payload)
 
       if (response?.code === 0) {
         $q.notify({
@@ -332,13 +372,13 @@
 
   //強制
   async function onMandatoryDistribution() {
-    const payload: postCommssionMandatoryDistribution = {
+    const payload: postShareholdersSingleDistribution = {
       event_id: disEventId.value,
       entry_id: disId.value,
       force: true
     }
     try {
-      const response = await postReferralCommssionDetailMandatoryDist(payload)
+      const response = await postShareholdersDetailMandatoryDist(payload)
 
       if (response?.code === 0) {
         $q.notify({
@@ -370,13 +410,13 @@
   }
 
   //取消
-  async function onCancel(row?: GetCommissionDetailDetail) {
-    const payload: postCommssionMandatoryDistribution = {
-      event_id: row?.event_id,
+  async function onCancel(row?: GetShareholdersDetails) {
+    const payload: postShareholdersSingleDistribution = {
+      event_id: route.params.id as string,
       entry_id: row?.id
     }
     try {
-      const response = await referralCommssionDetailCancel(payload)
+      const response = await shareholdersDetailCancel(payload)
 
       if (response?.code === 0) {
         $q.notify({
@@ -407,7 +447,7 @@
   function onBackTo() {
     const { start, end } = route.query
     router.push({
-      name: "ReferralCommissionDetailList",
+      name: "ShareholdersDetailList",
       query: {
         start,
         end
@@ -443,11 +483,13 @@
 
   const disId = ref(-1)
   const disEventId = ref(-1)
-  function onDistribution(row?: GetCommissionDetailDetail) {
+  function onDistribution(row?: GetShareholdersDetails) {
     if (row) {
+      //有阻擋標籤
       disId.value = row.id!
       disEventId.value = row.event_id!
     } else {
+      //左上角全部派發
       disId.value = -1
     }
     openbatchDialog()
@@ -456,9 +498,9 @@
   function onAction(row: any) {
     const { start, end } = route.query
     router.push({
-      name: "ReferralCommissionNestedDetail",
+      name: "ShareholdersDetailNestedDetail",
       params: {
-        event_id: row.event_id,
+        event_id: route.params.id as string,
         entry_id: row.id
       },
       query: {

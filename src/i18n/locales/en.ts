@@ -415,11 +415,11 @@ export default {
     "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
     "product_bet_report": "Product Bet Report",
     "member_bet_report": "Member Bet Report",
-    "account_flow_report": "Account Flow Report",
+    "account_flow_report": "Member Balance Record",
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
     "bet_report": "Bet Report",
-    "bet_record_inquiry": "Bet Record Inquiry",
+    "bet_record_inquiry": "Bet Record",
     "user_report": "User Report",
     "day_report": "Day Report",
     "daily_comprehensive_report": "Daily Comprehensive Report",
@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "Shareholder Proxy",
     "commission_rate_setting": "Commission Rate Setting",
     "account _settings": "Account Settings",
-    "commission_details": "Commission Details"
+    "commission_details": "Commission Details",
+    "internal_popup": "Internal Popup"
   },
   "btn": {
     "query": "params",
@@ -676,7 +677,7 @@ export default {
     "general_agent_account": "General agent account",
     "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
-    "status": "Betting",
+    "status": "Game access",
     "deposit_status": "Deposit status",
     "withdraw_status": "Withdraw status",
     "product_name": "Product",
@@ -721,7 +722,7 @@ export default {
     "transaction_number": "Transaction Number",
     "site_operation": "Site Operation",
     "agent_name": "Agent Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "fund_method": "Transaction Type",
     "services": "Services",
     "commission_name": "Rebate Name",
@@ -753,9 +754,14 @@ export default {
     "ref_trans_code": "Merchant ID",
     "gift_name": "Gift Name",
     "shareholder_level": "Shareholder Level",
-    "shareholder_account": "Shareholder Account"
+    "shareholder_account": "Shareholder Account",
+    "x_second": "{num} seconds",
+    "no_reload": "No Reload",
+    "is_betting": "Betting"
   },
   "table_header": {
+    "payment_gateway": "Payment Gateway",
+    "member": "member",
     "before_after_login": "Before/after login",
     "member_account": "Member Account",
     "account_flow_number": "ID",
@@ -776,7 +782,7 @@ export default {
     "member_level": "Membership level",
     "member_new_level": "Modified membership level",
     "member_tag": "member tag",
-    "enable_or_disable": "Betting",
+    "enable_or_disable": "Game access",
     "account_frozen": "Admin Ban",
     "function": "Function",
     "deposit_number": "Deposit Number",
@@ -914,7 +920,7 @@ export default {
     "content": "Content",
     "announcement_time": "Announcement Time",
     "announcement_target": "Announcement Target",
-    "payer_name": "Player Name",
+    "payer_name": "Payment Provider Name",
     "services": "Services",
     "activate_master_agent": "Activate Master Agent",
     "approval_status": "Deposit Status",
@@ -1162,7 +1168,15 @@ export default {
     "calculate_mode": "Commission Mode",
     "role": "Identity",
     "capped_commission": "Capped Commission",
-    "shareholder_level": "Shareholder Level"
+    "shareholder_level": "Shareholder Level",
+    "rebate_calculation_mode": "Rebate Calculation Mode",
+    "is_betting": "Betting",
+    "total_betting": "Total Bet",
+    "total_win_loss": "Total Win/Loss",
+    "subordinate_valid_bet": "Subordinate Valid Bet",
+    "shareholder_commission": "Shareholder Commission",
+    "active_commission": "Active Commission",
+    "settlement_commission": "Settlement Commission"
   },
   "message": {
     "success": "Success",
@@ -1208,7 +1222,9 @@ export default {
     "done": "Distributed",
     "pending": "Pending",
     "pendings": "Pending",
-    "inactive": "Inactive"
+    "inactive": "Inactive",
+    "cancelled": "Cancelled",
+    "blocked": "Blocked"
   },
   "commission_group": {
     "default": "Default commission",
@@ -1517,7 +1533,7 @@ export default {
     "set_by_currency": "Set by currency",
     "set_by_category": "Set by category",
     "commission_name": "Rebate Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "logo": "Logo",
     "services": "Services",
     "deposit": "Deposit",
@@ -1826,11 +1842,11 @@ export default {
     "deposit_record_inquiry": "Deposit Record Inquiry",
     "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
     "product_bet_report": "Product Bet Report",
-    "account_flow_report": "Account Flow Report",
+    "account_flow_report": "Member Balance Record",
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
     "bet_report": "Bet Report",
-    "bet_record_inquiry": "Bet Record Inquiry",
+    "bet_record_inquiry": "Bet Record",
     "user_report": "User Report",
     "day_report": "Day Report",
     "file_management": "File Management",
@@ -1886,7 +1902,8 @@ export default {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
     "cancel": "Cancel",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "receive_status": "Receive Status"
   },
   "account_flow_type": {
     "deposit": "Deposit",

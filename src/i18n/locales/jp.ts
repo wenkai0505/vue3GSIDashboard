@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "株主代理人",
     "commission_rate_setting": "分配率設定",
     "account _settings": "アカウント設定",
-    "commission_details": "手数料明細"
+    "commission_details": "手数料明細",
+    "internal_popup": "内部ポップアップ"
   },
   "btn": {
     "query": "フィルター",
@@ -753,9 +754,14 @@ export default {
     "ref_trans_code": "決済事業者番号",
     "gift_name": "プロモーション名",
     "shareholder_level": "株主レベル",
-    "shareholder_account": "株主アカウント"
+    "shareholder_account": "株主アカウント",
+    "x_second": "{num} วินาที",
+    "no_reload": "リロードしない",
+    "is_betting": "ベット可能か"
   },
   "table_header": {
+    "payment_gateway": "支払い方法",
+    "member": "会員",
     "before_after_login": "ログイン前/後",
     "member_account": "会員アカウント",
     "account_flow_number": "取引番号",
@@ -1162,7 +1168,15 @@ export default {
     "calculate_mode": "手数料モード",
     "role": "身元",
     "capped_commission": "上限コミッション",
-    "shareholder_level": "株主レベル"
+    "shareholder_level": "株主レベル",
+    "rebate_calculation_mode": "リベート計算モード",
+    "is_betting": "ベット可能か",
+    "total_betting": "総投注額",
+    "total_win_loss": "総収支",
+    "subordinate_valid_bet": "下位有効ベット",
+    "shareholder_commission": "株主コミッション",
+    "active_commission": "アクティブコミッション",
+    "settlement_commission": "決済コミッション"
   },
   "message": {
     "success": "成功",
@@ -1208,7 +1222,9 @@ export default {
     "done": "派遣済み",
     "pending": "未派遣",
     "pendings": "処理待ち",
-    "inactive": "未有効"
+    "inactive": "未有効",
+    "cancelled": "キャンセル",
+    "blocked": "ブロックされました"
   },
   "commission_group": {
     "default": "デフォルトの手数料",
@@ -1886,7 +1902,8 @@ export default {
     "received": "受領済み",
     "unaccalimed": "未受領",
     "cancel": "取消",
-    "overdue": "延滞"
+    "overdue": "延滞",
+    "receive_status": "受取状況"
   },
   "account_flow_type": {
     "deposit": "入金",

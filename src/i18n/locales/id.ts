@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "Perwakilan Pemegang Saham",
     "commission_rate_setting": "Pengaturan Persentase Komisi",
     "account _settings": "Pengaturan Akun",
-    "commission_details": "Rincian Komisi"
+    "commission_details": "Rincian Komisi",
+    "internal_popup": "Popup Internal"
   },
   "btn": {
     "query": "parameter",
@@ -753,9 +754,14 @@ export default {
     "ref_trans_code": "ID pedagang",
     "gift_name": "Nama hadiah",
     "shareholder_level": "Tingkat Pemegang Saham",
-    "shareholder_account": "Akun Pemegang Saham"
+    "shareholder_account": "Akun Pemegang Saham",
+    "x_second": "{num} segundos",
+    "no_reload": "No recargar",
+    "is_betting": "Apakah bisa bertaruh"
   },
   "table_header": {
+    "payment_gateway": "Metode Pembayaran",
+    "member": "Anggota",
     "before_after_login": "Sebelum/setelah login",
     "member_account": "Akun Anggota",
     "account_flow_number": "ID",
@@ -1162,7 +1168,15 @@ export default {
     "calculate_mode": "Mode Komisi",
     "role": "identitas",
     "capped_commission": "Komisi Maksimal",
-    "shareholder_level": "Tingkat Pemegang Saham"
+    "shareholder_level": "Tingkat Pemegang Saham",
+    "rebate_calculation_mode": "Mode Perhitungan Rebate",
+    "is_betting": "Apakah bisa bertaruh",
+    "total_betting": "Total Taruhan",
+    "total_win_loss": "Total Menang/Kalah",
+    "subordinate_valid_bet": "Taruhan Valid Bawahan",
+    "shareholder_commission": "Komisi Pemegang Saham",
+    "active_commission": "Komisi Aktif",
+    "settlement_commission": "Komisi Penyelesaian"
   },
   "message": {
     "success": "Sukses",
@@ -1208,7 +1222,9 @@ export default {
     "done": "Didistribusikan",
     "pending": "Tertunda",
     "pendings": "Tertunda",
-    "inactive": "Tidak Aktif"
+    "inactive": "Tidak Aktif",
+    "cancelled": "Dibatalkan",
+    "blocked": "Diblokir"
   },
   "commission_group": {
     "default": "Komisi default",
@@ -1886,7 +1902,8 @@ export default {
     "received": "Diterima",
     "unaccalimed": "Belum Diambil",
     "cancel": "Dibatalkan",
-    "overdue": "Lewat Batas Waktu"
+    "overdue": "Lewat Batas Waktu",
+    "receive_status": "Status Penerimaan"
   },
   "account_flow_type": {
     "deposit": "Deposit",

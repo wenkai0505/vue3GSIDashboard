@@ -16,23 +16,25 @@
               <q-td key="period" :props="props">
                 {{ props.row.period }}
               </q-td>
-              <q-td key="settled_at" :props="props">
-                {{ genTimeFormat(props.row.settled_at, "yyyy-MM-dd") }}
+              <q-td key="settlement_time" :props="props">
+                {{ parseDate(props.row.settlement_time) }}
               </q-td>
-
+              <q-td key="currency_id" :props="props">
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
+              </q-td>
               <!-- 派發人數 -->
-              <q-td key="dispatch_count" :props="props">
-                {{ moneyFormat(props.row.dispatch_count) }}
+              <q-td key="payout_count" :props="props">
+                {{ moneyFormat(props.row.payout_count) }}
               </q-td>
 
               <!-- 阻擋派發人數 -->
-              <q-td key="block_count" :props="props">
-                {{ moneyFormat(props.row.block_count) }}
+              <q-td key="blocked_count" :props="props">
+                {{ moneyFormat(props.row.blocked_count) }}
               </q-td>
 
               <!-- 派發方式 -->
-              <q-td key="dispatch_type" :props="props">
-                {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
+              <q-td key="payout_method" :props="props">
+                {{ $t(SEND_TYPE.I18nKeys[props.row.payout_method as SEND_TYPE.Enums] || "common.unknow") }}
               </q-td>
 
               <!-- 明細 -->
@@ -57,7 +59,7 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { SEND_TYPE, REFERRAL_COMMISSION_STATUS, LANGUAGE_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, CURRENCY_TYPE, REFERRAL_COMMISSION_STATUS, LANGUAGE_TYPE } from "@/utils/constants"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -76,7 +78,7 @@
     useDatePicker: true
   })
   let { search, tableData, totalSize } = useSearch(getShareholdersDetailList)
-  const { genTimeFormat, moneyFormat } = useCommon()
+  const { parseDate, moneyFormat } = useCommon()
   const status = ref({
     currency: "",
     rewardType: 0
@@ -96,31 +98,37 @@
       align: "center"
     },
     {
-      name: "settled_at",
+      name: "settlement_time",
       label: t("table_header.settlement_date"),
-      field: "settled_at",
+      field: "settlement_time",
       sortable: false,
       align: "center"
     },
-
     {
-      name: "dispatch_count",
+      name: "currency_id",
+      label: t("table_header.currency"),
+      field: "currency_id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "payout_count",
       label: t("table_header.reward_count"),
-      field: "dispatch_count",
+      field: "payout_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "block_count",
+      name: "blocked_count",
       label: t("table_header.block_reward_count"),
-      field: "block_count",
+      field: "blocked_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "dispatch_type",
+      name: "payout_method",
       label: t("table_header.reward_type"),
-      field: "dispatch_type",
+      field: "payout_method",
       sortable: false,
       align: "center"
     },
@@ -140,15 +148,15 @@
     const { start, end } = route.query
     const { currency, rewardType } = status.value
     //const currency = row.currency
-    const dispatch_type = row.dispatch_type
+    const payout_method = row.payout_method
     router.push({
-      name: "ReferralCommissionDetail",
+      name: "ShareholdersDetail",
       params: {
         id: row.id
       },
       query: {
         currency,
-        dispatch_type,
+        payout_method,
         start,
         end
       }

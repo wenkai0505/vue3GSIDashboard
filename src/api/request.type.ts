@@ -1795,3 +1795,32 @@ export type getShareholdersAccountSettings = BaseRequest & {
   end?: number
   status?: string
 }
+
+export type GetShareholdersDetailList = BaseRequest & {
+  memberAccount?: string
+  currency?: string
+  start: number
+  end: number
+}
+
+export type GetShareholdersDetails = BaseRequest & {
+  id?: number
+  group_name?: string
+  currency?: string
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
+export type postShareholdersCancellAll = BaseRequest & {
+  id?: string
+  currency_id?: string
+  dispatch_type?: string
+}
+
+export type postShareholdersSingleDistribution = BaseRequest & {
+  id?: number
+  event_id?: number | string
+  entry_id?: number
+  force?: boolean
+}

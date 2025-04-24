@@ -140,7 +140,7 @@
   function onBackTo() {
     const { start, end, id } = route.query
     router.push({
-      name: "ReferralCommissionDetail",
+      name: "ShareholdersDetail",
       params: {
         id: id
       },
