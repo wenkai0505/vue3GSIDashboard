@@ -476,9 +476,16 @@ export function useCms() {
       }
     })
     //過濾語系
-    cmsForm.value.setting.lang = Object.fromEntries(
-      Object.entries(cmsForm.value.setting.lang).filter(([lang]) => Object.keys(titleLangObj.value).includes(lang))
-    )
+    const langKeys = ["lang", "img_lang", "icon_lang", "contact_lang", "contact_img_lang"] as const
+    const validLangs = Object.keys(titleLangObj.value)
+    langKeys.forEach((key) => {
+      const original = cmsForm.value.setting[key] as Record<string, any>
+      if (original && typeof original === "object") {
+        cmsForm.value.setting[key] = Object.fromEntries(
+          Object.entries(original).filter(([lang]) => validLangs.includes(lang))
+        ) as typeof original
+      }
+    })
   }
 
   async function handleCmsItemSort(params: Request.UpdateCmsItemSort) {
