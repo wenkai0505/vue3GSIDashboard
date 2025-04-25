@@ -460,11 +460,13 @@ export function useCms() {
       if (!cmsForm.value.setting.lang[lang]) {
         cmsForm.value.setting.lang[lang] = ""
       }
+
       cmsForm.value.entrance.forEach((entrance) => {
         if (!entrance.lang[lang]) {
           entrance.lang[lang] = ""
         }
       })
+
       if (!pageLangList.includes(lang)) {
         cmsForm.value.page.push({
           lang,
@@ -473,6 +475,10 @@ export function useCms() {
         })
       }
     })
+    //過濾語系
+    cmsForm.value.setting.lang = Object.fromEntries(
+      Object.entries(cmsForm.value.setting.lang).filter(([lang]) => Object.keys(titleLangObj.value).includes(lang))
+    )
   }
 
   async function handleCmsItemSort(params: Request.UpdateCmsItemSort) {
