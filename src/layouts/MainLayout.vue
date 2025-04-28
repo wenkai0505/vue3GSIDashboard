@@ -180,7 +180,7 @@
             style="max-height: 3.5rem"
           >
             <q-item-section avatar>
-              <img :src="useGetSvg(menuItem.icon)" />
+              <img :src="isActive(menuItem.to) ? useGetSvgAct(menuItem.icon) : useGetSvg(menuItem.icon)" />
               <!-- <q-icon icon="img:assets/svg/sidebar_home.svg" class="side-menu-icon" size="sm" /> -->
             </q-item-section>
             <q-item-section>
@@ -519,7 +519,14 @@
         const result = new URL(`/src/assets/svg/sidebar_${iconName}.svg`, import.meta.url).href
         return result
       }
-
+      const useGetSvgAct = (iconName: string) => {
+        const result = new URL(`/src/assets/svg/sidebar_${iconName}_w.svg`, import.meta.url).href
+        return result
+      }
+      const isActive = (path: string) => {
+        const routePath = "/" + route.path.split("/").filter(Boolean).slice(0, 1).join("/")
+        return routePath === path
+      }
       const changePasswordDialog = ref<InstanceType<typeof ChangePassword>>()
       return {
         logoImg,
@@ -542,6 +549,8 @@
         username,
         useGetFlagImg,
         useGetSvg,
+        useGetSvgAct,
+        isActive,
         changePasswordDialog,
         ENV_MODE_ENUM,
         envInfo,
