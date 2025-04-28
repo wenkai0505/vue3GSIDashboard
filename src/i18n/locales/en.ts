@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "Shareholder Proxy",
     "commission_rate_setting": "Commission Rate Setting",
     "account _settings": "Account Settings",
-    "commission_details": "Commission Details"
+    "commission_details": "Commission Details",
+    "internal_popup": "Internal Popup"
   },
   "btn": {
     "query": "params",
@@ -721,7 +722,7 @@ export default {
     "transaction_number": "Transaction Number",
     "site_operation": "Site Operation",
     "agent_name": "Agent Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "fund_method": "Transaction Type",
     "services": "Services",
     "commission_name": "Rebate Name",
@@ -755,7 +756,8 @@ export default {
     "shareholder_level": "Shareholder Level",
     "shareholder_account": "Shareholder Account",
     "x_second": "{num} seconds",
-    "no_reload": "No Reload"
+    "no_reload": "No Reload",
+    "is_betting": "Betting"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -918,7 +920,7 @@ export default {
     "content": "Content",
     "announcement_time": "Announcement Time",
     "announcement_target": "Announcement Target",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "services": "Services",
     "activate_master_agent": "Activate Master Agent",
     "approval_status": "Deposit Status",
@@ -1163,11 +1165,18 @@ export default {
     "device_browser": "Device/Browser Info",
     "gaming_site": "Gaming Site",
     "login_status": "Login Status",
-    "calculate_mode": "Commission Mode",
+    "calculate_mode": "Rebate Calculation Mode",
     "role": "Identity",
     "capped_commission": "Capped Commission",
     "shareholder_level": "Shareholder Level",
-    "rebate_calculation_mode": "Rebate Calculation Mode"
+    "rebate_calculation_mode": "Rebate Calculation Mode",
+    "is_betting": "Betting",
+    "total_betting": "Total Bet",
+    "total_win_loss": "Total Win/Loss",
+    "subordinate_valid_bet": "Subordinate Valid Bet",
+    "shareholder_commission": "Shareholder Commission",
+    "active_commission": "Active Commission",
+    "settlement_commission": "Settlement Commission"
   },
   "message": {
     "success": "Success",
@@ -1213,7 +1222,9 @@ export default {
     "done": "Distributed",
     "pending": "Pending",
     "pendings": "Pending",
-    "inactive": "Inactive"
+    "inactive": "Inactive",
+    "cancelled": "Cancelled",
+    "blocked": "Blocked"
   },
   "commission_group": {
     "default": "Default commission",
@@ -1522,7 +1533,7 @@ export default {
     "set_by_currency": "Set by currency",
     "set_by_category": "Set by category",
     "commission_name": "Rebate Name",
-    "payer_name": "Payer Name",
+    "payer_name": "Payment Provider Name",
     "logo": "Logo",
     "services": "Services",
     "deposit": "Deposit",

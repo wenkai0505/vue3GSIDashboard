@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "股东代理",
     "commission_rate_setting": "占成设定",
     "account _settings": "账号设定",
-    "commission_details": "佣金明细"
+    "commission_details": "佣金明细",
+    "internal_popup": "内部弹窗"
   },
   "btn": {
     "query": "筛选",
@@ -755,7 +756,8 @@ export default {
     "shareholder_level": "股东级数",
     "shareholder_account": "股东账号",
     "x_second": "{num} 秒",
-    "no_reload": "不自動刷新"
+    "no_reload": "不自動刷新",
+    "is_betting": "可否投注"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1163,11 +1165,18 @@ export default {
     "device_browser": "设备/浏览器信息",
     "gaming_site": "游戏场地",
     "login_status": "登录状态",
-    "calculate_mode": "佣金计算模式",
+    "calculate_mode": "返水计算模式",
     "role": "身分",
     "capped_commission": "封顶占成",
     "shareholder_level": "股东级数",
-    "rebate_calculation_mode": "返水计算模式"
+    "rebate_calculation_mode": "返水计算模式",
+    "is_betting": "可否投注",
+    "total_betting": "总投注",
+    "total_win_loss": "总输赢",
+    "subordinate_valid_bet": "下级有效投注",
+    "shareholder_commission": "股东占成",
+    "active_commission": "活跃占成",
+    "settlement_commission": "结算占成"
   },
   "message": {
     "success": "成功",
@@ -1213,7 +1222,9 @@ export default {
     "done": "已派发",
     "pending": "未派发",
     "pendings": "待处理",
-    "inactive": "未启用"
+    "inactive": "未启用",
+    "cancelled": "已取消",
+    "blocked": "已阻挡"
   },
   "commission_group": {
     "default": "预设佣金",
