@@ -118,6 +118,8 @@ export type ChartItem = {
   bet_amount: string
   profit: string
   profit_rate: string
+  bet_amount_growth_rate: string
+  profit_growth_rate: string
 }
 
 export type TrafficDataItem = {

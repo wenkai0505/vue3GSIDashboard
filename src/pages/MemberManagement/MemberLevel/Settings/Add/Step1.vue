@@ -1,73 +1,71 @@
 <template>
   <q-card class="no-shadow bg-transparent memberLevelSettingsWrapper">
     <q-card-section align="center" style="max-width: 35rem" class="q-mx-auto">
-      <div class="text-bold q-mb-md text-left">*{{ $t("table_header.level_name") }}</div>
-      <div class="col-12 row q-col-gutter-md">
-        <div class="col-12 col-sm q-mt-md languageTabsWrapper">
-          <q-tabs
-            v-model="language.current"
-            dense
-            class="bg-transparent text-grey-8"
-            active-color="main-color"
-            content-class="languageTab"
-            outside-arrows
-          >
-            <q-tab
-              v-for="(lang, key) in language.list"
-              :key="key"
-              :name="lang.label"
-              :label="lang.label"
-              class="q-px-none q-mr-sm"
-              content-class="languageTabItem"
-            />
-          </q-tabs>
+      <div class="text-left">*{{ $t("table_header.level_name") }}</div>
+      <div class="col-12 col-sm q-mt-sm languageTabsWrapper">
+        <q-tabs
+          v-model="language.current"
+          dense
+          class="bg-transparent text-grey-8"
+          active-color="main-color"
+          content-class="languageTab"
+          outside-arrows
+        >
+          <q-tab
+            v-for="(lang, key) in language.list"
+            :key="key"
+            :name="lang.label"
+            :label="lang.label"
+            class="q-px-none q-mr-sm"
+            content-class="languageTabItem"
+          />
+        </q-tabs>
 
-          <q-tab-panels v-model="language.current" animated swipeable class="bg-transparent">
-            <q-tab-panel v-for="(lang, key) in language.list" :name="lang.label" :label="lang.label" class="q-px-none">
-              <div class="text-h6">
-                <q-input
-                  v-model.trim="form.titles[language.current]"
-                  outlined
-                  dense
-                  hide-bottom-space
-                  outline
-                  borderless
-                  class="bg-transparent"
-                  :placeholder="$t('common.please_enter_content')"
-                />
-              </div>
-            </q-tab-panel>
-          </q-tab-panels>
-        </div>
-        <div class="col-12 col-sm q-col-gutter-md avatarWrapper">
-          <div class="label text-left">{{ $t("common.vip_avatar") }}</div>
-          <div class="row q-pt-none" style="padding-top: 0.3125rem; align-items: center; display: flex">
-            <div class="q-mr-md avatarImg">
-              <PreviewImage
-                :parentImage="form.img"
-                :defaultImage="addAvatarDefault()"
-                :aspectRatio="'52/52'"
-                @update:modelValue="updateImgUrl"
-                imageToBase64
+        <q-tab-panels v-model="language.current" animated swipeable class="bg-transparent">
+          <q-tab-panel v-for="(lang, key) in language.list" :name="lang.label" :label="lang.label" class="q-px-none">
+            <div class="text-h6">
+              <q-input
+                v-model.trim="form.titles[language.current]"
+                outlined
+                dense
+                hide-bottom-space
+                outline
+                borderless
+                class="bg-transparent"
+                :placeholder="$t('common.please_enter_content')"
               />
             </div>
-            <div class="col q-mr-md text-left avatarTips">
-              *{{ $t("common.vip_avatar_tip_1") }}
-              <br />
-              {{ $t("common.vip_avatar_tip_2") }}
-            </div>
-            <div class="">
-              <q-btn outline color="pink-7" @click="onDeleteAvatar">
-                {{ $t("btn.remove") }}
-                <q-icon class="q-ml-xs" size="xs" name="delete" />
-              </q-btn>
-            </div>
+          </q-tab-panel>
+        </q-tab-panels>
+      </div>
+      <div class="col-12 col-sm q-col-gutter-md avatarWrapper">
+        <div class="label text-left">{{ $t("common.vip_avatar") }}</div>
+        <div class="row q-pt-none" style="padding-top: 0.3125rem; align-items: center; display: flex">
+          <div class="q-mr-md avatarImg">
+            <PreviewImage
+              :parentImage="form.img"
+              :defaultImage="addAvatarDefault()"
+              :aspectRatio="'52/52'"
+              @update:modelValue="updateImgUrl"
+              imageToBase64
+            />
+          </div>
+          <div class="col q-mr-md text-left avatarTips">
+            *{{ $t("common.vip_avatar_tip_1") }}
+            <br />
+            {{ $t("common.vip_avatar_tip_2") }}
+          </div>
+          <div class="">
+            <q-btn outline color="pink-7" @click="onDeleteAvatar">
+              {{ $t("btn.remove") }}
+              <q-icon class="q-ml-xs" size="xs" name="delete" />
+            </q-btn>
           </div>
         </div>
       </div>
       <!-- 取款設置 -->
-      <div class="row items-center" v-if="!siteStore.isCredit">
-        <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+      <div class="q-mt-md" v-if="!siteStore.isCredit">
+        <div class="q-mb-sm text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
         <div class="text-center">
           <q-input
             v-model.number="form.withdraw_count"

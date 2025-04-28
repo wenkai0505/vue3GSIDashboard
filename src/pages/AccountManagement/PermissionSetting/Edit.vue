@@ -13,7 +13,7 @@
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-6">
-              <q-input v-model="form.name" outlined stack-label :label="$t('table_header.name')" />
+              <q-input v-model="form.name" outlined stack-label :label="$t('table_header.role')" />
             </div>
             <div class="col-6">
               <q-input v-model="form.remark" outlined stack-label :label="$t('table_header.remark')" />

@@ -3,7 +3,7 @@
     <SubPage action-label-i18n-key="btn.add" />
   </div>
 
-  <q-card class="q-pa-md no-shadow bg-transparent">
+  <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
     <q-card-section>
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
@@ -55,3 +55,7 @@
     })
   }
 </script>
+
+<style lang="scss" scoped>
+  @import "@/css/subPage.scss";
+</style>

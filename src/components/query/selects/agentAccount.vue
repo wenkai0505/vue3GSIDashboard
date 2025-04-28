@@ -3,6 +3,7 @@
   <querySelect
     v-if="dropdownData.list.length"
     v-bind="attrs"
+    :hide-bottom-space="true"
     v-model="model"
     :name="name"
     borderless

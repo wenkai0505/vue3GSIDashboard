@@ -120,7 +120,21 @@ export const useQueryStore = defineStore("queryStore", {
       gameSiteDropdown: [] as DropdownType[],
       permissionList: {} as PermissionList,
       accountFlowType: [] as Array<{ label: string; value: number }>,
-      memberTags: [] as Response.MemberTags[]
+      memberTags: [] as Response.MemberTags[],
+      reloadIntervalDropdown: [
+        {
+          label: 'no_reload',
+          value: 0
+        },
+        {
+          label: 'x_second',
+          value: 15
+        },
+        {
+          label: 'x_second',
+          value: 30
+        }
+      ] as DropdownType[]
     }
   },
   actions: {

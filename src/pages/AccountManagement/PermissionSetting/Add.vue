@@ -15,7 +15,7 @@ perrmissiosetting
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
           <div class="col-6">
-            <div class="q-pl-sm q-pb-sm">{{ $t("table_header.name") }}</div>
+            <div class="q-pl-sm q-pb-sm">{{ $t("table_header.role") }}</div>
             <q-input v-model="form.name" outlined square :placeholder="$t('common.please_enter_content')" />
           </div>
           <div class="col-6">

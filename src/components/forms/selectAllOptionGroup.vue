@@ -22,8 +22,8 @@
         />
       </div>
     </div>
-    <div :class="{ 'q-mt-md': topStyle }">
-      <div class="row justify-start" :class="{ 'q-pt-md': topStyle }">
+    <div>
+      <div class="row justify-start">
         <q-checkbox
           v-if="!hideSelectAll"
           v-model="selectAll"

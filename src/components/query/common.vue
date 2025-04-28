@@ -7,8 +7,10 @@
             <template v-for="config in Object.keys(configs)">
               <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
                 <dynamicComponent
+                  :hide-bottom-space="true"
                   :componentName="getComponentName(config)"
                   :name="configToNameMap[config]"
+                  outlined
                   v-model="queryForm[configToNameMap[config]]"
                 />
               </div>
@@ -23,21 +25,19 @@
                   />
                 </div>
               </div>
-              <div
-                v-else-if="config === 'useDatePicker'"
-                class="datePickerWrapper"
-                :class="configs.useTimePicker ? 'col-12 col-sm-9 col-md-6 col-lg-3' : ''"
-              >
+              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3">
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
                   :use-time-picker="configs.useTimePicker"
                   :date-range-limit="configs.dateRangeLimit"
+                  :quick-selectors="configs.dateTimeQuickSelectors"
+                  :class="configs.useTimePicker ? 'time-picker' : 'date-picker'"
                 />
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
-              <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+              <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-3 q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
               </div>
               <!-- 複選日期類型(申請日期/核准日期) -->
@@ -69,9 +69,9 @@
                 />
               </div>
               <!--日期類型-(建立時間/派發時間/領取時間/逾期時間) -->
-              <div v-else-if="config === 'useReceiveDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+              <!-- <div v-else-if="config === 'useReceiveDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="ReceiveDateTypeList" color="primary" inline />
-              </div>
+              </div> -->
               <div v-else-if="config === 'useDepositMethod'" :class="initialEveryColumnClass">
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.deposit_method" />
               </div>
@@ -84,7 +84,7 @@
                   :name="configToNameMap[config]"
                   type="text"
                   class="queryInput"
-                  borderless
+                  outlined
                   clearable
                   dense
                   :label="config === 'useIp' ? 'IP' : $t('query_params.' + camelToSnake(config.substring(3)))"
@@ -96,11 +96,11 @@
               </div>
             </template>
             <!-- 重設 -->
-            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
             </div>
             <!-- 查詢 -->
-            <div class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <div class="col-6 col-sm-3 col-md-3">
               <q-btn
                 color="success"
                 class="full-width full-height"
@@ -109,6 +109,13 @@
                 :loading="spinShow"
                 >{{ $t("btn.search") }}</q-btn
               >
+            </div>
+            <!-- 匯出 -->
+            <div v-if="configs.useExport" class="col-6 col-sm-3 col-md-3">
+              <q-btn class="full-width full-height" outline color="main-color" @click="onExport">
+                {{ $t("btn.export") }}
+                <q-icon class="q-ml-xs" size="xs" name="archive" />
+              </q-btn>
             </div>
           </div>
         </q-slide-transition>
@@ -121,13 +128,7 @@
         </q-btn>
       </div>
     </div>
-    <!-- 匯出 -->
-    <div v-if="configs.useExport" class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" @click="onExport">
-        {{ $t("btn.export") }}
-        <q-icon class="q-ml-xs" size="xs" name="archive" />
-      </q-btn>
-    </div>
+
     <slot name="mainContent"></slot>
 
     <Pagination v-if="configs.usePagination" v-bind="pagination" />
@@ -140,6 +141,7 @@
 </script>
 <script lang="ts" setup>
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import DateTimeQuickSelector from "@/components/query/buttons/dateTimeQuickSelector.vue"
   import dynamicComponent from "@/components/query/dynamicComponent.vue"
   import queryInput from "@/components/query/input.vue"
   import Pagination, {
@@ -213,7 +215,8 @@
   const queryForm = reactive<Partial<IQueryParams>>({})
 
   defineExpose({
-    queryForm
+    queryForm,
+    onSubmit
   })
 
   function standoutColor(c) {
@@ -392,7 +395,6 @@
   function getComponentName(cname: string) {
     return cname.substring(3).charAt(0).toLowerCase() + cname.substring(4)
   }
-
   const selectFields = [
     "enableStatus",
     "frozenStatus",
@@ -448,7 +450,9 @@
     "selfExclusionStatus",
     "activeStatus",
     "gamingSite",
-    "gamingSiteAll"
+    "gamingSiteAll",
+    "receiveDateType",
+    "bettingStatus"
   ]
 
   // 映射配置和相應的name值
@@ -537,7 +541,8 @@
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
     useGamingSite: "gaming_site",
-    useGamingSiteAll: "gaming_site"
+    useGamingSiteAll: "gaming_site",
+    useBettingStatus: "enable"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -592,7 +597,7 @@
     })
   }
 
-  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3")
   const { visible, spinShow } = storeToRefs(store)
 
   // 初始化元件
@@ -828,5 +833,18 @@
   }
   .absolute-right {
     bottom: auto;
+  }
+
+  .datePickerWrapper {
+    display: block;
+
+    .date-picker {
+      min-width: 240px;
+    }
+
+    .time-picker {
+      width: auto;
+      min-width: 370px;
+    }
   }
 </style>

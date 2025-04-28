@@ -755,16 +755,20 @@ export default {
     "shareholder_level": "Tingkat Pemegang Saham",
     "shareholder_account": "Akun Pemegang Saham",
     "x_second": "{num} segundos",
-    "no_reload": "No recargar"
+    "no_reload": "No recargar",
+    "is_betting": "Apakah bisa bertaruh"
   },
   "table_header": {
+    "payment_gateway": "Metode Pembayaran",
+    "member": "Anggota",
+    "amount": "Jumlah",
+    "date": "Tanggal",
     "before_after_login": "Sebelum/setelah login",
     "member_account": "Akun Anggota",
     "account_flow_number": "ID",
     "account_flow_time": "Waktu",
     "account_flow_type": "Tipe",
     "account_flow_object": "Deskripsi",
-    "amount": "Jumlah",
     "account_flow_before_amount": "Saldo Sebelumnya",
     "account_flow_after_amount": "Saldo Setelahnya",
     "recommender": "Pemberi Rekomendasi",
@@ -853,7 +857,6 @@ export default {
     "email": "E-mail",
     "phone_number": "Nomor Telepon",
     "record": "Rekaman",
-    "date": "Tanggal",
     "keyword": "Kata Kunci",
     "site": "Situs",
     "browse_quantity": "Jumlah Pengunjung",
@@ -1164,7 +1167,9 @@ export default {
     "calculate_mode": "Mode Komisi",
     "role": "identitas",
     "capped_commission": "Komisi Maksimal",
-    "shareholder_level": "Tingkat Pemegang Saham"
+    "shareholder_level": "Tingkat Pemegang Saham",
+    "rebate_calculation_mode": "Mode Perhitungan Rebate",
+    "is_betting": "Apakah bisa bertaruh"
   },
   "message": {
     "success": "Sukses",
@@ -1888,7 +1893,8 @@ export default {
     "received": "Diterima",
     "unaccalimed": "Belum Diambil",
     "cancel": "Dibatalkan",
-    "overdue": "Lewat Batas Waktu"
+    "overdue": "Lewat Batas Waktu",
+    "receive_status": "Status Penerimaan"
   },
   "account_flow_type": {
     "deposit": "Deposit",

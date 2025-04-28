@@ -755,16 +755,20 @@ export default {
     "shareholder_level": "ระดับผู้ถือหุ้น",
     "shareholder_account": "บัญชีผู้ถือหุ้น",
     "x_second": "{num} giây",
-    "no_reload": "ไม่รีโหลด"
+    "no_reload": "ไม่รีโหลด",
+    "is_betting": "สามารถเดิมพันได้หรือไม่"
   },
   "table_header": {
+    "payment_gateway": "วิธีการชำระเงิน",
+    "member": "สมาชิก",
+    "amount": "จำนวนเงิน",
+    "date": "วันที่",
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
     "member_account": "บัญชีสมาชิก",
     "account_flow_number": "บัตรประจำตัวประชาชน",
     "account_flow_time": "เวลา",
     "account_flow_type": "พิมพ์",
     "account_flow_object": "คำอธิบาย",
-    "amount": "จำนวนเงิน",
     "account_flow_before_amount": "ก่อนยอดคงเหลือ",
     "account_flow_after_amount": "หลังจากยอดคงเหลือ",
     "recommender": "ผู้แนะนำ",
@@ -853,7 +857,6 @@ export default {
     "email": "อีเมล",
     "phone_number": "หมายเลขโทรศัพท์",
     "record": "บันทึก",
-    "date": "วันที่",
     "keyword": "คำสำคัญ",
     "site": "เว็บไซต์",
     "browse_quantity": "จำนวนผู้เยี่ยมชม",
@@ -1164,7 +1167,9 @@ export default {
     "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
     "role": "ตัวตน",
     "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
-    "shareholder_level": "ระดับผู้ถือหุ้น"
+    "shareholder_level": "ระดับผู้ถือหุ้น",
+    "rebate_calculation_mode": "โหมดคำนวณเงินคืน",
+    "is_betting": "สามารถเดิมพันได้หรือไม่"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1561,8 +1566,8 @@ export default {
     "rebate_ratio": "การตั้งค่าสัดส่วนการคืนเงิน กำไรของสมาชิกในแพลตฟอร์ม (ขาดทุน) * สัดส่วนการคืนเงิน%",
     "single_commission_limit": "ขีดจำกัดค่าคอมมิชชั่นการชำระครั้งเดียว",
     "add_document_tip": "ขนาดไฟล์ไม่เกิน 100MB",
-    "image_dimensions": "ขนาด: {กว้าง}*{สูง} {หน่วย}",
-    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {หน่วย}",
+    "image_dimensions": "ขนาด: {width}*{height} {unit}",
+    "image_recommended_size": "ขนาดที่แนะนำ{width}*{height} {unit}",
     "recommended_square": "ขอแนะนำให้ใช้อัตราส่วนสี่เหลี่ยมจัตุรัสสำหรับรูปภาพทางเข้า",
     "image_file_size": "ขนาดไฟล์ต่ำกว่า {limit}",
     "px": "พิกเซล",
@@ -1888,7 +1893,8 @@ export default {
     "received": "ได้รับ",
     "unaccalimed": "ไม่คุ้นเคย",
     "cancel": "ยกเลิก",
-    "overdue": "เกินกำหนด"
+    "overdue": "เกินกำหนด",
+    "receive_status": "สถานะการรับ"
   },
   "account_flow_type": {
     "deposit": "เงินฝาก",

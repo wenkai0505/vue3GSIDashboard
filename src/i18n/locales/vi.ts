@@ -755,16 +755,20 @@ export default {
     "shareholder_level": "Cấp bậc cổ đông",
     "shareholder_account": "Tài khoản cổ đông",
     "x_second": "{num} 초",
-    "no_reload": "Không tải lại"
+    "no_reload": "Không tải lại",
+    "is_betting": "Có thể đặt cược không"
   },
   "table_header": {
+    "payment_gateway": "Phương thức thanh toán",
+    "member": "Thành viên",
+    "amount": "Số tiền",
+    "date": "Ngày",
     "before_after_login": "Trước/sau khi đăng nhập",
     "member_account": "Tài khoản thành viên",
     "account_flow_number": "NHẬN DẠNG",
     "account_flow_time": "Thời gian",
     "account_flow_type": "Kiểu",
     "account_flow_object": "Sự miêu tả",
-    "amount": "Số tiền",
     "account_flow_before_amount": "Trước số dư",
     "account_flow_after_amount": "Sau khi cân bằng",
     "recommender": "người giới thiệu",
@@ -853,7 +857,6 @@ export default {
     "email": "E-mail",
     "phone_number": "Số điện thoại",
     "record": "Ghi",
-    "date": "Ngày",
     "keyword": "Từ khóa",
     "site": "Địa điểm",
     "browse_quantity": "Số lượng khách truy cập",
@@ -1164,7 +1167,9 @@ export default {
     "calculate_mode": "Chế độ hoa hồng",
     "role": "danh tính",
     "capped_commission": "Hoa hồng tối đa",
-    "shareholder_level": "Cấp bậc cổ đông"
+    "shareholder_level": "Cấp bậc cổ đông",
+    "rebate_calculation_mode": "Chế độ tính hoàn trả",
+    "is_betting": "Có thể đặt cược không"
   },
   "message": {
     "success": "Thành công",
@@ -1888,7 +1893,8 @@ export default {
     "received": "Đã nhận",
     "unaccalimed": "Không được đánh giá",
     "cancel": "Hủy bỏ",
-    "overdue": "Quá hạn"
+    "overdue": "Quá hạn",
+    "receive_status": "Trạng thái nhận"
   },
   "account_flow_type": {
     "deposit": "Tiền gửi",

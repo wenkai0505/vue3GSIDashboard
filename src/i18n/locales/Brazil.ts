@@ -34,7 +34,7 @@ export default {
     "review_date": "Data da Revisão",
     "auto_deposit": "Depósito automático",
     "auto_withdraw": "Retirada automática",
-    "created_on": "Promoções",
+    "promotion": "Promoções",
     "rebate": "desconto",
     "abnormal_deduct": "Dedução anormal da quota",
     "abnormal_compensation": "Recarga anormal da quota",
