@@ -3,6 +3,12 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start m-12-t" v-if="permission.export">
+          <q-btn outline color="main-color" @click="onExport" class="q-mr-md">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -15,8 +21,8 @@
           <template #body="props">
             <q-tr>
               <!-- 会员账号 -->
-              <q-td key="member_name" :props="props">
-                {{ props.row.member_name }}
+              <q-td key="member_account" :props="props">
+                {{ props.row.member_account }}
               </q-td>
 
               <!-- 币别 -->
@@ -29,13 +35,14 @@
                 {{ moneyFormat(props.row.valid_bet) }}
               </q-td>
 
-              <!-- 佣金金額 -->
-              <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount) }}
+              <!-- 盈虧 -->
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit) }}
               </q-td>
-              <!--返佣層級 -->
-              <q-td key="tier" :props="props">
-                {{ props.row.tier }}
+
+              <!-- 佣金 -->
+              <q-td key="commission" :props="props">
+                {{ moneyFormat(props.row.commission) }}
               </q-td>
             </q-tr>
           </template>
@@ -53,14 +60,15 @@
 <script lang="ts" setup>
   import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar, Notify } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useExport } from "@/hook/useExport"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getReferralCommssionNestedDetail } from "@/api/commissionManagement"
-  import type { GetCommissionDetailDetail } from "@/api/request.type"
+  import { getShareholdersNestedDetail, shareholdersNestedDetailExport } from "@/api/shareholdersSetting"
+  import type { GetShareholderNested } from "@/api/request.type"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
 
@@ -76,23 +84,24 @@
     usePagination: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getReferralCommssionNestedDetail)
+  let { search, tableData, totalSize } = useSearch(getShareholdersNestedDetail)
   const { genTimeFormat, moneyFormat } = useCommon()
 
-  let catchQueryForm: GetCommissionDetailDetail
+  let catchQueryForm: GetShareholderNested
 
-  async function onSubmit(queryForm: GetCommissionDetailDetail) {
+  async function onSubmit(queryForm: GetShareholderNested) {
     queryForm.event_id = Number(route.params.event_id as string)
     queryForm.entry_id = Number(route.params.entry_id as string)
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const columns: CustomQTableProps["columns"] = [
       {
-        name: "member_name",
+        name: "member_account",
         label: t("query_params.member_account"),
-        field: "member_name",
+        field: "member_account",
         sortable: false,
         align: "center"
       },
@@ -110,24 +119,17 @@
         sortable: false,
         align: "center"
       },
-      /*{
-        name: "rebate_rate",
-        label: t("table_header.ratio"),
-        field: "rebate_rate",
-        sortable: false,
-        align: "center"
-      },*/
       {
-        name: "amount",
-        label: t("table_header.commission_amount"),
-        field: "amount",
+        name: "profit",
+        label: t("table_header.winlose_amount"),
+        field: "profit",
         sortable: false,
         align: "center"
       },
       {
-        name: "tier",
-        label: t("table_header.rebate_levels"),
-        field: "tier",
+        name: "commission",
+        label: t("table_header.commission_amount"),
+        field: "commission",
         sortable: false,
         align: "center"
       }
@@ -150,18 +152,26 @@
       }
     })
   }
+
+  // 匯出
+  const { getExportPath } = useExport()
+  const onExport = async () => {
+    const response: any = await shareholdersNestedDetailExport(catchQueryForm)
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    }
+  }
 </script>
 
 <style scoped>
-  .drag-container {
-    opacity: 1 !important;
-
-    .drag-icon {
-      font-size: 30px;
-      cursor: pointer !important;
-    }
-  }
-
   ::v-deep([disabled]) * {
     cursor: default !important;
   }

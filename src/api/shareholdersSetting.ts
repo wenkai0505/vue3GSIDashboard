@@ -49,8 +49,7 @@ export const getShareholdersDetailList = async (params: Request.GetShareholdersD
   })
 }
 // 股東盤明細
-export const getShareholdersDetail = async (params: Request.GetCommissionDetailDetail) => {
-  const { genTimeFormat } = useCommon()
+export const getShareholdersDetail = async (params: Request.GetShareholdersDetails) => {
   const payload = {
     /* currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
@@ -63,8 +62,21 @@ export const getShareholdersDetail = async (params: Request.GetCommissionDetailD
   })
 }
 
+//匯出
+export const shareholdersDetailExport = async (params: Request.GetShareholdersDetails) => {
+  const response = await get<any>(
+    `/shareholders/events/${params.id}/entries/export`,
+    {},
+    {
+      name: "shareholdersNestedDetailExport",
+      responseType: "blob"
+    }
+  )
+  return response
+}
+
 // 全部派發
-export const postShareholdersDetailDistAll = async (params: Request.postCommssionDistributeAll) => {
+export const postShareholdersDetailDistAll = async (params: Request.GetShareholdersDetails) => {
   return post(
     `/shareholders/events/${params.id}/dispatch/batch`,
     {},
@@ -74,7 +86,7 @@ export const postShareholdersDetailDistAll = async (params: Request.postCommssio
   )
 }
 // 全部取消
-export const postShareholdersDetailCancelAll = async (params: Request.postCommssionDistributeAll) => {
+export const postShareholdersDetailCancelAll = async (params: Request.ShareholdersCancell) => {
   return post(
     `/shareholders/events/${params.id}/cancel`,
     {},
@@ -84,7 +96,7 @@ export const postShareholdersDetailCancelAll = async (params: Request.postCommss
   )
 }
 // 派發
-export const postShareholdersDetailMandatoryDist = async (params: Request.postCommssionMandatoryDistribution) => {
+export const postShareholdersDetailMandatoryDist = async (params: Request.ShareholdersDistribution) => {
   return post(
     `/shareholders/events/${params.event_id}/entries/${params.entry_id}/payout`,
     {},
@@ -95,18 +107,18 @@ export const postShareholdersDetailMandatoryDist = async (params: Request.postCo
 }
 
 // 取消
-export const shareholdersDetailCancel = async (params: Request.postCommssionMandatoryDistribution) => {
+export const shareholdersDetailCancel = async (params: Request.ShareholdersDistribution) => {
   return post(
-    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/cancel`,
+    `/shareholders/events/${params.event_id}/entries/${params.entry_id}/cancel`,
     {},
     {
-      name: "referralCommssionDetailCancel"
+      name: "shareholdersDetailCancel"
     }
   )
 }
 
 //下級明細
-export const getShareholdersNestedDetail = async (params: Request.GetCommissionDetailDetail) => {
+export const getShareholdersNestedDetail = async (params: Request.GetShareholderNested) => {
   const payload = {
     offset: params.offset,
     size: params.size
@@ -119,13 +131,15 @@ export const getShareholdersNestedDetail = async (params: Request.GetCommissionD
     }
   )
 }
-
-export const getTagList = async () => {
-  const payload = {
-    offset: 0,
-    size: 50
-  }
-  return get<Response.MemberTagItem>("/label/list", payload, {
-    name: "getAdminAccount"
-  })
+//匯出
+export const shareholdersNestedDetailExport = async (params: Request.GetShareholderNested) => {
+  const response = await get<any>(
+    `/shareholders/events/${params.event_id}/entries/${params.entry_id}/statement/export`,
+    {},
+    {
+      name: "shareholdersNestedDetailExport",
+      responseType: "blob"
+    }
+  )
+  return response
 }

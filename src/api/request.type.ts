@@ -1804,7 +1804,7 @@ export type GetShareholdersDetailList = BaseRequest & {
 }
 
 export type GetShareholdersDetails = BaseRequest & {
-  id?: number
+  id?: number | string
   group_name?: string
   currency?: string
   event_id?: number
@@ -1812,15 +1812,21 @@ export type GetShareholdersDetails = BaseRequest & {
   start: number
   end: number
 }
-export type postShareholdersCancellAll = BaseRequest & {
+export type ShareholdersCancell = BaseRequest & {
   id?: string
   currency_id?: string
   dispatch_type?: string
 }
 
-export type postShareholdersSingleDistribution = BaseRequest & {
+export type ShareholdersDistribution = BaseRequest & {
   id?: number
   event_id?: number | string
-  entry_id?: number
+  entry_id?: number | string
   force?: boolean
+}
+export type GetShareholderNested = BaseRequest & {
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
 }

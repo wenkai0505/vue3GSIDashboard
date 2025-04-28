@@ -3,8 +3,12 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start m-12-t" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onDistribution()">
+        <div class="row q-mb-md justify-start m-12-t">
+          <q-btn outline color="main-color" @click="onExport" class="q-mr-md" v-if="permission.export">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
+          <q-btn outline color="main-color" @click="onDistribution()" v-if="permission.edit">
             {{ $t("btn.cancel_all2") }}
           </q-btn>
         </div>
@@ -91,7 +95,7 @@
                   {{ $t("btn.cancel") }}
                 </q-btn>
                 <q-btn style="background-color: #2196f3; color: white" class="q-mr-md" @click="onAction(props.row)">
-                  {{ $t("btn.sub_details") }}
+                  {{ $t("common.detail") }}
                 </q-btn>
               </q-td>
             </q-tr>
@@ -117,25 +121,23 @@
 <script lang="ts" setup>
   import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar, Notify } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useExport } from "@/hook/useExport"
+
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import {
     getShareholdersDetail,
     postShareholdersDetailCancelAll,
     postShareholdersDetailMandatoryDist,
     shareholdersDetailCancel,
-    getTagList
+    shareholdersDetailExport
   } from "@/api/shareholdersSetting"
 
-  import type {
-    postShareholdersCancellAll,
-    postShareholdersSingleDistribution,
-    GetShareholdersDetails
-  } from "@/api/request.type"
+  import type { ShareholdersCancell, ShareholdersDistribution, GetShareholdersDetails } from "@/api/request.type"
   import type { GetCommissionDetailList } from "@/api/response.type"
   import { SHAREHOLDERS_REWARD_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
@@ -167,7 +169,7 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
-  const dropdownData = reactive<{
+  /*const dropdownData = reactive<{
     tag: {
       label: string
       value: number
@@ -191,7 +193,7 @@
       }
       dropdownData.tag.push(newItem)
     })
-  }
+  }*/
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const columns: CustomQTableProps["columns"] = [
       {
@@ -287,7 +289,7 @@
 
   async function handlebatch() {
     // const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
-    const payload: postShareholdersCancellAll = {
+    const payload: ShareholdersCancell = {
       id: route.params.id as string
     }
     try {
@@ -323,7 +325,7 @@
 
   //一般派發
   async function onDistributionSingle(row?: GetShareholdersDetails) {
-    const payload: postShareholdersSingleDistribution = {
+    const payload: ShareholdersDistribution = {
       event_id: route.params.id as string,
       entry_id: row?.id,
       force: false
@@ -372,7 +374,7 @@
 
   //強制
   async function onMandatoryDistribution() {
-    const payload: postShareholdersSingleDistribution = {
+    const payload: ShareholdersDistribution = {
       event_id: disEventId.value,
       entry_id: disId.value,
       force: true
@@ -411,7 +413,7 @@
 
   //取消
   async function onCancel(row?: GetShareholdersDetails) {
-    const payload: postShareholdersSingleDistribution = {
+    const payload: ShareholdersDistribution = {
       event_id: route.params.id as string,
       entry_id: row?.id
     }
@@ -484,14 +486,15 @@
   const disId = ref(-1)
   const disEventId = ref(-1)
   function onDistribution(row?: GetShareholdersDetails) {
-    if (row) {
+    /* if (row) {
       //有阻擋標籤
       disId.value = row.id!
       disEventId.value = row.event_id!
     } else {
       //左上角全部派發
       disId.value = -1
-    }
+    }*/
+    disId.value = -1
     openbatchDialog()
   }
 
@@ -510,22 +513,29 @@
       }
     })
   }
+
+  // 匯出
+  const { getExportPath } = useExport()
+  const onExport = async () => {
+    const response: any = await shareholdersDetailExport(catchQueryForm)
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    }
+  }
 </script>
 
 <style scoped>
-  .drag-container {
-    opacity: 1 !important;
-
-    .drag-icon {
-      font-size: 30px;
-      cursor: pointer !important;
-    }
-  }
-
   ::v-deep([disabled]) * {
     cursor: default !important;
   }
-
   ::v-deep(.custom-hide) {
     display: none;
   }

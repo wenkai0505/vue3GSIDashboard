@@ -318,7 +318,9 @@ export function useCommon() {
     return isValid(parsedDate) && dateString === format(parsedDate, "yyyy-MM-dd")
   }
 
-  function formatDate(dateStr: string, isEnd: boolean) {
+  function formatDate(dateStr: string, isEnd: boolean, useTimezoneOffset: boolean = true) {
+    const timezoneStore = useTimeZoneStore()
+
     const date = new Date(dateStr)
 
     if (isEnd) {
@@ -327,8 +329,13 @@ export function useCommon() {
       date.setHours(0, 0, 0)
     }
 
-    // 設定時區 +08:00
-    const offset = 8 * 60
+    // 設定時區
+    let offset = 0 * 60
+    if (useTimezoneOffset) {
+      if (timezoneStore.isClientTimezone) {
+        offset = 8 * 60
+      }
+    }
     const tzOffset =
       (offset >= 0 ? "+" : "-") +
       String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0") +
