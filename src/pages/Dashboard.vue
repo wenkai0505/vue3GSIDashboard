@@ -471,7 +471,7 @@
           date: item.date,
           betting: roundDown(Number(item.bet_amount), 2),
           winloss: roundDown(Number(item.profit), 2),
-          trend: roundDown(Number(item.profit_rate), 2)
+          trend: roundDown(Number(item.profit_growth_rate), 2)
         }))
 
         resetChartOptions()
