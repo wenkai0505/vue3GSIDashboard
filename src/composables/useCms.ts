@@ -463,17 +463,30 @@ export function useCms() {
       if (!cmsForm.value.setting.lang[lang]) {
         cmsForm.value.setting.lang[lang] = ""
       }
+
       cmsForm.value.entrance.forEach((entrance) => {
         if (!entrance.lang[lang]) {
           entrance.lang[lang] = ""
         }
       })
+
       if (!pageLangList.includes(lang)) {
         cmsForm.value.page.push({
           lang,
           title: "",
           content: ""
         })
+      }
+    })
+    //過濾語系
+    const langKeys = ["lang", "img_lang", "icon_lang", "contact_lang", "contact_img_lang"] as const
+    const validLangs = Object.keys(titleLangObj.value)
+    langKeys.forEach((key) => {
+      const original = cmsForm.value.setting[key] as Record<string, any>
+      if (original && typeof original === "object") {
+        cmsForm.value.setting[key] = Object.fromEntries(
+          Object.entries(original).filter(([lang]) => validLangs.includes(lang))
+        ) as typeof original
       }
     })
   }
