@@ -78,7 +78,10 @@ export enum Enums {
   REFERRAL_REBATE = 26,
 
   /** 會員層級 */
-  MEMBER_LEVEL = 27
+  MEMBER_LEVEL = 27,
+
+  /** 內部彈窗 */
+  INTERNAL_POP = 28
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -108,5 +111,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.MEMBER_STRATEGY]: "permission_menu.affiliate_management",
   [Enums.STRATEGY_DETAIL]: "menu.agentDetails",
   [Enums.REFERRAL_REBATE]: "menu.referral_commission_management",
-  [Enums.MEMBER_LEVEL]: "menu.member_level"
+  [Enums.MEMBER_LEVEL]: "menu.member_level",
+  [Enums.INTERNAL_POP]: "menu.internal_popup"
 }

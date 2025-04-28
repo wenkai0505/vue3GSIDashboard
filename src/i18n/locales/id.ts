@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "Perwakilan Pemegang Saham",
     "commission_rate_setting": "Pengaturan Persentase Komisi",
     "account _settings": "Pengaturan Akun",
-    "commission_details": "Rincian Komisi"
+    "commission_details": "Rincian Komisi",
+    "internal_popup": "Popup Internal"
   },
   "btn": {
     "query": "parameter",
@@ -761,14 +762,13 @@ export default {
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
     "member": "Anggota",
-    "amount": "Jumlah",
-    "date": "Tanggal",
     "before_after_login": "Sebelum/setelah login",
     "member_account": "Akun Anggota",
     "account_flow_number": "ID",
     "account_flow_time": "Waktu",
     "account_flow_type": "Tipe",
     "account_flow_object": "Deskripsi",
+    "amount": "Jumlah",
     "account_flow_before_amount": "Saldo Sebelumnya",
     "account_flow_after_amount": "Saldo Setelahnya",
     "recommender": "Pemberi Rekomendasi",
@@ -857,6 +857,7 @@ export default {
     "email": "E-mail",
     "phone_number": "Nomor Telepon",
     "record": "Rekaman",
+    "date": "Tanggal",
     "keyword": "Kata Kunci",
     "site": "Situs",
     "browse_quantity": "Jumlah Pengunjung",

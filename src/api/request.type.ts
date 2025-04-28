@@ -23,6 +23,7 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   CMS_VIEW_SHOW,
+  CMS_INTERNALPAGE,
   WITHDRAWAL_PASSWORD,
   OPEN_LOBBY_MODE,
   KYC_TYPE,
@@ -1634,6 +1635,7 @@ export type CmsSettingItem = {
   pop_up_img: string[]
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
+  pop_up_content: string
 }
 
 export type CmsEntranceItem = {
@@ -1644,7 +1646,7 @@ export type CmsEntranceItem = {
     game_code?: string
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
-    link_id?: CMS_ENTRANCE_TYPE.Enums
+    link_id?: CMS_INTERNALPAGE.Enums
     did?: string
   }
   lang: CmsLangTitle

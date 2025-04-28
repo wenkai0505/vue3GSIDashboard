@@ -473,7 +473,8 @@ export default {
     "websiteInformation": "Información del sitio web",
     "getMoney": "Obtener dinero de regalo",
     "kyc": "KYC",
-    "news": "NOTICIAS"
+    "news": "NOTICIAS",
+    "internal_popup": "Ventana emergente interna"
   },
   "btn": {
     "query": "parámetros",

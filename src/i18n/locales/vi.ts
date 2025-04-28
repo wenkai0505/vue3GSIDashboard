@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "Đại lý cổ đông",
     "commission_rate_setting": "Cài đặt tỷ lệ hoa hồng",
     "account _settings": "Cài đặt tài khoản",
-    "commission_details": "Chi tiết hoa hồng"
+    "commission_details": "Chi tiết hoa hồng",
+    "internal_popup": "Cửa sổ bật lên nội bộ"
   },
   "btn": {
     "query": "thông số",
@@ -761,14 +762,13 @@ export default {
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
     "member": "Thành viên",
-    "amount": "Số tiền",
-    "date": "Ngày",
     "before_after_login": "Trước/sau khi đăng nhập",
     "member_account": "Tài khoản thành viên",
     "account_flow_number": "NHẬN DẠNG",
     "account_flow_time": "Thời gian",
     "account_flow_type": "Kiểu",
     "account_flow_object": "Sự miêu tả",
+    "amount": "Số tiền",
     "account_flow_before_amount": "Trước số dư",
     "account_flow_after_amount": "Sau khi cân bằng",
     "recommender": "người giới thiệu",
@@ -857,6 +857,7 @@ export default {
     "email": "E-mail",
     "phone_number": "Số điện thoại",
     "record": "Ghi",
+    "date": "Ngày",
     "keyword": "Từ khóa",
     "site": "Địa điểm",
     "browse_quantity": "Số lượng khách truy cập",
