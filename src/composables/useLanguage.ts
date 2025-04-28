@@ -13,15 +13,15 @@ import { LANGUAGE_TYPE } from "src/utils/constants"
   菲律宾: fil
   印尼：id
   印度：hi
-  西班牙：es
-  巴西：pt-br
+  西班牙：sp
+  巴西：br
  */
 
 export function useLanguage() {
   const { locale, availableLocales } = useI18n()
+  console.log(availableLocales)
   const langStore = useLanguageStore()
   const siteStore = useSiteStore()
-
   const availableLanguages = computed(() =>
     availableLocales.filter((item) => siteStore.boLangLabels.includes(item as LANGUAGE_TYPE.Enums))
   )

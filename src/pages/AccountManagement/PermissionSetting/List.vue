@@ -27,9 +27,13 @@
                 {{ props.row.name }}
               </q-td>
 
+              <!--備註-->
+              <q-td class="remark" key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
               <!--權限內容-->
               <q-td key="perm_count" :props="props">
-                <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
+                <q-btn class="q-mr-xs btn-purple count-btn" outline @click="openPermissionDialog(props.row)">{{
                   props.row.perm_count
                 }}</q-btn>
               </q-td>
@@ -56,10 +60,6 @@
                 <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
                   {{ $t("btn.copy") }}
                 </q-btn>
-              </q-td>
-              <!--備註-->
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
               </q-td>
             </q-tr>
           </template>
@@ -185,8 +185,15 @@
       },
       {
         name: "name",
-        label: t("table_header.name"),
+        label: t("table_header.role"),
         field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
         sortable: false,
         align: "center"
       },
@@ -208,13 +215,6 @@
         name: "actions",
         label: t("table_header.function"),
         field: "actions",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "remark",
-        label: t("table_header.remark"),
-        field: "remark",
         sortable: false,
         align: "center"
       }
@@ -467,5 +467,13 @@
     align-items: start;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+
+  .remark {
+    min-width: 300px;
+  }
+
+  .count-btn {
+    width: 55px;
   }
 </style>

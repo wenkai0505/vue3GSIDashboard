@@ -2085,3 +2085,4 @@ export default {
     "custom2": "A funcionalidade de promoção personalizada apenas exibe o texto relevante na página de promoções do lado do membro.\nOs membros devem entrar em contato com o atendimento ao cliente ou consultar o afiliado para solicitar ou se informar sobre essas promoções.\nO sistema não possui funcionalidade de liquidação ou distribuição automática para este tipo de promoção."
   }
 };
+

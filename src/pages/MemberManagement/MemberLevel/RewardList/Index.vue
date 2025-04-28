@@ -1,8 +1,8 @@
 <template>
-  <div class="q-pa-md" v-if="!isDetail">
+  <div class="q-px-md" v-if="!isDetail">
     <component :is="listComp" @change-id="changeId" />
   </div>
-  <div class="q-pa-md" v-else>
+  <div class="q-px-md" v-else>
     <component :is="detailsComp" @change-id="changeId" :id="selector.id" />
   </div>
 </template>

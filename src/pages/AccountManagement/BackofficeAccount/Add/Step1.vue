@@ -1,5 +1,5 @@
 <template>
-  <q-card class="no-shadow bg-transparent">
+  <q-card class="no-shadow bg-transparent add_card">
     <q-card-section align="center" class="add-account">
       <div class="row q-col-gutter-md">
         <div class="col-6">

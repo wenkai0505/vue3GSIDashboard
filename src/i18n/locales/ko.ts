@@ -755,16 +755,20 @@ export default {
     "shareholder_level": "",
     "shareholder_account": "",
     "x_second": "{num} segundos",
-    "no_reload": "Tidak memuat ulang"
+    "no_reload": "Tidak memuat ulang",
+    "is_betting": ""
   },
   "table_header": {
+    "payment_gateway": "",
+    "member": "",
+    "amount": "",
+    "date": "",
     "before_after_login": "",
     "member_account": "",
     "account_flow_number": "",
     "account_flow_time": "",
     "account_flow_type": "",
     "account_flow_object": "",
-    "amount": "",
     "account_flow_before_amount": "",
     "account_flow_after_amount": "",
     "recommender": "",
@@ -853,7 +857,6 @@ export default {
     "email": "",
     "phone_number": "",
     "record": "",
-    "date": "",
     "keyword": "",
     "site": "",
     "browse_quantity": "",
@@ -1164,7 +1167,9 @@ export default {
     "calculate_mode": "",
     "role": "",
     "capped_commission": "",
-    "shareholder_level": ""
+    "shareholder_level": "",
+    "rebate_calculation_mode": "",
+    "is_betting": ""
   },
   "message": {
     "success": "",
@@ -1888,7 +1893,8 @@ export default {
     "received": "",
     "unaccalimed": "",
     "cancel": "",
-    "overdue": ""
+    "overdue": "",
+    "receive_status": "수신 상태"
   },
   "account_flow_type": {
     "deposit": "",

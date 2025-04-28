@@ -786,9 +786,9 @@
   }
 
   /*輸入框相關*/
-  ::v-deep(.q-field--outlined .q-field__control) {
-    border-radius: 7px;
-  }
+  // ::v-deep(.q-field--outlined .q-field__control) {
+  //   border-radius: 7px;
+  // }
 
   ::v-deep(.q-field--outlined .q-field__control:before) {
     border: 1px solid rgba(0, 0, 0, 0.24) !important;
@@ -834,7 +834,7 @@
     }
     ::v-deep(.q-field--standout .q-field__control) {
       background: rgba(194, 194, 202, 0.4);
-      border-radius: 6px;
+      // border-radius: 6px;
       height: 36px;
       text-align: end;
     }

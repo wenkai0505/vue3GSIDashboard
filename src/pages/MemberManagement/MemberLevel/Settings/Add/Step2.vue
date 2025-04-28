@@ -15,10 +15,13 @@
               <tr>
                 <th rowspan="2">{{ $t("table_header.currency") }}</th>
                 <th colspan="2">{{ $t("table_header.level_up_condition") }}</th>
+                <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
               </tr>
               <tr>
                 <th>{{ $t("table_header.validate_bet") }}</th>
                 <th>{{ $t("table_header.deposit_amount") }}</th>
+                <th>{{ $t("table_header.level_up_reward") }}</th>
+                <th>{{ $t("table_header.birthday_reward") }}</th>
               </tr>
             </thead>
 
@@ -56,30 +59,6 @@
                     :placeholder="$t('common.please_enter_content')"
                   />
                 </td>
-              </tr>
-            </tbody>
-          </q-markup-table>
-        </div>
-        <div class="col-12 q-mb-md">
-          <div class="text-bold q-mb-md text-left">{{ $t("table_header.gift_money_settings") }}</div>
-          <q-markup-table square separator="none">
-            <thead class="bg-success">
-              <tr>
-                <th rowspan="2">{{ $t("table_header.currency") }}</th>
-                <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
-              </tr>
-              <tr>
-                <th>{{ $t("table_header.level_up_reward") }}</th>
-                <th>{{ $t("table_header.birthday_reward") }}</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr v-for="(item, index) in queryStore.currencyList" :key="index">
-                <!-- 幣別 -->
-                <td>
-                  {{ $t(item.label) }}
-                </td>
 
                 <!-- 晉級禮金 -->
                 <q-td key="level_up_reward">
@@ -112,6 +91,58 @@
             </tbody>
           </q-markup-table>
         </div>
+        <!-- <div class="col-12 q-mb-md">
+          <div class="text-bold q-mb-md text-left">{{ $t("table_header.gift_money_settings") }}</div>
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
+              </tr>
+              <tr>
+                <th>{{ $t("table_header.level_up_reward") }}</th>
+                <th>{{ $t("table_header.birthday_reward") }}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr v-for="(item, index) in queryStore.currencyList" :key="index">
+                幣別
+                <td>
+                  {{ $t(item.label) }}
+                </td>
+
+                晉級禮金
+                <q-td key="level_up_reward">
+                  <q-number
+                    v-model="form.promotion_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
+                    :options="optionsLimit"
+                    outlined
+                    dense
+                    hide-bottom-space
+                    outline
+                    borderless
+                    :placeholder="$t('common.no_statistics')"
+                  />
+                </q-td>
+
+                生日禮金
+                <q-td key="birthday_reward">
+                  <q-number
+                    v-model="form.birthday_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
+                    :options="optionsLimit"
+                    outlined
+                    dense
+                    hide-bottom-space
+                    outline
+                    borderless
+                    :placeholder="$t('common.no_statistics')"
+                  />
+                </q-td>
+              </tr>
+            </tbody>
+          </q-markup-table>
+        </div> -->
       </div>
       <!--信用版-->
       <div class="row q-col-gutter-md" v-else>

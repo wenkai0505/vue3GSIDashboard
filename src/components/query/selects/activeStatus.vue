@@ -2,6 +2,7 @@
   <!-- 状态冻结/非冻结 -->
   <querySelect
     v-if="dropdownData.list.length"
+    :hide-bottom-space="true"
     v-bind="attrs"
     v-model="model"
     :name="name"
