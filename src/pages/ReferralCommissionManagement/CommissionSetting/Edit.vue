@@ -54,19 +54,14 @@
                   <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
                 </div>
               </div>
-          </div>
+            </div>
           </div>
 
           <div class="text-bold row items-baseline q-pl-md q-mt-lg">
             <!-- 結算週期 -->
             <div class="q-mr-md text-bold">{{ $t("table_header.settle_cycle") }}</div>
             <div class="row items-center no-wrap">
-              <q-option-group
-                v-model="formData.period_type"
-                color="primary"
-                :options="settlementCycleList"
-                inline
-              >
+              <q-option-group v-model="formData.period_type" color="primary" :options="settlementCycleList" inline>
                 <!-- 日結算 -->
                 <template v-slot:label-0="opt">
                   <div class="row items-center">
@@ -199,6 +194,20 @@
               </div>
             </div>-->
           </div>
+          <div class="text-bold row items-baseline q-mt-md q-pl-md">
+            <div class="col-3 col-sm-1">{{ $t("table_header.calculate_mode") }}</div>
+            <div class="col-5">
+              <q-option-group
+                v-model="formData.calculate_type"
+                color="primary"
+                :options="[
+                  { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
+                  { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
+                ]"
+                inline
+              />
+            </div>
+          </div>
         </q-card-section>
         <q-card-section class="q-pa-none">
           <!--<MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />-->
@@ -213,7 +222,7 @@
         <q-card-section>
           <!-- 派發门槛（有效投注） -->
           <q-card-section class="q-pb-xs">
-            <div class="text-h6 text-bold title">{{ $t("edit_form.distribution_threshold") }}</div>
+            <div class="text-h6 text-bold title">{{ distributionThresholdText }}</div>
           </q-card-section>
           <q-table
             v-if="formatTableData.distributionThresholdList"
@@ -415,7 +424,7 @@
   import { getReferralCommssionSetting, updateReferralCommssionSetting } from "@/api/commissionManagement"
 
   import { getProductGameType } from "@/api/product"
-  import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, GAME_TYPE, CALCULATE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
   import BlockTags from "./component/BlockTags.vue"
@@ -461,7 +470,8 @@
       dispatch_amount_limit: [],
       label_ids: [],
       rebate_rate_config: [],
-      level: 1
+      level: 1,
+      calculate_type: 1
     }
   ])
 
@@ -523,6 +533,11 @@
       }
     })
   })
+
+  const distributionThresholdText = computed(() =>
+    formData.calculate_type === 1 ? t("edit_form.distribution_threshold") : t("edit_form.distribution_threshold_win")
+  )
+
   const language = ref({
     list: languageList,
     current: languageList?.value[0] ? languageList?.value[0].value : 0
@@ -663,6 +678,7 @@
           formData.label_ids = tableData.value.label_ids.map((e: any) => e)
 
           formData.enabled = tableData.value.enabled
+          formData.calculate_type = tableData.value?.calculate_type ?? 1
 
           // 派發门槛（有效投注）
           formData.dispatch_threshold = tableData.value.dispatch_threshold || []

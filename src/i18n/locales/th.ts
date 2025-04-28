@@ -1165,12 +1165,18 @@ export default {
     "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
     "gaming_site": "พื้นเกม",
     "login_status": "สถานะการเข้าสู่ระบบ",
-    "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
+    "calculate_mode": "โหมดการคำนวณเงินคืน",
     "role": "ตัวตน",
     "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
     "shareholder_level": "ระดับผู้ถือหุ้น",
     "rebate_calculation_mode": "โหมดคำนวณเงินคืน",
-    "is_betting": "สามารถเดิมพันได้หรือไม่"
+    "is_betting": "สามารถเดิมพันได้หรือไม่",
+    "total_betting": "เดิมพันทั้งหมด",
+    "total_win_loss": "ยอดได้เสียรวม",
+    "subordinate_valid_bet": "ยอดเดิมพันที่ใช้ได้ของสายงาน",
+    "shareholder_commission": "ค่าคอมมิชชันผู้ถือหุ้น",
+    "active_commission": "ค่าคอมมิชชันผู้ใช้งาน",
+    "settlement_commission": "ค่าคอมมิชชันการสรุปยอด"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1216,7 +1222,9 @@ export default {
     "done": "กระจาย",
     "pending": "รอดำเนินการ",
     "pendings": "รอดำเนินการ",
-    "inactive": "ยังไม่ได้เปิดใช้งาน"
+    "inactive": "ยังไม่ได้เปิดใช้งาน",
+    "cancelled": "ยกเลิก",
+    "blocked": "ถูกบล็อค"
   },
   "commission_group": {
     "default": "ค่าคอมมิชชั่นเริ่มต้น",

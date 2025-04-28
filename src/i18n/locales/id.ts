@@ -360,7 +360,7 @@ export default {
       "limitMinLength": "Panjang batas tidak boleh kurang dari {num}",
       "Bit": "Bit",
       "restrictedRule": "Terbatas hanya pada bahasa Inggris dan angka",
-      "symbol": "Simbol",
+      "symbol": "Símbolo",
       "usernameValidation": "Hanya memperbolehkan alfanumerik dan \"-\"",
       "passwordValidation": "Harus mencakup huruf besar, huruf kecil, dan angka",
       "cantStartWithZero": "Tidak boleh diawali dengan 0",
@@ -1165,12 +1165,18 @@ export default {
     "device_browser": "Informasi Perangkat/Browser",
     "gaming_site": "Situs Permainan",
     "login_status": "Status Login",
-    "calculate_mode": "Mode Komisi",
+    "calculate_mode": "Mode Perhitungan Rebate",
     "role": "identitas",
     "capped_commission": "Komisi Maksimal",
     "shareholder_level": "Tingkat Pemegang Saham",
     "rebate_calculation_mode": "Mode Perhitungan Rebate",
-    "is_betting": "Apakah bisa bertaruh"
+    "is_betting": "Apakah bisa bertaruh",
+    "total_betting": "Total Taruhan",
+    "total_win_loss": "Total Menang/Kalah",
+    "subordinate_valid_bet": "Taruhan Valid Bawahan",
+    "shareholder_commission": "Komisi Pemegang Saham",
+    "active_commission": "Komisi Aktif",
+    "settlement_commission": "Komisi Penyelesaian"
   },
   "message": {
     "success": "Sukses",
@@ -1216,7 +1222,9 @@ export default {
     "done": "Didistribusikan",
     "pending": "Tertunda",
     "pendings": "Tertunda",
-    "inactive": "Tidak Aktif"
+    "inactive": "Tidak Aktif",
+    "cancelled": "Dibatalkan",
+    "blocked": "Diblokir"
   },
   "commission_group": {
     "default": "Komisi default",

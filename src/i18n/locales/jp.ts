@@ -1165,12 +1165,18 @@ export default {
     "device_browser": "デバイス/ブラウザ情報",
     "gaming_site": "ゲームグラウンド",
     "login_status": "ログイン状態",
-    "calculate_mode": "手数料モード",
+    "calculate_mode": "リベート計算モード",
     "role": "身元",
     "capped_commission": "上限コミッション",
     "shareholder_level": "株主レベル",
     "rebate_calculation_mode": "リベート計算モード",
-    "is_betting": "ベット可能か"
+    "is_betting": "ベット可能か",
+    "total_betting": "総投注額",
+    "total_win_loss": "総収支",
+    "subordinate_valid_bet": "下位有効ベット",
+    "shareholder_commission": "株主コミッション",
+    "active_commission": "アクティブコミッション",
+    "settlement_commission": "決済コミッション"
   },
   "message": {
     "success": "成功",
@@ -1216,7 +1222,9 @@ export default {
     "done": "派遣済み",
     "pending": "未派遣",
     "pendings": "処理待ち",
-    "inactive": "未有効"
+    "inactive": "未有効",
+    "cancelled": "キャンセル",
+    "blocked": "ブロックされました"
   },
   "commission_group": {
     "default": "デフォルトの手数料",

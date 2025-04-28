@@ -1165,12 +1165,18 @@ export default {
     "device_browser": "Thông tin thiết bị/trình duyệt",
     "gaming_site": "Sân chơi",
     "login_status": "Trạng thái đăng nhập",
-    "calculate_mode": "Chế độ hoa hồng",
+    "calculate_mode": "Chế độ tính hoàn trả",
     "role": "danh tính",
     "capped_commission": "Hoa hồng tối đa",
     "shareholder_level": "Cấp bậc cổ đông",
     "rebate_calculation_mode": "Chế độ tính hoàn trả",
-    "is_betting": "Có thể đặt cược không"
+    "is_betting": "Có thể đặt cược không",
+    "total_betting": "Tổng cược",
+    "total_win_loss": "Tổng thắng/thua",
+    "subordinate_valid_bet": "Cược hợp lệ cấp dưới",
+    "shareholder_commission": "Hoa hồng cổ đông",
+    "active_commission": "Hoa hồng hoạt động",
+    "settlement_commission": "Hoa hồng quyết toán"
   },
   "message": {
     "success": "Thành công",
@@ -1216,7 +1222,9 @@ export default {
     "done": "phân phối",
     "pending": "Chưa giải quyết",
     "pendings": "Đang xử lý",
-    "inactive": "Chưa kích hoạt"
+    "inactive": "Chưa kích hoạt",
+    "cancelled": "Đã hủy",
+    "blocked": "Bị chặn"
   },
   "commission_group": {
     "default": "Hoa hồng mặc định",

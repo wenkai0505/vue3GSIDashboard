@@ -1165,12 +1165,18 @@ export default {
     "device_browser": "Device/Browser Info",
     "gaming_site": "Gaming Site",
     "login_status": "Login Status",
-    "calculate_mode": "Commission Mode",
+    "calculate_mode": "Rebate Calculation Mode",
     "role": "Identity",
     "capped_commission": "Capped Commission",
     "shareholder_level": "Shareholder Level",
     "rebate_calculation_mode": "Rebate Calculation Mode",
-    "is_betting": "Betting"
+    "is_betting": "Betting",
+    "total_betting": "Total Bet",
+    "total_win_loss": "Total Win/Loss",
+    "subordinate_valid_bet": "Subordinate Valid Bet",
+    "shareholder_commission": "Shareholder Commission",
+    "active_commission": "Active Commission",
+    "settlement_commission": "Settlement Commission"
   },
   "message": {
     "success": "Success",
@@ -1216,7 +1222,9 @@ export default {
     "done": "Distributed",
     "pending": "Pending",
     "pendings": "Pending",
-    "inactive": "Inactive"
+    "inactive": "Inactive",
+    "cancelled": "Cancelled",
+    "blocked": "Blocked"
   },
   "commission_group": {
     "default": "Default commission",
