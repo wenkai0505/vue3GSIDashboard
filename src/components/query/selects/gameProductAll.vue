@@ -1,5 +1,5 @@
-<template>
-  <!-- 產品類型 -->
+<!--<template>
+   產品類型
   <querySelect
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
@@ -14,15 +14,42 @@
     :list="dropdownData.list"
     :useI18n="false"
   />
+</template>-->
+<template>
+  <!-- 會員標籤 -->
+  <q-select
+    v-if="dropdownData.list.length"
+    v-model="model"
+    borderless
+    dense
+    standout="bg-white text-black"
+    rounded
+    clearable
+    emit-value
+    :label="$t('query_params.product')"
+    :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+    :options="dropdownData.list"
+    :option-disable="(item) => item.value === -1"
+    map-options
+    options-dense
+    popup-content-class="product-select"
+  >
+    <template v-slot:option="{ itemProps, opt, selected, toggleOption }">
+      <q-item v-bind="itemProps" v-if="opt.value !== -1">
+        <span>{{ $t(opt.label) }}</span>
+      </q-item>
+      <q-item v-bind="itemProps" v-else class="q-pt-md">
+        {{ $t(opt.label) }}
+      </q-item>
+    </template>
+  </q-select>
 </template>
 
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted, watchEffect } from "vue"
-  import querySelect from "@/components/query/selects/base.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { getProductDropdown, getProductGameType } from "@/api/product"
-
-  const queryStore = useQueryStore()
+  import { GAME_TYPE } from "@/utils/constants"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -42,24 +69,85 @@
 
   const model = defineModel<string | number | undefined>()
 
+  watchEffect(() => {
+    if (typeof model.value === "string") {
+      model.value = parseInt(model.value)
+    }
+  })
+
   const dropdownData = reactive<{
     list: {
       label: string
       value: number
     }[]
+    productData: {
+      label: string
+      value: number
+      gameTypeId?: GAME_TYPE.Enums
+    }[]
   }>({
-    list: []
+    list: [],
+    productData: []
   })
 
+  type DropdownType = {
+    label: string
+    value: number
+    gameTypeId?: GAME_TYPE.Enums
+  }
+
+  function generateDropdown(data: DropdownType[]) {
+    let currentType: GAME_TYPE.Enums | null = null
+    const list = data.filter((item) => item.gameTypeId !== undefined).sort((a, b) => a.gameTypeId! - b.gameTypeId!)
+
+    list.forEach((item) => {
+      const { label, value, gameTypeId } = item
+
+      if (currentType === null || currentType !== gameTypeId) {
+        dropdownData.list.push({
+          label: GAME_TYPE.I18nKeys[gameTypeId as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow",
+          value: -1 // 分類項目，用 value: -1 做分隔
+        })
+        if (item.gameTypeId !== undefined) {
+          currentType = item.gameTypeId
+        }
+      }
+
+      dropdownData.list.push({ label, value })
+    })
+  }
   onMounted(async () => {
     const { data } = await getProductDropdown()
     if (!data || !data.length) {
       dropdownData.list.length = 0
       return
     }
-    dropdownData.list = data.map((item) => ({
-      label: item.product_name || `${item.product_code}`,
-      value: item.product_code
-    }))
+    dropdownData.productData = data.map((e) => {
+      const label = e.product_name || `${e.product_code}`
+      const value = e.product_code
+      const gameTypeId = e.game_type_id
+      return {
+        label,
+        value,
+        gameTypeId
+      }
+    })
+    generateDropdown(dropdownData.productData)
   })
 </script>
+
+<style lang="scss">
+  .product-select {
+    .q-virtual-scroll__content {
+      .q-item:not(.disabled) {
+        text-indent: 1.5rem;
+        line-height: 1.5625rem;
+      }
+      .q-item.disabled {
+        .q-item__label {
+          font-size: 0.7rem;
+        }
+      }
+    }
+  }
+</style>
