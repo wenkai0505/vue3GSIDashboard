@@ -148,7 +148,7 @@
                     </div>
                   </div>
                   <!-- 派發方式 -->
-                  <div class="row items-center  q-mb-md">
+                  <div class="row items-center q-mb-md">
                     <div class="q-mr-md">{{ $t("table_header.reward_type") }}</div>
                     <div class="text-bold row items-center">
                       <div class="col">
@@ -197,6 +197,23 @@
                     <q-btn size="md" square flat @click="addStep">+</q-btn>
                   </div>
                 </div>
+                <!-- 盈虧 -->
+                <div class="row items-center q-mb-md">
+                  <div class="q-mr-md">{{ $t("table_header.calculate_mode") }}</div>
+                  <div class="text-bold row items-center">
+                    <div class="col">
+                      <q-option-group
+                        v-model="formData.calculate_type"
+                        color="primary"
+                        :options="[
+                          { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
+                          { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
+                        ]"
+                        inline
+                      />
+                    </div>
+                  </div>
+                </div>
               </q-card-section>
 
               <q-card-section align="center">
@@ -223,7 +240,7 @@
               <q-card-section>
                 <!-- 派發门槛（有效投注） -->
                 <q-card-section class="q-pb-xs">
-                  <div class="text-h6 text-bold title">{{ $t("edit_form.distribution_threshold") }}</div>
+                  <div class="text-h6 text-bold title">{{ distributionThresholdText }}</div>
                 </q-card-section>
                 <q-table
                   square
@@ -468,7 +485,8 @@
     LANGUAGE_TYPE,
     SETTLEMENT_CYCLE,
     SEND_TYPE,
-    BONUS_WALLET_TYPE
+    BONUS_WALLET_TYPE,
+    CALCULATE_TYPE
   } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
@@ -697,6 +715,12 @@
 
     return gameColumns.sort((a, b) => Number(a.name) - Number(b.name))
   })
+
+  const distributionThresholdText = computed(() =>
+    formData.value.calculate_type === 1
+      ? t("edit_form.distribution_threshold")
+      : t("edit_form.distribution_threshold_win")
+  )
 
   function mapCurrency(productCurrency: string | undefined) {
     // 找到對應的物件
@@ -1194,5 +1218,4 @@
   ::v-deep(.q-tab__indicator) {
     display: none;
   }
-
 </style>

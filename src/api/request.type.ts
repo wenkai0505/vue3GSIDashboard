@@ -1515,6 +1515,7 @@ export type GetCommissionSettingList = BaseRequest & {
   start_at?: string
   end_at?: string
   wallet_type: BONUS_WALLET_TYPE.Enums
+  calculate_type: number
 }
 
 export type GetReferralCommissionSettingList = BaseRequest & {
