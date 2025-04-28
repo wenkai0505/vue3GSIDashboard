@@ -54,19 +54,14 @@
                   <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
                 </div>
               </div>
-          </div>
+            </div>
           </div>
 
           <div class="text-bold row items-baseline q-pl-md q-mt-lg">
             <!-- 結算週期 -->
             <div class="q-mr-md text-bold">{{ $t("table_header.settle_cycle") }}</div>
             <div class="row items-center no-wrap">
-              <q-option-group
-                v-model="formData.period_type"
-                color="primary"
-                :options="settlementCycleList"
-                inline
-              >
+              <q-option-group v-model="formData.period_type" color="primary" :options="settlementCycleList" inline>
                 <!-- 日結算 -->
                 <template v-slot:label-0="opt">
                   <div class="row items-center">
@@ -209,7 +204,7 @@
                   { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
                   { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
                 ]"
-                :inline="$q.platform.is.mobile"
+                inline
               />
             </div>
           </div>
