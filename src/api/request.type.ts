@@ -1186,6 +1186,8 @@ export type GetBankSettingItemList = BaseRequest & {
   wallet_address: string
   currency_brand: string
   chain: string
+  bank_id: number
+  payment_gateway_id: number
 }
 
 export type GetBankSettingItem = BaseRequest & {
