@@ -29,7 +29,9 @@
                 {{ genTimeFormat(props.row.start_at, "yyyy-MM-dd HH:mm") }} ~
                 {{ genTimeFormat(props.row.end_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
-
+              <q-td key="calculate_type" :props="props">
+                {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}
+              </q-td>
               <q-td key="dispatch_type" :props="props">
                 {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
               </q-td>
@@ -81,7 +83,7 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
-  import { SEND_TYPE, SETTLEMENT_CYCLE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, SETTLEMENT_CYCLE, BONUS_WALLET_TYPE, LANGUAGE_TYPE, CALCULATE_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -112,6 +114,7 @@
     useGroupName: true,
     useRewardType: true,
     useWalletType: true,
+    useCalculateType: true,
     useEnableStatus: true,
     useDatePicker: true
   })
@@ -146,6 +149,13 @@
         name: "valid_time",
         label: t("table_header.valid_time"),
         field: "valid_time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "calculate_type",
+        label: t("table_header.calculate_mode"),
+        field: "calculate_type",
         sortable: false,
         align: "center"
       },

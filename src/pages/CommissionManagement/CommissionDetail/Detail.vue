@@ -45,7 +45,10 @@
               <q-td key="valid_bet" :props="props">
                 {{ moneyFormat(props.row.valid_bet) }}
               </q-td>
-
+              <!-- 盈虧 -->
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit) }}
+              </q-td>
               <!-- 比例 -->
               <!--<q-td key="rebate_rate" :props="props">
                 {{ props.row.rebate_rate }}
@@ -169,6 +172,13 @@
         name: "valid_bet",
         label: t("table_header.validate_bet"),
         field: "valid_bet",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "profit",
+        label: t("table_header.winlose"),
+        field: "profit",
         sortable: false,
         align: "center"
       },
