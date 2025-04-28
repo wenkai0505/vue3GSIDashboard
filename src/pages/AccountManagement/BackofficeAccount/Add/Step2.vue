@@ -1,5 +1,5 @@
 <template>
-  <q-card class="no-shadow bg-transparent">
+  <q-card class="no-shadow bg-transparent add_card">
     <q-card-section class="q-pb-xs">
       <div class="text-h6 text-bold">{{ $t("common.permission_information") }}</div>
     </q-card-section>

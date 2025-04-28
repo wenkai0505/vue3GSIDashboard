@@ -52,9 +52,11 @@ export default {
     "slot": "",
     "casino": "",
     "casino_premium": "",
+    "ecasino": "",
     "poker": "",
     "fishing": "",
     "sport": "",
+    "sports_betting": "",
     "esport": "",
     "sport_book": "",
     "cock_fight": "",
@@ -338,6 +340,11 @@ export default {
     "cash_gift_distribution": "",
     "level_num": "",
     "rebate_level_configuration": "",
+    "game_type_ecasino": "",
+    "game_type_sport_betting": "",
+    "welcome_backend_system": "",
+    "allow": "",
+    "deny": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -509,7 +516,14 @@ export default {
     "collaboration_management": "",
     "collaboration_setting": "",
     "collaboration_review": "",
-    "collaboration_detail": ""
+    "collaboration_detail": "",
+    "session_log": "",
+    "dashboard": "",
+    "gcashHome": "",
+    "shareholder_proxy": "",
+    "commission_rate_setting": "",
+    "account _settings": "",
+    "commission_details": ""
   },
   "btn": {
     "query": "",
@@ -580,7 +594,8 @@ export default {
     "has_locked": "",
     "add_gift_money": "",
     "single_distribution": "",
-    "batch_distribution": ""
+    "batch_distribution": "",
+    "sub_details": ""
   },
   "game": {
     "bingoKitty": "",
@@ -736,16 +751,22 @@ export default {
     "self_exclusion_status": "",
     "collaboration_domain": "",
     "ref_trans_code": "",
-    "gift_name": ""
+    "gift_name": "",
+    "shareholder_level": "",
+    "shareholder_account": "",
+    "x_second": "{num} seconds",
+    "no_reload": "No Reload"
   },
   "table_header": {
+    "amount": "",
+    "date": "",
+    "member": "member",
     "before_after_login": "",
     "member_account": "",
     "account_flow_number": "",
     "account_flow_time": "",
     "account_flow_type": "",
     "account_flow_object": "",
-    "amount": "",
     "account_flow_before_amount": "",
     "account_flow_after_amount": "",
     "recommender": "",
@@ -834,7 +855,6 @@ export default {
     "email": "",
     "phone_number": "",
     "record": "",
-    "date": "",
     "keyword": "",
     "site": "",
     "browse_quantity": "",
@@ -1135,7 +1155,17 @@ export default {
     "kyc_status": "",
     "distribution_amount": "",
     "currency_distribution": "",
-    "claim_amount": ""
+    "claim_amount": "",
+    "access_point": "",
+    "login_time": "",
+    "location": "",
+    "device_browser": "",
+    "gaming_site": "",
+    "login_status": "",
+    "calculate_mode": "",
+    "role": "",
+    "capped_commission": "",
+    "shareholder_level": ""
   },
   "message": {
     "success": "",
@@ -1400,7 +1430,9 @@ export default {
     "date_error_dispatch": "",
     "date_error_expiration": "",
     "please_select_channel": "",
-    "please_select_bank": ""
+    "please_select_bank": "",
+    "the_audit_greater_than_0": "",
+    "member_marked_tag": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1480,6 +1512,7 @@ export default {
     "edit_commission_group": "",
     "single_settlement_distribution_limit": "",
     "distribution_threshold": "",
+    "distribution_threshold_win": "",
     "commission_ratio_setting": "",
     "import_settings": "",
     "download_sample_file": "",
@@ -1560,7 +1593,22 @@ export default {
     "gateway": "",
     "sample_download": "",
     "fixed_bonus": "",
-    "percentage_bonus": ""
+    "percentage_bonus": "",
+    "settlement_switch": "",
+    "agent_details_entry": "",
+    "active_member_condition": "",
+    "active_member_condition_tip": "",
+    "accumulated_deposit": "",
+    "accumulated_valid_bet": "",
+    "commission_payout_cap": "",
+    "shareholder_commission_setting": "",
+    "active_commission_setting": "",
+    "active_level": "",
+    "total_active_members": "",
+    "maximum_commission_rate": "",
+    "starting_commission_shareholder": "",
+    "decreases_each_level": "",
+    "edit_shareholder": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -1841,7 +1889,8 @@ export default {
     "received": "",
     "unaccalimed": "",
     "cancel": "",
-    "overdue": ""
+    "overdue": "",
+    "receive_status": ""
   },
   "account_flow_type": {
     "deposit": "",
@@ -1955,7 +2004,8 @@ export default {
     "+886": "",
     "+81": "",
     "+63": "",
-    "+66": ""
+    "+66": "",
+    "all": ""
   },
   "promotion": {
     "promotion_guide": "",

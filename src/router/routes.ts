@@ -12,7 +12,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
           icon: "home",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.A_M_HOME_MANAGEMENT]
         },
         children: [
           {
@@ -22,7 +23,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
               icon: "home",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_HOME_SETTING]
             }
           }
         ]

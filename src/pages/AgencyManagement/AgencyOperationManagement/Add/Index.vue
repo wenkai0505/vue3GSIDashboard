@@ -130,6 +130,8 @@
 </script>
 
 <style lang="scss" scoped>
+  @import "@/css/subPage.scss";
+
   .addWrapper {
     .add-container {
       margin: 0 auto;

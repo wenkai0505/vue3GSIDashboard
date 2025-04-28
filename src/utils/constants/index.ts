@@ -17,6 +17,7 @@ export * as CMS_WEBINTRODUCTION_TYPE from "@/utils/constants/cmsWebIntroductionT
 export * as CMS_INTERNALPAGE from "@/utils/constants/cmsInternalPage"
 export * as CMS_VIEW_SHOW from "@/utils/constants/cmsViewShow"
 export * as DATE_TYPE from "@/utils/constants/dateType"
+export * as DATE_TIME_QUICK_SELECTOR from "@/utils/constants/dateTimeQuickSelector"
 export * as BET_REPORT_DATE_TYPE from "@/utils/constants/betReportdateType"
 export * as DEPOSIT_STATUS from "@/utils/constants/depositStatus"
 export * as DISPLAY_OBJECT_TYPE from "@/utils/constants/displayObjectType"

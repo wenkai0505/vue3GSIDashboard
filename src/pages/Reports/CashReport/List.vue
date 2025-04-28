@@ -94,9 +94,9 @@
       useExport: !isAdminMode && permission.value.export ? true : false
     }
 
-    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+    /* if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
       baseConfig.useWalletType = true
-    }
+    }*/
     // 區分環境
     if (isGeneralAgentMode) {
       baseConfig.useAgentAccount = true

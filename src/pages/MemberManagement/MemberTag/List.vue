@@ -35,6 +35,11 @@
                 {{ props.row.name }}
               </q-td>
 
+              <!-- 備註 -->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
+
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
                 <q-toggle
@@ -56,11 +61,6 @@
                 <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
                   {{ $t("btn.remove") }}
                 </q-btn>
-              </q-td>
-
-              <!-- 備註 -->
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
               </q-td>
             </q-tr>
           </template>
@@ -145,6 +145,13 @@
         align: "center"
       },
       {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "enabled",
         label: t("table_header.enable_or_disable"),
         field: "enabled",
@@ -155,13 +162,6 @@
         name: "actions",
         label: t("table_header.function"),
         field: "actions",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "remark",
-        label: t("table_header.remark"),
-        field: "remark",
         sortable: false,
         align: "center"
       }

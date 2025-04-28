@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
     "welcome_backend_system": "Selamat datang di sistem backend",
+    "allow": "Izinkan",
+    "deny": "Tolak",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -517,7 +519,11 @@ export default {
     "collaboration_detail": "Rincian Program Afiliasi",
     "session_log": "Jurnal Pemain",
     "dashboard": "Dasbor",
-    "gcashHome": "Gcash Beranda"
+    "gcashHome": "Gcash Beranda",
+    "shareholder_proxy": "Perwakilan Pemegang Saham",
+    "commission_rate_setting": "Pengaturan Persentase Komisi",
+    "account _settings": "Pengaturan Akun",
+    "commission_details": "Rincian Komisi"
   },
   "btn": {
     "query": "parameter",
@@ -745,16 +751,24 @@ export default {
     "self_exclusion_status": "Status pengecualian diri",
     "collaboration_domain": "Nama domain",
     "ref_trans_code": "ID pedagang",
-    "gift_name": "Nama hadiah"
+    "gift_name": "Nama hadiah",
+    "shareholder_level": "Tingkat Pemegang Saham",
+    "shareholder_account": "Akun Pemegang Saham",
+    "x_second": "{num} segundos",
+    "no_reload": "No recargar",
+    "is_betting": "Apakah bisa bertaruh"
   },
   "table_header": {
+    "payment_gateway": "Metode Pembayaran",
+    "member": "Anggota",
+    "amount": "Jumlah",
+    "date": "Tanggal",
     "before_after_login": "Sebelum/setelah login",
     "member_account": "Akun Anggota",
     "account_flow_number": "ID",
     "account_flow_time": "Waktu",
     "account_flow_type": "Tipe",
     "account_flow_object": "Deskripsi",
-    "amount": "Jumlah",
     "account_flow_before_amount": "Saldo Sebelumnya",
     "account_flow_after_amount": "Saldo Setelahnya",
     "recommender": "Pemberi Rekomendasi",
@@ -843,7 +857,6 @@ export default {
     "email": "E-mail",
     "phone_number": "Nomor Telepon",
     "record": "Rekaman",
-    "date": "Tanggal",
     "keyword": "Kata Kunci",
     "site": "Situs",
     "browse_quantity": "Jumlah Pengunjung",
@@ -938,8 +951,8 @@ export default {
     "delete_membertag_content": "Tindakan ini akan menghapus label secara permanen. Apakah Anda ingin melanjutkan?",
     "cancel_gift_content": "Operasi ini akan membatalkan hadiah. Apakah Anda ingin melanjutkan?",
     "unbind_msg": "Operasi ini akan melepas ikatan, apakah Anda ingin melanjutkan?",
-    "batch_member_enable_state": "Tindakan ini akan mengaktifkan semua anggota. Apakah Anda ingin melanjutkan?",
-    "batch_member_disabled_state": "Tindakan ini akan menonaktifkan semua anggota. Apakah Anda ingin melanjutkan?",
+    "batch_member_enable_state": "Tindakan ini akan mengaktifkan semua anggota berdasarkan kriteria pencarian di atas. Apakah Anda ingin melanjutkan?",
+    "batch_member_disabled_state": "Tindakan ini akan menonaktifkan semua anggota berdasarkan kriteria pencarian di atas. Apakah Anda ingin melanjutkan?",
     "authenticate_account": "Autentikasi Akun",
     "authenticate_account_content": "Apakah Anda yakin ingin membuka kunci Autentikasi Google dari akun ini?",
     "unbind_account_content": "Apakah Anda yakin ingin melepaskan Autentikasi Google dari {account}?",
@@ -1151,7 +1164,12 @@ export default {
     "device_browser": "Informasi Perangkat/Browser",
     "gaming_site": "Situs Permainan",
     "login_status": "Status Login",
-    "calculate_mode": "Mode Komisi"
+    "calculate_mode": "Mode Komisi",
+    "role": "identitas",
+    "capped_commission": "Komisi Maksimal",
+    "shareholder_level": "Tingkat Pemegang Saham",
+    "rebate_calculation_mode": "Mode Perhitungan Rebate",
+    "is_betting": "Apakah bisa bertaruh"
   },
   "message": {
     "success": "Sukses",
@@ -1579,7 +1597,22 @@ export default {
     "gateway": "Gerbang",
     "sample_download": "Unduh Contoh",
     "fixed_bonus": "Bonus Tetap",
-    "percentage_bonus": "Bonus Persentase"
+    "percentage_bonus": "Bonus Persentase",
+    "settlement_switch": "Tombol Penyelesaian",
+    "agent_details_entry": "Masuk Rincian Agen",
+    "active_member_condition": "Pengaturan Syarat Anggota Aktif",
+    "active_member_condition_tip": "Harus memenuhi semua syarat mata uang yang sama untuk dianggap anggota aktif",
+    "accumulated_deposit": "Setoran yang Diakumulasi",
+    "accumulated_valid_bet": "Akumulasi Taruhan Sah",
+    "commission_payout_cap": "Batas Pembayaran Komisi",
+    "shareholder_commission_setting": "Pengaturan Komisi Pemegang Saham",
+    "active_commission_setting": "Pengaturan Komisi Aktif",
+    "active_level": "Tingkat Aktif",
+    "total_active_members": "Total Anggota Aktif",
+    "maximum_commission_rate": "Rasio Komisi Maksimum",
+    "starting_commission_shareholder": "Komisi Awal untuk Pemegang Saham Level 0",
+    "decreases_each_level": "Menurun di Setiap Tingkat",
+    "edit_shareholder": "Edit Pemegang Saham"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -1860,7 +1893,8 @@ export default {
     "received": "Diterima",
     "unaccalimed": "Belum Diambil",
     "cancel": "Dibatalkan",
-    "overdue": "Lewat Batas Waktu"
+    "overdue": "Lewat Batas Waktu",
+    "receive_status": "Status Penerimaan"
   },
   "account_flow_type": {
     "deposit": "Deposit",

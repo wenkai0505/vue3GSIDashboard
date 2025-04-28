@@ -2,6 +2,7 @@
   <!-- 幣別 -->
   <querySelect
     v-if="store.currencyList.length"
+    :hide-bottom-space="true"
     v-bind="attrs"
     v-model="model"
     :name="name"

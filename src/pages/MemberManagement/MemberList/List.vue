@@ -68,23 +68,13 @@
               </q-td>
 
               <!-- 活躍狀態 -->
-              <q-td key="active_status" :props="props">
+              <q-td key="active_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
                 {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
               </q-td>
 
               <!-- 推薦人 -->
               <q-td key="ref_account" :props="props">
                 {{ props.row.ref_account || "-" }}
-              </q-td>
-
-              <!-- 註冊時間 -->
-              <q-td key="created_at" :props="props">
-                {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
-              </q-td>
-
-              <!-- 最後登入 -->
-              <q-td key="last_login" :props="props">
-                {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
               </q-td>
 
               <!-- 會員層級 -->
@@ -98,8 +88,23 @@
                 {{ props.row.labels }}
               </q-td>
               <!-- 遊戲場地 -->
-              <q-td key="gaming_site" :props="props">
+              <q-td key="gaming_site" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
                 {{ getGameSite(props.row.gaming_site) }}
+              </q-td>
+              <!-- 排除會員標籤 -->
+              <q-td key="self_exclusion_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
+                {{
+                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
+                }}
+              </q-td>
+              <!-- 最後登入 -->
+              <q-td key="last_login" :props="props">
+                {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
+              </q-td>
+
+              <!-- 註冊時間 -->
+              <q-td key="created_at" :props="props">
+                {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
               </q-td>
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
@@ -114,21 +119,16 @@
                 />
               </q-td>
 
-              <!-- 排除會員標籤 -->
-              <q-td key="self_exclusion_status" :props="props">
-                {{
-                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
-                }}
-              </q-td>
-
               <!-- 帳號凍結 -->
               <q-td key="block" :props="props">
-                <template v-if="props.row.block">
-                  <q-btn flat text :ripple="false" color="red" :label="$t('common.frozen')" />
-                </template>
-                <template v-else>
-                  <q-btn flat text :ripple="false" color="green" :label="$t('common.un_frozen')" />
-                </template>
+                <q-toggle
+                  v-model="props.row.block"
+                  color="green"
+                  :false-value="false"
+                  :true-value="true"
+                  keep-color
+                  :disable="true"
+                />
               </q-td>
 
               <!-- 編輯 -->
@@ -185,6 +185,7 @@
   import { useLanguageStore } from "@/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
   import { useEnv } from "src/hook/useEnv"
+  import { useCurrencyStore } from "src/stores/currencyStore"
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -195,6 +196,7 @@
   const $q = useQuasar()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
+  const currencyStore = useCurrencyStore()
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
       dialogLabelI18nKey: "btn.tip",
@@ -280,26 +282,34 @@
   }
   const { t } = useI18n()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useMemberAccount: true,
-    useEnableStatus: true,
-    useFrozenStatus: true,
-    useRecommender: true,
-    useMemberTag: true,
-    useExcludeMemberTag: true,
-    useMemberLevel: true,
-    useExcludeMemberLevel: true,
-    useSelfExclusionStatus: true,
-    useActiveStatus: true,
-    useGamingSite: true,
-    useDatePicker: true,
-    customDateTimeLabelI18nKey: "table_header.registration_time",
-    dateTimeIsUnnecessary: true,
-    usePhone: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useMemberAccount: true,
+      useBettingStatus: true,
+      useFrozenStatus: true,
+      useRecommender: true,
+      useMemberTag: true,
+      useExcludeMemberTag: true,
+      useMemberLevel: true,
+      useExcludeMemberLevel: true,
+      customDateTimeLabelI18nKey: "table_header.registration_time",
+      dateTimeIsUnnecessary: true
+    }
+
+    if (agent_code === "anip" || agent_code === "fp1a") {
+      baseConfig.useSelfExclusionStatus = true
+      baseConfig.useActiveStatus = true
+      baseConfig.useGamingSite = true
+    }
+    baseConfig.useDatePicker = true
+    baseConfig.usePhone = true
+
+    return baseConfig
   })
+
   const currentCurrency = ref(0)
 
   const languageStore = useLanguageStore()
@@ -307,25 +317,25 @@
   const { genTimeFormat, moneyFormat } = useCommon()
   const siteStore = useSiteStore()
   const { orderType, sortType, handleSort } = useTableSort()
+  const agent_code = siteStore.agent_code.toLocaleLowerCase()
 
   let catchQueryForm: GetMemberList
   async function onSubmit(queryForm: GetMemberList) {
     catchQueryForm = queryForm
-    if (currentCurrency.value) {
-      catchQueryForm.currency_id = currentCurrency.value
+    if (!currentCurrency.value) {
+      const currency = parseInt(currencyStore.currentCurrency)
+      currentCurrency.value = currency !== 0 ? currency : queryStore.currencyList[0].value
     }
+    catchQueryForm.currency_id = currentCurrency.value
+
     catchQueryForm.order_type = orderType.value
     catchQueryForm.sort_type = sortType.value
     await search(catchQueryForm)
   }
 
   function handleCurrency(currency_id: number) {
-    router.replace({
-      query: {
-        ...route.query,
-        currency_id
-      }
-    })
+    currentCurrency.value = currency_id
+    catchQueryForm.currency_id = currency_id
     onSubmit(catchQueryForm)
   }
 
@@ -341,102 +351,101 @@
     catchQueryForm = params
   }
 */
+
+  const allColumnsMap: Record<string, QTableProps["columns"][number]> = {
+    account: {
+      name: "account",
+      label: t("table_header.member_account"),
+      field: "account",
+      sortable: false,
+      align: "center"
+    },
+    active_status: {
+      name: "active_status",
+      label: t("table_header.active_status"),
+      field: "active_status",
+      sortable: false,
+      align: "center"
+    },
+    ref_account: {
+      name: "ref_account",
+      label: t("table_header.recommender"),
+      field: "ref_account",
+      sortable: false,
+      align: "center"
+    },
+    member_level: {
+      name: "member_level",
+      label: t("table_header.member_level"),
+      field: "member_level",
+      sortable: false,
+      align: "center"
+    },
+    balance: {
+      name: "balance",
+      label: t("common.balance"),
+      field: "balance",
+      sortable: siteStore.isCredit,
+      align: "center"
+    },
+    labels: { name: "labels", label: t("table_header.member_tag"), field: "labels", sortable: false, align: "center" },
+    gaming_site: {
+      name: "gaming_site",
+      label: t("table_header.game_site"),
+      field: "gaming_site",
+      sortable: false,
+      align: "center"
+    },
+    self_exclusion_status: {
+      name: "self_exclusion_status",
+      label: t("query_params.self_exclusion_status"),
+      field: "self_exclusion_status",
+      sortable: false,
+      align: "center"
+    },
+    last_login: {
+      name: "last_login",
+      label: t("table_header.last_login_time"),
+      field: "last_login",
+      sortable: false,
+      align: "center"
+    },
+    created_at: {
+      name: "created_at",
+      label: t("table_header.registration_time"),
+      field: "created_at",
+      sortable: false,
+      align: "center"
+    },
+    enabled: {
+      name: "enabled",
+      label: t("table_header.is_betting"),
+      field: "enabled",
+      sortable: false,
+      align: "center"
+    },
+    block: { name: "block", label: t("table_header.account_frozen"), field: "block", sortable: false, align: "center" },
+    actions: { name: "actions", label: t("table_header.function"), field: "actions", sortable: false, align: "center" }
+  }
+
   const tableColumn = computed<QTableProps["columns"]>(() => {
-    const columns: QTableProps["columns"] = [
-      {
-        name: "account",
-        label: t("table_header.member_account"),
-        field: "account",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "active_status",
-        label: t("table_header.active_status"),
-        field: "active_status",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "ref_account",
-        label: t("table_header.recommender"),
-        field: "ref_account",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "created_at",
-        label: t("table_header.registration_time"),
-        field: "created_at",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "last_login",
-        label: t("table_header.last_login_time"),
-        field: "last_login",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "member_level",
-        label: t("table_header.member_level"),
-        field: "member_level",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "balance",
-        label: t("common.balance"),
-        field: "balance",
-        sortable: siteStore.isCredit,
-        align: "center"
-      },
-      {
-        name: "labels",
-        label: t("table_header.member_tag"),
-        field: "labels",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "gaming_site",
-        label: t("table_header.game_site"),
-        field: "gaming_site",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "enabled",
-        label: t("table_header.enable_or_disable"),
-        field: "enabled",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "self_exclusion_status",
-        label: t("query_params.self_exclusion_status"),
-        field: "self_exclusion_status",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "block",
-        label: t("table_header.account_frozen"),
-        field: "block",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "actions",
-        label: t("table_header.function"),
-        field: "actions",
-        sortable: false,
-        align: "center"
-      }
+    const showSpecialColumns = agent_code === "anip" || agent_code === "fp1a"
+    const columnOrder = [
+      "account",
+      ...(showSpecialColumns ? ["active_status"] : []),
+      "ref_account",
+      "member_level",
+      "balance",
+      "labels",
+      ...(showSpecialColumns ? ["gaming_site", "self_exclusion_status"] : []),
+      "last_login",
+      "created_at",
+      "enabled",
+      "block",
+      ...(permission.value.edit ? ["actions"] : [])
     ]
 
-    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+    return columnOrder.map((name) => allColumnsMap[name])
   })
 
   const router = useRouter()
@@ -462,24 +471,6 @@
     await queryStore.getMemberLevel()
     await queryStore.getCurrencyList()
     await queryStore.getGameSiteDropdown()
-
-    if (route.query.currency_id) {
-      currentCurrency.value = parseInt(route.query.currency_id as string)
-      catchQueryForm.currency_id = currentCurrency.value
-      return
-    }
-
-    if (queryStore.currencyList.length > 0) {
-      currentCurrency.value = queryStore.currencyList[0].value
-      const currency_id = currentCurrency.value
-      router.replace({
-        query: {
-          ...route.query,
-          currency_id
-        }
-      })
-      catchQueryForm.currency_id = currentCurrency.value
-    }
   })
   function getLevel(memberLevel: number) {
     for (const item of queryStore.memberLevel) {
@@ -553,4 +544,20 @@
     },
     { immediate: false }
   )
+  watch(
+    () => currencyStore.currentCurrency,
+    (newValue) => {
+      if (!newValue) {
+        return
+      }
+      currentCurrency.value = newValue
+      onSubmit(catchQueryForm)
+    }
+  )
 </script>
+
+<style scoped>
+  /* ::v-deep(.q-field__control) {
+    border-radius: 7px;
+  } */
+</style>

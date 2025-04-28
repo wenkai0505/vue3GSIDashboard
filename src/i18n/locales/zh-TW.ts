@@ -209,7 +209,7 @@ export default {
     "please_enter_agent_account": "請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "please_enter_account": "請輸入帳號",
     "please_enter_password": "請輸入密碼",
-    "please_enter_recaptcha": "請輸入動態驗證碼",
+    "please_enter_recaptcha": "請輸入動態驗證碼 (選填)",
     "please_enter_name": "請輸入名稱",
     "please_enter_phone": "請輸入手機號碼",
     "please_enter_email": "請輸入電子郵件",
@@ -343,6 +343,8 @@ export default {
     "game_type_ecasino": "eCasino",
     "game_type_sport_betting": "Sports Betting",
     "welcome_backend_system": "歡迎來到後台系統",
+    "allow": "允許",
+    "deny": "拒絕",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -517,7 +519,11 @@ export default {
     "collaboration_detail": "合營計畫明細",
     "session_log": "玩家日誌",
     "dashboard": "儀表板",
-    "gcashHome": "Gcash首頁"
+    "gcashHome": "Gcash首頁",
+    "shareholder_proxy": "股東代理",
+    "commission_rate_setting": "佔成設定",
+    "account _settings": "帳號設定",
+    "commission_details": "佣金明細"
   },
   "btn": {
     "query": "篩選",
@@ -745,16 +751,24 @@ export default {
     "self_exclusion_status": "自我排除狀態",
     "collaboration_domain": "網域名稱",
     "ref_trans_code": "支付商編號",
-    "gift_name": "禮金名稱"
+    "gift_name": "禮金名稱",
+    "shareholder_level": "股東級數",
+    "shareholder_account": "股東帳號",
+    "x_second": "{num} 秒",
+    "no_reload": "不自動刷新",
+    "is_betting": "可否投注"
   },
   "table_header": {
+    "amount": "金額",
+    "date": "日期",
+    "payment_gateway": "支付方式",
+    "member": "會員",
     "before_after_login": "登入前/後",
     "member_account": "會員帳號",
     "account_flow_number": "帳變編號",
     "account_flow_time": "帳變時間",
     "account_flow_type": "帳變類型",
     "account_flow_object": "帳變對象",
-    "amount": "金額",
     "account_flow_before_amount": "帳變前金額",
     "account_flow_after_amount": "帳變後金額",
     "recommender": "推薦人",
@@ -843,7 +857,6 @@ export default {
     "email": "電子郵件",
     "phone_number": "手機",
     "record": "記錄",
-    "date": "日期",
     "keyword": "關鍵字",
     "site": "站點",
     "browse_quantity": "瀏覽數",
@@ -938,8 +951,8 @@ export default {
     "delete_membertag_content": "此操作將永久刪除標籤，是否繼續？",
     "cancel_gift_content": "此操作將取消禮金，是否繼續？",
     "unbind_msg": "此操作將解除綁定，是否繼續？",
-    "batch_member_enable_state": "此操作將啟用所有會員，是否繼續？",
-    "batch_member_disabled_state": "此操作將停用所有會員，是否繼續？",
+    "batch_member_enable_state": "此操作會根據上方搜尋條件啟用所有會員，是否繼續？",
+    "batch_member_disabled_state": "此操作會根據上方搜尋條件停用所有會員，是否繼續？",
     "authenticate_account": "綁定帳號",
     "authenticate_account_content": "此操作將解鎖這帳號的谷歌身份驗證器，是否繼續？",
     "unbind_account_content": "此操作將解綁 {account} 的谷歌身份驗證器，是否繼續？",
@@ -1151,7 +1164,12 @@ export default {
     "device_browser": "設備/瀏覽器資訊",
     "gaming_site": "遊戲場地",
     "login_status": "登入狀態",
-    "calculate_mode": "佣金計算模式"
+    "calculate_mode": "佣金計算模式",
+    "role": "身分",
+    "capped_commission": "封頂佔成",
+    "shareholder_level": "股東級數",
+    "rebate_calculation_mode": "返水計算模式",
+    "is_betting": "可否投注"
   },
   "message": {
     "success": "成功",
@@ -1579,7 +1597,22 @@ export default {
     "gateway": "渠道",
     "sample_download": "範例下載",
     "fixed_bonus": "固定獎金",
-    "percentage_bonus": "比例獎金"
+    "percentage_bonus": "比例獎金",
+    "settlement_switch": "結算開關",
+    "agent_details_entry": "代理詳情路口",
+    "active_member_condition": "活躍會員條件",
+    "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
+    "accumulated_deposit": "累積存款",
+    "accumulated_valid_bet": "累積有效投注",
+    "commission_payout_cap": "佣金派發上限",
+    "shareholder_commission_setting": "股東佔成設定",
+    "active_commission_setting": "活躍佔成設定",
+    "active_level": "活躍等級",
+    "total_active_members": "累計活躍人數",
+    "maximum_commission_rate": "最高佔成比例",
+    "starting_commission_shareholder": "0級股東起始佔成",
+    "decreases_each_level": "每級遞減",
+    "edit_shareholder": "編輯股東"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1860,7 +1893,8 @@ export default {
     "received": "已領取",
     "unaccalimed": "未領取",
     "cancel": "取消",
-    "overdue": "逾期"
+    "overdue": "逾期",
+    "receive_status": "接收狀態"
   },
   "account_flow_type": {
     "deposit": "存款",

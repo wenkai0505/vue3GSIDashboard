@@ -8,6 +8,8 @@ import jp from "src/i18n/locales/jp"
 import th from "src/i18n/locales/th"
 import vi from "src/i18n/locales/vi"
 import id from "src/i18n/locales/id"
+import sp from "src/i18n/locales/sp"
+import br from "src/i18n/locales/br"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
 
@@ -18,7 +20,9 @@ const messages: any = {
   jp,
   th,
   vi,
-  id
+  id,
+  sp,
+  br,
   // other locales...
 }
 

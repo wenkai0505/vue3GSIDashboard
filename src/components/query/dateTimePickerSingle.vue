@@ -2,6 +2,7 @@
   <div>
     <q-input
       ref="inputElement"
+      :hide-bottom-space="true"
       v-model="dateTimeRangeLabel"
       :dense="withDense"
       :outlined="withOutlined"
