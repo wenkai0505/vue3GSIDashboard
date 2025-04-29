@@ -45,7 +45,7 @@
   const route = useRoute()
   const { numberEnumToArray } = useCommon()
 
-  const allowedAgents = ["fp1a", "dobt"]
+  const allowedAgents = ["dobt"]
   const agent_code = siteStore.agent_code.toLocaleLowerCase()
 
   const allTabs = numberEnumToArray(CMS_TYPE.Enums)
