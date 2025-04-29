@@ -524,7 +524,12 @@ export default {
     "commission_rate_setting": "Tetapan Kadar Komisen",
     "account _settings": "Tetapan Akaun",
     "commission_details": "Butiran Komisen",
-    "internal_popup": "Popup Dalaman"
+    "internal_popup": "Popup Dalaman",
+    "ai_features": "Ciri-ciri AI",
+    "ai_kol_overview": "Gambaran Keseluruhan AI KOL",
+    "ai_kol_post_gen": "Penjana Pos AI KOL",
+    "task_list": "Senarai Tugas",
+    "single_call": "Panggilan Tunggal"
   },
   "btn": {
     "query": "Parameter",
@@ -1176,7 +1181,14 @@ export default {
     "subordinate_valid_bet": "Pertaruhan berkesan peringkat rendah",
     "shareholder_commission": "Bahagian pemegang saham",
     "active_commission": "Aktif",
-    "settlement_commission": "Bahagian penyelesaian"
+    "settlement_commission": "Bahagian penyelesaian",
+    "message_management_center": "Pusat Pengurusan Mesej",
+    "total_messages": "Jumlah Mesej",
+    "ai_replies": "Balasan AI",
+    "follower_messages": "Mesej Pengikut",
+    "chat_bot_cost": "Kos Chat Bot",
+    "service_status": "Status Perkhidmatan",
+    "follower_growth": "Pertumbuhan & Wawasan Pengikut (Berbilang Akaun)"
   },
   "message": {
     "success": "Berjaya",

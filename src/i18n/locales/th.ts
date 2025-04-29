@@ -524,7 +524,13 @@ export default {
     "commission_rate_setting": "การตั้งค่าส่วนแบ่ง",
     "account _settings": "การตั้งค่าบัญชี",
     "commission_details": "รายละเอียดคอมมิชชั่น",
-    "internal_popup": "ป๊อปอัพภายใน"
+    "internal_popup": "ป๊อปอัพภายใน",
+    "ai_features": "ฟังก์ชัน AI",
+    "ai_kol_overview": "ภาพรวม AI KOL",
+    "ai_kol_post_gen": "สร้างโพสต์ AI KOL",
+    "ai_voice_bot": "บอทเสียง AI",
+    "task_list": "รายการงาน",
+    "single_call": "การเรียกใช้ครั้งเดียว"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1176,7 +1182,14 @@ export default {
     "subordinate_valid_bet": "ยอดเดิมพันที่ใช้ได้ของสายงาน",
     "shareholder_commission": "ค่าคอมมิชชันผู้ถือหุ้น",
     "active_commission": "ค่าคอมมิชชันผู้ใช้งาน",
-    "settlement_commission": "ค่าคอมมิชชันการสรุปยอด"
+    "settlement_commission": "ค่าคอมมิชชันการสรุปยอด",
+    "message_management_center": "ศูนย์จัดการข้อความ",
+    "total_messages": "ข้อความทั้งหมด",
+    "ai_replies": "การตอบกลับของ AI",
+    "follower_messages": "ข้อความจากผู้ติดตาม",
+    "chat_bot_cost": "ค่าใช้จ่ายแชทบอท",
+    "service_status": "สถานะการให้บริการ",
+    "follower_growth": "การเติบโตและข้อมูลเชิงลึกของผู้ติดตาม (หลายบัญชี)"
   },
   "message": {
     "success": "ความสำเร็จ",

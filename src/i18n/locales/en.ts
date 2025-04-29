@@ -524,7 +524,13 @@ export default {
     "commission_rate_setting": "Commission Rate Setting",
     "account _settings": "Account Settings",
     "commission_details": "Commission Details",
-    "internal_popup": "Internal Popup"
+    "internal_popup": "Internal Popup",
+    "ai_features": "AI Features",
+    "ai_kol_overview": "AI KOL Overview",
+    "ai_kol_post_gen": "AI KOL Post Generator",
+    "ai_voice_bot": "AI Voice Bot",
+    "task_list": "Task List",
+    "single_call": "Single Call"
   },
   "btn": {
     "query": "params",
@@ -1176,7 +1182,14 @@ export default {
     "subordinate_valid_bet": "Subordinate Valid Bet",
     "shareholder_commission": "Shareholder Commission",
     "active_commission": "Active Commission",
-    "settlement_commission": "Settlement Commission"
+    "settlement_commission": "Settlement Commission",
+    "message_management_center": "Message Management Center",
+    "total_messages": "Total Messages",
+    "ai_replies": "AI Replies",
+    "follower_messages": "Follower Messages",
+    "chat_bot_cost": "Chat Bot Cost",
+    "service_status": "Service Status",
+    "follower_growth": "Follower Growth & Insights (Multi-Account)"
   },
   "message": {
     "success": "Success",

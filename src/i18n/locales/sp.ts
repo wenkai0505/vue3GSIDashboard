@@ -524,7 +524,13 @@ export default {
     "commission_rate_setting": "Configuración de Tasa de Comisión",
     "account _settings": "Configuración de Cuenta",
     "commission_details": "Detalles de Comisión",
-    "internal_popup": "Ventana Emergente Interna"
+    "internal_popup": "Ventana Emergente Interna",
+    "ai_features": "Funciones de IA",
+    "ai_kol_overview": "Descripción general de AI KOL",
+    "ai_kol_post_gen": "Generador de publicaciones de AI KOL",
+    "ai_voice_bot": "Bot de Voz de IA",
+    "task_list": "Lista de Tareas",
+    "single_call": "Llamada Única"
   },
   "btn": {
     "query": "parámetros",
@@ -1176,7 +1182,14 @@ export default {
     "subordinate_valid_bet": "Apuesta válida del subordinado",
     "shareholder_commission": "Comisión del accionista",
     "active_commission": "Comisión Activa",
-    "settlement_commission": "Comisión de Liquidación"
+    "settlement_commission": "Comisión de Liquidación",
+    "message_management_center": "Centro de gestión de mensajes",
+    "total_messages": "Mensajes Totales",
+    "ai_replies": "Respuestas de IA",
+    "follower_messages": "Mensajes de Seguidores",
+    "chat_bot_cost": "Costo de Chat Bot",
+    "service_status": "Estado del Servicio",
+    "follower_growth": "Crecimiento e Insights de Seguidores (Multi-Cuenta)"
   },
   "message": {
     "success": "Éxito",

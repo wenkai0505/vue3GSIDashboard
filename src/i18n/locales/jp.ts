@@ -524,7 +524,13 @@ export default {
     "commission_rate_setting": "分配率設定",
     "account _settings": "アカウント設定",
     "commission_details": "手数料明細",
-    "internal_popup": "内部ポップアップ"
+    "internal_popup": "内部ポップアップ",
+    "ai_features": "AI機能",
+    "ai_kol_overview": "AI KOL概要",
+    "ai_kol_post_gen": "AI KOL投稿生成",
+    "ai_voice_bot": "AI音声ボット",
+    "task_list": "タスクリスト",
+    "single_call": "単一呼び出し"
   },
   "btn": {
     "query": "フィルター",
@@ -1176,7 +1182,14 @@ export default {
     "subordinate_valid_bet": "下位有効ベット",
     "shareholder_commission": "株主コミッション",
     "active_commission": "アクティブコミッション",
-    "settlement_commission": "決済コミッション"
+    "settlement_commission": "決済コミッション",
+    "message_management_center": "メッセージ管理センター",
+    "total_messages": "総メッセージ数",
+    "ai_replies": "AI返信数",
+    "follower_messages": "フォローメッセージ数",
+    "chat_bot_cost": "チャットボット費用",
+    "service_status": "サービス状況",
+    "follower_growth": "フォロワー増加とインサイト（複数アカウント）"
   },
   "message": {
     "success": "成功",

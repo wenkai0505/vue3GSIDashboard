@@ -523,7 +523,14 @@ export default {
     "shareholder_proxy": "",
     "commission_rate_setting": "",
     "account _settings": "",
-    "commission_details": ""
+    "commission_details": "",
+    "internal_popup": "",
+    "ai_features": "",
+    "ai_kol_overview": "",
+    "ai_kol_post_gen": "",
+    "ai_voice_bot": "",
+    "task_list": "",
+    "single_call": ""
   },
   "btn": {
     "query": "",
@@ -755,18 +762,19 @@ export default {
     "shareholder_level": "",
     "shareholder_account": "",
     "x_second": "{num} seconds",
-    "no_reload": "No Reload"
+    "no_reload": "No Reload",
+    "is_betting": ""
   },
   "table_header": {
-    "amount": "",
-    "date": "",
-    "member": "member",
+    "payment_gateway": "",
+    "member": "",
     "before_after_login": "",
     "member_account": "",
     "account_flow_number": "",
     "account_flow_time": "",
     "account_flow_type": "",
     "account_flow_object": "",
+    "amount": "",
     "account_flow_before_amount": "",
     "account_flow_after_amount": "",
     "recommender": "",
@@ -855,6 +863,7 @@ export default {
     "email": "",
     "phone_number": "",
     "record": "",
+    "date": "",
     "keyword": "",
     "site": "",
     "browse_quantity": "",
@@ -1165,7 +1174,22 @@ export default {
     "calculate_mode": "",
     "role": "",
     "capped_commission": "",
-    "shareholder_level": ""
+    "shareholder_level": "",
+    "rebate_calculation_mode": "",
+    "is_betting": "",
+    "total_betting": "",
+    "total_win_loss": "",
+    "subordinate_valid_bet": "",
+    "shareholder_commission": "",
+    "active_commission": "",
+    "settlement_commission": "",
+    "message_management_center": "",
+    "total_messages": "",
+    "ai_replies": "",
+    "follower_messages": "",
+    "chat_bot_cost": "",
+    "service_status": "",
+    "follower_growth": ""
   },
   "message": {
     "success": "",
@@ -1211,7 +1235,9 @@ export default {
     "done": "",
     "pending": "",
     "pendings": "",
-    "inactive": ""
+    "inactive": "",
+    "cancelled": "",
+    "blocked": ""
   },
   "commission_group": {
     "default": "",

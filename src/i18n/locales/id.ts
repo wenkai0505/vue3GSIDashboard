@@ -524,7 +524,13 @@ export default {
     "commission_rate_setting": "Pengaturan Persentase Komisi",
     "account _settings": "Pengaturan Akun",
     "commission_details": "Rincian Komisi",
-    "internal_popup": "Popup Internal"
+    "internal_popup": "Popup Internal",
+    "ai_features": "Fitur AI",
+    "ai_kol_overview": "Ikhtisar AI KOL",
+    "ai_kol_post_gen": "Generator Postingan AI KOL",
+    "ai_voice_bot": "Bot Suara AI",
+    "task_list": "Daftar Tugas",
+    "single_call": "Panggilan Tunggal"
   },
   "btn": {
     "query": "parameter",
@@ -1176,7 +1182,14 @@ export default {
     "subordinate_valid_bet": "Taruhan Valid Bawahan",
     "shareholder_commission": "Komisi Pemegang Saham",
     "active_commission": "Komisi Aktif",
-    "settlement_commission": "Komisi Penyelesaian"
+    "settlement_commission": "Komisi Penyelesaian",
+    "message_management_center": "Pusat Manajemen Pesan",
+    "total_messages": "Total Pesan",
+    "ai_replies": "Balasan AI",
+    "follower_messages": "Pesan dari Pengikut",
+    "chat_bot_cost": "Biaya Chat Bot",
+    "service_status": "Status Layanan",
+    "follower_growth": "Pertumbuhan & Wawasan Pengikut (Akun Ganda)"
   },
   "message": {
     "success": "Sukses",

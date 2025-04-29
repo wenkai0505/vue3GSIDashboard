@@ -524,7 +524,13 @@ export default {
     "commission_rate_setting": "Cài đặt tỷ lệ hoa hồng",
     "account _settings": "Cài đặt tài khoản",
     "commission_details": "Chi tiết hoa hồng",
-    "internal_popup": "Cửa sổ bật lên nội bộ"
+    "internal_popup": "Cửa sổ bật lên nội bộ",
+    "ai_features": "Chức năng AI",
+    "ai_kol_overview": "Tổng quan AI KOL",
+    "ai_kol_post_gen": "Tạo bài viết AI KOL",
+    "ai_voice_bot": "Bot Giọng Nói AI",
+    "task_list": "Danh sách nhiệm vụ",
+    "single_call": "Lần gọi đơn"
   },
   "btn": {
     "query": "thông số",
@@ -1176,7 +1182,14 @@ export default {
     "subordinate_valid_bet": "Cược hợp lệ cấp dưới",
     "shareholder_commission": "Hoa hồng cổ đông",
     "active_commission": "Hoa hồng hoạt động",
-    "settlement_commission": "Hoa hồng quyết toán"
+    "settlement_commission": "Hoa hồng quyết toán",
+    "message_management_center": "Trung tâm quản lý tin nhắn",
+    "total_messages": "Tổng số tin nhắn",
+    "ai_replies": "Số lần phản hồi của AI",
+    "follower_messages": "Tin nhắn từ người theo dõi",
+    "chat_bot_cost": "Chi phí Chat Bot",
+    "service_status": "Trạng thái dịch vụ",
+    "follower_growth": "Tăng trưởng & Thông tin người theo dõi (nhiều tài khoản)"
   },
   "message": {
     "success": "Thành công",

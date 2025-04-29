@@ -2376,6 +2376,40 @@ export const routes: RouteRecordRaw[] = [
       //   }
       // },
       {
+        path: "/AIFeatures",
+        redirect: "/AIFeatures/AIVoiceBot",
+        meta: {
+          breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
+          icon: "robot",
+          menuShow: ["admin", "agent", "anibetAgent"],
+        },
+        children: [
+          {
+            path: "/AIFeatures/AIVoiceBot/",
+            component: () => import("pages/AIFeatures/AIVoiceBot/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "AI語音助手", i18nKey: "menu.ai_voice_bot", link: "/" }],
+              icon: "robot",
+              menuShow: ["admin", "agent", "anibetAgent"]
+            },
+            children: [
+              {
+                path: "TaskList",
+                name: "TaskList",
+                component: () => import("pages/AIFeatures/AIVoiceBot/List.vue"),
+                meta: {}
+              },
+              {
+                path: "AddTask",
+                name: "AddTask",
+                component: () => import("pages/AIFeatures/AIVoiceBot/Add.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/MessageAgentCenter",
         redirect: "/MessageAgentCenter/AgentNewestAnnouncement/",
         meta: {

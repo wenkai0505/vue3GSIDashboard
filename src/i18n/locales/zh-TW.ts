@@ -524,7 +524,13 @@ export default {
     "commission_rate_setting": "佔成設定",
     "account _settings": "帳號設定",
     "commission_details": "佣金明細",
-    "internal_popup": "內部彈窗"
+    "internal_popup": "內部彈窗",
+    "ai_features": "AI功能",
+    "ai_kol_overview": "AI KOL總覽",
+    "ai_kol_post_gen": "AI KOL貼文生成",
+    "ai_voice_bot": "AI語音助手",
+    "task_list": "呼叫任務",
+    "single_call": "單筆呼叫"
   },
   "btn": {
     "query": "篩選",
@@ -1176,7 +1182,14 @@ export default {
     "subordinate_valid_bet": "下級有效投注",
     "shareholder_commission": "股東佔成",
     "active_commission": "活躍佔成",
-    "settlement_commission": "結算佔成"
+    "settlement_commission": "結算佔成",
+    "message_management_center": "訊息管理中心",
+    "total_messages": "总消息量",
+    "ai_replies": "AI回覆量",
+    "follower_messages": "粉絲訊息量",
+    "chat_bot_cost": "Chat Bot費用",
+    "service_status": "服務狀態",
+    "follower_growth": "粉絲增長與洞察（多帳號）"
   },
   "message": {
     "success": "成功",
