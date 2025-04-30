@@ -451,6 +451,7 @@
     "activeStatus",
     "gamingSite",
     "gamingSiteAll",
+    "calculateType",
     "receiveDateType",
     "bettingStatus"
   ]
@@ -542,6 +543,7 @@
     useCollaborationDomain: "title",
     useGamingSite: "gaming_site",
     useGamingSiteAll: "gaming_site",
+    useCalculateType: "calculate_type",
     useBettingStatus: "enable"
   }
 

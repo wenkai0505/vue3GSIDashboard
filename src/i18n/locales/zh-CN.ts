@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "股东代理",
     "commission_rate_setting": "占成设定",
     "account _settings": "账号设定",
-    "commission_details": "佣金明细"
+    "commission_details": "佣金明细",
+    "internal_popup": "内部弹窗"
   },
   "btn": {
     "query": "筛选",
@@ -759,8 +760,6 @@ export default {
     "is_betting": "可否投注"
   },
   "table_header": {
-    "amount": "金额",
-    "date": "日期",
     "payment_gateway": "支付方式",
     "member": "会员",
     "before_after_login": "登入前/后",
@@ -769,6 +768,7 @@ export default {
     "account_flow_time": "帐变时间",
     "account_flow_type": "帐变类型",
     "account_flow_object": "帐变对象",
+    "amount": "金额",
     "account_flow_before_amount": "帐变前金额",
     "account_flow_after_amount": "帐变后金额",
     "recommender": "推荐人",
@@ -857,6 +857,7 @@ export default {
     "email": "电子邮件",
     "phone_number": "手机",
     "record": "记录",
+    "date": "日期",
     "keyword": "关键字",
     "site": "站点",
     "browse_quantity": "浏览数",
@@ -1164,12 +1165,18 @@ export default {
     "device_browser": "设备/浏览器信息",
     "gaming_site": "游戏场地",
     "login_status": "登录状态",
-    "calculate_mode": "佣金计算模式",
+    "calculate_mode": "返水计算模式",
     "role": "身分",
     "capped_commission": "封顶占成",
     "shareholder_level": "股东级数",
     "rebate_calculation_mode": "返水计算模式",
-    "is_betting": "可否投注"
+    "is_betting": "可否投注",
+    "total_betting": "总投注",
+    "total_win_loss": "总输赢",
+    "subordinate_valid_bet": "下级有效投注",
+    "shareholder_commission": "股东占成",
+    "active_commission": "活跃占成",
+    "settlement_commission": "结算占成"
   },
   "message": {
     "success": "成功",
@@ -1215,7 +1222,9 @@ export default {
     "done": "已派发",
     "pending": "未派发",
     "pendings": "待处理",
-    "inactive": "未启用"
+    "inactive": "未启用",
+    "cancelled": "已取消",
+    "blocked": "已阻挡"
   },
   "commission_group": {
     "default": "预设佣金",

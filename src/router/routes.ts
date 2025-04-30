@@ -511,7 +511,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/CommissionManagement/CommissionSetting",
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
-          icon: "money management",
+          icon: "rebate_manage",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_REBATE_MANAGEMENT]
         },
@@ -585,7 +585,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/ReferralCommissionManagement/CommissionSetting",
         meta: {
           breadcrumb: [{ name: "上級返佣", i18nKey: "menu.referral_commission_management", link: "/" }],
-          icon: "money management",
+          icon: "referral_rebate_manage",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
         },
@@ -712,7 +712,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/AgentMemberManagement/AgentMemberCommissionSetting",
         meta: {
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
-          icon: "member manage",
+          icon: "agent_member_manage",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT]
         },
@@ -892,7 +892,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/Collaboration/Setting",
         meta: {
           breadcrumb: [{ name: "合營代理", i18nKey: "menu.collaboration_management", link: "/" }],
-          icon: "member manage",
+          icon: "collaboration",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_COLLABORATION]
         },
@@ -989,7 +989,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/SystemSettings/NoteSettings",
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
-          icon: "system",
+          icon: "system_settings",
           menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
           permission: [PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT, PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT]
         },
@@ -1058,7 +1058,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/WebsiteSettings/BannerSettings",
         meta: {
           breadcrumb: [{ name: "網站設定", i18nKey: "menu.website_settings", link: "/" }],
-          icon: "system",
+          icon: "website_settings",
           menuShow: ["agent", "anibetAgent", "amusevip"],
           permission: [PERMISSION.Enums.A_M_WEBSITE_MANAGEMENT]
         },
@@ -1137,6 +1137,33 @@ export const routes: RouteRecordRaw[] = [
                     path: "Edit/:id",
                     component: () => import("pages/WebsiteSettings/Cms/Home/AddEdit.vue"),
                     name: "CmsHomeEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "GcashHome",
+                name: "CmsGcashHome",
+                component: () => import("pages/WebsiteSettings/Cms/GcashHome/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/GcashHome/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/GcashHome/List.vue"),
+                    name: "GcashHomeList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/GcashHome/AddEdit.vue"),
+                    name: "GcashHomeAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/GcashHome/AddEdit.vue"),
+                    name: "GcashHomeEdit",
                     meta: {}
                   }
                 ]

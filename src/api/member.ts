@@ -636,11 +636,22 @@ export const updateWithdrawSetting = async (params: Request.GetBankSettingItemLi
     }
   } else if (params.type === FUND_METHOD_TYPE.Enums.CryptoWallet) {
     payload = {
+      name: params.bank,
       payment_type_id: params.type,
       wallet_address: params.wallet_address,
       currency_brand: params.currency_brand,
       chain: params.chain,
       currency_id: params.currency
+    }
+  } else if (params.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment) {
+    payload = {
+      payment_type_id: params.type,
+      name: params.bank,
+      currency_id: params.currency,
+      payment_gateway_id: params.payment_gateway_id,
+      bank_id: params.bank_id,
+      account_number: params.card_no,
+      account_name: params.account_name
     }
   }
   return await put<Response.WithdrawSettingItem>(
@@ -665,11 +676,22 @@ export const addWithdrawSetting = async (params: Request.GetBankSettingItemList)
     }
   } else if (params.type === FUND_METHOD_TYPE.Enums.CryptoWallet) {
     payload = {
+      name: params.bank,
       payment_type_id: params.type,
       wallet_address: params.wallet_address,
       currency_brand: params.currency_brand,
       chain: params.chain,
       currency_id: params.currency
+    }
+  } else if (params.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment) {
+    payload = {
+      payment_type_id: params.type,
+      name: params.bank,
+      currency_id: params.currency,
+      payment_gateway_id: params.payment_gateway_id,
+      bank_id: params.bank_id,
+      account_number: params.card_no,
+      account_name: params.account_name
     }
   }
   return await post<Response.WithdrawSettingItem>(`withdraw/member/${params.id}/bank_card`, payload, {

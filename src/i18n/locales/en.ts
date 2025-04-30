@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "Shareholder Proxy",
     "commission_rate_setting": "Commission Rate Setting",
     "account _settings": "Account Settings",
-    "commission_details": "Commission Details"
+    "commission_details": "Commission Details",
+    "internal_popup": "Internal Popup"
   },
   "btn": {
     "query": "params",
@@ -759,8 +760,6 @@ export default {
     "is_betting": "Betting"
   },
   "table_header": {
-    "amount": "Amount",
-    "date": "Date",
     "payment_gateway": "Payment Gateway",
     "member": "member",
     "before_after_login": "Before/after login",
@@ -769,6 +768,7 @@ export default {
     "account_flow_time": "Time",
     "account_flow_type": "Type",
     "account_flow_object": "Description",
+    "amount": "Amount",
     "account_flow_before_amount": "Before Balance",
     "account_flow_after_amount": "After Balance",
     "recommender": "recommender",
@@ -857,6 +857,7 @@ export default {
     "email": "E-mail",
     "phone_number": "Phone number",
     "record": "Record",
+    "date": "Date",
     "keyword": "Keyword",
     "site": "Site",
     "browse_quantity": "Visitors Amount",
@@ -1164,12 +1165,18 @@ export default {
     "device_browser": "Device/Browser Info",
     "gaming_site": "Gaming Site",
     "login_status": "Login Status",
-    "calculate_mode": "Commission Mode",
+    "calculate_mode": "Rebate Calculation Mode",
     "role": "Identity",
     "capped_commission": "Capped Commission",
     "shareholder_level": "Shareholder Level",
     "rebate_calculation_mode": "Rebate Calculation Mode",
-    "is_betting": "Betting"
+    "is_betting": "Betting",
+    "total_betting": "Total Bet",
+    "total_win_loss": "Total Win/Loss",
+    "subordinate_valid_bet": "Subordinate Valid Bet",
+    "shareholder_commission": "Shareholder Commission",
+    "active_commission": "Active Commission",
+    "settlement_commission": "Settlement Commission"
   },
   "message": {
     "success": "Success",
@@ -1215,7 +1222,9 @@ export default {
     "done": "Distributed",
     "pending": "Pending",
     "pendings": "Pending",
-    "inactive": "Inactive"
+    "inactive": "Inactive",
+    "cancelled": "Cancelled",
+    "blocked": "Blocked"
   },
   "commission_group": {
     "default": "Default commission",

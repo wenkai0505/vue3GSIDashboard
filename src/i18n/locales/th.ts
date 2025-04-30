@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "ตัวแทนผู้ถือหุ้น",
     "commission_rate_setting": "การตั้งค่าส่วนแบ่ง",
     "account _settings": "การตั้งค่าบัญชี",
-    "commission_details": "รายละเอียดคอมมิชชั่น"
+    "commission_details": "รายละเอียดคอมมิชชั่น",
+    "internal_popup": "ป๊อปอัพภายใน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -761,14 +762,13 @@ export default {
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
     "member": "สมาชิก",
-    "amount": "จำนวนเงิน",
-    "date": "วันที่",
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
     "member_account": "บัญชีสมาชิก",
     "account_flow_number": "บัตรประจำตัวประชาชน",
     "account_flow_time": "เวลา",
     "account_flow_type": "พิมพ์",
     "account_flow_object": "คำอธิบาย",
+    "amount": "จำนวนเงิน",
     "account_flow_before_amount": "ก่อนยอดคงเหลือ",
     "account_flow_after_amount": "หลังจากยอดคงเหลือ",
     "recommender": "ผู้แนะนำ",
@@ -857,6 +857,7 @@ export default {
     "email": "อีเมล",
     "phone_number": "หมายเลขโทรศัพท์",
     "record": "บันทึก",
+    "date": "วันที่",
     "keyword": "คำสำคัญ",
     "site": "เว็บไซต์",
     "browse_quantity": "จำนวนผู้เยี่ยมชม",
@@ -1164,12 +1165,18 @@ export default {
     "device_browser": "ข้อมูลอุปกรณ์/เบราว์เซอร์",
     "gaming_site": "พื้นเกม",
     "login_status": "สถานะการเข้าสู่ระบบ",
-    "calculate_mode": "โหมดคำนวณค่าคอมมิชชั่น",
+    "calculate_mode": "โหมดการคำนวณเงินคืน",
     "role": "ตัวตน",
     "capped_commission": "คอมมิชชั่นสูงสุดที่จำกัด",
     "shareholder_level": "ระดับผู้ถือหุ้น",
     "rebate_calculation_mode": "โหมดคำนวณเงินคืน",
-    "is_betting": "สามารถเดิมพันได้หรือไม่"
+    "is_betting": "สามารถเดิมพันได้หรือไม่",
+    "total_betting": "เดิมพันทั้งหมด",
+    "total_win_loss": "ยอดได้เสียรวม",
+    "subordinate_valid_bet": "ยอดเดิมพันที่ใช้ได้ของสายงาน",
+    "shareholder_commission": "ค่าคอมมิชชันผู้ถือหุ้น",
+    "active_commission": "ค่าคอมมิชชันผู้ใช้งาน",
+    "settlement_commission": "ค่าคอมมิชชันการสรุปยอด"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1215,7 +1222,9 @@ export default {
     "done": "กระจาย",
     "pending": "รอดำเนินการ",
     "pendings": "รอดำเนินการ",
-    "inactive": "ยังไม่ได้เปิดใช้งาน"
+    "inactive": "ยังไม่ได้เปิดใช้งาน",
+    "cancelled": "ยกเลิก",
+    "blocked": "ถูกบล็อค"
   },
   "commission_group": {
     "default": "ค่าคอมมิชชั่นเริ่มต้น",

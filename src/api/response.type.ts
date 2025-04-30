@@ -1400,6 +1400,7 @@ export type GetGatewayList = GatewayItem[]
 export type GatewatItemDetail = GatewayItem & {
   master_ids: number[]
   agent_ids: number[]
+  support_bank: number[]
 }
 
 export type PaymentImage = {
@@ -2253,6 +2254,8 @@ export type WithdrawSettingItem = {
   wallet_address: string
   currency_brand: string
   chain: string
+  payment_gateway_id: number
+  bank_id: number
 }
 
 export type CmsItem = {
@@ -2296,6 +2299,7 @@ export type CmsSettingItem = {
   pop_up_img: string[]
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
+  pop_up_content: string
 }
 
 export type CmsEntranceItem = {

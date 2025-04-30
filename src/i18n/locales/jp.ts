@@ -523,7 +523,8 @@ export default {
     "shareholder_proxy": "株主代理人",
     "commission_rate_setting": "分配率設定",
     "account _settings": "アカウント設定",
-    "commission_details": "手数料明細"
+    "commission_details": "手数料明細",
+    "internal_popup": "内部ポップアップ"
   },
   "btn": {
     "query": "フィルター",
@@ -760,8 +761,6 @@ export default {
   },
   "table_header": {
     "payment_gateway": "支払い方法",
-    "amount": "金額",
-    "date": "日付",
     "member": "会員",
     "before_after_login": "ログイン前/後",
     "member_account": "会員アカウント",
@@ -769,6 +768,7 @@ export default {
     "account_flow_time": "取引時間",
     "account_flow_type": "取引タイプ",
     "account_flow_object": "取引対象",
+    "amount": "金額",
     "account_flow_before_amount": "取引前の残高",
     "account_flow_after_amount": "取引後の残高",
     "recommender": "紹介者",
@@ -857,6 +857,7 @@ export default {
     "email": "メールアドレス",
     "phone_number": "電話番号",
     "record": "レコード",
+    "date": "日付",
     "keyword": "キーワード",
     "site": "サイト",
     "browse_quantity": "ページビュー数",
@@ -1164,12 +1165,18 @@ export default {
     "device_browser": "デバイス/ブラウザ情報",
     "gaming_site": "ゲームグラウンド",
     "login_status": "ログイン状態",
-    "calculate_mode": "手数料モード",
+    "calculate_mode": "リベート計算モード",
     "role": "身元",
     "capped_commission": "上限コミッション",
     "shareholder_level": "株主レベル",
     "rebate_calculation_mode": "リベート計算モード",
-    "is_betting": "ベット可能か"
+    "is_betting": "ベット可能か",
+    "total_betting": "総投注額",
+    "total_win_loss": "総収支",
+    "subordinate_valid_bet": "下位有効ベット",
+    "shareholder_commission": "株主コミッション",
+    "active_commission": "アクティブコミッション",
+    "settlement_commission": "決済コミッション"
   },
   "message": {
     "success": "成功",
@@ -1215,7 +1222,9 @@ export default {
     "done": "派遣済み",
     "pending": "未派遣",
     "pendings": "処理待ち",
-    "inactive": "未有効"
+    "inactive": "未有効",
+    "cancelled": "キャンセル",
+    "blocked": "ブロックされました"
   },
   "commission_group": {
     "default": "デフォルトの手数料",

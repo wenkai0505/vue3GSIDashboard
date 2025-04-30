@@ -103,3 +103,7 @@ export const getGatewayRemark = async (params: { trans_code: string; lang: strin
     }
   )
 }
+
+export const getThirdGatewayList = async (params: Request.SetGatewayMasterIds) => {
+  return get(`payment/gateway/${params.id}/bank`, {}, { name: "getThirdGatewayList" })
+}
