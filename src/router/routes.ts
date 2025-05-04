@@ -2400,9 +2400,9 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "AddTask",
-                name: "AddTask",
-                component: () => import("pages/AIFeatures/AIVoiceBot/Add.vue"),
+                path: "SingleCall",
+                name: "SingleCall",
+                component: () => import("pages/AIFeatures/AIVoiceBot/SingleCall.vue"),
                 meta: {}
               }
             ]

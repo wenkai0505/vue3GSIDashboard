@@ -12,6 +12,7 @@ import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
 import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
+import { getVoiceBotList } from "@/api/AIVoiceBot"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -119,7 +120,7 @@ export const useQueryStore = defineStore("queryStore", {
       gameIdMap: {} as GameDropdownMap,
       gameSiteDropdown: [] as DropdownType[],
       permissionList: {} as PermissionList,
-      accountFlowType: [] as Array<{ label: string; value: number }>,
+      accountFlowType: [] as Array<{ label: string; value: string }>,
       memberTags: [] as Response.MemberTags[],
       reloadIntervalDropdown: [
         {
@@ -134,7 +135,8 @@ export const useQueryStore = defineStore("queryStore", {
           label: 'x_second',
           value: 30
         }
-      ] as DropdownType[]
+      ] as DropdownType[],
+      voiceBotList: [] as Array<{ label: string; value: number }>,
     }
   },
   actions: {
@@ -249,6 +251,24 @@ export const useQueryStore = defineStore("queryStore", {
         }
         this.currencyList.push(newItem as never)
       }
+    },
+
+    async getVoiceBotList() {
+      const { data } = await getVoiceBotList()
+      if (!data || Object.keys(data).length === 0) {
+        this.voiceBotList.length = 0
+        return
+      }
+      if (data) {
+        this.voiceBotList = []
+      }
+
+      data.forEach((item) => {
+        this.voiceBotList.push({
+          label: item,
+          value: item
+        })
+      })
     },
 
     getActionTypeList() {

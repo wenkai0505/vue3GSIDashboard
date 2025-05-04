@@ -345,6 +345,13 @@ export default {
     "welcome_backend_system": "",
     "allow": "",
     "deny": "",
+    "not_connected": "",
+    "willing": "",
+    "unwilling": "",
+    "considering": "",
+    "call": "",
+    "or": "",
+    "call_details": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -602,7 +609,13 @@ export default {
     "add_gift_money": "",
     "single_distribution": "",
     "batch_distribution": "",
-    "sub_details": ""
+    "sub_details": "",
+    "view_post": "",
+    "delete_post": "",
+    "message_details": "",
+    "batch_delete": "",
+    "call": "",
+    "play": ""
   },
   "game": {
     "bingoKitty": "",
@@ -678,6 +691,8 @@ export default {
     "member_pw": ""
   },
   "query_params": {
+    "intend_status": "",
+    "creation_time": "",
     "member_account": "",
     "account": "",
     "general_agent_account": "",
@@ -1189,7 +1204,23 @@ export default {
     "follower_messages": "",
     "chat_bot_cost": "",
     "service_status": "",
-    "follower_growth": ""
+    "follower_growth": "",
+    "followers": "",
+    "following": "",
+    "posts": "",
+    "kol_analysis": "",
+    "followers_count": "",
+    "posts_count": "",
+    "reach": "",
+    "impressions": "",
+    "post_performance_analysis": "",
+    "post_likes": "",
+    "number_of_comments": "",
+    "follower_account": "",
+    "engagement_rate": "",
+    "voice_bot_name": "",
+    "dial_out_time": "",
+    "intend_status": ""
   },
   "message": {
     "success": "",
@@ -1634,7 +1665,24 @@ export default {
     "maximum_commission_rate": "",
     "starting_commission_shareholder": "",
     "decreases_each_level": "",
-    "edit_shareholder": ""
+    "edit_shareholder": "",
+    "in_use_normally": "",
+    "stop": "",
+    "select_kol_account": "",
+    "select_publishing_method": "",
+    "stories": "",
+    "posts": "",
+    "post_settings": "",
+    "post_content_language": "",
+    "upload_example_image": "",
+    "background": "",
+    "pose_action": "",
+    "outfit": "",
+    "facial_expression": "",
+    "please_keywords_food": "",
+    "preview_post_caption": "",
+    "generate_image_content": "",
+    "confirm_publishing": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

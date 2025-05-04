@@ -1753,3 +1753,10 @@ export type GetCollaborationDomain = BaseRequest & {
   offset: number
   size: number
 }
+
+export type GetAIVoiceBotList = BaseRequest & {
+  start: string
+  end: string
+  intendStatus: number
+  enable: boolean
+}

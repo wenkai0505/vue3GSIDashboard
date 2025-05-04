@@ -32,12 +32,13 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive } from "vue"
+  import { ref, reactive, onMounted } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useSiteStore } from "@/stores/siteStore"
+
+  const route = useRoute()
+  const router = useRouter()
 
   const splitterModel = ref(100)
-  const siteStore = useSiteStore()
 
   const tabs = reactive({
     list: [
@@ -46,28 +47,17 @@
         i18nKey: "menu.task_list"
       },
       {
-        routerName: "AddTask",
+        routerName: "SingleCall",
         i18nKey: "menu.single_call"
       }
     ],
-    selector: "TaskList"
+    selector: ""
   })
-
-  const route = useRoute()
-  const router = useRouter()
   onMounted(() => {
-    //信用版隱藏派發清單
-    if (siteStore.isCredit) {
-      tabs.list = tabs.list.filter((tab) => tab.routerName !== "MemberLevelRewardList")
-    }
-    if (route.name === "MemberLevelSetting") {
-      router
-        .push({
+      router.push({
           name: tabs.list[0].routerName
-        })
-        .then(() => {
-          tabs.selector = tabs.list[0].routerName
-        })
-    }
+    }).then(() => {
+      tabs.selector = tabs.list[0].routerName
+    })
   })
 </script>

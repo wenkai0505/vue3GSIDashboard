@@ -2381,3 +2381,18 @@ export type GiftQuota = {
     dateTime: string
   }
 }
+
+export type AIVoiceBotItem = {
+  AgentID: number
+  voice_bot_name: string
+  phone_number: string
+  dial_out_time: string
+  call_duration: string
+  hang_up_by: number
+  intend_status: number
+  status: number
+}
+
+export type GetAIVoiceBotList = AIVoiceBotItem[]
+
+export type GetVoiceBotList = string[]
