@@ -2381,3 +2381,64 @@ export type GiftQuota = {
     dateTime: string
   }
 }
+
+export type AiKolAccount = {
+  kols: {
+    account: string
+    remark: string
+    followers: number
+    following: number
+    posts: number
+  }[]
+}
+export type AiKolSystemInfo = {
+  system_info: {
+    total_message_count: number
+    total_ai_response_count: number
+    total_follower_request_count: number
+    chatbot_fee: number
+    status: number
+  }
+  follower_growth: {
+    date: string
+    follower_growth_data: {
+      account: string
+      followers: number
+    }[]
+  }
+}
+export type AiKolAnalysisInfo = {
+  analysis_info: {
+    kol: {
+      account: string
+      followers: number
+      following: number
+      posts: number
+    }
+    reach_count: number
+    impression: number
+    engagement_rate: number
+  }
+  posts: {
+    account: string
+    post_id: number
+    date: string
+    like_count: number
+    comment_count: number
+    reach_count: number
+  }[]
+  chats: {
+    account: string
+    chat_id: number
+    follower_account: string
+    follower_nick_name: string
+    follower_request_count: number
+    ai_response_count: number
+  }[]
+  messages: {
+    sender_type: string
+    sender_name: string
+    content: number
+    sent_at: string
+  }[]
+}
