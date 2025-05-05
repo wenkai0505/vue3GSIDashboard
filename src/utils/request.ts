@@ -47,7 +47,6 @@ const instance: AxiosInstance = axios.create({
 
 instance.interceptors.request.use(
   (config) => {
-    console.log(config)
     if (VITE_IS_MOCK && config.name && ~needMockApi.indexOf(config.name)) {
       config.baseURL = `http://${VITE_APP_MOCK_BASE_API_PATH}${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     } else {
