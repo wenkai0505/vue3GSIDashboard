@@ -47,10 +47,16 @@ const instance: AxiosInstance = axios.create({
 
 instance.interceptors.request.use(
   (config) => {
+    console.log(config)
     if (VITE_IS_MOCK && config.name && ~needMockApi.indexOf(config.name)) {
       config.baseURL = `http://${VITE_APP_MOCK_BASE_API_PATH}${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     } else {
       config.baseURL += `${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
+    }
+
+    const { usePlatform = false } = config
+    if (usePlatform) {
+      config.baseURL = config.baseURL?.replace(/(https:\/\/[^\/]+)(\/v1\/.*)/, "$1/platform$2")
     }
 
     const { useFormData = false } = config
