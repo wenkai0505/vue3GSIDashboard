@@ -53,6 +53,11 @@ instance.interceptors.request.use(
       config.baseURL += `${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     }
 
+    const { usePlatform = false } = config
+    if (usePlatform) {
+      config.baseURL = config.baseURL?.replace(/(https:\/\/[^\/]+)(\/v1\/.*)/, "$1/platform$2")
+    }
+
     const { useFormData = false } = config
     if (useFormData) {
       config.headers["Content-Type"] = "multipart/form-data"

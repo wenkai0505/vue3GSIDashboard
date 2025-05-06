@@ -34,5 +34,12 @@ declare module "axios" {
      * @有值時 Api path會改成該值
      */
     fixedApiPath?: string
+
+    /**
+     * api是否是新架構platform
+     *
+     * 預設為 false
+     */
+    usePlatform?: boolean
   }
 }
