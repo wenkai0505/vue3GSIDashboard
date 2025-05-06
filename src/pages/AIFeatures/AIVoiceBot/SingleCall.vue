@@ -21,25 +21,25 @@
           <template #body="props">
             <q-tr>
               <!--語音助理-->
-              <q-td key="voice_bot_name" :props="props">
-                {{ props.row.voice_bot_name }}
+              <q-td key="voice_type" :props="props">
+                {{ props.row.voice_type }}
               </q-td>
               <!--電話-->
-              <q-td key="phone_number" :props="props">
-                {{ props.row.phone_number }}
+              <q-td key="to_number" :props="props">
+                {{ props.row.to_number }}
               </q-td>
               <!--撥出時間-->
-              <q-td key="dial_out_time" :props="props">
-                {{ genTimeFormat(props.row.dial_out_time, "yyyy-MM-dd HH:mm:ss", false) }}
+              <q-td key="start_time" :props="props">
+                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss", false) }}
               </q-td>
               <!--意向標籤-->
-              <q-td key="intend_status" :props="props">
-                {{ $t(getIntendStatusI18nKey(props.row.intend_status)) }}
+              <q-td key="intend" :props="props">
+                {{ $t(getIntendStatusI18nKey(props.row.intend)) }}
               </q-td>
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="detailDialog = true">
+                <q-btn flat fab-mini color="blue" @click="loadVoiceBotInfo(props.row)">
                   {{ $t("btn.details") }}
                 </q-btn>
               </q-td>
@@ -56,27 +56,45 @@
   </div>
 
   <!-- 撥出彈窗 -->
-  <dialog-comp v-model="callDialog" :configs="dialogConfigs.call" max-width="500px" persistent>
+  <dialog-comp v-model="callDialog" :configs="dialogConfigs.call" max-width="450px" persistent>
     <template #mainContent>
-      <AIVoiceBot name="AIVoiceBot" v-model="voice_bot" @update:model-value="console.log(voice_bot)" />
+      <AIVoiceBot ref="AIVoiceBotRef" name="AIVoiceBot" :rules="[rules.required()]" v-model="voice_bot" />
+      <audio
+        ref="audioExample"
+        src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+        preload="metadata"
+      />
       <q-btn
         color="success"
         class="full-width full-height q-mt-sm q-mb-md"
         :loading="playSpinShow"
         icon="arrow_right"
+        @click="audioExample?.play()"
         >{{ $t("btn.play") }}</q-btn
       >
       <div class="q-pa-md bg-grey-3 rounded-borders">
-        <div class="col-12 row justify-between no-wrap q-gutter-xs q-mb-lg">
+        <div class="col-12 row justify-between no-wrap q-gutter-xs">
           <q-select
+            ref="countryCodeRef"
             class="col-3 required"
             dense
             outlined
+            map-options
+            emit-value
+            :rules="[rules.required()]"
             v-model="countryCode"
             :options="columnCountryCode?.values"
             :label="countryCodeLabel"
           />
-          <q-input class="col-9 required" outlined dense v-model="phone_number" :label="$t('table_header.phone_number')" />
+          <q-input
+            ref="phoneNumberRef"
+            class="col-9 required"
+            outlined
+            dense
+            :rules="[rules.required()]"
+            v-model="phone_number"
+            :label="$t('table_header.phone_number')"
+          />
         </div>
         <div class="row justify-between items-center q-mb-lg">
           <span class="line col-5"></span>
@@ -85,12 +103,12 @@
         </div>
         <div class="q-px-xl">
           <div class="row justify-between items-center">
-            <div class="phone_btn" v-for="(num, index) in 9" :key="index">{{ num }}</div>
-            <div class="phone_btn">＊</div>
-            <div class="phone_btn">0</div>
-            <div class="phone_btn">＃</div>
+            <div class="phone_btn" v-for="(num, index) in 9" :key="index" @click="phone_number += num">{{ num }}</div>
+            <div class="phone_btn" @click="phone_number += '*'">＊</div>
+            <div class="phone_btn" @click="phone_number += '0'">0</div>
+            <div class="phone_btn" @click="phone_number += '#'">＃</div>
           </div>
-          <div class="phone_btn q-mx-auto bg-primary">
+          <div class="phone_btn q-mx-auto bg-primary" @click="call">
             <q-icon size="md" name="call" />
           </div>
         </div>
@@ -116,20 +134,38 @@
               <div id="progress" :style="{ width: progressPercentage + '%' }"></div>
             </div>
             <span class="text-primary" id="time">{{ formattedCurrentTime }} / {{ formattedDuration }}</span>
-            <q-btn outline color="main-color" >
+            <q-btn outline color="main-color">
               {{ $t("btn.download") }}
             </q-btn>
           </div>
-          <div class="bg-grey-3 q-px-lg q-py-md full-width rounded-borders">
-            <div class="row items-center justify-end">
-              <span class="text-weight-bold message">{{ $t("table_header.voice_bot_name") }}</span>
+          <div class="bg-grey-3 q-px-lg q-py-md full-width rounded-borders message_wrapper">
+            <div class="row justify-end q-mb-sm" v-for="(message, index) in 10" :key="index">
+              <span class="message">{{ $t("table_header.voice_bot_name") }}</span>
             </div>
-
+            <div class="row justify-start q-mb-sm" v-for="(message, index) in 10" :key="index">
+              <div class="bg-primary row items-center q-mr-sm justify-center avatar">
+                <q-icon color="white" size="md" name="person" />
+              </div>
+              <span class="message">{{ $t("table_header.voice_bot_name") }}</span>
+            </div>
           </div>
-
         </div>
         <q-separator vertical inset />
-        <div class="detail_content_right col"></div>
+        <div class="detail_content_right col q-px-md column">
+          <span class="text-weight-bold text-grey-8 q-mb-md">{{ genTimeFormat(voiceBotInfo.start_time, "yyyy-MM-dd HH:mm:ss", false) }}</span>
+          <div class="member_card column bg-light-blue-1 items-center q-pa-md rounded-borders">
+            <div class="avatar_lg bg-primary row items-center justify-center q-mb-sm">
+              <q-icon color="white" size="md" name="person" />
+            </div>
+            <span class="text-primary q-mb-sm">{{ voiceBotInfo.to_number }}</span>
+            <div class="bg-white column items-center justify-center q-pa-sm rounded-borders full-width">
+              <span class="text-grey-8 q-mb-sm">{{ $t("common.call_duration") }}</span>
+              <span class="q-mb-md">{{ formatCallDuration }}</span>
+              <span class="bg-grey-6 q-mb-sm full-width line"></span>
+              <span class="text-grey-8 q-mb-sm self-start">{{ $t("query_params.intend_status") }}: {{ $t(getIntendStatusI18nKey(voiceBotInfo.intend)) }}</span>
+            </div>
+          </div>
+        </div>
       </div>
     </template>
   </dialog-comp>
@@ -146,8 +182,9 @@
   import { useDialog } from "src/hook/useDialog"
   import { REWARD_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAIVoiceBotList } from "@/api/AIVoiceBot"
+  import { getAIVoiceBotList, dialOut } from "@/api/AIVoiceBot"
   import type { GetAIVoiceBotList } from "@/api/request.type"
+  import type { VoiceBotInfoItem } from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
   import { MEMBER_COLUMN_TYPE } from "src/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -156,7 +193,9 @@
   import AIVoiceBot from "@/components/query/selects/AIVoiceBot.vue"
   import { useMember } from "src/composables/useMember"
   import { INTEND_STATUS } from "@/utils/constants"
+  import { useRule } from "src/hook/useRule"
 
+  const rules = useRule()
   const { columnCountryCode, handleGetMemberColumn } = useMember()
 
   import { usePermission } from "@/hook/usePermission"
@@ -179,7 +218,7 @@
     useTimePicker: true
   })
 
-  const voice_bot = ref("")
+  const voice_bot = ref(null)
   const countryCode = ref("")
   const phone_number = ref("")
 
@@ -188,6 +227,7 @@
     audio.value?.play()
   }
   const audio = ref<HTMLAudioElement | null>(null)
+  const audioExample = ref<HTMLAudioElement | null>(null)
   const isPlaying = ref(false)
   const currentTime = ref(0)
   const duration = ref(0)
@@ -244,37 +284,44 @@
   })
 
   async function onSubmit(queryForm: GetAIVoiceBotList) {
-    console.log(queryForm)
     await search(queryForm)
   }
 
+  // 使用 computed 將 voiceBotInfo.call_duration 轉換為 m 和 s
+  const formatCallDuration = computed(() => {
+    const seconds = Number(voiceBotInfo.value.call_duration)
+    const minutes = Math.floor(seconds / 60)
+    const secs = Math.floor(seconds % 60)
+    return `${minutes || ''} ${minutes ? 'm' : ''} ${secs || ''} ${secs ? 's' : ''}`
+  })
+
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "voice_bot_name",
+      name: "voice_type",
       label: t("table_header.voice_bot_name"),
-      field: "voice_bot_name",
+      field: "voice_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "phone_number",
+      name: "to_number",
       label: t("table_header.phone_number"),
-      field: "phone_number",
+      field: "to_number",
       sortable: false,
       align: "center"
     },
 
     {
-      name: "dial_out_time",
+      name: "start_time",
       label: t("table_header.dial_out_time"),
-      field: "dial_out_time",
+      field: "start_time",
       sortable: false,
       align: "center"
     },
     {
-      name: "intend_status",
+      name: "intend",
       label: t("table_header.intend_status"),
-      field: "intend_status",
+      field: "intend",
       sortable: false,
       align: "center"
     },
@@ -286,56 +333,81 @@
       align: "center"
     }
   ])
-  const {
-    dialog: deleteDialog,
-    openDialog: openDeleteDialog,
-    loading: deleteLoading,
-    openLoading: openDeleteLoading,
-    closeLoading: closeDeleteLoading
-  } = useDialog()
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
-    delete: {
-      dialogLabelI18nKey: "common.delete",
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleDelete
-    },
     call: {
       dialogLabelI18nKey: "common.call",
       showLabelCloseBtn: true,
       type: DialogType.VIEW
-      // submitFunction: handleCall
     },
     detail: {
       dialogLabelI18nKey: "common.call_details",
       showLabelCloseBtn: true,
       type: DialogType.VIEW
-      // submitFunction: handleCall
     }
   })
 
-  const { dialog: callDialog, openDialog: openCallDialog, closeLoading: closeCallLoading } = useDialog()
+  const { dialog: callDialog, openDialog: openCallDialog, closeDialog: closeCallDialog } = useDialog()
 
-  const { dialog: detailDialog, openDialog: openDetailDialog, closeLoading: closeDetailLoading } = useDialog()
+  const { dialog: detailDialog, openDialog: openDetailDialog, closeDialog: closeDetailDialog } = useDialog()
 
-  const dialogDataId = ref(0)
-  function onDelete(row: GetAIVoiceBotList) {
-    dialogDataId.value = row.id
-    openDeleteDialog(row)
-  }
-  async function handleDelete() {
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
+  const voiceBotInfo = ref<VoiceBotInfoItem>({
+    master_code: "",
+    voice_type: "",
+    voice_file_url: "",
+    record_file_url: "",
+    to_number: "",
+    call_id: "",
+    start_time: "",
+    end_time: "",
+    call_duration: "",
+    intend: ""
+  })
+  const loadVoiceBotInfo = async (row: VoiceBotInfoItem) => {
+    voiceBotInfo.value = row
+    console.log(voiceBotInfo.value)
+    openDetailDialog()
   }
 
   function getIntendStatusI18nKey(status: string | number): string {
     return INTEND_STATUS.I18nKeys[status as keyof typeof INTEND_STATUS.I18nKeys] || "common.unknow"
+  }
+
+  const countryCodeRef = ref<{ validate: () => void; hasError: boolean } | null>(null)
+  const phoneNumberRef = ref<{ validate: () => void; hasError: boolean } | null>(null)
+  const AIVoiceBotRef = ref<{ validate: () => void; hasError: boolean } | null>(null)
+
+  const call = async () => {
+    console.log(countryCode.value)
+    AIVoiceBotRef.value?.validate()
+    countryCodeRef.value?.validate()
+    phoneNumberRef.value?.validate()
+
+    if (AIVoiceBotRef.value?.hasError || countryCodeRef.value?.hasError || phoneNumberRef.value?.hasError) {
+      return $q.notify({
+        color: "red-5",
+        textColor: "white",
+        icon: "warning",
+        message: t("common.validate.verificationError"),
+        position: "top"
+      })
+    }
+    const { status } = await dialOut({
+      voice_type: voice_bot.value.voice_type,
+      to_number: countryCode.value + phone_number.value
+    })
+    console.log(status)
+    if (status) {
+      $q.notify({
+        color: "green-5",
+        textColor: "white",
+        icon: "check",
+        message: t("common.call_success"),
+        position: "top"
+      })
+      closeCallDialog()
+    }
   }
 
   onMounted(async () => {
@@ -352,7 +424,6 @@
     }
   }
 
-
   .line {
     height: 1px;
     background-color: #595959;
@@ -367,11 +438,11 @@
     font-size: 30px;
     color: #fff;
     background: rgba(0, 0, 0, 0.4);
-    width: 90px;
-    height: 90px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     text-align: center;
-    line-height: 90px;
+    line-height: 80px;
     margin-bottom: 10px;
     user-select: none;
     cursor: pointer;
@@ -380,13 +451,13 @@
   #progressBar {
     width: 60%;
     height: 10px;
-    background: #AAAAAA;
+    background: #aaaaaa;
     cursor: pointer;
     border-radius: 5px;
   }
   #progress {
     height: 100%;
-    background: #6332C4;
+    background: #6332c4;
     width: 0;
     border-radius: 5px;
   }
@@ -397,13 +468,41 @@
   #time {
     margin: 0 10px;
   }
+
+  .message_wrapper {
+    height: 600px;
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      width: 7px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #6332c4;
+      border-radius: 10px;
+    }
+    &::-webkit-scrollbar-track {
+      background-color: #aaaaaa;
+      border-radius: 10px;
+    }
+  }
+
   .message {
     font-size: 14px;
     color: #333333;
-    background: #F0FAFF;
+    background: #f0faff;
     width: 400px;
     padding: 20px;
     border-radius: 10px;
   }
 
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .avatar_lg {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+  }
 </style>

@@ -2382,17 +2382,25 @@ export type GiftQuota = {
   }
 }
 
-export type AIVoiceBotItem = {
-  AgentID: number
-  voice_bot_name: string
-  phone_number: string
-  dial_out_time: string
+export type VoiceBotInfoItem = {
+  master_code: string
+  voice_type: string
+  voice_file_url: string
+  record_file_url: string
+  to_number: string
+  call_id: string
+  start_time: string
+  end_time: string
   call_duration: string
-  hang_up_by: number
-  intend_status: number
-  status: number
+  intend: string
 }
 
-export type GetAIVoiceBotList = AIVoiceBotItem[]
+export type GetAIVoiceBotList = VoiceBotInfoItem[]
 
-export type GetVoiceBotList = string[]
+export type VoiceBotItem = {
+  voice_type: string
+  example_voice_url: string
+}
+
+export type GetVoiceBotList = VoiceBotItem[]
+

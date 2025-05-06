@@ -42,10 +42,10 @@
 
   const tabs = reactive({
     list: [
-      {
-        routerName: "TaskList",
-        i18nKey: "menu.task_list"
-      },
+      // {
+      //   routerName: "TaskList",
+      //   i18nKey: "menu.task_list"
+      // },
       {
         routerName: "SingleCall",
         i18nKey: "menu.single_call"

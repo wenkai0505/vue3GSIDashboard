@@ -1,5 +1,6 @@
 export default {
   "common": {
+    "member": "",
     "validate": {}
   },
   "pagination": {},

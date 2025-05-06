@@ -1760,3 +1760,8 @@ export type GetAIVoiceBotList = BaseRequest & {
   intendStatus: number
   enable: boolean
 }
+
+export type DialOut = BaseRequest & {
+  voice_type: string
+  to_number: string
+}

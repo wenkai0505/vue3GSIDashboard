@@ -1,18 +1,21 @@
 export enum Enums {
-  /**未接通 */
-  NOT_CONNECTED = 0,
+  /**全部 */
+  ALL = 0,
+  /** 未接通 */
+  NO_ANSWER = 1,
   /** 願意 */
-  WILLING = 1,
+  POSITIVE = 2,
   /** 不願意 */
-  UNWILLING = 2,
+  NEGATIVE = 3,
   /** 考慮中 */
-  CONSIDERING = 3
+  CONSIDER = 4
 }
 
 export const I18nKeys: Record<Enums, string> = {
   /** 未定義(全部) */
-  [Enums.NOT_CONNECTED]: "common.not_connected",
-  [Enums.WILLING]: "common.willing",
-  [Enums.UNWILLING]: "common.unwilling",
-  [Enums.CONSIDERING]: "common.considering"
+  [Enums.ALL]: "common.all",
+  [Enums.NO_ANSWER]: "common.no_answer",
+  [Enums.POSITIVE]: "common.positive",
+  [Enums.NEGATIVE]: "common.negative",
+  [Enums.CONSIDER]: "common.consider"
 }

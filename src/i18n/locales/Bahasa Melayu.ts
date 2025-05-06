@@ -141,6 +141,7 @@ export default {
     "bn": "BN",
     "br": "BR",
     "sp": "SP",
+    "ko": "KO",
     "promotion_settings": "Tetapan Promosi",
     "template_selection": "Pemilihan Templat",
     "deposit_method_settings": "Tetapan Kaedah Deposit",
@@ -345,12 +346,16 @@ export default {
     "welcome_backend_system": "Selamat Datang ke Sistem Backend",
     "allow": "Benarkan",
     "deny": "Tolak",
-    "not_connected": "Tidak terhubung",
-    "willing": "Bersedia",
-    "unwilling": "Tidak bersedia",
+    "no_answer": "Tidak terhubung",
+    "positive": "Bersedia",
+    "negative": "Tidak bersedia",
     "call": "Panggilan",
     "or": "Atau",
     "call_details": "Butiran panggilan",
+    "bot": "Bot",
+    "member": "Ahli",
+    "call_success": "Panggilan berjaya",
+    "call_duration": "Tempoh panggilan",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -535,7 +540,8 @@ export default {
     "ai_kol_overview": "Gambaran Keseluruhan AI KOL",
     "ai_kol_post_gen": "Penjana Pos AI KOL",
     "task_list": "Senarai Tugas",
-    "single_call": "Panggilan Tunggal"
+    "single_call": "Panggilan Tunggal",
+    "gash_daily_report": "Laporan Penyesuaian Harian"
   },
   "btn": {
     "query": "Parameter",

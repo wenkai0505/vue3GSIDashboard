@@ -124,19 +124,19 @@ export const useQueryStore = defineStore("queryStore", {
       memberTags: [] as Response.MemberTags[],
       reloadIntervalDropdown: [
         {
-          label: 'no_reload',
+          label: "no_reload",
           value: 0
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 15
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 30
         }
       ] as DropdownType[],
-      voiceBotList: [] as Array<{ label: string; value: number }>,
+      voiceBotList: [] as Array<{ label: string; value: object }>
     }
   },
   actions: {
@@ -265,8 +265,11 @@ export const useQueryStore = defineStore("queryStore", {
 
       data.forEach((item) => {
         this.voiceBotList.push({
-          label: item,
-          value: item
+          label: item.voice_type,
+          value: {
+            voice_type: item.voice_type,
+            example_voice_url: item.example_voice_url
+          }
         })
       })
     },

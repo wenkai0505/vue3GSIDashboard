@@ -21,19 +21,32 @@ export const getAIVoiceBotList = async (params: Request.GetAIVoiceBotList) => {
   if (typeof params.enable === "undefined") {
     delete payload.status
   }
-  return get<Response.GetAIVoiceBotList>("", payload, {
+  return get<Response.GetAIVoiceBotList>("/ai_voice_bot/list", payload, {
     name: "getAIVoiceBotList",
-    fixedApiPath: "/platform/v1/agent/ai_voice_bot/list"
+    usePlatform: true
   })
 }
 
 export const getVoiceBotList = async () => {
   return get<Response.GetVoiceBotList>(
-    "",
+    "/ai_voice_bot/voice_bot",
     {},
     {
       name: "getVoiceBotList",
-      fixedApiPath: "/platform/v1/agent/ai_voice_bot/voice_bot"
+      usePlatform: true
     }
   )
 }
+
+export const dialOut = async (params: Request.DialOut) => {
+  let payload = {
+    voice_type: params.voice_type,
+    to_number: params.to_number
+  }
+
+  return await post(`/ai_voice_bot/dial_out`, payload, {
+    name: "dialOut",
+    usePlatform: true
+  })
+}
+
