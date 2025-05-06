@@ -8,9 +8,11 @@ const { genTimeFormat } = useCommon()
 
 export const getAIVoiceBotList = async (params: Request.GetAIVoiceBotList) => {
   console.log(params.enable)
+  console.log(genTimeFormat(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z", false))
   const payload = {
-    start_time: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
-    end_time: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
+    // 2006-01-02T15:04:05Z07:00
+    start_time: genTimeFormat(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z", false),
+    end_time: genTimeFormat(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z", false),
     intend_status: params.intendStatus,
     status: params.enable ? 1 : 0,
     offset: params.offset,
@@ -26,8 +28,12 @@ export const getAIVoiceBotList = async (params: Request.GetAIVoiceBotList) => {
 }
 
 export const getVoiceBotList = async () => {
-  return get<Response.GetVoiceBotList>("", {}, {
-    name: "getVoiceBotList",
-    fixedApiPath: "/platform/v1/agent/ai_voice_bot/voice_bot"
-  })
+  return get<Response.GetVoiceBotList>(
+    "",
+    {},
+    {
+      name: "getVoiceBotList",
+      fixedApiPath: "/platform/v1/agent/ai_voice_bot/voice_bot"
+    }
+  )
 }

@@ -2,11 +2,8 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-between">
-          <q-btn outline color="red" @click="batch_delete_mode = !batch_delete_mode">
-            {{ $t("btn.batch_delete") }}
-          </q-btn>
-          <q-btn outline color="main-color" @click="openDetailDialog">
+        <div class="row q-mb-md justify-end">
+          <q-btn outline color="main-color" @click="openCallDialog">
             {{ $t("btn.call") }}
             <q-icon class="q-ml-xs" size="xs" name="call" />
           </q-btn>
@@ -20,7 +17,6 @@
           :columns="tableColumn"
           row-key="id"
           table-header-class="bg-success"
-          :selection="`${batch_delete_mode ? 'multiple' : 'none'}`"
         >
           <template #body="props">
             <q-tr>
@@ -34,21 +30,17 @@
               </q-td>
               <!--撥出時間-->
               <q-td key="dial_out_time" :props="props">
-                {{ props.row.dial_out_time }}
+                {{ genTimeFormat(props.row.dial_out_time, "yyyy-MM-dd HH:mm:ss", false) }}
               </q-td>
               <!--意向標籤-->
               <q-td key="intend_status" :props="props">
-                {{ props.row.intend_status }}
+                {{ $t(getIntendStatusI18nKey(props.row.intend_status)) }}
               </q-td>
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" v-if="props.row.zero_level_count > 0" @click="detailDialog = true">
+                <q-btn flat fab-mini color="blue" @click="detailDialog = true">
                   {{ $t("btn.details") }}
-                </q-btn>
-
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
             </q-tr>
@@ -62,14 +54,6 @@
       </template>
     </query>
   </div>
-
-  <!-- 刪除彈窗 -->
-  <!-- mainContent -->
-  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
-    <template #mainContent>
-      <div>{{ $t("common.sure_to_delete_commission") }}</div>
-    </template>
-  </dialog-comp>
 
   <!-- 撥出彈窗 -->
   <dialog-comp v-model="callDialog" :configs="dialogConfigs.call" max-width="500px" persistent>
@@ -85,14 +69,14 @@
       <div class="q-pa-md bg-grey-3 rounded-borders">
         <div class="col-12 row justify-between no-wrap q-gutter-xs q-mb-lg">
           <q-select
-            class="col-3"
+            class="col-3 required"
             dense
             outlined
             v-model="countryCode"
             :options="columnCountryCode?.values"
             :label="countryCodeLabel"
           />
-          <q-input class="col-9" outlined dense v-model="phone_number" :label="$t('table_header.phone_number')" />
+          <q-input class="col-9 required" outlined dense v-model="phone_number" :label="$t('table_header.phone_number')" />
         </div>
         <div class="row justify-between items-center q-mb-lg">
           <span class="line col-5"></span>
@@ -118,10 +102,31 @@
   <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail" max-width="1000px" persistent>
     <template #mainContent>
       <div class="detail_content row">
-        <div class="detail_content_left col-8 row">
+        <div class="detail_content_left col-8 row q-px-md">
           <!-- 音樂播放器 -->
-          <audio ref="audio" src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" controls />
-          <q-icon size="md" name="call" @click="getAudio" />
+          <audio
+            ref="audio"
+            src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+            preload="metadata"
+            @timeupdate="updateTime"
+          />
+          <div id="controls" class="row items-center justify-between full-width q-mb-md">
+            <q-btn :icon="isPlaying ? 'pause' : 'arrow_right'" color="primary" round @click="togglePlay"></q-btn>
+            <div id="progressBar" @click="seek">
+              <div id="progress" :style="{ width: progressPercentage + '%' }"></div>
+            </div>
+            <span class="text-primary" id="time">{{ formattedCurrentTime }} / {{ formattedDuration }}</span>
+            <q-btn outline color="main-color" >
+              {{ $t("btn.download") }}
+            </q-btn>
+          </div>
+          <div class="bg-grey-3 q-px-lg q-py-md full-width rounded-borders">
+            <div class="row items-center justify-end">
+              <span class="text-weight-bold message">{{ $t("table_header.voice_bot_name") }}</span>
+            </div>
+
+          </div>
+
         </div>
         <q-separator vertical inset />
         <div class="detail_content_right col"></div>
@@ -150,6 +155,8 @@
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
   import AIVoiceBot from "@/components/query/selects/AIVoiceBot.vue"
   import { useMember } from "src/composables/useMember"
+  import { INTEND_STATUS } from "@/utils/constants"
+
   const { columnCountryCode, handleGetMemberColumn } = useMember()
 
   import { usePermission } from "@/hook/usePermission"
@@ -172,14 +179,57 @@
     useTimePicker: true
   })
 
-  const batch_delete_mode = ref(false)
-
   const voice_bot = ref("")
   const countryCode = ref("")
   const phone_number = ref("")
 
+  const getAudio = () => {
+    console.log(audio.value)
+    audio.value?.play()
+  }
   const audio = ref<HTMLAudioElement | null>(null)
+  const isPlaying = ref(false)
+  const currentTime = ref(0)
+  const duration = ref(0)
 
+  const formattedCurrentTime = computed(() => {
+    return formatTime(currentTime.value)
+  })
+  const formattedDuration = computed(() => {
+    return formatTime(duration.value)
+  })
+  const progressPercentage = computed(() => {
+    return duration.value ? (currentTime.value / duration.value) * 100 : 0
+  })
+  const togglePlay = () => {
+    if (isPlaying.value) {
+      audio.value?.pause()
+    } else {
+      audio.value?.play()
+    }
+    isPlaying.value = !isPlaying.value
+  }
+  const updateTime = () => {
+    currentTime.value = audio.value?.currentTime ?? 0
+    duration.value = audio.value?.duration ?? 0
+    if (currentTime.value === duration.value) {
+      isPlaying.value = false
+    }
+  }
+  const seek = (event: MouseEvent) => {
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+    const clickPosition = event.clientX - rect.left
+    const totalWidth = rect.width
+    const percentage = clickPosition / totalWidth
+    if (audio.value) {
+      audio.value.currentTime = percentage * duration.value
+    }
+  }
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60)
+    const secs = Math.floor(seconds % 60)
+    return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
+  }
 
   const playSpinShow = ref(false)
 
@@ -284,25 +334,8 @@
     })
   }
 
-  // const updateEnable = async (row: { id: number; enabled: boolean }) => {
-  //   let sendData = {
-  //     id: row.id,
-  //     enabled: row.enabled
-  //   }
-  //   const res = await updateAgentMemberCommissionSetting(sendData)
-  //   if (res.code === 0) {
-  //     $q.notify({
-  //       type: "positive",
-  //       message: t("message.edit_success"),
-  //       position: "top",
-  //       timeout: 300
-  //     })
-  //   }
-  // }
-
-  const getAudio = () => {
-    console.log(audio.value)
-    audio.value?.play()
+  function getIntendStatusI18nKey(status: string | number): string {
+    return INTEND_STATUS.I18nKeys[status as keyof typeof INTEND_STATUS.I18nKeys] || "common.unknow"
   }
 
   onMounted(async () => {
@@ -310,12 +343,15 @@
   })
 </script>
 <style lang="scss" scoped>
-  :deep(.q-field__label) {
-    &:after {
-      content: " *";
-      color: red;
+  .required {
+    :deep(.q-field__label) {
+      &:after {
+        content: " *";
+        color: red;
+      }
     }
   }
+
 
   .line {
     height: 1px;
@@ -340,4 +376,34 @@
     user-select: none;
     cursor: pointer;
   }
+
+  #progressBar {
+    width: 60%;
+    height: 10px;
+    background: #AAAAAA;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  #progress {
+    height: 100%;
+    background: #6332C4;
+    width: 0;
+    border-radius: 5px;
+  }
+  #controls {
+    display: flex;
+    align-items: center;
+  }
+  #time {
+    margin: 0 10px;
+  }
+  .message {
+    font-size: 14px;
+    color: #333333;
+    background: #F0FAFF;
+    width: 400px;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
 </style>
