@@ -1753,3 +1753,16 @@ export type GetCollaborationDomain = BaseRequest & {
   offset: number
   size: number
 }
+
+export type AiKolCreateImg = {
+  account: string
+  language_code: string | number
+  background_image_b64: string
+  pose_image_b64: string
+  outfit_image_b64: string
+  expression_image_b64: string
+  background_prompt: string
+  pose_prompt: string
+  outfit_prompt: string
+  expression_prompt: string
+}

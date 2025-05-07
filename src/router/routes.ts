@@ -1022,6 +1022,12 @@ export const routes: RouteRecordRaw[] = [
                   backRouteName: "AiKolOverview",
                   disableTabs: true
                 }
+              },
+              {
+                path: "AiKolPostGeneration",
+                name: "AiKolPostGeneration",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
+                meta: {}
               }
             ]
           }

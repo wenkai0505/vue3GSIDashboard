@@ -50,8 +50,20 @@ export const getKolMessage = (id: number) => {
     }
   )
 }
-//會員列表-啟/停用
-export const updateMemberState = (params: { ids: number[]; enabled: boolean }) =>
-  put<Response.GetMemberList>(`/member/enabled`, params, {
-    name: "updateMemberState"
-  })
+
+export const createKolAiImg = async (params: Request.AiKolCreateImg) => {
+  const payload: Request.AiKolCreateImg = {
+    account: params.account,
+    language_code: params.language_code,
+    background_image_b64: params.background_image_b64,
+    pose_image_b64: params.pose_image_b64,
+    outfit_image_b64: params.outfit_image_b64,
+    expression_image_b64: params.expression_image_b64,
+    background_prompt: params.background_prompt,
+    pose_prompt: params.pose_prompt,
+    outfit_prompt: params.outfit_prompt,
+    expression_prompt: params.expression_prompt
+  }
+
+  return post(`ai/kol/generate-image`, payload, { name: "createKolAiImg", usePlatform: true })
+}

@@ -42,3 +42,17 @@
 :deep(.q-message-text--received:last-child:before) {
   border-bottom: 8px solid rgb(240, 250, 255)
 }
+
+
+.textarea-fixed {
+  height: 100%;
+}
+
+:deep(.q-textarea .q-field__control) {
+  min-height: 156px !important;
+  height: 100%;
+
+  textarea {
+    resize: none;
+  }
+}

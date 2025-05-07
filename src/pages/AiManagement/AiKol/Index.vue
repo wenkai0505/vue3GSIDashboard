@@ -44,6 +44,10 @@
       {
         routerName: "AiKolOverview",
         i18nKey: "menu.ai_kol_overview"
+      },
+      {
+        routerName: "AiKolPostGeneration",
+        i18nKey: "menu.ai_kol_post_gen"
       }
     ],
     selector: ""
