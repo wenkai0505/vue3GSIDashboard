@@ -440,7 +440,24 @@ export const enum Enums {
   A_A_REFERRAL_REBATE_SETUP_EDIT = 3190102, // Action 上級佣金設定_EDIT
   A_F_REFERRAL_REBATE_DETAIL = 3190200, // Function 上級佣金明細
   A_A_REFERRAL_REBATE_DETAIL_VIEW = 3190201, // Action 上級佣金明細_VIEW
-  A_A_REFERRAL_REBATE_DETAIL_EDIT = 3190202 // Action 上級佣金明細_EDIT
+  A_A_REFERRAL_REBATE_DETAIL_EDIT = 3190202, // Action 上級佣金明細_EDIT
+
+  A_M_AI_MANAGEMENT = 3210000, //Menu AI管理
+  A_F_AI_AGENT = 3210100, //Function AI AGENT設定
+  A_A_AI_AGENT_VIEW = 3210101, //Action AI AGENT_VIEW設定
+  A_A_AI_AGENT_EDIT = 3210102, //  Action AI AGENT_EDIT設定
+  A_F_AI_VOICE_BOT = 3210200, // Function AI_VOICE_BOT設定
+  A_A_AI_VOICE_BOT_VIEW = 3210201, // Action AI_VOICE_BOT設定_VIEW
+  A_A_AI_VOICE_BOT_EDIT = 3210202, // Action AI_VOICE_BOT設定_EDIT
+  A_F_AI_CRM = 3210300, // Function CRM設定
+  A_A_AI_CRM_VIEW = 3210301, // Action AI_CRM設定_VIEW
+  A_A_AI_CRM_EDIT = 3210302, //  Action AI_CRM設定_EDIT
+  A_F_AI_KOL = 3210400, //  Function KOL設定
+  A_A_AI_KOL_VIEW = 3210401, //  Action AI_KOL設定_VIEW
+  A_A_AI_KOL_EDIT = 3210402, //  Action AI_KOL設定_EDIT
+  A_F_AI_HELPER = 3210500, // Function,// AI_HELPER設定
+  A_A_AI_HELPER_VIEW = 3210501, // Action AI_HELPER設定_VIEW
+  A_A_AI_HELPER_EDIT = 3210502 // Action AI_HELPER設定_EDIT
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -575,5 +592,8 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail",
 
   [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
-  [Enums.A_F_HOME_SETTING]: "menu.dashboard"
+  [Enums.A_F_HOME_SETTING]: "menu.dashboard",
+  [Enums.A_M_AI_MANAGEMENT]: "menu.ai_features",
+  [Enums.A_F_AI_VOICE_BOT]: "menu.ai_voice_bot",
+  [Enums.A_F_AI_KOL]: "menu.ai_kol"
 }

@@ -992,7 +992,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
           icon: "member manage",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
         },
         children: [
           {
@@ -1004,7 +1004,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_MEMBER_LIST]
+              permission: [PERMISSION.Enums.A_F_AI_KOL]
             },
             children: [
               {
