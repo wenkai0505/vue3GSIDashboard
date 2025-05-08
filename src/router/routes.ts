@@ -985,6 +985,55 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/AiManagement",
+        name: "AiManagement",
+        redirect: "/AiManagement/AiKol/",
+        meta: {
+          breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
+          icon: "member manage",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AiManagement/AiKol/",
+            component: () => import("pages/AiManagement/AiKol/Index.vue"),
+            name: "AiKol",
+            redirect: "/AiManagement/AiKol/Detail",
+            meta: {
+              breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_KOL]
+            },
+            children: [
+              {
+                path: "",
+                name: "AiKolOverview",
+                component: () => import("pages/AiManagement/AiKol/Detail/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolDetail/:id",
+                name: "AiKolDetail",
+                component: () => import("pages/AiManagement/AiKol/Detail/Detail.vue"),
+                meta: {
+                  breadcrumb: [{ name: "", i18nKey: "menu.ai_kol_overview", link: "/" }],
+                  backRouteName: "AiKolOverview",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "AiKolPostGeneration",
+                name: "AiKolPostGeneration",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/SystemSettings",
         redirect: "/SystemSettings/NoteSettings",
         meta: {
