@@ -2428,14 +2428,15 @@ export type AiKolAnalysisInfo = {
     reach_count: number
   }[]
   chats: {
-    account: string
-    chat_id: number
-    follower_account: string
-    follower_nick_name: string
-    follower_request_count: number
-    ai_response_count: number
-  }[]
-  messages: {
+    individual: {
+      username: string
+      chat_id: number
+      kol_message_count: number
+      user_message_count: number
+      cost: number
+    }[]
+  }
+  message: {
     sender_type: string
     sender_name: string
     content: number
@@ -2455,4 +2456,6 @@ export type AiKolPost = {
   pose_prompt: string
   outfit_prompt: string
   expression_prompt: string
+  image_b64: string
+  description: string
 }

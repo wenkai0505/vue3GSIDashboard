@@ -17,12 +17,12 @@
               <q-option-group :options="kolsData" type="checkbox" v-model="selectedAccount" :dense="true" inline />
             </div>
           </div>
-          <div class="q-mt-xs q-col-gutter-md items-center">
+          <!-- <div class="q-mt-xs q-col-gutter-md items-center">
             <div class="text-subtitle2">{{ $t("edit_form.select_publishing_method") }}</div>
             <div class="row">
               <q-option-group :options="posts" type="checkbox" v-model="selectePosts" :dense="true" inline />
             </div>
-          </div>
+          </div>-->
 
           <div class="q-mt-lg text-subtitle2">{{ $t("edit_form.post_settings") }}</div>
 
@@ -33,7 +33,7 @@
             <div class="row items-center no-wrap">
               <q-select
                 v-model="kolSendData.language_code"
-                :options="languageList"
+                :options="lanList"
                 outlined
                 dense
                 emit-value
@@ -52,9 +52,10 @@
                   :parentImage="kolSendData.background_image_b64"
                   :defaultImage="aiKol()"
                   :previewFullHeight="true"
+                  :aspectRatio="''"
                   @update:modelValue="(val) => (kolSendData.background_image_b64 = val)"
                   imageToBase64
-                  :maxFileSize="204800"
+                  :maxFileSize="512000"
                 />
               </div>
               <div class="col-6">
@@ -76,9 +77,10 @@
                   :parentImage="kolSendData.pose_image_b64"
                   :defaultImage="aiKol()"
                   :previewFullHeight="true"
+                  :aspectRatio="''"
                   @update:modelValue="(val) => (kolSendData.pose_image_b64 = val)"
                   imageToBase64
-                  :maxFileSize="204800"
+                  :maxFileSize="512000"
                 />
               </div>
               <div class="col-6">
@@ -100,9 +102,10 @@
                   :parentImage="kolSendData.outfit_image_b64"
                   :defaultImage="aiKol()"
                   :previewFullHeight="true"
+                  :aspectRatio="''"
                   @update:modelValue="(val) => (kolSendData.outfit_image_b64 = val)"
                   imageToBase64
-                  :maxFileSize="204800"
+                  :maxFileSize="512000"
                 />
               </div>
               <div class="col-6">
@@ -124,9 +127,10 @@
                   :parentImage="kolSendData.expression_image_b64"
                   :defaultImage="aiKol()"
                   :previewFullHeight="true"
+                  :aspectRatio="''"
                   @update:modelValue="(val) => (kolSendData.expression_image_b64 = val)"
                   imageToBase64
-                  :maxFileSize="204800"
+                  :maxFileSize="512000"
                 />
               </div>
               <div class="col-6 q-mr-md">
@@ -145,6 +149,42 @@
               </div>
             </div>
           </div>
+          <div class="q-mt-lg text-subtitle2">{{ $t("edit_form.preview_post_caption") }}</div>
+          <div class="q-mt-xs q-pb-xl q-col-gutter-md items-center">
+            <div class="row">
+              <div class="col-2 q-mr-md">
+                <!-- <div class="post-image">
+                <img v-if="kolSendData.image_b64 !== ''" :src="kolSendData.image_b64" />
+                  <div v-else>
+
+                  </div>
+                </div>-->
+                <PreviewImage
+                  :parentImage="kolSendData.image_b64"
+                  :defaultImage="aiKol()"
+                  :previewFullHeight="true"
+                  :aspectRatio="''"
+                  @update:modelValue="(val) => (kolSendData.image_b64 = val)"
+                  imageToBase64
+                  :maxFileSize="512000"
+                />
+              </div>
+              <div class="col-6 q-mr-md">
+                <q-input
+                  v-model="kolSendData.description"
+                  outlined
+                  type="textarea"
+                  :placeholder="$t('edit_form.please_keywords_food')"
+                  class="textarea-fixed"
+                />
+              </div>
+              <div class="col-2" style="display: flex">
+                <q-btn color="success" @click="onPost()" :loading="spinShow" style="align-self: end">{{
+                  $t("edit_form.confirm_publishing")
+                }}</q-btn>
+              </div>
+            </div>
+          </div>
         </q-card-section>
       </q-form>
     </q-card>
@@ -157,7 +197,7 @@
   import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { getKolAccount, createKolAiImg } from "@/api/ai"
+  import { getKolAccount, createKolAiImg, postKolAiImg } from "@/api/ai"
   import type * as Response from "@/api/response.type"
   import { LANGUAGE_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -175,7 +215,7 @@
   const spinShow = ref(false)
   const siteStore = useSiteStore()
   const { aiKol } = useImage()
-
+  /*
   const languageList = computed(() => {
     const languageList = siteStore.langList
     return languageList.map((e) => {
@@ -186,7 +226,7 @@
         value
       }
     })
-  })
+  })*/
   export type DropdownType = {
     label: string
     value: string | number
@@ -196,7 +236,11 @@
     { label: t("edit_form.stories"), value: 0 },
     { label: t("edit_form.posts"), value: 1 }
   ])
-
+  const lanList = ref<DropdownType[]>([
+    { label: "English", value: "English" },
+    { label: "繁體中文", value: "繁體中文" },
+    { label: "简体中文", value: "简体中文" }
+  ])
   const kolSendData = reactive<Response.AiKolPost>({
     account: "",
     language_code: "",
@@ -208,7 +252,9 @@
     background_prompt: "",
     pose_prompt: "",
     outfit_prompt: "",
-    expression_prompt: ""
+    expression_prompt: "",
+    image_b64: "",
+    description: ""
   })
 
   onMounted(async () => {
@@ -222,7 +268,7 @@
             value
           }
         })
-        kolSendData.language_code = languageList.value[0].value
+        kolSendData.language_code = lanList.value[0].value
       })
       .catch((error) => {
         console.log(error)
@@ -257,7 +303,34 @@
     const res = await createKolAiImg(kolSendData)
     spinShow.value = true
     if (res.code === 0) {
+      kolSendData.image_b64 = res.data.image_b64
+      kolSendData.description = res.data.description
       console.log(res)
+      spinShow.value = false
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+      spinShow.value = false
+    }
+  }
+  const onPost = async () => {
+    if (kolSendData.image_b64 === "" || kolSendData.description === "") {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_generate_image"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
+    const res = await postKolAiImg(kolSendData)
+    spinShow.value = true
+    if (res.code === 0) {
       spinShow.value = false
     } else {
       $q.notify({
@@ -273,4 +346,15 @@
 
 <style scoped>
   @import "@/css/ai.scss";
+  .post-image {
+    height: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: flex-start;
+    cursor: pointer;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
 </style>

@@ -141,6 +141,7 @@ export default {
     "bn": "BN",
     "br": "BR",
     "sp": "SP",
+    "ko": "KO",
     "promotion_settings": "Tetapan Promosi",
     "template_selection": "Pemilihan Templat",
     "deposit_method_settings": "Tetapan Kaedah Deposit",
@@ -345,6 +346,16 @@ export default {
     "welcome_backend_system": "Selamat Datang ke Sistem Backend",
     "allow": "Benarkan",
     "deny": "Tolak",
+    "no_answer": "Tidak terhubung",
+    "positive": "Bersedia",
+    "negative": "Tidak bersedia",
+    "call": "Panggilan",
+    "or": "Atau",
+    "call_details": "Butiran panggilan",
+    "bot": "Bot",
+    "member": "Ahli",
+    "call_success": "Panggilan berjaya",
+    "call_duration": "Tempoh panggilan",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -529,7 +540,8 @@ export default {
     "ai_kol_overview": "Gambaran Keseluruhan AI KOL",
     "ai_kol_post_gen": "Penjana Pos AI KOL",
     "task_list": "Senarai Tugas",
-    "single_call": "Panggilan Tunggal"
+    "single_call": "Panggilan Tunggal",
+    "gash_daily_report": "Laporan Penyesuaian Harian"
   },
   "btn": {
     "query": "Parameter",
@@ -604,7 +616,10 @@ export default {
     "sub_details": "Sub-butiran",
     "view_post": "Lihat Pos",
     "delete_post": "Padam Pos",
-    "message_details": "Butiran Mesej"
+    "message_details": "Butiran Mesej",
+    "batch_delete": "Penghapusan batch",
+    "call": "Panggilan",
+    "play": "Main"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -680,6 +695,7 @@ export default {
     "member_pw": "Sila masukkan antara 8 hingga 20 aksara, termasuk sekurang-kurangnya 1 huruf besar, 1 huruf kecil dan 1 nombor"
   },
   "query_params": {
+    "intend_status": "Status niat",
     "member_account": "Akaun Ahli",
     "account": "Akaun",
     "general_agent_account": "Akaun Ejen Am",
@@ -962,6 +978,7 @@ export default {
     "unbind_msg": "Tindakan ini akan nyahpautkan. Adakah anda mahu meneruskan?",
     "batch_member_enable_state": "Tindakan ini akan mengaktifkan semua ahli berdasarkan kriteria carian di atas. Adakah anda mahu meneruskan?",
     "batch_member_disabled_state": "Tindakan ini akan menyahaktifkan semua ahli berdasarkan kriteria carian di atas. Adakah anda mahu meneruskan?",
+    "delete_post": "Tindakan ini akan memadamkan siaran. Adakah anda ingin meneruskan?",
     "authenticate_account": "Pengesahan Akaun",
     "authenticate_account_content": "Adakah anda pasti mahu membuka kunci Pengesahan Google untuk akaun ini?",
     "unbind_account_content": "Adakah anda pasti mahu nyahpaut Pengesahan Google bagi akaun {account}?",
@@ -1204,7 +1221,10 @@ export default {
     "post_likes": "Suka Pos",
     "number_of_comments": "Bilangan Komen",
     "follower_account": "Akaun Pengikut",
-    "engagement_rate": "Kadar Interaksi"
+    "engagement_rate": "Kadar Interaksi",
+    "voice_bot_name": "Pembantu suara",
+    "dial_out_time": "Masa panggilan",
+    "intend_status": "Status niat"
   },
   "message": {
     "success": "Berjaya",
@@ -1473,7 +1493,8 @@ export default {
     "please_select_channel": "Sila pilih saluran",
     "please_select_bank": "Sila pilih bank",
     "the_audit_greater_than_0": "Jumlah pengganda audit mesti lebih besar daripada 0.",
-    "member_marked_tag": "Ahli ini kini ditandakan dengan tag sekatan pengagihan"
+    "member_marked_tag": "Ahli ini kini ditandakan dengan tag sekatan pengagihan",
+    "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",

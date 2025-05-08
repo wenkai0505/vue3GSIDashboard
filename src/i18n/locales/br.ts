@@ -141,6 +141,7 @@ export default {
     "bn": "BN",
     "br": "BR",
     "sp": "SP",
+    "ko": "KO",
     "promotion_settings": "Configurações da Promoção",
     "template_selection": "Seleção de Modelo",
     "deposit_method_settings": "Configurações do Metodo de Depósitos",
@@ -345,6 +346,17 @@ export default {
     "welcome_backend_system": "Bem-vindo ao Sistema de Administração",
     "allow": "Permitir",
     "deny": "Negar",
+    "no_answer": "Não conectado",
+    "positive": "Disposto",
+    "negative": "Não disposto",
+    "consider": "Considerando",
+    "call": "Chamar",
+    "or": "Ou",
+    "call_details": "Detalhes da chamada",
+    "bot": "Bot",
+    "member": "Membro",
+    "call_success": "Chamada bem-sucedida",
+    "call_duration": "Duração da chamada",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -530,7 +542,8 @@ export default {
     "ai_kol_post_gen": "Gerador de postagens do AI KOL",
     "ai_voice_bot": "Bot de Voz AI",
     "task_list": "Lista de Tarefas",
-    "single_call": "Chamada Única"
+    "single_call": "Chamada Única",
+    "gash_daily_report": "Relatório de Conciliação Diária"
   },
   "btn": {
     "query": "parâmetros",
@@ -605,7 +618,10 @@ export default {
     "sub_details": "Subdetalhes",
     "view_post": "Ver postagem",
     "delete_post": "Excluir postagem",
-    "message_details": "Detalhes da mensagem"
+    "message_details": "Detalhes da mensagem",
+    "batch_delete": "Exclusão em lote",
+    "call": "Chamar",
+    "play": "Tocar"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -681,6 +697,8 @@ export default {
     "member_pw": "Por favor, insira 8 a 20 caracteres, incluindo pelo menos 1 letra maiúscula, 1 letra minúscula e 1 número"
   },
   "query_params": {
+    "intend_status": "Estado de intenção",
+    "creation_time": "Waktu penciptaan",
     "member_account": "Conta do Membro",
     "account": "Conta",
     "general_agent_account": "Conta do Agente Geral",
@@ -963,6 +981,7 @@ export default {
     "unbind_msg": "Esta operação será desvinculada. Quer continuar?",
     "batch_member_enable_state": "Esta ação ativará todos os membros. Quer continuar?",
     "batch_member_disabled_state": "Esta ação desativará todos os membros. Quer continuar?",
+    "delete_post": "Esta ação excluirá a postagem. Deseja continuar?",
     "authenticate_account": "Autenticação da Conta",
     "authenticate_account_content": "Tem certeza de que deseja desbloquear a autenticação do Google desta conta?",
     "unbind_account_content": "Tem certeza de que deseja desvincular a autenticação do Google de {account}?",
@@ -1205,7 +1224,10 @@ export default {
     "post_likes": "Curtidas da postagem",
     "number_of_comments": "Número de comentários",
     "follower_account": "Conta de seguidores",
-    "engagement_rate": "Taxa de engajamento"
+    "engagement_rate": "Taxa de engajamento",
+    "voice_bot_name": "Assistente de voz",
+    "dial_out_time": "Tempo de discagem",
+    "intend_status": "Estado de intenção"
   },
   "message": {
     "success": "Sucesso",
@@ -1474,7 +1496,8 @@ export default {
     "please_select_channel": "Por favor, selecione um canal",
     "please_select_bank": "Por favor, selecione um banco",
     "the_audit_greater_than_0": "O múltiplo de auditoria deve ser maior que 0.",
-    "member_marked_tag": "Este membro está atualmente marcado para bloquear etiquetas de distribuição"
+    "member_marked_tag": "Este membro está atualmente marcado para bloquear etiquetas de distribuição",
+    "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",

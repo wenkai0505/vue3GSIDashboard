@@ -141,6 +141,7 @@ export default {
     "bn": "เบงกาลี",
     "br": "โปรตุเกส (บราซิล)",
     "sp": "สเปน",
+    "ko": "ภาษาเกาหลี",
     "promotion_settings": "การตั้งค่าโปรโมชัน",
     "template_selection": "การเลือกเทมเพลต",
     "deposit_method_settings": "การตั้งค่าวิธีการฝากเงิน",
@@ -345,6 +346,17 @@ export default {
     "welcome_backend_system": "ยินดีต้อนรับเข้าสู่ระบบแบ็กเอนด์",
     "allow": "อนุญาต",
     "deny": "ปฏิเสธ",
+    "no_answer": "ไม่ได้เชื่อมต่อ",
+    "positive": "ยินดี",
+    "negative": "ไม่ยินดี",
+    "consider": "กำลังพิจารณา",
+    "call": "โทรออก",
+    "or": "หรือ",
+    "call_details": "รายละเอียดการโทร",
+    "bot": "บอท",
+    "member": "สมาชิก",
+    "call_success": "โทรสำเร็จ",
+    "call_duration": "ระยะเวลาการโทร",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -530,7 +542,8 @@ export default {
     "ai_kol_post_gen": "สร้างโพสต์ AI KOL",
     "ai_voice_bot": "บอทเสียง AI",
     "task_list": "รายการงาน",
-    "single_call": "การเรียกใช้ครั้งเดียว"
+    "single_call": "การเรียกใช้ครั้งเดียว",
+    "gash_daily_report": "รายงานกระทบยอดประจำวัน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -605,7 +618,10 @@ export default {
     "sub_details": "รายละเอียดระดับล่าง",
     "view_post": "ดูโพสต์",
     "delete_post": "ลบโพสต์",
-    "message_details": "รายละเอียดข้อความ"
+    "message_details": "รายละเอียดข้อความ",
+    "batch_delete": "ลบแบบกลุ่ม",
+    "call": "โทรออก",
+    "play": "เล่น"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -681,6 +697,8 @@ export default {
     "member_pw": "กรุณากรอกอักขระไม่เกิน 8 ถึง 20 ตัว รวมทั้งอักษรตัวพิมพ์ใหญ่ 1 ตัว ตัวพิมพ์เล็ก 1 ตัว และตัวเลข 1 ตัวเป็นอย่างน้อย"
   },
   "query_params": {
+    "intend_status": "สถานะเจตนา",
+    "creation_time": "เวลาในการสร้าง",
     "member_account": "บัญชีสมาชิก",
     "account": "บัญชี",
     "general_agent_account": "บัญชีตัวแทนทั่วไป",
@@ -963,6 +981,7 @@ export default {
     "unbind_msg": "การดำเนินการนี้จะเลิกผูก คุณต้องการดำเนินการต่อหรือไม่",
     "batch_member_enable_state": "การดำเนินการนี้จะเปิดใช้งานสมาชิกทั้งหมดตามเงื่อนไขการค้นหาด้านบน คุณต้องการดำเนินการต่อหรือไม่?",
     "batch_member_disabled_state": "การดำเนินการนี้จะปิดใช้งานสมาชิกทั้งหมดตามเงื่อนไขการค้นหาด้านบน คุณต้องการดำเนินการต่อหรือไม่?",
+    "delete_post": "การดำเนินการนี้จะลบโพสต์ คุณต้องการดำเนินการต่อหรือไม่?",
     "authenticate_account": "คุณแน่ใจหรือไม่ว่าต้องการปลดล็อกการตรวจสอบสิทธิ์ Google ของบัญชีนี้",
     "authenticate_account_content": "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการผูกมัดการรับรองความถูกต้องของ Google ของ {account}",
     "unbind_account_content": "รหัสผ่าน",
@@ -1205,7 +1224,10 @@ export default {
     "post_likes": "จำนวนการกดถูกใจของโพสต์",
     "number_of_comments": "จำนวนความคิดเห็น",
     "follower_account": "บัญชีผู้ติดตาม",
-    "engagement_rate": "อัตราการมีส่วนร่วม"
+    "engagement_rate": "อัตราการมีส่วนร่วม",
+    "voice_bot_name": "ผู้ช่วยเสียง",
+    "dial_out_time": "เวลาที่โทรออก",
+    "intend_status": "สถานะเจตนา"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1474,7 +1496,8 @@ export default {
     "please_select_channel": "กรุณาเลือกช่องทาง",
     "please_select_bank": "กรุณาเลือกธนาคาร",
     "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
-    "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้"
+    "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้",
+    "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

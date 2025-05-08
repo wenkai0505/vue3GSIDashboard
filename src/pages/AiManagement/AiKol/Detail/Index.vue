@@ -62,7 +62,11 @@
               <td>{{ moneyFormat(system_info.total_ai_response_count) }}</td>
               <td>{{ moneyFormat(system_info.total_follower_request_count) }}</td>
               <td>{{ moneyFormat(system_info.chatbot_fee) }}</td>
-              <td>{{ moneyFormat(system_info.status) }}</td>
+              <td>
+                <span :style="{ color: system_info.status === 1 ? '#27B060' : 'red' }">
+                  {{ system_info.status === 1 ? $t("edit_form.in_use_normally") : $t("edit_form.stop") }}
+                </span>
+              </td>
             </tr>
           </tbody>
         </q-markup-table>

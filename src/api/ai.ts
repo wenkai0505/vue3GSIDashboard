@@ -51,6 +51,28 @@ export const getKolMessage = (id: number) => {
   )
 }
 
+export const deleteKolPost = (id: number) => {
+  return deleteData(
+    `ai/kol/post/${id}`,
+    {},
+    {
+      name: "deleteKolPost",
+      usePlatform: true
+    }
+  )
+}
+
+export const getKolPost = (id: number) => {
+  return get<Response.AiKolAnalysisInfo & { post_url: string }>(
+    `ai/kol/post/${id}`,
+    {},
+    {
+      name: "getKolMessage",
+      usePlatform: true
+    }
+  )
+}
+
 export const createKolAiImg = async (params: Request.AiKolCreateImg) => {
   const payload: Request.AiKolCreateImg = {
     account: params.account,
@@ -65,5 +87,14 @@ export const createKolAiImg = async (params: Request.AiKolCreateImg) => {
     expression_prompt: params.expression_prompt
   }
 
-  return post(`ai/kol/generate-image`, payload, { name: "createKolAiImg", usePlatform: true })
+  return post<Response.AiKolPost>(`ai/kol/generate-image`, payload, { name: "createKolAiImg", usePlatform: true })
+}
+
+export const postKolAiImg = async (params: Request.AiKolCreateImg) => {
+  const payload: { image_b64: string; description: string } = {
+    image_b64: params.image_b64,
+    description: params.description
+  }
+
+  return post(`ai/kol/create-post`, payload, { name: "postKolAiImg", usePlatform: true })
 }

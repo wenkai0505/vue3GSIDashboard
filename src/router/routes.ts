@@ -990,7 +990,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/AiManagement/AiKol/",
         meta: {
           breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
-          icon: "member manage",
+          icon: "ai",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT]
         },

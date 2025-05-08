@@ -75,10 +75,10 @@
           </thead>
           <tbody>
             <tr v-for="(item, keys) in chats" :key="keys">
-              <td>{{ item.follower_account }}</td>
-              <td>{{ item.follower_nick_name }}</td>
-              <td>{{ item.ai_response_count }}</td>
-              <td>{{ item.follower_request_count }}</td>
+              <td>{{ item.username }}</td>
+              <td>{{ item.kol_message_count }}</td>
+              <td>{{ item.user_message_count }}</td>
+              <td>US {{ moneyFormat(item.cost) }}</td>
               <td>
                 <q-btn flat fab-mini color="blue cursor-pointer" @click="onChat(item)">
                   {{ $t("btn.message_details") }}
@@ -101,11 +101,10 @@
             <div class="q-mb-md">
               <q-chat-message
                 v-for="message in chatMessages"
-                :key="message.sent_at"
                 :text="[message.content]"
                 :sent="message.sender_type === 'user'"
-                :received="message.sender_type === 'chatbot'"
-                :avatar="message.sender_type === 'chatbot' ? memberAvatar : undefined"
+                :received="message.sender_type === 'kol'"
+                :avatar="message.sender_type === 'kol' ? memberAvatar : undefined"
                 :class="'user-bubble'"
               />
             </div>
@@ -135,7 +134,7 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_account_content") }}</div>
+      <div>{{ $t("table_header.delete_post") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -152,7 +151,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useCommon } from "@/hook/useCommon"
   import { useImage } from "@/hook/useImage"
-  import { getKolDetail, getKolMessage } from "@/api/ai"
+  import { getKolDetail, deleteKolPost, getKolPost } from "@/api/ai"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -168,7 +167,6 @@
   const $q = useQuasar()
 
   const { permission } = usePermission()
-  const { memberImg } = useImage()
 
   const isLoading = ref(false)
   const thumbStyle = {
@@ -195,7 +193,7 @@
 
   const dialogData = reactive<{
     remove: {
-      id?: number | string
+      id?: number
     }
     view: {
       chatData: any[]
@@ -218,28 +216,15 @@
     engagement_rate: 0
   })
   const posts = ref<Response.AiKolAnalysisInfo["posts"]>([])
-  const chats = ref<Response.AiKolAnalysisInfo["chats"]>([])
-  const chatMessages = ref<Response.AiKolAnalysisInfo["messages"]>([])
+  const chats = ref<Response.AiKolAnalysisInfo["chats"]["individual"]>([])
+  const chatMessages = ref<Response.AiKolAnalysisInfo["message"]>([])
 
   const message = computed(() => {
     return analysis_info.value.kol.account
   })
 
   onMounted(async () => {
-    const id = route.params.id as string
-    await Promise.all([getKolDetail(id)])
-      .then(([kolAccountRes]) => {
-        analysis_info.value = kolAccountRes.data.analysis_info
-        posts.value = kolAccountRes.data.posts
-        chats.value = kolAccountRes.data.chats
-        console.log(kolAccountRes.data)
-      })
-      .catch((error) => {
-        console.log(error)
-      })
-      .finally(() => {
-        isLoading.value = true
-      })
+    getDetail()
   })
 
   function onBackTo() {
@@ -248,7 +233,40 @@
     })
   }
 
-  function onView(id: number | string) {}
+  async function getDetail() {
+    const id = route.params.id as string
+    const res = await getKolDetail(id)
+    if (res.code === 0) {
+      analysis_info.value = res.data.analysis_info
+      posts.value = res.data.posts
+      chats.value = res.data.chats.individual
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+
+  async function onView(id: number) {
+    const popup = window.open("", "_blank")
+    const res = await getKolPost(id)
+    if (res.code === 0) {
+      popup.location.href = res.data.post_url
+    } else {
+      if (popup) {
+        popup.close()
+      }
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
@@ -258,14 +276,14 @@
     closeDialog: closeRemove
   } = useDialog()
 
-  function onDelete(id: number | string) {
+  function onDelete(id: number) {
     dialogData.remove.id = id
     openRemoveDialog(id)
   }
   async function handleRemove() {
-    /*openRemoveLoading()
+    openRemoveLoading()
 
-    const res = await deleteAdminAccount(dialogData.remove)
+    const res = await deleteKolPost(dialogData.remove.id!)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -273,26 +291,9 @@
         position: "top",
         timeout: 300
       })
-      onSubmit(catchQueryForm)
       closeRemoveLoading()
       closeRemove()
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
-    }*/
-  }
-  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
-
-  async function onChat(item: { chat_id: number; follower_account: string }) {
-    const res = await getKolMessage(item.chat_id)
-    if (res.code === 0) {
-      chatMessages.value = res.data.messages
-      dialogData.view.follower_account = item.follower_account
-      openViewDialog()
+      getDetail()
     } else {
       $q.notify({
         type: "negative",
@@ -301,6 +302,30 @@
         timeout: 1000
       })
     }
+  }
+  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
+  async function onChat(item: any) {
+    const kolRoles = new Set(["KOL"])
+    chatMessages.value = item.chat.map((item: { role: string }) => ({
+      ...item,
+      sender_type: kolRoles.has(item.role) ? "kol" : "user"
+    }))
+    dialogData.view.follower_account = item.username
+    openViewDialog()
+    /*const res = await getKolMessage(item.chat_id)
+    if (res.code === 0) {
+      chatMessages.value = res.data.messages
+
+      openViewDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }*/
   }
 </script>
 

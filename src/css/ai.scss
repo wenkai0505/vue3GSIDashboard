@@ -56,3 +56,8 @@
     resize: none;
   }
 }
+
+
+:deep(.q-checkbox) {
+  padding-bottom: 20px;
+}

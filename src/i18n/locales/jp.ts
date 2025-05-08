@@ -141,6 +141,7 @@ export default {
     "bn": "ベンガル語",
     "br": "ポルトガル語（ブラジル）",
     "sp": "スペイン語",
+    "ko": "韓国語",
     "promotion_settings": "晋級设置",
     "template_selection": "版型选择",
     "deposit_method_settings": "存款方式设置",
@@ -345,6 +346,17 @@ export default {
     "welcome_backend_system": "バックエンドシステムへようこそ",
     "allow": "許可する",
     "deny": "拒否する",
+    "no_answer": "接続されていない",
+    "positive": "意欲的",
+    "negative": "不本意の",
+    "consider": "考慮している",
+    "call": "電話をかける",
+    "or": "または",
+    "call_details": "通話の詳細",
+    "bot": "ボット",
+    "member": "メンバー",
+    "call_success": "通話成功",
+    "call_duration": "通話時間",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -530,7 +542,8 @@ export default {
     "ai_kol_post_gen": "AI KOL投稿生成",
     "ai_voice_bot": "AI音声ボット",
     "task_list": "タスクリスト",
-    "single_call": "単一呼び出し"
+    "single_call": "単一呼び出し",
+    "gash_daily_report": "日次照合報告書"
   },
   "btn": {
     "query": "フィルター",
@@ -605,7 +618,10 @@ export default {
     "sub_details": "下位明細",
     "view_post": "投稿を表示",
     "delete_post": "投稿を削除",
-    "message_details": "メッセージの詳細"
+    "message_details": "メッセージの詳細",
+    "batch_delete": "バッチ削除",
+    "call": "電話をかける",
+    "play": "再生する"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -681,6 +697,8 @@ export default {
     "member_pw": "8〜20文字以内で、少なくとも1つの大文字、1つの小文字、および1つの数字を含む必要があります"
   },
   "query_params": {
+    "intend_status": "意図の状態",
+    "creation_time": "作成時間",
     "member_account": "会員アカウント",
     "account": "アカウント",
     "general_agent_account": "総代理アカウント",
@@ -963,6 +981,7 @@ export default {
     "unbind_msg": "この操作はバインドを解除します。続行しますか？",
     "batch_member_enable_state": "この操作は、上記の検索条件に基づいてすべての会員を有効にします。続行しますか？",
     "batch_member_disabled_state": "この操作は、上記の検索条件に基づいてすべての会員を無効にします。続行しますか？",
+    "delete_post": "この操作で投稿が削除されます。続行しますか？",
     "authenticate_account": "アカウントバインド",
     "authenticate_account_content": "この操作はこのアカウントのGoogle Authenticatorを解除します。続行しますか？",
     "unbind_account_content": "この操作は {account} のGoogle Authenticatorのバインドを解除します。続行しますか？",
@@ -1205,7 +1224,10 @@ export default {
     "post_likes": "投稿のいいね数",
     "number_of_comments": "コメント数",
     "follower_account": "フォロワーアカウント",
-    "engagement_rate": "エンゲージメント率"
+    "engagement_rate": "エンゲージメント率",
+    "voice_bot_name": "音声アシスタント",
+    "dial_out_time": "発信時間",
+    "intend_status": "意図の状態"
   },
   "message": {
     "success": "成功",
@@ -1474,7 +1496,8 @@ export default {
     "please_select_channel": "チャネルを選択してください",
     "please_select_bank": "銀行を選択してください",
     "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
-    "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています"
+    "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています",
+    "please_generate_image": "先に画像と内容を生成してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

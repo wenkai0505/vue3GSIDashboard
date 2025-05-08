@@ -1765,4 +1765,6 @@ export type AiKolCreateImg = {
   pose_prompt: string
   outfit_prompt: string
   expression_prompt: string
+  image_b64: string
+  description: string
 }

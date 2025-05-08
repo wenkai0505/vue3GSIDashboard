@@ -141,6 +141,7 @@ export default {
     "bn": "孟",
     "br": "巴",
     "sp": "西",
+    "ko": "韓",
     "promotion_settings": "晉級設置",
     "template_selection": "版型选择",
     "deposit_method_settings": "存款方式设置",
@@ -345,6 +346,17 @@ export default {
     "welcome_backend_system": "欢迎来到后台系统",
     "allow": "允许",
     "deny": "拒绝",
+    "no_answer": "未接通",
+    "positive": "愿意",
+    "negative": "不愿意",
+    "consider": "考慮中",
+    "call": "撥打電話",
+    "or": "或",
+    "call_details": "通話詳情",
+    "bot": "機器人",
+    "member": "會員",
+    "call_success": "撥打成功",
+    "call_duration": "通話時長",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -530,7 +542,8 @@ export default {
     "ai_kol_post_gen": "AI KOL贴文生成",
     "ai_voice_bot": "AI语音助手",
     "task_list": "呼叫任務",
-    "single_call": "單筆呼叫"
+    "single_call": "單筆呼叫",
+    "gash_daily_report": "每日对账报表"
   },
   "btn": {
     "query": "筛选",
@@ -605,7 +618,10 @@ export default {
     "sub_details": "下级明细",
     "view_post": "查看帖子",
     "delete_post": "删除帖子",
-    "message_details": "消息详情"
+    "message_details": "消息详情",
+    "batch_delete": "批次刪除",
+    "call": "撥打電話",
+    "play": "播放"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -681,6 +697,8 @@ export default {
     "member_pw": "请输入8~20字内，至少包含1个大写字母，1个小写字母和1个号码"
   },
   "query_params": {
+    "intend_status": "意向標籤",
+    "creation_time": "创建时间",
     "member_account": "会员帐号",
     "account": "帐号",
     "general_agent_account": "总代帐号",
@@ -963,6 +981,7 @@ export default {
     "unbind_msg": "此操作将解除绑定，是否继续？",
     "batch_member_enable_state": "此操作会根据上方搜索条件启用所有会员，是否继续？",
     "batch_member_disabled_state": "此操作会根据上方搜索条件停用所有会员，是否继续？",
+    "delete_post": "此操作将删除帖子，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的谷歌身份验证器，是否继续？",
     "unbind_account_content": "此操作将解綁 {account} 的谷歌身份验证器，是否继续？",
@@ -1205,7 +1224,10 @@ export default {
     "post_likes": "帖文点赞数",
     "number_of_comments": "留言数",
     "follower_account": "粉丝账号",
-    "engagement_rate": "互动率"
+    "engagement_rate": "互动率",
+    "voice_bot_name": "語音助理",
+    "dial_out_time": "撥出時間",
+    "intend_status": "意向標籤"
   },
   "message": {
     "success": "成功",
@@ -1474,7 +1496,8 @@ export default {
     "please_select_channel": "请选择渠道",
     "please_select_bank": "请选择银行",
     "the_audit_greater_than_0": "稽核倍数金额需大于0",
-    "member_marked_tag": "此会员目前已标记阻挡派发标签"
+    "member_marked_tag": "此会员目前已标记阻挡派发标签",
+    "please_generate_image": "请先生成图片与内容"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

@@ -141,6 +141,7 @@ export default {
     "bn": "BN",
     "br": "BR",
     "sp": "SP",
+    "ko": "KO",
     "promotion_settings": "cài đặt lên cấp",
     "template_selection": "Lựa chọn mẫu",
     "deposit_method_settings": "cài đặt phương thức nạp tiền",
@@ -345,6 +346,17 @@ export default {
     "welcome_backend_system": "Chào mừng đến với hệ thống backend",
     "allow": "Cho phép",
     "deny": "Từ chối",
+    "no_answer": "Không kết nối",
+    "positive": "Sẵn lòng",
+    "negative": "Không sẵn lòng",
+    "consider": "Đang xem xét",
+    "call": "Gọi",
+    "or": "Hoặc",
+    "call_details": "Chi tiết cuộc gọi",
+    "bot": "Bot",
+    "member": "Thành viên",
+    "call_success": "Cuộc gọi thành công",
+    "call_duration": "Thời gian cuộc gọi",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -530,7 +542,8 @@ export default {
     "ai_kol_post_gen": "Tạo bài viết AI KOL",
     "ai_voice_bot": "Bot Giọng Nói AI",
     "task_list": "Danh sách nhiệm vụ",
-    "single_call": "Lần gọi đơn"
+    "single_call": "Lần gọi đơn",
+    "gash_daily_report": "Báo cáo đối soát hàng ngày"
   },
   "btn": {
     "query": "thông số",
@@ -605,7 +618,10 @@ export default {
     "sub_details": "Chi tiết cấp dưới",
     "view_post": "Xem bài viết",
     "delete_post": "Xóa bài viết",
-    "message_details": "Chi tiết tin nhắn"
+    "message_details": "Chi tiết tin nhắn",
+    "batch_delete": "Xóa hàng loạt",
+    "call": "Gọi",
+    "play": "Phát"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -681,6 +697,8 @@ export default {
     "member_pw": "Vui lòng nhập trong vòng 8 đến 20 ký tự, bao gồm ít nhất 1 chữ hoa, 1 chữ thường và 1 số"
   },
   "query_params": {
+    "intend_status": "Trạng thái ý định",
+    "creation_time": "Thời gian tạo",
     "member_account": "Tài khoản thành viên",
     "account": "Tài khoản",
     "general_agent_account": "Tài khoản tổng đại lý",
@@ -963,6 +981,7 @@ export default {
     "unbind_msg": "Thao tác này sẽ hủy liên kết, bạn có muốn tiếp tục không?",
     "batch_member_enable_state": "Thao tác này sẽ kích hoạt tất cả thành viên dựa trên điều kiện tìm kiếm ở trên. Bạn có muốn tiếp tục không?",
     "batch_member_disabled_state": "Thao tác này sẽ vô hiệu hóa tất cả thành viên dựa trên điều kiện tìm kiếm ở trên. Bạn có muốn tiếp tục không?",
+    "delete_post": "Hành động này sẽ xóa bài viết. Bạn có muốn tiếp tục không?",
     "authenticate_account": "Xác thực tài khoản",
     "authenticate_account_content": "Bạn có chắc chắn muốn mở khóa Xác thực Google của tài khoản này không?",
     "unbind_account_content": "Bạn có chắc chắn muốn hủy liên kết Xác thực Google của {account} không?",
@@ -1205,7 +1224,10 @@ export default {
     "post_likes": "Lượt thích bài đăng",
     "number_of_comments": "Số bình luận",
     "follower_account": "Tài khoản người theo dõi",
-    "engagement_rate": "Tỷ lệ tương tác"
+    "engagement_rate": "Tỷ lệ tương tác",
+    "voice_bot_name": "Trợ lý giọng nói",
+    "dial_out_time": "Thời gian gọi",
+    "intend_status": "Trạng thái ý định"
   },
   "message": {
     "success": "Thành công",
@@ -1474,7 +1496,8 @@ export default {
     "please_select_channel": "Vui lòng chọn kênh",
     "please_select_bank": "Vui lòng chọn ngân hàng",
     "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
-    "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối."
+    "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối.",
+    "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

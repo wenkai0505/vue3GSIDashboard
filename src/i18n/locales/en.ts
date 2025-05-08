@@ -141,6 +141,7 @@ export default {
     "bn": "BN",
     "br": "BR",
     "sp": "SP",
+    "ko": "KO",
     "promotion_settings": "Promotion Settings",
     "template_selection": "Template Selection",
     "deposit_method_settings": "Deposit Method Settings",
@@ -345,6 +346,17 @@ export default {
     "welcome_backend_system": "Welcome to the Backend System ",
     "allow": "Allow",
     "deny": "Deny",
+    "no_answer": "Not connected",
+    "positive": "Willing",
+    "negative": "Unwilling",
+    "consider": "Considering",
+    "call": "Call",
+    "or": "Or",
+    "call_details": "Call details",
+    "bot": "Bot",
+    "member": "Member",
+    "call_success": "Call success",
+    "call_duration": "Call duration",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -530,7 +542,8 @@ export default {
     "ai_kol_post_gen": "AI KOL Post Generator",
     "ai_voice_bot": "AI Voice Bot",
     "task_list": "Task List",
-    "single_call": "Single Call"
+    "single_call": "Single Call",
+    "gash_daily_report": "Daily Reconciliation Report"
   },
   "btn": {
     "query": "params",
@@ -605,7 +618,10 @@ export default {
     "sub_details": "Sub-details",
     "view_post": "View Post",
     "delete_post": "Delete Post",
-    "message_details": "Message Details"
+    "message_details": "Message Details",
+    "batch_delete": "Batch delete",
+    "call": "Call",
+    "play": "Play"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -681,6 +697,8 @@ export default {
     "member_pw": "Please enter  within 8 to 20 characters, including at least 1 uppercase letter, 1 lowercase letter and 1 number"
   },
   "query_params": {
+    "intend_status": "Intend status",
+    "creation_time": "Creation time",
     "member_account": "Member account",
     "account": "Account",
     "general_agent_account": "General agent account",
@@ -963,6 +981,7 @@ export default {
     "unbind_msg": "This operation will unbind, do you want to continue?",
     "batch_member_enable_state": "This action will enable all members based on the above search criteria. Do you want to continue?",
     "batch_member_disabled_state": "This action will disable all members based on the above search criteria. Do you want to continue?",
+    "delete_post": "This action will delete the post. Do you want to continue?",
     "authenticate_account": "Account authentication",
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
     "unbind_account_content": "Are you sure you want to unbind the Google Authentication of {account}?",
@@ -1205,7 +1224,10 @@ export default {
     "post_likes": "Post Likes",
     "number_of_comments": "Number of Comments",
     "follower_account": "Follower Account",
-    "engagement_rate": "Engagement Rate"
+    "engagement_rate": "Engagement Rate",
+    "voice_bot_name": "Voice assistant",
+    "dial_out_time": "Dial out time",
+    "intend_status": "Intend status"
   },
   "message": {
     "success": "Success",
@@ -1474,7 +1496,8 @@ export default {
     "please_select_channel": "Please select a channel",
     "please_select_bank": "Please select a bank",
     "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
-    "member_marked_tag": "This member is currently marked to block distribution tags"
+    "member_marked_tag": "This member is currently marked to block distribution tags",
+    "please_generate_image": "Please generate the image and content first"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

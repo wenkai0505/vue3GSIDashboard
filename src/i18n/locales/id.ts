@@ -141,6 +141,7 @@ export default {
     "bn": "Bengali",
     "br": "Português (Brasil)",
     "sp": "Español",
+    "ko": "Bahasa Korea",
     "promotion_settings": "Pengaturan Promosi",
     "template_selection": "Pemilihan Template",
     "deposit_method_settings": "Pengaturan Metode Setoran",
@@ -345,6 +346,17 @@ export default {
     "welcome_backend_system": "Selamat datang di sistem backend",
     "allow": "Izinkan",
     "deny": "Tolak",
+    "no_answer": "Tidak terhubung",
+    "positive": "Bersedia",
+    "negative": "Tidak bersedia",
+    "consider": "Mempertimbangkan",
+    "call": "Panggilan",
+    "or": "Atau",
+    "call_details": "Rincian panggilan",
+    "bot": "Bot",
+    "member": "Anggota",
+    "call_success": "Panggilan berhasil",
+    "call_duration": "Durasi panggilan",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -530,7 +542,8 @@ export default {
     "ai_kol_post_gen": "Generator Postingan AI KOL",
     "ai_voice_bot": "Bot Suara AI",
     "task_list": "Daftar Tugas",
-    "single_call": "Panggilan Tunggal"
+    "single_call": "Panggilan Tunggal",
+    "gash_daily_report": "Laporan Rekonsiliasi Harian"
   },
   "btn": {
     "query": "parameter",
@@ -605,7 +618,10 @@ export default {
     "sub_details": "Detail bawahan",
     "view_post": "Lihat Postingan",
     "delete_post": "Hapus Postingan",
-    "message_details": "Detail Pesan"
+    "message_details": "Detail Pesan",
+    "batch_delete": "Hapus batch",
+    "call": "Panggilan",
+    "play": "Mainkan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -681,6 +697,8 @@ export default {
     "member_pw": "Harap masukkan antara 8 hingga 20 karakter, termasuk setidaknya 1 huruf kapital, 1 huruf kecil, dan 1 angka"
   },
   "query_params": {
+    "intend_status": "Status niat",
+    "creation_time": "Tiempo de creación",
     "member_account": "Akun anggota",
     "account": "Akun",
     "general_agent_account": "Akun agen umum",
@@ -963,6 +981,7 @@ export default {
     "unbind_msg": "Operasi ini akan melepas ikatan, apakah Anda ingin melanjutkan?",
     "batch_member_enable_state": "Tindakan ini akan mengaktifkan semua anggota berdasarkan kriteria pencarian di atas. Apakah Anda ingin melanjutkan?",
     "batch_member_disabled_state": "Tindakan ini akan menonaktifkan semua anggota berdasarkan kriteria pencarian di atas. Apakah Anda ingin melanjutkan?",
+    "delete_post": "Tindakan ini akan menghapus postingan. Apakah Anda ingin melanjutkan?",
     "authenticate_account": "Autentikasi Akun",
     "authenticate_account_content": "Apakah Anda yakin ingin membuka kunci Autentikasi Google dari akun ini?",
     "unbind_account_content": "Apakah Anda yakin ingin melepaskan Autentikasi Google dari {account}?",
@@ -1205,7 +1224,10 @@ export default {
     "post_likes": "Suka Postingan",
     "number_of_comments": "Jumlah Komentar",
     "follower_account": "Akun Pengikut",
-    "engagement_rate": "Tingkat Keterlibatan"
+    "engagement_rate": "Tingkat Keterlibatan",
+    "voice_bot_name": "Asisten suara",
+    "dial_out_time": "Waktu panggilan",
+    "intend_status": "Status niat"
   },
   "message": {
     "success": "Sukses",
@@ -1474,7 +1496,8 @@ export default {
     "please_select_channel": "Silakan pilih saluran",
     "please_select_bank": "Silakan pilih bank",
     "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
-    "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi."
+    "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
+    "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
