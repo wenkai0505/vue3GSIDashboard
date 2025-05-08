@@ -51,9 +51,9 @@
               <td>
                 <q-btn flat fab-mini color="blue cursor-pointer" @click="onView(item.post_id)">
                   {{ $t("btn.view_post") }} </q-btn
-                ><q-btn flat fab-mini color="red cursor-pointer" @click="onDelete(item.post_id)">
+                ><!--<q-btn flat fab-mini color="red cursor-pointer" @click="onDelete(item.post_id)">
                   {{ $t("btn.delete_post") }}
-                </q-btn>
+                </q-btn>-->
               </td>
             </tr>
           </tbody>
@@ -67,9 +67,9 @@
           <thead>
             <tr>
               <th>{{ $t("table_header.follower_account") }}</th>
-              <th>{{ $t("table_header.account_name") }}</th>
               <th>{{ $t("table_header.ai_replies") }}</th>
               <th>{{ $t("table_header.follower_messages") }}</th>
+              <th>{{ $t("table_header.chat_bot_cost") }}</th>
               <th>{{ $t("table_header.operate") }}</th>
             </tr>
           </thead>
