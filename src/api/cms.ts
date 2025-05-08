@@ -29,6 +29,10 @@ export const updateCmsItemStatus = async (params: Request.UpdateCmsItemStatus) =
   return put(`cms/enabled/${params.id}`, { enabled: params.enabled }, { name: "updateCmsItemStatus" })
 }
 
+export const updateCmsItemPopup = async (params: Request.UpdateCmsItemPopup) => {
+  return put(`cms/popup/${params.type}`, { popup: params.popup }, { name: "updateCmsItemPopup" })
+}
+
 export const editCmsItem = async (params: Request.CmsForm) => {
   return put(`cms/detail/${params.id}`, params, { name: "editCmsItem" })
 }

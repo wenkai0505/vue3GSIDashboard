@@ -1,5 +1,6 @@
 export default {
   "common": {
+    "member": "Miyembro",
     "validate": {}
   },
   "pagination": {},
@@ -36,7 +37,9 @@ export default {
   "distribution_type": {},
   "promo_time": {},
   "auto_payout_reason": {},
-  "edit_form": {},
+  "edit_form": {
+    "minimum_first_deposit": "Minimum na unang deposito"
+  },
   "block_dispatch_tag": {},
   "membership_level": {},
   "bank_card": {},

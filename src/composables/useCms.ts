@@ -28,7 +28,8 @@ import {
   updateCmsItemStatus,
   addCmsItem,
   editCmsItem,
-  delCmsItem
+  delCmsItem,
+  updateCmsItemPopup
 } from "src/api/cms"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
@@ -522,6 +523,21 @@ export function useCms() {
     }
   }
 
+  async function handleUpdateCmsItemPopup(params: Request.UpdateCmsItemPopup) {
+    const { search, status } = useSearch(updateCmsItemPopup)
+    isLoading.value = true
+    await search(params)
+    isLoading.value = false
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
   async function handleAddCmsItem(routerName: string) {
     const { search, status } = useSearch(addCmsItem)
     isLoading.value = true
@@ -673,6 +689,9 @@ export function useCms() {
 
     /** 調整cms啟停用 */
     handleCmsItemStatus,
+
+    /** 調整cms彈窗 */
+    handleUpdateCmsItemPopup,
 
     /** 新增cms */
     handleAddCmsItem,

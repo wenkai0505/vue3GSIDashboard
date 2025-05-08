@@ -2268,6 +2268,7 @@ export type CmsItem = {
   display_login: CMS_DISPLAY_LOGIN.Enums
   did: string
   is_editable: boolean
+  is_popup: boolean
 }
 
 export type CmsList = CmsItem[]
