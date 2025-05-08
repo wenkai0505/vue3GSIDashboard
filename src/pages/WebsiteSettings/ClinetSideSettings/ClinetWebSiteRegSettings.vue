@@ -398,10 +398,8 @@
     member_bank_edit: 0
   })
   async function setSettings() {
-    console.log(form.value)
-
     // 推薦人、推薦碼只能打開一個
-    const tempForm = form.value.filter(
+    /* const tempForm = form.value.filter(
       (e) =>
         e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT || e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE
     )
@@ -418,7 +416,7 @@
           }
         }
       }
-    }
+    }*/
 
     Promise.all([
       putSettings(settingForm.value as any),
