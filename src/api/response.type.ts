@@ -2385,14 +2385,14 @@ export type GiftQuota = {
 export type VoiceBotInfoItem = {
   master_code: string
   voice_type: string
-  voice_file_url: string
-  record_file_url: string
+  audio_url: string
+  text_url: string
   to_number: string
   call_id: string
   start_time: string
   end_time: string
   call_duration: string
-  intend: string
+  intent: string
 }
 
 export type GetAIVoiceBotList = VoiceBotInfoItem[]

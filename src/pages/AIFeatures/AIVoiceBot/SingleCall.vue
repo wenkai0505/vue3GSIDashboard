@@ -33,8 +33,8 @@
                 {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss", false) }}
               </q-td>
               <!--意向標籤-->
-              <q-td key="intend" :props="props">
-                {{ $t(getIntendStatusI18nKey(props.row.intend)) }}
+              <q-td key="intent" :props="props">
+                {{ $t(getIntendStatusI18nKey(props.row.intent)) }}
               </q-td>
 
               <!-- 功能 -->
@@ -124,7 +124,7 @@
           <!-- 音樂播放器 -->
           <audio
             ref="audio"
-            src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+            src="https://agent-fp1a.gsiwl.com/assets/en.e339aeb1.mp3"
             preload="metadata"
             @timeupdate="updateTime"
           />
@@ -139,20 +139,19 @@
             </q-btn>
           </div>
           <div class="bg-grey-3 q-px-lg q-py-md full-width rounded-borders message_wrapper">
-            <div class="row justify-end q-mb-sm" v-for="(message, index) in 10" :key="index">
-              <span class="message">{{ $t("table_header.voice_bot_name") }}</span>
-            </div>
-            <div class="row justify-start q-mb-sm" v-for="(message, index) in 10" :key="index">
-              <div class="bg-primary row items-center q-mr-sm justify-center avatar">
+            <div class="row q-mb-sm" :class="{ 'justify-end': message.role === 'assistant', 'justify-start': message.role === 'user' }" v-for="(message, index) in messageList" :key="index">
+              <div v-if="message.role === 'user'" class="bg-primary row items-center q-mr-sm justify-center avatar">
                 <q-icon color="white" size="md" name="person" />
               </div>
-              <span class="message">{{ $t("table_header.voice_bot_name") }}</span>
+              <span class="message">{{ message.content }}</span>
             </div>
           </div>
         </div>
         <q-separator vertical inset />
         <div class="detail_content_right col q-px-md column">
-          <span class="text-weight-bold text-grey-8 q-mb-md">{{ genTimeFormat(voiceBotInfo.start_time, "yyyy-MM-dd HH:mm:ss", false) }}</span>
+          <span class="text-weight-bold text-grey-8 q-mb-md">{{
+            genTimeFormat(voiceBotInfo.start_time, "yyyy-MM-dd HH:mm:ss", false)
+          }}</span>
           <div class="member_card column bg-light-blue-1 items-center q-pa-md rounded-borders">
             <div class="avatar_lg bg-primary row items-center justify-center q-mb-sm">
               <q-icon color="white" size="md" name="person" />
@@ -162,7 +161,9 @@
               <span class="text-grey-8 q-mb-sm">{{ $t("common.call_duration") }}</span>
               <span class="q-mb-md">{{ formatCallDuration }}</span>
               <span class="bg-grey-6 q-mb-sm full-width line"></span>
-              <span class="text-grey-8 q-mb-sm self-start">{{ $t("query_params.intend_status") }}: {{ $t(getIntendStatusI18nKey(voiceBotInfo.intend)) }}</span>
+              <span class="text-grey-8 q-mb-sm self-start"
+                >{{ $t("query_params.intend_status") }}: {{ $t(getIntendStatusI18nKey(voiceBotInfo.intent)) }}</span
+              >
             </div>
           </div>
         </div>
@@ -218,7 +219,7 @@
     useTimePicker: true
   })
 
-  const voice_bot = ref(null)
+  const voice_bot = ref<{ voice_type: string; example_voice_url: string } | undefined>(undefined)
   const countryCode = ref("")
   const phone_number = ref("")
 
@@ -292,7 +293,7 @@
     const seconds = Number(voiceBotInfo.value.call_duration)
     const minutes = Math.floor(seconds / 60)
     const secs = Math.floor(seconds % 60)
-    return `${minutes || ''} ${minutes ? 'm' : ''} ${secs || ''} ${secs ? 's' : ''}`
+    return `${minutes || ""} ${minutes ? "m" : ""} ${secs || ""} ${secs ? "s" : ""}`
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -319,9 +320,9 @@
       align: "center"
     },
     {
-      name: "intend",
+      name: "intent",
       label: t("table_header.intend_status"),
-      field: "intend",
+      field: "intent",
       sortable: false,
       align: "center"
     },
@@ -355,18 +356,100 @@
   const voiceBotInfo = ref<VoiceBotInfoItem>({
     master_code: "",
     voice_type: "",
-    voice_file_url: "",
-    record_file_url: "",
+    audio_url: "",
+    text_url: "",
     to_number: "",
     call_id: "",
     start_time: "",
     end_time: "",
     call_duration: "",
-    intend: ""
+    intent: ""
   })
+  const messageList = ref<{
+    role: string
+    content: string
+  }[]>([])
   const loadVoiceBotInfo = async (row: VoiceBotInfoItem) => {
-    voiceBotInfo.value = row
-    console.log(voiceBotInfo.value)
+    voiceBotInfo.value = {
+      master_code: row.master_code,
+      voice_type: row.voice_type,
+      audio_url: row.audio_url,
+      text_url: row.text_url,
+      to_number: row.to_number,
+      call_id: row.call_id,
+      start_time: row.start_time,
+      end_time: row.end_time,
+      call_duration: row.call_duration,
+      intent: row.intent
+    }
+    // 取得此 url 的 json 檔
+    const response = await fetch('https://soa.tainan.gov.tw/Api/Service/Get/a663a305-cb84-4489-8918-4e2478d434a9')
+    const data = await response.json()
+    messageList.value = [
+      {
+        "role": "assistant",
+        "content": "Hi, I'm Natasha, calling from X Game. We have a new game we'd love to introduce. Would you like to hear more? "
+      },
+      {
+        "role": "user",
+        "content": "You say who you are? "
+      },
+      {
+        "role": "assistant",
+        "content": "Apologies for that. I'm Natasha with X Game, and we've just launched an exciting new game. Would you like to hear more about it? "
+      },
+      {
+        "role": "user",
+        "content": "Okay, please. "
+      },
+      {
+        "role": "assistant",
+        "content": "Great. It's called Speed Frenzy. This game combines high speed racing with an exciting game show vibe. Interested in trying it out? "
+      },
+      {
+        "role": "user",
+        "content": "Mm, sounds good. So how to be a new player? "
+      },
+      {
+        "role": "assistant",
+        "content": "To get started, you simply register or log in to the GSI platform. A specialist will then contact you. Ready to join the fun? "
+      },
+      {
+        "role": "user",
+        "content": "Mm, sounds good. "
+      },
+      {
+        "role": "assistant",
+        "content": "Once you're registered, you'll get a free spin on the Speed Frenzy wheel for your first experience. It's a great way to jump into the action. Ready to give it a spin? "
+      },
+      {
+        "role": "user",
+        "content": "Uh, by the way, how is the weather today? "
+      },
+      {
+        "role": "assistant",
+        "content": "I'm not sure about the weather, but I'm happy to share more about the game if you'd like. Shall I continue? "
+      },
+      {
+        "role": "user",
+        "content": "Mm, okay, please. "
+      },
+      {
+        "role": "assistant",
+        "content": "Awesome. Speed Frenzy offers stunning racing-themed visuals and fast-paced rounds that last just a few seconds. It's quick and thrilling. Ready to experience the excitement? "
+      },
+      {
+        "role": "user",
+        "content": "All right, thank you for your introducing about the game. I have to go now. "
+      },
+      {
+        "role": "assistant",
+        "content": "Thank you for your time. Have a great day."
+      }
+    ]
+    console.log(messageList.value)
+    currentTime.value = 0
+    duration.value = row.call_duration ? Number(row.call_duration) : 0
     openDetailDialog()
   }
 
@@ -394,7 +477,7 @@
       })
     }
     const { status } = await dialOut({
-      voice_type: voice_bot.value.voice_type,
+      voice_type: voice_bot?.value?.voice_type || "",
       to_number: countryCode.value + phone_number.value
     })
     console.log(status)
