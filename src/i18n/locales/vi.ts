@@ -357,6 +357,7 @@ export default {
     "member": "Thành viên",
     "call_success": "Cuộc gọi thành công",
     "call_duration": "Thời gian cuộc gọi",
+    "call_failed": "Cuộc gọi thất bại",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "Chi tiết hoa hồng",
     "internal_popup": "Cửa sổ bật lên nội bộ",
     "ai_features": "Chức năng AI",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "Tổng quan AI KOL",
     "ai_kol_post_gen": "Tạo bài viết AI KOL",
     "ai_voice_bot": "Bot Giọng Nói AI",
     "task_list": "Danh sách nhiệm vụ",
     "single_call": "Lần gọi đơn",
-    "gash_daily_report": "Báo cáo đối soát hàng ngày"
+    "gash_daily_report": "Báo cáo đối soát hàng ngày",
+    "ai_agent": "Tác nhân AI"
   },
   "btn": {
     "query": "thông số",
@@ -621,7 +624,8 @@ export default {
     "message_details": "Chi tiết tin nhắn",
     "batch_delete": "Xóa hàng loạt",
     "call": "Gọi",
-    "play": "Phát"
+    "play": "Phát",
+    "pop_up_switch": "Công tắc pop-up"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -697,7 +701,7 @@ export default {
     "member_pw": "Vui lòng nhập trong vòng 8 đến 20 ký tự, bao gồm ít nhất 1 chữ hoa, 1 chữ thường và 1 số"
   },
   "query_params": {
-    "intend_status": "Trạng thái ý định",
+    "intent": "Trạng thái ý định",
     "creation_time": "Thời gian tạo",
     "member_account": "Tài khoản thành viên",
     "account": "Tài khoản",
@@ -1227,7 +1231,7 @@ export default {
     "engagement_rate": "Tỷ lệ tương tác",
     "voice_bot_name": "Trợ lý giọng nói",
     "dial_out_time": "Thời gian gọi",
-    "intend_status": "Trạng thái ý định"
+    "intent": "Trạng thái ý định"
   },
   "message": {
     "success": "Thành công",
@@ -1497,7 +1501,8 @@ export default {
     "please_select_bank": "Vui lòng chọn ngân hàng",
     "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
     "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối.",
-    "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước"
+    "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước",
+    "please_select_KOL_account": "Vui lòng chọn tài khoản KOL"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1690,7 +1695,8 @@ export default {
     "please_keywords_food": "Vui lòng nhập từ khóa (vd: du lịch, ẩm thực)",
     "preview_post_caption": "Khu vực chỉnh sửa bản nháp bài đăng",
     "generate_image_content": "Tạo hình ảnh và nội dung",
-    "confirm_publishing": "Xác nhận đăng bài"
+    "confirm_publishing": "Xác nhận đăng bài",
+    "minimum_first_deposit": "Số tiền gửi tối thiểu đầu tiên"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

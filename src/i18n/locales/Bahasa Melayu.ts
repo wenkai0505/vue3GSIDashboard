@@ -356,6 +356,7 @@ export default {
     "member": "Ahli",
     "call_success": "Panggilan berjaya",
     "call_duration": "Tempoh panggilan",
+    "call_failed": "Panggilan gagal",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -537,11 +538,13 @@ export default {
     "commission_details": "Butiran Komisen",
     "internal_popup": "Popup Dalaman",
     "ai_features": "Ciri-ciri AI",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "Gambaran Keseluruhan AI KOL",
     "ai_kol_post_gen": "Penjana Pos AI KOL",
     "task_list": "Senarai Tugas",
     "single_call": "Panggilan Tunggal",
-    "gash_daily_report": "Laporan Penyesuaian Harian"
+    "gash_daily_report": "Laporan Penyesuaian Harian",
+    "ai_agent": "Ejen AI"
   },
   "btn": {
     "query": "Parameter",
@@ -619,7 +622,8 @@ export default {
     "message_details": "Butiran Mesej",
     "batch_delete": "Penghapusan batch",
     "call": "Panggilan",
-    "play": "Main"
+    "play": "Main",
+    "pop_up_switch": ""
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -695,7 +699,7 @@ export default {
     "member_pw": "Sila masukkan antara 8 hingga 20 aksara, termasuk sekurang-kurangnya 1 huruf besar, 1 huruf kecil dan 1 nombor"
   },
   "query_params": {
-    "intend_status": "Status niat",
+    "intent": "Status niat",
     "member_account": "Akaun Ahli",
     "account": "Akaun",
     "general_agent_account": "Akaun Ejen Am",
@@ -1224,7 +1228,7 @@ export default {
     "engagement_rate": "Kadar Interaksi",
     "voice_bot_name": "Pembantu suara",
     "dial_out_time": "Masa panggilan",
-    "intend_status": "Status niat"
+    "intent": "Status niat"
   },
   "message": {
     "success": "Berjaya",
@@ -1494,7 +1498,8 @@ export default {
     "please_select_bank": "Sila pilih bank",
     "the_audit_greater_than_0": "Jumlah pengganda audit mesti lebih besar daripada 0.",
     "member_marked_tag": "Ahli ini kini ditandakan dengan tag sekatan pengagihan",
-    "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu"
+    "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu",
+    "please_select_KOL_account": "Sila pilih akaun KOL"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -1687,7 +1692,8 @@ export default {
     "please_keywords_food": "Sila Masukkan Kata Kunci (cth: Pelancongan, Makanan)",
     "preview_post_caption": "Pratonton Kawasan Suntingan Pos",
     "generate_image_content": "Jana Gambar dan Kandungan",
-    "confirm_publishing": "Sahkan Siaran"
+    "confirm_publishing": "Sahkan Siaran",
+    "minimum_first_deposit": "Deposit minimum pertama"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

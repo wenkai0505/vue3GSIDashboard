@@ -300,20 +300,39 @@
   })
 
   const onCreateImg = async () => {
-    const res = await createKolAiImg(kolSendData)
-    spinShow.value = true
-    if (res.code === 0) {
-      kolSendData.image_b64 = res.data.image_b64
-      kolSendData.description = res.data.description
-      console.log(res)
-      spinShow.value = false
-    } else {
+    if (kolSendData.account === "") {
       $q.notify({
         type: "negative",
-        message: res.msg,
+        message: t("error_msg.please_select_KOL_account"),
         position: "top",
         timeout: 1000
       })
+      return
+    }
+    spinShow.value = true
+    try {
+      const res = await createKolAiImg(kolSendData)
+
+      if (res.code === 0) {
+        kolSendData.image_b64 = res.data.image_b64
+        kolSendData.description = res.data.description
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.notify({
+        type: "negative",
+        message: "timeout",
+        position: "top",
+        timeout: 2000
+      })
+      console.error("API Error:", error)
+    } finally {
       spinShow.value = false
     }
   }
@@ -327,11 +346,16 @@
       })
       return
     }
-
-    const res = await postKolAiImg(kolSendData)
     spinShow.value = true
+    const res = await postKolAiImg(kolSendData)
     if (res.code === 0) {
       spinShow.value = false
+      $q.notify({
+        color: "green",
+        message: t("message.success"),
+        position: "top",
+        timeout: 2000
+      })
     } else {
       $q.notify({
         type: "negative",

@@ -357,6 +357,7 @@ export default {
     "member": "Anggota",
     "call_success": "Panggilan berhasil",
     "call_duration": "Durasi panggilan",
+    "call_failed": "Panggilan gagal",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "Rincian Komisi",
     "internal_popup": "Popup Internal",
     "ai_features": "Fitur AI",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "Ikhtisar AI KOL",
     "ai_kol_post_gen": "Generator Postingan AI KOL",
     "ai_voice_bot": "Bot Suara AI",
     "task_list": "Daftar Tugas",
     "single_call": "Panggilan Tunggal",
-    "gash_daily_report": "Laporan Rekonsiliasi Harian"
+    "gash_daily_report": "Laporan Rekonsiliasi Harian",
+    "ai_agent": "Agen AI"
   },
   "btn": {
     "query": "parameter",
@@ -621,7 +624,8 @@ export default {
     "message_details": "Detail Pesan",
     "batch_delete": "Hapus batch",
     "call": "Panggilan",
-    "play": "Mainkan"
+    "play": "Mainkan",
+    "pop_up_switch": "Saklar pop-up"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -697,7 +701,7 @@ export default {
     "member_pw": "Harap masukkan antara 8 hingga 20 karakter, termasuk setidaknya 1 huruf kapital, 1 huruf kecil, dan 1 angka"
   },
   "query_params": {
-    "intend_status": "Status niat",
+    "intent": "Status niat",
     "creation_time": "Tiempo de creación",
     "member_account": "Akun anggota",
     "account": "Akun",
@@ -1227,7 +1231,7 @@ export default {
     "engagement_rate": "Tingkat Keterlibatan",
     "voice_bot_name": "Asisten suara",
     "dial_out_time": "Waktu panggilan",
-    "intend_status": "Status niat"
+    "intent": "Status niat"
   },
   "message": {
     "success": "Sukses",
@@ -1497,7 +1501,8 @@ export default {
     "please_select_bank": "Silakan pilih bank",
     "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
     "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
-    "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu"
+    "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
+    "please_select_KOL_account": "Silakan pilih akun KOL"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1690,7 +1695,8 @@ export default {
     "please_keywords_food": "Masukkan Kata Kunci (misal: Travel, Kuliner)",
     "preview_post_caption": "Pratinjau Editor Teks Postingan",
     "generate_image_content": "Hasilkan Gambar dan Konten",
-    "confirm_publishing": "Konfirmasi Publikasi"
+    "confirm_publishing": "Konfirmasi Publikasi",
+    "minimum_first_deposit": "Setoran pertama minimum"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

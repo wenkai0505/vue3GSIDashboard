@@ -57,6 +57,13 @@
               </td>
             </tr>
           </tbody>
+          <!-- 查無資料 -->
+          <template v-if="!posts.length">
+            <tr>
+              <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
+            </tr>
+            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+          </template>
         </q-markup-table>
       </div>
       <div class="col-12 col-md-12 q-pb-lg">
@@ -86,6 +93,13 @@
               </td>
             </tr>
           </tbody>
+          <!-- 查無資料 -->
+          <template v-if="!chats.length">
+            <tr>
+              <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
+            </tr>
+            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+          </template>
         </q-markup-table>
       </div>
     </div>

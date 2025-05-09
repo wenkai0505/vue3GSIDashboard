@@ -357,6 +357,7 @@ export default {
     "member": "メンバー",
     "call_success": "通話成功",
     "call_duration": "通話時間",
+    "call_failed": "通話失敗",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "手数料明細",
     "internal_popup": "内部ポップアップ",
     "ai_features": "AI機能",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "AI KOL概要",
     "ai_kol_post_gen": "AI KOL投稿生成",
     "ai_voice_bot": "AI音声ボット",
     "task_list": "タスクリスト",
     "single_call": "単一呼び出し",
-    "gash_daily_report": "日次照合報告書"
+    "gash_daily_report": "日次照合報告書",
+    "ai_agent": "AI エージェント"
   },
   "btn": {
     "query": "フィルター",
@@ -621,7 +624,8 @@ export default {
     "message_details": "メッセージの詳細",
     "batch_delete": "バッチ削除",
     "call": "電話をかける",
-    "play": "再生する"
+    "play": "再生する",
+    "pop_up_switch": "ポップアップスイッチ"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -697,7 +701,7 @@ export default {
     "member_pw": "8〜20文字以内で、少なくとも1つの大文字、1つの小文字、および1つの数字を含む必要があります"
   },
   "query_params": {
-    "intend_status": "意図の状態",
+    "intent": "意図の状態",
     "creation_time": "作成時間",
     "member_account": "会員アカウント",
     "account": "アカウント",
@@ -1227,7 +1231,7 @@ export default {
     "engagement_rate": "エンゲージメント率",
     "voice_bot_name": "音声アシスタント",
     "dial_out_time": "発信時間",
-    "intend_status": "意図の状態"
+    "intent": "意図の状態"
   },
   "message": {
     "success": "成功",
@@ -1497,7 +1501,8 @@ export default {
     "please_select_bank": "銀行を選択してください",
     "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
     "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています",
-    "please_generate_image": "先に画像と内容を生成してください"
+    "please_generate_image": "先に画像と内容を生成してください",
+    "please_select_KOL_account": "KOLアカウントを選択してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1690,7 +1695,8 @@ export default {
     "please_keywords_food": "キーワードを入力してください（例：旅行、グルメ）",
     "preview_post_caption": "投稿文キャプション編集プレビュー",
     "generate_image_content": "画像とコンテンツを生成",
-    "confirm_publishing": "投稿を確認"
+    "confirm_publishing": "投稿を確認",
+    "minimum_first_deposit": "最低初回入金"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

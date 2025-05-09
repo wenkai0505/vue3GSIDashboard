@@ -357,6 +357,7 @@ export default {
     "member": "Membro",
     "call_success": "Chamada bem-sucedida",
     "call_duration": "Duração da chamada",
+    "call_failed": "Chamada falhada",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "Detalhes da Comissão",
     "internal_popup": "Pop-up Interno",
     "ai_features": "Funcionalidades de IA",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "Visão geral do AI KOL",
     "ai_kol_post_gen": "Gerador de postagens do AI KOL",
     "ai_voice_bot": "Bot de Voz AI",
     "task_list": "Lista de Tarefas",
     "single_call": "Chamada Única",
-    "gash_daily_report": "Relatório de Conciliação Diária"
+    "gash_daily_report": "Relatório de Conciliação Diária",
+    "ai_agent": "Agente de IA"
   },
   "btn": {
     "query": "parâmetros",
@@ -621,7 +624,8 @@ export default {
     "message_details": "Detalhes da mensagem",
     "batch_delete": "Exclusão em lote",
     "call": "Chamar",
-    "play": "Tocar"
+    "play": "Tocar",
+    "pop_up_switch": "Interruptor pop-up"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -697,7 +701,7 @@ export default {
     "member_pw": "Por favor, insira 8 a 20 caracteres, incluindo pelo menos 1 letra maiúscula, 1 letra minúscula e 1 número"
   },
   "query_params": {
-    "intend_status": "Estado de intenção",
+    "intent": "Estado de intenção",
     "creation_time": "Waktu penciptaan",
     "member_account": "Conta do Membro",
     "account": "Conta",
@@ -1227,7 +1231,7 @@ export default {
     "engagement_rate": "Taxa de engajamento",
     "voice_bot_name": "Assistente de voz",
     "dial_out_time": "Tempo de discagem",
-    "intend_status": "Estado de intenção"
+    "intent": "Estado de intenção"
   },
   "message": {
     "success": "Sucesso",
@@ -1497,7 +1501,8 @@ export default {
     "please_select_bank": "Por favor, selecione um banco",
     "the_audit_greater_than_0": "O múltiplo de auditoria deve ser maior que 0.",
     "member_marked_tag": "Este membro está atualmente marcado para bloquear etiquetas de distribuição",
-    "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro"
+    "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro",
+    "please_select_KOL_account": "Por favor, selecione uma conta KOL"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1690,7 +1695,8 @@ export default {
     "please_keywords_food": "Digite palavras-chave (ex: Viagem, Comida)",
     "preview_post_caption": "Visualização da área de edição do post",
     "generate_image_content": "Gerar imagem e conteúdo",
-    "confirm_publishing": "Confirmar publicação"
+    "confirm_publishing": "Confirmar publicação",
+    "minimum_first_deposit": "Depósito mínimo inicial"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

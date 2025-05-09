@@ -357,6 +357,7 @@ export default {
     "member": "Member",
     "call_success": "Call success",
     "call_duration": "Call duration",
+    "call_failed": "Call failed",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "Commission Details",
     "internal_popup": "Internal Popup",
     "ai_features": "AI Features",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "AI KOL Overview",
     "ai_kol_post_gen": "AI KOL Post Generator",
     "ai_voice_bot": "AI Voice Bot",
     "task_list": "Task List",
     "single_call": "Single Call",
-    "gash_daily_report": "Daily Reconciliation Report"
+    "gash_daily_report": "Daily Reconciliation Report",
+    "ai_agent": "AI Agent"
   },
   "btn": {
     "query": "params",
@@ -621,7 +624,8 @@ export default {
     "message_details": "Message Details",
     "batch_delete": "Batch delete",
     "call": "Call",
-    "play": "Play"
+    "play": "Play",
+    "pop_up_switch": "Pop-up switch"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -697,7 +701,7 @@ export default {
     "member_pw": "Please enter  within 8 to 20 characters, including at least 1 uppercase letter, 1 lowercase letter and 1 number"
   },
   "query_params": {
-    "intend_status": "Intend status",
+    "intent": "Intend status",
     "creation_time": "Creation time",
     "member_account": "Member account",
     "account": "Account",
@@ -1227,7 +1231,7 @@ export default {
     "engagement_rate": "Engagement Rate",
     "voice_bot_name": "Voice assistant",
     "dial_out_time": "Dial out time",
-    "intend_status": "Intend status"
+    "intent": "Intend status"
   },
   "message": {
     "success": "Success",
@@ -1497,7 +1501,8 @@ export default {
     "please_select_bank": "Please select a bank",
     "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
     "member_marked_tag": "This member is currently marked to block distribution tags",
-    "please_generate_image": "Please generate the image and content first"
+    "please_generate_image": "Please generate the image and content first",
+    "please_select_KOL_account": "Please select a KOL account"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1690,7 +1695,8 @@ export default {
     "please_keywords_food": "Please Enter Keywords (e.g. Travel, Food)",
     "preview_post_caption": "Preview Post Caption Editor",
     "generate_image_content": "Generate Image and Content",
-    "confirm_publishing": "Confirm Publishing"
+    "confirm_publishing": "Confirm Publishing",
+    "minimum_first_deposit": "Minimum first deposit"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

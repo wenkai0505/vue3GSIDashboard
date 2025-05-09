@@ -357,6 +357,7 @@ export default {
     "member": "Miembro",
     "call_success": "Llamada exitosa",
     "call_duration": "Duración de la llamada",
+    "call_failed": "Llamada fallida",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "Detalles de Comisión",
     "internal_popup": "Ventana Emergente Interna",
     "ai_features": "Funciones de IA",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "Descripción general de AI KOL",
     "ai_kol_post_gen": "Generador de publicaciones de AI KOL",
     "ai_voice_bot": "Bot de Voz de IA",
     "task_list": "Lista de Tareas",
     "single_call": "Llamada Única",
-    "gash_daily_report": "Informe de conciliación diaria"
+    "gash_daily_report": "Informe de conciliación diaria",
+    "ai_agent": "Agente de IA"
   },
   "btn": {
     "query": "parámetros",
@@ -621,7 +624,8 @@ export default {
     "message_details": "Detalles del mensaje",
     "batch_delete": "Eliminación por lotes",
     "call": "Llamar",
-    "play": "Reproducir"
+    "play": "Reproducir",
+    "pop_up_switch": "Interruptor emergente"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -697,7 +701,7 @@ export default {
     "member_pw": "Introduzca de 8 a 20 caracteres, incluyendo al menos una letra mayúscula, una letra minúscula y un número."
   },
   "query_params": {
-    "intend_status": "Estado de intención",
+    "intent": "Estado de intención",
     "creation_time": "Tempo de criação",
     "member_account": "Cuenta de miembro",
     "account": "Cuenta",
@@ -1227,7 +1231,7 @@ export default {
     "engagement_rate": "Tasa de interacción",
     "voice_bot_name": "Asistente de voz",
     "dial_out_time": "Tiempo de marcación",
-    "intend_status": "Estado de intención"
+    "intent": "Estado de intención"
   },
   "message": {
     "success": "Éxito",
@@ -1497,7 +1501,8 @@ export default {
     "please_select_bank": "Por favor, seleccione un banco",
     "the_audit_greater_than_0": "El múltiplo de auditoría debe ser mayor que 0.",
     "member_marked_tag": "Este miembro está actualmente marcado para bloquear etiquetas de distribución",
-    "please_generate_image": "Por favor, genera primero la imagen y el contenido"
+    "please_generate_image": "Por favor, genera primero la imagen y el contenido",
+    "please_select_KOL_account": "Por favor seleccione una cuenta KOL"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1690,7 +1695,8 @@ export default {
     "please_keywords_food": "Ingrese palabras clave (ej.: Viaje, Comida)",
     "preview_post_caption": "Vista previa del editor de publicación",
     "generate_image_content": "Generar imagen y contenido",
-    "confirm_publishing": "Confirmar publicación"
+    "confirm_publishing": "Confirmar publicación",
+    "minimum_first_deposit": "Depósito mínimo inicial"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
