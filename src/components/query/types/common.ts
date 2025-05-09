@@ -295,7 +295,7 @@ export type IQueryConfig = {
   useBettingStatus?: boolean
 
   /*啟用意象標籤 */
-  useIntendStatus?: boolean
+  useIntent?: boolean
 
   [key: string]:
     | boolean
@@ -389,7 +389,7 @@ export type IQueryParams = {
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
   bettingStatus?: CONSTANTS.STATUS.Enums
-  intendStatus?: CONSTANTS.INTEND_STATUS.Enums
+  intent?: CONSTANTS.INTENT.Enums
   [key: string]:
     | string
     | string[]

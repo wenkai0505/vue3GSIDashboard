@@ -1,6 +1,7 @@
 export default {
   "common": {
     "member": "",
+    "call_failed": "",
     "validate": {}
   },
   "pagination": {},
@@ -8,7 +9,9 @@ export default {
     "changePassword": {}
   },
   "menu": {},
-  "btn": {},
+  "btn": {
+    "pop_up_switch": "Pop-up na switch"
+  },
   "game": {},
   "step_label": {},
   "step_tip": {},
@@ -37,7 +40,9 @@ export default {
   "distribution_type": {},
   "promo_time": {},
   "auto_payout_reason": {},
-  "edit_form": {},
+  "edit_form": {
+    "minimum_first_deposit": ""
+  },
   "block_dispatch_tag": {},
   "membership_level": {},
   "bank_card": {},

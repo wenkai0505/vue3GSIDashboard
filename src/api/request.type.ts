@@ -1757,7 +1757,7 @@ export type GetCollaborationDomain = BaseRequest & {
 export type GetAIVoiceBotList = BaseRequest & {
   start: string
   end: string
-  intendStatus: number
+  intentStatus: number
   enable: boolean
 }
 

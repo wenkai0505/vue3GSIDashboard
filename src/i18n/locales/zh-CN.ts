@@ -357,6 +357,7 @@ export default {
     "member": "會員",
     "call_success": "撥打成功",
     "call_duration": "通話時長",
+    "call_failed": "撥打失敗",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "佣金明细",
     "internal_popup": "内部弹窗",
     "ai_features": "AI功能",
+    "ai_kol": "AI KOL",
     "ai_kol_overview": "AI KOL总览",
     "ai_kol_post_gen": "AI KOL贴文生成",
     "ai_voice_bot": "AI语音助手",
     "task_list": "呼叫任務",
     "single_call": "單筆呼叫",
-    "gash_daily_report": "每日对账报表"
+    "gash_daily_report": "每日对账报表",
+    "ai_agent": "AI 代理"
   },
   "btn": {
     "query": "筛选",
@@ -621,7 +624,8 @@ export default {
     "message_details": "消息详情",
     "batch_delete": "批次刪除",
     "call": "撥打電話",
-    "play": "播放"
+    "play": "播放",
+    "pop_up_switch": "彈窗開關"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -697,7 +701,7 @@ export default {
     "member_pw": "请输入8~20字内，至少包含1个大写字母，1个小写字母和1个号码"
   },
   "query_params": {
-    "intend_status": "意向標籤",
+    "intent": "意向標籤",
     "creation_time": "创建时间",
     "member_account": "会员帐号",
     "account": "帐号",
@@ -981,6 +985,7 @@ export default {
     "unbind_msg": "此操作将解除绑定，是否继续？",
     "batch_member_enable_state": "此操作会根据上方搜索条件启用所有会员，是否继续？",
     "batch_member_disabled_state": "此操作会根据上方搜索条件停用所有会员，是否继续？",
+    "delete_post": "此操作将删除帖子，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的谷歌身份验证器，是否继续？",
     "unbind_account_content": "此操作将解綁 {account} 的谷歌身份验证器，是否继续？",
@@ -1226,7 +1231,7 @@ export default {
     "engagement_rate": "互动率",
     "voice_bot_name": "語音助理",
     "dial_out_time": "撥出時間",
-    "intend_status": "意向標籤"
+    "intent": "意向標籤"
   },
   "message": {
     "success": "成功",
@@ -1495,7 +1500,8 @@ export default {
     "please_select_channel": "请选择渠道",
     "please_select_bank": "请选择银行",
     "the_audit_greater_than_0": "稽核倍数金额需大于0",
-    "member_marked_tag": "此会员目前已标记阻挡派发标签"
+    "member_marked_tag": "此会员目前已标记阻挡派发标签",
+    "please_generate_image": "请先生成图片与内容"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1688,7 +1694,8 @@ export default {
     "please_keywords_food": "请输入关键词（例：旅行、美食）",
     "preview_post_caption": "预览帖文文案编辑区",
     "generate_image_content": "生成图片与内容",
-    "confirm_publishing": "确认发布"
+    "confirm_publishing": "确认发布",
+    "minimum_first_deposit": "最低首存"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

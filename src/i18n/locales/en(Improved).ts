@@ -357,6 +357,7 @@ export default {
     "member": "",
     "call_success": "",
     "call_duration": "",
+    "call_failed": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "",
     "internal_popup": "",
     "ai_features": "",
+    "ai_kol": "",
     "ai_kol_overview": "",
     "ai_kol_post_gen": "",
     "ai_voice_bot": "",
     "task_list": "",
     "single_call": "",
-    "gash_daily_report": ""
+    "gash_daily_report": "",
+    "ai_agent": ""
   },
   "btn": {
     "query": "",
@@ -621,7 +624,8 @@ export default {
     "message_details": "",
     "batch_delete": "",
     "call": "",
-    "play": ""
+    "play": "",
+    "pop_up_switch": ""
   },
   "game": {
     "bingoKitty": "",
@@ -697,7 +701,7 @@ export default {
     "member_pw": ""
   },
   "query_params": {
-    "intend_status": "",
+    "intent": "",
     "creation_time": "",
     "member_account": "",
     "account": "",
@@ -981,6 +985,7 @@ export default {
     "unbind_msg": "",
     "batch_member_enable_state": "",
     "batch_member_disabled_state": "",
+    "delete_post": "",
     "authenticate_account": "",
     "authenticate_account_content": "",
     "unbind_account_content": "",
@@ -1226,7 +1231,7 @@ export default {
     "engagement_rate": "",
     "voice_bot_name": "",
     "dial_out_time": "",
-    "intend_status": ""
+    "intent": ""
   },
   "message": {
     "success": "",
@@ -1495,7 +1500,8 @@ export default {
     "please_select_channel": "",
     "please_select_bank": "",
     "the_audit_greater_than_0": "",
-    "member_marked_tag": ""
+    "member_marked_tag": "",
+    "please_generate_image": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1688,7 +1694,8 @@ export default {
     "please_keywords_food": "",
     "preview_post_caption": "",
     "generate_image_content": "",
-    "confirm_publishing": ""
+    "confirm_publishing": "",
+    "minimum_first_deposit": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

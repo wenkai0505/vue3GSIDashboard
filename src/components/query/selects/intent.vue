@@ -10,7 +10,7 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.intend_status')"
+    :label="$t('query_params.intent')"
     :list="dropdownData.list"
   />
 </template>
@@ -18,7 +18,7 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { INTEND_STATUS } from "@/utils/constants"
+  import { INTENT } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
 
   const props = defineProps({
@@ -46,9 +46,9 @@
   const { numberEnumToArray } = useCommon()
 
   onMounted(() => {
-    numberEnumToArray(INTEND_STATUS.Enums).forEach((item) => {
+    numberEnumToArray(INTENT.Enums).forEach((item) => {
       dropdownData.list.push({
-        label: INTEND_STATUS.I18nKeys[item as keyof typeof INTEND_STATUS.I18nKeys] || "common.unknow",
+        label: INTENT.I18nKeys[item as keyof typeof INTENT.I18nKeys] || "common.unknow",
         value: item as number
       })
     })

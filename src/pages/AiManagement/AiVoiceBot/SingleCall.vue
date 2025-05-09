@@ -34,7 +34,7 @@
               </q-td>
               <!--意向標籤-->
               <q-td key="intent" :props="props">
-                {{ $t(getIntendStatusI18nKey(props.row.intent)) }}
+                {{ $t(getIntentI18nKey(props.row.intent)) }}
               </q-td>
 
               <!-- 功能 -->
@@ -61,7 +61,7 @@
       <AIVoiceBot ref="AIVoiceBotRef" name="AIVoiceBot" :rules="[rules.required()]" v-model="voice_bot" />
       <audio
         ref="audioExample"
-        src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+        :src="voice_bot?.example_voice_url"
         preload="metadata"
       />
       <q-btn
@@ -69,6 +69,7 @@
         class="full-width full-height q-mt-sm q-mb-md"
         :loading="playSpinShow"
         icon="arrow_right"
+        :disable="!voice_bot?.example_voice_url"
         @click="audioExample?.play()"
         >{{ $t("btn.play") }}</q-btn
       >
@@ -124,7 +125,7 @@
           <!-- 音樂播放器 -->
           <audio
             ref="audio"
-            src="https://agent-fp1a.gsiwl.com/assets/en.e339aeb1.mp3"
+            :src="voiceBotInfo.audio_url"
             preload="metadata"
             @timeupdate="updateTime"
           />
@@ -134,7 +135,7 @@
               <div id="progress" :style="{ width: progressPercentage + '%' }"></div>
             </div>
             <span class="text-primary" id="time">{{ formattedCurrentTime }} / {{ formattedDuration }}</span>
-            <q-btn outline color="main-color">
+            <q-btn outline color="main-color" @click="downloadText">
               {{ $t("btn.download") }}
             </q-btn>
           </div>
@@ -162,7 +163,7 @@
               <span class="q-mb-md">{{ formatCallDuration }}</span>
               <span class="bg-grey-6 q-mb-sm full-width line"></span>
               <span class="text-grey-8 q-mb-sm self-start"
-                >{{ $t("query_params.intend_status") }}: {{ $t(getIntendStatusI18nKey(voiceBotInfo.intent)) }}</span
+                >{{ $t("query_params.intent") }}: {{ $t(getIntentI18nKey(voiceBotInfo.intent)) }}</span
               >
             </div>
           </div>
@@ -193,8 +194,9 @@
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
   import AIVoiceBot from "@/components/query/selects/AIVoiceBot.vue"
   import { useMember } from "src/composables/useMember"
-  import { INTEND_STATUS } from "@/utils/constants"
+  import { INTENT } from "@/utils/constants"
   import { useRule } from "src/hook/useRule"
+  import { get } from "@/utils/request"
 
   const rules = useRule()
   const { columnCountryCode, handleGetMemberColumn } = useMember()
@@ -213,8 +215,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useDatePicker: true,
-    useIntendStatus: true,
-    useEnableStatus: true,
+    useIntent: true,
     customDateTimeLabelI18nKey: "query_params.creation_time",
     useTimePicker: true
   })
@@ -321,7 +322,7 @@
     },
     {
       name: "intent",
-      label: t("table_header.intend_status"),
+      label: t("table_header.intent"),
       field: "intent",
       sortable: false,
       align: "center"
@@ -383,78 +384,24 @@
       intent: row.intent
     }
     // 取得此 url 的 json 檔
-    const response = await fetch('https://soa.tainan.gov.tw/Api/Service/Get/a663a305-cb84-4489-8918-4e2478d434a9')
+    const response = await fetch(row.text_url)
     const data = await response.json()
-    messageList.value = [
-      {
-        "role": "assistant",
-        "content": "Hi, I'm Natasha, calling from X Game. We have a new game we'd love to introduce. Would you like to hear more? "
-      },
-      {
-        "role": "user",
-        "content": "You say who you are? "
-      },
-      {
-        "role": "assistant",
-        "content": "Apologies for that. I'm Natasha with X Game, and we've just launched an exciting new game. Would you like to hear more about it? "
-      },
-      {
-        "role": "user",
-        "content": "Okay, please. "
-      },
-      {
-        "role": "assistant",
-        "content": "Great. It's called Speed Frenzy. This game combines high speed racing with an exciting game show vibe. Interested in trying it out? "
-      },
-      {
-        "role": "user",
-        "content": "Mm, sounds good. So how to be a new player? "
-      },
-      {
-        "role": "assistant",
-        "content": "To get started, you simply register or log in to the GSI platform. A specialist will then contact you. Ready to join the fun? "
-      },
-      {
-        "role": "user",
-        "content": "Mm, sounds good. "
-      },
-      {
-        "role": "assistant",
-        "content": "Once you're registered, you'll get a free spin on the Speed Frenzy wheel for your first experience. It's a great way to jump into the action. Ready to give it a spin? "
-      },
-      {
-        "role": "user",
-        "content": "Uh, by the way, how is the weather today? "
-      },
-      {
-        "role": "assistant",
-        "content": "I'm not sure about the weather, but I'm happy to share more about the game if you'd like. Shall I continue? "
-      },
-      {
-        "role": "user",
-        "content": "Mm, okay, please. "
-      },
-      {
-        "role": "assistant",
-        "content": "Awesome. Speed Frenzy offers stunning racing-themed visuals and fast-paced rounds that last just a few seconds. It's quick and thrilling. Ready to experience the excitement? "
-      },
-      {
-        "role": "user",
-        "content": "All right, thank you for your introducing about the game. I have to go now. "
-      },
-      {
-        "role": "assistant",
-        "content": "Thank you for your time. Have a great day."
-      }
-    ]
-    console.log(messageList.value)
+    messageList.value = data.map((item: any) => ({
+      role: item.role,
+      content: item.content
+    }))
+    console.log(data)
     currentTime.value = 0
     duration.value = row.call_duration ? Number(row.call_duration) : 0
     openDetailDialog()
   }
 
-  function getIntendStatusI18nKey(status: string | number): string {
-    return INTEND_STATUS.I18nKeys[status as keyof typeof INTEND_STATUS.I18nKeys] || "common.unknow"
+  const downloadText = async () => {
+    window.open(voiceBotInfo.value.text_url, "_blank")
+  }
+
+  function getIntentI18nKey(status: string | number): string {
+    return INTENT.I18nKeys[status as keyof typeof INTENT.I18nKeys] || "common.unknow"
   }
 
   const countryCodeRef = ref<{ validate: () => void; hasError: boolean } | null>(null)
@@ -489,7 +436,18 @@
         message: t("common.call_success"),
         position: "top"
       })
+      voice_bot.value = undefined
+      countryCode.value = ""
+      phone_number.value = ""
       closeCallDialog()
+    } else {
+      $q.notify({
+        color: "red-5",
+        textColor: "white",
+        icon: "warning",
+        message: t("common.call_failed"),
+        position: "top"
+      })
     }
   }
 

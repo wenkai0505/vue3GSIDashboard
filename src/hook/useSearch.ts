@@ -27,13 +27,17 @@ export function useSearch(searchFunction?: any) {
       console.warn("search function not available")
       return
     }
-
+    console.log(store.spinShow)
     spinShow.value = true
     store.toggleSpinner()
     try {
       const response = await searchFunction(params)
       isSuccess.value = response.status
-      tableData.value = response.data?.list || response.data || []
+      tableData.value = Array.isArray(response.data?.list)
+        ? response.data.list
+        : Array.isArray(response.data)
+        ? response.data
+        : []
       totalSize.value = response.data?.pagination?.total || undefined
       pageSize.value = response.data?.pagination?.size || undefined
       spinShow.value = false
@@ -90,6 +94,7 @@ export function useSearch(searchFunction?: any) {
     } finally {
       spinShow.value = false
       store.toggleSpinner()
+      console.log(store.spinShow)
     }
   }
 

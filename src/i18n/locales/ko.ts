@@ -357,6 +357,7 @@ export default {
     "member": "회원",
     "call_success": "통화 성공",
     "call_duration": "통화 시간",
+    "call_failed": "통화 실패",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -538,12 +539,14 @@ export default {
     "commission_details": "",
     "internal_popup": "",
     "ai_features": "",
+    "ai_kol": "",
     "ai_kol_overview": "",
     "ai_kol_post_gen": "",
     "ai_voice_bot": "AI 음성 봇",
     "task_list": "작업 목록",
     "single_call": "단일 호출",
-    "gash_daily_report": ""
+    "gash_daily_report": "",
+    "ai_agent": ""
   },
   "btn": {
     "query": "",
@@ -621,7 +624,8 @@ export default {
     "message_details": "",
     "batch_delete": "배치 삭제",
     "call": "전화하다",
-    "play": "재생하다"
+    "play": "재생하다",
+    "pop_up_switch": "팝업 스위치"
   },
   "game": {
     "bingoKitty": "",
@@ -697,7 +701,7 @@ export default {
     "member_pw": ""
   },
   "query_params": {
-    "intend_status": "의도 상태",
+    "intent": "의도 상태",
     "creation_time": "",
     "member_account": "",
     "account": "",
@@ -981,6 +985,7 @@ export default {
     "unbind_msg": "",
     "batch_member_enable_state": "",
     "batch_member_disabled_state": "",
+    "delete_post": "",
     "authenticate_account": "",
     "authenticate_account_content": "",
     "unbind_account_content": "",
@@ -1226,7 +1231,7 @@ export default {
     "engagement_rate": "",
     "voice_bot_name": "음성 비서",
     "dial_out_time": "발신 시간",
-    "intend_status": "의도 상태"
+    "intent": "의도 상태"
   },
   "message": {
     "success": "",
@@ -1495,7 +1500,8 @@ export default {
     "please_select_channel": "",
     "please_select_bank": "",
     "the_audit_greater_than_0": "",
-    "member_marked_tag": ""
+    "member_marked_tag": "",
+    "please_generate_image": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1688,7 +1694,8 @@ export default {
     "please_keywords_food": "",
     "preview_post_caption": "",
     "generate_image_content": "",
-    "confirm_publishing": ""
+    "confirm_publishing": "",
+    "minimum_first_deposit": "최소 첫 입금액"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
