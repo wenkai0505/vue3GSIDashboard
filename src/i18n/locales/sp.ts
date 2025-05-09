@@ -1231,7 +1231,8 @@ export default {
     "engagement_rate": "Tasa de interacción",
     "voice_bot_name": "Asistente de voz",
     "dial_out_time": "Tiempo de marcación",
-    "intent": "Estado de intención"
+    "intent": "Estado de intención",
+    "betting_method": "Método de apuesta"
   },
   "message": {
     "success": "Éxito",
@@ -1501,7 +1502,8 @@ export default {
     "please_select_bank": "Por favor, seleccione un banco",
     "the_audit_greater_than_0": "El múltiplo de auditoría debe ser mayor que 0.",
     "member_marked_tag": "Este miembro está actualmente marcado para bloquear etiquetas de distribución",
-    "please_generate_image": "Por favor, genera primero la imagen y el contenido"
+    "please_generate_image": "Por favor, genera primero la imagen y el contenido",
+    "please_select_KOL_account": "Por favor seleccione una cuenta KOL"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",

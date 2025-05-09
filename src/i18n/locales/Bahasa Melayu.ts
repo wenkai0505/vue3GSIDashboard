@@ -1228,7 +1228,8 @@ export default {
     "engagement_rate": "Kadar Interaksi",
     "voice_bot_name": "Pembantu suara",
     "dial_out_time": "Masa panggilan",
-    "intent": "Status niat"
+    "intent": "Status niat",
+    "betting_method": "Kaedah Pertaruhan"
   },
   "message": {
     "success": "Berjaya",
@@ -1498,7 +1499,8 @@ export default {
     "please_select_bank": "Sila pilih bank",
     "the_audit_greater_than_0": "Jumlah pengganda audit mesti lebih besar daripada 0.",
     "member_marked_tag": "Ahli ini kini ditandakan dengan tag sekatan pengagihan",
-    "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu"
+    "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu",
+    "please_select_KOL_account": "Sila pilih akaun KOL"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",

@@ -1231,7 +1231,8 @@ export default {
     "engagement_rate": "อัตราการมีส่วนร่วม",
     "voice_bot_name": "ผู้ช่วยเสียง",
     "dial_out_time": "เวลาที่โทรออก",
-    "intent": "สถานะเจตนา"
+    "intent": "สถานะเจตนา",
+    "betting_method": "วิธีการเดิมพัน"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1501,7 +1502,8 @@ export default {
     "please_select_bank": "กรุณาเลือกธนาคาร",
     "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
     "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้",
-    "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน"
+    "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน",
+    "please_select_KOL_account": "กรุณาเลือกบัญชี KOL"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

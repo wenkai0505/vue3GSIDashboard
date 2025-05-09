@@ -1231,7 +1231,8 @@ export default {
     "engagement_rate": "",
     "voice_bot_name": "",
     "dial_out_time": "",
-    "intent": ""
+    "intent": "",
+    "betting_method": ""
   },
   "message": {
     "success": "",
@@ -1501,7 +1502,8 @@ export default {
     "please_select_bank": "",
     "the_audit_greater_than_0": "",
     "member_marked_tag": "",
-    "please_generate_image": ""
+    "please_generate_image": "",
+    "please_select_KOL_account": ""
   },
   "page_log_type": {
     "general_agent_management": "",

@@ -1231,7 +1231,8 @@ export default {
     "engagement_rate": "Engagement Rate",
     "voice_bot_name": "Voice assistant",
     "dial_out_time": "Dial out time",
-    "intent": "Intend status"
+    "intent": "Intend status",
+    "betting_method": "Betting Method"
   },
   "message": {
     "success": "Success",
@@ -1501,7 +1502,8 @@ export default {
     "please_select_bank": "Please select a bank",
     "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
     "member_marked_tag": "This member is currently marked to block distribution tags",
-    "please_generate_image": "Please generate the image and content first"
+    "please_generate_image": "Please generate the image and content first",
+    "please_select_KOL_account": "Please select a KOL account"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

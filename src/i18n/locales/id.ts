@@ -1231,7 +1231,8 @@ export default {
     "engagement_rate": "Tingkat Keterlibatan",
     "voice_bot_name": "Asisten suara",
     "dial_out_time": "Waktu panggilan",
-    "intent": "Status niat"
+    "intent": "Status niat",
+    "betting_method": "Metode Taruhan"
   },
   "message": {
     "success": "Sukses",
@@ -1501,7 +1502,8 @@ export default {
     "please_select_bank": "Silakan pilih bank",
     "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
     "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
-    "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu"
+    "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
+    "please_select_KOL_account": "Silakan pilih akun KOL"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",

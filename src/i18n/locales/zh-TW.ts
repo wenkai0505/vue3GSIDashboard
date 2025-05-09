@@ -1231,7 +1231,8 @@ export default {
     "engagement_rate": "互動率",
     "voice_bot_name": "語音助理",
     "dial_out_time": "撥出時間",
-    "intent": "意向標籤"
+    "intent": "意向標籤",
+    "betting_method": "投注方式"
   },
   "message": {
     "success": "成功",
@@ -1501,7 +1502,8 @@ export default {
     "please_select_bank": "請選擇銀行",
     "the_audit_greater_than_0": "稽核倍數金額需大於0",
     "member_marked_tag": "此會員目前有標記阻擋派發標籤",
-    "please_generate_image": "請先生成圖片與內容"
+    "please_generate_image": "請先生成圖片與內容",
+    "please_select_KOL_account": "請選擇KOL帳號"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

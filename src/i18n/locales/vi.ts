@@ -1231,7 +1231,8 @@ export default {
     "engagement_rate": "Tỷ lệ tương tác",
     "voice_bot_name": "Trợ lý giọng nói",
     "dial_out_time": "Thời gian gọi",
-    "intent": "Trạng thái ý định"
+    "intent": "Trạng thái ý định",
+    "betting_method": "Phương thức cược"
   },
   "message": {
     "success": "Thành công",
@@ -1501,7 +1502,8 @@ export default {
     "please_select_bank": "Vui lòng chọn ngân hàng",
     "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
     "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối.",
-    "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước"
+    "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước",
+    "please_select_KOL_account": "Vui lòng chọn tài khoản KOL"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
