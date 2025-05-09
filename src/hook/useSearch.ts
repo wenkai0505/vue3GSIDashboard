@@ -32,12 +32,16 @@ export function useSearch(searchFunction?: any) {
     store.toggleSpinner()
     try {
       const response = await searchFunction(params)
+      console.log(response)
       isSuccess.value = response.status
-      tableData.value = Array.isArray(response.data?.list)
-        ? response.data.list
-        : Array.isArray(response.data)
-        ? response.data
-        : []
+      tableData.value =
+        "list" in (response.data || {})
+          ? Array.isArray(response.data.list)
+            ? response.data.list
+            : []
+          : response.data
+          ? response.data
+          : []
       totalSize.value = response.data?.pagination?.total || undefined
       pageSize.value = response.data?.pagination?.size || undefined
       spinShow.value = false
