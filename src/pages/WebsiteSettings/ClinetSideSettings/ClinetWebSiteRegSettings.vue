@@ -398,25 +398,36 @@
     member_bank_edit: 0
   })
   async function setSettings() {
-    // 推薦人、推薦碼只能打開一個
-    /* const tempForm = form.value.filter(
+    // 會員註冊頁推薦人、推薦碼只能打開一個
+    const tempForm = form.value.filter(
       (e) =>
         e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT || e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE
     )
-
     if (tempForm.length === 2) {
-      const hasTrueInFirst = Object.values(tempForm[0]).some((value) => typeof value === "boolean" && value === true)
+      /*const hasTrueInFirst = Object.values(tempForm[0]).some((value) => typeof value === "boolean" && value === true)
 
       if (hasTrueInFirst) {
         const secondObj = tempForm[1]
         for (const key in secondObj) {
           const k = key as keyof Response.GetRegSettings
+          console.log(k)
+
           if (typeof secondObj[k] === "boolean") {
             ;(secondObj[k] as boolean) = false
           }
         }
+      }*/
+      const refAccount = tempForm.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT)
+      const inviteCode = tempForm.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE)
+      if (refAccount && inviteCode) {
+        const isRefActive = refAccount.player_register_required === true || refAccount.player_register_display === true
+
+        if (isRefActive) {
+          inviteCode.player_register_required = false
+          inviteCode.player_register_display = false
+        }
       }
-    }*/
+    }
 
     Promise.all([
       putSettings(settingForm.value as any),
