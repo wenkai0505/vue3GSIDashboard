@@ -83,3 +83,8 @@ export const getAgentMemberCommissionSettingDetail = async (id: number) => {
 export const updateAgentMemberCommissionSetting = async (params: { id: number; enabled: boolean }) => {
   return put(`commissions/settings/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
 }
+
+export const getMemberLevel0Search = () =>
+  get<{ list: object[] }>("/commissions/no_event_members", null, {
+    name: "getMemberLevel0Search"
+  })
