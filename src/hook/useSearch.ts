@@ -34,14 +34,7 @@ export function useSearch(searchFunction?: any) {
       const response = await searchFunction(params)
       console.log(response)
       isSuccess.value = response.status
-      tableData.value =
-        "list" in (response.data || {})
-          ? Array.isArray(response.data.list)
-            ? response.data.list
-            : []
-          : response.data
-          ? response.data
-          : []
+      tableData.value = response.data?.list || response.data || []
       totalSize.value = response.data?.pagination?.total || undefined
       pageSize.value = response.data?.pagination?.size || undefined
       spinShow.value = false
