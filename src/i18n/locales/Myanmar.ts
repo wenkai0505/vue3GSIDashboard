@@ -1,5 +1,7 @@
 export default {
   "common": {
+    "member": "",
+    "call_failed": "",
     "validate": {}
   },
   "pagination": {},
@@ -7,7 +9,9 @@ export default {
     "changePassword": {}
   },
   "menu": {},
-  "btn": {},
+  "btn": {
+    "pop_up_switch": "Pop-up na switch"
+  },
   "game": {},
   "step_label": {},
   "step_tip": {},
@@ -36,7 +40,9 @@ export default {
   "distribution_type": {},
   "promo_time": {},
   "auto_payout_reason": {},
-  "edit_form": {},
+  "edit_form": {
+    "minimum_first_deposit": ""
+  },
   "block_dispatch_tag": {},
   "membership_level": {},
   "bank_card": {},
@@ -63,7 +69,17 @@ export default {
   "site_message_type": {},
   "announcement_object": {},
   "account_management": {},
-  "permission_menu": {},
+  "permission_menu": {
+    "account_management": "অ্যাকাউন্ট ব্যবস্থাপনা",
+    "backoffice_account": "ব্যাকঅফিস অ্যাকাউন্ট",
+    "permission_setting": "অনুমতির সেটিং",
+    "user_action_log": "ব্যবহারকারীর কার্যকলাপ লগ",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "member_list": "সদস্য তালিকা",
+    "member_level": "সদস্য স্তর",
+    "member_quota": "সদস্য কোটা",
+    "member_tags": "সদস্য ট্যাগ"
+  },
   "chart_header": {},
   "repeat_distribution_type": {},
   "level_up_type": {},
@@ -76,5 +92,6 @@ export default {
   "kyc_common": {},
   "website_settings_reg": {},
   "member_customize_column": {},
-  "promotion": {}
+  "promotion": {},
+  "ads_marketing_service": {}
 };

@@ -1753,3 +1753,8 @@ export type GetCollaborationDomain = BaseRequest & {
   offset: number
   size: number
 }
+
+export type adMarketing = BaseRequest & {
+  marketing_budget: number
+  country: number
+}
