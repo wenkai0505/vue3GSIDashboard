@@ -546,7 +546,9 @@ export default {
     "task_list": "Danh sách nhiệm vụ",
     "single_call": "Lần gọi đơn",
     "gash_daily_report": "Báo cáo đối soát hàng ngày",
-    "ai_agent": "Tác nhân AI"
+    "ai_agent": "Tác nhân AI",
+    "ads_marketing_service": "dịch vụ tiếp thị ADS",
+    "social_marketing": "marketing xã hội"
   },
   "btn": {
     "query": "thông số",
@@ -1231,7 +1233,8 @@ export default {
     "engagement_rate": "Tỷ lệ tương tác",
     "voice_bot_name": "Trợ lý giọng nói",
     "dial_out_time": "Thời gian gọi",
-    "intent": "Trạng thái ý định"
+    "intent": "Trạng thái ý định",
+    "betting_method": "Phương thức cược"
   },
   "message": {
     "success": "Thành công",
@@ -1696,7 +1699,8 @@ export default {
     "preview_post_caption": "Khu vực chỉnh sửa bản nháp bài đăng",
     "generate_image_content": "Tạo hình ảnh và nội dung",
     "confirm_publishing": "Xác nhận đăng bài",
-    "minimum_first_deposit": "Số tiền gửi tối thiểu đầu tiên"
+    "minimum_first_deposit": "Số tiền gửi tối thiểu đầu tiên",
+    "this_area_will_display": "Hệ thống sẽ tạo nội dung, bạn có thể chỉnh sửa tại đây."
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2158,5 +2162,52 @@ export default {
     "bet24": "Chỉ có thể chọn một trong các loại sản phẩm và sản phẩm được chỉ định",
     "custom1": "Tùy chỉnh mô tả ưu đãi",
     "custom2": "Chức năng tùy chỉnh giảm giá chỉ hiển thị bản sao có liên quan trên trang giảm giá ở phía thành viên. Thành viên phải chủ động liên hệ với bộ phận chăm sóc khách hàng để đăng ký hoặc tìm hiểu về các ưu đãi này và hệ thống không có chức năng thanh toán hoặc phân phối tự động."
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "Kế hoạch tiếp thị",
+    "marketing_budget": "Ngân sách tiếp thị",
+    "account_quantity": "Số lượng tài khoản",
+    "video_quantity": "Số lượng video",
+    "video_traffic": "Lưu lượng video",
+    "service_content": "Nội dung dịch vụ",
+    "matrix_exposure_note": "Đảm bảo hiển thị theo khu vực theo ma trận như hiển thị bên dưới (có thể chèn liên kết riêng trong mỗi video). Nếu không gia hạn, video của thương hiệu có thể bị xóa.",
+    "exposure_region": "Khu vực hiển thị",
+    "select_exposure_region": "*Vui lòng chọn khu vực bạn muốn hiển thị",
+    "asia_region": "Khu vực châu Á",
+    "europe_region": "Khu vực châu Âu",
+    "video_data": "Dữ liệu video",
+    "total_likes": "Tổng lượt thích",
+    "total_traffic": "Tổng lưu lượng",
+    "serial_number": "Số thứ tự",
+    "video_title": "Tiêu đề video",
+    "like_count": "Lượt thích",
+    "view_count": "Lượt xem",
+    "upload_time": "Thời gian tải lên",
+    "link": "Liên kết",
+    "taiwan": "Đài Loan",
+    "vietnam": "Việt Nam",
+    "bangladesh": "Bangladesh",
+    "indonesia": "Indonesia",
+    "philippines": "Philippines",
+    "turkey": "Thổ Nhĩ Kỳ",
+    "malaysia": "Malaysia",
+    "cambodia": "Campuchia",
+    "thailand": "Thái Lan",
+    "korea": "Hàn Quốc",
+    "singapore": "Singapore",
+    "germany": "Đức",
+    "spain": "Tây Ban Nha",
+    "mexico": "Mexico",
+    "uk": "Vương quốc Anh",
+    "russia": "Nga",
+    "canada": "Canada",
+    "france": "Pháp",
+    "usa": "Hoa Kỳ",
+    "iceland": "Iceland",
+    "italy": "Ý",
+    "brazil": "Brazil",
+    "more_than_items": "hơn {limit} cái",
+    "more_than_units": "hơn {limit} bộ",
+    "more_than_100000": "hơn {limit}"
   }
 };

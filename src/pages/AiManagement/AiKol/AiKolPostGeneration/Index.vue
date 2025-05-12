@@ -153,13 +153,11 @@
           <div class="q-mt-xs q-pb-xl q-col-gutter-md items-center">
             <div class="row">
               <div class="col-2 q-mr-md">
-                <!-- <div class="post-image">
-                <img v-if="kolSendData.image_b64 !== ''" :src="kolSendData.image_b64" />
-                  <div v-else>
-
-                  </div>
-                </div>-->
-                <PreviewImage
+                <div class="post-image">
+                  <img v-if="kolSendData.image_b64 !== ''" :src="kolSendData.image_b64" />
+                  <div v-else></div>
+                </div>
+                <!--<PreviewImage
                   :parentImage="kolSendData.image_b64"
                   :defaultImage="aiKol()"
                   :previewFullHeight="true"
@@ -167,14 +165,14 @@
                   @update:modelValue="(val) => (kolSendData.image_b64 = val)"
                   imageToBase64
                   :maxFileSize="512000"
-                />
+                />-->
               </div>
               <div class="col-6 q-mr-md">
                 <q-input
                   v-model="kolSendData.description"
                   outlined
                   type="textarea"
-                  :placeholder="$t('edit_form.please_keywords_food')"
+                  :placeholder="$t('edit_form.this_area_will_display')"
                   class="textarea-fixed"
                 />
               </div>
@@ -375,10 +373,13 @@
     overflow: auto;
     display: flex;
     justify-content: flex-start;
-    cursor: pointer;
     img {
       width: 100%;
       height: auto;
+    }
+    div {
+      width: 100%;
+      background-color: rgba(63, 60, 68, 0.1);
     }
   }
 </style>
