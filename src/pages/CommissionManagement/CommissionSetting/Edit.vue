@@ -56,12 +56,7 @@
           <div class="text-bold row items-center q-mt-md">
             <div class="q-mr-md">{{ $t("table_header.settle_cycle") }}</div>
             <div>
-              <q-option-group
-                v-model="formData.period_type"
-                color="primary"
-                :options="settlementCycleList"
-                inline
-              >
+              <q-option-group v-model="formData.period_type" color="primary" :options="settlementCycleList" inline>
                 <!-- 日結算 -->
                 <template v-slot:label-0="opt">
                   <div class="row items-center" style="min-width: 15rem">
@@ -223,6 +218,23 @@
               <q-btn size="md" square flat @click="addStep">+</q-btn>
             </div>
           </div>
+          <!-- 盈虧 -->
+          <div class="row items-center q-mt-md">
+            <div class="q-mr-md text-bold">{{ $t("table_header.reward_type") }}</div>
+            <div class="text-bold row items-center">
+              <div class="col">
+                <q-option-group
+                  v-model="formData.calculate_type"
+                  color="primary"
+                  :options="[
+                    { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
+                    { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
+                  ]"
+                  inline
+                />
+              </div>
+            </div>
+          </div>
         </q-card-section>
         <q-card-section class="q-pa-none">
           <MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />
@@ -237,7 +249,7 @@
         <q-card-section>
           <!-- 派發門檻（有效投注） -->
           <q-card-section class="q-pb-xs">
-            <div class="text-h6 text-bold title">{{ $t("edit_form.distribution_threshold") }}</div>
+            <div class="text-h6 text-bold title">{{ distributionThresholdText }}</div>
           </q-card-section>
           <q-table
             v-if="formatTableData.distributionThresholdList"
@@ -479,7 +491,8 @@
     LANGUAGE_TYPE,
     SETTLEMENT_CYCLE,
     SEND_TYPE,
-    BONUS_WALLET_TYPE
+    BONUS_WALLET_TYPE,
+    CALCULATE_TYPE
   } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
@@ -529,7 +542,8 @@
       rebate_rate_config: [],
       start_at: "",
       end_at: "",
-      wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
+      wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY,
+      calculate_type: CALCULATE_TYPE.Enums.ValidBet
     }
   ])
   const { genWeeks, genMonths, genTimeFormat, numberEnumToArray } = useCommon()
@@ -597,6 +611,10 @@
     list: filteredGameTypeDropdownList,
     current: filteredGameTypeDropdownList.value[0].value
   })
+
+  const distributionThresholdText = computed(() =>
+    formData.calculate_type === 1 ? t("edit_form.distribution_threshold") : t("edit_form.distribution_threshold_win")
+  )
 
   // Watcher to log the selected filteredGameType and formatTableData
   /*watch(
@@ -772,6 +790,7 @@
           cycleSettings.halfYear = dropdownData.months[0].value
 
           formData.wallet_type = walletSwitch.value ? tableData.value.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
+          formData.calculate_type = tableData.value.calculate_type
         }
       })
       .catch((e: any) => {
