@@ -307,7 +307,6 @@
       }
     }
     .lang-container {
-      width: 43.75rem;
       border: 1px solid #c2c2ca;
       border-radius: 0.5rem;
       padding: 1.5rem;
