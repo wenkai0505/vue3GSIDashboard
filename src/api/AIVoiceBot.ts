@@ -10,9 +10,6 @@ export const getAIVoiceBotList = async (params: Request.GetAIVoiceBotList) => {
   console.log(params.enable)
   console.log(genTimeFormat(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z", false))
   const payload = {
-    // 2006-01-02T15:04:05Z07:00
-    start_time: genTimeFormat(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z", false),
-    end_time: genTimeFormat(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z", false),
     intent: params.intent,
     status: params.enable ? 1 : 0,
     offset: params.offset,

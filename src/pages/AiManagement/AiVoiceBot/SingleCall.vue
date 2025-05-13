@@ -214,7 +214,6 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
     useIntent: true,
     customDateTimeLabelI18nKey: "query_params.creation_time",
     useTimePicker: true
