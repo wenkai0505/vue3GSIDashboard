@@ -548,7 +548,8 @@ export default {
     "gash_daily_report": "รายงานกระทบยอดประจำวัน",
     "ai_agent": "ตัวแทน AI",
     "ads_marketing_service": "บริการการตลาด ADS",
-    "social_marketing": "การตลาดโซเชียล"
+    "social_marketing": "การตลาดโซเชียล",
+    "ai_settings": "การตั้งค่า AI"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1252,7 +1253,8 @@ export default {
     "agent_id_exists": "มีรหัสตัวแทนอยู่",
     "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
     "cancellation_successful": "ยกเลิกสำเร็จ",
-    "cancellation_failed": "ยกเลิกไม่สำเร็จ"
+    "cancellation_failed": "ยกเลิกไม่สำเร็จ",
+    "published_successfully": "เผยแพร่สำเร็จแล้ว"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",

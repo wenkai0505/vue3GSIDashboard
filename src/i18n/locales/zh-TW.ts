@@ -548,7 +548,8 @@ export default {
     "gash_daily_report": "每日對帳報表",
     "ai_agent": "AI 代理",
     "ads_marketing_service": "ADS行銷服務",
-    "social_marketing": "社群行銷"
+    "social_marketing": "社群行銷",
+    "ai_settings": "AI 設定"
   },
   "btn": {
     "query": "篩選",
@@ -1252,7 +1253,8 @@ export default {
     "agent_id_exists": "代理ID已存在",
     "level_id_cannot_be_empty": "等級 ID 不能為空",
     "cancellation_successful": "取消成功",
-    "cancellation_failed": "取消失敗"
+    "cancellation_failed": "取消失敗",
+    "published_successfully": "發佈成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

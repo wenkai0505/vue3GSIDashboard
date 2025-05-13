@@ -548,7 +548,8 @@ export default {
     "gash_daily_report": "Daily Reconciliation Report",
     "ai_agent": "AI Agent",
     "ads_marketing_service": "ADS Marketing Service",
-    "social_marketing": "Social Marketing"
+    "social_marketing": "Social Marketing",
+    "ai_settings": "AI settings"
   },
   "btn": {
     "query": "params",
@@ -1252,7 +1253,8 @@ export default {
     "agent_id_exists": "Agent ID Exists",
     "level_id_cannot_be_empty": "Level ID cannot be empty",
     "cancellation_successful": "Cancellation successful",
-    "cancellation_failed": "Cancellation failed"
+    "cancellation_failed": "Cancellation failed",
+    "published_successfully": "Published successfully"
   },
   "member_level": {
     "modify_by_single": "Single change",

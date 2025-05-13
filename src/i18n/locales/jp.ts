@@ -548,7 +548,8 @@ export default {
     "gash_daily_report": "日次照合報告書",
     "ai_agent": "AI エージェント",
     "ads_marketing_service": "ADSマーケティングサービス",
-    "social_marketing": "ソーシャルマーケティング"
+    "social_marketing": "ソーシャルマーケティング",
+    "ai_settings": "AI設定"
   },
   "btn": {
     "query": "フィルター",
@@ -1252,7 +1253,8 @@ export default {
     "agent_id_exists": "エージェントIDが既に存在します",
     "level_id_cannot_be_empty": "レベルIDは空にできません",
     "cancellation_successful": "キャンセル成功",
-    "cancellation_failed": "キャンセル失敗"
+    "cancellation_failed": "キャンセル失敗",
+    "published_successfully": "公開に成功しました"
   },
   "member_level": {
     "modify_by_single": "単一の変更",

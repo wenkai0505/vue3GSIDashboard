@@ -548,7 +548,8 @@ export default {
     "gash_daily_report": "Laporan Rekonsiliasi Harian",
     "ai_agent": "Agen AI",
     "ads_marketing_service": "layanan pemasaran ADS",
-    "social_marketing": "pemasaran sosial"
+    "social_marketing": "pemasaran sosial",
+    "ai_settings": "Pengaturan AI"
   },
   "btn": {
     "query": "parameter",
@@ -1252,7 +1253,8 @@ export default {
     "agent_id_exists": "ID Agen Ada",
     "level_id_cannot_be_empty": "ID Level tidak boleh kosong",
     "cancellation_successful": "Pembatalan berhasil",
-    "cancellation_failed": "Pembatalan gagal"
+    "cancellation_failed": "Pembatalan gagal",
+    "published_successfully": "Berhasil dipublikasikan"
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",

@@ -548,7 +548,8 @@ export default {
     "gash_daily_report": "Informe de conciliación diaria",
     "ai_agent": "Agente de IA",
     "ads_marketing_service": "servicio de marketing ADS",
-    "social_marketing": "marketing social"
+    "social_marketing": "marketing social",
+    "ai_settings": "Configuración de IA"
   },
   "btn": {
     "query": "parámetros",
@@ -1252,7 +1253,8 @@ export default {
     "agent_id_exists": "ID de agente existente",
     "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío",
     "cancellation_successful": "Cancelación exitosa",
-    "cancellation_failed": "Error en la cancelación"
+    "cancellation_failed": "Error en la cancelación",
+    "published_successfully": "Publicado con éxito"
   },
   "member_level": {
     "modify_by_single": "Cambio único",

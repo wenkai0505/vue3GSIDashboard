@@ -354,7 +354,7 @@
       spinShow.value = false
       $q.notify({
         color: "green",
-        message: t("message.success"),
+        message: t("message.published_successfully"),
         position: "top",
         timeout: 2000
       })

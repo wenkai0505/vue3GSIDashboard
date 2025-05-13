@@ -548,7 +548,8 @@ export default {
     "gash_daily_report": "Báo cáo đối soát hàng ngày",
     "ai_agent": "Tác nhân AI",
     "ads_marketing_service": "dịch vụ tiếp thị ADS",
-    "social_marketing": "marketing xã hội"
+    "social_marketing": "marketing xã hội",
+    "ai_settings": "Cài đặt AI"
   },
   "btn": {
     "query": "thông số",
@@ -1252,7 +1253,8 @@ export default {
     "agent_id_exists": "ID đại lý tồn tại",
     "level_id_cannot_be_empty": "ID cấp không được để trống",
     "cancellation_successful": "Hủy thành công",
-    "cancellation_failed": "Hủy thất bại"
+    "cancellation_failed": "Hủy thất bại",
+    "published_successfully": "Đăng thành công"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
