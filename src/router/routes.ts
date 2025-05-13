@@ -984,7 +984,7 @@ export const routes: RouteRecordRaw[] = [
           }*/
         ]
       },
-      /*
+
       {
         path: "/AiManagement",
         name: "AiManagement",
@@ -1033,7 +1033,8 @@ export const routes: RouteRecordRaw[] = [
             ]
           }
         ]
-      },*/ {
+      },
+      {
         path: "/SystemSettings",
         redirect: "/SystemSettings/NoteSettings",
         meta: {
