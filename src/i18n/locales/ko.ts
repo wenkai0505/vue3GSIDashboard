@@ -1235,7 +1235,8 @@ export default {
     "voice_bot_name": "음성 비서",
     "dial_out_time": "발신 시간",
     "intent": "의도 상태",
-    "betting_method": ""
+    "betting_method": "",
+    "kol_message_center": ""
   },
   "message": {
     "success": "",

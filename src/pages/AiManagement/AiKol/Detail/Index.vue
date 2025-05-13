@@ -7,7 +7,7 @@
           <div class="row items-start justify-between q-mb-sm q-mt-md">
             <div>
               <div class="text-subtitle1 q-mb-xs">{{ item.account }}</div>
-              <div class="text-caption text-grey-7 q-mt-sm">{{ item.remark }}</div>
+              <!--<div class="text-caption text-grey-7 q-mt-sm">{{ item.remark }}</div>-->
             </div>
             <q-btn
               outline

@@ -1235,7 +1235,8 @@ export default {
     "voice_bot_name": "音声アシスタント",
     "dial_out_time": "発信時間",
     "intent": "意図の状態",
-    "betting_method": "ベット方法"
+    "betting_method": "ベット方法",
+    "kol_message_center": "KOLメッセージセンター"
   },
   "message": {
     "success": "成功",

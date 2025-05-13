@@ -67,9 +67,7 @@
         </q-markup-table>
       </div>
       <div class="col-12 col-md-12 q-pb-lg">
-        <p class="text-subtitle2">
-          {{ $t("table_header.post_performance_analysis") }}({{ analysis_info.kol.account }})
-        </p>
+        <p class="text-subtitle2">{{ $t("table_header.kol_message_center") }}({{ analysis_info.kol.account }})</p>
         <q-markup-table square separator="none" class="q-mt-md">
           <thead>
             <tr>

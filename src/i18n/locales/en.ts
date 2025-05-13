@@ -1235,7 +1235,8 @@ export default {
     "voice_bot_name": "Voice assistant",
     "dial_out_time": "Dial out time",
     "intent": "Intend status",
-    "betting_method": "Betting Method"
+    "betting_method": "Betting Method",
+    "kol_message_center": "KOL Message Center"
   },
   "message": {
     "success": "Success",

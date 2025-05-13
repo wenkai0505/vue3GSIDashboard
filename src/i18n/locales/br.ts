@@ -1235,7 +1235,8 @@ export default {
     "voice_bot_name": "Assistente de voz",
     "dial_out_time": "Tempo de discagem",
     "intent": "Estado de intenção",
-    "betting_method": "Método de aposta"
+    "betting_method": "Método de aposta",
+    "kol_message_center": "Central de mensagens KOL"
   },
   "message": {
     "success": "Sucesso",

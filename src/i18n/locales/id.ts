@@ -1235,7 +1235,8 @@ export default {
     "voice_bot_name": "Asisten suara",
     "dial_out_time": "Waktu panggilan",
     "intent": "Status niat",
-    "betting_method": "Metode Taruhan"
+    "betting_method": "Metode Taruhan",
+    "kol_message_center": "Pusat Pesan KOL"
   },
   "message": {
     "success": "Sukses",

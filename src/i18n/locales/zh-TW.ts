@@ -1235,7 +1235,8 @@ export default {
     "voice_bot_name": "語音助理",
     "dial_out_time": "撥出時間",
     "intent": "意向標籤",
-    "betting_method": "投注方式"
+    "betting_method": "投注方式",
+    "kol_message_center": "KOL訊息中心"
   },
   "message": {
     "success": "成功",

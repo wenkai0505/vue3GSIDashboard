@@ -1235,7 +1235,8 @@ export default {
     "voice_bot_name": "Trợ lý giọng nói",
     "dial_out_time": "Thời gian gọi",
     "intent": "Trạng thái ý định",
-    "betting_method": "Phương thức cược"
+    "betting_method": "Phương thức cược",
+    "kol_message_center": "Trung tâm tin nhắn KOL"
   },
   "message": {
     "success": "Thành công",
