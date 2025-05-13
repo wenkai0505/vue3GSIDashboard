@@ -152,10 +152,9 @@
           <div class="q-mt-lg text-subtitle2">{{ $t("edit_form.preview_post_caption") }}</div>
           <div class="q-mt-xs q-pb-xl q-col-gutter-md items-center">
             <div class="row">
-              <div class="col-2 q-mr-md">
+              <div class="col-2 q-mr-md" v-if="kolSendData.full_image_path !== ''">
                 <div class="post-image">
-                  <img v-if="kolSendData.image_b64 !== ''" :src="kolSendData.image_b64" />
-                  <div v-else></div>
+                  <img :src="kolSendData.full_image_path" />
                 </div>
                 <!--<PreviewImage
                   :parentImage="kolSendData.image_b64"
@@ -203,6 +202,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useImage } from "@/hook/useImage"
+  import { useEnv } from "src/hook/useEnv"
 
   const { permission } = usePermission()
   const route = useRoute()
@@ -213,6 +213,8 @@
   const spinShow = ref(false)
   const siteStore = useSiteStore()
   const { aiKol } = useImage()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   /*
   const languageList = computed(() => {
     const languageList = siteStore.langList
@@ -251,7 +253,8 @@
     pose_prompt: "",
     outfit_prompt: "",
     expression_prompt: "",
-    image_b64: "",
+    image_path: "",
+    full_image_path: "",
     description: ""
   })
 
@@ -312,7 +315,8 @@
       const res = await createKolAiImg(kolSendData)
 
       if (res.code === 0) {
-        kolSendData.image_b64 = res.data.image_b64
+        kolSendData.full_image_path = res.data.full_image_path
+        kolSendData.image_path = res.data.image_path
         kolSendData.description = res.data.description
       } else {
         $q.notify({
@@ -335,7 +339,7 @@
     }
   }
   const onPost = async () => {
-    if (kolSendData.image_b64 === "" || kolSendData.description === "") {
+    if (kolSendData.image_path === "" || kolSendData.description === "") {
       $q.notify({
         type: "negative",
         message: t("error_msg.please_generate_image"),

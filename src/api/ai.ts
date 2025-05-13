@@ -91,8 +91,9 @@ export const createKolAiImg = async (params: Request.AiKolCreateImg) => {
 }
 
 export const postKolAiImg = async (params: Request.AiKolCreateImg) => {
-  const payload: { image_b64: string; description: string } = {
-    image_b64: params.image_b64,
+  const payload: { account: string; image_path: string; description: string } = {
+    account: params.account,
+    image_path: params.image_path,
     description: params.description
   }
 

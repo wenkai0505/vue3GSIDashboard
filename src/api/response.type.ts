@@ -2456,6 +2456,7 @@ export type AiKolPost = {
   pose_prompt: string
   outfit_prompt: string
   expression_prompt: string
-  image_b64: string
+  image_path: string
+  full_image_path: string
   description: string
 }
