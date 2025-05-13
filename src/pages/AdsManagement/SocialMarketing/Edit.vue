@@ -3,7 +3,7 @@
     <q-card class="q-mx-auto editWrapper q-px-lg">
       <div class="msk" v-if="!permission.edit"></div>
       <q-form>
-        <q-card-section class="q-pa-none">
+        <q-card-section class="q-pa-none q-pb-lg">
           <div class="q-mt-xs q-col-gutter-md items-center">
             <div class="text-subtitle2">{{ $t("ads_marketing_service.marketing_plan") }}</div>
             <div class="row" style="justify-content: space-between">
@@ -62,7 +62,7 @@
               <div class="text-caption">{{ $t("ads_marketing_service.exposure_region") }}</div>
               <div class="text-tip q-mt-sm">{{ $t("ads_marketing_service.select_exposure_region") }}</div>
               <div class="text-caption q-mt-sm">{{ $t("ads_marketing_service.asia_region") }}</div>
-              <q-btn
+              <!--<q-btn
                 outline
                 color="main-color"
                 class="b-radius-30 q-mr-md q-mt-md"
@@ -72,9 +72,19 @@
                 @click="setnCountry(item.value)"
               >
                 {{ item.label }}
-              </q-btn>
+              </q-btn>-->
+              <q-checkbox
+                v-for="item in asiaList"
+                :key="item.value"
+                v-model="form.country"
+                :label="item.label"
+                :val="item.value"
+                class="q-mr-md button-style"
+              >
+              </q-checkbox>
+              <q-separator class="q-mt-lg" />
               <div class="text-caption q-mt-md">{{ $t("ads_marketing_service.europe_region") }}</div>
-              <q-btn
+              <!-- <q-btn
                 outline
                 color="main-color"
                 class="b-radius-30 q-mr-md q-mt-md"
@@ -84,7 +94,16 @@
                 @click="setnCountry(item.value)"
               >
                 {{ item.label }}
-              </q-btn>
+              </q-btn>-->
+              <q-checkbox
+                v-for="item in europeList"
+                :key="item.value"
+                v-model="form.country"
+                :label="item.label"
+                :val="item.value"
+                class="q-mr-md button-style"
+              >
+              </q-checkbox>
               <q-separator class="q-mt-lg" />
             </div>
             <div class="q-mt-xs">
@@ -133,6 +152,64 @@
                 </div>
               </div>
             </div>
+
+            <div class="q-mt-xs">
+              <q-table
+                square
+                hide-pagination
+                :rows-per-page-options="[0]"
+                :rows="tableData"
+                :columns="tableColumn"
+                table-header-class="bg-success"
+                row-key="id"
+              >
+                <template #body="props">
+                  <q-tr>
+                    <!-- 序號 -->
+                    <q-td key="serial_number" :props="props">
+                      {{ props.row.serial_number }}
+                    </q-td>
+
+                    <!-- 影片名稱 -->
+                    <q-td key="video_title" :props="props">
+                      {{ props.row.video_title }}
+                    </q-td>
+
+                    <!-- like_count -->
+                    <q-td key="like_count" :props="props">
+                      {{ moneyFormat(props.row.like_count) }}
+                    </q-td>
+
+                    <!-- 生日禮金人數 -->
+                    <q-td key="birthday_bonus_count" :props="props">
+                      {{ moneyFormat(props.row.birthday_bonus_count) }}
+                    </q-td>
+
+                    <!-- view_count -->
+                    <q-td key="view_count" :props="props">
+                      {{ moneyFormat(props.row.view_count) }}
+                    </q-td>
+
+                    <!-- 時間 -->
+                    <q-td key="upload_time" :props="props">
+                      {{ props.row.upload_time }}
+                    </q-td>
+
+                    <!-- 連結 -->
+                    <q-td class="cursor-pointer" key="link" :props="props">
+                      <span class="text-blue" @click="onAction(props.row.link)">{{
+                        $t("ads_marketing_service.link")
+                      }}</span>
+                    </q-td>
+                  </q-tr>
+                </template>
+                <!-- 查無資料 -->
+                <template #no-data>
+                  <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+                </template>
+              </q-table>
+            </div>
+            <!--end-->
           </div>
         </q-card-section>
       </q-form>
@@ -146,35 +223,24 @@
   import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { getReferralCommssionSetting, updateReferralCommssionSetting } from "@/api/commissionManagement"
-
+  import { CustomQTableProps } from "quasar"
   import { getProductGameType } from "@/api/product"
   import { CURRENCY_TYPE, GAME_TYPE, CALCULATE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
-  import { genEnumToDropdown } from "@/stores/queryStore"
-  import { Enums } from "@/utils/constants/gameType"
-  import BlockTags from "./component/BlockTags.vue"
   import { useCommon } from "@/hook/useCommon"
-  import { useDecimal } from "@/hook/useDecimal"
   import { useSiteStore } from "@/stores/siteStore"
-  import { getCurrencyList } from "@/api/common"
-  import { useQueryStore } from "@/stores/queryStore"
   import type { adMarketing } from "@/api/request.type"
   import { usePermission } from "@/hook/usePermission"
+  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
   const { permission } = usePermission()
-  const queryStore = useQueryStore()
-  const { preciseAdd, preciseSubtract } = useDecimal()
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
   const siteStore = useSiteStore()
-  const gameTypePercent = ref<number[]>([])
-  const currencyPercent = ref<number[]>([])
-  const selectedGameType = ref<number[]>([])
-  const selectedSetCurrency = ref<number[]>([])
   const $q = useQuasar()
   const spinShow = ref(false)
+  const { moneyFormat } = useCommon()
 
   export type DropdownType = {
     label: string
@@ -216,19 +282,93 @@
     { label: t("ads_marketing_service.italy"), value: 21 },
     { label: t("ads_marketing_service.brazil"), value: 22 }
   ])
+
+  const tableData = [
+    {
+      serial_number: 1,
+      video_title: "title1",
+      like_count: 1000,
+      view_count: 1500,
+      upload_time: "2025-05-13",
+      link: ""
+    },
+    {
+      serial_number: 2,
+      video_title: "title3",
+      like_count: 2000,
+      view_count: 2500,
+      upload_time: "2025-05-14",
+      link: ""
+    },
+    {
+      serial_number: 3,
+      video_title: "title3",
+      like_count: 3000,
+      view_count: 3500,
+      upload_time: "2025-05-15",
+      link: ""
+    },
+    { serial_number: 4, video_title: "title4", like_count: 4200, view_count: 2500, upload_time: "2025-05-16", link: "" }
+  ]
+
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+    {
+      name: "serial_number",
+      label: t("ads_marketing_service.serial_number"),
+      field: "serial_number",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "video_title",
+      label: t("ads_marketing_service.video_title"),
+      field: "video_title",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "like_count",
+      label: t("ads_marketing_service.like_count"),
+      field: "like_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "view_count",
+      label: t("ads_marketing_service.view_count"),
+      field: "view_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "upload_time",
+      label: t("ads_marketing_service.upload_time"),
+      field: "upload_time",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "link",
+      label: t("ads_marketing_service.link"),
+      field: "link",
+      sortable: false,
+      align: "center"
+    }
+  ])
   const form = reactive<adMarketing>({
     marketing_budget: 1,
-    country: 1
+    country: []
   })
-
+  const handelCountryTags = (value: string[] | number[]) => {
+    form.country = value
+  }
   const setBudget = (value: any) => {
     form.marketing_budget = value
   }
   const setnCountry = (value: any) => {
     form.country = value
   }
-  async function onSubmit() {}
-  const { genWeeks, genMonths, genTimeFormat, numberEnumToArray } = useCommon()
+  const onAction = (row: any) => {}
 </script>
 
 <style scoped>
@@ -260,5 +400,30 @@
   .btn-act {
     background: #6e39cb !important;
     color: white !important;
+  }
+  ::v-deep(.button-style) {
+    margin-top: 1.25rem;
+    .q-checkbox__inner {
+      display: none;
+    }
+    .q-checkbox__label {
+      color: #6e39cb;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: center;
+      border: 0.0625rem solid #6e39cb;
+      padding: 0.5rem 32px;
+      border-radius: 62.4375rem;
+    }
+    &[aria-checked="true"] {
+      .q-checkbox__label {
+        background: #6e39cb !important;
+        color: white !important;
+        border-width: 0.0625rem;
+      }
+    }
   }
 </style>

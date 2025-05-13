@@ -1637,7 +1637,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
           icon: "ads",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
         },
         children: [
           {
@@ -1647,7 +1647,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "社群行銷", i18nKey: "menu.social_marketing", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
+              permission: [PERMISSION.Enums.A_F_AI_KOL]
             },
             children: [
               {
