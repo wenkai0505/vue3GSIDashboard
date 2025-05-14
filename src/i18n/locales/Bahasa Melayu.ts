@@ -349,6 +349,7 @@ export default {
     "no_answer": "Tidak terhubung",
     "positive": "Bersedia",
     "negative": "Tidak bersedia",
+    "consider": "",
     "call": "Panggilan",
     "or": "Atau",
     "call_details": "Butiran panggilan",
@@ -357,6 +358,11 @@ export default {
     "call_success": "Panggilan berjaya",
     "call_duration": "Tempoh panggilan",
     "call_failed": "Panggilan gagal",
+    "external_information": "Maklumat luar",
+    "unpublished": "Belum diterbitkan",
+    "published": "Telah diterbitkan",
+    "current_version": "Versi Semasa",
+    "calculating": "Sedang mengira",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -541,10 +547,14 @@ export default {
     "ai_kol": "AI KOL",
     "ai_kol_overview": "Gambaran Keseluruhan AI KOL",
     "ai_kol_post_gen": "Penjana Pos AI KOL",
+    "ai_voice_bot": "",
     "task_list": "Senarai Tugas",
     "single_call": "Panggilan Tunggal",
     "gash_daily_report": "Laporan Penyesuaian Harian",
-    "ai_agent": "Ejen AI"
+    "ai_agent": "Ejen AI",
+    "ads_marketing_service": "perkhidmatan pemasaran ADS",
+    "social_marketing": "pemasaran sosial",
+    "ai_settings": "Tetapan AI"
   },
   "btn": {
     "query": "Parameter",
@@ -623,7 +633,11 @@ export default {
     "batch_delete": "Penghapusan batch",
     "call": "Panggilan",
     "play": "Main",
-    "pop_up_switch": ""
+    "pop_up_switch": "",
+    "unpublish": "Batalkan penerbitan",
+    "publish": "Terbitkan",
+    "data_adjustment": "Pelarasan data",
+    "check_the_details": "Semak butiran"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -700,6 +714,7 @@ export default {
   },
   "query_params": {
     "intent": "Status niat",
+    "creation_time": "",
     "member_account": "Akaun Ahli",
     "account": "Akaun",
     "general_agent_account": "Akaun Ejen Am",
@@ -1229,7 +1244,9 @@ export default {
     "voice_bot_name": "Pembantu suara",
     "dial_out_time": "Masa panggilan",
     "intent": "Status niat",
-    "betting_method": "Kaedah Pertaruhan"
+    "betting_method": "Kaedah Pertaruhan",
+    "kol_message_center": "Pusat Mesej KOL",
+    "publication_status": "Status Penerbitan"
   },
   "message": {
     "success": "Berjaya",
@@ -1247,7 +1264,8 @@ export default {
     "agent_id_exists": "ID Ejen Telah Wujud",
     "level_id_cannot_be_empty": "ID Tahap Tidak Boleh Kosong",
     "cancellation_successful": "Pembatalan Berjaya",
-    "cancellation_failed": "Pembatalan Gagal"
+    "cancellation_failed": "Pembatalan Gagal",
+    "published_successfully": "Berjaya diterbitkan"
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",
@@ -1694,7 +1712,8 @@ export default {
     "preview_post_caption": "Pratonton Kawasan Suntingan Pos",
     "generate_image_content": "Jana Gambar dan Kandungan",
     "confirm_publishing": "Sahkan Siaran",
-    "minimum_first_deposit": "Deposit minimum pertama"
+    "minimum_first_deposit": "Deposit minimum pertama",
+    "this_area_will_display": "Sistem akan menjana kandungan. Anda boleh sunting dan laraskan di sini."
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2156,5 +2175,52 @@ export default {
     "bet24": "Hanya satu pilihan boleh dipilih: sama ada jenis produk atau produk tertentu.",
     "custom1": "Penerangan Promosi Tersuai",
     "custom2": "Ciri promosi tersuai hanya memaparkan teks yang berkaitan di halaman promosi di pihak ahli. Ahli perlu menghubungi khidmat pelanggan atau bertanya kepada afiliasi untuk memohon atau bertanya mengenai promosi ini, dan sistem tidak mempunyai fungsi untuk penyelesaian atau pengagihan automatik."
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "Pelan Pemasaran",
+    "marketing_budget": "Bajet Pemasaran",
+    "account_quantity": "Jumlah Akaun",
+    "video_quantity": "Jumlah Video",
+    "video_traffic": "Lalu Lintas Video",
+    "service_content": "Kandungan Perkhidmatan",
+    "matrix_exposure_note": "Pendedahan dijamin mengikut matriks dan kawasan seperti ditunjukkan di bawah (boleh sisip pautan khas dalam setiap video). Tanpa pembaharuan, video jenama mungkin dipadamkan.",
+    "exposure_region": "Kawasan Pendedahan",
+    "select_exposure_region": "*Sila pilih kawasan yang anda ingin pendedahan",
+    "asia_region": "Kawasan Asia",
+    "europe_region": "Kawasan Eropah",
+    "video_data": "Data Video",
+    "total_likes": "Jumlah Suka Keseluruhan",
+    "total_traffic": "Jumlah Trafik",
+    "serial_number": "Nombor Siri",
+    "video_title": "Tajuk Video",
+    "like_count": "Suka",
+    "view_count": "Tontonan",
+    "upload_time": "Masa Muat Naik",
+    "link": "Pautan",
+    "taiwan": "Taiwan",
+    "vietnam": "Vietnam",
+    "bangladesh": "Bangladesh",
+    "indonesia": "Indonesia",
+    "philippines": "Filipina",
+    "turkey": "Turki",
+    "malaysia": "Malaysia",
+    "cambodia": "Kemboja",
+    "thailand": "Thailand",
+    "korea": "Korea",
+    "singapore": "Singapura",
+    "germany": "Jerman",
+    "spain": "Sepanyol",
+    "mexico": "Mexico",
+    "uk": "United Kingdom",
+    "russia": "Rusia",
+    "canada": "Kanada",
+    "france": "Perancis",
+    "usa": "Amerika Syarikat",
+    "iceland": "Iceland",
+    "italy": "Itali",
+    "brazil": "Brazil",
+    "more_than_items": "lebih dari {limit} unit",
+    "more_than_units": "lebih dari {limit} unit",
+    "more_than_100000": "lebih dari {limit} ribu"
   }
 };

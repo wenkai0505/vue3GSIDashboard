@@ -358,6 +358,11 @@ export default {
     "call_success": "Call success",
     "call_duration": "Call duration",
     "call_failed": "Call failed",
+    "external_information": "External information",
+    "unpublished": "Unpublished",
+    "published": "Published",
+    "current_version": "Current Version",
+    "calculating": "Calculating",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -546,7 +551,10 @@ export default {
     "task_list": "Task List",
     "single_call": "Single Call",
     "gash_daily_report": "Daily Reconciliation Report",
-    "ai_agent": "AI Agent"
+    "ai_agent": "AI Agent",
+    "ads_marketing_service": "ADS Marketing Service",
+    "social_marketing": "Social Marketing",
+    "ai_settings": "AI settings"
   },
   "btn": {
     "query": "params",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "Batch delete",
     "call": "Call",
     "play": "Play",
-    "pop_up_switch": "Pop-up switch"
+    "pop_up_switch": "Pop-up switch",
+    "unpublish": "Unpublish",
+    "publish": "Publish",
+    "data_adjustment": "Data Adjustment",
+    "check_the_details": "Check the details"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "Voice assistant",
     "dial_out_time": "Dial out time",
     "intent": "Intend status",
-    "betting_method": "Betting Method"
+    "betting_method": "Betting Method",
+    "kol_message_center": "KOL Message Center",
+    "publication_status": "Publication Status"
   },
   "message": {
     "success": "Success",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "Agent ID Exists",
     "level_id_cannot_be_empty": "Level ID cannot be empty",
     "cancellation_successful": "Cancellation successful",
-    "cancellation_failed": "Cancellation failed"
+    "cancellation_failed": "Cancellation failed",
+    "published_successfully": "Published successfully"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "Preview Post Caption Editor",
     "generate_image_content": "Generate Image and Content",
     "confirm_publishing": "Confirm Publishing",
-    "minimum_first_deposit": "Minimum first deposit"
+    "minimum_first_deposit": "Minimum first deposit",
+    "this_area_will_display": "This area will display the generated content, and you can make changes as needed."
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "Only one option can be selected: either a product type or specific products.",
     "custom1": "Custom Promotion Description",
     "custom2": "The custom promotion feature only displays relevant text on the promotion page on the member's side. Members must actively contact customer service or inquire with the affiliate to apply for or ask about these promotions, and the system does not have the functionality for automatic settlement or distribution."
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "Marketing Plan",
+    "marketing_budget": "Marketing Budget",
+    "account_quantity": "Number of Accounts",
+    "video_quantity": "Number of Videos",
+    "video_traffic": "Video Traffic",
+    "service_content": "Service Content",
+    "matrix_exposure_note": "Matrix guaranteed exposure by region as shown below. (Exclusive links can be embedded in each video.) If not renewed, brand videos may be removed.",
+    "exposure_region": "Exposure Region",
+    "select_exposure_region": "*Please select the region you want exposure in",
+    "asia_region": "Asia Region",
+    "europe_region": "Europe Region",
+    "video_data": "Video Data",
+    "total_likes": "Total Likes",
+    "total_traffic": "Total Traffic",
+    "serial_number": "Serial Number",
+    "video_title": "Video Title",
+    "like_count": "Likes",
+    "view_count": "Views",
+    "upload_time": "Upload Time",
+    "link": "Link",
+    "taiwan": "Taiwan",
+    "vietnam": "Vietnam",
+    "bangladesh": "Bangladesh",
+    "indonesia": "Indonesia",
+    "philippines": "Philippines",
+    "turkey": "Turkey",
+    "malaysia": "Malaysia",
+    "cambodia": "Cambodia",
+    "thailand": "Thailand",
+    "korea": "Korea",
+    "singapore": "Singapore",
+    "germany": "Germany",
+    "spain": "Spain",
+    "mexico": "Mexico",
+    "uk": "United Kingdom",
+    "russia": "Russia",
+    "canada": "Canada",
+    "france": "France",
+    "usa": "United States",
+    "iceland": "Iceland",
+    "italy": "Italy",
+    "brazil": "Brazil",
+    "more_than_items": "more than {limit} items",
+    "more_than_units": "more than {limit} units",
+    "more_than_100000": "more than {limit}"
   }
 };

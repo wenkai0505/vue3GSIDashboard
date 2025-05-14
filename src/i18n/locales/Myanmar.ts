@@ -2,15 +2,19 @@ export default {
   "common": {
     "member": "",
     "call_failed": "",
+    "external_information": "",
     "validate": {}
   },
   "pagination": {},
   "dialog": {
     "changePassword": {}
   },
-  "menu": {},
+  "menu": {
+    "ai_settings": ""
+  },
   "btn": {
-    "pop_up_switch": "Pop-up na switch"
+    "pop_up_switch": "Pop-up na switch",
+    "check_the_details": ""
   },
   "game": {},
   "step_label": {},
@@ -82,5 +86,6 @@ export default {
   "kyc_common": {},
   "website_settings_reg": {},
   "member_customize_column": {},
-  "promotion": {}
+  "promotion": {},
+  "ads_marketing_service": {}
 };

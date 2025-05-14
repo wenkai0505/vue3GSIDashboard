@@ -358,6 +358,11 @@ export default {
     "call_success": "통화 성공",
     "call_duration": "통화 시간",
     "call_failed": "통화 실패",
+    "external_information": "외부 정보",
+    "unpublished": "",
+    "published": "",
+    "current_version": "",
+    "calculating": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -546,7 +551,10 @@ export default {
     "task_list": "작업 목록",
     "single_call": "단일 호출",
     "gash_daily_report": "",
-    "ai_agent": ""
+    "ai_agent": "",
+    "ads_marketing_service": "서비스 마케팅 ADS",
+    "social_marketing": "소셜 마케팅",
+    "ai_settings": "AI 설정"
   },
   "btn": {
     "query": "",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "배치 삭제",
     "call": "전화하다",
     "play": "재생하다",
-    "pop_up_switch": "팝업 스위치"
+    "pop_up_switch": "팝업 스위치",
+    "unpublish": "",
+    "publish": "",
+    "data_adjustment": "",
+    "check_the_details": "세부 사항 확인"
   },
   "game": {
     "bingoKitty": "",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "음성 비서",
     "dial_out_time": "발신 시간",
     "intent": "의도 상태",
-    "betting_method": ""
+    "betting_method": "",
+    "kol_message_center": "",
+    "publication_status": ""
   },
   "message": {
     "success": "",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "",
     "level_id_cannot_be_empty": "레벨 ID는 비어 있을 수 없습니다",
     "cancellation_successful": "",
-    "cancellation_failed": ""
+    "cancellation_failed": "",
+    "published_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "",
     "generate_image_content": "",
     "confirm_publishing": "",
-    "minimum_first_deposit": "최소 첫 입금액"
+    "minimum_first_deposit": "최소 첫 입금액",
+    "this_area_will_display": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "",
     "custom1": "",
     "custom2": ""
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "",
+    "marketing_budget": "",
+    "account_quantity": "",
+    "video_quantity": "",
+    "video_traffic": "",
+    "service_content": "",
+    "matrix_exposure_note": "",
+    "exposure_region": "",
+    "select_exposure_region": "",
+    "asia_region": "",
+    "europe_region": "",
+    "video_data": "",
+    "total_likes": "",
+    "total_traffic": "",
+    "serial_number": "",
+    "video_title": "",
+    "like_count": "",
+    "view_count": "",
+    "upload_time": "",
+    "link": "",
+    "taiwan": "",
+    "vietnam": "",
+    "bangladesh": "",
+    "indonesia": "",
+    "philippines": "",
+    "turkey": "",
+    "malaysia": "",
+    "cambodia": "",
+    "thailand": "",
+    "korea": "",
+    "singapore": "",
+    "germany": "",
+    "spain": "",
+    "mexico": "",
+    "uk": "",
+    "russia": "",
+    "canada": "",
+    "france": "",
+    "usa": "",
+    "iceland": "",
+    "italy": "",
+    "brazil": "",
+    "more_than_items": "",
+    "more_than_units": "",
+    "more_than_100000": ""
   }
 };

@@ -358,6 +358,11 @@ export default {
     "call_success": "通話成功",
     "call_duration": "通話時間",
     "call_failed": "通話失敗",
+    "external_information": "外部情報",
+    "unpublished": "未公開",
+    "published": "公開済み",
+    "current_version": "現在のバージョン",
+    "calculating": "計算中",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -546,7 +551,10 @@ export default {
     "task_list": "タスクリスト",
     "single_call": "単一呼び出し",
     "gash_daily_report": "日次照合報告書",
-    "ai_agent": "AI エージェント"
+    "ai_agent": "AI エージェント",
+    "ads_marketing_service": "ADSマーケティングサービス",
+    "social_marketing": "ソーシャルマーケティング",
+    "ai_settings": "AI設定"
   },
   "btn": {
     "query": "フィルター",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "バッチ削除",
     "call": "電話をかける",
     "play": "再生する",
-    "pop_up_switch": "ポップアップスイッチ"
+    "pop_up_switch": "ポップアップスイッチ",
+    "unpublish": "公開を取り消す",
+    "publish": "公開する",
+    "data_adjustment": "データ調整",
+    "check_the_details": "詳細を確認する"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "音声アシスタント",
     "dial_out_time": "発信時間",
     "intent": "意図の状態",
-    "betting_method": "ベット方法"
+    "betting_method": "ベット方法",
+    "kol_message_center": "KOLメッセージセンター",
+    "publication_status": "公開ステータス"
   },
   "message": {
     "success": "成功",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "エージェントIDが既に存在します",
     "level_id_cannot_be_empty": "レベルIDは空にできません",
     "cancellation_successful": "キャンセル成功",
-    "cancellation_failed": "キャンセル失敗"
+    "cancellation_failed": "キャンセル失敗",
+    "published_successfully": "公開に成功しました"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "投稿文キャプション編集プレビュー",
     "generate_image_content": "画像とコンテンツを生成",
     "confirm_publishing": "投稿を確認",
-    "minimum_first_deposit": "最低初回入金"
+    "minimum_first_deposit": "最低初回入金",
+    "this_area_will_display": "システムが内容を生成します。ここで編集・調整できます。"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "製品タイプと指定製品はどちらか一方のみ選択できます",
     "custom1": "オファーの説明をカスタマイズする",
     "custom2": "割引カスタマイズ機能は、会員側の割引ページに関連するコピーのみを表示します。会員は、これらのオファーを申請または問い合わせるには、積極的にカスタマーサービスに連絡する必要があり、システムには自動決済または配布の機能はありません。"
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "マーケティングプラン",
+    "marketing_budget": "マーケティング予算",
+    "account_quantity": "アカウント数",
+    "video_quantity": "動画数",
+    "video_traffic": "動画トラフィック",
+    "service_content": "サービス内容",
+    "matrix_exposure_note": "以下のように地域ごとにマトリックスでの露出を保証します（各ビデオに専用リンクを挿入可能）。契約更新がない場合、ブランド動画が削除される可能性があります。",
+    "exposure_region": "露出地域",
+    "select_exposure_region": "*露出させたい地域を選んでください",
+    "asia_region": "アジア地域",
+    "europe_region": "ヨーロッパ地域",
+    "video_data": "動画データ",
+    "total_likes": "総「いいね」数",
+    "total_traffic": "総トラフィック",
+    "serial_number": "シリアル番号",
+    "video_title": "動画タイトル",
+    "like_count": "「いいね」数",
+    "view_count": "再生回数",
+    "upload_time": "アップロード時間",
+    "link": "リンク",
+    "taiwan": "台湾",
+    "vietnam": "ベトナム",
+    "bangladesh": "バングラデシュ",
+    "indonesia": "インドネシア",
+    "philippines": "フィリピン",
+    "turkey": "トルコ",
+    "malaysia": "マレーシア",
+    "cambodia": "カンボジア",
+    "thailand": "タイ",
+    "korea": "韓国",
+    "singapore": "シンガポール",
+    "germany": "ドイツ",
+    "spain": "スペイン",
+    "mexico": "メキシコ",
+    "uk": "イギリス",
+    "russia": "ロシア",
+    "canada": "カナダ",
+    "france": "フランス",
+    "usa": "アメリカ",
+    "iceland": "アイスランド",
+    "italy": "イタリア",
+    "brazil": "ブラジル",
+    "more_than_items": "{limit}個以上",
+    "more_than_units": "{limit}部以上",
+    "more_than_100000": "{limit}万以上"
   }
 };

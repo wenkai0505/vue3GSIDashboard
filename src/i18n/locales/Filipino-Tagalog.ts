@@ -2,14 +2,19 @@ export default {
   "common": {
     "member": "Miyembro",
     "call_failed": "Nabigo ang tawag",
+    "external_information": "Panlabas na impormasyon",
     "validate": {}
   },
   "pagination": {},
   "dialog": {
     "changePassword": {}
   },
-  "menu": {},
-  "btn": {},
+  "menu": {
+    "ai_settings": "AI mga setting"
+  },
+  "btn": {
+    "check_the_details": "Suriin ang mga detalye"
+  },
   "game": {},
   "step_label": {},
   "step_tip": {},
@@ -80,5 +85,6 @@ export default {
   "kyc_common": {},
   "website_settings_reg": {},
   "member_customize_column": {},
-  "promotion": {}
+  "promotion": {},
+  "ads_marketing_service": {}
 };

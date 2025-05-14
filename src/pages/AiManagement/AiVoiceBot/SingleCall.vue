@@ -40,7 +40,7 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props">
                 <q-btn flat fab-mini color="blue" @click="loadVoiceBotInfo(props.row)">
-                  {{ $t("btn.details") }}
+                  {{ $t("btn.check_the_details") }}
                 </q-btn>
               </q-td>
             </q-tr>
@@ -128,6 +128,7 @@
             :src="voiceBotInfo.audio_url"
             preload="metadata"
             @timeupdate="updateTime"
+            @canplay="canplay"
           />
           <div id="controls" class="row items-center justify-between full-width q-mb-md">
             <q-btn :icon="isPlaying ? 'pause' : 'arrow_right'" color="primary" round @click="togglePlay"></q-btn>
@@ -174,7 +175,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, onMounted } from "vue"
+  import { reactive, ref, computed, onMounted, watch } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
@@ -227,6 +228,7 @@
     console.log(audio.value)
     audio.value?.play()
   }
+  // 監測 audio 是否存在
   const audio = ref<HTMLAudioElement | null>(null)
   const audioExample = ref<HTMLAudioElement | null>(null)
   const isPlaying = ref(false)
@@ -249,6 +251,9 @@
       audio.value?.play()
     }
     isPlaying.value = !isPlaying.value
+  }
+  const canplay = () => {
+    duration.value = audio.value?.duration ?? 0
   }
   const updateTime = () => {
     currentTime.value = audio.value?.currentTime ?? 0
@@ -382,6 +387,8 @@
       call_duration: row.call_duration,
       intent: row.intent
     }
+    duration.value = 0
+    currentTime.value = 0
     // 取得此 url 的 json 檔
     const response = await fetch(row.text_url)
     const data = await response.json()
@@ -390,8 +397,6 @@
       content: item.content
     }))
     console.log(data)
-    currentTime.value = 0
-    duration.value = row.call_duration ? Number(row.call_duration) : 0
     openDetailDialog()
   }
 

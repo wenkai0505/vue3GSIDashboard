@@ -358,6 +358,11 @@ export default {
     "call_success": "โทรสำเร็จ",
     "call_duration": "ระยะเวลาการโทร",
     "call_failed": "โทรล้มเหลว",
+    "external_information": "ข้อมูลภายนอก",
+    "unpublished": "ยังไม่เผยแพร่",
+    "published": "เผยแพร่แล้ว",
+    "current_version": "เวอร์ชันปัจจุบัน",
+    "calculating": "กำลังคำนวณ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -546,7 +551,10 @@ export default {
     "task_list": "รายการงาน",
     "single_call": "การเรียกใช้ครั้งเดียว",
     "gash_daily_report": "รายงานกระทบยอดประจำวัน",
-    "ai_agent": "ตัวแทน AI"
+    "ai_agent": "ตัวแทน AI",
+    "ads_marketing_service": "บริการการตลาด ADS",
+    "social_marketing": "การตลาดโซเชียล",
+    "ai_settings": "การตั้งค่า AI"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "ลบแบบกลุ่ม",
     "call": "โทรออก",
     "play": "เล่น",
-    "pop_up_switch": "สวิตช์ป๊อปอัพ"
+    "pop_up_switch": "สวิตช์ป๊อปอัพ",
+    "unpublish": "ยกเลิกการเผยแพร่",
+    "publish": "เผยแพร่",
+    "data_adjustment": "การปรับข้อมูล",
+    "check_the_details": "ตรวจสอบรายละเอียด"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "ผู้ช่วยเสียง",
     "dial_out_time": "เวลาที่โทรออก",
     "intent": "สถานะเจตนา",
-    "betting_method": "วิธีการเดิมพัน"
+    "betting_method": "วิธีการเดิมพัน",
+    "kol_message_center": "ศูนย์ข้อความของ KOL",
+    "publication_status": "สถานะการเผยแพร่"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "มีรหัสตัวแทนอยู่",
     "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
     "cancellation_successful": "ยกเลิกสำเร็จ",
-    "cancellation_failed": "ยกเลิกไม่สำเร็จ"
+    "cancellation_failed": "ยกเลิกไม่สำเร็จ",
+    "published_successfully": "เผยแพร่สำเร็จแล้ว"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "ตัวอย่างพื้นที่แก้ไขข้อความโพสต์",
     "generate_image_content": "สร้างภาพและเนื้อหา",
     "confirm_publishing": "ยืนยันการโพสต์",
-    "minimum_first_deposit": "เงินฝากขั้นต่ำแรก"
+    "minimum_first_deposit": "เงินฝากขั้นต่ำแรก",
+    "this_area_will_display": "ระบบจะสร้างเนื้อหาให้ คุณสามารถแก้ไขและปรับแต่งได้ที่นี่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "สามารถเลือกประเภทผลิตภัณฑ์และผลิตภัณฑ์ที่ระบุได้เพียงหนึ่งรายการเท่านั้น",
     "custom1": "ปรับแต่งคำอธิบายข้อเสนอ",
     "custom2": "ฟังก์ชั่นการปรับแต่งส่วนลดจะแสดงเฉพาะข้อความที่เกี่ยวข้องบนหน้าส่วนลดทางฝั่งสมาชิกเท่านั้น สมาชิกจะต้องติดต่อฝ่ายบริการลูกค้าอย่างสม่ำเสมอเพื่อสมัครหรือสอบถามเกี่ยวกับข้อเสนอเหล่านี้ และระบบไม่มีฟังก์ชั่นการชำระเงินหรือการจัดจำหน่ายอัตโนมัติ"
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "แผนการตลาด",
+    "marketing_budget": "งบประมาณการตลาด",
+    "account_quantity": "จำนวนบัญชี",
+    "video_quantity": "จำนวนวิดีโอ",
+    "video_traffic": "ปริมาณการเข้าชมวิดีโอ",
+    "service_content": "เนื้อหาบริการ",
+    "matrix_exposure_note": "รับประกันการเผยแพร่แบบแมทริกซ์ตามภูมิภาคดังแสดงด้านล่าง (สามารถแทรกลิงก์เฉพาะในแต่ละวิดีโอได้) หากไม่มีการต่อสัญญา วิดีโอของแบรนด์อาจถูกลบออก",
+    "exposure_region": "ภูมิภาคการเผยแพร่",
+    "select_exposure_region": "*โปรดเลือกภูมิภาคที่คุณต้องการเผยแพร่",
+    "asia_region": "ภูมิภาคเอเชีย",
+    "europe_region": "ภูมิภาคยุโรป",
+    "video_data": "ข้อมูลวิดีโอ",
+    "total_likes": "จำนวนถูกใจทั้งหมด",
+    "total_traffic": "ปริมาณการเข้าชมทั้งหมด",
+    "serial_number": "หมายเลขลำดับ",
+    "video_title": "ชื่อวิดีโอ",
+    "like_count": "จำนวนถูกใจ",
+    "view_count": "จำนวนการรับชม",
+    "upload_time": "เวลาอัปโหลด",
+    "link": "ลิงก์",
+    "taiwan": "ไต้หวัน",
+    "vietnam": "เวียดนาม",
+    "bangladesh": "บังกลาเทศ",
+    "indonesia": "อินโดนีเซีย",
+    "philippines": "ฟิลิปปินส์",
+    "turkey": "ตุรกี",
+    "malaysia": "มาเลเซีย",
+    "cambodia": "กัมพูชา",
+    "thailand": "ประเทศไทย",
+    "korea": "เกาหลี",
+    "singapore": "สิงคโปร์",
+    "germany": "เยอรมนี",
+    "spain": "สเปน",
+    "mexico": "เม็กซิโก",
+    "uk": "สหราชอาณาจักร",
+    "russia": "รัสเซีย",
+    "canada": "แคนาดา",
+    "france": "ฝรั่งเศส",
+    "usa": "สหรัฐอเมริกา",
+    "iceland": "ไอซ์แลนด์",
+    "italy": "อิตาลี",
+    "brazil": "บราซิล",
+    "more_than_items": "มากกว่า {limit} ชิ้นขึ้นไป",
+    "more_than_units": "มากกว่า {limit} เครื่องขึ้นไป",
+    "more_than_100000": "มากกว่า {limit} ขึ้นไป"
   }
 };

@@ -358,6 +358,11 @@ export default {
     "call_success": "",
     "call_duration": "",
     "call_failed": "",
+    "external_information": "",
+    "unpublished": "",
+    "published": "",
+    "current_version": "",
+    "calculating": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -546,7 +551,10 @@ export default {
     "task_list": "",
     "single_call": "",
     "gash_daily_report": "",
-    "ai_agent": ""
+    "ai_agent": "",
+    "ads_marketing_service": "",
+    "social_marketing": "",
+    "ai_settings": ""
   },
   "btn": {
     "query": "",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "",
     "call": "",
     "play": "",
-    "pop_up_switch": ""
+    "pop_up_switch": "",
+    "unpublish": "",
+    "publish": "",
+    "data_adjustment": "",
+    "check_the_details": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "",
     "dial_out_time": "",
     "intent": "",
-    "betting_method": ""
+    "betting_method": "",
+    "kol_message_center": "",
+    "publication_status": ""
   },
   "message": {
     "success": "",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "",
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
-    "cancellation_failed": ""
+    "cancellation_failed": "",
+    "published_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "",
     "generate_image_content": "",
     "confirm_publishing": "",
-    "minimum_first_deposit": ""
+    "minimum_first_deposit": "",
+    "this_area_will_display": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "",
     "custom1": "",
     "custom2": ""
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "",
+    "marketing_budget": "",
+    "account_quantity": "",
+    "video_quantity": "",
+    "video_traffic": "",
+    "service_content": "",
+    "matrix_exposure_note": "",
+    "exposure_region": "",
+    "select_exposure_region": "",
+    "asia_region": "",
+    "europe_region": "",
+    "video_data": "",
+    "total_likes": "",
+    "total_traffic": "",
+    "serial_number": "",
+    "video_title": "",
+    "like_count": "",
+    "view_count": "",
+    "upload_time": "",
+    "link": "",
+    "taiwan": "",
+    "vietnam": "",
+    "bangladesh": "",
+    "indonesia": "",
+    "philippines": "",
+    "turkey": "",
+    "malaysia": "",
+    "cambodia": "",
+    "thailand": "",
+    "korea": "",
+    "singapore": "",
+    "germany": "",
+    "spain": "",
+    "mexico": "",
+    "uk": "",
+    "russia": "",
+    "canada": "",
+    "france": "",
+    "usa": "",
+    "iceland": "",
+    "italy": "",
+    "brazil": "",
+    "more_than_items": "",
+    "more_than_units": "",
+    "more_than_100000": ""
   }
 };

@@ -358,6 +358,11 @@ export default {
     "call_success": "Llamada exitosa",
     "call_duration": "Duración de la llamada",
     "call_failed": "Llamada fallida",
+    "external_information": "Información externa",
+    "unpublished": "No publicado",
+    "published": "Publicado",
+    "current_version": "Versión actual",
+    "calculating": "Calculando",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -435,7 +440,7 @@ export default {
     "bet_record_inquiry": "Consulta del registro de apuestas",
     "user_report": "Informe de usuario",
     "day_report": "Informe del día",
-    "daily_comprehensive_report": "",
+    "daily_comprehensive_report": "Informe Diario Integral",
     "document_download": "Descarga de documentos",
     "member_management": "Gestión de los miembros",
     "member_list": "Lista de los miembros",
@@ -452,9 +457,9 @@ export default {
     "commission_management": "Reembolso",
     "commission_setup": "Reembolso",
     "commission_detail": "Configuración del reembolso",
-    "referral_commission_management": "",
-    "referral_commission_setup": "",
-    "referral_commission_detail": "",
+    "referral_commission_management": "Reembolso del Superior",
+    "referral_commission_setup": "Configuración de Reembolso del Superior",
+    "referral_commission_detail": "Detalles del Reembolso del Superior",
     "promotion": "Promociones",
     "promotion_setting": "Configuración de promociones",
     "promotion_review": "Revisión de promociones",
@@ -546,7 +551,10 @@ export default {
     "task_list": "Lista de Tareas",
     "single_call": "Llamada Única",
     "gash_daily_report": "Informe de conciliación diaria",
-    "ai_agent": "Agente de IA"
+    "ai_agent": "Agente de IA",
+    "ads_marketing_service": "servicio de marketing ADS",
+    "social_marketing": "marketing social",
+    "ai_settings": "Configuración de IA"
   },
   "btn": {
     "query": "parámetros",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "Eliminación por lotes",
     "call": "Llamar",
     "play": "Reproducir",
-    "pop_up_switch": "Interruptor emergente"
+    "pop_up_switch": "Interruptor emergente",
+    "unpublish": "Cancelar publicación",
+    "publish": "Publicar",
+    "data_adjustment": "Ajuste de datos",
+    "check_the_details": "Ver detalles"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "Asistente de voz",
     "dial_out_time": "Tiempo de marcación",
     "intent": "Estado de intención",
-    "betting_method": "Método de apuesta"
+    "betting_method": "Método de apuesta",
+    "kol_message_center": "Centro de mensajes de KOL",
+    "publication_status": "Estado de publicación"
   },
   "message": {
     "success": "Éxito",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "ID de agente existente",
     "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío",
     "cancellation_successful": "Cancelación exitosa",
-    "cancellation_failed": "Error en la cancelación"
+    "cancellation_failed": "Error en la cancelación",
+    "published_successfully": "Publicado con éxito"
   },
   "member_level": {
     "modify_by_single": "Cambio único",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "Vista previa del editor de publicación",
     "generate_image_content": "Generar imagen y contenido",
     "confirm_publishing": "Confirmar publicación",
-    "minimum_first_deposit": "Depósito mínimo inicial"
+    "minimum_first_deposit": "Depósito mínimo inicial",
+    "this_area_will_display": "El sistema generará contenido. Puedes editarlo aquí."
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "Solo se puede seleccionar una opción: ya sea un tipo de producto o productos específicos.",
     "custom1": "Descripción de Promoción Personalizada",
     "custom2": "La función de promoción personalizada solo muestra texto relevante en la página de promociones del lado del miembro.\nLos miembros deben contactar activamente con el servicio de atención al cliente o consultar con el afiliado para solicitar o informarse sobre estas promociones.\nEl sistema no cuenta con funciones de liquidación ni distribución automática para este tipo de promociones."
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "Plan de marketing",
+    "marketing_budget": "Presupuesto de marketing",
+    "account_quantity": "Número de cuentas",
+    "video_quantity": "Número de videos",
+    "video_traffic": "Tráfico de video",
+    "service_content": "Contenido del servicio",
+    "matrix_exposure_note": "Exposición garantizada por matriz según la región como se muestra a continuación (se pueden insertar enlaces exclusivos en cada video). Si no se renueva, se pueden eliminar los videos de la marca.",
+    "exposure_region": "Región de exposición",
+    "select_exposure_region": "*Por favor, seleccione la región en la que desea exposición",
+    "asia_region": "Región de Asia",
+    "europe_region": "Región de Europa",
+    "video_data": "Datos de video",
+    "total_likes": "Me gusta totales",
+    "total_traffic": "Tráfico Total",
+    "serial_number": "Número de serie",
+    "video_title": "Título del video",
+    "like_count": "Me gusta",
+    "view_count": "Visualizaciones",
+    "upload_time": "Hora de subida",
+    "link": "Enlace",
+    "taiwan": "Taiwán",
+    "vietnam": "Vietnam",
+    "bangladesh": "Bangladés",
+    "indonesia": "Indonesia",
+    "philippines": "Filipinas",
+    "turkey": "Turquía",
+    "malaysia": "Malasia",
+    "cambodia": "Camboya",
+    "thailand": "Tailandia",
+    "korea": "Corea",
+    "singapore": "Singapur",
+    "germany": "Alemania",
+    "spain": "España",
+    "mexico": "México",
+    "uk": "Reino Unido",
+    "russia": "Rusia",
+    "canada": "Canadá",
+    "france": "Francia",
+    "usa": "Estados Unidos",
+    "iceland": "Islandia",
+    "italy": "Italia",
+    "brazil": "Brasil",
+    "more_than_items": "más de {limit} unidades",
+    "more_than_units": "más de {limit} equipos",
+    "more_than_100000": "más de {limit} mil"
   }
 };

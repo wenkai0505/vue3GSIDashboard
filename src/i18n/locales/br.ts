@@ -358,6 +358,11 @@ export default {
     "call_success": "Chamada bem-sucedida",
     "call_duration": "Duração da chamada",
     "call_failed": "Chamada falhada",
+    "external_information": "Informação externa",
+    "unpublished": "Não publicado",
+    "published": "Publicado",
+    "current_version": "Versão atual",
+    "calculating": "Calculando",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -435,7 +440,7 @@ export default {
     "bet_record_inquiry": "Pedido do Relatório de Apostas",
     "user_report": "Relatório do Usuário",
     "day_report": "Relatório do Dia",
-    "daily_comprehensive_report": "",
+    "daily_comprehensive_report": "Relatório Diário Consolidado",
     "document_download": "Baixar o Documento",
     "member_management": "Gerenciamento dos Membros",
     "member_list": "Lista de Membros",
@@ -452,9 +457,9 @@ export default {
     "commission_management": "Desconto",
     "commission_setup": "Configurações de Descontos",
     "commission_detail": "Detalhes do Desconto",
-    "referral_commission_management": "",
-    "referral_commission_setup": "",
-    "referral_commission_detail": "",
+    "referral_commission_management": "Rebate do Superior",
+    "referral_commission_setup": "Configurações de Rebate do Superior",
+    "referral_commission_detail": "Detalhes do Rebate do Superior",
     "promotion": "Promoções",
     "promotion_setting": "Configuração das Promoções",
     "promotion_review": "Pre-visualização das Promoções",
@@ -546,7 +551,10 @@ export default {
     "task_list": "Lista de Tarefas",
     "single_call": "Chamada Única",
     "gash_daily_report": "Relatório de Conciliação Diária",
-    "ai_agent": "Agente de IA"
+    "ai_agent": "Agente de IA",
+    "ads_marketing_service": "serviço de marketing ADS",
+    "social_marketing": "marketing social",
+    "ai_settings": "Configurações de IA"
   },
   "btn": {
     "query": "parâmetros",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "Exclusão em lote",
     "call": "Chamar",
     "play": "Tocar",
-    "pop_up_switch": "Interruptor pop-up"
+    "pop_up_switch": "Interruptor pop-up",
+    "unpublish": "Cancelar publicação",
+    "publish": "Publicar",
+    "data_adjustment": "Ajuste de dados",
+    "check_the_details": "Ver detalhes"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "Assistente de voz",
     "dial_out_time": "Tempo de discagem",
     "intent": "Estado de intenção",
-    "betting_method": "Método de aposta"
+    "betting_method": "Método de aposta",
+    "kol_message_center": "Central de mensagens KOL",
+    "publication_status": "Status de publicação"
   },
   "message": {
     "success": "Sucesso",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "O ID do agente existe",
     "level_id_cannot_be_empty": "O ID de nível não pode estar vazio",
     "cancellation_successful": "Cancelamento realizado com sucesso",
-    "cancellation_failed": "Falha no cancelamento"
+    "cancellation_failed": "Falha no cancelamento",
+    "published_successfully": "Publicado com sucesso"
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "Visualização da área de edição do post",
     "generate_image_content": "Gerar imagem e conteúdo",
     "confirm_publishing": "Confirmar publicação",
-    "minimum_first_deposit": "Depósito mínimo inicial"
+    "minimum_first_deposit": "Depósito mínimo inicial",
+    "this_area_will_display": "O sistema irá gerar o conteúdo. Você pode editá-lo aqui."
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "Apenas uma opção pode ser selecionada: tipo de produto ou produtos específicos.",
     "custom1": "Descrição da Promoção Personalizada",
     "custom2": "A funcionalidade de promoção personalizada apenas exibe o texto relevante na página de promoções do lado do membro.\nOs membros devem entrar em contato com o atendimento ao cliente ou consultar o afiliado para solicitar ou se informar sobre essas promoções.\nO sistema não possui funcionalidade de liquidação ou distribuição automática para este tipo de promoção."
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "Plano de Marketing",
+    "marketing_budget": "Orçamento de Marketing",
+    "account_quantity": "Número de Contas",
+    "video_quantity": "Número de Vídeos",
+    "video_traffic": "Tráfego de Vídeo",
+    "service_content": "Conteúdo do Serviço",
+    "matrix_exposure_note": "Exposição garantida por matriz por região conforme mostrado abaixo (pode-se inserir links exclusivos em cada vídeo). Sem renovação, os vídeos da marca podem ser removidos.",
+    "exposure_region": "Região de Exposição",
+    "select_exposure_region": "*Por favor selecione a região onde deseja exposição",
+    "asia_region": "Região da Ásia",
+    "europe_region": "Região da Europa",
+    "video_data": "Dados do Vídeo",
+    "total_likes": "Curtidas Totais",
+    "total_traffic": "Tráfego Total",
+    "serial_number": "Número de Série",
+    "video_title": "Título do Vídeo",
+    "like_count": "Curtidas",
+    "view_count": "Visualizações",
+    "upload_time": "Horário de Upload",
+    "link": "Link",
+    "taiwan": "Taiwan",
+    "vietnam": "Vietnã",
+    "bangladesh": "Bangladés",
+    "indonesia": "Indonésia",
+    "philippines": "Filipinas",
+    "turkey": "Turquia",
+    "malaysia": "Malásia",
+    "cambodia": "Camboja",
+    "thailand": "Tailândia",
+    "korea": "Coreia",
+    "singapore": "Singapura",
+    "germany": "Alemanha",
+    "spain": "Espanha",
+    "mexico": "México",
+    "uk": "Reino Unido",
+    "russia": "Rússia",
+    "canada": "Canadá",
+    "france": "França",
+    "usa": "Estados Unidos",
+    "iceland": "Islândia",
+    "italy": "Itália",
+    "brazil": "Brasil",
+    "more_than_items": "mais de {limit} itens",
+    "more_than_units": "mais de {limit} unidades",
+    "more_than_100000": "mais de {limit} mil"
   }
 };

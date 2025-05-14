@@ -358,6 +358,11 @@ export default {
     "call_success": "撥打成功",
     "call_duration": "通話時長",
     "call_failed": "撥打失敗",
+    "external_information": "外部資訊",
+    "unpublished": "未發佈",
+    "published": "已發佈",
+    "current_version": "當前版本",
+    "calculating": "計算中",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -546,7 +551,10 @@ export default {
     "task_list": "呼叫任務",
     "single_call": "單筆呼叫",
     "gash_daily_report": "每日對帳報表",
-    "ai_agent": "AI 代理"
+    "ai_agent": "AI 代理",
+    "ads_marketing_service": "ADS行銷服務",
+    "social_marketing": "社群行銷",
+    "ai_settings": "AI 設定"
   },
   "btn": {
     "query": "篩選",
@@ -625,7 +633,11 @@ export default {
     "batch_delete": "批次刪除",
     "call": "撥打電話",
     "play": "播放",
-    "pop_up_switch": "彈窗開關"
+    "pop_up_switch": "彈窗開關",
+    "unpublish": "取消發佈",
+    "publish": "發佈",
+    "data_adjustment": "數據調整",
+    "check_the_details": "查看詳情"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1232,7 +1244,9 @@ export default {
     "voice_bot_name": "語音助理",
     "dial_out_time": "撥出時間",
     "intent": "意向標籤",
-    "betting_method": "投注方式"
+    "betting_method": "投注方式",
+    "kol_message_center": "KOL訊息中心",
+    "publication_status": "發佈狀態"
   },
   "message": {
     "success": "成功",
@@ -1250,7 +1264,8 @@ export default {
     "agent_id_exists": "代理ID已存在",
     "level_id_cannot_be_empty": "等級 ID 不能為空",
     "cancellation_successful": "取消成功",
-    "cancellation_failed": "取消失敗"
+    "cancellation_failed": "取消失敗",
+    "published_successfully": "發佈成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -1697,7 +1712,8 @@ export default {
     "preview_post_caption": "預覽貼文文案編輯區",
     "generate_image_content": "生成圖片與內容",
     "confirm_publishing": "確認發佈",
-    "minimum_first_deposit": "最低首存"
+    "minimum_first_deposit": "最低首存",
+    "this_area_will_display": "系統會產生內容，您可於此編輯調整"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2159,5 +2175,52 @@ export default {
     "bet24": "產品類型與指定產品只能選擇其中一種",
     "custom1": "自訂優惠說明",
     "custom2": "自訂優惠的功能僅在會員端的優惠頁面顯示相關文案。會員必須主動聯繫客服或詢問代理以申請或詢問這些優惠，並且系統不具備自動結算或派發的功能。"
+  },
+  "ads_marketing_service": {
+    "marketing_plan": "行銷方案",
+    "marketing_budget": "行銷預算",
+    "account_quantity": "帳號數量",
+    "video_quantity": "影片數量",
+    "video_traffic": "影片流量",
+    "service_content": "服務內容",
+    "matrix_exposure_note": "矩陣保證曝光依地區如下所示，（可配合每部視頻置入專屬連結），無續約將可能刪除品牌方視頻",
+    "exposure_region": "曝光地區",
+    "select_exposure_region": "*請選擇您要曝光的地區",
+    "asia_region": "亞洲區",
+    "europe_region": "歐洲區",
+    "video_data": "影片數據",
+    "total_likes": "總按讚數",
+    "total_traffic": "總流量",
+    "serial_number": "序號",
+    "video_title": "影片標題",
+    "like_count": "按讚數",
+    "view_count": "觀看數",
+    "upload_time": "上傳時間",
+    "link": "連結",
+    "taiwan": "台灣",
+    "vietnam": "越南",
+    "bangladesh": "孟加拉",
+    "indonesia": "印尼",
+    "philippines": "菲律賓",
+    "turkey": "土耳其",
+    "malaysia": "馬來西亞",
+    "cambodia": "柬埔寨",
+    "thailand": "泰國",
+    "korea": "韓國",
+    "singapore": "新加坡",
+    "germany": "德國",
+    "spain": "西班牙",
+    "mexico": "墨西哥",
+    "uk": "英國",
+    "russia": "俄羅斯",
+    "canada": "加拿大",
+    "france": "法國",
+    "usa": "美國",
+    "iceland": "冰島",
+    "italy": "義大利",
+    "brazil": "巴西",
+    "more_than_items": "{limit}個以上",
+    "more_than_units": "{limit}部以上",
+    "more_than_100000": "{limit}萬以上"
   }
 };
