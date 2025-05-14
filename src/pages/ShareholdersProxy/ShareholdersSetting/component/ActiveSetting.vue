@@ -3,19 +3,19 @@
     <div class="row q-col-gutter-md">
       <div class="col-6 q-mb-md">
         <div class="q-mt-md q-mb-md d-flex">
-          <div style="padding-top: 0.625rem">{{ $t("edit_form.rebate_settings") }}</div>
+          <div style="padding-top: 0.625rem">{{ $t("edit_form.active_commission_setting") }}</div>
         </div>
         <q-markup-table square separator="none" v-for="(lvData, lvKey) in form.levelData" :key="lvKey" class="q-mt-md">
           <thead class="bg-success">
             <tr>
               <th>
-                {{ $t("edit_form.level") }}
+                {{ $t("edit_form.active_level") }}
               </th>
               <th>
-                {{ $t("edit_form.active_member_count") }}
+                {{ $t("edit_form.total_active_members") }}
               </th>
               <th>
-                {{ $t("edit_form.commission_rate") }}
+                {{ $t("edit_form.maximum_commission_rate") }}
               </th>
             </tr>
           </thead>

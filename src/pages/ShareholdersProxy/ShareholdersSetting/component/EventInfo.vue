@@ -35,54 +35,7 @@
             ]"
           />
         </div>
-      </div>
-    </q-card-section>
-    <!-- 活動資訊 -->
-    <q-card-section class="q-pt-s">
-      <div class="row q-col-gutter-md q-mt-md">
-        <!-- 結算週期 -->
-        <div class="col-4">
-          <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
-          <div class="q-pt-sm">
-            <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_cycle" :val="1" :label="$t('settlement_cycle.daily')" />
-              <div class="q-ml-md">
-                <q-icon name="schedule" class="q-mr-xs" />
-                00:00
-                <span class="q-mx-sm">-</span>
-                <q-icon name="schedule" class="q-mr-xs" />
-                23:59
-              </div>
-            </div>
-            <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_cycle" :val="2" :label="$t('settlement_cycle.weekly')" />
-              <div class="q-ml-md row items-center">
-                <span class="">{{ $t("common.every_week") }}</span>
-                <q-select
-                  v-model="form.settlement_day"
-                  :options="weekDropdownList"
-                  class="edit-input q-ml-md"
-                  borderless
-                  dense
-                  emit-value
-                  map-options
-                  standout="bg-white text-black"
-                  rounded
-                />
-              </div>
-            </div>
-            <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_cycle" :val="3" :label="$t('settlement_cycle.monthly')" />
-            </div>
-          </div>
-        </div>
-        <!-- 派發方式 -->
-        <div class="col-3">
-          <div>{{ $t("query_params.distribution_type") }}</div>
-          <div class="q-pt-sm">
-            <q-option-group v-model="form.payout_method" :options="autoPayoutOptions" color="primary" inline />
-          </div>
-        </div>
+
         <!-- 流水倍數 -->
         <div class="col-3">
           <div>{{ $t("table_header.turnover") }}</div>
@@ -101,6 +54,7 @@
         </div>
       </div>
     </q-card-section>
+
     <q-card-section class="q-pb-xs">
       <div class="row q-col-gutter-md">
         <div class="col-11">

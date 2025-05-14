@@ -16,30 +16,25 @@
               <q-td key="period" :props="props">
                 {{ props.row.period }}
               </q-td>
-              <q-td key="settlement_time" :props="props">
+              <!-- <q-td key="settlement_time" :props="props">
                 {{ parseDate(props.row.settlement_time) }}
-              </q-td>
+              </q-td>-->
               <q-td key="currency_id" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
               </q-td>
-              <!-- 派發人數 -->
-              <q-td key="payout_count" :props="props">
-                {{ moneyFormat(props.row.payout_count) }}
+              <q-td key="status" :props="props">
+                <span v-if="props.row.status === 0">{{ $t("common.unpublished") }}</span>
+                <span v-else>{{ $t("common.published") }}</span>
               </q-td>
-
-              <!-- 阻擋派發人數 -->
-              <q-td key="blocked_count" :props="props">
-                {{ moneyFormat(props.row.blocked_count) }}
-              </q-td>
-
-              <!-- 派發方式 -->
-              <q-td key="payout_method" :props="props">
-                {{ $t(SEND_TYPE.I18nKeys[props.row.payout_method as SEND_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-
               <!-- 明細 -->
               <q-td key="actions" :props="props">
-                <q-btn color="primary" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
+                <q-btn color="light-blue" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
+                <q-btn color="green" v-if="props.row.status === 0" class="q-mr-xs" @click="onPost(props.row)">{{
+                  $t("btn.publish")
+                }}</q-btn>
+                <q-btn color="red" v-else class="q-mr-xs" @click="onCancelPost(props.row)">{{
+                  $t("btn.unpublish")
+                }}</q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -97,13 +92,7 @@
       sortable: false,
       align: "center"
     },
-    {
-      name: "settlement_time",
-      label: t("table_header.settlement_date"),
-      field: "settlement_time",
-      sortable: false,
-      align: "center"
-    },
+
     {
       name: "currency_id",
       label: t("table_header.currency"),
@@ -112,23 +101,9 @@
       align: "center"
     },
     {
-      name: "payout_count",
-      label: t("table_header.reward_count"),
-      field: "payout_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "blocked_count",
-      label: t("table_header.block_reward_count"),
-      field: "blocked_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "payout_method",
-      label: t("table_header.reward_type"),
-      field: "payout_method",
+      name: "status",
+      label: t("table_header.publication_status"),
+      field: "status",
       sortable: false,
       align: "center"
     },
@@ -162,6 +137,8 @@
       }
     })
   }
+  const onPost = (row: any) => {}
+  const onCancelPost = (row: any) => {}
 </script>
 
 <style lang="scss" scoped>

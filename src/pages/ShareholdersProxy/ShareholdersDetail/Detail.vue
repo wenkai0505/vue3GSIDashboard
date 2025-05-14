@@ -1,16 +1,23 @@
 <template>
   <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
+  <div class="row q-pl-md justify-start">
+    <p style="font-size: 20px">{{ $t("common.current_version") }} : 123456({{ $t("common.calculating") }})</p>
+  </div>
+
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start m-12-t">
-          <q-btn outline color="main-color" @click="onExport" class="q-mr-md" v-if="permission.export">
+          <q-btn outline color="main-color" @click="onExport" class="q-mr-sm" v-if="permission.export">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
-          <q-btn outline color="main-color" @click="onDistribution()" v-if="permission.edit">
-            {{ $t("btn.cancel_all2") }}
-          </q-btn>
+
+          <q-btn color="red" class="q-mr-sm" @click="onCancellAll()">{{ $t("btn.cancel_all2") }}</q-btn>
+
+          <q-btn color="green" class="q-mr-sm" @click="onBatchAll()">{{ $t("btn.distribute_all") }}</q-btn>
+
+          <q-btn color="brown" @click="onEdit()">{{ $t("btn.data_adjustment") }}</q-btn>
         </div>
         <q-table
           square
@@ -52,10 +59,6 @@
               <!-- 佣金金額 -->
               <q-td key="commission" :props="props">
                 {{ moneyFormat(props.row.commission) }}
-              </q-td>
-              <!-- 阻擋派發標籤 -->
-              <q-td key="blocked_label_ids" :props="props">
-                {{ props.row.blocked_label_ids.length }}
               </q-td>
 
               <!-- 狀態 -->
@@ -109,11 +112,34 @@
       </template>
     </query>
   </div>
-  <!-- 確認彈窗 -->
+  <!-- 確認全部派發彈窗 -->
   <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading">
     <template #mainContent>
-      <div v-if="disId === -1">{{ $t("common.sure_to_cancel") }}</div>
-      <div v-else>{{ $t("common.sure_to_force_send_reward") }}</div>
+      <div>{{ $t("common.sure_to_force_all_send_reward") }}</div>
+    </template>
+  </dialog-comp>
+
+  <!-- 全部取消彈窗 -->
+  <dialog-comp v-model="cancellBatchDialog" :configs="dialogConfigs.cancel" :loading="cancellBatchLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_cancel") }}</div>
+    </template>
+  </dialog-comp>
+
+  <!-- 數據彈窗 -->
+  <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail">
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div>
+            <p style="font-size: 20px">{{ $t("common.current_version") }} : 123456({{ $t("common.calculating") }})</p>
+          </div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+        <div class="col-12"></div>
+      </div>
     </template>
   </dialog-comp>
 </template>
@@ -139,7 +165,7 @@
 
   import type { ShareholdersCancell, ShareholdersDistribution, GetShareholdersDetails } from "@/api/request.type"
   import type { GetCommissionDetailList } from "@/api/response.type"
-  import { SHAREHOLDERS_REWARD_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
+  import { SHAREHOLDERS_REWARD_STATUS, SHAREHOLDER_POST_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -170,30 +196,30 @@
     await search(queryForm)
   }
   /*const dropdownData = reactive<{
-    tag: {
-      label: string
-      value: number
-    }[]
-  }>({
-    tag: []
-  })
-  //取得活動列表
-  const getTaglist = async (currency: number) => {
-    const { data } = await getTagList()
-
-    if (!data || !Object.keys(data).length) {
-      return
-    }
-    dropdownData.tag.length = 0
-    dropdownData.tag.push({ label: "", value: 0 })
-    data.list.forEach((item) => {
-      const newItem = {
-        label: item.name,
-        value: item.id
-      }
-      dropdownData.tag.push(newItem)
+      tag: {
+        label: string
+        value: number
+      }[]
+    }>({
+      tag: []
     })
-  }*/
+    //取得活動列表
+    const getTaglist = async (currency: number) => {
+      const { data } = await getTagList()
+
+      if (!data || !Object.keys(data).length) {
+        return
+      }
+      dropdownData.tag.length = 0
+      dropdownData.tag.push({ label: "", value: 0 })
+      data.list.forEach((item) => {
+        const newItem = {
+          label: item.name,
+          value: item.id
+        }
+        dropdownData.tag.push(newItem)
+      })
+    }*/
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const columns: CustomQTableProps["columns"] = [
       {
@@ -253,13 +279,6 @@
         align: "center"
       },
       {
-        name: "blocked_label_ids",
-        label: t("common.block_send_tag"),
-        field: "blocked_label_ids",
-        sortable: false,
-        align: "center"
-      },
-      {
         name: "status",
         label: t("table_header.status"),
         field: "status",
@@ -279,15 +298,16 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
-  function handleDistribution() {
-    if (disId.value === -1) {
-      handlebatch()
-    } else {
-      onMandatoryDistribution()
-    }
+  //全部派發
+  function handleBatchAll() {
+    handleCancellbatch()
   }
 
-  async function handlebatch() {
+  //全部取消
+  function handleCancellBatchAll() {
+    handleCancellbatch()
+  }
+  async function handleCancellbatch() {
     // const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
     const payload: ShareholdersCancell = {
       id: route.params.id as string
@@ -372,7 +392,7 @@
     }
   }
 
-  //強制
+  //強制派發
   async function onMandatoryDistribution() {
     const payload: ShareholdersDistribution = {
       event_id: disEventId.value,
@@ -446,6 +466,9 @@
     }
   }
 
+  //全部取消
+  async function onCancelAll() {}
+
   function onBackTo() {
     const { start, end } = route.query
     router.push({
@@ -463,7 +486,19 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handleDistribution
+      submitFunction: handleBatchAll
+    },
+    cancel: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleCancellBatchAll
+    },
+    detail: {
+      dialogLabelI18nKey: "",
+      type: DialogType.ADD,
+      useActions: false,
+      submitFunction: handleOpenDetail
     }
   })
 
@@ -471,8 +506,16 @@
     batch: {
       id?: number
     }
+    cancellbatch: {
+      id?: number
+    }
+    detail: {
+      id?: number
+    }
   }>({
-    batch: { id: 0 }
+    batch: { id: 0 },
+    cancellbatch: { id: 0 },
+    detail: { id: 0 }
   })
   const {
     dialog: batchDialog,
@@ -483,20 +526,39 @@
     closeDialog: closebatch
   } = useDialog()
 
+  const {
+    dialog: cancellBatchDialog,
+    openDialog: opencancellBatchDialog,
+    loading: cancellBatchLoading,
+    openLoading: opencancellBatchLoading,
+    closeLoading: closecancellBatchLoading,
+    closeDialog: closecancellBatch
+  } = useDialog()
+
+  const {
+    dialog: detailDialog,
+    openDialog: openDetailDialog,
+    loading: detailLoading,
+    openLoading: openDetailLoading,
+    closeLoading: closeDetailLoading,
+    closeDialog: closeDetailDialog
+  } = useDialog()
+
   const disId = ref(-1)
   const disEventId = ref(-1)
-  function onDistribution(row?: GetShareholdersDetails) {
-    /* if (row) {
-      //有阻擋標籤
-      disId.value = row.id!
-      disEventId.value = row.event_id!
-    } else {
-      //左上角全部派發
-      disId.value = -1
-    }*/
-    disId.value = -1
+
+  function onCancellAll() {
+    opencancellBatchDialog()
+  }
+  function onBatchAll() {
     openbatchDialog()
   }
+
+  function onEdit() {
+    openDetailDialog()
+  }
+
+  function handleOpenDetail() {}
 
   function onAction(row: any) {
     const { start, end } = route.query
