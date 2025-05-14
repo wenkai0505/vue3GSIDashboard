@@ -101,6 +101,8 @@ export function useImage() {
   }
   const dashboardImg = () => new URL(`../assets/images/common/dashboard.png`, import.meta.url).href
 
+  const adminLogo = () => new URL(`../assets/images/common/aurora_logo.png`, import.meta.url).href
+
   return {
     statisticsImg,
     logoImg,
@@ -130,6 +132,7 @@ export function useImage() {
     addGameCustomDefault,
     setGameDefaultImg,
     getGametImg,
-    dashboardImg
+    dashboardImg,
+    adminLogo
   }
 }

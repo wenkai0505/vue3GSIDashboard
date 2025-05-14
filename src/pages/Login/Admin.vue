@@ -63,16 +63,16 @@
               </div>
 
               <p class="text-center q-mb-none text-grey-6 copyright">
-                Copyright &copy;{{ nowYear }} GamingSoft. All rights reserved.
+                Copyright &copy;{{ nowYear }} Aurora. All rights reserved.
               </p>
               <p class="text-center q-mb-xl text-grey-6 copyright">
-                {{ $t("common.copy_right") }} &copy;{{ nowYear }} GamingSoft.
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} Aurora.
               </p>
             </div>
           </div>
           <div class="col-12 col-md-6">
             <div class="flex items-center justify-center q-pa-xl logoWrapper">
-              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" />
+              <q-img class="logo" :src="adminLogo()" />
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@
     // recaptcha: "a"
   })
 
-  const { loginLogoImg } = useImage()
+  const { adminLogo } = useImage()
 
   const loading = ref(false)
 

@@ -162,9 +162,12 @@
     <!-- menu -->
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-main-light-color" :width="270">
       <q-item class="divLogo">
-        <div class="logo-style logo-custom" v-if="isLoading">
+        <div class="logo-style logo-custom" v-if="isLoading && appModes !== ENV_MODE_ENUM.ADMIN">
           <img :src="logoImg()" v-if="webSiteLogo === ''" />
           <img :src="webSiteLogo" v-else />
+        </div>
+        <div class="logo-style logo-custom" v-else>
+          <img :src="adminLogo()" />
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
@@ -246,7 +249,7 @@
     },
 
     setup() {
-      const { logoImg } = useImage()
+      const { logoImg, adminLogo } = useImage()
       // 教學
       // const { name, doubleCount } = store
       // 不起作用，因為破壞了響應, 裡面是reactive結構
@@ -296,6 +299,7 @@
       })
       const webSiteLogo = ref("")
       const isLoading = ref(false)
+      const appModes = envData().VITE_APP_MODE
       onMounted(async () => {
         await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo(), getCurrencyList()])
           .then(([permissionListRes, agentSettingRes, siteLogoRes, currencyData]) => {
@@ -528,6 +532,7 @@
         return routePath === path
       }
       const changePasswordDialog = ref<InstanceType<typeof ChangePassword>>()
+
       return {
         logoImg,
         $q,
@@ -564,7 +569,9 @@
         webSiteLogo,
         selectedCurrency,
         updateCurrency,
-        dropdownData
+        dropdownData,
+        appModes,
+        adminLogo
       }
     }
   })
