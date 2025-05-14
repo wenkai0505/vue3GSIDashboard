@@ -45,9 +45,9 @@
           <tbody>
             <tr v-for="(item, keys) in posts" :key="keys">
               <td>{{ parseDate(item.date) }}</td>
-              <td>{{ item.like_count }}</td>
-              <td>{{ item.comment_count }}</td>
-              <td>{{ item.reach_count }}</td>
+              <td>{{ moneyFormat(item.like_count) }}</td>
+              <td>{{ moneyFormat(item.comment_count) }}</td>
+              <td>{{ moneyFormat(item.reach_count) }}</td>
               <td>
                 <q-btn flat fab-mini color="blue cursor-pointer" @click="onView(item.post_id)">
                   {{ $t("btn.view_post") }} </q-btn
@@ -81,8 +81,8 @@
           <tbody>
             <tr v-for="(item, keys) in chats" :key="keys">
               <td>{{ item.username }}</td>
-              <td>{{ item.kol_message_count }}</td>
-              <td>{{ item.user_message_count }}</td>
+              <td>{{ moneyFormat(item.kol_message_count) }}</td>
+              <td>{{ moneyFormat(item.user_message_count) }}</td>
               <td>US {{ moneyFormat(item.cost) }}</td>
               <td>
                 <q-btn flat fab-mini color="blue cursor-pointer" @click="onChat(item)">
