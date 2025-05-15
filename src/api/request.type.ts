@@ -540,6 +540,12 @@ export type AddAdminAccount = {
   verify_binding: boolean
   role_id: number
 }
+
+export type AddAdminProxy = {
+  agent_code: string
+  name: string
+}
+
 export type GetAdminAccountPermission = {
   name?: string
 }

@@ -1642,7 +1642,7 @@ export const routes: RouteRecordRaw[] = [
               link: "/GeneralAgencyManagement"
             }
           ],
-          icon: "general agent",
+          icon: "member manage",
           menuShow: ["admin"],
           permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT]
         },
@@ -1754,7 +1754,7 @@ export const routes: RouteRecordRaw[] = [
               link: "/AgencyOperationsManagement"
             }
           ],
-          icon: "proxy manage",
+          icon: "agent_member_manage",
           menuShow: ["admin"],
           permission: [PERMISSION.Enums.S_M_AGENT_MANAGEMENT]
         },
@@ -2305,6 +2305,61 @@ export const routes: RouteRecordRaw[] = [
               }
             ]
           }*/
+        ]
+      },
+      {
+        path: "/AdminProxySettings",
+        redirect: "/AdminProxySettings/List/",
+        component: () => import("pages/AdminProxySettings/Index.vue"),
+        meta: {
+          breadcrumb: [
+            {
+              name: "代理設定",
+              i18nKey: "menu.proxy_settings",
+              link: "/AdminProxySettings"
+            }
+          ],
+          icon: "member manage",
+          menuShow: ["admin"],
+          permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AdminProxySettings/List/",
+            component: () => import("pages/AdminProxySettings/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理設定", i18nKey: "menu.proxy_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_F_MASTER_MANAGEMENT]
+            },
+            children: [
+              {
+                path: "",
+                name: "AdminProxySettingsList",
+                component: () => import("pages/AdminProxySettings/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AdminProxySettingsEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AdminProxySettings/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Add",
+                name: "AdminProxySettingsAdd",
+                component: () => import("pages/AdminProxySettings/Add/Index.vue"),
+                meta: {
+                  backRouteName: "AdminProxySettingsList",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
         ]
       },
       // {
