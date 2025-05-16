@@ -554,7 +554,8 @@ export default {
     "ai_agent": "Agente de IA",
     "ads_marketing_service": "servicio de marketing ADS",
     "social_marketing": "marketing social",
-    "ai_settings": "Configuración de IA"
+    "ai_settings": "Configuración de IA",
+    "proxy_settings": "Configuración de proxy"
   },
   "btn": {
     "query": "parámetros",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "Cancelar publicación",
     "publish": "Publicar",
     "data_adjustment": "Ajuste de datos",
-    "check_the_details": "Ver detalles"
+    "check_the_details": "Ver detalles",
+    "add_call_tasks": "Agregar tareas de llamada"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "Estado de intención",
     "betting_method": "Método de apuesta",
     "kol_message_center": "Centro de mensajes de KOL",
-    "publication_status": "Estado de publicación"
+    "publication_status": "Estado de publicación",
+    "product _category": "Categoría de producto",
+    "win_or_lose": "Ganar o perder",
+    "task_name": "Llamar Nombre de Tarea",
+    "import_number": "Número de Importación Exitosa",
+    "answer_number": "Número de Respuestas"
   },
   "message": {
     "success": "Éxito",

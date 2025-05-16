@@ -554,7 +554,8 @@ export default {
     "ai_agent": "ตัวแทน AI",
     "ads_marketing_service": "บริการการตลาด ADS",
     "social_marketing": "การตลาดโซเชียล",
-    "ai_settings": "การตั้งค่า AI"
+    "ai_settings": "การตั้งค่า AI",
+    "proxy_settings": "การตั้งค่า Proxy"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "ยกเลิกการเผยแพร่",
     "publish": "เผยแพร่",
     "data_adjustment": "การปรับข้อมูล",
-    "check_the_details": "ตรวจสอบรายละเอียด"
+    "check_the_details": "ตรวจสอบรายละเอียด",
+    "add_call_tasks": "เพิ่มงานโทรศัพท์"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "สถานะเจตนา",
     "betting_method": "วิธีการเดิมพัน",
     "kol_message_center": "ศูนย์ข้อความของ KOL",
-    "publication_status": "สถานะการเผยแพร่"
+    "publication_status": "สถานะการเผยแพร่",
+    "product _category": "หมวดหมู่สินค้า",
+    "win_or_lose": "แพ้ชนะ",
+    "task_name": "ชื่อภารกิจเรียก",
+    "import_number": "จำนวนการนำเข้าที่สำเร็จ",
+    "answer_number": "จำนวนการเชื่อมต่อ"
   },
   "message": {
     "success": "ความสำเร็จ",

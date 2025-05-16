@@ -554,7 +554,8 @@ export default {
     "ai_agent": "Tác nhân AI",
     "ads_marketing_service": "dịch vụ tiếp thị ADS",
     "social_marketing": "marketing xã hội",
-    "ai_settings": "Cài đặt AI"
+    "ai_settings": "Cài đặt AI",
+    "proxy_settings": "Cài đặt proxy"
   },
   "btn": {
     "query": "thông số",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "Huỷ đăng",
     "publish": "Đăng",
     "data_adjustment": "Điều chỉnh dữ liệu",
-    "check_the_details": "Kiểm tra chi tiết"
+    "check_the_details": "Kiểm tra chi tiết",
+    "add_call_tasks": "Thêm nhiệm vụ gọi"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "Trạng thái ý định",
     "betting_method": "Phương thức cược",
     "kol_message_center": "Trung tâm tin nhắn KOL",
-    "publication_status": "Trạng thái đăng"
+    "publication_status": "Trạng thái đăng",
+    "product _category": "Danh mục sản phẩm",
+    "win_or_lose": "Thắng thua",
+    "task_name": "Tên nhiệm vụ gọi",
+    "import_number": "Số lượng nhập khẩu thành công",
+    "answer_number": "Số lượng kết nối"
   },
   "message": {
     "success": "Thành công",

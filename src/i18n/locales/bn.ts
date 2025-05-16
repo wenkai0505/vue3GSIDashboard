@@ -554,7 +554,8 @@ export default {
     "ai_agent": "AI এজেন্ট",
     "ads_marketing_service": "বিজ্ঞাপন মার্কেটিং সার্ভিস",
     "social_marketing": "সোশ্যাল মার্কেটিং",
-    "ai_settings": ""
+    "ai_settings": "",
+    "proxy_settings": "প্রক্সি সেটিংস"
   },
   "btn": {
     "query": "প্যারাম",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "প্রকাশ বাতিল করুন",
     "publish": "প্রকাশ করুন",
     "data_adjustment": "তথ্য সমন্বয়",
-    "check_the_details": ""
+    "check_the_details": "",
+    "add_call_tasks": ""
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "উদ্দেশ্য অবস্থা",
     "betting_method": "বাজির পদ্ধতি",
     "kol_message_center": "KOL বার্তা কেন্দ্র",
-    "publication_status": "প্রকাশের অবস্থা"
+    "publication_status": "প্রকাশের অবস্থা",
+    "product _category": "পণ্যের বিভাগ",
+    "win_or_lose": "জয় বা পরাজয়",
+    "task_name": "কাজের নাম কল",
+    "import_number": "সফল আমদানি সংখ্যা",
+    "answer_number": "উত্তর সংখ্যা"
   },
   "message": {
     "success": "সফল হয়েছে",

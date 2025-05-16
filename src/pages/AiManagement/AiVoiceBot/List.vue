@@ -1,11 +1,11 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="tableData.length" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onAdd">
-            {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+        <div class="row q-mb-md justify-end">
+          <q-btn outline color="main-color">
+            {{ $t("btn.add_call_tasks") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle" />
           </q-btn>
         </div>
 
@@ -20,45 +20,38 @@
         >
           <template #body="props">
             <q-tr>
-              <!--傭金名稱-->
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
+              <!--語音助理-->
+              <q-td key="task_name" :props="props">
+                {{ props.row.task_name }}
               </q-td>
-              <!--會員數量-->
-              <q-td key="zero_level_count" :props="props">
-                {{ props.row.zero_level_count }}
+              <!--語音助理-->
+              <q-td key="voice_type" :props="props">
+                {{ props.row.voice_type }}
               </q-td>
-
-              <!--結算週期-->
-              <q-td key="billing_type" :props="props">
-                <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
-                <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
+              <!--撥出時間-->
+              <q-td key="creation_time" :props="props">
+                {{ props.row.creation_time }}
               </q-td>
-              <!-- 啟/停用 -->
-              <q-td key="enabled" :props="props">
-                <q-toggle
-                  v-model="props.row.enabled"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  :disable="!permission.edit"
-                  keep-color
-                  @update:model-value="updateEnable(props.row)"
-                />
+              <!--電話-->
+              <q-td key="import_number" :props="props">
+                {{ props.row.import_number }}
               </q-td>
-
+              <!--意向標籤-->
+              <q-td key="answer_number" :props="props">
+                {{ props.row.answer_number }}
+              </q-td>
+              <!--狀態-->
+              <q-td key="status" :props="props">
+                <q-toggle v-model="props.row.status" />
+              </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" v-if="permission.edit" @click="onAction(props.row)">
-                  {{ $t("btn.edit") }}
-                </q-btn>
-                <q-btn flat fab-mini color="blue" v-if="props.row.zero_level_count > 0" @click="onDetail(props.row)">
+                <q-btn flat fab-mini color="blue">
                   {{ $t("btn.details") }}
                 </q-btn>
-
-                <!--<q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-                </q-btn>-->
+                <q-btn flat fab-mini color="red">
+                  {{ $t("btn.remove") }}
+                </q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -72,105 +65,67 @@
     </query>
   </div>
 
-  <!-- 刪除彈窗 -->
-  <!-- mainContent -->
-  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
-    <template #mainContent>
-      <div>{{ $t("common.sure_to_delete_commission") }}</div>
-    </template>
-  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
-  import { useRouter } from "vue-router"
-
-  import { useCommon } from "@/hook/useCommon"
-  import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
-  import { REWARD_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAgentMemberCommissionSettingList, updateAgentMemberCommissionSetting } from "@/api/agentMemberManagements"
-  import type { GetAgentMemberCommissionSetting } from "@/api/request.type"
-  import { useEnv } from "src/hook/useEnv"
-
-  import DialogComp from "@/components/dialogs/index.vue"
-  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
-  import { SETTLEMENT_CYCLE } from "@/utils/constants"
-
-  import { usePermission } from "@/hook/usePermission"
-
-  const { permission } = usePermission()
+  import { INTENT } from "@/utils/constants"
 
   const { t } = useI18n()
-  const agentCommissioStore = useAgentCommissionStore()
 
-  const $q = useQuasar()
-  const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useCommissionName: true,
-    useEnableStatus: true,
-    useMemberAccount: true,
-    customDateTimeLabelI18nKey: "query_params.date_time_range"
+    useIntent: true,
   })
-
-  let { search, tableData, totalSize } = useSearch(getAgentMemberCommissionSettingList)
-  const { genTimeFormat } = useCommon()
-
-  async function onSubmit(queryForm: GetAgentMemberCommissionSetting) {
-    console.log(queryForm)
-    if (!queryForm.memberAccount) {
-      await search(queryForm)
-    } else {
-      router.push({
-        name: "AgentMemberCommissionSettingDetail",
-        params: {
-          commission_id: queryForm.memberAccount
-        },
-        query: {
-          commission_name: ""
-        }
-      })
-    }
-  }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "name",
-      label: t("table_header.commission_name"),
-      field: "name",
+      name: "task_name",
+      label: t("table_header.task_name"),
+      field: "task_name",
       sortable: false,
       align: "center"
     },
     {
-      name: "zero_level_count",
-      label: t("table_header.number_level_0_agents"),
-      field: "zero_level_count",
-      sortable: false,
-      align: "center"
-    },
-
-    {
-      name: "billing_type",
-      label: t("table_header.settle_cycle"),
-      field: "billing_type",
+      name: "voice_type",
+      label: t("table_header.voice_bot_name"),
+      field: "voice_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "enabled",
-      label: t("table_header.enable_or_disable"),
-      field: "enabled",
+      name: "creation_time",
+      label: t("query_params.creation_time"),
+      field: "creation_time",
       sortable: false,
       align: "center"
     },
-
+    {
+      name: "import_number",
+      label: t("table_header.import_number"),
+      field: "import_number",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "answer_number",
+      label: t("table_header.answer_number"),
+      field: "answer_number",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
     {
       name: "actions",
       label: t("table_header.function"),
@@ -179,77 +134,160 @@
       align: "center"
     }
   ])
-  const {
-    dialog: deleteDialog,
-    openDialog: openDeleteDialog,
-    loading: deleteLoading,
-    openLoading: openDeleteLoading,
-    closeLoading: closeDeleteLoading
-  } = useDialog()
-  const dialogConfigs = reactive<{
-    [key: string]: IDialogConfig
-  }>({
-    delete: {
-      dialogLabelI18nKey: "common.delete",
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleDelete
+
+  const tableData = reactive([
+    {
+      task_name: "templatetest01",
+      voice_type: "female_English_01",
+      creation_time: "2023-01-01 12:00:00",
+      import_number: 8,
+      answer_number: 67,
+      status: true,
+      actions: ""
+    },
+    {
+      task_name: "templatetest02",
+      voice_type: "male_English_01",
+      creation_time: "2023-01-02 12:00:00",
+      import_number: 76,
+      answer_number: 375,
+      status: false,
+      actions: ""
+    },
+    {
+      task_name: "templatetest03",
+      voice_type: "male_English_01",
+      creation_time: "2023-01-02 12:00:00",
+      import_number: 56,
+      answer_number: 489,
+      status: false,
+      actions: ""
+    },
+    {
+      task_name: "templatetest04",
+      voice_type: "male_English_01",
+      creation_time: "2023-01-02 12:00:00",
+      import_number: 31,
+      answer_number: 204,
+      status: true,
+      actions: ""
+    },
+    {
+      task_name: "templatetest05",
+      voice_type: "male_English_01",
+      creation_time: "2023-01-02 12:00:00",
+      import_number: 45,
+      answer_number: 341,
+      status: true,
+      actions: ""
+    },
+    {
+      task_name: "templatetest06",
+      voice_type: "male_English_01",
+      creation_time: "2023-01-02 12:00:00",
+      import_number: 26,
+      answer_number: 108,
+      status: true,
+      actions: ""
     }
-  })
-  const dialogDataId = ref(0)
-  function onDelete(row: GetAgentMemberCommissionSetting) {
-    dialogDataId.value = row.id
-    openDeleteDialog(row)
-  }
-  async function handleDelete() {
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
-  }
-  function onAction(row: GetAgentMemberCommissionSetting) {
-    router.push({
-      name: "AgentMemberCommissionSettingEdit",
-      params: {
-        id: row.id
-      }
-    })
+  ])
+
+
+  const onSubmit = () => {
+    console.log("onSubmit")
   }
 
-  async function onAdd() {
-    await agentCommissioStore.initCommissionItem()
-    router.push({
-      name: "AgentMemberCommissionSettingAdd"
-    })
-  }
 
-  function onDetail(row: { id: number; name: string }) {
-    router.push({
-      name: "AgentMemberCommissionSettingDetail",
-      params: {
-        commission_id: row.id
-      },
-      query: {
-        commission_name: row.name
-      }
-    })
-  }
-
-  const updateEnable = async (row: { id: number; enabled: boolean }) => {
-    let sendData = {
-      id: row.id,
-      enabled: row.enabled
-    }
-    const res = await updateAgentMemberCommissionSetting(sendData)
-    if (res.code === 0) {
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
 </script>
+<style lang="scss" scoped>
+  .required {
+    :deep(.q-field__label) {
+      &:after {
+        content: " *";
+        color: red;
+      }
+    }
+  }
+
+  .line {
+    height: 1px;
+    background-color: #595959;
+  }
+
+  .separatorText {
+    text-align: center;
+    color: #595959;
+  }
+
+  .phone_btn {
+    font-size: 30px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.4);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 80px;
+    margin-bottom: 10px;
+    user-select: none;
+    cursor: pointer;
+  }
+
+  #progressBar {
+    width: 60%;
+    height: 10px;
+    background: #aaaaaa;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  #progress {
+    height: 100%;
+    background: #6332c4;
+    width: 0;
+    border-radius: 5px;
+  }
+  #controls {
+    display: flex;
+    align-items: center;
+  }
+  #time {
+    margin: 0 10px;
+  }
+
+  .message_wrapper {
+    height: 600px;
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      width: 7px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #6332c4;
+      border-radius: 10px;
+    }
+    &::-webkit-scrollbar-track {
+      background-color: #aaaaaa;
+      border-radius: 10px;
+    }
+  }
+
+  .message {
+    font-size: 14px;
+    color: #333333;
+    background: #f0faff;
+    width: 400px;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .avatar_lg {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+  }
+</style>

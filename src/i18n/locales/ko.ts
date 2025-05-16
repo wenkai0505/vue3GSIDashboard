@@ -554,7 +554,8 @@ export default {
     "ai_agent": "",
     "ads_marketing_service": "서비스 마케팅 ADS",
     "social_marketing": "소셜 마케팅",
-    "ai_settings": "AI 설정"
+    "ai_settings": "AI 설정",
+    "proxy_settings": ""
   },
   "btn": {
     "query": "",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "",
     "publish": "",
     "data_adjustment": "",
-    "check_the_details": "세부 사항 확인"
+    "check_the_details": "세부 사항 확인",
+    "add_call_tasks": "통화 작업 추가"
   },
   "game": {
     "bingoKitty": "",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "의도 상태",
     "betting_method": "",
     "kol_message_center": "",
-    "publication_status": ""
+    "publication_status": "",
+    "product _category": "",
+    "win_or_lose": "",
+    "task_name": "",
+    "import_number": "",
+    "answer_number": ""
   },
   "message": {
     "success": "",

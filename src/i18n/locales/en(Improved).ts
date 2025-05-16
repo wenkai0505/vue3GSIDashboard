@@ -554,7 +554,8 @@ export default {
     "ai_agent": "",
     "ads_marketing_service": "",
     "social_marketing": "",
-    "ai_settings": ""
+    "ai_settings": "",
+    "proxy_settings": ""
   },
   "btn": {
     "query": "",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "",
     "publish": "",
     "data_adjustment": "",
-    "check_the_details": ""
+    "check_the_details": "",
+    "add_call_tasks": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "",
     "betting_method": "",
     "kol_message_center": "",
-    "publication_status": ""
+    "publication_status": "",
+    "product _category": "",
+    "win_or_lose": "",
+    "task_name": "",
+    "import_number": "",
+    "answer_number": ""
   },
   "message": {
     "success": "",

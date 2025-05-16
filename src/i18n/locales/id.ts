@@ -554,7 +554,8 @@ export default {
     "ai_agent": "Agen AI",
     "ads_marketing_service": "layanan pemasaran ADS",
     "social_marketing": "pemasaran sosial",
-    "ai_settings": "Pengaturan AI"
+    "ai_settings": "Pengaturan AI",
+    "proxy_settings": "Pengaturan Proxy"
   },
   "btn": {
     "query": "parameter",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "Batalkan publikasi",
     "publish": "Publikasikan",
     "data_adjustment": "Penyesuaian data",
-    "check_the_details": "Periksa detail"
+    "check_the_details": "Periksa detail",
+    "add_call_tasks": "Tambah tugas panggilan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "Status niat",
     "betting_method": "Metode Taruhan",
     "kol_message_center": "Pusat Pesan KOL",
-    "publication_status": "Status Publikasi"
+    "publication_status": "Status Publikasi",
+    "product _category": "Kategori Produk",
+    "win_or_lose": "Menang atau Kalah",
+    "task_name": "Nama Tugas Panggilan",
+    "import_number": "Jumlah Impor Berhasil",
+    "answer_number": "Jumlah Jawaban"
   },
   "message": {
     "success": "Sukses",

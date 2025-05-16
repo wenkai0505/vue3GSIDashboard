@@ -140,12 +140,12 @@
               {{ $t("btn.download") }}
             </q-btn>
           </div>
-          <div class="bg-grey-3 q-px-lg q-py-md full-width rounded-borders message_wrapper">
+          <div class="bg-grey-1 q-px-lg q-py-md full-width rounded-borders message_wrapper">
             <div class="row q-mb-sm" :class="{ 'justify-end': message.role === 'assistant', 'justify-start': message.role === 'user' }" v-for="(message, index) in messageList" :key="index">
               <div v-if="message.role === 'user'" class="bg-primary row items-center q-mr-sm justify-center avatar">
                 <q-icon color="white" size="md" name="person" />
               </div>
-              <span class="message">{{ message.content }}</span>
+              <span class="message" :class="{ 'bg-light-blue-1': message.role === 'assistant' }">{{ message.content }}</span>
             </div>
           </div>
         </div>
@@ -533,7 +533,7 @@
   .message {
     font-size: 14px;
     color: #333333;
-    background: #f0faff;
+    background: #EBEBEB;
     width: 400px;
     padding: 20px;
     border-radius: 10px;

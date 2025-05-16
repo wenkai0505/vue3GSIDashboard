@@ -13,7 +13,8 @@ export default {
     "ai_settings": "AI mga setting"
   },
   "btn": {
-    "check_the_details": "Suriin ang mga detalye"
+    "check_the_details": "Suriin ang mga detalye",
+    "add_call_tasks": "Magdagdag ng mga tawag na gawain"
   },
   "game": {},
   "step_label": {},

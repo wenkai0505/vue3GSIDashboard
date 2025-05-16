@@ -554,7 +554,8 @@ export default {
     "ai_agent": "AI 代理",
     "ads_marketing_service": "ADS营销服务",
     "social_marketing": "社群营销",
-    "ai_settings": "AI 設定"
+    "ai_settings": "AI 設定",
+    "proxy_settings": "代理设置"
   },
   "btn": {
     "query": "筛选",
@@ -637,7 +638,8 @@ export default {
     "unpublish": "取消发布",
     "publish": "发布",
     "data_adjustment": "数据调整",
-    "check_the_details": "查看詳情"
+    "check_the_details": "查看詳情",
+    "add_call_tasks": "新增呼叫任務"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1246,7 +1248,12 @@ export default {
     "intent": "意向標籤",
     "betting_method": "投注方式",
     "kol_message_center": "KOL消息中心",
-    "publication_status": "发布状态"
+    "publication_status": "发布状态",
+    "product _category": "产品分类",
+    "win_or_lose": "输赢",
+    "task_name": "呼叫任務名稱",
+    "import_number": "成功导入数",
+    "answer_number": "接通数"
   },
   "message": {
     "success": "成功",

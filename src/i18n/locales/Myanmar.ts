@@ -14,7 +14,8 @@ export default {
   },
   "btn": {
     "pop_up_switch": "Pop-up na switch",
-    "check_the_details": ""
+    "check_the_details": "",
+    "add_call_tasks": ""
   },
   "game": {},
   "step_label": {},
