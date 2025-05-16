@@ -62,6 +62,10 @@ export const deleteKolPost = (id: number) => {
   )
 }
 
+export const updateKolNewStatu = async (id: string) => {
+  return put(`ai/kol/chat-status/${id}`, {}, { name: "updateKolNewStatu", usePlatform: true })
+}
+
 export const getKolPost = (id: number) => {
   return get<Response.AiKolAnalysisInfo & { post_url: string }>(
     `ai/kol/post/${id}`,

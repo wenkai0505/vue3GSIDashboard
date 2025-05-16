@@ -87,6 +87,7 @@
               <td>
                 <q-btn flat fab-mini color="blue cursor-pointer" @click="onChat(item)">
                   {{ $t("btn.message_details") }}
+                  <span v-if="item.status === 'unread'" style="color: red" class="q-ml-sm">(NEW)</span>
                 </q-btn>
               </td>
             </tr>
@@ -156,7 +157,7 @@
           >
             <div class="q-pa-sm">
               <div class="text-body2 q-mb-xs">
-                {{ $t("table_header.total_messages") }}：{{ dialogData.view.kol_total_count }}
+                {{ $t("table_header.total_messages") }}：{{ dialogData.view.total_message_count }}
               </div>
               <div class="text-body2 q-mb-xs">
                 {{ $t("table_header.ai_replies") }}：{{ dialogData.view.kol_message_count }}
@@ -191,7 +192,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useCommon } from "@/hook/useCommon"
   import { useImage } from "@/hook/useImage"
-  import { getKolDetail, deleteKolPost, getKolPost } from "@/api/ai"
+  import { getKolDetail, deleteKolPost, updateKolNewStatu } from "@/api/ai"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -238,7 +239,7 @@
     view: {
       chatData: any[]
       follower_account: string
-      kol_total_count: number
+      total_message_count: number | string
       kol_message_count: number | string
       user_message_count: number | string
       cost: number | string
@@ -248,7 +249,7 @@
     view: {
       chatData: [],
       follower_account: "",
-      kol_total_count: 0,
+      total_message_count: 0,
       kol_message_count: 0,
       user_message_count: 0,
       cost: 0
@@ -366,7 +367,7 @@
     dialogData.view.kol_message_count = moneyFormat(item.kol_message_count)
     dialogData.view.user_message_count = moneyFormat(item.user_message_count)
     dialogData.view.cost = moneyFormat(item.cost)
-    dialogData.view.kol_message_count = 0
+    dialogData.view.total_message_count = moneyFormat(item.total_message_count)
     openViewDialog()
 
     await nextTick()
@@ -375,6 +376,18 @@
         scrollAreaRef.value.setScrollPosition("vertical", 9999)
       }
     }, 300)
+
+    const res = await updateKolNewStatu(item.id)
+    if (res.code === 0) {
+      getDetail()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
 
     /*const res = await getKolMessage(item.chat_id)
       if (res.code === 0) {

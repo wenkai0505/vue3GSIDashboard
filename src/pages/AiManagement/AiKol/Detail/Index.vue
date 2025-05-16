@@ -221,6 +221,8 @@
         type: "bar",
         symbol: "circle",
         showSymbol: false,
+        barWidth: 12,
+        barGap: "100%",
         symbolSize: 8,
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
