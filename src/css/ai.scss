@@ -30,8 +30,12 @@
   max-height: none !important;
 }
 
+
+:deep(.q-message) {
+  margin-bottom: 16px;
+}
+
 :deep(.q-message-text) {
-  background-color: rgb(240, 250, 255) !important;
   color: black;
   font-size: 14px;
   align-items: center;

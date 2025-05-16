@@ -47,7 +47,7 @@
           <div class="q-mt-xs q-col-gutter-md items-center">
             <div class="text-caption">{{ $t("edit_form.background") }}</div>
             <div class="row">
-              <div class="col-2 q-mr-md">
+              <div class="col-2">
                 <PreviewImage
                   :parentImage="kolSendData.background_image_b64"
                   :defaultImage="aiKol()"
@@ -57,6 +57,13 @@
                   imageToBase64
                   :maxFileSize="512000"
                 />
+              </div>
+              <div class="col-1 q-mr-md">
+                <div class="column justify-end q-pl-md fit">
+                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('background_image_b64')">{{
+                    $t("common.delete")
+                  }}</q-btn>
+                </div>
               </div>
               <div class="col-6">
                 <q-input
@@ -72,7 +79,7 @@
           <div class="q-mt-xs q-col-gutter-md items-center">
             <div class="text-caption">{{ $t("edit_form.pose_action") }}</div>
             <div class="row">
-              <div class="col-2 q-mr-md">
+              <div class="col-2">
                 <PreviewImage
                   :parentImage="kolSendData.pose_image_b64"
                   :defaultImage="aiKol()"
@@ -82,6 +89,13 @@
                   imageToBase64
                   :maxFileSize="512000"
                 />
+              </div>
+              <div class="col-1 q-mr-md">
+                <div class="column justify-end q-pl-md fit">
+                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('pose_image_b64')">{{
+                    $t("common.delete")
+                  }}</q-btn>
+                </div>
               </div>
               <div class="col-6">
                 <q-input
@@ -97,7 +111,7 @@
           <div class="q-mt-xs q-col-gutter-md items-center">
             <div class="text-caption">{{ $t("edit_form.outfit") }}</div>
             <div class="row">
-              <div class="col-2 q-mr-md">
+              <div class="col-2">
                 <PreviewImage
                   :parentImage="kolSendData.outfit_image_b64"
                   :defaultImage="aiKol()"
@@ -107,6 +121,13 @@
                   imageToBase64
                   :maxFileSize="512000"
                 />
+              </div>
+              <div class="col-1 q-mr-md">
+                <div class="column justify-end q-pl-md fit">
+                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('outfit_image_b64')">{{
+                    $t("common.delete")
+                  }}</q-btn>
+                </div>
               </div>
               <div class="col-6">
                 <q-input
@@ -122,7 +143,7 @@
           <div class="q-mt-xs q-col-gutter-md items-center">
             <div class="text-caption">{{ $t("edit_form.facial_expression") }}</div>
             <div class="row">
-              <div class="col-2 q-mr-md">
+              <div class="col-2">
                 <PreviewImage
                   :parentImage="kolSendData.expression_image_b64"
                   :defaultImage="aiKol()"
@@ -132,6 +153,13 @@
                   imageToBase64
                   :maxFileSize="512000"
                 />
+              </div>
+              <div class="col-1 q-mr-md">
+                <div class="column justify-end q-pl-md fit">
+                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('expression_image_b64')">{{
+                    $t("common.delete")
+                  }}</q-btn>
+                </div>
               </div>
               <div class="col-6 q-mr-md">
                 <q-input
@@ -279,6 +307,11 @@
       })
   })
 
+  type Field = "background_image_b64" | "pose_image_b64" | "pose_prompt" | "outfit_image_b64"
+
+  const deleteImage = (field: Field) => {
+    kolSendData[field] = ""
+  }
   const selectedAccount = computed({
     get: () => (kolSendData.account ? [kolSendData.account] : []),
     set: (val: string[]) => {
@@ -358,6 +391,9 @@
         position: "top",
         timeout: 2000
       })
+      setTimeout(() => {
+        location.reload()
+      }, 2000)
     } else {
       $q.notify({
         type: "negative",

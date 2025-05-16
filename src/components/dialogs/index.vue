@@ -32,12 +32,11 @@
 
       <!-- 內文 -->
       <template v-if="props.configs.type !== DialogType.CONFIRM">
-        <q-card-section class="scroll dialogMainWrapper">
+        <q-card-section class="scroll dialogMainWrapper" :class="hideScrolly ? 'hide-scrollY' : ''">
           <q-form ref="dialogFormRef">
             <slot name="mainContent" />
           </q-form>
         </q-card-section>
-
         <q-separator />
       </template>
 
@@ -85,6 +84,11 @@
       default: false
     },
     disable: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    hideScrolly: {
       type: Boolean,
       required: false,
       default: false

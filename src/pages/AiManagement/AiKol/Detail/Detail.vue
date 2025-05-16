@@ -102,22 +102,33 @@
       </div>
     </div>
   </div>
-  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading" max-width="62rem">
+  <dialog-comp
+    v-model="viewDialog"
+    :hide-scrolly="true"
+    :configs="dialogConfigs.view"
+    :loading="viewLoading"
+    max-width="62rem"
+  >
     <template #label>
       <div>{{ $t("btn.message_details") }}</div>
     </template>
     <template #mainContent>
-      <q-page class="row q-pa-md" style="min-height: 740px; max-height: 778px">
+      <q-page class="row q-pa-md" style="height: 655px; max-height: 778px; min-height: 655px">
         <div class="col-8 q-pr-md">
-          <q-scroll-area :thumb-style="thumbStyle" class="q-pa-sm bg-grey-2" style="height: 750px; border-radius: 8px">
-            <div class="q-mb-md">
+          <q-scroll-area
+            ref="scrollAreaRef"
+            :thumb-style="thumbStyle"
+            class="q-pa-sm bg-grey-2"
+            style="height: 100%; border-radius: 8px"
+          >
+            <div class="q-mb-md" ref="chatScrollInner">
               <q-chat-message
                 v-for="message in chatMessages"
                 :text="[message.content]"
                 :sent="message.sender_type === 'user'"
                 :received="message.sender_type === 'kol'"
                 :avatar="message.sender_type === 'kol' ? memberAvatar : undefined"
-                :class="'user-bubble'"
+                :bg-color="message.sender_type === 'kol' ? 'grey-4' : 'blue-1'"
               />
             </div>
           </q-scroll-area>
@@ -139,6 +150,23 @@
             </q-avatar>
             <div class="text-subtitle2">{{ dialogData.view.follower_account }}</div>
           </q-card>
+          <q-card
+            class="q-mt-md q-pa-sm"
+            style="border: 1px solid #b3e5fc; background-color: white; border-radius: 8px; box-shadow: none"
+          >
+            <div class="q-pa-sm">
+              <div class="text-body2 q-mb-xs">
+                {{ $t("table_header.total_messages") }}：{{ dialogData.view.kol_total_count }}
+              </div>
+              <div class="text-body2 q-mb-xs">
+                {{ $t("table_header.ai_replies") }}：{{ dialogData.view.kol_message_count }}
+              </div>
+              <div class="text-body2 q-mb-xs">
+                {{ $t("table_header.follower_messages") }}：{{ dialogData.view.user_message_count }}
+              </div>
+              <div class="text-body2">{{ $t("table_header.chat_bot_cost") }}：US {{ dialogData.view.cost }}</div>
+            </div>
+          </q-card>
         </div>
       </q-page>
     </template>
@@ -153,7 +181,7 @@
 
 <script lang="ts" setup>
   import type * as Response from "@/api/response.type"
-  import { onMounted, ref, reactive, computed, watchEffect } from "vue"
+  import { onMounted, ref, reactive, computed, nextTick, watch } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
@@ -210,10 +238,21 @@
     view: {
       chatData: any[]
       follower_account: string
+      kol_total_count: number
+      kol_message_count: number | string
+      user_message_count: number | string
+      cost: number | string
     }
   }>({
     remove: { id: 0 },
-    view: { chatData: [], follower_account: "" }
+    view: {
+      chatData: [],
+      follower_account: "",
+      kol_total_count: 0,
+      kol_message_count: 0,
+      user_message_count: 0,
+      cost: 0
+    }
   })
 
   const analysis_info = ref<Response.AiKolAnalysisInfo["analysis_info"]>({
@@ -265,19 +304,19 @@
   async function onView(url: string) {
     const popup = window.open(url, "_blank")
     /*const res = await getKolPost(id)
-    if (res.code === 0) {
-      popup.location.href = res.data.post_url
-    } else {
-      if (popup) {
-        popup.close()
-      }
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
-    }*/
+      if (res.code === 0) {
+        popup.location.href = res.data.post_url
+      } else {
+        if (popup) {
+          popup.close()
+        }
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 1000
+        })
+      }*/
   }
   const {
     dialog: removeDialog,
@@ -316,7 +355,7 @@
     }
   }
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
-
+  const scrollAreaRef = ref(null)
   async function onChat(item: any) {
     const kolRoles = new Set(["KOL"])
     chatMessages.value = item.chat.map((item: { role: string }) => ({
@@ -324,20 +363,32 @@
       sender_type: kolRoles.has(item.role) ? "kol" : "user"
     }))
     dialogData.view.follower_account = item.username
+    dialogData.view.kol_message_count = moneyFormat(item.kol_message_count)
+    dialogData.view.user_message_count = moneyFormat(item.user_message_count)
+    dialogData.view.cost = moneyFormat(item.cost)
+    dialogData.view.kol_message_count = 0
     openViewDialog()
-    /*const res = await getKolMessage(item.chat_id)
-    if (res.code === 0) {
-      chatMessages.value = res.data.messages
 
-      openViewDialog()
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
-    }*/
+    await nextTick()
+    setTimeout(() => {
+      if (scrollAreaRef.value) {
+        scrollAreaRef.value.setScrollPosition("vertical", 9999)
+      }
+    }, 300)
+
+    /*const res = await getKolMessage(item.chat_id)
+      if (res.code === 0) {
+        chatMessages.value = res.data.messages
+
+        openViewDialog()
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 1000
+        })
+      }*/
   }
 </script>
 
