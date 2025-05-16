@@ -49,7 +49,7 @@
               <td>{{ moneyFormat(item.comment_count) }}</td>
               <td>{{ moneyFormat(item.reach_count) }}</td>
               <td>
-                <q-btn flat fab-mini color="blue cursor-pointer" @click="onView(item.post_id)">
+                <q-btn flat fab-mini color="blue cursor-pointer" @click="onView(item.url)">
                   {{ $t("btn.view_post") }} </q-btn
                 ><!--<q-btn flat fab-mini color="red cursor-pointer" @click="onDelete(item.post_id)">
                   {{ $t("btn.delete_post") }}
@@ -262,9 +262,9 @@
     }
   }
 
-  async function onView(id: number) {
-    const popup = window.open("", "_blank")
-    const res = await getKolPost(id)
+  async function onView(url: string) {
+    const popup = window.open(url, "_blank")
+    /*const res = await getKolPost(id)
     if (res.code === 0) {
       popup.location.href = res.data.post_url
     } else {
@@ -277,7 +277,7 @@
         position: "top",
         timeout: 1000
       })
-    }
+    }*/
   }
   const {
     dialog: removeDialog,
