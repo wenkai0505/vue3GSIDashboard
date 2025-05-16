@@ -699,8 +699,8 @@
       }
     }
     .enable {
-      width: 8.5rem;
-      height: 3.0625rem;
+      width: fit-content;
+      height: fit-content;
       border: 1px solid #c2c2ca;
       border-radius: 6px;
       padding-right: 45px;
