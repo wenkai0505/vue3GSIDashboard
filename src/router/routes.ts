@@ -1031,6 +1031,24 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/AiManagement/SocialMarketing/",
+            component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
+            meta: {
+              breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_VOICE_BOT]
+            },
+            children: [
+              {
+                path: "SocialMarketingSetting",
+                name: "SocialMarketingSetting",
+                component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
+                meta: {}
+              }
+            ]
           }
         ]
       },
@@ -1677,36 +1695,6 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["admin"],
               permission: [PERMISSION.Enums.S_F_PRODUCT_MAINTENANCE_SETTINGS]
             }
-          }
-        ]
-      },
-      {
-        path: "/AdsManagement",
-        redirect: "/AdsManagement/SocialMarketing",
-        meta: {
-          breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
-          icon: "ads",
-          menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
-        },
-        children: [
-          {
-            path: "/AdsManagement/SocialMarketing",
-            component: () => import("pages/AdsManagement/SocialMarketing/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "社群行銷", i18nKey: "menu.social_marketing", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_AI_KOL]
-            },
-            children: [
-              {
-                path: "",
-                name: "SocialMarketingSetting",
-                component: () => import("pages/AdsManagement/SocialMarketing/Edit.vue"),
-                meta: {}
-              }
-            ]
           }
         ]
       },
