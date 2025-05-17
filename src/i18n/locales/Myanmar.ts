@@ -69,7 +69,17 @@ export default {
   "site_message_type": {},
   "announcement_object": {},
   "account_management": {},
-  "permission_menu": {},
+  "permission_menu": {
+    "account_management": "অ্যাকাউন্ট ব্যবস্থাপনা",
+    "backoffice_account": "ব্যাকঅফিস অ্যাকাউন্ট",
+    "permission_setting": "অনুমতির সেটিং",
+    "user_action_log": "ব্যবহারকারীর কার্যকলাপ লগ",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "member_list": "সদস্য তালিকা",
+    "member_level": "সদস্য স্তর",
+    "member_quota": "সদস্য কোটা",
+    "member_tags": "সদস্য ট্যাগ"
+  },
   "chart_header": {},
   "repeat_distribution_type": {},
   "level_up_type": {},

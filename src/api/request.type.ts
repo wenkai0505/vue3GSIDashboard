@@ -1769,3 +1769,8 @@ export type AiKolCreateImg = {
   full_image_path: string
   description: string
 }
+
+export type adMarketing = BaseRequest & {
+  marketing_budget: number
+  country: number
+}

@@ -1681,6 +1681,36 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/AdsManagement",
+        redirect: "/AdsManagement/SocialMarketing",
+        meta: {
+          breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
+          icon: "ads",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AdsManagement/SocialMarketing",
+            component: () => import("pages/AdsManagement/SocialMarketing/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "社群行銷", i18nKey: "menu.social_marketing", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_KOL]
+            },
+            children: [
+              {
+                path: "",
+                name: "SocialMarketingSetting",
+                component: () => import("pages/AdsManagement/SocialMarketing/Edit.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/GeneralAgencyManagement",
         redirect: "/GeneralAgencyManagement/List/",
         component: () => import("pages/GeneralAgencyManagement/Index.vue"),
