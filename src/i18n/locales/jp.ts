@@ -554,7 +554,8 @@ export default {
     "ai_agent": "AI エージェント",
     "ads_marketing_service": "ADSマーケティングサービス",
     "social_marketing": "ソーシャルマーケティング",
-    "ai_settings": "AI設定"
+    "ai_settings": "AI設定",
+    "proxy_settings": "プロキシ設定"
   },
   "btn": {
     "query": "フィルター",
@@ -636,7 +637,8 @@ export default {
     "pop_up_switch": "ポップアップスイッチ",
     "unpublish": "公開を取り消す",
     "publish": "公開する",
-    "data_adjustment": "データ調整"
+    "data_adjustment": "データ調整",
+    "check_the_details": "詳細を確認する"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1245,7 +1247,9 @@ export default {
     "intent": "意図の状態",
     "betting_method": "ベット方法",
     "kol_message_center": "KOLメッセージセンター",
-    "publication_status": "公開ステータス"
+    "publication_status": "公開ステータス",
+    "product _category": "製品カテゴリ",
+    "win_or_lose": "勝敗"
   },
   "message": {
     "success": "成功",

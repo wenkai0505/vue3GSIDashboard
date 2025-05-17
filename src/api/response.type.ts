@@ -2406,3 +2406,10 @@ export type AddShareholderProxyItem = {
   rate_decay: number
   active_levels: ShareholderProxyLevelItem[]
 }
+
+export type GetShareholderStatistics = {
+  game_type?: number
+  valid_bet?: number
+  prize_amount: number
+  profit: number
+}

@@ -127,7 +127,7 @@
   </dialog-comp>
 
   <!-- 數據彈窗 -->
-  <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail">
+  <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail" max-width="48rem">
     <template #mainContent>
       <div class="row q-col-gutter-md">
         <div class="col-12 q-mb-sm">
@@ -138,7 +138,62 @@
             <q-separator />
           </q-card-section>
         </div>
-        <div class="col-12"></div>
+        <div class="col-12">
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th>{{ $t("table_header.product _category") }}</th>
+                <th>{{ $t("table_header.validate_bet") }}</th>
+                <th>{{ $t("table_header.payout") }}</th>
+                <th>{{ $t("table_header.win_or_lose") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="item in statisticsDate" :key="item.game_type">
+                <td align="right">
+                  <span>{{ $t(item.type_name) }}</span>
+                </td>
+                <td>
+                  <q-number
+                    v-model.number="item.valid_bet"
+                    dense
+                    borderless
+                    square
+                    :options="generalOptions"
+                    @focus="clearIfZero(item, 'valid_bet')"
+                  />
+                </td>
+                <td>
+                  <q-number
+                    v-model.number="item.prize_amount"
+                    dense
+                    borderless
+                    square
+                    :options="generalOptions"
+                    @focus="clearIfZero(item, 'prize_amount')"
+                  />
+                </td>
+                <td align="right">
+                  <span>{{ item.profit }}</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span>{{ $t("common.total") }}</span>
+                </td>
+                <td>
+                  <span>{{ total_valid_bet }}</span>
+                </td>
+                <td>
+                  <span>{{ total_prize_amount }}</span>
+                </td>
+                <td>
+                  <span>{{ total_profit }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
+        </div>
       </div>
     </template>
   </dialog-comp>
@@ -164,19 +219,32 @@
   } from "@/api/shareholdersSetting"
 
   import type { ShareholdersCancell, ShareholdersDistribution, GetShareholdersDetails } from "@/api/request.type"
-  import type { GetCommissionDetailList } from "@/api/response.type"
-  import { SHAREHOLDERS_REWARD_STATUS, SHAREHOLDER_POST_STATUS, SEND_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
+  import type { GetShareholderStatistics } from "@/api/response.type"
+  import { SHAREHOLDERS_REWARD_STATUS, SHAREHOLDER_POST_STATUS, SEND_TYPE, GAME_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { useQueryStore } from "src/stores/queryStore"
 
   const { permission } = usePermission()
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const queryStore = useQueryStore()
+  const generalOptions = {
+    min: 0,
+    minimumFractionDigits: "2",
+    nullValue: ""
+  }
+  type Field = "valid_bet" | "prize_amount" | "profit"
+  const clearIfZero = (item: any, field: Field) => {
+    if (item[field] <= 0) {
+      item[field] = ""
+    }
+  }
   const { payout_method } = route.query
   const isBatch = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
@@ -195,6 +263,10 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
+  onMounted(async () => {
+    await queryStore.getGameTypeList()
+  })
+
   /*const dropdownData = reactive<{
       tag: {
         label: string
@@ -553,8 +625,39 @@
   function onBatchAll() {
     openbatchDialog()
   }
+  const statisticsDate = ref<GetShareholderStatistics[]>([])
+  const total_valid_bet = ref(0)
+  const total_prize_amount = ref(0)
+  const total_profit = ref(0)
 
   function onEdit() {
+    statisticsDate.value = [
+      {
+        game_type: 1,
+        valid_bet: 10,
+        prize_amount: 60,
+        profit: 70
+      },
+      {
+        game_type: 2,
+        valid_bet: 20,
+        prize_amount: 50,
+        profit: 80
+      }
+    ]
+
+    statisticsDate.value = statisticsDate.value.map((stat) => {
+      const matched = queryStore.gameTypeList.find((item) => item.value === stat.game_type)
+      return {
+        ...stat,
+        type_name: matched ? GAME_TYPE.I18nKeys[stat.game_type as keyof typeof GAME_TYPE.I18nKeys] : undefined
+      }
+    })
+    console.log(statisticsDate.value)
+    total_valid_bet.value = statisticsDate.value.reduce((sum, stat) => sum + Number(stat.valid_bet || 0), 0)
+    total_prize_amount.value = statisticsDate.value.reduce((sum, stat) => sum + Number(stat.prize_amount || 0), 0)
+    total_profit.value = statisticsDate.value.reduce((sum, stat) => sum + Number(stat.profit || 0), 0)
+
     openDetailDialog()
   }
 
@@ -594,14 +697,24 @@
   }
 </script>
 
-<style scoped>
-  ::v-deep([disabled]) * {
-    cursor: default !important;
-  }
-  ::v-deep(.custom-hide) {
-    display: none;
-  }
-  .m-12-t {
-    margin-top: -1rem;
+<style lang="scss" scoped>
+  @import "@/css/setting.scss";
+
+  .q-markup-table.q-table__container {
+    tbody {
+      tr {
+        td {
+          ::v-deep(.q-field) {
+            width: 60%;
+            border: 0.0625rem solid #999;
+            display: inline-table;
+          }
+          text-align: right;
+          span {
+            padding-right: 5px !important;
+          }
+        }
+      }
+    }
   }
 </style>

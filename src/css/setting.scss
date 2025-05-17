@@ -122,3 +122,15 @@
     }
   }
 }
+
+::v-deep([disabled]) * {
+  cursor: default !important;
+}
+
+::v-deep(.custom-hide) {
+  display: none;
+}
+
+.m-12-t {
+  margin-top: -1rem;
+}
