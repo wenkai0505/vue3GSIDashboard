@@ -1764,3 +1764,9 @@ export type GetCollaborationDomain = BaseRequest & {
   offset: number
   size: number
 }
+
+export type GetAuroraOverviewReportList = BaseRequest & {
+  auroraAdminAgentAccount: string
+  start: number
+  end: number
+}

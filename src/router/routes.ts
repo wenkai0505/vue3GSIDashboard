@@ -2269,6 +2269,24 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_OVERVIEW_REPORT]
             }
+          },
+          {
+            path: "/Report/AgentReport",
+            name: "AgentReport",
+            component: () => import("pages/Reports/AgentReport.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "代理報表",
+                  i18nKey: "menu.agent_report",
+                  link: "/Report/AgentReport"
+                }
+              ],
+              icon: "account_balance_wallet",
+              // TODO: menuShow、permission
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_A_MASTER_BET_REPORT_VIEW]
+            }
           }
           /*{
             path: "/Report/DayReport/list",

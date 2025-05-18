@@ -1,13 +1,21 @@
 export default {
   "common": {
+    "member": "Miyembro",
+    "call_failed": "Nabigo ang tawag",
+    "external_information": "Panlabas na impormasyon",
     "validate": {}
   },
   "pagination": {},
   "dialog": {
     "changePassword": {}
   },
-  "menu": {},
-  "btn": {},
+  "menu": {
+    "ai_settings": "AI mga setting"
+  },
+  "btn": {
+    "check_the_details": "Suriin ang mga detalye",
+    "add_call_tasks": "Magdagdag ng mga tawag na gawain"
+  },
   "game": {},
   "step_label": {},
   "step_tip": {},
@@ -36,7 +44,9 @@ export default {
   "distribution_type": {},
   "promo_time": {},
   "auto_payout_reason": {},
-  "edit_form": {},
+  "edit_form": {
+    "minimum_first_deposit": "Minimum na unang deposito"
+  },
   "block_dispatch_tag": {},
   "membership_level": {},
   "bank_card": {},
@@ -76,5 +86,6 @@ export default {
   "kyc_common": {},
   "website_settings_reg": {},
   "member_customize_column": {},
-  "promotion": {}
+  "promotion": {},
+  "ads_marketing_service": {}
 };

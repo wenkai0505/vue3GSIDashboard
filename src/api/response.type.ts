@@ -2382,3 +2382,26 @@ export type GiftQuota = {
     dateTime: string
   }
 }
+
+export type GetAuroraOverviewReportItem = {
+  date: string
+  agent_code: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: string
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: string
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: string
+  bettors_amount: number
+  bet_count: number
+  bet_amount: string
+  payout_amount: string
+  ggr: string
+  promo_spend: string
+}
+
+export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]

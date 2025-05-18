@@ -789,3 +789,38 @@ export const getDailyOverviewtReportExport = async (params: Request.GetDailyOver
   })
   return response
 }
+
+// UserReport Level One
+export const getAuroraOverviewReportList = async (params: Request.GetAuroraOverviewReportList) => {
+  const { genTimeFormat } = useCommon()
+  console.log(params, "params")
+  const payload = {
+    agent_code: params.auroraAdminAgentAccount,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  return await get<Response.GetAuroraOverviewReportList>("/report/aurora_overview", payload, {
+    name: "getAuroraOverviewReportList"
+  })
+}
+
+// UserReport Level One Report Export
+export const getAuroraOverviewReportExport = async (params: Request.GetAuroraOverviewReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    agent_code: params.auroraAdminAgentAccount,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+  const response = await get<any>("/report/aurora_overview/export", payload, {
+    name: "getAuroraOverviewReportExport",
+    responseType: "blob"
+  })
+  return response
+}
