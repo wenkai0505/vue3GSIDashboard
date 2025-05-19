@@ -67,160 +67,166 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
-    if (isAdminMode || isGeneralAgentMode) {
-      return [
-        {
-          name: "date",
-          label: t("table_header.date"),
-          field: "date",
-          sortable: false,
-          align: "center",
-          useSubTotalColumn: false
-        },
-        {
-          name: "view_count",
-          label: t("table_header.browse_quantity"),
-          field: "view_count",
-          sortable: false,
-          align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "view_count",
-          totalColumn: "view_count"
-        },
-        {
-          name: "register_count",
-          label: t("table_header.register_quantity"),
-          field: "register_count",
-          sortable: false,
-          align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "register_count",
-          totalColumn: "register_count"
-        },
-        {
-          name: "login_count",
-          label: t("table_header.login_quantity"),
-          field: "login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "login_count"
-        },
-        {
-          name: "pc_login_count",
-          label: t("table_header.pc_login"),
-          field: "pc_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "pc_login_count"
-        },
-        {
-          name: "android_login_count",
-          label: t("table_header.android_login"),
-          field: "android_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "android_login_count"
-        },
-        {
-          name: "ios_login_count",
-          label: t("table_header.ios_login"),
-          field: "ios_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "ios_login_count"
-        },
-        {
-          name: "h5_login_count",
-          label: t("table_header.h5_login"),
-          field: "h5_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "h5_login_count"
-        }
-      ]
-    }
-    if (isAgentMode) {
-      return [
-        {
-          name: "date",
-          label: t("table_header.date"),
-          field: "date",
-          sortable: false,
-          useSubTotalColumn: false,
-          align: "center"
-        },
-        {
-          name: "view_count",
-          label: t("table_header.browse_quantity"),
-          field: "view_count",
-          sortable: false,
-          align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "view_count",
-          totalColumn: "view_count"
-        },
-        {
-          name: "register_count",
-          label: t("table_header.register_quantity"),
-          field: "register_count",
-          sortable: false,
-          align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "register_count",
-          totalColumn: "register_count"
-        },
-        {
-          name: "login_count",
-          label: t("table_header.login_quantity"),
-          field: "login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "login_count"
-        },
-        {
-          name: "active_player_count",
-          label: t("table_header.active_people"),
-          field: "active_player_count",
-          sortable: false,
-          align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "active_player_count",
-          totalColumn: "active_player_count"
-        },
-        {
-          name: "pc_login_count",
-          label: t("table_header.pc_login"),
-          field: "pc_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "pc_login_count"
-        },
-        {
-          name: "android_login_count",
-          label: t("table_header.android_login"),
-          field: "android_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "android_login_count"
-        },
-        {
-          name: "ios_login_count",
-          label: t("table_header.ios_login"),
-          field: "ios_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "ios_login_count"
-        },
-        {
-          name: "h5_login_count",
-          label: t("table_header.h5_login"),
-          field: "h5_login_count",
-          sortable: false,
-          align: "center",
-          totalColumn: "h5_login_count"
-        }
-      ]
-    }
+    return [
+      {
+        name: "agent_code",
+        label: t("table_header.agent"),
+        field: "agent_code",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "new_users",
+        label: t("table_header.new_users"),
+        field: "new_users",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "new_users",
+        totalColumn: "new_users"
+      },
+      {
+        name: "first_depositors_count",
+        label: t("table_header.first_depositors_count"),
+        field: "first_depositors_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "first_depositors_count",
+        totalColumn: "first_depositors_count"
+      },
+      {
+        name: "first_deposit_amount",
+        label: t("table_header.first_deposit_amount"),
+        field: "first_deposit_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "first_deposit_amount",
+        totalColumn: "first_deposit_amount"
+      },
+      {
+        name: "retained_deposit_users",
+        label: t("table_header.retained_deposit_users"),
+        field: "retained_deposit_users",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "retained_deposit_users",
+        totalColumn: "retained_deposit_users"
+      },
+      {
+        name: "depositors_count",
+        label: t("table_header.depositors_count"),
+        field: "depositors_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "depositors_count",
+        totalColumn: "depositors_count"
+      },
+      {
+        name: "deposit_amount",
+        label: t("table_header.deposit_amount"),
+        field: "deposit_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "deposit_amount",
+        totalColumn: "deposit_amount"
+      },
+      {
+        name: "withdrawers_count",
+        label: t("table_header.withdrawers_count"),
+        field: "withdrawers_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "withdrawers_count",
+        totalColumn: "withdrawers_count"
+      },
+      {
+        name: "withdrawal_count",
+        label: t("table_header.withdrawal_count"),
+        field: "withdrawal_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "withdrawal_count",
+        totalColumn: "withdrawal_count"
+      },
+      {
+        name: "withdrawal_amount",
+        label: t("table_header.withdrawal_amount"),
+        field: "withdrawal_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "withdrawal_amount",
+        totalColumn: "withdrawal_amount"
+      },
+      {
+        name: "bettors_amount",
+        label: t("table_header.bettors_amount"),
+        field: "bettors_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "bettors_amount",
+        totalColumn: "bettors_amount"
+      },
+      {
+        name: "bet_count",
+        label: t("table_header.bet_count"),
+        field: "bet_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "bet_count",
+        totalColumn: "bet_count"
+      },
+      {
+        name: "bet_amount",
+        label: t("table_header.bet_amount"),
+        field: "bet_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "bet_amount",
+        totalColumn: "bet_amount"
+      },
+      {
+        name: "payout_amount",
+        label: t("table_header.payout_amount"),
+        field: "payout_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "payout_amount",
+        totalColumn: "payout_amount"
+      },
+      {
+        name: "ggr",
+        label: t("table_header.ggr"),
+        field: "ggr",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "ggr",
+        totalColumn: "ggr"
+      },
+      {
+        name: "promo_spend",
+        label: t("table_header.promo_spend"),
+        field: "promo_spend",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "promo_spend",
+        totalColumn: "promo_spend"
+      }
+    ]
   })
 
   // 匯出
