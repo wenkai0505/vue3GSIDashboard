@@ -10,7 +10,7 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.admin_agent_account')"
+    :label="$t('table_header.agent_ID')"
     :list="dropdownData.list"
   />
 </template>
