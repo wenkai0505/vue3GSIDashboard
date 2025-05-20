@@ -19,7 +19,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { useCommon } from "@/hook/useCommon"
-  import { getAdminAgentList } from "@/api/common"
+  import { getAuroraAgentList } from "@/api/agencyManagement"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -44,9 +44,12 @@
   })
 
   const {} = useCommon()
-
   onMounted(async () => {
-    const { data } = await getAdminAgentList()
+    const { data } = await getAuroraAgentList({
+      auroraAdminAgentAccount: "",
+      offset: 0,
+      size: 100000
+    })
 
     // 之後改成撈api取得幣別清單
     data.list.forEach((item) => {
