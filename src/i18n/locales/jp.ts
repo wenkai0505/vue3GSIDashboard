@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "ADSマーケティングサービス",
     "social_marketing": "ソーシャルマーケティング",
     "ai_settings": "AI設定",
-    "proxy_settings": "プロキシ設定"
+    "proxy_settings": "プロキシ設定",
+    "agent_report": "エージェントレポート"
   },
   "btn": {
     "query": "フィルター",
@@ -639,7 +640,8 @@ export default {
     "publish": "公開する",
     "data_adjustment": "データ調整",
     "check_the_details": "詳細を確認する",
-    "add_call_tasks": "呼び出しタスクを追加"
+    "add_call_tasks": "呼び出しタスクを追加",
+    "translate": "翻訳ボタン"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -2229,5 +2231,14 @@ export default {
     "more_than_items": "{limit}個以上",
     "more_than_units": "{limit}部以上",
     "more_than_100000": "{limit}万以上"
+  },
+  "process_status": {
+    "pendings": "処理待ち",
+    "cancelled": "キャンセル",
+    "settled": "決済済み",
+    "published": "公開済み",
+    "processing": "処理中",
+    "success": "成功",
+    "failed": "失敗"
   }
 };

@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "dịch vụ tiếp thị ADS",
     "social_marketing": "marketing xã hội",
     "ai_settings": "Cài đặt AI",
-    "proxy_settings": "Cài đặt proxy"
+    "proxy_settings": "Cài đặt proxy",
+    "agent_report": "Báo cáo đại lý"
   },
   "btn": {
     "query": "thông số",
@@ -639,7 +640,8 @@ export default {
     "publish": "Đăng",
     "data_adjustment": "Điều chỉnh dữ liệu",
     "check_the_details": "Kiểm tra chi tiết",
-    "add_call_tasks": "Thêm nhiệm vụ gọi"
+    "add_call_tasks": "Thêm nhiệm vụ gọi",
+    "translate": "Nút"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -2229,5 +2231,14 @@ export default {
     "more_than_items": "hơn {limit} cái",
     "more_than_units": "hơn {limit} bộ",
     "more_than_100000": "hơn {limit}"
+  },
+  "process_status": {
+    "pendings": "Đang xử lý",
+    "cancelled": "Đã hủy",
+    "settled": "ĐÃ GIẢI QUYẾT",
+    "published": "Đã đăng",
+    "processing": "Đang xử lý",
+    "success": "Thành công",
+    "failed": "Thất bại"
   }
 };

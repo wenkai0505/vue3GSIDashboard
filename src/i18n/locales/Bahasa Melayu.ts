@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "perkhidmatan pemasaran ADS",
     "social_marketing": "pemasaran sosial",
     "ai_settings": "Tetapan AI",
-    "proxy_settings": "Tetapan Proksi"
+    "proxy_settings": "Tetapan Proksi",
+    "agent_report": "Laporan Ejen"
   },
   "btn": {
     "query": "Parameter",
@@ -639,7 +640,8 @@ export default {
     "publish": "Terbitkan",
     "data_adjustment": "Pelarasan data",
     "check_the_details": "Semak butiran",
-    "add_call_tasks": "Tambah tugas panggilan"
+    "add_call_tasks": "Tambah tugas panggilan",
+    "translate": "Butang Terjemahan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -2229,5 +2231,14 @@ export default {
     "more_than_items": "lebih dari {limit} unit",
     "more_than_units": "lebih dari {limit} unit",
     "more_than_100000": "lebih dari {limit} ribu"
+  },
+  "process_status": {
+    "pendings": "Tertunda",
+    "cancelled": "Dibatalkan",
+    "settled": "Telah Diselesaikan",
+    "published": "Telah diterbitkan",
+    "processing": "Sedang diproses",
+    "success": "Berjaya",
+    "failed": "Gagal"
   }
 };

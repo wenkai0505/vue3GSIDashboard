@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "বিজ্ঞাপন মার্কেটিং সার্ভিস",
     "social_marketing": "সোশ্যাল মার্কেটিং",
     "ai_settings": "",
-    "proxy_settings": "প্রক্সি সেটিংস"
+    "proxy_settings": "প্রক্সি সেটিংস",
+    "agent_report": "এজেন্ট রিপোর্ট"
   },
   "btn": {
     "query": "প্যারাম",
@@ -639,7 +640,8 @@ export default {
     "publish": "প্রকাশ করুন",
     "data_adjustment": "তথ্য সমন্বয়",
     "check_the_details": "",
-    "add_call_tasks": ""
+    "add_call_tasks": "",
+    "translate": "অনুবাদ বোতাম"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -2229,5 +2231,14 @@ export default {
     "more_than_items": "{limit}টির বেশি",
     "more_than_units": "{limit}টি ইউনিটের বেশি",
     "more_than_100000": "{limit}-এর বেশি"
+  },
+  "process_status": {
+    "pendings": "অপেক্ষমান",
+    "cancelled": "বাতিল করা হয়েছে",
+    "settled": "নিষ্পত্তি হয়েছে",
+    "published": "প্রকাশিত হয়েছে",
+    "processing": "প্রক্রিয়াধীন",
+    "success": "সফলভাবে সম্পন্ন",
+    "failed": "ব্যর্থ হয়েছে"
   }
 };

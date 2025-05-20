@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "ADS Marketing Service",
     "social_marketing": "Social Marketing",
     "ai_settings": "AI settings",
-    "proxy_settings": "Proxy Settings"
+    "proxy_settings": "Proxy Settings",
+    "agent_report": "Agent Report"
   },
   "btn": {
     "query": "params",
@@ -639,7 +640,8 @@ export default {
     "publish": "Publish",
     "data_adjustment": "Data Adjustment",
     "check_the_details": "Check the details",
-    "add_call_tasks": "Add call tasks"
+    "add_call_tasks": "Add call tasks",
+    "translate": "Translate"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -2229,5 +2231,14 @@ export default {
     "more_than_items": "more than {limit} items",
     "more_than_units": "more than {limit} units",
     "more_than_100000": "more than {limit}"
+  },
+  "process_status": {
+    "pendings": "Pending",
+    "cancelled": "Cancelled",
+    "settled": "Settled",
+    "published": "Published",
+    "processing": "Processing",
+    "success": "Success",
+    "failed": "Failed"
   }
 };

@@ -87,5 +87,6 @@ export default {
   "website_settings_reg": {},
   "member_customize_column": {},
   "promotion": {},
-  "ads_marketing_service": {}
+  "ads_marketing_service": {},
+  "process_status": {}
 };

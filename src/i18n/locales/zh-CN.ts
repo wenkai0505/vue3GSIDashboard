@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "ADS营销服务",
     "social_marketing": "社群营销",
     "ai_settings": "AI 設定",
-    "proxy_settings": "代理设置"
+    "proxy_settings": "代理设置",
+    "agent_report": "代理報表"
   },
   "btn": {
     "query": "筛选",
@@ -639,7 +640,8 @@ export default {
     "publish": "发布",
     "data_adjustment": "数据调整",
     "check_the_details": "查看詳情",
-    "add_call_tasks": "新增呼叫任務"
+    "add_call_tasks": "新增呼叫任務",
+    "translate": "翻譯"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -2229,5 +2231,14 @@ export default {
     "more_than_items": "{limit}个以上",
     "more_than_units": "{limit}部以上",
     "more_than_100000": "{limit}万以上"
+  },
+  "process_status": {
+    "pendings": "待处理",
+    "cancelled": "已取消",
+    "settled": "已结算",
+    "published": "已发布",
+    "processing": "处理中",
+    "success": "处理成功",
+    "failed": "处理失败"
   }
 };

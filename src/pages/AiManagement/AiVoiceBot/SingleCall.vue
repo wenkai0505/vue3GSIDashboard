@@ -139,6 +139,24 @@
             <q-btn outline color="main-color" @click="downloadText">
               {{ $t("btn.download") }}
             </q-btn>
+            <q-btn color="primary" :label="$t('btn.translate')">
+              <q-menu>
+                <q-list style="min-width: 100px">
+                  <q-item clickable v-close-popup>
+                    <q-item-section>中文(繁體)</q-item-section>
+                  </q-item>
+                  <q-item clickable v-close-popup>
+                    <q-item-section>中文(簡體)</q-item-section>
+                  </q-item>
+                  <q-item clickable v-close-popup>
+                    <q-item-section>English</q-item-section>
+                  </q-item>
+                  <q-item clickable v-close-popup>
+                    <q-item-section>tagalog</q-item-section>
+                  </q-item>
+                </q-list>
+              </q-menu>
+            </q-btn>
           </div>
           <div class="bg-grey-1 q-px-lg q-py-md full-width rounded-borders message_wrapper">
             <div class="row q-mb-sm" :class="{ 'justify-end': message.role === 'assistant', 'justify-start': message.role === 'user' }" v-for="(message, index) in messageList" :key="index">
@@ -494,7 +512,7 @@
   }
 
   #progressBar {
-    width: 60%;
+    width: 50%;
     height: 10px;
     background: #aaaaaa;
     cursor: pointer;

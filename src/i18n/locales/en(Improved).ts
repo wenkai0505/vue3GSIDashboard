@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "",
     "social_marketing": "",
     "ai_settings": "",
-    "proxy_settings": ""
+    "proxy_settings": "",
+    "agent_report": ""
   },
   "btn": {
     "query": "",
@@ -639,7 +640,8 @@ export default {
     "publish": "",
     "data_adjustment": "",
     "check_the_details": "",
-    "add_call_tasks": ""
+    "add_call_tasks": "",
+    "translate": ""
   },
   "game": {
     "bingoKitty": "",
@@ -2229,5 +2231,14 @@ export default {
     "more_than_items": "",
     "more_than_units": "",
     "more_than_100000": ""
+  },
+  "process_status": {
+    "pendings": "",
+    "cancelled": "",
+    "settled": "",
+    "published": "",
+    "processing": "",
+    "success": "",
+    "failed": ""
   }
 };
