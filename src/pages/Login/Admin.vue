@@ -91,6 +91,8 @@
   import { login, LoginData } from "@/api/login"
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
+  import { useFavicon } from "@vueuse/core"
+
   const { t } = useI18n()
 
   const { genTimeFormat } = useCommon()
@@ -130,7 +132,7 @@
     // recaptcha: "a"
   })
 
-  const { adminLogo } = useImage()
+  const { adminLogo, adminFav } = useImage()
 
   const loading = ref(false)
 
@@ -196,7 +198,11 @@
     recaptchaRef.value.resetValidation()
   }
 
-  onMounted(() => {})
+  onMounted(() => {
+    useFavicon(adminFav, {
+      rel: "icon"
+    })
+  })
 </script>
 
 <style lang="scss" scoped>

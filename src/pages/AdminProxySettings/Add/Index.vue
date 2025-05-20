@@ -22,11 +22,11 @@
   import DoneComp from "@/components/stepper/Done.vue"
   import { useRouter } from "vue-router"
   import { onMounted, computed, ref, reactive } from "vue"
-  import { addAdminAccount } from "@/api/adminAccount"
+  import { addAuroraAgent } from "@/api/agencyManagement"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
-  import type { AddAdminProxy } from "@/api/request.type"
+  import type { AddAuroraAgent } from "@/api/request.type"
 
   // 步驟標頭
   const stepLabelsI18nKey = ["step_label.add_agent", "step_label.finish"]
@@ -39,14 +39,14 @@
   const $q = useQuasar()
   const { t } = useI18n()
   const { nextPrevStep } = useStepper()
-  let formData = reactive<AddAdminProxy>({
+  let formData = reactive<AddAuroraAgent>({
     agent_code: "",
-    name: ""
+    agent_name: ""
   })
-  // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
+
   const step1Submit = async (data: any) => {
     formData = data
-    const res = await addAdminAccount(formData)
+    const res = await addAuroraAgent(formData)
     console.log(res)
     if (res.code === 0) {
       $q.notify({

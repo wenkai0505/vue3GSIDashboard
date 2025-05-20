@@ -4,12 +4,12 @@
       <div class="row q-col-gutter-md">
         <div class="col-6">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.agent_ID") }}</div>
-          <q-input v-model="form.account" outlined square :placeholder="$t('common.please_enter_account')" />
+          <q-input v-model="form.agent_code" outlined square :placeholder="$t('common.please_enter_account')" />
         </div>
 
         <div class="col-6">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.agent_name") }}</div>
-          <q-input v-model="form.name" outlined square :placeholder="$t('common.please_enter_name')" />
+          <q-input v-model="form.agent_name" outlined square :placeholder="$t('common.please_enter_name')" />
         </div>
       </div>
     </q-card-section>
@@ -22,7 +22,7 @@
 <script lang="ts" setup>
   import { onMounted, reactive, defineEmits } from "vue"
   import { useStepper } from "@/hook/useStepper"
-  import type { AddAdminProxy } from "@/api/request.type"
+  import type { AddAuroraAgent } from "@/api/request.type"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
 
@@ -32,9 +32,9 @@
   const { t } = useI18n()
 
   const agent_code_rule = /^[a-zA-Z0-9]{1,4}$/
-  const form = reactive<AddAdminProxy>({
+  const form = reactive<AddAuroraAgent>({
     agent_code: "",
-    name: ""
+    agent_name: ""
   })
   function errorMsg(msg: string) {
     $q.notify({
@@ -52,14 +52,12 @@
     } else if (!agent_code_rule.test(form.agent_code)) {
       errorMsg("error_msg.the_agent_id_limited_to_4")
       return
-    } else if (form.name === "") {
+    } else if (form.agent_name === "") {
       errorMsg("common.please_enter_agent_name")
       return
     }
 
     emits("step1Submit", form)
-
-    nextPrevStep(true)
   }
 </script>
 

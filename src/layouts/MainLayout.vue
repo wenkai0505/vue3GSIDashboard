@@ -249,7 +249,7 @@
     },
 
     setup() {
-      const { logoImg, adminLogo } = useImage()
+      const { logoImg, adminLogo, adminFav } = useImage()
       // 教學
       // const { name, doubleCount } = store
       // 不起作用，因為破壞了響應, 裡面是reactive結構
@@ -300,6 +300,12 @@
       const webSiteLogo = ref("")
       const isLoading = ref(false)
       const appModes = envData().VITE_APP_MODE
+
+      if (appModes === ENV_MODE_ENUM.ADMIN) {
+        useFavicon(adminFav, {
+          rel: "icon"
+        })
+      }
       onMounted(async () => {
         await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo(), getCurrencyList()])
           .then(([permissionListRes, agentSettingRes, siteLogoRes, currencyData]) => {

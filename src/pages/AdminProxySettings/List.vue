@@ -25,19 +25,16 @@
                 {{ props.row.agent_code }}
               </q-td>
 
-              <q-td key="key" :props="props">
-                {{ props.row.key }}
+              <q-td key="private_key" :props="props">
+                {{ props.row.private_key }}
               </q-td>
               <!--名稱-->
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
+              <q-td key="title" :props="props">
+                {{ props.row.title }}
               </q-td>
               <!--建立時間-->
               <q-td key="created_at" :props="props">
-                <span v-if="props.row.is_sub !== false">{{
-                  format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss")
-                }}</span>
-                <span v-else>--</span>
+                {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
             </q-tr>
           </template>
@@ -52,11 +49,11 @@
   </div>
 
   <!-- 刪除彈窗 -->
-  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+  <!-- <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
       <div>{{ $t("table_header.delete_account_content") }}</div>
     </template>
-  </dialog-comp>
+  </dialog-comp>-->
 </template>
 
 <script lang="ts" setup>
@@ -68,9 +65,8 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "src/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAdminAccount, deleteAdminAccount } from "@/api/adminAccount"
-  import type { adminAccountPermissionItem } from "@/api/response.type"
-  import type { GetAdminAccount, GetAdminAccountPermissionDetail } from "@/api/request.type"
+  import { getAuroraAgentList } from "@/api/agencyManagement"
+  import type { GetAuroraAgentList } from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -88,15 +84,15 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useAccount: true
+    useAuroraAdminAgentAccount: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getAdminAccount)
+  let { search, tableData, totalSize } = useSearch(getAuroraAgentList)
   const { genTimeFormat } = useCommon()
 
-  let catchQueryForm: GetAdminAccount
+  let catchQueryForm: GetAuroraAgentList
 
-  async function onSubmit(queryForm: GetAdminAccount) {
+  async function onSubmit(queryForm: GetAuroraAgentList) {
     catchQueryForm = queryForm
     await search(queryForm)
   }
@@ -115,16 +111,16 @@
         align: "center"
       },
       {
-        name: "key",
+        name: "private_key",
         label: "Key",
-        field: "key",
+        field: "private_key",
         sortable: false,
         align: "center"
       },
       {
-        name: "name",
+        name: "title",
         label: t("table_header.agent_name"),
-        field: "name",
+        field: "title",
         sortable: false,
         align: "center"
       },
@@ -136,25 +132,18 @@
         align: "center"
       }
     ]
-    //如果無編輯權限 就把action移除
-    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+
+    return columns
   })
 
-  //判斷不同appMode哪些欄位顯示跟隱藏
-  /*if (appMode != "admin") {
-    queryConfigs.useStatus = false
-    queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enabled" && item.name !== "display_target")
-  }*/
-
-  function onEdit(row: GetAdminAccount) {
+  /*function onEdit(row: GetAdminAccount) {
     router.push({
       name: "AdminProxySettingsEdit",
       params: {
         id: row.id
       }
     })
-  }
+  }*/
 
   function onAdd() {
     router.push({
@@ -162,7 +151,7 @@
     })
   }
 
-  const dialogConfigs = reactive<{
+  /* const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
     view: {
@@ -189,7 +178,7 @@
     view: { permissionList: [] }
   })
 
-  const {
+   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
     loading: removeLoading,
@@ -225,5 +214,5 @@
         timeout: 1000
       })
     }
-  }
+  }*/
 </script>

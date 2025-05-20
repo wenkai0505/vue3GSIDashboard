@@ -1750,6 +1750,13 @@ export type agencyManagementListItem = {
 
 export type GetAgencyManagementList = agencyManagementListItem[]
 
+export type GetAuroraAgentList = {
+  agent_code: string
+  agent_name: string
+  private_key: string
+  created_at: string
+}
+
 export type MemberLevelDetail = {
   level_name: {
     [key: string]: string | undefined

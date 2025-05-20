@@ -541,6 +541,11 @@ export type AddAdminAccount = {
   role_id: number
 }
 
+export type AddAuroraAgent = {
+  agent_code: string
+  agent_name: string
+}
+
 export type AddAdminProxy = {
   agent_code: string
   name: string
@@ -1285,6 +1290,10 @@ export type GetAgencyManagementDetail = {
   is_ban: boolean
   unbind_2fa: boolean
   currency_ids: number[]
+}
+
+export type GetAuroraAgentList = BaseRequest & {
+  auroraAdminAgentAccount: string
 }
 
 export type GetMemberLevelDetail = {
