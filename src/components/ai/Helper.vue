@@ -5,9 +5,9 @@
         <q-img :src="commonImg('close-black.svg')" loading="lazy" class="btn-close" @click="closeAIHelper"></q-img>
       </div>
       <div class="ai-helper-middle" @click="isAIHelperIframeShow = !isAIHelperIframeShow">
-        <div class="spinner">
+        <!-- <div class="spinner">
           <div class="spinner1"></div>
-        </div>
+        </div> -->
         <q-img :src="aiImg('helper2.png')" loading="lazy" class="ai-img"></q-img>
       </div>
       <div class="ai-helper-bottom">
@@ -30,7 +30,7 @@
 <script setup lang="ts">
   import { ref, onMounted } from "vue"
   import { useAIHelperEvent } from "src/hook/useAIHelperEvent"
-  import { useImage } from "src/hook/useImage.ts"
+  import { useImage } from "src/hook/useImage"
 
   // const {  aiIcon } = useSiteImg()
   const { commonImg, aiImg } = useImage()

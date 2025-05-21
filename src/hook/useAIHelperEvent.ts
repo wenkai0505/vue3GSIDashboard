@@ -70,9 +70,8 @@ export function useAIHelperEvent() {
         type: "event",
         data
       }
-      console.error("準備發送", message)
+
       aiHelperIframeRef.value?.contentWindow?.postMessage(message, iframeOrigin.value)
-      console.log("發送完畢")
 
       if (data.event === AI_HELPER_EVENT.Enums.GREETING) {
         aiHelperNoGreetingsYet.value = false
@@ -118,7 +117,7 @@ export function useAIHelperEvent() {
 
   // API開關 + 登入才顯示
   watchEffect(async () => {
-    if (siteStore.ai_helper) {
+    if (siteStore.bo_ai_helper) {
       isAIHelperShow.value = true
       try {
         await navigator.mediaDevices.getUserMedia({ audio: true })
@@ -129,15 +128,16 @@ export function useAIHelperEvent() {
     closeAIHelper()
   })
 
-  watchEffect(() => {
-    if (isAIHelperShow.value && aiHelperNoGreetingsYet.value && isAIHelperReady.value) {
-      const data: Response.AIHelperEvent = {
-        event: AI_HELPER_EVENT.Enums.GREETING
-      }
+  // greeting
+  // watchEffect(() => {
+  //   if (isAIHelperShow.value && aiHelperNoGreetingsYet.value && isAIHelperReady.value) {
+  //     const data: Response.AIHelperEvent = {
+  //       event: AI_HELPER_EVENT.Enums.GREETING
+  //     }
 
-      postAIHelperIframeEvent(data)
-    }
-  })
+  //     postAIHelperIframeEvent(data)
+  //   }
+  // })
 
   onMounted(() => {
     window.addEventListener("message", handleAIHelperIframeMessage)
