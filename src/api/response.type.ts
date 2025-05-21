@@ -37,7 +37,8 @@ import {
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
-  INPUT_TYPE
+  INPUT_TYPE,
+  AI_HELPER_EVENT
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -87,6 +88,7 @@ export type GetSettings = {
   withdraw_kyc_verify: number
   is_bulk_data: number
   agent_code: string
+  ai_helper: number
 }
 
 export type GetLanSettings = {
@@ -2381,4 +2383,9 @@ export type GiftQuota = {
     fromHms: string
     dateTime: string
   }
+}
+
+export interface AIHelperEvent {
+  [key: string]: any
+  event: AI_HELPER_EVENT.Enums
 }

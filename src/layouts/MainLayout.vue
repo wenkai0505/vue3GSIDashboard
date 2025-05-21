@@ -198,6 +198,8 @@
     </q-page-container>
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
+  <AIHelper />
+  <div>test</div>
 </template>
 
 <script lang="ts">
@@ -232,6 +234,7 @@
   import { useLanguage } from "src/composables/useLanguage"
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
+  import AIHelper from "@/components/ai/Helper.vue"
 
   export default defineComponent({
     name: "MainLayout",
@@ -240,7 +243,8 @@
       BreadcrumbBar,
       Clock,
       ChangePassword,
-      SoundNotify
+      SoundNotify,
+      AIHelper
       // EssentialLink,
       // Messages
     },
