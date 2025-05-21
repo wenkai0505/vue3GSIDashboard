@@ -164,6 +164,7 @@
         )
 
         form.value.active_levels = tableData.value.active_levels || []
+        form.value.rate_base = tableData.value.rate_base
         isLoading.value = true
       })
       .catch((e: any) => {

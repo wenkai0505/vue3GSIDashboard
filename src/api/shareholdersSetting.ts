@@ -48,6 +48,28 @@ export const getShareholdersDetailList = async (params: Request.GetShareholdersD
     name: "getShareholdersDetailList"
   })
 }
+
+// 發佈
+export const ShareholdersDetailPost = async (event_id: number) => {
+  return post(
+    `/shareholders/events/${event_id}/statistics/release`,
+    {},
+    {
+      name: "ShareholdersDetailPost"
+    }
+  )
+}
+//取消發佈
+export const ShareholdersDetailCancelPost = async (event_id: number) => {
+  return post(
+    `/shareholders/events/${event_id}/revoke`,
+    {},
+    {
+      name: "ShareholdersDetailCancelPost"
+    }
+  )
+}
+
 // 股東盤明細
 export const getShareholdersDetail = async (params: Request.GetShareholdersDetails) => {
   const payload = {
@@ -63,9 +85,9 @@ export const getShareholdersDetail = async (params: Request.GetShareholdersDetai
 }
 
 //匯出
-export const shareholdersDetailExport = async (params: Request.GetShareholdersDetails) => {
+export const shareholdersDetailExport = async (event_id: string) => {
   const response = await get<any>(
-    `/shareholders/events/${params.id}/entries/export`,
+    `/shareholders/events/${event_id}/entries/export`,
     {},
     {
       name: "shareholdersNestedDetailExport",
@@ -76,9 +98,9 @@ export const shareholdersDetailExport = async (params: Request.GetShareholdersDe
 }
 
 // 全部派發
-export const postShareholdersDetailDistAll = async (params: Request.GetShareholdersDetails) => {
+export const postShareholdersDetailDistAll = async (event_id: string) => {
   return post(
-    `/shareholders/events/${params.id}/dispatch/batch`,
+    `/shareholders/events/${event_id}/dispatch/batch`,
     {},
     {
       name: "postShareholdersDetailDistAll"
@@ -86,9 +108,9 @@ export const postShareholdersDetailDistAll = async (params: Request.GetSharehold
   )
 }
 // 全部取消
-export const postShareholdersDetailCancelAll = async (params: Request.ShareholdersCancell) => {
+export const postShareholdersDetailCancelAll = async (event_id: string) => {
   return post(
-    `/shareholders/events/${params.id}/cancel`,
+    `/shareholders/events/${event_id}/cancel`,
     {},
     {
       name: "postShareholdersDetailCancelAll"
@@ -142,4 +164,16 @@ export const shareholdersNestedDetailExport = async (params: Request.GetSharehol
     }
   )
   return response
+}
+
+//取得數據
+
+export const shareholderStatistics = async (event_id: string) => {
+  return await get<Response.GetCommissionDetailList>(
+    `/shareholders/events/${event_id}/statistics/game`,
+    {},
+    {
+      name: "getShareholdersDetail"
+    }
+  )
 }

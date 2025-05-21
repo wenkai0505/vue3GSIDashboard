@@ -30,7 +30,8 @@ export const useShareholderProxyStore = defineStore("shareholderProxyStore", {
         metrics: [],
         base_rate: 0,
         rate_decay: 0,
-        active_levels: []
+        active_levels: [],
+        rate_base: 0
       }
     }
   },

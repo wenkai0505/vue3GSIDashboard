@@ -1,7 +1,15 @@
 <template>
   <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
   <div class="row q-pl-md justify-start">
-    <p style="font-size: 20px">{{ $t("common.current_version") }} : 123456({{ $t("common.calculating") }})</p>
+    <p style="font-size: 20px">
+      {{ $t("common.current_version") }} : {{ version }}
+      <span v-if="Number(status) === PROCESS_STATUS.Enums.PROCESS_STATUS_PROCESSING"
+        >({{ $t("common.calculating") }})</span
+      >
+      <span v-else-if="Number(status) === PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
+        >({{ $t("step_label.finish") }})</span
+      >
+    </p>
   </div>
 
   <div class="q-pa-md">
@@ -63,12 +71,15 @@
 
               <!-- 狀態 -->
               <q-td key="status" :props="props">
-                {{
-                  $t(
-                    SHAREHOLDERS_REWARD_STATUS.I18nKeys[props.row.status as SHAREHOLDERS_REWARD_STATUS.Enums] ||
-                      $t("reward_status.pending")
-                  )
-                }}
+                <template v-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_PENDING">
+                  {{ $t("reward_status.pending") }}
+                </template>
+                <template v-else-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_SUCCESS">
+                  {{ $t("reward_status.done") }}
+                </template>
+                <template v-else>
+                  {{ $t(PROCESS_STATUS.I18nKeys[props.row.status as PROCESS_STATUS.Enums]) || "" }}
+                </template>
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
@@ -81,22 +92,34 @@
                 >
                   {{ $t("btn.force_send") }}
                 </q-btn>-->
-                <q-btn
-                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'green'"
-                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
-                  class="q-mr-md"
-                  @click="onDistributionSingle(props.row)"
-                >
-                  {{ $t("btn.distribute") }}
-                </q-btn>
-                <q-btn
-                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'red'"
-                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
-                  class="q-mr-md"
-                  @click="onCancel(props.row)"
-                >
-                  {{ $t("btn.cancel") }}
-                </q-btn>
+                <template v-if="Number(status) === PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED">
+                  <q-btn
+                    :color="props.row.status !== 0 ? 'grey' : 'green'"
+                    :disable="props.row.status !== 0"
+                    class="q-mr-md"
+                    @click="onDistributionSingle(props.row)"
+                  >
+                    {{ $t("btn.distribute") }}
+                  </q-btn>
+
+                  <q-btn
+                    :color="props.row.status !== 0 ? 'grey' : 'red'"
+                    :disable="props.row.status !== 0"
+                    class="q-mr-md"
+                    @click="onCancel(props.row)"
+                  >
+                    {{ $t("btn.cancel") }}
+                  </q-btn>
+                </template>
+                <template v-else>
+                  <q-btn :color="'grey'" :disable="true" class="q-mr-md">
+                    {{ $t("btn.distribute") }}
+                  </q-btn>
+                  <q-btn :color="'grey'" :disable="true" class="q-mr-md">
+                    {{ $t("btn.cancel") }}
+                  </q-btn>
+                </template>
+
                 <q-btn style="background-color: #2196f3; color: white" class="q-mr-md" @click="onAction(props.row)">
                   {{ $t("common.detail") }}
                 </q-btn>
@@ -132,7 +155,15 @@
       <div class="row q-col-gutter-md">
         <div class="col-12 q-mb-sm">
           <div>
-            <p style="font-size: 20px">{{ $t("common.current_version") }} : 123456({{ $t("common.calculating") }})</p>
+            <p style="font-size: 20px">
+              {{ $t("common.current_version") }} : {{ version }}
+              <span v-if="Number(status) === PROCESS_STATUS.Enums.PROCESS_STATUS_PROCESSING"
+                >({{ $t("common.calculating") }})</span
+              >
+              <span v-else-if="Number(status) === PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
+                >({{ $t("step_label.finish") }})</span
+              >
+            </p>
           </div>
           <q-card-section style="padding: 0">
             <q-separator />
@@ -215,12 +246,13 @@
     postShareholdersDetailCancelAll,
     postShareholdersDetailMandatoryDist,
     shareholdersDetailCancel,
-    shareholdersDetailExport
+    shareholdersDetailExport,
+    shareholderStatistics
   } from "@/api/shareholdersSetting"
 
   import type { ShareholdersCancell, ShareholdersDistribution, GetShareholdersDetails } from "@/api/request.type"
   import type { GetShareholderStatistics } from "@/api/response.type"
-  import { SHAREHOLDERS_REWARD_STATUS, SHAREHOLDER_POST_STATUS, SEND_TYPE, GAME_TYPE } from "@/utils/constants"
+  import { SHAREHOLDERS_REWARD_STATUS, PROCESS_STATUS, SEND_TYPE, GAME_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -245,7 +277,7 @@
       item[field] = ""
     }
   }
-  const { payout_method } = route.query
+  const { status, rate_base, version } = route.query
   const isBatch = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -257,9 +289,9 @@
   const { genTimeFormat, moneyFormat } = useCommon()
 
   let catchQueryForm: GetShareholdersDetails
-
+  const event_id = route.params.id as string
   async function onSubmit(queryForm: GetShareholdersDetails) {
-    queryForm.id = Number(route.params.id as string)
+    queryForm.id = Number(event_id)
     catchQueryForm = queryForm
     await search(queryForm)
   }
@@ -371,21 +403,13 @@
   })
 
   //全部派發
-  function handleBatchAll() {
-    handleCancellbatch()
-  }
+  function handleBatchAll() {}
 
   //全部取消
-  function handleCancellBatchAll() {
-    handleCancellbatch()
-  }
-  async function handleCancellbatch() {
-    // const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
-    const payload: ShareholdersCancell = {
-      id: route.params.id as string
-    }
+  async function handleCancellBatchAll() {
+    opencancellBatchLoading()
     try {
-      const response = await postShareholdersDetailCancelAll(payload)
+      const response = await postShareholdersDetailCancelAll(event_id)
 
       if (response?.code === 0) {
         $q.notify({
@@ -395,8 +419,8 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
-        closebatchLoading()
-        closebatch()
+        closecancellBatchLoading()
+        closecancellBatch()
       } else {
         $q.notify({
           type: "negative",
@@ -418,9 +442,8 @@
   //一般派發
   async function onDistributionSingle(row?: GetShareholdersDetails) {
     const payload: ShareholdersDistribution = {
-      event_id: route.params.id as string,
-      entry_id: row?.id,
-      force: false
+      event_id: event_id,
+      entry_id: row?.id
     }
     try {
       const response = await postShareholdersDetailMandatoryDist(payload)
@@ -433,8 +456,6 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
-        closebatchLoading()
-        closebatch()
       } else if (response?.code === 309010) {
         $q.notify({
           type: "negative",
@@ -443,8 +464,6 @@
           timeout: 2000
         })
         onSubmit(catchQueryForm)
-        closebatchLoading()
-        closebatch()
       } else {
         $q.notify({
           type: "negative",
@@ -452,46 +471,6 @@
           position: "top",
           timeout: 300
         })
-        closebatchLoading()
-      }
-    } catch {
-      $q.notify({
-        type: "negative",
-        message: t("message.distributed_failed"),
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
-
-  //強制派發
-  async function onMandatoryDistribution() {
-    const payload: ShareholdersDistribution = {
-      event_id: disEventId.value,
-      entry_id: disId.value,
-      force: true
-    }
-    try {
-      const response = await postShareholdersDetailMandatoryDist(payload)
-
-      if (response?.code === 0) {
-        $q.notify({
-          type: "positive",
-          message: t("message.distributed_success"),
-          position: "top",
-          timeout: 300
-        })
-        onSubmit(catchQueryForm)
-        closebatchLoading()
-        closebatch()
-      } else {
-        $q.notify({
-          type: "negative",
-          message: response.msg,
-          position: "top",
-          timeout: 300
-        })
-        closebatchLoading()
       }
     } catch {
       $q.notify({
@@ -506,7 +485,7 @@
   //取消
   async function onCancel(row?: GetShareholdersDetails) {
     const payload: ShareholdersDistribution = {
-      event_id: route.params.id as string,
+      event_id: event_id,
       entry_id: row?.id
     }
     try {
@@ -537,9 +516,6 @@
       })
     }
   }
-
-  //全部取消
-  async function onCancelAll() {}
 
   function onBackTo() {
     const { start, end } = route.query
@@ -630,7 +606,18 @@
   const total_prize_amount = ref(0)
   const total_profit = ref(0)
 
-  function onEdit() {
+  async function onEdit() {
+    const response = await shareholderStatistics(route.params.id as string)
+    if (response?.code === 0) {
+      console.log(response.data.list)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: response.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
     statisticsDate.value = [
       {
         game_type: 1,
@@ -668,7 +655,7 @@
     router.push({
       name: "ShareholdersDetailNestedDetail",
       params: {
-        event_id: route.params.id as string,
+        event_id: event_id,
         entry_id: row.id
       },
       query: {
@@ -682,7 +669,7 @@
   // 匯出
   const { getExportPath } = useExport()
   const onExport = async () => {
-    const response: any = await shareholdersDetailExport(catchQueryForm)
+    const response: any = await shareholdersDetailExport(event_id)
     if (response?.code === 0) {
       getExportPath(response.data.export_uuid)
     } else {

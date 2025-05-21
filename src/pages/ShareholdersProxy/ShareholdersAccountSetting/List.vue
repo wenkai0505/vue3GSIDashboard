@@ -58,10 +58,18 @@
       <!-- 佔成 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">{{ $t("table_header.capped_commission") }}</div>
-        <div class="col-12 col-sm-6">
-          <q-input v-model="dialogData.edit.rate" outlined type="number">
-            <template v-slot:append> % </template>
-          </q-input>
+        <div class="col-12 col-sm-6 rate">
+          <!--<q-input v-model="dialogData.edit.rate" outlined type="number">
+            <template v-slot:append> / {{ rate_base }} </template>
+          </q-input>-->
+          <q-input
+            v-model="dialogData.edit.rate"
+            outlined
+            type="text"
+            @keypress="onlyAllowNumbers"
+            class="custom-rate-input"
+          />
+          <span>/ {{ rate_base }}</span>
         </div>
       </div>
     </template>
@@ -69,7 +77,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRoute, useRouter } from "vue-router"
@@ -79,7 +87,11 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getShareholdersAccountSetting, updateShareholdersAccountSetting } from "@/api/shareholdersSetting"
+  import {
+    getShareholdersAccountSetting,
+    updateShareholdersAccountSetting,
+    getShareholdersSetting
+  } from "@/api/shareholdersSetting"
   import type { getShareholdersAccountSettings } from "@/api/request.type"
 
   const { t, locale } = useI18n()
@@ -105,7 +117,16 @@
 
     await search(queryForm)
   }
-
+  const rate_base = ref(0)
+  onMounted(() => {
+    Promise.all([getShareholdersSetting()])
+      .then(([Response]) => {
+        rate_base.value = Response.data.rate_base
+      })
+      .catch((e: any) => {
+        console.log(e)
+      })
+  })
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "member_account",
@@ -205,6 +226,12 @@
       })
     }
   }
+  function onlyAllowNumbers(e: KeyboardEvent) {
+    const char = String.fromCharCode(e.keyCode)
+    if (!/[0-9]/.test(char)) {
+      e.preventDefault()
+    }
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -220,5 +247,19 @@
 
   ::v-deep([disabled]) * {
     cursor: default !important;
+  }
+  .rate {
+    display: flex;
+    align-items: center;
+    span {
+      font-size: 16px;
+      margin-left: 5px;
+    }
+  }
+  .custom-rate-input {
+    width: 40%;
+    ::v-deep(.q-field__control) {
+      height: 2.5rem;
+    }
   }
 </style>

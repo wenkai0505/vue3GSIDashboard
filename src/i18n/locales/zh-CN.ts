@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "ADS营销服务",
     "social_marketing": "社群营销",
     "ai_settings": "AI 設定",
-    "proxy_settings": "代理设置"
+    "proxy_settings": "代理设置",
+    "agent_report": "代理報表"
   },
   "btn": {
     "query": "筛选",
@@ -638,7 +639,8 @@ export default {
     "unpublish": "取消发布",
     "publish": "发布",
     "data_adjustment": "数据调整",
-    "check_the_details": "查看詳情"
+    "check_the_details": "查看詳情",
+    "add_call_tasks": "新增呼叫任務"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1249,7 +1251,10 @@ export default {
     "kol_message_center": "KOL消息中心",
     "publication_status": "发布状态",
     "product _category": "产品分类",
-    "win_or_lose": "输赢"
+    "win_or_lose": "输赢",
+    "task_name": "呼叫任務名稱",
+    "import_number": "成功导入数",
+    "answer_number": "接通数"
   },
   "message": {
     "success": "成功",
@@ -2225,5 +2230,14 @@ export default {
     "more_than_items": "{limit}个以上",
     "more_than_units": "{limit}部以上",
     "more_than_100000": "{limit}万以上"
+  },
+  "process_status": {
+    "pendings": "待处理",
+    "cancelled": "已取消",
+    "settled": "已结算",
+    "published": "已发布",
+    "processing": "处理中",
+    "success": "处理成功",
+    "failed": "处理失败"
   }
 };

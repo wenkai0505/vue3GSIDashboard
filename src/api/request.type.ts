@@ -1779,6 +1779,7 @@ export type AddShareholderProxyItem = {
   base_rate: number
   rate_decay: number
   active_levels: ShareholderProxyLevelItem[]
+  rate_base: number
 }
 
 export type UpdateShareholderProxyItem = AddShareholderProxyItem & {

@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "serviço de marketing ADS",
     "social_marketing": "marketing social",
     "ai_settings": "Configurações de IA",
-    "proxy_settings": "Configurações de proxy"
+    "proxy_settings": "Configurações de proxy",
+    "agent_report": "Relatório do Agente"
   },
   "btn": {
     "query": "parâmetros",
@@ -638,7 +639,8 @@ export default {
     "unpublish": "Cancelar publicação",
     "publish": "Publicar",
     "data_adjustment": "Ajuste de dados",
-    "check_the_details": "Ver detalhes"
+    "check_the_details": "Ver detalhes",
+    "add_call_tasks": "Adicionar tarefas de chamada"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1249,7 +1251,10 @@ export default {
     "kol_message_center": "Central de mensagens KOL",
     "publication_status": "Status de publicação",
     "product _category": "Categoria de produto",
-    "win_or_lose": "Ganhar ou perder"
+    "win_or_lose": "Ganhar ou perder",
+    "task_name": "Chamar Nome da Tarefa",
+    "import_number": "Número de Importação Bem-Sucedida",
+    "answer_number": "Número de Respostas"
   },
   "message": {
     "success": "Sucesso",
@@ -2225,5 +2230,14 @@ export default {
     "more_than_items": "mais de {limit} itens",
     "more_than_units": "mais de {limit} unidades",
     "more_than_100000": "mais de {limit} mil"
+  },
+  "process_status": {
+    "pendings": "Pendente",
+    "cancelled": "Cancelado",
+    "settled": "FEITA",
+    "published": "Publicado",
+    "processing": "Processando",
+    "success": "Sucesso",
+    "failed": "Falha"
   }
 };

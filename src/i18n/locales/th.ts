@@ -555,7 +555,8 @@ export default {
     "ads_marketing_service": "บริการการตลาด ADS",
     "social_marketing": "การตลาดโซเชียล",
     "ai_settings": "การตั้งค่า AI",
-    "proxy_settings": "การตั้งค่า Proxy"
+    "proxy_settings": "การตั้งค่า Proxy",
+    "agent_report": "รายงานตัวแทน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -638,7 +639,8 @@ export default {
     "unpublish": "ยกเลิกการเผยแพร่",
     "publish": "เผยแพร่",
     "data_adjustment": "การปรับข้อมูล",
-    "check_the_details": "ตรวจสอบรายละเอียด"
+    "check_the_details": "ตรวจสอบรายละเอียด",
+    "add_call_tasks": "เพิ่มงานโทรศัพท์"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1249,7 +1251,10 @@ export default {
     "kol_message_center": "ศูนย์ข้อความของ KOL",
     "publication_status": "สถานะการเผยแพร่",
     "product _category": "หมวดหมู่สินค้า",
-    "win_or_lose": "แพ้ชนะ"
+    "win_or_lose": "แพ้ชนะ",
+    "task_name": "ชื่อภารกิจเรียก",
+    "import_number": "จำนวนการนำเข้าที่สำเร็จ",
+    "answer_number": "จำนวนการเชื่อมต่อ"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -2225,5 +2230,14 @@ export default {
     "more_than_items": "มากกว่า {limit} ชิ้นขึ้นไป",
     "more_than_units": "มากกว่า {limit} เครื่องขึ้นไป",
     "more_than_100000": "มากกว่า {limit} ขึ้นไป"
+  },
+  "process_status": {
+    "pendings": "รอดำเนินการ",
+    "cancelled": "ยกเลิก",
+    "settled": "ตัดสินแล้ว",
+    "published": "เผยแพร่แล้ว",
+    "processing": "กำลังดำเนินการ",
+    "success": "ดำเนินการสำเร็จ",
+    "failed": "ล้มเหลว"
   }
 };

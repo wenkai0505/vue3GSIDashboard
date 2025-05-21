@@ -78,7 +78,7 @@
     nullValue: ""
   }
   const optionsParcent = {
-    suffix: "%",
+    suffix: ` / ${form.value.rate_base}`,
     min: 0,
     max: 100,
     minimumFractionDigits: "2",
