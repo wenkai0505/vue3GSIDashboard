@@ -1,5 +1,5 @@
 <template>
-  <template v-if="true">
+  <template v-if="isAIHelperShow">
     <div class="ai-helper-content" :class="{ active: isAIHelperIframeShow }" v-draggable>
       <div class="ai-helper-top">
         <q-img :src="commonImg('close-black.svg')" loading="lazy" class="btn-close" @click="closeAIHelper"></q-img>
@@ -28,17 +28,15 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, onMounted } from "vue"
+  import { onMounted } from "vue"
   import { useAIHelperEvent } from "src/hook/useAIHelperEvent"
   import { useImage } from "src/hook/useImage"
 
-  // const {  aiIcon } = useSiteImg()
   const { commonImg, aiImg } = useImage()
   const { iframeOrigin, iframeUrl, isAIHelperShow, isAIHelperIframeShow, aiHelperIframeRef, closeAIHelper } =
     useAIHelperEvent()
 
   onMounted(() => {
-    console.log("ai helper")
     iframeOrigin.value = "https://assistancebot.gpsriowdl.com"
     iframeUrl.value = "https://assistancebot.gpsriowdl.com/assistant.html"
   })

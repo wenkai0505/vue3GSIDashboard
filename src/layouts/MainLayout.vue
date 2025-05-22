@@ -196,10 +196,9 @@
         <router-view v-if="isLoading" />
       </q-page>
     </q-page-container>
+    <AIHelper />
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
-  <AIHelper />
-  <div>test</div>
 </template>
 
 <script lang="ts">
