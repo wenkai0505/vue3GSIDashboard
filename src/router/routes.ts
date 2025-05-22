@@ -2285,7 +2285,7 @@ export const routes: RouteRecordRaw[] = [
               icon: "account_balance_wallet",
               // TODO: menuShow、permission
               menuShow: ["admin"],
-              permission: [PERMISSION.Enums.S_A_MASTER_BET_REPORT_VIEW]
+              permission: [PERMISSION.Enums.S_F_AURORA_OVERVIEW_REPORT]
             }
           }
           /*{
@@ -2339,7 +2339,7 @@ export const routes: RouteRecordRaw[] = [
           ],
           icon: "member manage",
           menuShow: ["admin"],
-          permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT]
+          permission: [PERMISSION.Enums.S_M_AURORA_AGENT_MANAGEMENT]
         },
         children: [
           {
@@ -2349,7 +2349,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "代理設定", i18nKey: "menu.proxy_settings", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin"],
-              permission: [PERMISSION.Enums.S_F_MASTER_MANAGEMENT]
+              permission: [PERMISSION.Enums.S_F_AURORA_AGENT_MANAGEMENT]
             },
             children: [
               {

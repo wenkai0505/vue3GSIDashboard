@@ -360,7 +360,7 @@
           let menuShows = route.meta.menuShow.includes(appMode)
 
           //權限管理-主選單,總控暫時不判斷
-          if (route.meta.permission && menuShows && appMode !== ENV_MODE_ENUM.ADMIN && route.path !== "/Home") {
+          if (route.meta.permission && menuShows && route.path !== "/Home") {
             const permission = route.meta.permission
             menuShows = permission.some((permissionId: number) => {
               if (permissionStore.permission.hasOwnProperty(permissionId)) {
@@ -434,7 +434,7 @@
             let menushow = child.meta.menuShow.includes(appMode)
 
             //權限功能,總控暫時不判斷
-            if (child.meta.permission && menushow && appMode !== ENV_MODE_ENUM.ADMIN) {
+            if (child.meta.permission && menushow) {
               const permissionNames = child.meta.permission
 
               let foundViewPermission = false
