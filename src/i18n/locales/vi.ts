@@ -556,7 +556,8 @@ export default {
     "social_marketing": "marketing xã hội",
     "ai_settings": "Cài đặt AI",
     "proxy_settings": "Cài đặt proxy",
-    "agent_report": "Báo cáo đại lý"
+    "agent_report": "Báo cáo đại lý",
+    "sales_assistant": "Trợ lý bán hàng"
   },
   "btn": {
     "query": "thông số",
@@ -641,7 +642,8 @@ export default {
     "data_adjustment": "Điều chỉnh dữ liệu",
     "check_the_details": "Kiểm tra chi tiết",
     "add_call_tasks": "Thêm nhiệm vụ gọi",
-    "translate": "Nút"
+    "translate": "Nút",
+    "recalculate": "Tính lại"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1255,7 +1257,8 @@ export default {
     "win_or_lose": "Thắng thua",
     "task_name": "Tên nhiệm vụ gọi",
     "import_number": "Số lượng nhập khẩu thành công",
-    "answer_number": "Số lượng kết nối"
+    "answer_number": "Số lượng kết nối",
+    "other_fees": "Chi phí khác"
   },
   "message": {
     "success": "Thành công",
@@ -1717,12 +1720,19 @@ export default {
     "pose_action": "Tư thế và hành động",
     "outfit": "Trang phục",
     "facial_expression": "Biểu cảm khuôn mặt",
-    "please_keywords_food": "Vui lòng nhập từ khóa (vd: du lịch, ẩm thực)",
+    "please_keywords_food": "Vui lòng cung cấp từ khóa hình ảnh",
     "preview_post_caption": "Khu vực chỉnh sửa bản nháp bài đăng",
-    "generate_image_content": "Tạo hình ảnh và nội dung",
+    "generate_image_content": "Tạo hình ảnh",
     "confirm_publishing": "Xác nhận đăng bài",
     "minimum_first_deposit": "Số tiền gửi tối thiểu đầu tiên",
-    "this_area_will_display": "Hệ thống sẽ tạo nội dung, bạn có thể chỉnh sửa tại đây."
+    "this_area_will_display": "Hệ thống sẽ tạo nội dung, bạn có thể chỉnh sửa tại đây.",
+    "image_command": "Lệnh hình ảnh",
+    "copy_command": "Lệnh nội dung",
+    "generatecmd": "Lệnh tạo nội dung",
+    "preview_copy": "Xem trước nội dung",
+    "generate_copy": "Tạo nội dung",
+    "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
+    "preview_image": "Xem trước hình ảnh"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

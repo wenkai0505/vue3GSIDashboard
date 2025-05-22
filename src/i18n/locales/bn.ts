@@ -641,7 +641,8 @@ export default {
     "data_adjustment": "তথ্য সমন্বয়",
     "check_the_details": "",
     "add_call_tasks": "",
-    "translate": "অনুবাদ বোতাম"
+    "translate": "অনুবাদ বোতাম",
+    "recalculate": "পুনরায় গণনা করুন"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1255,7 +1256,8 @@ export default {
     "win_or_lose": "জয় বা পরাজয়",
     "task_name": "কাজের নাম কল",
     "import_number": "সফল আমদানি সংখ্যা",
-    "answer_number": "উত্তর সংখ্যা"
+    "answer_number": "উত্তর সংখ্যা",
+    "other_fees": "অন্যান্য ফি"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1717,12 +1719,19 @@ export default {
     "pose_action": "অঙ্গভঙ্গি ও কৃত্য",
     "outfit": "পোশাক",
     "facial_expression": "মুখাবয়বের অভিব্যক্তি",
-    "please_keywords_food": "অনুগ্রহ করে কীওয়ার্ড লিখুন (যেমন: ভ্রমণ, খাবার)",
+    "please_keywords_food": "অনুগ্রহ করে ছবি তৈরির কীওয়ার্ড দিন",
     "preview_post_caption": "পোস্ট ক্যাপশন সম্পাদক প্রাকদর্শন",
-    "generate_image_content": "ছবি ও বিষয়বস্তু তৈরি করুন",
+    "generate_image_content": "ছবি তৈরি করুন",
     "confirm_publishing": "প্রকাশ নিশ্চিত করুন",
     "minimum_first_deposit": "সর্বনিম্ন প্রথম জমা",
-    "this_area_will_display": "সিস্টেম কনটেন্ট তৈরি করবে, আপনি এখানে সম্পাদনা ও সংশোধন করতে পারবেন।"
+    "this_area_will_display": "সিস্টেম কনটেন্ট তৈরি করবে, আপনি এখানে সম্পাদনা ও সংশোধন করতে পারবেন।",
+    "image_command": "ইমেজ কমান্ড",
+    "copy_command": "কপি কমান্ড",
+    "generatecmd": "কপি তৈরি কমান্ড",
+    "preview_copy": "প্রিভিউ কপি",
+    "generate_copy": "কপি তৈরি করুন",
+    "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
+    "preview_image": "ছবি প্রিভিউ দেখুন"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

@@ -556,7 +556,8 @@ export default {
     "social_marketing": "ソーシャルマーケティング",
     "ai_settings": "AI設定",
     "proxy_settings": "プロキシ設定",
-    "agent_report": "エージェントレポート"
+    "agent_report": "エージェントレポート",
+    "sales_assistant": "セールスアシスタント"
   },
   "btn": {
     "query": "フィルター",
@@ -641,7 +642,8 @@ export default {
     "data_adjustment": "データ調整",
     "check_the_details": "詳細を確認する",
     "add_call_tasks": "呼び出しタスクを追加",
-    "translate": "翻訳ボタン"
+    "translate": "翻訳ボタン",
+    "recalculate": "再計算する"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1255,7 +1257,8 @@ export default {
     "win_or_lose": "勝敗",
     "task_name": "タスク名を呼び出す",
     "import_number": "成功したインポート数",
-    "answer_number": "接続数"
+    "answer_number": "接続数",
+    "other_fees": "その他の費用"
   },
   "message": {
     "success": "成功",
@@ -1717,12 +1720,19 @@ export default {
     "pose_action": "ポーズと動き",
     "outfit": "服装",
     "facial_expression": "表情",
-    "please_keywords_food": "キーワードを入力してください（例：旅行、グルメ）",
+    "please_keywords_food": "画像のキーワードを入力してください",
     "preview_post_caption": "投稿文キャプション編集プレビュー",
-    "generate_image_content": "画像とコンテンツを生成",
+    "generate_image_content": "画像を生成",
     "confirm_publishing": "投稿を確認",
     "minimum_first_deposit": "最低初回入金",
-    "this_area_will_display": "システムが内容を生成します。ここで編集・調整できます。"
+    "this_area_will_display": "システムが内容を生成します。ここで編集・調整できます。",
+    "image_command": "画像コマンド",
+    "copy_command": "コピーコマンド",
+    "generatecmd": "コピー生成コマンド",
+    "preview_copy": "コピーのプレビュー",
+    "generate_copy": "コピーを生成",
+    "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
+    "preview_image": "画像をプレビューする"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

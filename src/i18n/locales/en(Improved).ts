@@ -556,7 +556,8 @@ export default {
     "social_marketing": "",
     "ai_settings": "",
     "proxy_settings": "",
-    "agent_report": ""
+    "agent_report": "",
+    "sales_assistant": ""
   },
   "btn": {
     "query": "",
@@ -641,7 +642,8 @@ export default {
     "data_adjustment": "",
     "check_the_details": "",
     "add_call_tasks": "",
-    "translate": ""
+    "translate": "",
+    "recalculate": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1255,7 +1257,8 @@ export default {
     "win_or_lose": "",
     "task_name": "",
     "import_number": "",
-    "answer_number": ""
+    "answer_number": "",
+    "other_fees": ""
   },
   "message": {
     "success": "",
@@ -1722,7 +1725,14 @@ export default {
     "generate_image_content": "",
     "confirm_publishing": "",
     "minimum_first_deposit": "",
-    "this_area_will_display": ""
+    "this_area_will_display": "",
+    "image_command": "",
+    "copy_command": "",
+    "generatecmd": "",
+    "preview_copy": "",
+    "generate_copy": "",
+    "please_provide_copywriting_keywords": "",
+    "preview_image": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

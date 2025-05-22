@@ -556,7 +556,8 @@ export default {
     "social_marketing": "pemasaran sosial",
     "ai_settings": "Tetapan AI",
     "proxy_settings": "Tetapan Proksi",
-    "agent_report": "Laporan Ejen"
+    "agent_report": "Laporan Ejen",
+    "sales_assistant": "Pembantu Jualan"
   },
   "btn": {
     "query": "Parameter",
@@ -641,7 +642,8 @@ export default {
     "data_adjustment": "Pelarasan data",
     "check_the_details": "Semak butiran",
     "add_call_tasks": "Tambah tugas panggilan",
-    "translate": "Butang Terjemahan"
+    "translate": "Butang Terjemahan",
+    "recalculate": "Kira semula"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1255,7 +1257,8 @@ export default {
     "win_or_lose": "Menang atau Kalah",
     "task_name": "Panggil Nama Tugas",
     "import_number": "Jumlah Import Berjaya",
-    "answer_number": "Bilangan Jawaban"
+    "answer_number": "Bilangan Jawaban",
+    "other_fees": "Caj lain"
   },
   "message": {
     "success": "Berjaya",
@@ -1717,12 +1720,19 @@ export default {
     "pose_action": "Gaya dan Pergerakan",
     "outfit": "Pakaian",
     "facial_expression": "Riak Wajah",
-    "please_keywords_food": "Sila Masukkan Kata Kunci (cth: Pelancongan, Makanan)",
+    "please_keywords_food": "Sila berikan kata kunci gambar",
     "preview_post_caption": "Pratonton Kawasan Suntingan Pos",
-    "generate_image_content": "Jana Gambar dan Kandungan",
+    "generate_image_content": "Hasilkan Imej",
     "confirm_publishing": "Sahkan Siaran",
     "minimum_first_deposit": "Deposit minimum pertama",
-    "this_area_will_display": "Sistem akan menjana kandungan. Anda boleh sunting dan laraskan di sini."
+    "this_area_will_display": "Sistem akan menjana kandungan. Anda boleh sunting dan laraskan di sini.",
+    "image_command": "Arahan Imej",
+    "copy_command": "Arahan Salinan",
+    "generatecmd": "Arahan Hasilkan Salinan",
+    "preview_copy": "Pratonton Salinan",
+    "generate_copy": "Hasilkan Salinan",
+    "please_provide_copywriting_keywords": "Sila berikan kata kunci teks",
+    "preview_image": "Pratonton Imej"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
