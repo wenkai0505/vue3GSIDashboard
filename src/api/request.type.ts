@@ -1831,3 +1831,11 @@ export type GetShareholderNested = BaseRequest & {
   start: number
   end: number
 }
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}

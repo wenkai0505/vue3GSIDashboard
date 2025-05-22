@@ -167,7 +167,6 @@ export const shareholdersNestedDetailExport = async (params: Request.GetSharehol
 }
 
 //取得數據
-
 export const shareholderStatistics = async (event_id: string) => {
   return await get<Response.GetCommissionDetailList>(
     `/shareholders/events/${event_id}/statistics/game`,
@@ -176,4 +175,12 @@ export const shareholderStatistics = async (event_id: string) => {
       name: "getShareholdersDetail"
     }
   )
+}
+//更新數據
+
+export const updateShareholderStatistics = async (event_id: string, statistics: Request.GetShareholderStatistics[]) => {
+  const payload = {
+    list: statistics
+  }
+  return put(`/shareholders/events/${event_id}/statistics/game`, payload, { name: "updateShareholderStatistics" })
 }

@@ -59,11 +59,11 @@
               </q-td>
 
               <!-- 股東佔成 -->
-              <q-td key="base_rate" :props="props"> {{ props.row.base_rate }}% </q-td>
+              <q-td key="base_rate" :props="props"> {{ props.row.base_rate }} / {{ rate_base }} </q-td>
               <!-- 活耀佔成 -->
-              <q-td key="active_rate" :props="props"> {{ props.row.active_rate }}% </q-td>
+              <q-td key="active_rate" :props="props"> {{ props.row.active_rate }} / {{ rate_base }} </q-td>
               <!-- 結算佔成 -->
-              <q-td key="settlement_rate" :props="props"> {{ props.row.settlement_rate }}% </q-td>
+              <q-td key="settlement_rate" :props="props"> {{ props.row.settlement_rate }} / {{ rate_base }} </q-td>
               <!-- 佣金金額 -->
               <q-td key="commission" :props="props">
                 {{ moneyFormat(props.row.commission) }}
@@ -71,14 +71,17 @@
 
               <!-- 狀態 -->
               <q-td key="status" :props="props">
-                <template v-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_PENDING">
+                <template v-if="props.row.status === 0">
                   {{ $t("reward_status.pending") }}
                 </template>
-                <template v-else-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_SUCCESS">
+                <template v-if="props.row.status === 1">
+                  {{ $t("process_status.settled") }}
+                </template>
+                <template v-else-if="props.row.status === 2">
                   {{ $t("reward_status.done") }}
                 </template>
-                <template v-else>
-                  {{ $t(PROCESS_STATUS.I18nKeys[props.row.status as PROCESS_STATUS.Enums]) || "" }}
+                <template v-else-if="props.row.status === 4">
+                  {{ $t("reward_status.cancelled") }}
                 </template>
               </q-td>
               <!-- 功能 -->
@@ -92,10 +95,11 @@
                 >
                   {{ $t("btn.force_send") }}
                 </q-btn>-->
+
                 <template v-if="Number(status) === PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED">
                   <q-btn
-                    :color="props.row.status !== 0 ? 'grey' : 'green'"
-                    :disable="props.row.status !== 0"
+                    :color="props.row.status !== 0 && props.row.status !== 1 ? 'grey' : 'green'"
+                    :disable="props.row.status !== 0 && props.row.status !== 1"
                     class="q-mr-md"
                     @click="onDistributionSingle(props.row)"
                   >
@@ -103,13 +107,30 @@
                   </q-btn>
 
                   <q-btn
-                    :color="props.row.status !== 0 ? 'grey' : 'red'"
-                    :disable="props.row.status !== 0"
+                    :color="props.row.status !== 0 && props.row.status !== 1 ? 'grey' : 'red'"
+                    :disable="props.row.status !== 0 && props.row.status !== 1"
                     class="q-mr-md"
                     @click="onCancel(props.row)"
                   >
                     {{ $t("btn.cancel") }}
                   </q-btn>
+                  <!--<q-btn
+                    :color="props.row.status === 0 || props.row.status === 1 ? 'green' : 'grey'"
+                    :disable="!(props.row.status === 0 || props.row.status === 1)"
+                    class="q-mr-md"
+                    @click="onDistributionSingle(props.row)"
+                  >
+                    {{ $t("btn.distribute") }}
+                  </q-btn>
+
+                  <q-btn
+                    :color="props.row.status === 0 || props.row.status === 1 ? 'red' : 'grey'"
+                    :disable="!(props.row.status === 0 || props.row.status === 1)"
+                    class="q-mr-md"
+                    @click="onCancel(props.row)"
+                  >
+                    {{ $t("btn.cancel") }}
+                  </q-btn>-->
                 </template>
                 <template v-else>
                   <q-btn :color="'grey'" :disable="true" class="q-mr-md">
@@ -182,7 +203,9 @@
             <tbody>
               <tr v-for="item in statisticsDate" :key="item.game_type">
                 <td align="right">
-                  <span>{{ $t(item.type_name) }}</span>
+                  <span>
+                    {{ t(GAME_TYPE.I18nKeys[item.game_type as GAME_TYPE.Enums] || "table_header.other_fees") }}
+                  </span>
                 </td>
                 <td>
                   <q-number
@@ -192,6 +215,7 @@
                     square
                     :options="generalOptions"
                     @focus="clearIfZero(item, 'valid_bet')"
+                    @update:model-value="recalculateTotal"
                   />
                 </td>
                 <td>
@@ -202,6 +226,7 @@
                     square
                     :options="generalOptions"
                     @focus="clearIfZero(item, 'prize_amount')"
+                    @update:model-value="recalculateTotal"
                   />
                 </td>
                 <td align="right">
@@ -213,17 +238,23 @@
                   <span>{{ $t("common.total") }}</span>
                 </td>
                 <td>
-                  <span>{{ total_valid_bet }}</span>
+                  <span>{{ moneyFormat(total_valid_bet) }}</span>
                 </td>
                 <td>
-                  <span>{{ total_prize_amount }}</span>
+                  <span>{{ moneyFormat(total_prize_amount) }}</span>
                 </td>
                 <td>
-                  <span>{{ total_profit }}</span>
+                  <span>{{ moneyFormat(total_profit) }}</span>
                 </td>
               </tr>
             </tbody>
           </q-markup-table>
+        </div>
+
+        <div class="col-12 q-mt-lg" style="justify-content: end; display: flex">
+          <q-btn @click="updatedStatisticsDate" style="background-color: #2196f3; color: white">
+            {{ $t("btn.recalculate") }}
+          </q-btn>
         </div>
       </div>
     </template>
@@ -247,7 +278,8 @@
     postShareholdersDetailMandatoryDist,
     shareholdersDetailCancel,
     shareholdersDetailExport,
-    shareholderStatistics
+    shareholderStatistics,
+    updateShareholderStatistics
   } from "@/api/shareholdersSetting"
 
   import type { ShareholdersCancell, ShareholdersDistribution, GetShareholdersDetails } from "@/api/request.type"
@@ -259,6 +291,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import { useQueryStore } from "src/stores/queryStore"
+  import { update } from "ramda"
 
   const { permission } = usePermission()
   const $q = useQuasar()
@@ -419,8 +452,6 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
-        closecancellBatchLoading()
-        closecancellBatch()
       } else {
         $q.notify({
           type: "negative",
@@ -429,6 +460,8 @@
           timeout: 300
         })
       }
+      closecancellBatchLoading()
+      closecancellBatch()
     } catch {
       $q.notify({
         type: "negative",
@@ -609,7 +642,7 @@
   async function onEdit() {
     const response = await shareholderStatistics(route.params.id as string)
     if (response?.code === 0) {
-      console.log(response.data.list)
+      statisticsDate.value = response.data.list
     } else {
       $q.notify({
         type: "negative",
@@ -618,50 +651,84 @@
         timeout: 300
       })
     }
-    statisticsDate.value = [
-      {
-        game_type: 1,
-        valid_bet: 10,
-        prize_amount: 60,
-        profit: 70
-      },
-      {
-        game_type: 2,
-        valid_bet: 20,
-        prize_amount: 50,
-        profit: 80
-      }
-    ]
-
-    statisticsDate.value = statisticsDate.value.map((stat) => {
+    /*statisticsDate.value = statisticsDate.value.map((stat) => {
       const matched = queryStore.gameTypeList.find((item) => item.value === stat.game_type)
       return {
         ...stat,
         type_name: matched ? GAME_TYPE.I18nKeys[stat.game_type as keyof typeof GAME_TYPE.I18nKeys] : undefined
       }
+    })*/
+    const currencyID = statisticsDate.value[0]?.currency_id || 1
+
+    const existingGameTypeIDs = new Set(statisticsDate.value.map((item) => item.game_type))
+
+    // 檢查 queryStore 中有無缺漏的 GameType，若缺少就補上
+    queryStore.gameTypeList.forEach((game: any) => {
+      if (!existingGameTypeIDs.has(game.value)) {
+        statisticsDate.value.push({
+          game_type: game.value,
+          currency_id: currencyID,
+          valid_bet: 0,
+          prize_amount: 0,
+          profit: 0
+        })
+      }
     })
-    console.log(statisticsDate.value)
+
+    statisticsDate.value.sort((a: any, b: any) => a.game_type - b.game_type)
+
+    recalculateTotal()
+
+    openDetailDialog()
+  }
+
+  function recalculateTotal() {
     total_valid_bet.value = statisticsDate.value.reduce((sum, stat) => sum + Number(stat.valid_bet || 0), 0)
     total_prize_amount.value = statisticsDate.value.reduce((sum, stat) => sum + Number(stat.prize_amount || 0), 0)
     total_profit.value = statisticsDate.value.reduce((sum, stat) => sum + Number(stat.profit || 0), 0)
+  }
 
-    openDetailDialog()
+  async function updatedStatisticsDate() {
+    console.log(statisticsDate.value)
+
+    openDetailLoading()
+    const response = await updateShareholderStatistics(route.params.id as string, statisticsDate.value)
+    if (response?.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: response.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closeDetailLoading()
+    closeDetailDialog()
   }
 
   function handleOpenDetail() {}
 
   function onAction(row: any) {
-    const { start, end } = route.query
+    const { start, end, currency, rate_base, status, version } = route.query
     router.push({
       name: "ShareholdersDetailNestedDetail",
       params: {
         event_id: event_id,
-        entry_id: row.id
+        entry_id: row.member_id
       },
       query: {
         start,
         end,
-        id: route.params.id
+        currency,
+        rate_base,
+        status,
+        version
       }
     })
   }
@@ -703,5 +770,11 @@
         }
       }
     }
+  }
+  ::v-deep(
+      .q-field--auto-height.q-field--dense .q-field__control,
+      .q-field--auto-height.q-field--dense .q-field__native
+    ) {
+    min-height: 30px !important;
   }
 </style>

@@ -363,6 +363,8 @@ export default {
     "published": "Published",
     "current_version": "Current Version",
     "calculating": "Calculating",
+    "scheduling": "Scheduling",
+    "bm": "Malay",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -556,7 +558,9 @@ export default {
     "social_marketing": "Social Marketing",
     "ai_settings": "AI settings",
     "proxy_settings": "Proxy Settings",
-    "agent_report": "Agent Report"
+    "agent_report": "Agent Report",
+    "sales_assistant": "Sales Assistant",
+    "ai_kol_post_schedule": "AI KOL Post Schedule"
   },
   "btn": {
     "query": "params",
@@ -640,7 +644,10 @@ export default {
     "publish": "Publish",
     "data_adjustment": "Data Adjustment",
     "check_the_details": "Check the details",
-    "add_call_tasks": "Add call tasks"
+    "add_call_tasks": "Add call tasks",
+    "translate": "Translate",
+    "recalculate": "Recalculate",
+    "add_schedule": "Add Schedule"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1254,7 +1261,15 @@ export default {
     "win_or_lose": "Win or Lose",
     "task_name": "Call Task Name",
     "import_number": "Successful Import Number",
-    "answer_number": "Answer Number"
+    "answer_number": "Answer Number",
+    "other_fees": "Other Fees",
+    "post_type": "Post Type",
+    "post_schedule": "Post Schedule",
+    "platform_selection": "Platform Selection",
+    "repeat_schedule": "Repeat Schedule",
+    "publish_date": "Publish Date & Time",
+    "created_by": "Created By",
+    "language": "Language"
   },
   "message": {
     "success": "Success",
@@ -1716,12 +1731,19 @@ export default {
     "pose_action": "Pose and Action",
     "outfit": "Outfit",
     "facial_expression": "Facial Expression",
-    "please_keywords_food": "Please Enter Keywords (e.g. Travel, Food)",
+    "please_keywords_food": "Please provide image keywords",
     "preview_post_caption": "Preview Post Caption Editor",
-    "generate_image_content": "Generate Image and Content",
+    "generate_image_content": "Generate Image",
     "confirm_publishing": "Confirm Publishing",
     "minimum_first_deposit": "Minimum first deposit",
-    "this_area_will_display": "This area will display the generated content, and you can make changes as needed."
+    "this_area_will_display": "This area will display the generated content, and you can make changes as needed.",
+    "image_command": "Image Command",
+    "copy_command": "Copy Command",
+    "generatecmd": "Generate Copy Cmd",
+    "preview_copy": "Preview Copy",
+    "generate_copy": "Generate Copy",
+    "please_provide_copywriting_keywords": "Please provide copywriting keywords",
+    "preview_image": "Preview Image"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

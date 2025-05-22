@@ -363,6 +363,8 @@ export default {
     "published": "已发布",
     "current_version": "当前版本",
     "calculating": "计算中",
+    "scheduling": "排程中",
+    "bm": "馬來語",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -556,7 +558,9 @@ export default {
     "social_marketing": "社群营销",
     "ai_settings": "AI 設定",
     "proxy_settings": "代理设置",
-    "agent_report": "代理報表"
+    "agent_report": "代理報表",
+    "sales_assistant": "销售助手",
+    "ai_kol_post_schedule": "AI KOL贴文排程"
   },
   "btn": {
     "query": "筛选",
@@ -640,7 +644,10 @@ export default {
     "publish": "发布",
     "data_adjustment": "数据调整",
     "check_the_details": "查看詳情",
-    "add_call_tasks": "新增呼叫任務"
+    "add_call_tasks": "新增呼叫任務",
+    "translate": "翻譯",
+    "recalculate": "重新计算",
+    "add_schedule": "新增排程"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1254,7 +1261,15 @@ export default {
     "win_or_lose": "输赢",
     "task_name": "呼叫任務名稱",
     "import_number": "成功导入数",
-    "answer_number": "接通数"
+    "answer_number": "接通数",
+    "other_fees": "其他费用",
+    "post_type": "贴文类型",
+    "post_schedule": "贴文排程",
+    "platform_selection": "平台选择",
+    "repeat_schedule": "重复排程",
+    "publish_date": "发布日期时间",
+    "created_by": "建立人员",
+    "language": "语言"
   },
   "message": {
     "success": "成功",
@@ -1716,12 +1731,19 @@ export default {
     "pose_action": "姿势与动作",
     "outfit": "穿着",
     "facial_expression": "表情",
-    "please_keywords_food": "请输入关键词（例：旅行、美食）",
+    "please_keywords_food": "請提供生成圖片關鍵字",
     "preview_post_caption": "预览帖文文案编辑区",
-    "generate_image_content": "生成图片与内容",
+    "generate_image_content": "生成图片",
     "confirm_publishing": "确认发布",
     "minimum_first_deposit": "最低首存",
-    "this_area_will_display": "系统会生成内容，您可以在此编辑调整"
+    "this_area_will_display": "系统会生成内容，您可以在此编辑调整",
+    "image_command": "图片指令",
+    "copy_command": "文案指令",
+    "generatecmd": "生成文案指令",
+    "preview_copy": "预览文案",
+    "generate_copy": "生成文案",
+    "please_provide_copywriting_keywords": "請提供文案關鍵字",
+    "preview_image": "预览图片"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

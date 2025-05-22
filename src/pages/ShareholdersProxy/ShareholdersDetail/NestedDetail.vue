@@ -140,13 +140,17 @@
   })
 
   function onBackTo() {
-    const { start, end, id } = route.query
+    const { start, end, currency, rate_base, status, version } = route.query
     router.push({
       name: "ShareholdersDetail",
       params: {
-        id: id
+        id: route.params.event_id as string
       },
       query: {
+        currency,
+        rate_base,
+        status,
+        version,
         start,
         end
       }

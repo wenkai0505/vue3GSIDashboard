@@ -363,6 +363,8 @@ export default {
     "published": "Publikasi berhasil",
     "current_version": "Versi Saat Ini",
     "calculating": "Sedang menghitung",
+    "scheduling": "Menjadwalkan",
+    "bm": "Malay",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -556,7 +558,9 @@ export default {
     "social_marketing": "pemasaran sosial",
     "ai_settings": "Pengaturan AI",
     "proxy_settings": "Pengaturan Proxy",
-    "agent_report": "Laporan Agen"
+    "agent_report": "Laporan Agen",
+    "sales_assistant": "Asisten Penjualan",
+    "ai_kol_post_schedule": "Jadwal Postingan AI KOL"
   },
   "btn": {
     "query": "parameter",
@@ -640,7 +644,10 @@ export default {
     "publish": "Publikasikan",
     "data_adjustment": "Penyesuaian data",
     "check_the_details": "Periksa detail",
-    "add_call_tasks": "Tambah tugas panggilan"
+    "add_call_tasks": "Tambah tugas panggilan",
+    "translate": "Terjemahan ",
+    "recalculate": "Hitung ulang",
+    "add_schedule": "Tambah Jadwal"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1254,7 +1261,15 @@ export default {
     "win_or_lose": "Menang atau Kalah",
     "task_name": "Nama Tugas Panggilan",
     "import_number": "Jumlah Impor Berhasil",
-    "answer_number": "Jumlah Jawaban"
+    "answer_number": "Jumlah Jawaban",
+    "other_fees": "Biaya lain",
+    "post_type": "Jenis Postingan",
+    "post_schedule": "Jadwal Postingan",
+    "platform_selection": "Pemilihan Platform",
+    "repeat_schedule": "Jadwal Ulang",
+    "publish_date": "Beranda & Waktu Post",
+    "created_by": "Dibuat oleh",
+    "language": "Bahasa"
   },
   "message": {
     "success": "Sukses",
@@ -1716,12 +1731,19 @@ export default {
     "pose_action": "Posisi dan Gerakan",
     "outfit": "Pakaian",
     "facial_expression": "Ekspresi Wajah",
-    "please_keywords_food": "Masukkan Kata Kunci (misal: Travel, Kuliner)",
+    "please_keywords_food": "Mohon berikan kata kunci gambar",
     "preview_post_caption": "Pratinjau Editor Teks Postingan",
-    "generate_image_content": "Hasilkan Gambar dan Konten",
+    "generate_image_content": "Hasilkan Gambar",
     "confirm_publishing": "Konfirmasi Publikasi",
     "minimum_first_deposit": "Setoran pertama minimum",
-    "this_area_will_display": "Sistem akan menghasilkan konten, Anda dapat mengeditnya di sini."
+    "this_area_will_display": "Sistem akan menghasilkan konten, Anda dapat mengeditnya di sini.",
+    "image_command": "Perintah Gambar",
+    "copy_command": "Perintah Salinan",
+    "generatecmd": "Perintah Buat Salinan",
+    "preview_copy": "Pratinjau Salinan",
+    "generate_copy": "Hasilkan Salinan",
+    "please_provide_copywriting_keywords": "Mohon berikan kata kunci teks",
+    "preview_image": "Pratinjau Gambar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

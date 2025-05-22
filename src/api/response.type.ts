@@ -2408,8 +2408,9 @@ export type AddShareholderProxyItem = {
 }
 
 export type GetShareholderStatistics = {
+  currency_id?: number
   game_type?: number
-  valid_bet?: number
-  prize_amount: number
-  profit: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
 }

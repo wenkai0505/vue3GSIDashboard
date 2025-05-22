@@ -363,6 +363,8 @@ export default {
     "published": "Publicado",
     "current_version": "Versión actual",
     "calculating": "Calculando",
+    "scheduling": "Programando",
+    "bm": "Malay",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -556,7 +558,9 @@ export default {
     "social_marketing": "marketing social",
     "ai_settings": "Configuración de IA",
     "proxy_settings": "Configuración de proxy",
-    "agent_report": "Informe del Agente"
+    "agent_report": "Informe del Agente",
+    "sales_assistant": "Asistente de ventas",
+    "ai_kol_post_schedule": "Calendario de publicaciones AI KOL"
   },
   "btn": {
     "query": "parámetros",
@@ -640,7 +644,10 @@ export default {
     "publish": "Publicar",
     "data_adjustment": "Ajuste de datos",
     "check_the_details": "Ver detalles",
-    "add_call_tasks": "Agregar tareas de llamada"
+    "add_call_tasks": "Agregar tareas de llamada",
+    "translate": "Traducción",
+    "recalculate": "Recalcular",
+    "add_schedule": "Agregar programación"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1254,7 +1261,15 @@ export default {
     "win_or_lose": "Ganar o perder",
     "task_name": "Llamar Nombre de Tarea",
     "import_number": "Número de Importación Exitosa",
-    "answer_number": "Número de Respuestas"
+    "answer_number": "Número de Respuestas",
+    "other_fees": "Otros cargos",
+    "post_type": "Tipo de publicación",
+    "post_schedule": "Calendario de publicaciones",
+    "platform_selection": "Selección de plataforma",
+    "repeat_schedule": "Ubicar programación repetida",
+    "publish_date": "Tiempo y fecha de publicación",
+    "created_by": "Creado por",
+    "language": "Idioma"
   },
   "message": {
     "success": "Éxito",
@@ -1716,12 +1731,19 @@ export default {
     "pose_action": "Postura y acción",
     "outfit": "Atuendo",
     "facial_expression": "Expresión facial",
-    "please_keywords_food": "Ingrese palabras clave (ej.: Viaje, Comida)",
+    "please_keywords_food": "Proporcione palabras clave para la imagen",
     "preview_post_caption": "Vista previa del editor de publicación",
-    "generate_image_content": "Generar imagen y contenido",
+    "generate_image_content": "Generar Imagen",
     "confirm_publishing": "Confirmar publicación",
     "minimum_first_deposit": "Depósito mínimo inicial",
-    "this_area_will_display": "El sistema generará contenido. Puedes editarlo aquí."
+    "this_area_will_display": "El sistema generará contenido. Puedes editarlo aquí.",
+    "image_command": "Comando de Imagen",
+    "copy_command": "Comando de Copia",
+    "generatecmd": "Comando Generar Texto",
+    "preview_copy": "Vista previa del texto",
+    "generate_copy": "Generar Texto",
+    "please_provide_copywriting_keywords": "Proporcione palabras clave del texto",
+    "preview_image": "Vista previa de imagen"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
