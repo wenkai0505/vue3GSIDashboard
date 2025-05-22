@@ -358,6 +358,12 @@ export default {
     "call_success": "โทรสำเร็จ",
     "call_duration": "ระยะเวลาการโทร",
     "call_failed": "โทรล้มเหลว",
+    "external_information": "ข้อมูลภายนอก",
+    "unpublished": "ยังไม่เผยแพร่",
+    "published": "เผยแพร่แล้ว",
+    "current_version": "เวอร์ชันปัจจุบัน",
+    "calculating": "กำลังคำนวณ",
+    "scheduling": "กำลังตั้งเวลา",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -549,7 +555,11 @@ export default {
     "ai_agent": "ตัวแทน AI",
     "ads_marketing_service": "บริการการตลาด ADS",
     "social_marketing": "การตลาดโซเชียล",
-    "ai_settings": "การตั้งค่า AI"
+    "ai_settings": "การตั้งค่า AI",
+    "proxy_settings": "การตั้งค่า Proxy",
+    "agent_report": "รายงานตัวแทน",
+    "sales_assistant": "ผู้ช่วยฝ่ายขาย",
+    "ai_kol_post_schedule": "AI KOL ตารางโพสต์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -628,7 +638,15 @@ export default {
     "batch_delete": "ลบแบบกลุ่ม",
     "call": "โทรออก",
     "play": "เล่น",
-    "pop_up_switch": "สวิตช์ป๊อปอัพ"
+    "pop_up_switch": "สวิตช์ป๊อปอัพ",
+    "unpublish": "ยกเลิกการเผยแพร่",
+    "publish": "เผยแพร่",
+    "data_adjustment": "การปรับข้อมูล",
+    "check_the_details": "ตรวจสอบรายละเอียด",
+    "add_call_tasks": "เพิ่มงานโทรศัพท์",
+    "translate": "ปุ่มแปล",
+    "recalculate": "คำนวณใหม่",
+    "add_schedule": "เพิ่มการตั้งเวลา"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1236,7 +1254,21 @@ export default {
     "dial_out_time": "เวลาที่โทรออก",
     "intent": "สถานะเจตนา",
     "betting_method": "วิธีการเดิมพัน",
-    "kol_message_center": "ศูนย์ข้อความของ KOL"
+    "kol_message_center": "ศูนย์ข้อความของ KOL",
+    "publication_status": "สถานะการเผยแพร่",
+    "product _category": "หมวดหมู่สินค้า",
+    "win_or_lose": "แพ้ชนะ",
+    "task_name": "ชื่อภารกิจเรียก",
+    "import_number": "จำนวนการนำเข้าที่สำเร็จ",
+    "answer_number": "จำนวนการเชื่อมต่อ",
+    "other_fees": "ค่าธรรมเนียมอื่น ๆ",
+    "post_type": "ประเภทโพสต์",
+    "post_schedule": "ตารางโพสต์",
+    "platform_selection": "เลือกแพลตฟอร์ม",
+    "repeat_schedule": "กำหนดการซ้ำ",
+    "publish_date": "วันและเวลาที่โพสต์",
+    "created_by": "ผู้สร้าง",
+    "language": "ภาษา"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1698,12 +1730,19 @@ export default {
     "pose_action": "ท่าทางและการเคลื่อนไหว",
     "outfit": "เครื่องแต่งกาย",
     "facial_expression": "สีหน้า",
-    "please_keywords_food": "กรุณาใส่คำสำคัญ (เช่น ท่องเที่ยว, อาหาร)",
+    "please_keywords_food": "กรุณาระบุคำหลักสำหรับสร้างภาพ",
     "preview_post_caption": "ตัวอย่างพื้นที่แก้ไขข้อความโพสต์",
-    "generate_image_content": "สร้างภาพและเนื้อหา",
+    "generate_image_content": "สร้างรูปภาพ",
     "confirm_publishing": "ยืนยันการโพสต์",
     "minimum_first_deposit": "เงินฝากขั้นต่ำแรก",
-    "this_area_will_display": "ระบบจะสร้างเนื้อหาให้ คุณสามารถแก้ไขและปรับแต่งได้ที่นี่"
+    "this_area_will_display": "ระบบจะสร้างเนื้อหาให้ คุณสามารถแก้ไขและปรับแต่งได้ที่นี่",
+    "image_command": "คำสั่งรูปภาพ",
+    "copy_command": "คำสั่งข้อความ",
+    "generatecmd": "คำสั่งสร้างข้อความ",
+    "preview_copy": "แสดงตัวอย่างข้อความ",
+    "generate_copy": "สร้างข้อความ",
+    "please_provide_copywriting_keywords": "กรุณาระบุคำหลักสำหรับข้อความ",
+    "preview_image": "แสดงตัวอย่างภาพ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2212,5 +2251,14 @@ export default {
     "more_than_items": "มากกว่า {limit} ชิ้นขึ้นไป",
     "more_than_units": "มากกว่า {limit} เครื่องขึ้นไป",
     "more_than_100000": "มากกว่า {limit} ขึ้นไป"
+  },
+  "process_status": {
+    "pendings": "รอดำเนินการ",
+    "cancelled": "ยกเลิก",
+    "settled": "ตัดสินแล้ว",
+    "published": "เผยแพร่แล้ว",
+    "processing": "กำลังดำเนินการ",
+    "success": "ดำเนินการสำเร็จ",
+    "failed": "ล้มเหลว"
   }
 };

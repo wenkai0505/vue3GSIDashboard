@@ -29,6 +29,136 @@ export const routes: RouteRecordRaw[] = [
           }
         ]
       },
+      {
+        path: "/AiManagement",
+        name: "AiManagement",
+        redirect: "/AiManagement/AiKol/",
+        meta: {
+          breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
+          icon: "ai",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AiManagement/AiKol/",
+            component: () => import("pages/AiManagement/AiKol/Index.vue"),
+            name: "AiKol",
+            redirect: "/AiManagement/AiKol/Detail",
+            meta: {
+              breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_KOL]
+            },
+            children: [
+              {
+                path: "",
+                name: "AiKolOverview",
+                component: () => import("pages/AiManagement/AiKol/Detail/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolDetail/:id",
+                name: "AiKolDetail",
+                component: () => import("pages/AiManagement/AiKol/Detail/Detail.vue"),
+                meta: {
+                  breadcrumb: [{ name: "", i18nKey: "menu.ai_kol_overview", link: "/" }],
+                  backRouteName: "AiKolOverview",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "AiKolPostGeneration",
+                name: "AiKolPostGeneration",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
+                meta: {}
+              }
+              /*{
+                path: "AiKolPostScheduling",
+                name: "AiKolPostScheduling",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/Index.vue"),
+                redirect: "/AiManagement/AiKol/AiKolPostScheduling/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/List.vue"),
+                    name: "AiKolPostSchedulingList",
+                    meta: {}
+                  }
+                  {
+                    path: "Add",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
+                    name: "AiKolPostSchedulingAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
+                    name: "AiKolPostSchedulingEdit",
+                    meta: {}
+                  }
+                ]
+              }*/
+            ]
+          },
+          {
+            path: "/AiManagement/AiVoiceBot/",
+            component: () => import("pages/AiManagement/AiVoiceBot/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "AI語音助手", i18nKey: "menu.ai_voice_bot", link: "/" }],
+              icon: "robot",
+              menuShow: ["admin", "agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_AI_VOICE_BOT]
+            },
+            children: [
+              {
+                path: "TaskList",
+                name: "TaskList",
+                component: () => import("pages/AiManagement/AiVoiceBot/List.vue"),
+                meta: {}
+              },
+              {
+                path: "SingleCall",
+                name: "SingleCall",
+                component: () => import("pages/AiManagement/AiVoiceBot/SingleCall.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        path: "/AdsManagement",
+        redirect: "/AdsManagement/SocialMarketing",
+        meta: {
+          breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
+          icon: "ads",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_ADS_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AdsManagement/SocialMarketing",
+            component: () => import("pages/AdsManagement/SocialMarketing/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "社群行銷", i18nKey: "menu.social_marketing", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_ADS_SOCIAL_MEDIA]
+            },
+            children: [
+              {
+                path: "",
+                name: "SocialMarketingSetting",
+                component: () => import("pages/AdsManagement/SocialMarketing/Edit.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
       // {
       //   path: '/Credit',
       //   component: () => import('pages/Credit.vue'),
@@ -982,74 +1112,6 @@ export const routes: RouteRecordRaw[] = [
               permission: [PERMISSION.Enums.A_F_PROMOTION_VERIFY]
             }
           }*/
-        ]
-      },
-
-      {
-        path: "/AiManagement",
-        name: "AiManagement",
-        redirect: "/AiManagement/AiKol/",
-        meta: {
-          breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
-          icon: "ai",
-          menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
-        },
-        children: [
-          {
-            path: "/AiManagement/AiKol/",
-            component: () => import("pages/AiManagement/AiKol/Index.vue"),
-            name: "AiKol",
-            redirect: "/AiManagement/AiKol/Detail",
-            meta: {
-              breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_AI_KOL]
-            },
-            children: [
-              {
-                path: "",
-                name: "AiKolOverview",
-                component: () => import("pages/AiManagement/AiKol/Detail/Index.vue"),
-                meta: {}
-              },
-              {
-                path: "AiKolDetail/:id",
-                name: "AiKolDetail",
-                component: () => import("pages/AiManagement/AiKol/Detail/Detail.vue"),
-                meta: {
-                  breadcrumb: [{ name: "", i18nKey: "menu.ai_kol_overview", link: "/" }],
-                  backRouteName: "AiKolOverview",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "AiKolPostGeneration",
-                name: "AiKolPostGeneration",
-                component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
-                meta: {}
-              }
-            ]
-          },
-          {
-            path: "/AiManagement/SocialMarketing/",
-            component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
-            meta: {
-              breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_AI_VOICE_BOT]
-            },
-            children: [
-              {
-                path: "SocialMarketingSetting",
-                name: "SocialMarketingSetting",
-                component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
-                meta: {}
-              }
-            ]
-          }
         ]
       },
       {

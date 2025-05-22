@@ -358,6 +358,12 @@ export default {
     "call_success": "Chamada bem-sucedida",
     "call_duration": "Duração da chamada",
     "call_failed": "Chamada falhada",
+    "external_information": "Informação externa",
+    "unpublished": "Não publicado",
+    "published": "Publicado",
+    "current_version": "Versão atual",
+    "calculating": "Calculando",
+    "scheduling": "Agendando",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -549,7 +555,11 @@ export default {
     "ai_agent": "Agente de IA",
     "ads_marketing_service": "serviço de marketing ADS",
     "social_marketing": "marketing social",
-    "ai_settings": "Configurações de IA"
+    "ai_settings": "Configurações de IA",
+    "proxy_settings": "Configurações de proxy",
+    "agent_report": "Relatório do Agente",
+    "sales_assistant": "Assistente de vendas",
+    "ai_kol_post_schedule": "Agendamento de postagem AI KOL"
   },
   "btn": {
     "query": "parâmetros",
@@ -628,7 +638,15 @@ export default {
     "batch_delete": "Exclusão em lote",
     "call": "Chamar",
     "play": "Tocar",
-    "pop_up_switch": "Interruptor pop-up"
+    "pop_up_switch": "Interruptor pop-up",
+    "unpublish": "Cancelar publicação",
+    "publish": "Publicar",
+    "data_adjustment": "Ajuste de dados",
+    "check_the_details": "Ver detalhes",
+    "add_call_tasks": "Adicionar tarefas de chamada",
+    "translate": "Botão de Tradução",
+    "recalculate": "Recalcular",
+    "add_schedule": "Adicionar agendamento"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1236,7 +1254,21 @@ export default {
     "dial_out_time": "Tempo de discagem",
     "intent": "Estado de intenção",
     "betting_method": "Método de aposta",
-    "kol_message_center": "Central de mensagens KOL"
+    "kol_message_center": "Central de mensagens KOL",
+    "publication_status": "Status de publicação",
+    "product _category": "Categoria de produto",
+    "win_or_lose": "Ganhar ou perder",
+    "task_name": "Chamar Nome da Tarefa",
+    "import_number": "Número de Importação Bem-Sucedida",
+    "answer_number": "Número de Respostas",
+    "other_fees": "Outras taxas",
+    "post_type": "Tipo de postagem",
+    "post_schedule": "Agendamento de postagem",
+    "platform_selection": "Seleção de plataforma",
+    "repeat_schedule": "Agendamento repetido",
+    "publish_date": "Data e hora de publicação",
+    "created_by": "Criado por",
+    "language": "Idioma"
   },
   "message": {
     "success": "Sucesso",
@@ -1698,12 +1730,19 @@ export default {
     "pose_action": "Pose e ação",
     "outfit": "Roupa",
     "facial_expression": "Expressão facial",
-    "please_keywords_food": "Digite palavras-chave (ex: Viagem, Comida)",
+    "please_keywords_food": "Forneça palavras-chave da imagem",
     "preview_post_caption": "Visualização da área de edição do post",
-    "generate_image_content": "Gerar imagem e conteúdo",
+    "generate_image_content": "Gerar Imagem",
     "confirm_publishing": "Confirmar publicação",
     "minimum_first_deposit": "Depósito mínimo inicial",
-    "this_area_will_display": "O sistema irá gerar o conteúdo. Você pode editá-lo aqui."
+    "this_area_will_display": "O sistema irá gerar o conteúdo. Você pode editá-lo aqui.",
+    "image_command": "Comando de Imagem",
+    "copy_command": "Comando de Cópia",
+    "generatecmd": "Comando Gerar Texto",
+    "preview_copy": "Visualizar Texto",
+    "generate_copy": "Gerar Texto",
+    "please_provide_copywriting_keywords": "Forneça palavras-chave do texto",
+    "preview_image": "Visualizar imagem"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2212,5 +2251,14 @@ export default {
     "more_than_items": "mais de {limit} itens",
     "more_than_units": "mais de {limit} unidades",
     "more_than_100000": "mais de {limit} mil"
+  },
+  "process_status": {
+    "pendings": "Pendente",
+    "cancelled": "Cancelado",
+    "settled": "FEITA",
+    "published": "Publicado",
+    "processing": "Processando",
+    "success": "Sucesso",
+    "failed": "Falha"
   }
 };

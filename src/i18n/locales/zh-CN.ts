@@ -358,6 +358,12 @@ export default {
     "call_success": "撥打成功",
     "call_duration": "通話時長",
     "call_failed": "撥打失敗",
+    "external_information": "外部資訊",
+    "unpublished": "未发布",
+    "published": "已发布",
+    "current_version": "当前版本",
+    "calculating": "计算中",
+    "scheduling": "排程中",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -549,7 +555,11 @@ export default {
     "ai_agent": "AI 代理",
     "ads_marketing_service": "ADS营销服务",
     "social_marketing": "社群营销",
-    "ai_settings": "AI 設定"
+    "ai_settings": "AI 設定",
+    "proxy_settings": "代理设置",
+    "agent_report": "代理報表",
+    "sales_assistant": "销售助手",
+    "ai_kol_post_schedule": "AI KOL贴文排程"
   },
   "btn": {
     "query": "筛选",
@@ -628,7 +638,15 @@ export default {
     "batch_delete": "批次刪除",
     "call": "撥打電話",
     "play": "播放",
-    "pop_up_switch": "彈窗開關"
+    "pop_up_switch": "彈窗開關",
+    "unpublish": "取消发布",
+    "publish": "发布",
+    "data_adjustment": "数据调整",
+    "check_the_details": "查看詳情",
+    "add_call_tasks": "新增呼叫任務",
+    "translate": "翻譯",
+    "recalculate": "重新计算",
+    "add_schedule": "新增排程"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1236,7 +1254,21 @@ export default {
     "dial_out_time": "撥出時間",
     "intent": "意向標籤",
     "betting_method": "投注方式",
-    "kol_message_center": "KOL消息中心"
+    "kol_message_center": "KOL消息中心",
+    "publication_status": "发布状态",
+    "product _category": "产品分类",
+    "win_or_lose": "输赢",
+    "task_name": "呼叫任務名稱",
+    "import_number": "成功导入数",
+    "answer_number": "接通数",
+    "other_fees": "其他费用",
+    "post_type": "贴文类型",
+    "post_schedule": "贴文排程",
+    "platform_selection": "平台选择",
+    "repeat_schedule": "重复排程",
+    "publish_date": "发布日期时间",
+    "created_by": "建立人员",
+    "language": "语言"
   },
   "message": {
     "success": "成功",
@@ -1698,12 +1730,19 @@ export default {
     "pose_action": "姿势与动作",
     "outfit": "穿着",
     "facial_expression": "表情",
-    "please_keywords_food": "请输入关键词（例：旅行、美食）",
+    "please_keywords_food": "請提供生成圖片關鍵字",
     "preview_post_caption": "预览帖文文案编辑区",
-    "generate_image_content": "生成图片与内容",
+    "generate_image_content": "生成图片",
     "confirm_publishing": "确认发布",
     "minimum_first_deposit": "最低首存",
-    "this_area_will_display": "系统会生成内容，您可以在此编辑调整"
+    "this_area_will_display": "系统会生成内容，您可以在此编辑调整",
+    "image_command": "图片指令",
+    "copy_command": "文案指令",
+    "generatecmd": "生成文案指令",
+    "preview_copy": "预览文案",
+    "generate_copy": "生成文案",
+    "please_provide_copywriting_keywords": "請提供文案關鍵字",
+    "preview_image": "预览图片"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2212,5 +2251,14 @@ export default {
     "more_than_items": "{limit}个以上",
     "more_than_units": "{limit}部以上",
     "more_than_100000": "{limit}万以上"
+  },
+  "process_status": {
+    "pendings": "待处理",
+    "cancelled": "已取消",
+    "settled": "已结算",
+    "published": "已发布",
+    "processing": "处理中",
+    "success": "处理成功",
+    "failed": "处理失败"
   }
 };

@@ -457,7 +457,13 @@ export const enum Enums {
   A_A_AI_KOL_EDIT = 3210402, //  Action AI_KOL設定_EDIT
   A_F_AI_HELPER = 3210500, // Function,// AI_HELPER設定
   A_A_AI_HELPER_VIEW = 3210501, // Action AI_HELPER設定_VIEW
-  A_A_AI_HELPER_EDIT = 3210502 // Action AI_HELPER設定_EDIT
+  A_A_AI_HELPER_EDIT = 3210502, // Action AI_HELPER設定_EDIT
+
+  // ADS管理
+  A_M_ADS_MANAGEMENT = 3220000, // Menu ADS管理
+  A_F_ADS_SOCIAL_MEDIA = 3220100, // Function ADS_SOCIAL_MEDIA設定
+  A_A_ADS_SOCIAL_MEDIA_VIEW = 3220101, // Action ADS_SOCIAL_MEDIA設定_VIEW
+  A_A_ADS_SOCIAL_MEDIA_EDIT = 3220102 // Action ADS_SOCIAL_MEDIA設定_EDIT
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -595,5 +601,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_HOME_SETTING]: "menu.dashboard",
   [Enums.A_M_AI_MANAGEMENT]: "menu.ai_features",
   [Enums.A_F_AI_VOICE_BOT]: "menu.ai_voice_bot",
-  [Enums.A_F_AI_KOL]: "menu.ai_kol"
+  [Enums.A_F_AI_KOL]: "menu.ai_kol",
+  [Enums.A_M_ADS_MANAGEMENT]: "menu.ads_marketing_service",
+  [Enums.A_F_ADS_SOCIAL_MEDIA]: "menu.social_marketing"
 }

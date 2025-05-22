@@ -358,6 +358,12 @@ export default {
     "call_success": "Panggilan berjaya",
     "call_duration": "Tempoh panggilan",
     "call_failed": "Panggilan gagal",
+    "external_information": "Maklumat luar",
+    "unpublished": "Belum diterbitkan",
+    "published": "Telah diterbitkan",
+    "current_version": "Versi Semasa",
+    "calculating": "Sedang mengira",
+    "scheduling": "Menjadualkan",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -549,7 +555,11 @@ export default {
     "ai_agent": "Ejen AI",
     "ads_marketing_service": "perkhidmatan pemasaran ADS",
     "social_marketing": "pemasaran sosial",
-    "ai_settings": "Tetapan AI"
+    "ai_settings": "Tetapan AI",
+    "proxy_settings": "Tetapan Proksi",
+    "agent_report": "Laporan Ejen",
+    "sales_assistant": "Pembantu Jualan",
+    "ai_kol_post_schedule": "Jadual Siaran AI KOL"
   },
   "btn": {
     "query": "Parameter",
@@ -628,7 +638,15 @@ export default {
     "batch_delete": "Penghapusan batch",
     "call": "Panggilan",
     "play": "Main",
-    "pop_up_switch": ""
+    "pop_up_switch": "",
+    "unpublish": "Batalkan penerbitan",
+    "publish": "Terbitkan",
+    "data_adjustment": "Pelarasan data",
+    "check_the_details": "Semak butiran",
+    "add_call_tasks": "Tambah tugas panggilan",
+    "translate": "Butang Terjemahan",
+    "recalculate": "Kira semula",
+    "add_schedule": "Tambah Jadual"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1236,7 +1254,21 @@ export default {
     "dial_out_time": "Masa panggilan",
     "intent": "Status niat",
     "betting_method": "Kaedah Pertaruhan",
-    "kol_message_center": "Pusat Mesej KOL"
+    "kol_message_center": "Pusat Mesej KOL",
+    "publication_status": "Status Penerbitan",
+    "product _category": "Kategori Produk",
+    "win_or_lose": "Menang atau Kalah",
+    "task_name": "Panggil Nama Tugas",
+    "import_number": "Jumlah Import Berjaya",
+    "answer_number": "Bilangan Jawaban",
+    "other_fees": "Caj lain",
+    "post_type": "Jenis Siaran",
+    "post_schedule": "Jadual Siaran",
+    "platform_selection": "Pilihan Platform",
+    "repeat_schedule": "Jadual Berulang",
+    "publish_date": "Tarikh & Masa Siaran",
+    "created_by": "Dicipta oleh",
+    "language": "Bahasa"
   },
   "message": {
     "success": "Berjaya",
@@ -1698,12 +1730,19 @@ export default {
     "pose_action": "Gaya dan Pergerakan",
     "outfit": "Pakaian",
     "facial_expression": "Riak Wajah",
-    "please_keywords_food": "Sila Masukkan Kata Kunci (cth: Pelancongan, Makanan)",
+    "please_keywords_food": "Sila berikan kata kunci gambar",
     "preview_post_caption": "Pratonton Kawasan Suntingan Pos",
-    "generate_image_content": "Jana Gambar dan Kandungan",
+    "generate_image_content": "Hasilkan Imej",
     "confirm_publishing": "Sahkan Siaran",
     "minimum_first_deposit": "Deposit minimum pertama",
-    "this_area_will_display": "Sistem akan menjana kandungan. Anda boleh sunting dan laraskan di sini."
+    "this_area_will_display": "Sistem akan menjana kandungan. Anda boleh sunting dan laraskan di sini.",
+    "image_command": "Arahan Imej",
+    "copy_command": "Arahan Salinan",
+    "generatecmd": "Arahan Hasilkan Salinan",
+    "preview_copy": "Pratonton Salinan",
+    "generate_copy": "Hasilkan Salinan",
+    "please_provide_copywriting_keywords": "Sila berikan kata kunci teks",
+    "preview_image": "Pratonton Imej"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2212,5 +2251,14 @@ export default {
     "more_than_items": "lebih dari {limit} unit",
     "more_than_units": "lebih dari {limit} unit",
     "more_than_100000": "lebih dari {limit} ribu"
+  },
+  "process_status": {
+    "pendings": "Tertunda",
+    "cancelled": "Dibatalkan",
+    "settled": "Telah Diselesaikan",
+    "published": "Telah diterbitkan",
+    "processing": "Sedang diproses",
+    "success": "Berjaya",
+    "failed": "Gagal"
   }
 };

@@ -358,6 +358,12 @@ export default {
     "call_success": "Cuộc gọi thành công",
     "call_duration": "Thời gian cuộc gọi",
     "call_failed": "Cuộc gọi thất bại",
+    "external_information": "Thông tin bên ngoài",
+    "unpublished": "Chưa đăng",
+    "published": "Đã đăng",
+    "current_version": "Phiên bản hiện tại",
+    "calculating": "Đang tính toán",
+    "scheduling": "Đang lên lịch",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -549,7 +555,11 @@ export default {
     "ai_agent": "Tác nhân AI",
     "ads_marketing_service": "dịch vụ tiếp thị ADS",
     "social_marketing": "marketing xã hội",
-    "ai_settings": "Cài đặt AI"
+    "ai_settings": "Cài đặt AI",
+    "proxy_settings": "Cài đặt proxy",
+    "agent_report": "Báo cáo đại lý",
+    "sales_assistant": "Trợ lý bán hàng",
+    "ai_kol_post_schedule": "Lịch đăng bài AI KOL"
   },
   "btn": {
     "query": "thông số",
@@ -628,7 +638,15 @@ export default {
     "batch_delete": "Xóa hàng loạt",
     "call": "Gọi",
     "play": "Phát",
-    "pop_up_switch": "Công tắc pop-up"
+    "pop_up_switch": "Công tắc pop-up",
+    "unpublish": "Huỷ đăng",
+    "publish": "Đăng",
+    "data_adjustment": "Điều chỉnh dữ liệu",
+    "check_the_details": "Kiểm tra chi tiết",
+    "add_call_tasks": "Thêm nhiệm vụ gọi",
+    "translate": "Nút",
+    "recalculate": "Tính lại",
+    "add_schedule": "Thêm lịch trình"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1236,7 +1254,21 @@ export default {
     "dial_out_time": "Thời gian gọi",
     "intent": "Trạng thái ý định",
     "betting_method": "Phương thức cược",
-    "kol_message_center": "Trung tâm tin nhắn KOL"
+    "kol_message_center": "Trung tâm tin nhắn KOL",
+    "publication_status": "Trạng thái đăng",
+    "product _category": "Danh mục sản phẩm",
+    "win_or_lose": "Thắng thua",
+    "task_name": "Tên nhiệm vụ gọi",
+    "import_number": "Số lượng nhập khẩu thành công",
+    "answer_number": "Số lượng kết nối",
+    "other_fees": "Chi phí khác",
+    "post_type": "Loại bài đăng",
+    "post_schedule": "Lịch đăng bài",
+    "platform_selection": "Chọn nền tảng",
+    "repeat_schedule": "Lập lịch lặp lại",
+    "publish_date": "Ngày & Giờ đăng",
+    "created_by": "Người tạo",
+    "language": "Ngôn ngữ"
   },
   "message": {
     "success": "Thành công",
@@ -1698,12 +1730,19 @@ export default {
     "pose_action": "Tư thế và hành động",
     "outfit": "Trang phục",
     "facial_expression": "Biểu cảm khuôn mặt",
-    "please_keywords_food": "Vui lòng nhập từ khóa (vd: du lịch, ẩm thực)",
+    "please_keywords_food": "Vui lòng cung cấp từ khóa hình ảnh",
     "preview_post_caption": "Khu vực chỉnh sửa bản nháp bài đăng",
-    "generate_image_content": "Tạo hình ảnh và nội dung",
+    "generate_image_content": "Tạo hình ảnh",
     "confirm_publishing": "Xác nhận đăng bài",
     "minimum_first_deposit": "Số tiền gửi tối thiểu đầu tiên",
-    "this_area_will_display": "Hệ thống sẽ tạo nội dung, bạn có thể chỉnh sửa tại đây."
+    "this_area_will_display": "Hệ thống sẽ tạo nội dung, bạn có thể chỉnh sửa tại đây.",
+    "image_command": "Lệnh hình ảnh",
+    "copy_command": "Lệnh nội dung",
+    "generatecmd": "Lệnh tạo nội dung",
+    "preview_copy": "Xem trước nội dung",
+    "generate_copy": "Tạo nội dung",
+    "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
+    "preview_image": "Xem trước hình ảnh"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2212,5 +2251,14 @@ export default {
     "more_than_items": "hơn {limit} cái",
     "more_than_units": "hơn {limit} bộ",
     "more_than_100000": "hơn {limit}"
+  },
+  "process_status": {
+    "pendings": "Đang xử lý",
+    "cancelled": "Đã hủy",
+    "settled": "ĐÃ GIẢI QUYẾT",
+    "published": "Đã đăng",
+    "processing": "Đang xử lý",
+    "success": "Thành công",
+    "failed": "Thất bại"
   }
 };
