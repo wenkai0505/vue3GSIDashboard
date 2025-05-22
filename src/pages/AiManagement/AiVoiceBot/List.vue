@@ -1,10 +1,10 @@
 <template>
   <div class="q-pa-md">
     <div class="row justify-around">
-      <img class="w-48 q-mb-sm" src="./img/1.png" alt="" srcset="">
-      <img class="w-48 q-mb-sm" src="./img/2.png" alt="" srcset="">
-      <img class="col-6 q-mb-md" src="./img/3.png" alt="" srcset="">
-      <img class="col-6 q-mb-md" src="./img/4.png" alt="" srcset="">
+      <q-img class="w-48 q-mb-sm" src="./img/1.png" alt="" srcset="" />
+      <q-img class="w-48 q-mb-sm" src="./img/2.png" alt="" srcset="" />
+      <q-img class="col-6 q-mb-md" src="./img/3.png" alt="" srcset="" />
+      <q-img class="col-6 q-mb-md" src="./img/4.png" alt="" srcset="" />
     </div>
     <div class="text-h6 text-grey-9 q-mb-sm">{{ t("menu.task_list") }}</div>
     <query v-model:total="tableData.length" :configs="queryConfigs" @query-update="onSubmit">
@@ -64,7 +64,6 @@
       </template>
     </query>
   </div>
-
 </template>
 
 <script lang="ts" setup>
@@ -83,7 +82,7 @@
     useTaskName: true,
     useDatePicker: true,
     useTaskStatus: true,
-    customDateTimeLabelI18nKey: "query_params.creation_time",
+    customDateTimeLabelI18nKey: "query_params.creation_time"
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -195,12 +194,9 @@
     }
   ])
 
-
   const onSubmit = () => {
     console.log("onSubmit")
   }
-
-
 </script>
 <style lang="scss" scoped>
   .required {
