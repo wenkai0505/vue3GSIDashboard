@@ -84,5 +84,23 @@ export const availableLanguages = [
     key: "Spanish",
     i18nKey: "sp",
     backendKey: "sp"
+  },
+  {
+    label: "Bangladesh",
+    value: "bn",
+    path: "../assets/images/common/flag-bn.png",
+    imgFile: "flag-bn.png",
+    key: "Bangladesh",
+    i18nKey: "bn",
+    backendKey: "bn"
+  },
+  {
+    label: "Bahasa Melayu",
+    value: "bm",
+    path: "../assets/images/common/flag-bm.png",
+    imgFile: "flag-bm.png",
+    key: "Bahasa Melayu",
+    i18nKey: "bm",
+    backendKey: "bm"
   }
 ]

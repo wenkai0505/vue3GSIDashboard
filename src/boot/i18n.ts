@@ -10,6 +10,8 @@ import vi from "src/i18n/locales/vi"
 import id from "src/i18n/locales/id"
 import sp from "src/i18n/locales/sp"
 import br from "src/i18n/locales/br"
+import bn from "src/i18n/locales/bn"
+import bm from "src/i18n/locales/bm"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
 
@@ -23,6 +25,8 @@ const messages: any = {
   id,
   sp,
   br,
+  bn,
+  bm,
   // other locales...
 }
 
