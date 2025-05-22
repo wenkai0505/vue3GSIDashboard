@@ -59,11 +59,7 @@
   <dialog-comp v-model="callDialog" :configs="dialogConfigs.call" max-width="450px" persistent>
     <template #mainContent>
       <AIVoiceBot ref="AIVoiceBotRef" name="AIVoiceBot" :rules="[rules.required()]" v-model="voice_bot" />
-      <audio
-        ref="audioExample"
-        :src="voice_bot?.example_voice_url"
-        preload="metadata"
-      />
+      <audio ref="audioExample" :src="voice_bot?.example_voice_url" preload="metadata" />
       <q-btn
         color="success"
         class="full-width full-height q-mt-sm q-mb-md"
@@ -142,28 +138,35 @@
             <q-btn color="primary" :label="$t('btn.translate')">
               <q-menu>
                 <q-list style="min-width: 100px">
-                  <q-item clickable v-close-popup>
-                    <q-item-section>中文(繁體)</q-item-section>
-                  </q-item>
-                  <q-item clickable v-close-popup>
-                    <q-item-section>中文(簡體)</q-item-section>
-                  </q-item>
-                  <q-item clickable v-close-popup>
-                    <q-item-section>English</q-item-section>
-                  </q-item>
-                  <q-item clickable v-close-popup>
-                    <q-item-section>tagalog</q-item-section>
+                  <q-item
+                    v-for="lang in aiManagementStore.languageList.filter((l) => l.code !== voiceBotInfo.language)"
+                    :key="lang.code"
+                    clickable
+                    v-close-popup
+                    :class="{ 'bg-primary': transLangCode === lang.code, 'text-white': transLangCode === lang.code }"
+                    @click="changeLanguage(lang.code)"
+                  >
+                    <q-item-section>{{ lang.name }}</q-item-section>
                   </q-item>
                 </q-list>
               </q-menu>
             </q-btn>
           </div>
           <div class="bg-grey-1 q-px-lg q-py-md full-width rounded-borders message_wrapper">
-            <div class="row q-mb-sm" :class="{ 'justify-end': message.role === 'assistant', 'justify-start': message.role === 'user' }" v-for="(message, index) in messageList" :key="index">
+            <div
+              class="row q-mb-sm"
+              :class="{ 'justify-end': message.role === 'assistant', 'justify-start': message.role === 'user' }"
+              v-for="(message, index) in messageList[0]"
+              :key="index"
+            >
               <div v-if="message.role === 'user'" class="bg-primary row items-center q-mr-sm justify-center avatar">
                 <q-icon color="white" size="md" name="person" />
               </div>
-              <span class="message" :class="{ 'bg-light-blue-1': message.role === 'assistant' }">{{ message.content }}</span>
+              <div class="message" :class="{ 'bg-light-blue-1': message.role === 'assistant' }">
+                <span>{{ message.content }}</span>
+                <q-separator class="q-my-sm" v-if="transLangCode" />
+                <span v-if="transLangCode">{{ messageList[1] ? messageList[1][index]?.content : "" }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -203,7 +206,7 @@
   import { useDialog } from "src/hook/useDialog"
   import { REWARD_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAIVoiceBotList, dialOut } from "@/api/AIVoiceBot"
+  import { getAIVoiceBotList, dialOut, getVoiceBotLanguageList } from "@/api/AIVoiceBot"
   import type { GetAIVoiceBotList } from "@/api/request.type"
   import type { VoiceBotInfoItem } from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
@@ -216,6 +219,7 @@
   import { INTENT } from "@/utils/constants"
   import { useRule } from "src/hook/useRule"
   import { get } from "@/utils/request"
+  import { useAiManagementStore } from "@/stores/aiManagementStore"
 
   const rules = useRule()
   const { columnCountryCode, handleGetMemberColumn } = useMember()
@@ -377,10 +381,10 @@
   const { dialog: detailDialog, openDialog: openDetailDialog, closeDialog: closeDetailDialog } = useDialog()
 
   const voiceBotInfo = ref<VoiceBotInfoItem>({
-    master_code: "",
     voice_type: "",
+    language: "",
     audio_url: "",
-    text_url: "",
+    text_url: {} as { [key: string]: string },
     to_number: "",
     call_id: "",
     start_time: "",
@@ -388,14 +392,16 @@
     call_duration: "",
     intent: ""
   })
-  const messageList = ref<{
-    role: string
-    content: string
-  }[]>([])
+  const messageList = ref<
+    {
+      role: string
+      content: string
+    }[][]
+  >([])
   const loadVoiceBotInfo = async (row: VoiceBotInfoItem) => {
     voiceBotInfo.value = {
-      master_code: row.master_code,
       voice_type: row.voice_type,
+      language: row.language,
       audio_url: row.audio_url,
       text_url: row.text_url,
       to_number: row.to_number,
@@ -408,18 +414,22 @@
     duration.value = 0
     currentTime.value = 0
     // 取得此 url 的 json 檔
-    const response = await fetch(row.text_url)
+    const response = await fetch(row.text_url[row.language])
     const data = await response.json()
-    messageList.value = data.map((item: any) => ({
-      role: item.role,
-      content: item.content
-    }))
-    console.log(data)
+    messageList.value.push(
+      data.map((item: any) => ({
+        role: item.role,
+        content: item.content
+      }))
+    )
     openDetailDialog()
   }
 
   const downloadText = async () => {
-    window.open(voiceBotInfo.value.text_url, "_blank")
+    const textUrl = transLangCode.value ? voiceBotInfo.value.text_url[transLangCode.value] : voiceBotInfo.value.text_url[voiceBotInfo.value.language]
+    if (textUrl) {
+      window.open(textUrl, "_blank")
+    }
   }
 
   function getIntentI18nKey(status: string | number): string {
@@ -445,12 +455,12 @@
         position: "top"
       })
     }
-    const { status } = await dialOut({
+    const { data } = await dialOut({
       voice_type: voice_bot?.value?.voice_type || "",
       to_number: countryCode.value + phone_number.value
     })
-    console.log(status)
-    if (status) {
+    console.log(data)
+    if (data?.status) {
       $q.notify({
         color: "green-5",
         textColor: "white",
@@ -473,8 +483,26 @@
     }
   }
 
+  const aiManagementStore = useAiManagementStore()
+  const transLangCode = ref("")
+
+  const changeLanguage = async (langCode: string) => {
+    transLangCode.value = transLangCode.value !== langCode ? langCode : ""
+    if (!transLangCode.value) {
+      messageList.value[1] = []
+    } else if (transLangCode.value && voiceBotInfo.value.text_url[transLangCode.value]) {
+      const response = await fetch(voiceBotInfo.value.text_url[transLangCode.value])
+      const data = await response.json()
+      messageList.value[1] = data.map((item: any) => ({
+        role: item.role,
+        content: item.content
+      }))
+    }
+  }
+
   onMounted(async () => {
     await handleGetMemberColumn(MEMBER_COLUMN_TYPE.Enums.REGISTER)
+    await aiManagementStore.getLanguageList()
   })
 </script>
 <style lang="scss" scoped>
@@ -551,7 +579,7 @@
   .message {
     font-size: 14px;
     color: #333333;
-    background: #EBEBEB;
+    background: #ebebeb;
     width: 400px;
     padding: 20px;
     border-radius: 10px;

@@ -2383,10 +2383,10 @@ export type GiftQuota = {
 }
 
 export type VoiceBotInfoItem = {
-  master_code: string
   voice_type: string
+  language: string
   audio_url: string
-  text_url: string
+  text_url: { [key: string]: string }
   to_number: string
   call_id: string
   start_time: string
@@ -2404,3 +2404,9 @@ export type VoiceBotItem = {
 
 export type GetVoiceBotList = VoiceBotItem[]
 
+export type VoiceBotLanguageItem = {
+  name: number
+  code: string
+}
+
+export type GetVoiceBotLanguageList = VoiceBotLanguageItem[]
