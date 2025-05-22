@@ -454,7 +454,9 @@
     "calculateType",
     "receiveDateType",
     "bettingStatus",
-    "intent"
+    "intent",
+    "taskName",
+    "taskStatus"
   ]
 
   // 映射配置和相應的name值
@@ -546,7 +548,9 @@
     useGamingSiteAll: "gaming_site",
     useCalculateType: "calculate_type",
     useBettingStatus: "enable",
-    useIntent: "intent"
+    useIntent: "intent",
+    useTaskName: "taskName",
+    useTaskStatus: "taskStatus"
   }
 
   const resetFields = Object.keys(configToNameMap)

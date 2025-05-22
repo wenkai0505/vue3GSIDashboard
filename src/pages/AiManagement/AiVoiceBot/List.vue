@@ -1,14 +1,14 @@
 <template>
   <div class="q-pa-md">
+    <div class="row justify-around">
+      <img class="w-48 q-mb-sm" src="./img/1.png" alt="" srcset="">
+      <img class="w-48 q-mb-sm" src="./img/2.png" alt="" srcset="">
+      <img class="col-6 q-mb-md" src="./img/3.png" alt="" srcset="">
+      <img class="col-6 q-mb-md" src="./img/4.png" alt="" srcset="">
+    </div>
+    <div class="text-h6 text-grey-9 q-mb-sm">{{ t("menu.task_list") }}</div>
     <query v-model:total="tableData.length" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-end">
-          <q-btn outline color="main-color">
-            {{ $t("btn.add_call_tasks") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -80,7 +80,10 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useIntent: true,
+    useTaskName: true,
+    useDatePicker: true,
+    useTaskStatus: true,
+    customDateTimeLabelI18nKey: "query_params.creation_time",
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -289,5 +292,9 @@
     width: 60px;
     height: 60px;
     border-radius: 50%;
+  }
+
+  .w-48 {
+    width: 48%;
   }
 </style>
