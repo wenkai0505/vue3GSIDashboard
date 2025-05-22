@@ -48,11 +48,11 @@
       {
         routerName: "AiKolPostGeneration",
         i18nKey: "menu.ai_kol_post_gen"
-      } /*,
+      },
       {
         routerName: "AiKolPostScheduling",
         i18nKey: "menu.ai_kol_post_schedule"
-      }*/
+      }
     ],
     selector: ""
   })

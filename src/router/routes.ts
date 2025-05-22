@@ -73,8 +73,8 @@ export const routes: RouteRecordRaw[] = [
                 name: "AiKolPostGeneration",
                 component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
                 meta: {}
-              }
-              /*{
+              },
+              {
                 path: "AiKolPostScheduling",
                 name: "AiKolPostScheduling",
                 component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/Index.vue"),
@@ -86,7 +86,7 @@ export const routes: RouteRecordRaw[] = [
                     component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/List.vue"),
                     name: "AiKolPostSchedulingList",
                     meta: {}
-                  }
+                  } /*,
                   {
                     path: "Add",
                     component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
@@ -98,9 +98,9 @@ export const routes: RouteRecordRaw[] = [
                     component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
                     name: "AiKolPostSchedulingEdit",
                     meta: {}
-                  }
+                  }*/
                 ]
-              }*/
+              }
             ]
           },
           {
@@ -126,39 +126,28 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          }
-        ]
-      },
-      {
-        path: "/AdsManagement",
-        redirect: "/AdsManagement/SocialMarketing",
-        meta: {
-          breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
-          icon: "ads",
-          menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_ADS_MANAGEMENT]
-        },
-        children: [
+          },
           {
-            path: "/AdsManagement/SocialMarketing",
-            component: () => import("pages/AdsManagement/SocialMarketing/Index.vue"),
+            path: "/AiManagement/SocialMarketing/",
+            component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
             meta: {
-              breadcrumb: [{ name: "社群行銷", i18nKey: "menu.social_marketing", link: "/" }],
+              breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_ADS_SOCIAL_MEDIA]
+              permission: [PERMISSION.Enums.A_F_AI_ADS]
             },
             children: [
               {
-                path: "",
+                path: "SocialMarketingSetting",
                 name: "SocialMarketingSetting",
-                component: () => import("pages/AdsManagement/SocialMarketing/Edit.vue"),
+                component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
                 meta: {}
               }
             ]
           }
         ]
       },
+
       // {
       //   path: '/Credit',
       //   component: () => import('pages/Credit.vue'),
