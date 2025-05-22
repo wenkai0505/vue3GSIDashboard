@@ -37,7 +37,7 @@ export default route(function (/* { store, ssrContext } */) {
     } else {
       const permissionList = sessionStorage.getItem("permission")
       //總控暫時不要
-      if (permissionList && to.meta.permission && appMode !== ENV_MODE_ENUM.ADMIN) {
+      if (permissionList && to.meta.permission && appMode !== ENV_MODE_ENUM.ADMIN && to.name !== "Dashboard") {
         const permission: { [key: string]: { id: number; view: boolean }[] } = JSON.parse(permissionList)
         const toPermission: number[] = to.meta.permission
         //判斷該頁view是否有開啟

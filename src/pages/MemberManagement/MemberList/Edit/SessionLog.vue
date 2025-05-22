@@ -78,13 +78,13 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "access_point",
-      label: t("table_header.access_point"),
-      field: "access_point",
-      sortable: false,
-      align: "center"
-    },
+    // {
+    //   name: "access_point",
+    //   label: t("table_header.access_point"),
+    //   field: "access_point",
+    //   sortable: false,
+    //   align: "center"
+    // },
     {
       name: "login_time",
       label: t("table_header.login_time"),

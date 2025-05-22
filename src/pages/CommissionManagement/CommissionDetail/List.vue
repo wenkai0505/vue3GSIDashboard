@@ -19,8 +19,12 @@
               <q-td key="settled_at" :props="props">
                 {{ genTimeFormat(props.row.settled_at) }}
               </q-td>
+
               <q-td key="group_name" :props="props">
                 {{ getDynamicLangValue(props.row.group_name) }}
+              </q-td>
+              <q-td key="calculate_type" :props="props">
+                {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}
               </q-td>
               <!-- 派發人數 -->
               <q-td key="dispatch_count" :props="props">
@@ -66,7 +70,7 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { SEND_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE, CALCULATE_TYPE } from "@/utils/constants"
   import { useLanguageStore } from "@/stores/languageStore"
   import type * as Response from "@/api/response.type"
 
@@ -85,7 +89,8 @@
     useWalletType: true,
     useDatePicker: true,
     useRewardType: true,
-    useGroupName: true
+    useGroupName: true,
+    useCalculateType: true
   })
   const languageStore = useLanguageStore()
   let { search, tableData, totalSize } = useSearch(getCommissionDetailList)
@@ -119,6 +124,13 @@
       name: "group_name",
       label: t("table_header.group_name"),
       field: "group_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "calculate_type",
+      label: t("table_header.calculate_mode"),
+      field: "calculate_type",
       sortable: false,
       align: "center"
     },

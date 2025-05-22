@@ -1,13 +1,28 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query ref="queryRef" v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="file_upload" />
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
-          <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
+          <q-select
+            v-model="reloadInterval"
+            :options="queryStore.reloadIntervalDropdown"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            class="q-ml-md reloadInterval"
+            style="min-width: 4.6875rem"
+            @update:model-value="onReloadIntervalChange"
+            :option-label="
+              (item) =>
+                !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })
+            "
+          />
         </div>
         <q-table
           square
@@ -18,113 +33,240 @@
           table-header-class="bg-success"
           row-key="id"
         >
+          <template v-slot:header="props">
+            <q-tr :props="props">
+              <q-th v-for="col in props.cols" :key="col.name" :props="props">
+                <div class="column" v-if="col.name === 'id'">
+                  <span>{{ col.label }}</span>
+                  <span>{{ $t("query_params.ref_trans_code") }}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'member_account'">
+                  <span>{{ col.label }}</span>
+                  <span>{{ $t("table_header.member_name") }}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'payment_type'">
+                  <span>{{ col.label }}</span>
+                  <span>{{ $t("table_header.payment_gateway") }}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'amount'">
+                  <span>{{ $t("table_header.actual_withdrawal") }}</span>
+                  <span>{{ `${col.label} - ${$t("table_header.handle_fee")}` }}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'status'">
+                  <span>{{ col.label }}</span>
+                  <span>{{ $t("table_header.failure_message") }}</span>
+                </div>
+                <div class="column" v-else-if="col.name === 'verified_date'">
+                  <span>{{ $t("table_header.date_of_application") }}</span>
+                  <span>{{ col.label }}</span>
+                </div>
+                <div v-else>
+                  {{ col.label }}
+                </div>
+              </q-th>
+            </q-tr>
+          </template>
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <q-btn flat fab-mini color="blue" style="display: block" @click="onOpenDetail(props.row)">
+                <span style="display: block; color: #2196f3; cursor: pointer" @click="onOpenDetail(props.row)">
                   {{ props.row.trans_code }}
-                </q-btn>
-                <q-btn
-                  flat
-                  fab-mini
-                  color="orange"
+                </span>
+                <span
+                  style="color: orange; cursor: pointer"
                   @click="onOpenDetail(props.row)"
                   v-if="props.row.ref_trans_code !== ''"
                 >
                   {{ props.row.ref_trans_code }}
-                </q-btn>
+                </span>
               </q-td>
               <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="member_name" :props="props">
-                {{ props.row.member_name }}
+                <div class="column">
+                  <span>{{ props.row.member_account }}</span>
+                  <span>{{ props.row.member_name }}</span>
+                </div>
               </q-td>
               <q-td key="level_name" :props="props">
                 {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="payment_gateway_name" :props="props">
-                {{ props.row.payment_gateway_name }}
+                <div class="column">
+                  <span>{{
+                    $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow")
+                  }}</span>
+                  <span>{{ props.row.payment_gateway_name }}</span>
+                </div>
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
               <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount, 2) }}
-              </q-td>
-              <q-td key="deduction_fee" :props="props">
-                {{ props.row.deduction_fee }}
-              </q-td>
-              <q-td key="promotion_amount" :props="props">
-                {{ props.row.promotion_amount }}
-              </q-td>
-              <q-td key="audit_amount" :props="props">
-                {{ props.row.audit_amount }}
-              </q-td>
-              <q-td key="actual_amount" :props="props">
-                {{ moneyFormat(props.row.actual_amount, 2) }}
+                <div class="column">
+                  <span v-if="parseFloat(props.row.deduction_fee) !== 0">{{
+                    moneyFormat(props.row.actual_amount, 2)
+                  }}</span>
+                  <span>{{
+                    parseFloat(props.row.deduction_fee) === 0
+                      ? moneyFormat(props.row.amount, 2)
+                      : `${moneyFormat(props.row.amount, 2)} - ${parseFloat(props.row.deduction_fee)}`
+                  }}</span>
+                </div>
               </q-td>
               <q-td key="crypto" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto }}
-                </template>
+                <template v-else> {{ props.row.crypto }} {{ props.row.crypto_amount }} </template>
               </q-td>
-              <q-td key="crypto_amount" :props="props">
-                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto_amount }}
-                </template>
-              </q-td>
-              <q-td key="crypto_rate" :props="props">
-                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else>
-                  {{ props.row.crypto_rate }}
-                </template>
-              </q-td>
-              <q-td key="approval_status" :props="props">
-                <span v-if="props.row.approval_status"> {{ t("kyc_common.verified") }} </span>
-                <span v-else> {{ t("kyc_common.unverified") }} </span>
-              </q-td>
-              <q-td key="is_first" :props="props">
-                <span v-if="props.row.is_first"> Y </span>
-                <span v-else> N </span>
-              </q-td>
-              <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <!-- 失敗訊息 -->
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
-              </q-td>
-              <q-td key="label_count" :props="props">
-                {{ props.row.label_count }}
-              </q-td>
-              <!-- 編輯 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn
-                  color="green"
-                  :disable="props.row.status !== 1"
-                  class="q-mr-xs"
-                  @click="onConfirm(props.row.id)"
-                  >{{ $t("btn.pass") }}</q-btn
-                >
-                <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row.id)">{{
-                  $t("btn.reject")
-                }}</q-btn>
+              <q-td style="max-width: 300px" key="status" :props="props">
+                <div class="column">
+                  <span
+                    class="text-bold"
+                    :class="{
+                      'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success,
+                      'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail
+                    }"
+                    >{{
+                      $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow")
+                    }}</span
+                  >
+                  <span v-if="props.row.remark" style="white-space: break-spaces; width: 100%; word-wrap: break-word"
+                    >[{{ props.row.remark }}]</span
+                  >
+                </div>
               </q-td>
               <!-- 審核日期 -->
               <q-td key="verified_date" :props="props">
-                {{ genTimeFormat(props.row.verified_date) }}
+                <div class="column">
+                  <span>{{ genTimeFormat(props.row.submit_date) }}</span>
+                  <span>{{ genTimeFormat(props.row.verified_date) }}</span>
+                </div>
               </q-td>
-              <q-td key="submit_date" :props="props">
-                {{ genTimeFormat(props.row.submit_date) }}
+              <!--供應商狀況-->
+              <q-td key="third_party_status" :props="props">
+                {{
+                  props.row.third_party_status === 0
+                    ? ""
+                    : $t(
+                        SAVE_STATUS_TYPE.I18nKeys[props.row.third_party_status as SAVE_STATUS_TYPE.Enums] ||
+                          "common.unknow"
+                      )
+                }}
+              </q-td>
+              <q-td key="third_party_updated_date" :props="props">
+                {{ props.row.third_party_updated_date ? genTimeFormat(props.row.third_party_updated_date) : "" }}
               </q-td>
               <q-td key="operator" :props="props">
                 {{ props.row.operator }}
+              </q-td>
+              <!-- 編輯 -->
+              <q-td key="actions" :props="props" v-if="permission.edit">
+                <template
+                  v-if="
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWalletThird ||
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+                  "
+                >
+                  <q-btn
+                    v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                    color="green"
+                    :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    class="q-mr-xs"
+                    @click="onConfirm(props.row.id)"
+                    >{{ $t("btn.pass") }}</q-btn
+                  >
+                  <q-btn
+                    v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                    color="red"
+                    :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onReject(props.row.id)"
+                    >{{ $t("btn.reject") }}</q-btn
+                  >
+                </template>
+
+                <template
+                  v-else-if="
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWallet
+                  "
+                >
+                  <!--如果已通過或取消或標籤拒絕-->
+                  <template
+                    v-if="
+                      props.row.status === SAVE_STATUS_TYPE.Enums.Success ||
+                      props.row.status === SAVE_STATUS_TYPE.Enums.Fail ||
+                      props.row.status === SAVE_STATUS_TYPE.Enums.FailedTagBlocking
+                    "
+                  >
+                    <q-btn
+                      v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                      color="green"
+                      :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      class="q-mr-xs"
+                      @click="onConfirm(props.row.id)"
+                    >
+                      {{ $t("btn.pass") }}
+                    </q-btn>
+                    <q-btn
+                      v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                      color="red"
+                      :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      @click="onReject(props.row.id)"
+                    >
+                      {{ $t("btn.reject") }}
+                    </q-btn>
+                  </template>
+                  <!-- 鎖單且當前操作者等於之前操作者 -->
+                  <template
+                    v-else-if="
+                      props.row.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                      props.row.operator?.toLowerCase() === username?.toLowerCase()
+                    "
+                  >
+                    <q-btn
+                      color="green"
+                      :disable="
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview &&
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET
+                      "
+                      class="q-mr-xs"
+                      @click="onConfirm(props.row.id)"
+                    >
+                      {{ $t("btn.pass") }}
+                    </q-btn>
+                    <q-btn
+                      color="red"
+                      :disable="
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview &&
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET
+                      "
+                      @click="onReject(props.row.id)"
+                    >
+                      {{ $t("btn.reject") }}
+                    </q-btn>
+                  </template>
+                  <!-- 已鎖單且之前操作者不等於當前操作者 -->
+                  <template
+                    v-else-if="
+                      props.row.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                      props.row.operator?.toLowerCase() !== username?.toLowerCase()
+                    "
+                  >
+                    <q-btn color="orange" class="q-mr-xs" @click="openCheckLocked(props.row.id)">
+                      {{ $t("btn.has_locked") }}
+                    </q-btn>
+                  </template>
+                  <!-- 非鎖單狀態且還未通過跟拒絕 -->
+                  <template v-else-if="props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
+                    <q-btn
+                      color="orange"
+                      class="q-mr-xs"
+                      @click="onLocked(props.row.id)"
+                      :disable="props.row.status === SAVE_STATUS_TYPE.Enums.MEMBERCANCELL"
+                    >
+                      {{ $t("btn.locked") }}
+                    </q-btn>
+                  </template>
+                </template>
               </q-td>
             </q-tr>
           </template>
@@ -311,7 +453,7 @@
             </template>
           </q-table>
           <div class="q-my-md">
-            {{ $t("table_header.deposit_details") }}
+            {{ $t("table_header.withdrawal_details") }}
           </div>
           <q-table
             square
@@ -393,36 +535,135 @@
               <q-btn outline color="primary" @click="closeDetailDialog">
                 {{ $t("btn.cancel") }}
               </q-btn>
-              <q-btn
-                color="green"
-                :disable="dialogData.detail.status !== 1"
-                @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
-                class="q-ml-sm"
+              <template
+                v-if="
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.CryptoWalletThird ||
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+                "
               >
-                {{ $t("btn.pass") }}
-              </q-btn>
-              <q-btn
-                color="red"
-                :disable="dialogData.detail.status !== 1"
-                @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
-                class="q-ml-sm"
+                <q-btn
+                  color="green"
+                  :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                  @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                  class="q-ml-sm"
+                >
+                  {{ $t("btn.pass") }}
+                </q-btn>
+                <q-btn
+                  color="red"
+                  :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                  @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                  class="q-ml-sm"
+                >
+                  {{ $t("btn.reject") }}
+                </q-btn>
+              </template>
+              <template
+                v-else-if="
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.CryptoWallet
+                "
               >
-                {{ $t("btn.reject") }}
-              </q-btn>
+                <!--如果已通過或取消或標籤拒絕-->
+                <template
+                  v-if="
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.Success ||
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.Fail ||
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.FailedTagBlocking
+                  "
+                >
+                  <q-btn
+                    color="green"
+                    :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.pass") }}
+                  </q-btn>
+                  <q-btn
+                    color="red"
+                    :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.reject") }}
+                  </q-btn>
+                </template>
+                <!-- 鎖單且當前操作者等於之前操作者 -->
+                <template
+                  v-else-if="
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                    dialogData.detail.operator?.toLowerCase() === username?.toLowerCase()
+                  "
+                >
+                  <q-btn
+                    color="green"
+                    :disable="
+                      ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
+                        dialogData.detail.status
+                      )
+                    "
+                    @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.pass") }}
+                  </q-btn>
+                  <q-btn
+                    color="red"
+                    :disable="
+                      ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
+                        dialogData.detail.status
+                      )
+                    "
+                    @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.reject") }}
+                  </q-btn>
+                </template>
+                <!-- 已鎖單且之前操作者不等於當前操作者 -->
+                <template
+                  v-else-if="
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                    dialogData.detail.operator?.toLowerCase() !== username?.toLowerCase()
+                  "
+                >
+                  <q-btn color="orange" class="q-ml-sm" @click="openCheckLocked(dialogData.detail.id)">
+                    {{ $t("btn.has_locked") }}
+                  </q-btn>
+                </template>
+                <!-- 非鎖單狀態且還未通過跟拒絕 -->
+                <template v-else-if="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
+                  <q-btn
+                    color="orange"
+                    class="q-ml-sm"
+                    @click="onLocked(dialogData.detail.id)"
+                    :disable="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.MEMBERCANCELL"
+                  >
+                    {{ $t("btn.locked") }}
+                  </q-btn>
+                </template>
+              </template>
             </div>
           </div>
         </div>
       </div>
     </template>
   </dialog-comp>
+  <!-- lock彈窗 -->
+  <dialog-comp v-model="lockedDialog" :configs="dialogConfigs.locked" :loading="lockedLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_lock") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, ref, onMounted } from "vue"
+  import { shallowRef, ref, reactive, computed, onMounted, watch } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
-  import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -439,7 +680,8 @@
     withdrawReject,
     getCheckTag,
     updateCheckTag,
-    exportWithdrawalList
+    exportWithdrawalList,
+    WithdrawLlocked
   } from "@/api/depositAndwithdrawal"
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
@@ -447,9 +689,43 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useNotifyStore } from "@/stores/notifyStore"
+  import { useIntervalFn } from "@vueuse/core"
+
+  const reloadInterval = shallowRef(0)
+  const queryStore = useQueryStore()
+  const notifyStore = useNotifyStore()
+  const queryRef = ref(null)
+  const reloadIntervalMillisecond = computed(() => reloadInterval.value * 1000)
+
+  const { pause, resume, isActive } = useIntervalFn(() => {
+    queryRef.value?.onSubmit()
+    closeEditDialog()
+    closeDetailLoading()
+  }, reloadIntervalMillisecond)
+
+  watch(
+    () => notifyStore.newPendingTransactions,
+    (newValue, oldValue) => {
+      if (newValue && reloadInterval.value > 0) {
+        queryRef.value?.onSubmit()
+        notifyStore.updateNewPendingTransactions(false) // 更新狀態
+      }
+    }
+  )
+
+  function onReloadIntervalChange(value: number) {
+    if (value === 0) {
+      pause()
+    } else {
+      notifyStore.updateNewPendingTransactions(false) // 更新狀態
+      queryRef.value?.onSubmit()
+      resume()
+    }
+  }
 
   const { permission } = usePermission()
-  const queryStore = useQueryStore()
+  const username = sessionStorage.getItem("account")
   const { t } = useI18n()
   const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
@@ -511,13 +787,6 @@
         align: "center"
       },
       {
-        name: "member_name",
-        label: t("table_header.member_name"),
-        field: "member_name",
-        sortable: false,
-        align: "center"
-      },
-      {
         name: "level_name",
         label: t("table_header.tier_when_withdrawal"),
         field: "level_name",
@@ -526,15 +795,8 @@
       },
       {
         name: "payment_type",
-        label: t("table_header.fund_method"),
+        label: t("table_header.payment_gateway"),
         field: "payment_type",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "payment_gateway_name",
-        label: t("table_header.payment_provider"),
-        field: "payment_gateway_name",
         sortable: false,
         align: "center"
       },
@@ -553,65 +815,9 @@
         align: "center"
       },
       {
-        name: "deduction_fee",
-        label: t("table_header.expense_deductions"),
-        field: "deduction_fee",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "promotion_amount",
-        label: t("table_header.discount"),
-        field: "promotion_amount",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "audit_amount",
-        label: t("table_header.audit"),
-        field: "audit_amount",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "actual_amount",
-        label: t("table_header.actual_withdrawal"),
-        field: "actual_amount",
-        sortable: false,
-        align: "center"
-      },
-      {
         name: "crypto",
         label: t("table_header.crypto"),
         field: "crypto",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "crypto_amount",
-        label: t("table_header.amount"),
-        field: "crypto_amount",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "crypto_rate",
-        label: t("table_header.exchange_rate"),
-        field: "crypto_rate",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "approval_status",
-        label: t("table_header.kyc_status"),
-        field: "approval_status",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "is_first",
-        label: t("table_header.first_withdrawal"),
-        field: "is_first",
         sortable: false,
         align: "center"
       },
@@ -623,27 +829,6 @@
         align: "center"
       },
       {
-        name: "remark",
-        label: t("table_header.failure_message"),
-        field: "remark",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "label_count",
-        label: t("table_header.member_tag"),
-        field: "label_count",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "actions",
-        label: t("table_header.actions"),
-        field: "actions",
-        sortable: false,
-        align: "center"
-      },
-      {
         name: "verified_date",
         label: t("table_header.review_date"),
         field: "verified_date",
@@ -651,9 +836,16 @@
         align: "center"
       },
       {
-        name: "submit_date",
-        label: t("table_header.date_of_application"),
-        field: "submit_date",
+        name: "third_party_status",
+        label: t("table_header.supplier_status"),
+        field: "third_party_status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "third_party_updated_date",
+        label: t("table_header.supplier_update_time"),
+        field: "third_party_updated_date",
         sortable: false,
         align: "center"
       },
@@ -661,6 +853,13 @@
         name: "operator",
         label: t("table_header.operator"),
         field: "operator",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
         sortable: false,
         align: "center"
       }
@@ -704,7 +903,8 @@
   ])
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
-    edit: {}
+    edit: {},
+    locked: {}
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -720,6 +920,12 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleEdit
+    },
+    locked: {
+      dialogLabelI18nKey: "btn.locked",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleLocked
     }
   })
   const {
@@ -769,11 +975,10 @@
     closeDialog: closeDetailDialog
   } = useDialog()
 
-  function onOpenDetail(row: DepositAndWithdrawalItem) {
+  async function onOpenDetail(row: DepositAndWithdrawalItem) {
     dialogData.detail.id = row.id
     dialogData.detail.member_id = 0
-
-    getWithdrawInfo(row.id)
+    await getWithdrawInfo(row.id)
 
     openDetailDialog()
   }
@@ -812,13 +1017,14 @@
 
     dialogData.detail.status = data.status
     dialogData.detail.remark = data.status === 1 ? "" : data.remark
-
+    dialogData.detail.payment_type_id = data.payment_type
+    dialogData.detail.operator = data.operator
     //紀錄存款時的層級
     dialogMemberData[0].member_level = data.level_id
 
     //彈窗-金流明細
     /* const currencyLabel = currencyList?.find((item) => item.value === parseInt(data.currency))
-      console.log(data.currency)*/
+        console.log(data.currency)*/
     dialogBankData[0].currency = data.currency
     dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as FUND_METHOD_TYPE.Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
@@ -867,7 +1073,6 @@
     Object.assign(memberData, res.data)
     dialogMemberData[0].id = memberData.id
     dialogMemberData[0].account = memberData.account
-    //dialogMemberData[0].member_level = memberData.member_level
     dialogMemberData[0].enable = memberData.enabled == true ? 1 : 0
 
     memberTagIds = memberData.labels ? (memberData.labels as number[]) : []
@@ -957,10 +1162,10 @@
   const onConfirm = async (id: number, content: string | number = "") => {
     //取得該會員的標籤
     /*await getMemberInfo(row.member_id)
-      //核對是否有彈窗設定的標籤 有的話要跳出警告
-      const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
-      if (memberTags.length > 0) {
-      }*/
+        //核對是否有彈窗設定的標籤 有的話要跳出警告
+        const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
+        if (memberTags.length > 0) {
+        }*/
     let sendData = {
       id: id,
       remark: content
@@ -1011,10 +1216,6 @@
     }
   }
 
-  // function onExport() {
-  //   console.log("onExport")
-  // }
-
   const onExport = async () => {
     const params: GetDepositAndWithdrawalList = catchQueryForm
 
@@ -1047,6 +1248,54 @@
         timeout: 300
       })
     }
+  }
+
+  //鎖單
+  const {
+    dialog: lockedDialog,
+    openDialog: openlockedDialog,
+    closeDialog: closlockedDialog,
+    loading: lockedLoading,
+    openLoading: openlockedLoading,
+    closeLoading: closelockedLoading
+  } = useDialog()
+  const lockId = ref(0)
+  function openCheckLocked(id: number) {
+    lockId.value = id
+    openlockedDialog()
+  }
+
+  async function handleLocked() {
+    onLocked(lockId.value)
+    openlockedDialog()
+  }
+
+  async function onLocked(id: number) {
+    let sendData = {
+      id: id
+    }
+    const res = await WithdrawLlocked(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      if (dialogData.detail.id) {
+        getWithdrawInfo(dialogData.detail.id)
+      }
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closelockedLoading()
+    closlockedDialog()
   }
   function getLevel(memberLevel: number) {
     for (const item of queryStore.memberLevel) {

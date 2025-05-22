@@ -23,6 +23,7 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   CMS_VIEW_SHOW,
+  CMS_INTERNALPAGE,
   WITHDRAWAL_PASSWORD,
   OPEN_LOBBY_MODE,
   KYC_TYPE,
@@ -1185,6 +1186,8 @@ export type GetBankSettingItemList = BaseRequest & {
   wallet_address: string
   currency_brand: string
   chain: string
+  bank_id: number
+  payment_gateway_id: number
 }
 
 export type GetBankSettingItem = BaseRequest & {
@@ -1468,6 +1471,7 @@ export type GetCommissionDetailList = BaseRequest & {
   currency?: string
   rewardType?: number
   wallet_type: BONUS_WALLET_TYPE.Enums
+  calculate_type?: number
   start: number
   end: number
 }
@@ -1515,6 +1519,10 @@ export type GetCommissionSettingList = BaseRequest & {
   start_at?: string
   end_at?: string
   wallet_type: BONUS_WALLET_TYPE.Enums
+  calculate_type: number
+  lang?: string
+  start: number
+  end: number
 }
 
 export type GetReferralCommissionSettingList = BaseRequest & {
@@ -1530,6 +1538,7 @@ export type GetReferralCommissionSettingList = BaseRequest & {
   label_ids: number[]
   rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
   level: number
+  calculate_type: number
 }
 
 export type TypeNewBannerForm = {
@@ -1634,6 +1643,7 @@ export type CmsSettingItem = {
   pop_up_img: string[]
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
+  pop_up_content: string
 }
 
 export type CmsEntranceItem = {
@@ -1644,7 +1654,7 @@ export type CmsEntranceItem = {
     game_code?: string
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
-    link_id?: CMS_ENTRANCE_TYPE.Enums
+    link_id?: CMS_INTERNALPAGE.Enums
     did?: string
   }
   lang: CmsLangTitle

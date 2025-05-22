@@ -48,10 +48,8 @@
               </q-td>
 
               <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="info" color="blue-6" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.detail") }}</q-tooltip>
-                </q-btn>
+              <q-td class="cursor-pointer" key="actions" :props="props">
+                <span class="text-blue" @click="onAction(props.row)">{{ $t("common.detail") }}</span>
               </q-td>
             </q-tr>
           </template>

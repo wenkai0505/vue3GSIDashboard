@@ -14,17 +14,18 @@
           </div>
           <div class="row q-col-gutter-md">
             <!-- 支付商名稱 -->
-            <div class="col-6">
+            <div class="col-4 q-mr-xl">
               <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
               <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
             </div>
             <!-- LOGO -->
-            <div v-if="isAgentMode && customizePayment" class="col-6">
+            <div v-if="isAgentMode && customizePayment" class="col-4">
               <div class="q-pb-xs">LOGO</div>
               <PreviewImage
                 :parentImage="form.logoImgUrl"
                 :defaultImage="addPaymentLogoDefault()"
-                :aspectRatio="'200/80'"
+                :aspectRatio="'0/0'"
+                :imgWidth="'unset'"
                 @update:modelValue="updateLogoImgUrl"
                 @update:imgFile="updateLogoImgFile"
                 :maxFileSize="10240000"

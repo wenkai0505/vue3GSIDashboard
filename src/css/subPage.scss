@@ -6,15 +6,11 @@
 }
 
 
-.addWrapper {
-  .add_card {
-    width: 570px;
-    margin: 0 auto;
-  }
+.addWrapper_form {
 
   /*輸入框相關*/
   ::v-deep(.q-field--outlined .q-field__control) {
-    border-radius: 7px;
+    // border-radius: 7px;
     height: 36px;
   }
 
@@ -43,5 +39,19 @@
 
   ::v-deep(.q-field__marginal) {
     height: auto;
+  }
+
+}
+
+.addWrapper {
+  .add_card {
+    width: 800px;
+    margin: 0 auto;
+  }
+
+  ::v-deep(.q-stepper) {
+    border: 1px solid #ababab;
+    background: white !important;
+    border-radius: 0.3125rem;
   }
 }

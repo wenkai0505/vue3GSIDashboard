@@ -1,7 +1,7 @@
 $border: 0.0625rem solid;
 
 .tabsMenuWrapper {
-
+  color: rgba(0, 0, 0, 0.24)!important;
   // === reset original style ===
   .q-tab {
     min-height: auto;
@@ -10,6 +10,16 @@ $border: 0.0625rem solid;
   // === custom style ===
   .tabsMenu {
     border-bottom: $border;
+    a {
+      &.q-tab--active {
+        .tabLabel {
+          color: #fff;
+        }
+      }
+      .tabLabel {
+        color: #333;
+      }
+    }
   }
 
   .tabItem {

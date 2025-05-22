@@ -3,6 +3,37 @@
     <q-form @submit="onSubmit">
       <q-card-section>
         <div class="row q-col-gutter-md">
+          <!-- 起停用 -->
+          <div class="col-6">
+            <span>{{ $t("table_header.enable_or_disable") }}</span>
+            <div class="enable">
+              <q-toggle
+                :hide-bottom-space="true"
+                v-model="memberAddForm.enabled"
+                :color="memberAddForm.enabled ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                stack-label
+                map-options
+                :label="memberAddForm.enabled ? $t('common.allow') : $t('common.deny')"
+              />
+            </div>
+          </div>
+
+          <!-- 凍結 -->
+          <div class="col-6">
+            <span style="display: block">{{ $t("table_header.status") }}</span>
+            <q-btn-toggle
+              :hide-bottom-space="true"
+              v-model="memberAddForm.block"
+              toggle-color="main-color"
+              map-options
+              :options="[
+                { label: $t('common.un_frozen'), value: false },
+                { label: $t('common.frozen'), value: true }
+              ]"
+            />
+          </div>
           <template v-for="item in memberColumnList" :key="item.column_name">
             <!-- 國碼+號碼 -->
             <template
@@ -13,28 +44,35 @@
               "
             >
               <template v-if="item.column_name === MEMBER_COLUMN_NAME.Enums.PHONE">
-                <div class="col-6 row justify-between no-wrap">
+                <div class="col-6 row no-wrap">
                   <SelectColumn
+                    :hide-bottom-space="true"
                     v-if="columnCountryCode"
                     v-model="memberAddForm[columnCountryCode.column_name]"
                     :item="columnCountryCode"
-                    class="col-4"
+                    class="col-4 q-mr-sm"
                   />
-                  <InputColumn v-model="memberAddForm[item.column_name]" :item="item" class="col-7" />
+                  <InputColumn
+                    :hide-bottom-space="true"
+                    v-model="memberAddForm[item.column_name]"
+                    :item="item"
+                    class="col-8"
+                    style="max-width: 207px"
+                  />
                 </div>
               </template>
             </template>
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-6">
-              <RefAccountColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <RefAccountColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.INPUT" class="col-6">
-              <InputColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <InputColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.SELECT" class="col-6">
-              <SelectColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <SelectColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.DATE" class="col-6">
-              <DateColumn v-model="memberAddForm[item.column_name]" :item="item" />
+              <DateColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
           </template>
 
@@ -49,35 +87,6 @@
           />
         </div> -->
           <div class="col-12"></div>
-          <!-- 起停用 -->
-          <div class="col-6">
-            <span>{{ $t("table_header.enable_or_disable") }}</span>
-            <div class="enable">
-              <q-toggle
-                v-model="memberAddForm.enabled"
-                :color="memberAddForm.enabled ? 'positive' : 'negative'"
-                :false-value="false"
-                :true-value="true"
-                stack-label
-                map-options
-                :label="memberAddForm.enabled ? $t('common.enable') : $t('common.disable')"
-              />
-            </div>
-          </div>
-
-          <!-- 凍結 -->
-          <div class="col-6">
-            <span style="display: block">{{ $t("table_header.status") }}</span>
-            <q-btn-toggle
-              v-model="memberAddForm.block"
-              toggle-color="main-color"
-              map-options
-              :options="[
-                { label: $t('common.un_frozen'), value: false },
-                { label: $t('common.frozen'), value: true }
-              ]"
-            />
-          </div>
         </div>
       </q-card-section>
 

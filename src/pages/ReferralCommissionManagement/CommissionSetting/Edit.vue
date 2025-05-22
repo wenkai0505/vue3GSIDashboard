@@ -1,67 +1,57 @@
 <template>
   <div class="q-pa-md">
-    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
+    <q-card class="q-mx-auto editWrapper q-px-lg">
       <div class="msk" v-if="!permission.edit"></div>
       <q-form>
         <q-card-section>
           <div class="text-h5 text-bold text-dark">{{ $t("menu.referral_commission_setup") }}</div>
         </q-card-section>
-        <q-card-section>
+        <q-card-section class="q-pa-none">
           <q-separator />
         </q-card-section>
-        <q-card-section>
-          <div class="text-bold row items-baseline q-mt-md q-pl-md">
-            <div class="col-2 q-mr-xl">
-              <div class="q-pt-sm">
-                <!-- 反佣開關 -->
-                <div class="q-pt-md">
-                  <div class="col-3 col-sm-1">{{ $t("edit_form.rebate_switch") }}</div>
-                  <div class="text-bold row items-baseline q-mb-md">
-                    <div class="col q-mt-md">
-                      <q-btn-toggle
-                        v-model="formData.enabled"
-                        toggle-color="main-color"
-                        map-options
-                        :options="[
-                          { label: t('common.disable'), value: false },
-                          { label: t('common.enable'), value: true }
-                        ]"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-4">
-              <!-- 稽核倍數 -->
-              <div class="q-pt-md">
-                <label>{{ $t("edit_form.audit_multiple") }}</label>
-
-                <div class="q-mt-xs row items-center no-wrap">
-                  <q-btn size="md" square flat @click="subStep">-</q-btn>
-                  <q-number
-                    v-model="formData.audit_rate"
-                    :options="generalOptions"
-                    dense
-                    borderless
-                    square
-                    class="audit-multiple"
+        <q-card-section class="q-pa-none">
+          <div class="q-pt-lg q-pl-md">
+            <div class="row items-center">
+              <!-- 反佣開關 -->
+              <div class="q-mr-md text-bold">{{ $t("edit_form.rebate_switch") }}</div>
+              <div class="row items-center">
+                <div class="col">
+                  <q-btn-toggle
+                    v-model="formData.enabled"
+                    toggle-color="main-color"
+                    map-options
+                    :options="[
+                      { label: t('common.disable'), value: false },
+                      { label: t('common.enable'), value: true }
+                    ]"
                   />
-                  <q-btn size="md" square flat @click="addStep">+</q-btn>
                 </div>
               </div>
             </div>
+            <div class="row items-center q-mt-md">
+              <!-- 稽核倍數 -->
+              <label class="q-mr-md text-bold">{{ $t("edit_form.audit_multiple") }}</label>
 
-            <div class="col-3 q-mr-xl">
-              <div class="q-pt-sm">
-                <!-- 派發方式 -->
-                <div class="q-pt-md">
-                  <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
-                  <div class="text-bold row items-baseline q-mb-md">
-                    <div class="col">
-                      <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
-                    </div>
-                  </div>
+              <div class="row items-center no-wrap">
+                <q-btn size="md" square flat @click="subStep">-</q-btn>
+                <q-number
+                  v-model="formData.audit_rate"
+                  :options="generalOptions"
+                  dense
+                  borderless
+                  square
+                  class="audit-multiple"
+                />
+                <q-btn size="md" square flat @click="addStep">+</q-btn>
+              </div>
+            </div>
+
+            <div class="row items-center q-mt-md">
+              <!-- 派發方式 -->
+              <div class="q-mr-md text-bold">{{ $t("table_header.reward_type") }}</div>
+              <div class="row items-center no-wrap">
+                <div class="col">
+                  <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
                 </div>
               </div>
             </div>
@@ -69,27 +59,22 @@
 
           <div class="text-bold row items-baseline q-pl-md q-mt-lg">
             <!-- 結算週期 -->
-            <div class="col-3 col-sm-1">{{ $t("table_header.settle_cycle") }}</div>
-            <div class="col-5">
-              <q-option-group
-                v-model="formData.period_type"
-                color="primary"
-                :options="settlementCycleList"
-                :inline="$q.platform.is.mobile"
-              >
+            <div class="q-mr-md text-bold">{{ $t("table_header.settle_cycle") }}</div>
+            <div class="row items-center no-wrap">
+              <q-option-group v-model="formData.period_type" color="primary" :options="settlementCycleList" inline>
                 <!-- 日結算 -->
                 <template v-slot:label-0="opt">
-                  <div class="row items-center" style="min-width: 15rem">
+                  <div class="row items-center">
                     <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col q-ml-xl">00:00 - 23:59</div>
+                    <div>00:00 - 23:59</div>
                   </div>
                 </template>
 
                 <!-- 週結算 -->
                 <template v-slot:label-1="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
+                  <div class="row items-center text-left">
                     <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
+                    <div class="row items-center">
                       {{ $t("common.every_week") }}
                       <q-select
                         v-model="cycleSettings.week"
@@ -209,8 +194,22 @@
               </div>
             </div>-->
           </div>
+          <div class="text-bold row items-baseline q-mt-md q-pl-md">
+            <div class="col-3 col-sm-1">{{ $t("table_header.calculate_mode") }}</div>
+            <div class="col-5">
+              <q-option-group
+                v-model="formData.calculate_type"
+                color="primary"
+                :options="[
+                  { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
+                  { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
+                ]"
+                inline
+              />
+            </div>
+          </div>
         </q-card-section>
-        <q-card-section>
+        <q-card-section class="q-pa-none">
           <!--<MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />-->
           <BlockTags
             :parent-value="formData.label_ids"
@@ -223,7 +222,7 @@
         <q-card-section>
           <!-- 派發门槛（有效投注） -->
           <q-card-section class="q-pb-xs">
-            <div class="text-h6 text-bold title">{{ $t("edit_form.distribution_threshold") }}</div>
+            <div class="text-h6 text-bold title">{{ distributionThresholdText }}</div>
           </q-card-section>
           <q-table
             v-if="formatTableData.distributionThresholdList"
@@ -425,7 +424,7 @@
   import { getReferralCommssionSetting, updateReferralCommssionSetting } from "@/api/commissionManagement"
 
   import { getProductGameType } from "@/api/product"
-  import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, GAME_TYPE, CALCULATE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
   import BlockTags from "./component/BlockTags.vue"
@@ -471,7 +470,8 @@
       dispatch_amount_limit: [],
       label_ids: [],
       rebate_rate_config: [],
-      level: 1
+      level: 1,
+      calculate_type: 1
     }
   ])
 
@@ -533,6 +533,11 @@
       }
     })
   })
+
+  const distributionThresholdText = computed(() =>
+    formData.calculate_type === 1 ? t("edit_form.distribution_threshold") : t("edit_form.distribution_threshold_win")
+  )
+
   const language = ref({
     list: languageList,
     current: languageList?.value[0] ? languageList?.value[0].value : 0
@@ -673,6 +678,7 @@
           formData.label_ids = tableData.value.label_ids.map((e: any) => e)
 
           formData.enabled = tableData.value.enabled
+          formData.calculate_type = tableData.value?.calculate_type ?? 1
 
           // 派發门槛（有效投注）
           formData.dispatch_threshold = tableData.value.dispatch_threshold || []
@@ -1110,5 +1116,8 @@
   .my-custom-input input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+  }
+  .w-50 {
+    width: 50%;
   }
 </style>

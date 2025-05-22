@@ -1046,7 +1046,7 @@ export default {
     "notification_time": "Hora de notificación",
     "bank": "Banco",
     "card_number": "Número de tarjeta",
-    "account_name": "Nombre de usuario",
+    "account_name": "Nombre de la cuenta",
     "frequently_used_accounts": "Cuentas de uso frecuente",
     "money_transfer": "Transferencia bancaria",
     "electronic_wallet": "Monedero electrónico",
@@ -2263,3 +2263,4 @@ export default {
     "failed": "Fallido"
   }
 };
+

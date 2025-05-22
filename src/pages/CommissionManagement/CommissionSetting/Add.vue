@@ -6,13 +6,6 @@
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("edit_form.add_commission_group") }}</div>
-        </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-
-        <q-card-section>
           <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
             <template #step1>
               <q-card-section>
@@ -61,14 +54,14 @@
                   </div>
                 </div>
                 <!-- 結算週期 -->
-                <div class="text-bold row items-baseline q-mt-lg">
-                  <div class="col-3 col-sm-1">{{ $t("table_header.settle_cycle") }}</div>
-                  <div class="col-6">
+                <div class="text-bold row items-center q-mt-lg">
+                  <div class="q-mr-md">{{ $t("table_header.settle_cycle") }}</div>
+                  <div>
                     <q-option-group
                       v-model="formData.period_type"
                       color="primary"
                       :options="settlementCycleList"
-                      :inline="$q.platform.is.mobile"
+                      inline
                     >
                       <!-- 日結算 -->
                       <template v-slot:label-0="opt">
@@ -139,37 +132,39 @@
                       </template>
                     </q-option-group>
                   </div>
-                  <div class="col-2 q-mr-xl">
-                    <div class="q-pt-sm">
+                  <div class="col-12 q-my-md">
+                    <div class="row items-center">
                       <!-- 有效时间 -->
-                      <label>{{ $t("common.effective_time") }}</label>
-                      <div class="d-flex">
+                      <div class="q-mr-md">
+                        <label>{{ $t("common.effective_time") }}</label>
+                      </div>
+                      <div>
                         <DateTimePicker
                           :date-time-model="dateTimeSelector"
                           :on-update-date-time="onUpdateDateTime"
                           :use-time-picker="true"
                         />
                       </div>
-                      <!-- 派發方式 -->
-                      <div class="q-pt-md">
-                        <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
-                        <div class="text-bold row items-baseline q-mb-md">
-                          <div class="col">
-                            <q-option-group
-                              v-model="formData.dispatch_type"
-                              color="primary"
-                              :options="sendTypeList"
-                              inline
-                            />
-                          </div>
-                        </div>
+                    </div>
+                  </div>
+                  <!-- 派發方式 -->
+                  <div class="row items-center q-mb-md">
+                    <div class="q-mr-md">{{ $t("table_header.reward_type") }}</div>
+                    <div class="text-bold row items-center">
+                      <div class="col">
+                        <q-option-group
+                          v-model="formData.dispatch_type"
+                          color="primary"
+                          :options="sendTypeList"
+                          inline
+                        />
                       </div>
                     </div>
                   </div>
-                  <div class="col-2" v-if="walletSwitch">
-                    <div class="q-pt-sm">
-                      <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
-                      <div class="text-bold row items-baseline q-mb-md">
+                  <div class="col-12" v-if="walletSwitch">
+                    <div class="row items-center q-mb-md">
+                      <div class="q-mr-md">{{ $t("table_header.wallet_type") }}</div>
+                      <div class="text-bold">
                         <q-select
                           v-model="formData.wallet_type"
                           :options="bounsDropdownList"
@@ -185,23 +180,37 @@
                   </div>
                 </div>
                 <div class="text-bold row items-baseline q-mb-md">
-                  <div class="col-4">
+                  <div class="q-mr-md">
                     <!-- 稽核倍數 -->
-                    <div class="q-pt-md">
-                      <label>{{ $t("edit_form.audit_multiple") }}</label>
-
-                      <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                        <q-btn size="md" square flat @click="subStep">-</q-btn>
-                        <q-number
-                          v-model="formData.audit_rate"
-                          :options="generalOptions"
-                          dense
-                          borderless
-                          square
-                          class="audit-multiple"
-                        />
-                        <q-btn size="md" square flat @click="addStep">+</q-btn>
-                      </div>
+                    <label>{{ $t("edit_form.audit_multiple") }}</label>
+                  </div>
+                  <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                    <q-btn size="md" square flat @click="subStep">-</q-btn>
+                    <q-number
+                      v-model="formData.audit_rate"
+                      :options="generalOptions"
+                      dense
+                      borderless
+                      square
+                      class="audit-multiple"
+                    />
+                    <q-btn size="md" square flat @click="addStep">+</q-btn>
+                  </div>
+                </div>
+                <!-- 盈虧 -->
+                <div class="row items-center q-mb-md">
+                  <div class="q-mr-md">{{ $t("table_header.calculate_mode") }}</div>
+                  <div class="text-bold row items-center">
+                    <div class="col">
+                      <q-option-group
+                        v-model="formData.calculate_type"
+                        color="primary"
+                        :options="[
+                          { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
+                          { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
+                        ]"
+                        inline
+                      />
                     </div>
                   </div>
                 </div>
@@ -231,7 +240,7 @@
               <q-card-section>
                 <!-- 派發门槛（有效投注） -->
                 <q-card-section class="q-pb-xs">
-                  <div class="text-h6 text-bold title">{{ $t("edit_form.distribution_threshold") }}</div>
+                  <div class="text-h6 text-bold title">{{ distributionThresholdText }}</div>
                 </q-card-section>
                 <q-table
                   square
@@ -316,6 +325,8 @@
                       >
                         {{ item.label }}
                       </q-btn>
+                    </div>
+                    <div class="d-flex direction">
                       <q-btn size="md" square flat @click="categorySubStep('categoryPercent')">-</q-btn>
                       <q-number
                         v-model="categoryPercent"
@@ -332,7 +343,6 @@
                         {{ $t("btn.settings") }}
                       </q-btn>
                     </div>
-
                     <div class="row items-center d-flex direction">
                       <span>{{ $t("edit_form.set_by_currency") }}</span>
                       <q-btn
@@ -346,21 +356,21 @@
                       >
                         {{ item.label }}
                       </q-btn>
-                      <div class="q-pt-md">
-                        <div class="row items-center no-wrap audit-multiple-container">
-                          <q-btn size="md" square flat @click="categorySubStep('categoryCurrency')">-</q-btn>
-                          <q-number
-                            v-model="categoryCurrency"
-                            :options="generalOptions"
-                            dense
-                            borderless
-                            square
-                            class="audit-multiple"
-                          >
-                            <template v-slot:append> % </template>
-                          </q-number>
-                          <q-btn size="md" square flat @click="categoryAddStep('categoryCurrency')">+</q-btn>
-                        </div>
+                    </div>
+                    <div class="row items-center d-flex direction">
+                      <div class="row items-center no-wrap audit-multiple-container">
+                        <q-btn size="md" square flat @click="categorySubStep('categoryCurrency')">-</q-btn>
+                        <q-number
+                          v-model="categoryCurrency"
+                          :options="generalOptions"
+                          dense
+                          borderless
+                          square
+                          class="audit-multiple"
+                        >
+                          <template v-slot:append> % </template>
+                        </q-number>
+                        <q-btn size="md" square flat @click="categoryAddStep('categoryCurrency')">+</q-btn>
                       </div>
                       <q-btn color="main-color" class="q-mr-md" @click="onSettingCurrency">
                         {{ $t("btn.settings") }}
@@ -419,14 +429,16 @@
                                   <q-input
                                     type="number"
                                     v-model.number="props.row.currencyRate[idx].rate"
-                                    class="col-6"
+                                    class="col-6 inputPercent"
                                     input-class="text-right"
                                     outlined
                                     stack-label
                                     :min="0"
                                     v-if="props.row.currencyRate[idx].product_code !== -1"
                                   >
-                                    <template v-slot:append> % </template>
+                                    <template v-slot:append>
+                                      <span>%</span>
+                                    </template>
                                   </q-input>
 
                                   <q-input
@@ -473,7 +485,8 @@
     LANGUAGE_TYPE,
     SETTLEMENT_CYCLE,
     SEND_TYPE,
-    BONUS_WALLET_TYPE
+    BONUS_WALLET_TYPE,
+    CALCULATE_TYPE
   } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
@@ -702,6 +715,12 @@
 
     return gameColumns.sort((a, b) => Number(a.name) - Number(b.name))
   })
+
+  const distributionThresholdText = computed(() =>
+    formData.value.calculate_type === 1
+      ? t("edit_form.distribution_threshold")
+      : t("edit_form.distribution_threshold_win")
+  )
 
   function mapCurrency(productCurrency: string | undefined) {
     // 找到對應的物件
@@ -1120,7 +1139,7 @@
 
 <style scoped>
   .editWrapper {
-    width: 1040px;
+    width: 920px;
     margin: 0 auto;
   }
   .radio-group {
