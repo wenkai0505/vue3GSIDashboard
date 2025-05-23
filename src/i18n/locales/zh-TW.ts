@@ -365,6 +365,7 @@ export default {
     "calculating": "計算中",
     "scheduling": "排程中",
     "bm": "馬來語",
+    "numbers_only": "仅可填入数字",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "預覽文案",
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
-    "preview_image": "預覽圖片"
+    "preview_image": "預覽圖片",
+    "agent_identity": "代理身份"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2119,7 +2121,8 @@ export default {
     "area": "區域",
     "postal_code": "郵遞區號",
     "job_type_details": "工作性質詳情",
-    "income_source_details": "收入來源詳情"
+    "income_source_details": "收入來源詳情",
+    "member_as_agents": "会员注册自动成为代理"
   },
   "member_customize_column": {
     "male": "男",

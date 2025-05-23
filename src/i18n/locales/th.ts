@@ -365,6 +365,7 @@ export default {
     "calculating": "กำลังคำนวณ",
     "scheduling": "กำลังตั้งเวลา",
     "bm": "Malay",
+    "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "แสดงตัวอย่างข้อความ",
     "generate_copy": "สร้างข้อความ",
     "please_provide_copywriting_keywords": "กรุณาระบุคำหลักสำหรับข้อความ",
-    "preview_image": "แสดงตัวอย่างภาพ"
+    "preview_image": "แสดงตัวอย่างภาพ",
+    "agent_identity": "สถานะตัวแทน"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2119,7 +2121,8 @@ export default {
     "area": "พื้นที่",
     "postal_code": "รหัสไปรษณีย์",
     "job_type_details": "รายละเอียดประเภทงาน",
-    "income_source_details": "รายละเอียดแหล่งรายได้"
+    "income_source_details": "รายละเอียดแหล่งรายได้",
+    "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ"
   },
   "member_customize_column": {
     "male": "ชาย",

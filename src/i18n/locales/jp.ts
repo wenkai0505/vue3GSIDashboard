@@ -365,6 +365,7 @@ export default {
     "calculating": "計算中",
     "scheduling": "スケジューリング中",
     "bm": "Malay",
+    "numbers_only": "数字のみ入力可能",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "コピーのプレビュー",
     "generate_copy": "コピーを生成",
     "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
-    "preview_image": "画像をプレビューする"
+    "preview_image": "画像をプレビューする",
+    "agent_identity": "代理の身分"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2119,7 +2121,8 @@ export default {
     "area": "エリア",
     "postal_code": "郵便番号",
     "job_type_details": "職種の詳細",
-    "income_source_details": "収入源の詳細"
+    "income_source_details": "収入源の詳細",
+    "member_as_agents": "会員登録で自動的に代理になります"
   },
   "member_customize_column": {
     "male": "だんせい",

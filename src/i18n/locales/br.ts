@@ -365,6 +365,7 @@ export default {
     "calculating": "Calculando",
     "scheduling": "Agendando",
     "bm": "Malay",
+    "numbers_only": "Apenas números são permitidos",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "Visualizar Texto",
     "generate_copy": "Gerar Texto",
     "please_provide_copywriting_keywords": "Forneça palavras-chave do texto",
-    "preview_image": "Visualizar imagem"
+    "preview_image": "Visualizar imagem",
+    "agent_identity": "Identidade de agente"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2119,7 +2121,8 @@ export default {
     "area": "Área",
     "postal_code": "Código Postal",
     "job_type_details": "Detalhes do Tipo de Trabalho",
-    "income_source_details": "Detalhes da Fonte de Renda"
+    "income_source_details": "Detalhes da Fonte de Renda",
+    "member_as_agents": "Membros são automaticamente registrados como agentes"
   },
   "member_customize_column": {
     "male": "Masculino",

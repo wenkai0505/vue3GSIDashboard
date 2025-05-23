@@ -365,6 +365,7 @@ export default {
     "calculating": "Sedang mengira",
     "scheduling": "Menjadualkan",
     "bm": "Bahasa Melayu",
+    "numbers_only": "Hanya boleh masukkan nombor",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "Pratonton Salinan",
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Sila berikan kata kunci teks",
-    "preview_image": "Pratonton Imej"
+    "preview_image": "Pratonton Imej",
+    "agent_identity": "Identiti ejen"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2119,7 +2121,8 @@ export default {
     "area": "Kawasan",
     "postal_code": "Kod Pos",
     "job_type_details": "Butiran Jenis Pekerjaan",
-    "income_source_details": "Butiran Sumber Pendapatan"
+    "income_source_details": "Butiran Sumber Pendapatan",
+    "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik"
   },
   "member_customize_column": {
     "male": "Lelaki",

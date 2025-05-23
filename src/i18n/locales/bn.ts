@@ -365,6 +365,7 @@ export default {
     "calculating": "গণনা চলছে",
     "scheduling": "তালিকাভুক্ত করা হচ্ছে",
     "bm": "Malay",
+    "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -1745,7 +1746,8 @@ export default {
     "preview_copy": "প্রিভিউ কপি",
     "generate_copy": "কপি তৈরি করুন",
     "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
-    "preview_image": "ছবি প্রিভিউ দেখুন"
+    "preview_image": "ছবি প্রিভিউ দেখুন",
+    "agent_identity": "代理 পরিচয়"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2118,7 +2120,8 @@ export default {
     "area": "এলাকা",
     "postal_code": "পোস্টাল কোড",
     "job_type_details": "কাজের ধরণের বিস্তারিত",
-    "income_source_details": "আয়ের উৎসের বিস্তারিত"
+    "income_source_details": "আয়ের উৎসের বিস্তারিত",
+    "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়"
   },
   "member_customize_column": {
     "male": "পুরুষ",

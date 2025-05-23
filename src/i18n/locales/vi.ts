@@ -365,6 +365,7 @@ export default {
     "calculating": "Đang tính toán",
     "scheduling": "Đang lên lịch",
     "bm": "Malay",
+    "numbers_only": "Chỉ được nhập số",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "Xem trước nội dung",
     "generate_copy": "Tạo nội dung",
     "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
-    "preview_image": "Xem trước hình ảnh"
+    "preview_image": "Xem trước hình ảnh",
+    "agent_identity": "Tư cách đại lý"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2119,7 +2121,8 @@ export default {
     "area": "Khu vực",
     "postal_code": "Mã bưu điện",
     "job_type_details": "Chi tiết loại công việc",
-    "income_source_details": "Chi tiết nguồn thu nhập"
+    "income_source_details": "Chi tiết nguồn thu nhập",
+    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý"
   },
   "member_customize_column": {
     "male": "giới",

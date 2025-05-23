@@ -365,6 +365,7 @@ export default {
     "calculating": "",
     "scheduling": "",
     "bm": "Malay",
+    "numbers_only": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-    "preview_image": ""
+    "preview_image": "",
+    "agent_identity": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2119,7 +2121,8 @@ export default {
     "area": "구역",
     "postal_code": "우편번호",
     "job_type_details": "직업 유형 세부사항",
-    "income_source_details": "소득원 세부사항"
+    "income_source_details": "소득원 세부사항",
+    "member_as_agents": ""
   },
   "member_customize_column": {
     "male": "남성",

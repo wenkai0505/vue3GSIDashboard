@@ -365,6 +365,7 @@ export default {
     "calculating": "",
     "scheduling": "",
     "bm": "",
+    "numbers_only": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1746,7 +1747,8 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-    "preview_image": ""
+    "preview_image": "",
+    "agent_identity": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2119,7 +2121,8 @@ export default {
     "area": "",
     "postal_code": "",
     "job_type_details": "",
-    "income_source_details": ""
+    "income_source_details": "",
+    "member_as_agents": ""
   },
   "member_customize_column": {
     "male": "",
