@@ -128,11 +128,11 @@
           />
           <div id="controls" class="row items-center justify-between full-width q-mb-md">
             <q-btn :icon="isPlaying ? 'pause' : 'arrow_right'" color="primary" round @click="togglePlay"></q-btn>
-            <div id="progressBar" @click="seek">
+            <div id="progressBar" class="col" @click="seek">
               <div id="progress" :style="{ width: progressPercentage + '%' }"></div>
             </div>
             <span class="text-primary" id="time">{{ formattedCurrentTime }} / {{ formattedDuration }}</span>
-            <q-btn outline color="main-color" @click="downloadText">
+            <q-btn class="q-mr-xs" outline color="main-color" @click="downloadText">
               {{ $t("btn.download") }}
             </q-btn>
             <q-btn color="primary" :label="$t('btn.translate')">
@@ -540,7 +540,9 @@
   }
 
   #progressBar {
-    width: 50%;
+    // width: 50%;
+    margin-left: 8px;
+    margin-right: 8px;
     height: 10px;
     background: #aaaaaa;
     cursor: pointer;
