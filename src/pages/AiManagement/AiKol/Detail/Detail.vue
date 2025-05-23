@@ -182,7 +182,7 @@
 
 <script lang="ts" setup>
   import type * as Response from "@/api/response.type"
-  import { onMounted, ref, reactive, computed, nextTick, watch } from "vue"
+  import { onMounted, ref, reactive, computed, nextTick, onUnmounted } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
@@ -275,15 +275,22 @@
     return analysis_info.value.kol.account
   })
 
+  let tiimer: any
+
   onMounted(async () => {
     getDetail()
+    tiimer = setInterval(getDetail, 5000)
   })
 
+  onUnmounted(() => {
+    clearInterval(tiimer)
+  })
   function onBackTo() {
     router.push({
       name: "AiKolOverview"
     })
   }
+  const scrollAreaRef = ref(null)
 
   async function getDetail() {
     const id = route.params.id as string
@@ -292,6 +299,12 @@
       analysis_info.value = res.data.analysis_info
       posts.value = res.data.posts
       chats.value = res.data.chats.individual
+      /* await nextTick()
+      setTimeout(() => {
+        if (scrollAreaRef.value) {
+          scrollAreaRef.value.setScrollPosition("vertical", 9999)
+        }
+      }, 300)*/
     } else {
       $q.notify({
         type: "negative",
@@ -356,7 +369,6 @@
     }
   }
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
-  const scrollAreaRef = ref(null)
   async function onChat(item: any) {
     const kolRoles = new Set(["KOL"])
     chatMessages.value = item.chat.map((item: { role: string }) => ({

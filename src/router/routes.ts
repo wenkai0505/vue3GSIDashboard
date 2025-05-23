@@ -131,7 +131,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/AiManagement/SocialMarketing/",
             component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
             meta: {
-              breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
+              breadcrumb: [{ name: "ADS行銷服務", i18nKey: "AI ADS", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_AI_ADS]
