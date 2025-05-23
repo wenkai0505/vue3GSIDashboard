@@ -796,8 +796,8 @@ export const getAuroraOverviewReportList = async (params: Request.GetAuroraOverv
   console.log(params, "params")
   const payload = {
     agent_code: params.auroraAdminAgentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
