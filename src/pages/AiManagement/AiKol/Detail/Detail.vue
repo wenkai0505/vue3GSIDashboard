@@ -187,18 +187,12 @@
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import SubPage from "layouts/SubPage/Index.vue"
-  import { useMemberLevelStore } from "@/stores/memberLevel"
-  import { useLanguageStore } from "@/stores/languageStore"
-  import { useQueryStore } from "@/stores/queryStore"
   import { useCommon } from "@/hook/useCommon"
-  import { useImage } from "@/hook/useImage"
   import { getKolDetail, deleteKolPost, updateKolNewStatu } from "@/api/ai"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
-  import { useSiteStore } from "@/stores/siteStore"
-  import { useCurrencyStore } from "src/stores/currencyStore"
   import memberAvatar from "@/assets/images/common/member.png"
   const { t } = useI18n()
   const { moneyFormat, parseDate } = useCommon()
@@ -307,12 +301,17 @@
         }
       }, 300)*/
       if (kolId.value !== "") {
-        const result = chats.value.find((item: any) => item.id === kolId.value)
+        const result: any = chats.value.find((item: any) => item.id === kolId.value)
         const kolRoles = new Set(["KOL"])
         chatMessages.value = result.chat.map((item: { role: string }) => ({
           ...item,
           sender_type: kolRoles.has(item.role) ? "kol" : "user"
         }))
+        dialogData.view.follower_account = result.username
+        dialogData.view.kol_message_count = moneyFormat(result.kol_message_count)
+        dialogData.view.user_message_count = moneyFormat(result.user_message_count)
+        dialogData.view.cost = moneyFormat(result.cost)
+        dialogData.view.total_message_count = moneyFormat(result.total_message_count)
       }
     } else {
       $q.notify({
