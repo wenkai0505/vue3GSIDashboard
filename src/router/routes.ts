@@ -29,6 +29,125 @@ export const routes: RouteRecordRaw[] = [
           }
         ]
       },
+      {
+        path: "/AiManagement",
+        name: "AiManagement",
+        redirect: "/AiManagement/AiKol/",
+        meta: {
+          breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
+          icon: "ai",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AiManagement/AiKol/",
+            component: () => import("pages/AiManagement/AiKol/Index.vue"),
+            name: "AiKol",
+            redirect: "/AiManagement/AiKol/Detail",
+            meta: {
+              breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_KOL]
+            },
+            children: [
+              {
+                path: "",
+                name: "AiKolOverview",
+                component: () => import("pages/AiManagement/AiKol/Detail/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolDetail/:id",
+                name: "AiKolDetail",
+                component: () => import("pages/AiManagement/AiKol/Detail/Detail.vue"),
+                meta: {
+                  breadcrumb: [{ name: "", i18nKey: "menu.ai_kol_overview", link: "/" }],
+                  backRouteName: "AiKolOverview",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "AiKolPostGeneration",
+                name: "AiKolPostGeneration",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolPostScheduling",
+                name: "AiKolPostScheduling",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/Index.vue"),
+                redirect: "/AiManagement/AiKol/AiKolPostScheduling/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/List.vue"),
+                    name: "AiKolPostSchedulingList",
+                    meta: {}
+                  } /*,
+                  {
+                    path: "Add",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
+                    name: "AiKolPostSchedulingAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
+                    name: "AiKolPostSchedulingEdit",
+                    meta: {}
+                  }*/
+                ]
+              }
+            ]
+          },
+          {
+            path: "/AiManagement/AiVoiceBot/",
+            component: () => import("pages/AiManagement/AiVoiceBot/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "AI語音助手", i18nKey: "menu.ai_voice_bot", link: "/" }],
+              icon: "robot",
+              menuShow: ["admin", "agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_AI_VOICE_BOT]
+            },
+            children: [
+              {
+                path: "TaskList",
+                name: "TaskList",
+                component: () => import("pages/AiManagement/AiVoiceBot/List.vue"),
+                meta: {}
+              },
+              {
+                path: "SingleCall",
+                name: "SingleCall",
+                component: () => import("pages/AiManagement/AiVoiceBot/SingleCall.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/AiManagement/SocialMarketing/",
+            component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
+            meta: {
+              breadcrumb: [{ name: "ADS行銷服務", i18nKey: "menu.ads_marketing_service", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_ADS]
+            },
+            children: [
+              {
+                path: "SocialMarketingSetting",
+                name: "SocialMarketingSetting",
+                component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+
       // {
       //   path: '/Credit',
       //   component: () => import('pages/Credit.vue'),
@@ -510,7 +629,7 @@ export const routes: RouteRecordRaw[] = [
         path: "/CommissionManagement",
         redirect: "/CommissionManagement/CommissionSetting",
         meta: {
-          breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
+          breadcrumb: [{ name: "返水", i18nKey: "menu.commission_management", link: "/" }],
           icon: "rebate_manage",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_REBATE_MANAGEMENT]
@@ -520,7 +639,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/CommissionManagement/CommissionSetting",
             component: () => import("pages/CommissionManagement/CommissionSetting/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "佣金設定", i18nKey: "menu.commission_setup", link: "/" }],
+              breadcrumb: [{ name: "返水設定", i18nKey: "menu.commission_setup", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_REBATE_SETUP]
@@ -555,7 +674,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/CommissionManagement/CommissionDetail",
             component: () => import("pages/CommissionManagement/CommissionDetail/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "佣金明细", i18nKey: "menu.commission_detail", link: "/" }],
+              breadcrumb: [{ name: "返水明细", i18nKey: "menu.commission_detail", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_REBATE_DETAIL]
@@ -584,7 +703,7 @@ export const routes: RouteRecordRaw[] = [
         path: "/ReferralCommissionManagement",
         redirect: "/ReferralCommissionManagement/CommissionSetting",
         meta: {
-          breadcrumb: [{ name: "上級返佣", i18nKey: "menu.referral_commission_management", link: "/" }],
+          breadcrumb: [{ name: "上級返水", i18nKey: "menu.referral_commission_management", link: "/" }],
           icon: "referral_rebate_manage",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
@@ -594,7 +713,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/ReferralCommissionManagement/CommissionSetting",
             component: () => import("pages/ReferralCommissionManagement/CommissionSetting/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "上級返佣設定", i18nKey: "menu.referral_commission_setup", link: "/" }],
+              breadcrumb: [{ name: "上級返水設定", i18nKey: "menu.referral_commission_setup", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
@@ -612,7 +731,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/ReferralCommissionManagement/CommissionDetail",
             component: () => import("pages/ReferralCommissionManagement/CommissionDetail/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "上級佣金明细", i18nKey: "menu.referral_commission_detail", link: "/" }],
+              breadcrumb: [{ name: "上級返水明细", i18nKey: "menu.referral_commission_detail", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_DETAIL]
@@ -721,7 +840,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/AgentMemberManagement/AgentMemberCommissionSetting",
             component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "代理佣金設定", i18nKey: "menu.agent_member_commission_setting", link: "/" }],
+              breadcrumb: [{ name: "代理返水設定", i18nKey: "menu.agent_member_commission_setting", link: "/" }],
               icon: "description",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_AFFILIATE_SETUP]
@@ -778,7 +897,7 @@ export const routes: RouteRecordRaw[] = [
           //   path: "/AgentMemberManagement/AgentMemberCommissionReview",
           //   component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/Index.vue"),
           //   meta: {
-          //     breadcrumb: [{ name: "代理佣金審核", i18nKey: "menu.agency_commission_review", link: "/" }],
+          //     breadcrumb: [{ name: "代理返水審核", i18nKey: "menu.agency_commission_review", link: "/" }],
           //     icon: "description",
           //     menuShow: ["agent"]
           //   },
@@ -804,7 +923,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/AgentMemberManagement/AgentMemberCommissioDetail",
             component: () => import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "代理佣金明細", i18nKey: "menu.agency_commission_detail", link: "/" }],
+              breadcrumb: [{ name: "代理返水明細", i18nKey: "menu.agency_commission_detail", link: "/" }],
               icon: "description",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_AFFILIATE_DETAIL]
@@ -841,7 +960,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/AgentMemberManagement/AgentMemberCommissioReport",
             component: () => import("pages/AgentMemberManagement/AgentMemberCommissioReport/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "代理佣金報表", i18nKey: "menu.agency_commission_report", link: "/" }],
+              breadcrumb: [{ name: "代理返水報表", i18nKey: "menu.agency_commission_report", link: "/" }],
               icon: "description",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_AFFILIATE_REPORT]
@@ -880,7 +999,7 @@ export const routes: RouteRecordRaw[] = [
           //  name: "DepositAndwithdrawalManagementDepositList",
           //  component: () => import("pages/AgentMemberManagement/DepositList.vue"),
           //  meta: {
-          //    breadcrumb: [{ name: "佣金報表", i18nKey: "menu.commission_report", link: "/" }],
+          //    breadcrumb: [{ name: "返水報表", i18nKey: "menu.commission_report", link: "/" }],
           //    icon: "description",
           //    menuShow: ["agent"]
           //  }
@@ -985,85 +1104,12 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
-        path: "/AiManagement",
-        name: "AiManagement",
-        redirect: "/AiManagement/AiKol/",
-        meta: {
-          breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
-          icon: "member manage",
-          menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
-        },
-        children: [
-          {
-            path: "/AiManagement/AiKol/",
-            component: () => import("pages/AiManagement/AiKol/Index.vue"),
-            name: "AiKol",
-            redirect: "/AiManagement/AiKol/Detail",
-            meta: {
-              breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_AI_KOL]
-            },
-            children: [
-              {
-                path: "",
-                name: "AiKolOverview",
-                component: () => import("pages/AiManagement/AiKol/Detail/Index.vue"),
-                meta: {}
-              },
-              {
-                path: "AiKolDetail/:id",
-                name: "AiKolDetail",
-                component: () => import("pages/AiManagement/AiKol/Detail/Detail.vue"),
-                meta: {
-                  breadcrumb: [{ name: "", i18nKey: "menu.ai_kol_overview", link: "/" }],
-                  backRouteName: "AiKolOverview",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "AiKolPostGeneration",
-                name: "AiKolPostGeneration",
-                component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
-                meta: {}
-              }
-            ]
-          },
-          {
-            path: "/AiManagement/AiVoiceBot/",
-            component: () => import("pages/AiManagement/AiVoiceBot/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "AI語音助手", i18nKey: "menu.ai_voice_bot", link: "/" }],
-              icon: "robot",
-              menuShow: ["admin", "agent", "anibetAgent"],
-              permission: [PERMISSION.Enums.A_F_AI_VOICE_BOT]
-            },
-            children: [
-              {
-                path: "TaskList",
-                name: "TaskList",
-                component: () => import("pages/AiManagement/AiVoiceBot/List.vue"),
-                meta: {}
-              },
-              {
-                path: "SingleCall",
-                name: "SingleCall",
-                component: () => import("pages/AiManagement/AiVoiceBot/SingleCall.vue"),
-                meta: {}
-              }
-            ]
-          }
-        ]
-      },
-      {
         path: "/SystemSettings",
         redirect: "/SystemSettings/NoteSettings",
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system_settings",
-          menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
+          menuShow: ["agent", "generalAgent", "anibetAgent", "amusevip"],
           permission: [PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT, PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT]
         },
         children: [
@@ -1083,7 +1129,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
+              menuShow: ["agent", "generalAgent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.M_F_IP_WHITELIST_SETTINGS, PERMISSION.Enums.A_F_IP_WHITELIST_SETTINGS]
             },
             children: [
@@ -1715,7 +1761,7 @@ export const routes: RouteRecordRaw[] = [
               link: "/GeneralAgencyManagement"
             }
           ],
-          icon: "general agent",
+          icon: "member manage",
           menuShow: ["admin"],
           permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT]
         },
@@ -1827,7 +1873,7 @@ export const routes: RouteRecordRaw[] = [
               link: "/AgencyOperationsManagement"
             }
           ],
-          icon: "proxy manage",
+          icon: "agent_member_manage",
           menuShow: ["admin"],
           permission: [PERMISSION.Enums.S_M_AGENT_MANAGEMENT]
         },
@@ -1961,7 +2007,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
           icon: "money",
-          menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent"],
           permission: [
             PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
             PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
@@ -2342,6 +2388,42 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_OVERVIEW_REPORT]
             }
+          },
+          {
+            path: "/Report/DailyOverviewtReport",
+            name: "DailyOverviewtReport",
+            component: () => import("pages/Reports/DailyOverviewtReport.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "每日綜合報表",
+                  i18nKey: "menu.daily_comprehensive_report",
+                  link: "/Report/DailyOverviewtReport"
+                }
+              ],
+              icon: "account_balance_wallet",
+              // TODO: menuShow、permission
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_OVERVIEW_REPORT]
+            }
+          },
+          {
+            path: "/Report/AgentReport",
+            name: "AgentReport",
+            component: () => import("pages/Reports/AgentReport.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "代理報表",
+                  i18nKey: "menu.agent_report",
+                  link: "/Report/AgentReport"
+                }
+              ],
+              icon: "account_balance_wallet",
+              // TODO: menuShow、permission
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_A_MASTER_BET_REPORT_VIEW]
+            }
           }
           /*{
             path: "/Report/DayReport/list",
@@ -2378,6 +2460,61 @@ export const routes: RouteRecordRaw[] = [
               }
             ]
           }*/
+        ]
+      },
+      {
+        path: "/AdminProxySettings",
+        redirect: "/AdminProxySettings/List/",
+        component: () => import("pages/AdminProxySettings/Index.vue"),
+        meta: {
+          breadcrumb: [
+            {
+              name: "代理設定",
+              i18nKey: "menu.proxy_settings",
+              link: "/AdminProxySettings"
+            }
+          ],
+          icon: "member manage",
+          menuShow: ["admin"],
+          permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AdminProxySettings/List/",
+            component: () => import("pages/AdminProxySettings/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理設定", i18nKey: "menu.proxy_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_F_MASTER_MANAGEMENT]
+            },
+            children: [
+              {
+                path: "",
+                name: "AdminProxySettingsList",
+                component: () => import("pages/AdminProxySettings/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AdminProxySettingsEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AdminProxySettings/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Add",
+                name: "AdminProxySettingsAdd",
+                component: () => import("pages/AdminProxySettings/Add/Index.vue"),
+                meta: {
+                  backRouteName: "AdminProxySettingsList",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
         ]
       },
       // {
