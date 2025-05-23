@@ -166,7 +166,7 @@
           <img :src="logoImg()" v-if="webSiteLogo === ''" />
           <img :src="webSiteLogo" v-else />
         </div>
-        <div class="logo-style logo-custom" v-else>
+        <div class="logo-style logo-custom" v-else-if="isLoading">
           <img :src="adminLogo()" />
         </div>
       </q-item>
