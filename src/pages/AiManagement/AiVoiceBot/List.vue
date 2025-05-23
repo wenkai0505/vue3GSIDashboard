@@ -1,10 +1,16 @@
 <template>
   <div class="q-pa-md">
-    <div class="row justify-around">
-      <q-img class="w-48 q-mb-sm" src="./img/1.png" alt="" srcset="" />
-      <q-img class="w-48 q-mb-sm" src="./img/2.png" alt="" srcset="" />
-      <q-img class="col-6 q-mb-md" src="./img/3.png" alt="" srcset="" />
-      <q-img class="col-6 q-mb-md" src="./img/4.png" alt="" srcset="" />
+    <div v-if="['zh-tw', 'zh-cn'].includes(locale)" class="row justify-around">
+      <q-img class="w-48 q-mb-sm" src="./img/zh-tw/1.png" alt="" srcset="" />
+      <q-img class="w-48 q-mb-sm" src="./img/zh-tw/2.png" alt="" srcset="" />
+      <q-img class="col-6 q-mb-md" src="./img/zh-tw/3.png" alt="" srcset="" />
+      <q-img class="col-6 q-mb-md" src="./img/zh-tw/4.png" alt="" srcset="" />
+    </div>
+    <div v-else class="row justify-around">
+      <q-img class="w-48 q-mb-sm" src="./img/en/1.png" alt="" srcset="" />
+      <q-img class="w-48 q-mb-sm" src="./img/en/2.png" alt="" srcset="" />
+      <q-img class="col-6 q-mb-md" src="./img/en/3.png" alt="" srcset="" />
+      <q-img class="col-6 q-mb-md" src="./img/en/4.png" alt="" srcset="" />
     </div>
     <div class="text-h6 text-grey-9 q-mb-sm">{{ t("menu.task_list") }}</div>
     <query v-model:total="tableData.length" :configs="queryConfigs" @query-update="onSubmit">
@@ -73,7 +79,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { INTENT } from "@/utils/constants"
 
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
