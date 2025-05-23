@@ -291,6 +291,7 @@
     })
   }
   const scrollAreaRef = ref(null)
+  let kolId = ref("")
 
   async function getDetail() {
     const id = route.params.id as string
@@ -305,6 +306,14 @@
           scrollAreaRef.value.setScrollPosition("vertical", 9999)
         }
       }, 300)*/
+      if (kolId.value !== "") {
+        const result = chats.value.find((item: any) => item.id === kolId.value)
+        const kolRoles = new Set(["KOL"])
+        chatMessages.value = result.chat.map((item: { role: string }) => ({
+          ...item,
+          sender_type: kolRoles.has(item.role) ? "kol" : "user"
+        }))
+      }
     } else {
       $q.notify({
         type: "negative",
@@ -369,7 +378,9 @@
     }
   }
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
   async function onChat(item: any) {
+    kolId.value = item.id
     const kolRoles = new Set(["KOL"])
     chatMessages.value = item.chat.map((item: { role: string }) => ({
       ...item,
