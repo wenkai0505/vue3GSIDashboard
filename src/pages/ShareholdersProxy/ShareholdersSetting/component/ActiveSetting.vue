@@ -33,16 +33,18 @@
                   @focus="clearIfZero(lvData, 'required_members')"
                 />
               </td>
-              <td>
+              <td class="input_parcent">
                 <q-number
                   v-model="lvData.rate"
                   dense
                   borderless
                   square
                   :options="optionsParcent"
-                  @update:model-value="handleInput(lvKey, 'rate')"
+                  @blur="handleInput(lvKey, 'rate')"
                   @focus="clearIfZero(lvData, 'rate')"
+                  style="width: 70%"
                 />
+                <span> / {{ form.rate_base }}</span>
               </td>
             </tr>
           </tbody>
@@ -78,12 +80,11 @@
     nullValue: ""
   }
   const optionsParcent = {
-    suffix: ` / ${form.value.rate_base}`,
     min: 0,
-    max: 100,
     minimumFractionDigits: "2",
     nullValue: ""
   }
+
   const $q = useQuasar()
   const { t } = useI18n()
 
@@ -121,6 +122,10 @@
     }
   }
   const handleInput = (lvKey: number, field: CurrencyField) => {
+    if (Number(form.value.levelData[lvKey].rate) > form.value.rate_base) {
+      form.value.levelData[lvKey].rate = form.value.rate_base
+    }
+
     for (let i = 1; i < form.value.levelData.length; i++) {
       const prev = form.value.levelData[i - 1]
       const curr = form.value.levelData[i]

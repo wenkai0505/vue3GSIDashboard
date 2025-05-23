@@ -134,3 +134,15 @@
 .m-12-t {
   margin-top: -1rem;
 }
+
+.input_parcent {
+  display: flex;
+  justify-content: end;
+
+  span {
+    margin-right: 5px;
+    align-items: center;
+    display: flex;
+    padding-top: 2px;
+  }
+}

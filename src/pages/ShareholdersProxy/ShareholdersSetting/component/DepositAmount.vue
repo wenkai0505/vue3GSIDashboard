@@ -114,24 +114,34 @@
           <tbody>
             <tr>
               <td>
-                <q-number
-                  v-model="form.base_rate"
-                  :options="optionsParcent"
-                  dense
-                  borderless
-                  square
-                  @focus="clearIfZero(form, 'base_rate')"
-                />
+                <div class="input_parcent">
+                  <q-number
+                    v-model="form.base_rate"
+                    :options="optionsParcent"
+                    dense
+                    borderless
+                    square
+                    @focus="clearIfZero(form, 'base_rate')"
+                    @blur="handleInput('base_rate')"
+                    style="width: 70%"
+                  />
+                  <span> / {{ form.rate_base }}</span>
+                </div>
               </td>
               <td>
-                <q-number
-                  v-model="form.rate_decay"
-                  :options="optionsParcent"
-                  dense
-                  borderless
-                  square
-                  @focus="clearIfZero(form, 'rate_decay')"
-                />
+                <div class="input_parcent">
+                  <q-number
+                    v-model="form.rate_decay"
+                    :options="optionsParcent"
+                    dense
+                    borderless
+                    square
+                    @focus="clearIfZero(form, 'rate_decay')"
+                    @blur="handleInput('rate_decay')"
+                    style="width: 70%"
+                  />
+                  <span> / {{ form.rate_base }}</span>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -159,15 +169,20 @@
   }
 
   const optionsParcent = {
-    suffix: ` / ${form.value.rate_base}`,
     min: 0,
-    max: 100,
     minimumFractionDigits: "2",
     nullValue: ""
   }
   const clearIfZero = (item: any, key: string) => {
     if (item[key] <= 0) {
       item[key] = ""
+    }
+  }
+  type Field = "base_rate" | "rate_decay"
+
+  const handleInput = (field: Field) => {
+    if (Number(form.value[field]) > form.value.rate_base) {
+      form.value[field] = form.value.rate_base
     }
   }
 </script>

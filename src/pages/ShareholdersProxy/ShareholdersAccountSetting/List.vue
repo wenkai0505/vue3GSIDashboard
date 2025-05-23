@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
         <q-table
           square
@@ -16,9 +16,7 @@
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
               </q-td>
-              <q-td key="rate" :props="props">
-                {{ props.row.rate }}
-              </q-td>
+              <q-td key="rate" :props="props"> {{ props.row.rate }} / {{ rate_base }} </q-td>
               <q-td key="tier" :props="props">
                 {{ props.row.tier }}
               </q-td>
@@ -67,6 +65,7 @@
             outlined
             type="text"
             @keypress="onlyAllowNumbers"
+            @blur="handleInput()"
             class="custom-rate-input"
           />
           <span>/ {{ rate_base }}</span>
@@ -79,7 +78,7 @@
 <script lang="ts" setup>
   import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar, Notify } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -93,6 +92,7 @@
     getShareholdersSetting
   } from "@/api/shareholdersSetting"
   import type { getShareholdersAccountSettings } from "@/api/request.type"
+  import { useExport } from "@/hook/useExport"
 
   const { t, locale } = useI18n()
   const $q = useQuasar()
@@ -104,8 +104,10 @@
     useShareholderAccount: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
     useDatePicker: true,
-    useTimePicker: true,
-    useShareholderLevel: true
+    // useTimePicker: true,
+    useShareholderLevel: true,
+    inputPlaceholder: "common.numbers_only",
+    useExport: true
   })
   let { search, tableData, totalSize } = useSearch(getShareholdersAccountSetting)
   const { genTimeFormat, moneyFormat } = useCommon()
@@ -231,6 +233,28 @@
     if (!/[0-9]/.test(char)) {
       e.preventDefault()
     }
+  }
+  const handleInput = () => {
+    if (Number(dialogData.edit.rate) > rate_base.value) {
+      dialogData.edit.rate = rate_base.value
+    }
+  }
+
+  // 匯出
+  const { getExportPath } = useExport()
+  const onExport = async (params: getShareholdersAccountSettings) => {
+    /* const response: any = await getCashReportExport(params)
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    }*/
   }
 </script>
 

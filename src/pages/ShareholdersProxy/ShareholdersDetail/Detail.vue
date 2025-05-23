@@ -74,14 +74,14 @@
                 <template v-if="props.row.status === 0">
                   {{ $t("reward_status.pending") }}
                 </template>
-                <template v-if="props.row.status === 1">
-                  {{ $t("process_status.settled") }}
-                </template>
                 <template v-else-if="props.row.status === 2">
                   {{ $t("reward_status.done") }}
                 </template>
                 <template v-else-if="props.row.status === 4">
                   {{ $t("reward_status.cancelled") }}
+                </template>
+                <template v-if="props.row.status === 5">
+                  {{ $t("process_status.settled") }}
                 </template>
               </q-td>
               <!-- 功能 -->
@@ -98,8 +98,8 @@
 
                 <template v-if="Number(status) === PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED">
                   <q-btn
-                    :color="props.row.status !== 0 && props.row.status !== 1 ? 'grey' : 'green'"
-                    :disable="props.row.status !== 0 && props.row.status !== 1"
+                    :color="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : 'green'"
+                    :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
                     class="q-mr-md"
                     @click="onDistributionSingle(props.row)"
                   >
@@ -107,8 +107,8 @@
                   </q-btn>
 
                   <q-btn
-                    :color="props.row.status !== 0 && props.row.status !== 1 ? 'grey' : 'red'"
-                    :disable="props.row.status !== 0 && props.row.status !== 1"
+                    :color="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : 'red'"
+                    :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
                     class="q-mr-md"
                     @click="onCancel(props.row)"
                   >
@@ -157,14 +157,19 @@
     </query>
   </div>
   <!-- 確認全部派發彈窗 -->
-  <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading">
+  <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading" max-width="20rem">
     <template #mainContent>
       <div>{{ $t("common.sure_to_force_all_send_reward") }}</div>
     </template>
   </dialog-comp>
 
   <!-- 全部取消彈窗 -->
-  <dialog-comp v-model="cancellBatchDialog" :configs="dialogConfigs.cancel" :loading="cancellBatchLoading">
+  <dialog-comp
+    v-model="cancellBatchDialog"
+    :configs="dialogConfigs.cancel"
+    :loading="cancellBatchLoading"
+    max-width="20rem"
+  >
     <template #mainContent>
       <div>{{ $t("common.sure_to_cancel") }}</div>
     </template>
@@ -252,7 +257,14 @@
         </div>
 
         <div class="col-12 q-mt-lg" style="justify-content: end; display: flex">
-          <q-btn @click="updatedStatisticsDate" style="background-color: #2196f3; color: white">
+          <q-btn
+            :style="{
+              backgroundColor: Number(status) !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : '#2196f3',
+              color: 'white'
+            }"
+            :disable="Number(status) !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
+            @click="updatedStatisticsDate"
+          >
             {{ $t("btn.recalculate") }}
           </q-btn>
         </div>
@@ -275,6 +287,7 @@
   import {
     getShareholdersDetail,
     postShareholdersDetailCancelAll,
+    postShareholdersDetailDistAll,
     postShareholdersDetailMandatoryDist,
     shareholdersDetailCancel,
     shareholdersDetailExport,
@@ -436,7 +449,38 @@
   })
 
   //全部派發
-  function handleBatchAll() {}
+  async function handleBatchAll() {
+    openbatchLoading()
+    try {
+      const response = await postShareholdersDetailDistAll(event_id)
+
+      if (response?.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.distributed_success"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+      } else {
+        $q.notify({
+          type: "negative",
+          message: response.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+      closebatchLoading()
+      closebatch()
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.distributed_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
 
   //全部取消
   async function handleCancellBatchAll() {
@@ -447,7 +491,7 @@
       if (response?.code === 0) {
         $q.notify({
           type: "positive",
-          message: t("message.distributed_success"),
+          message: t("message.cancellation_successful"),
           position: "top",
           timeout: 300
         })

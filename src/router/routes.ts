@@ -168,7 +168,7 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/ShareholdersProxy/ShareholdersSetting",
         meta: {
           breadcrumb: [{ name: "股東代理", i18nKey: "menu.shareholder_proxy", link: "/" }],
-          icon: "money management",
+          icon: "shareholders",
           menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
         },

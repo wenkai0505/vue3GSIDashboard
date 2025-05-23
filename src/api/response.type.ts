@@ -87,6 +87,7 @@ export type GetSettings = {
   withdraw_kyc_verify: number
   is_bulk_data: number
   agent_code: string
+  auto_be_shareholder: number
 }
 
 export type GetLanSettings = {

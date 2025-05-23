@@ -365,6 +365,7 @@ export default {
     "calculating": "Calculando",
     "scheduling": "Programando",
     "bm": "Malay",
+    "numbers_only": "Solo se permiten números",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -647,7 +648,9 @@ export default {
     "add_call_tasks": "Agregar tareas de llamada",
     "translate": "Traducción",
     "recalculate": "Recalcular",
-    "add_schedule": "Agregar programación"
+    "add_schedule": "Agregar programación",
+    "purchase_point_credits": "Comprar créditos de AI Point",
+    "submit_order": "Enviar pedido"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -810,7 +813,8 @@ export default {
     "shareholder_account": "Cuenta de Accionista",
     "x_second": "{num} segundos",
     "no_reload": "Sin Recarga",
-    "is_betting": "¿Se permite apostar"
+    "is_betting": "¿Se permite apostar",
+    "aurora_admin_agent_account": "ID del agente"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1046,7 +1050,7 @@ export default {
     "notification_time": "Hora de notificación",
     "bank": "Banco",
     "card_number": "Número de tarjeta",
-    "account_name": "Nombre de la cuenta",
+    "account_name": "Nombre de usuario",
     "frequently_used_accounts": "Cuentas de uso frecuente",
     "money_transfer": "Transferencia bancaria",
     "electronic_wallet": "Monedero electrónico",
@@ -2116,7 +2120,8 @@ export default {
     "area": "Área",
     "postal_code": "Código Postal",
     "job_type_details": "Detalles del Tipo de Trabajo",
-    "income_source_details": "Detalles de la Fuente de Ingresos"
+    "income_source_details": "Detalles de la Fuente de Ingresos",
+    "member_as_agents": "Los miembros se registran automáticamente como agentes"
   },
   "member_customize_column": {
     "male": "Masculino",
@@ -2251,7 +2256,14 @@ export default {
     "brazil": "Brasil",
     "more_than_items": "más de {limit} unidades",
     "more_than_units": "más de {limit} equipos",
-    "more_than_100000": "más de {limit} mil"
+    "more_than_100000": "más de {limit} mil",
+    "auto_renewal": "Renovación automática",
+    "select_marketing_budget_plan": "Seleccionar plan de marketing",
+    "your_remaining": "Tu saldo restante",
+    "exposure_platform": "Plataforma de exposición",
+    "please_select_platforms": "*Seleccione las plataformas de exposición (puede seleccionar varias) y distribuya el número de videos por porcentaje.",
+    "exposure_time": "Tiempo de exposición",
+    "unit": "unit"
   },
   "process_status": {
     "pendings": "Pendiente",
@@ -2263,4 +2275,3 @@ export default {
     "failed": "Fallido"
   }
 };
-

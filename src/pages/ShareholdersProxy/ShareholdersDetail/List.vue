@@ -137,6 +137,7 @@
     //const payout_method = row.payout_method
 
     const { rate_base, status, version } = row
+
     router.push({
       name: "ShareholdersDetail",
       params: {

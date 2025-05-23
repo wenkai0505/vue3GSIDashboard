@@ -62,14 +62,13 @@ export const ShareholdersDetailPost = async (event_id: number) => {
 //取消發佈
 export const ShareholdersDetailCancelPost = async (event_id: number) => {
   return post(
-    `/shareholders/events/${event_id}/revoke`,
+    `/shareholders/events/${event_id}/statistics/revoke`,
     {},
     {
       name: "ShareholdersDetailCancelPost"
     }
   )
 }
-
 // 股東盤明細
 export const getShareholdersDetail = async (params: Request.GetShareholdersDetails) => {
   const payload = {
@@ -100,7 +99,7 @@ export const shareholdersDetailExport = async (event_id: string) => {
 // 全部派發
 export const postShareholdersDetailDistAll = async (event_id: string) => {
   return post(
-    `/shareholders/events/${event_id}/dispatch/batch`,
+    `/shareholders/events/${event_id}/payout`,
     {},
     {
       name: "postShareholdersDetailDistAll"

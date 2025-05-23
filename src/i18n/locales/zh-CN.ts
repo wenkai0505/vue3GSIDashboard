@@ -365,6 +365,7 @@ export default {
     "calculating": "计算中",
     "scheduling": "排程中",
     "bm": "馬來語",
+    "numbers_only": "僅可填入數字",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -647,7 +648,9 @@ export default {
     "add_call_tasks": "新增呼叫任務",
     "translate": "翻譯",
     "recalculate": "重新计算",
-    "add_schedule": "新增排程"
+    "add_schedule": "新增排程",
+    "purchase_point_credits": "购买AI Point点数",
+    "submit_order": "提交订单"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -810,7 +813,8 @@ export default {
     "shareholder_account": "股东账号",
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
-    "is_betting": "可否投注"
+    "is_betting": "可否投注",
+    "aurora_admin_agent_account": "代理ID"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -2116,7 +2120,8 @@ export default {
     "area": "区域",
     "postal_code": "邮政编码",
     "job_type_details": "工作性质详情",
-    "income_source_details": "收入来源详情"
+    "income_source_details": "收入来源详情",
+    "member_as_agents": "會員註冊自動成為代理"
   },
   "member_customize_column": {
     "male": "男",
@@ -2251,7 +2256,14 @@ export default {
     "brazil": "巴西",
     "more_than_items": "{limit}个以上",
     "more_than_units": "{limit}部以上",
-    "more_than_100000": "{limit}万以上"
+    "more_than_100000": "{limit}万以上",
+    "auto_renewal": "自动续约",
+    "select_marketing_budget_plan": "选择行销预算方案",
+    "your_remaining": "您剩餘的",
+    "exposure_platform": "曝光平台",
+    "please_select_platforms": "*請選擇曝光平台（可複選），並以 % 分配影片數量。",
+    "exposure_time": "曝光時間",
+    "unit": "部"
   },
   "process_status": {
     "pendings": "待处理",
