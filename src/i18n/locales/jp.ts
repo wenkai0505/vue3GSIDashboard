@@ -363,6 +363,8 @@ export default {
     "published": "公開済み",
     "current_version": "現在のバージョン",
     "calculating": "計算中",
+    "scheduling": "スケジューリング中",
+    "bm": "Malay",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -556,7 +558,9 @@ export default {
     "social_marketing": "ソーシャルマーケティング",
     "ai_settings": "AI設定",
     "proxy_settings": "プロキシ設定",
-    "agent_report": "エージェントレポート"
+    "agent_report": "エージェントレポート",
+    "sales_assistant": "セールスアシスタント",
+    "ai_kol_post_schedule": "AI KOL 投稿スケジュール"
   },
   "btn": {
     "query": "フィルター",
@@ -640,7 +644,12 @@ export default {
     "publish": "公開する",
     "data_adjustment": "データ調整",
     "check_the_details": "詳細を確認する",
-    "add_call_tasks": "呼び出しタスクを追加"
+    "add_call_tasks": "呼び出しタスクを追加",
+    "translate": "翻訳ボタン",
+    "recalculate": "再計算する",
+    "add_schedule": "スケジュールを追加",
+    "purchase_point_credits": "AIポイントを購入する",
+    "submit_order": "注文を送信する"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -803,7 +812,8 @@ export default {
     "shareholder_account": "株主アカウント",
     "x_second": "{num} วินาที",
     "no_reload": "リロードしない",
-    "is_betting": "ベット可能か"
+    "is_betting": "ベット可能か",
+    "aurora_admin_agent_account": "代理ID"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1254,7 +1264,15 @@ export default {
     "win_or_lose": "勝敗",
     "task_name": "タスク名を呼び出す",
     "import_number": "成功したインポート数",
-    "answer_number": "接続数"
+    "answer_number": "接続数",
+    "other_fees": "その他の費用",
+    "post_type": "投稿タイプ",
+    "post_schedule": "投稿スケジュール",
+    "platform_selection": "プラットフォーム選択",
+    "repeat_schedule": "繰り返しスケジュール",
+    "publish_date": "公開日時",
+    "created_by": "作成者",
+    "language": "言語"
   },
   "message": {
     "success": "成功",
@@ -1716,12 +1734,19 @@ export default {
     "pose_action": "ポーズと動き",
     "outfit": "服装",
     "facial_expression": "表情",
-    "please_keywords_food": "キーワードを入力してください（例：旅行、グルメ）",
+    "please_keywords_food": "画像のキーワードを入力してください",
     "preview_post_caption": "投稿文キャプション編集プレビュー",
-    "generate_image_content": "画像とコンテンツを生成",
+    "generate_image_content": "画像を生成",
     "confirm_publishing": "投稿を確認",
     "minimum_first_deposit": "最低初回入金",
-    "this_area_will_display": "システムが内容を生成します。ここで編集・調整できます。"
+    "this_area_will_display": "システムが内容を生成します。ここで編集・調整できます。",
+    "image_command": "画像コマンド",
+    "copy_command": "コピーコマンド",
+    "generatecmd": "コピー生成コマンド",
+    "preview_copy": "コピーのプレビュー",
+    "generate_copy": "コピーを生成",
+    "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
+    "preview_image": "画像をプレビューする"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2229,6 +2254,18 @@ export default {
     "brazil": "ブラジル",
     "more_than_items": "{limit}個以上",
     "more_than_units": "{limit}部以上",
-    "more_than_100000": "{limit}万以上"
+    "more_than_100000": "{limit}万以上",
+    "auto_renewal": "自動更新",
+    "select_marketing_budget_plan": "マーケティング予算プランを選択する",
+    "your_remaining": "あなたの残り"
+  },
+  "process_status": {
+    "pendings": "処理待ち",
+    "cancelled": "キャンセル",
+    "settled": "決済済み",
+    "published": "公開済み",
+    "processing": "処理中",
+    "success": "成功",
+    "failed": "失敗"
   }
 };

@@ -363,6 +363,8 @@ export default {
     "published": "",
     "current_version": "",
     "calculating": "",
+    "scheduling": "",
+    "bm": "Malay",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -556,7 +558,9 @@ export default {
     "social_marketing": "소셜 마케팅",
     "ai_settings": "AI 설정",
     "proxy_settings": "",
-    "agent_report": ""
+    "agent_report": "",
+    "sales_assistant": "영업 보조",
+    "ai_kol_post_schedule": ""
   },
   "btn": {
     "query": "",
@@ -640,7 +644,12 @@ export default {
     "publish": "",
     "data_adjustment": "",
     "check_the_details": "세부 사항 확인",
-    "add_call_tasks": "통화 작업 추가"
+    "add_call_tasks": "통화 작업 추가",
+    "translate": "번역",
+    "recalculate": "",
+    "add_schedule": "",
+    "purchase_point_credits": "",
+    "submit_order": ""
   },
   "game": {
     "bingoKitty": "",
@@ -803,7 +812,8 @@ export default {
     "shareholder_account": "",
     "x_second": "{num} segundos",
     "no_reload": "Tidak memuat ulang",
-    "is_betting": ""
+    "is_betting": "",
+    "aurora_admin_agent_account": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1254,7 +1264,15 @@ export default {
     "win_or_lose": "",
     "task_name": "",
     "import_number": "",
-    "answer_number": ""
+    "answer_number": "",
+    "other_fees": "",
+    "post_type": "",
+    "post_schedule": "",
+    "platform_selection": "",
+    "repeat_schedule": "",
+    "publish_date": "",
+    "created_by": "",
+    "language": ""
   },
   "message": {
     "success": "",
@@ -1721,7 +1739,14 @@ export default {
     "generate_image_content": "",
     "confirm_publishing": "",
     "minimum_first_deposit": "최소 첫 입금액",
-    "this_area_will_display": ""
+    "this_area_will_display": "",
+    "image_command": "",
+    "copy_command": "",
+    "generatecmd": "",
+    "preview_copy": "",
+    "generate_copy": "",
+    "please_provide_copywriting_keywords": "",
+    "preview_image": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2229,6 +2254,18 @@ export default {
     "brazil": "",
     "more_than_items": "",
     "more_than_units": "",
-    "more_than_100000": ""
+    "more_than_100000": "",
+    "auto_renewal": "",
+    "select_marketing_budget_plan": "",
+    "your_remaining": ""
+  },
+  "process_status": {
+    "pendings": "",
+    "cancelled": "",
+    "settled": "",
+    "published": "",
+    "processing": "",
+    "success": "",
+    "failed": ""
   }
 };

@@ -408,7 +408,7 @@
     "quotaModifyReason",
     "agentAccount",
     "adminAgentAccount",
-    "auroraAdminAgentAccount",
+    // "auroraAdminAgentAccount",
     "currency",
     "accountFlowType",
     "product",

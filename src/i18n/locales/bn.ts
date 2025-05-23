@@ -363,6 +363,8 @@ export default {
     "published": "প্রকাশিত হয়েছে",
     "current_version": "বর্তমান সংস্করণ",
     "calculating": "গণনা চলছে",
+    "scheduling": "তালিকাভুক্ত করা হচ্ছে",
+    "bm": "Malay",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -556,7 +558,8 @@ export default {
     "social_marketing": "সোশ্যাল মার্কেটিং",
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
-    "agent_report": "এজেন্ট রিপোর্ট"
+    "agent_report": "এজেন্ট রিপোর্ট",
+    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী"
   },
   "btn": {
     "query": "প্যারাম",
@@ -640,7 +643,12 @@ export default {
     "publish": "প্রকাশ করুন",
     "data_adjustment": "তথ্য সমন্বয়",
     "check_the_details": "",
-    "add_call_tasks": ""
+    "add_call_tasks": "",
+    "translate": "অনুবাদ বোতাম",
+    "recalculate": "পুনরায় গণনা করুন",
+    "add_schedule": "নতুন সূচি যোগ করুন",
+    "purchase_point_credits": "এআই পয়েন্ট ক্রেডিট কিনুন",
+    "submit_order": "অর্ডার জমা দিন"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -803,7 +811,8 @@ export default {
     "shareholder_account": "শেয়ারহোল্ডার অ্যাকাউন্ট",
     "x_second": "{num} সেকেন্ড",
     "no_reload": "রিলোড নয়",
-    "is_betting": "বাজি"
+    "is_betting": "বাজি",
+    "aurora_admin_agent_account": "এজেন্ট আইডি"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1254,7 +1263,15 @@ export default {
     "win_or_lose": "জয় বা পরাজয়",
     "task_name": "কাজের নাম কল",
     "import_number": "সফল আমদানি সংখ্যা",
-    "answer_number": "উত্তর সংখ্যা"
+    "answer_number": "উত্তর সংখ্যা",
+    "other_fees": "অন্যান্য ফি",
+    "post_type": "পোস্টের ধরন",
+    "post_schedule": "পোস্টের সময়সূচী",
+    "platform_selection": "প্ল্যাটফর্ম নির্বাচন",
+    "repeat_schedule": "পুনরাবৃত্ত সময়সূচী",
+    "publish_date": "প্রকাশের তারিখ ও সময়",
+    "created_by": "তৈরি করেছেন",
+    "language": "ভাষা"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1716,12 +1733,19 @@ export default {
     "pose_action": "অঙ্গভঙ্গি ও কৃত্য",
     "outfit": "পোশাক",
     "facial_expression": "মুখাবয়বের অভিব্যক্তি",
-    "please_keywords_food": "অনুগ্রহ করে কীওয়ার্ড লিখুন (যেমন: ভ্রমণ, খাবার)",
+    "please_keywords_food": "অনুগ্রহ করে ছবি তৈরির কীওয়ার্ড দিন",
     "preview_post_caption": "পোস্ট ক্যাপশন সম্পাদক প্রাকদর্শন",
-    "generate_image_content": "ছবি ও বিষয়বস্তু তৈরি করুন",
+    "generate_image_content": "ছবি তৈরি করুন",
     "confirm_publishing": "প্রকাশ নিশ্চিত করুন",
     "minimum_first_deposit": "সর্বনিম্ন প্রথম জমা",
-    "this_area_will_display": "সিস্টেম কনটেন্ট তৈরি করবে, আপনি এখানে সম্পাদনা ও সংশোধন করতে পারবেন।"
+    "this_area_will_display": "সিস্টেম কনটেন্ট তৈরি করবে, আপনি এখানে সম্পাদনা ও সংশোধন করতে পারবেন।",
+    "image_command": "ইমেজ কমান্ড",
+    "copy_command": "কপি কমান্ড",
+    "generatecmd": "কপি তৈরি কমান্ড",
+    "preview_copy": "প্রিভিউ কপি",
+    "generate_copy": "কপি তৈরি করুন",
+    "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
+    "preview_image": "ছবি প্রিভিউ দেখুন"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2229,6 +2253,18 @@ export default {
     "brazil": "ব্রাজিল",
     "more_than_items": "{limit}টির বেশি",
     "more_than_units": "{limit}টি ইউনিটের বেশি",
-    "more_than_100000": "{limit}-এর বেশি"
+    "more_than_100000": "{limit}-এর বেশি",
+    "auto_renewal": "স্বয়ংক্রিয় নবায়ন",
+    "select_marketing_budget_plan": "বিপণন বাজেট পরিকল্পনা নির্বাচন করুন",
+    "your_remaining": "আপনার অবশিষ্ট"
+  },
+  "process_status": {
+    "pendings": "অপেক্ষমান",
+    "cancelled": "বাতিল করা হয়েছে",
+    "settled": "নিষ্পত্তি হয়েছে",
+    "published": "প্রকাশিত হয়েছে",
+    "processing": "প্রক্রিয়াধীন",
+    "success": "সফলভাবে সম্পন্ন",
+    "failed": "ব্যর্থ হয়েছে"
   }
 };
