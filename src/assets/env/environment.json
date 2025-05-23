@@ -1,7 +1,7 @@
 {
-  "mode": "agent",
-  "baseApi": "https://api-devm-dev.gsiwl.com",
+  "mode": "admin",
+  "baseApi": "https://api-devsys.gsiwl.com",
   "staticResourceUrl": "/statics/staging",
-  "apiPath": "/v1/agent",
+  "apiPath": "/v1/system",
   "version": "1.0.0"
 }

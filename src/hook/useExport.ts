@@ -14,14 +14,23 @@ export function useExport() {
     }
     const res = await getExportExcel(sendData)
     if (res?.code === 0) {
-      const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
-      // 生成一個隱藏的 <a> 標籤
-      const a = document.createElement("a")
-      a.href = fileUrl
-      a.style.display = "none"
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
+      const fileUrl = res.data.path
+      const response = await fetch(fileUrl)
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
+      const blob = await response.blob()
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement("a")
+      link.style.display = "none"
+      link.href = url
+      // 從 URL 中提取檔案名稱
+      const fileName = fileUrl.split("/").pop() || "download"
+      link.setAttribute("download", fileName)
+      document.body.appendChild(link)
+      link.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(link)
     } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
       setTimeout(() => {
         getExportPath(uuid)
