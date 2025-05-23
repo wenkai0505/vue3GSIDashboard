@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "lebih dari {limit} ribu",
     "auto_renewal": "Perpanjangan otomatis",
     "select_marketing_budget_plan": "Pilih paket anggaran pemasaran",
-    "your_remaining": "Sisa Anda"
+    "your_remaining": "Sisa Anda",
+    "exposure_platform": "Platform Eksposur",
+    "please_select_platforms": "*Pilih platform eksposur (boleh lebih dari satu), dan alokasikan jumlah video dalam bentuk persentase.",
+    "exposure_time": "Waktu Eksposur",
+    "unit": "video"
   },
   "process_status": {
     "pendings": "Tertunda",

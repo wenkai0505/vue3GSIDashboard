@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "lebih dari {limit} ribu",
     "auto_renewal": "Pembaharuan automatik",
     "select_marketing_budget_plan": "Pilih pelan bajet pemasaran",
-    "your_remaining": "Baki anda"
+    "your_remaining": "Baki anda",
+    "exposure_platform": "Platform Pendedahan",
+    "please_select_platforms": "*Sila pilih platform pendedahan (boleh pilih lebih daripada satu), dan agihkan bilangan video dalam peratusan.",
+    "exposure_time": "Waktu Pendedahan",
+    "unit": "buah"
   },
   "process_status": {
     "pendings": "Tertunda",

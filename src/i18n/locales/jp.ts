@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "{limit}万以上",
     "auto_renewal": "自動更新",
     "select_marketing_budget_plan": "マーケティング予算プランを選択する",
-    "your_remaining": "あなたの残り"
+    "your_remaining": "あなたの残り",
+    "exposure_platform": "露出プラットフォーム",
+    "please_select_platforms": "*露出プラットフォームを選択してください（複数選択可）、動画の割合（％）を分配してください。",
+    "exposure_time": "露出時間",
+    "unit": "本"
   },
   "process_status": {
     "pendings": "処理待ち",

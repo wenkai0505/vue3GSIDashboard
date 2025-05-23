@@ -2256,7 +2256,11 @@ export default {
     "more_than_100000": "{limit}-এর বেশি",
     "auto_renewal": "স্বয়ংক্রিয় নবায়ন",
     "select_marketing_budget_plan": "বিপণন বাজেট পরিকল্পনা নির্বাচন করুন",
-    "your_remaining": "আপনার অবশিষ্ট"
+    "your_remaining": "আপনার অবশিষ্ট",
+    "exposure_platform": "এক্সপোজার প্ল্যাটফর্ম",
+    "please_select_platforms": "*অনুগ্রহ করে এক্সপোজার প্ল্যাটফর্ম (একাধিক নির্বাচন করা যাবে) নির্বাচন করুন এবং ভিডিওর পরিমাণ % হিসেবে বরাদ্দ করুন।",
+    "exposure_time": "এক্সপোজার সময়",
+    "unit": "টি"
   },
   "process_status": {
     "pendings": "অপেক্ষমান",

@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "hơn {limit}",
     "auto_renewal": "Gia hạn tự động",
     "select_marketing_budget_plan": "Chọn gói ngân sách tiếp thị",
-    "your_remaining": "Phần còn lại của bạn"
+    "your_remaining": "Phần còn lại của bạn",
+    "exposure_platform": "Nền tảng hiển thị",
+    "please_select_platforms": "*Vui lòng chọn nền tảng hiển thị (có thể chọn nhiều) và phân bổ số lượng video theo tỷ lệ %.",
+    "exposure_time": "Thời gian hiển thị",
+    "unit": "bộ"
   },
   "process_status": {
     "pendings": "Đang xử lý",

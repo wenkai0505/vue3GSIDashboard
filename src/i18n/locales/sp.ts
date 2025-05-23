@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "más de {limit} mil",
     "auto_renewal": "Renovación automática",
     "select_marketing_budget_plan": "Seleccionar plan de marketing",
-    "your_remaining": "Tu saldo restante"
+    "your_remaining": "Tu saldo restante",
+    "exposure_platform": "Plataforma de exposición",
+    "please_select_platforms": "*Seleccione las plataformas de exposición (puede seleccionar varias) y distribuya el número de videos por porcentaje.",
+    "exposure_time": "Tiempo de exposición",
+    "unit": "unit"
   },
   "process_status": {
     "pendings": "Pendiente",

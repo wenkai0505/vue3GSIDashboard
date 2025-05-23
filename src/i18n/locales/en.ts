@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "more than {limit}",
     "auto_renewal": "Auto Renewal",
     "select_marketing_budget_plan": "Select marketing budget plan",
-    "your_remaining": "Your remaining"
+    "your_remaining": "Your remaining",
+    "exposure_platform": "Exposure Platform",
+    "please_select_platforms": "*Please select exposure platforms (multiple selections allowed) and allocate video quantity by %.",
+    "exposure_time": "Exposure Time",
+    "unit": "unit"
   },
   "process_status": {
     "pendings": "Pending",

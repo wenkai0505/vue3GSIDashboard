@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "{limit}萬以上",
     "auto_renewal": "自動續約",
     "select_marketing_budget_plan": "選擇行銷預算方案",
-    "your_remaining": "您剩餘的"
+    "your_remaining": "您剩餘的",
+    "exposure_platform": "曝光平台",
+    "please_select_platforms": "*请选择曝光平台（可多选），并以 % 分配视频数量。",
+    "exposure_time": "曝光时间",
+    "unit": "部"
   },
   "process_status": {
     "pendings": "待處理",

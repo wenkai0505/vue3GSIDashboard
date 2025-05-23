@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "",
     "auto_renewal": "",
     "select_marketing_budget_plan": "",
-    "your_remaining": ""
+    "your_remaining": "",
+    "exposure_platform": "",
+    "please_select_platforms": "",
+    "exposure_time": "",
+    "unit": ""
   },
   "process_status": {
     "pendings": "",

@@ -2257,7 +2257,11 @@ export default {
     "more_than_100000": "มากกว่า {limit} ขึ้นไป",
     "auto_renewal": "ต่ออายุอัตโนมัติ",
     "select_marketing_budget_plan": "เลือกแผนงบประมาณการตลาด",
-    "your_remaining": "จำนวนที่เหลือของคุณ"
+    "your_remaining": "จำนวนที่เหลือของคุณ",
+    "exposure_platform": "แพลตฟอร์มการเผยแพร่",
+    "please_select_platforms": "*กรุณาเลือกแพลตฟอร์มการเผยแพร่ (เลือกได้หลายรายการ) และแบ่งสัดส่วนวิดีโอเป็น %",
+    "exposure_time": "เวลาเผยแพร่",
+    "unit": "เรื่อง"
   },
   "process_status": {
     "pendings": "รอดำเนินการ",
