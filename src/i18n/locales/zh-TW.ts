@@ -328,7 +328,7 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活躍",
     "self_inactive": "不活躍",
-    "deposit_message": "存款訊息",
+    "deposit_message": "存款備註",
     "detailed_upload": "明細上傳",
     "pointing_location": "指向位置",
     "expired": "已到期",
