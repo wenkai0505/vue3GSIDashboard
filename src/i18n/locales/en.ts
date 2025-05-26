@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
     "sales_assistant": "Sales Assistant",
-    "ai_kol_post_schedule": "AI KOL Post Schedule"
+    "ai_kol_post_schedule": "AI KOL Post Schedule",
+    "choose_publish_platform": "Choose publish platform"
   },
   "btn": {
     "query": "params",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "Recalculate",
     "add_schedule": "Add Schedule",
     "purchase_point_credits": "Purchase AI Point credits",
-    "submit_order": "Submit Order"
+    "submit_order": "Submit Order",
+    "download_images": "Download Images"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1545,7 +1547,8 @@ export default {
     "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
     "member_marked_tag": "This member is currently marked to block distribution tags",
     "please_generate_image": "Please generate the image and content first",
-    "please_select_KOL_account": "Please select a KOL account"
+    "please_select_KOL_account": "Please select a KOL account",
+    "download_failed": "Download Failed"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1748,7 +1751,9 @@ export default {
     "generate_copy": "Generate Copy",
     "please_provide_copywriting_keywords": "Please provide copywriting keywords",
     "preview_image": "Preview Image",
-    "agent_identity": "Agent Identity"
+    "agent_identity": "Agent Identity",
+    "generate_image_text": "Generate image & text",
+    "regenerate_image": "Regenerate image"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2264,7 +2269,9 @@ export default {
     "exposure_platform": "Exposure Platform",
     "please_select_platforms": "*Please select exposure platforms (multiple selections allowed) and allocate video quantity by %.",
     "exposure_time": "Exposure Time",
-    "unit": "unit"
+    "unit": "unit",
+    "deduct": "Deduct",
+    "convert": "Convert"
   },
   "process_status": {
     "pendings": "Pending",

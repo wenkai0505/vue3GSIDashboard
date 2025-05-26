@@ -15,7 +15,8 @@ export default {
   "btn": {
     "pop_up_switch": "Pop-up na switch",
     "check_the_details": "",
-    "add_call_tasks": ""
+    "add_call_tasks": "",
+    "download_images": ""
   },
   "game": {},
   "step_label": {},
@@ -36,7 +37,9 @@ export default {
   "currency": {},
   "statistics_label": {},
   "settlement_type": {},
-  "error_msg": {},
+  "error_msg": {
+    "download_failed": ""
+  },
   "page_log_type": {},
   "permission_level": {},
   "announcement_type": {},

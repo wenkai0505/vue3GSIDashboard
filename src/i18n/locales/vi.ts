@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
     "sales_assistant": "Trợ lý bán hàng",
-    "ai_kol_post_schedule": "Lịch đăng bài AI KOL"
+    "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
+    "choose_publish_platform": "Chọn nền tảng đăng"
   },
   "btn": {
     "query": "thông số",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "Tính lại",
     "add_schedule": "Thêm lịch trình",
     "purchase_point_credits": "Mua điểm AI Point",
-    "submit_order": "Gửi đơn hàng"
+    "submit_order": "Gửi đơn hàng",
+    "download_images": "Tải hình ảnh"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1545,7 +1547,8 @@ export default {
     "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
     "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối.",
     "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước",
-    "please_select_KOL_account": "Vui lòng chọn tài khoản KOL"
+    "please_select_KOL_account": "Vui lòng chọn tài khoản KOL",
+    "download_failed": "Tải xuống thất bại"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1748,7 +1751,9 @@ export default {
     "generate_copy": "Tạo nội dung",
     "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
     "preview_image": "Xem trước hình ảnh",
-    "agent_identity": "Tư cách đại lý"
+    "agent_identity": "Tư cách đại lý",
+    "generate_image_text": "Tạo hình ảnh & văn bản",
+    "regenerate_image": "Tạo lại hình ảnh"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2264,7 +2269,9 @@ export default {
     "exposure_platform": "Nền tảng hiển thị",
     "please_select_platforms": "*Vui lòng chọn nền tảng hiển thị (có thể chọn nhiều) và phân bổ số lượng video theo tỷ lệ %.",
     "exposure_time": "Thời gian hiển thị",
-    "unit": "bộ"
+    "unit": "bộ",
+    "deduct": "Khấu trừ",
+    "convert": "Chuyển đổi"
   },
   "process_status": {
     "pendings": "Đang xử lý",

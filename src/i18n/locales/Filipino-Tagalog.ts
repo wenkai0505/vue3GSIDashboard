@@ -14,7 +14,8 @@ export default {
   },
   "btn": {
     "check_the_details": "Suriin ang mga detalye",
-    "add_call_tasks": "Magdagdag ng mga tawag na gawain"
+    "add_call_tasks": "Magdagdag ng mga tawag na gawain",
+    "download_images": "I-download ang mga larawan"
   },
   "game": {},
   "step_label": {},
@@ -35,7 +36,9 @@ export default {
   "currency": {},
   "statistics_label": {},
   "settlement_type": {},
-  "error_msg": {},
+  "error_msg": {
+    "download_failed": "Nabigo ang pag-download"
+  },
   "page_log_type": {},
   "permission_level": {},
   "announcement_type": {},

@@ -560,7 +560,8 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী"
+    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
+    "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন"
   },
   "btn": {
     "query": "প্যারাম",
@@ -649,7 +650,8 @@ export default {
     "recalculate": "পুনরায় গণনা করুন",
     "add_schedule": "নতুন সূচি যোগ করুন",
     "purchase_point_credits": "এআই পয়েন্ট ক্রেডিট কিনুন",
-    "submit_order": "অর্ডার জমা দিন"
+    "submit_order": "অর্ডার জমা দিন",
+    "download_images": "ছবি ডাউনলোড"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1544,7 +1546,8 @@ export default {
     "the_audit_greater_than_0": "অডিট গুণকের পরিমাণ অবশ্যই ০ এর বেশি হতে হবে",
     "member_marked_tag": "এই সদস্য বর্তমানে ব্লক ডিস্ট্রিবিউশন ট্যাগ দ্বারা চিহ্নিত",
     "please_generate_image": "অনুগ্রহ করে প্রথমে ছবি এবং বিষয়বস্তু তৈরি করুন",
-    "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন"
+    "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন",
+    "download_failed": "ডাউনলোড ব্যর্থ"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -1747,7 +1750,9 @@ export default {
     "generate_copy": "কপি তৈরি করুন",
     "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
     "preview_image": "ছবি প্রিভিউ দেখুন",
-    "agent_identity": "代理 পরিচয়"
+    "agent_identity": "代理 পরিচয়",
+    "generate_image_text": "চিত্র এবং লেখা তৈরি করুন",
+    "regenerate_image": "চিত্র পুনরায় তৈরি করুন"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2263,7 +2268,9 @@ export default {
     "exposure_platform": "এক্সপোজার প্ল্যাটফর্ম",
     "please_select_platforms": "*অনুগ্রহ করে এক্সপোজার প্ল্যাটফর্ম (একাধিক নির্বাচন করা যাবে) নির্বাচন করুন এবং ভিডিওর পরিমাণ % হিসেবে বরাদ্দ করুন।",
     "exposure_time": "এক্সপোজার সময়",
-    "unit": "টি"
+    "unit": "টি",
+    "deduct": "কেটে নেওয়া",
+    "convert": "রূপান্তর"
   },
   "process_status": {
     "pendings": "অপেক্ষমান",

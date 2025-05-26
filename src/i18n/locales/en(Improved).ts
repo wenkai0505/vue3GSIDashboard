@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "",
     "agent_report": "",
     "sales_assistant": "",
-    "ai_kol_post_schedule": ""
+    "ai_kol_post_schedule": "",
+    "choose_publish_platform": ""
   },
   "btn": {
     "query": "",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "",
     "add_schedule": "",
     "purchase_point_credits": "",
-    "submit_order": ""
+    "submit_order": "",
+    "download_images": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1545,7 +1547,8 @@ export default {
     "the_audit_greater_than_0": "",
     "member_marked_tag": "",
     "please_generate_image": "",
-    "please_select_KOL_account": ""
+    "please_select_KOL_account": "",
+    "download_failed": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1748,7 +1751,9 @@ export default {
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
     "preview_image": "",
-    "agent_identity": ""
+    "agent_identity": "",
+    "generate_image_text": "",
+    "regenerate_image": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2264,7 +2269,9 @@ export default {
     "exposure_platform": "",
     "please_select_platforms": "",
     "exposure_time": "",
-    "unit": ""
+    "unit": "",
+    "deduct": "",
+    "convert": ""
   },
   "process_status": {
     "pendings": "",

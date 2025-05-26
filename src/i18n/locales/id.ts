@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
     "sales_assistant": "Asisten Penjualan",
-    "ai_kol_post_schedule": "Jadwal Postingan AI KOL"
+    "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
+    "choose_publish_platform": "Pilih platform publikasi"
   },
   "btn": {
     "query": "parameter",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "Hitung ulang",
     "add_schedule": "Tambah Jadwal",
     "purchase_point_credits": "Beli kredit AI Point",
-    "submit_order": "Kirim pesanan"
+    "submit_order": "Kirim pesanan",
+    "download_images": "Unduh Gambar"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1545,7 +1547,8 @@ export default {
     "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
     "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
     "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
-    "please_select_KOL_account": "Silakan pilih akun KOL"
+    "please_select_KOL_account": "Silakan pilih akun KOL",
+    "download_failed": "Unduh Gagal"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1748,7 +1751,9 @@ export default {
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Mohon berikan kata kunci teks",
     "preview_image": "Pratinjau Gambar",
-    "agent_identity": "Identitas Agen"
+    "agent_identity": "Identitas Agen",
+    "generate_image_text": "Hasilkan gambar & teks",
+    "regenerate_image": "Regenerasi gambar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2264,7 +2269,9 @@ export default {
     "exposure_platform": "Platform Eksposur",
     "please_select_platforms": "*Pilih platform eksposur (boleh lebih dari satu), dan alokasikan jumlah video dalam bentuk persentase.",
     "exposure_time": "Waktu Eksposur",
-    "unit": "video"
+    "unit": "video",
+    "deduct": "Potong",
+    "convert": "Konversi"
   },
   "process_status": {
     "pendings": "Tertunda",

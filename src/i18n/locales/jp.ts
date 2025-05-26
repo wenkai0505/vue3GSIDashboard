@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
     "sales_assistant": "セールスアシスタント",
-    "ai_kol_post_schedule": "AI KOL 投稿スケジュール"
+    "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
+    "choose_publish_platform": "公開プラットフォームを選択"
   },
   "btn": {
     "query": "フィルター",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "再計算する",
     "add_schedule": "スケジュールを追加",
     "purchase_point_credits": "AIポイントを購入する",
-    "submit_order": "注文を送信する"
+    "submit_order": "注文を送信する",
+    "download_images": "画像をダウンロード"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1545,7 +1547,8 @@ export default {
     "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
     "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています",
     "please_generate_image": "先に画像と内容を生成してください",
-    "please_select_KOL_account": "KOLアカウントを選択してください"
+    "please_select_KOL_account": "KOLアカウントを選択してください",
+    "download_failed": "ダウンロード失敗"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1748,7 +1751,9 @@ export default {
     "generate_copy": "コピーを生成",
     "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
     "preview_image": "画像をプレビューする",
-    "agent_identity": "代理の身分"
+    "agent_identity": "代理の身分",
+    "generate_image_text": "画像とテキストを生成",
+    "regenerate_image": "画像を再生成"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2264,7 +2269,9 @@ export default {
     "exposure_platform": "露出プラットフォーム",
     "please_select_platforms": "*露出プラットフォームを選択してください（複数選択可）、動画の割合（％）を分配してください。",
     "exposure_time": "露出時間",
-    "unit": "本"
+    "unit": "本",
+    "deduct": "差し引き",
+    "convert": "変換"
   },
   "process_status": {
     "pendings": "処理待ち",

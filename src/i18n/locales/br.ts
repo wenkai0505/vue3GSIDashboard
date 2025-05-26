@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
     "sales_assistant": "Assistente de vendas",
-    "ai_kol_post_schedule": "Agendamento de postagem AI KOL"
+    "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
+    "choose_publish_platform": "Escolher plataforma de publicação"
   },
   "btn": {
     "query": "parâmetros",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "Recalcular",
     "add_schedule": "Adicionar agendamento",
     "purchase_point_credits": "Comprar créditos AI Point",
-    "submit_order": "Enviar pedido"
+    "submit_order": "Enviar pedido",
+    "download_images": "Baixar imagens"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1545,7 +1547,8 @@ export default {
     "the_audit_greater_than_0": "O múltiplo de auditoria deve ser maior que 0.",
     "member_marked_tag": "Este membro está atualmente marcado para bloquear etiquetas de distribuição",
     "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro",
-    "please_select_KOL_account": "Por favor, selecione uma conta KOL"
+    "please_select_KOL_account": "Por favor, selecione uma conta KOL",
+    "download_failed": "Falha ao baixar"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1748,7 +1751,9 @@ export default {
     "generate_copy": "Gerar Texto",
     "please_provide_copywriting_keywords": "Forneça palavras-chave do texto",
     "preview_image": "Visualizar imagem",
-    "agent_identity": "Identidade de agente"
+    "agent_identity": "Identidade de agente",
+    "generate_image_text": "Gerar imagem e texto",
+    "regenerate_image": "Regenerar imagem"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2264,7 +2269,9 @@ export default {
     "exposure_platform": "Plataforma de exposição",
     "please_select_platforms": "*Selecione as plataformas de exposição (múltipla escolha permitida) e distribua a quantidade de vídeos por %.",
     "exposure_time": "Tempo de exposição",
-    "unit": "unidade"
+    "unit": "unidade",
+    "deduct": "Dedução",
+    "convert": "Converter"
   },
   "process_status": {
     "pendings": "Pendente",
