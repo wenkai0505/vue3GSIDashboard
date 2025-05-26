@@ -363,6 +363,9 @@ export default {
     "published": "Publikasi berhasil",
     "current_version": "Versi Saat Ini",
     "calculating": "Sedang menghitung",
+    "scheduling": "Menjadwalkan",
+    "bm": "Malay",
+    "numbers_only": "Hanya boleh isi angka",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -557,7 +560,8 @@ export default {
     "ai_settings": "Pengaturan AI",
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
-    "sales_assistant": "Asisten Penjualan"
+    "sales_assistant": "Asisten Penjualan",
+    "ai_kol_post_schedule": "Jadwal Postingan AI KOL"
   },
   "btn": {
     "query": "parameter",
@@ -643,7 +647,10 @@ export default {
     "check_the_details": "Periksa detail",
     "add_call_tasks": "Tambah tugas panggilan",
     "translate": "Terjemahan ",
-    "recalculate": "Hitung ulang"
+    "recalculate": "Hitung ulang",
+    "add_schedule": "Tambah Jadwal",
+    "purchase_point_credits": "Beli kredit AI Point",
+    "submit_order": "Kirim pesanan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -806,7 +813,8 @@ export default {
     "shareholder_account": "Akun Pemegang Saham",
     "x_second": "{num} segundos",
     "no_reload": "No recargar",
-    "is_betting": "Apakah bisa bertaruh"
+    "is_betting": "Apakah bisa bertaruh",
+    "aurora_admin_agent_account": "ID Agen"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1258,7 +1266,14 @@ export default {
     "task_name": "Nama Tugas Panggilan",
     "import_number": "Jumlah Impor Berhasil",
     "answer_number": "Jumlah Jawaban",
-    "other_fees": "Biaya lain"
+    "other_fees": "Biaya lain",
+    "post_type": "Jenis Postingan",
+    "post_schedule": "Jadwal Postingan",
+    "platform_selection": "Pemilihan Platform",
+    "repeat_schedule": "Jadwal Ulang",
+    "publish_date": "Beranda & Waktu Post",
+    "created_by": "Dibuat oleh",
+    "language": "Bahasa"
   },
   "message": {
     "success": "Sukses",
@@ -1732,7 +1747,8 @@ export default {
     "preview_copy": "Pratinjau Salinan",
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Mohon berikan kata kunci teks",
-    "preview_image": "Pratinjau Gambar"
+    "preview_image": "Pratinjau Gambar",
+    "agent_identity": "Identitas Agen"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2105,7 +2121,8 @@ export default {
     "area": "Area",
     "postal_code": "Kode Pos",
     "job_type_details": "Rincian Jenis Pekerjaan",
-    "income_source_details": "Rincian Sumber Penghasilan"
+    "income_source_details": "Rincian Sumber Penghasilan",
+    "member_as_agents": "Anggota yang mendaftar akan otomatis menjadi agen"
   },
   "member_customize_column": {
     "male": "Laki-laki",
@@ -2240,7 +2257,16 @@ export default {
     "brazil": "Brasil",
     "more_than_items": "lebih dari {limit} buah",
     "more_than_units": "lebih dari {limit} unit",
-    "more_than_100000": "lebih dari {limit} ribu"
+    "more_than_100000": "lebih dari {limit} ribu",
+    "auto_renewal": "Perpanjangan otomatis",
+    "select_marketing_budget_plan": "Pilih paket anggaran pemasaran",
+    "your_remaining": "Sisa Anda",
+    "exposure_platform": "Platform Eksposur",
+    "please_select_platforms": "*Pilih platform eksposur (boleh lebih dari satu), dan alokasikan jumlah video dalam bentuk persentase.",
+    "exposure_time": "Waktu Eksposur",
+    "unit": "video",
+    "deduct": "Potong",
+    "convert": "Konversi"
   },
   "process_status": {
     "pendings": "Tertunda",

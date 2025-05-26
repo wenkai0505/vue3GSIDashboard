@@ -363,6 +363,9 @@ export default {
     "published": "Đã đăng",
     "current_version": "Phiên bản hiện tại",
     "calculating": "Đang tính toán",
+    "scheduling": "Đang lên lịch",
+    "bm": "Malay",
+    "numbers_only": "Chỉ được nhập số",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -557,7 +560,8 @@ export default {
     "ai_settings": "Cài đặt AI",
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
-    "sales_assistant": "Trợ lý bán hàng"
+    "sales_assistant": "Trợ lý bán hàng",
+    "ai_kol_post_schedule": "Lịch đăng bài AI KOL"
   },
   "btn": {
     "query": "thông số",
@@ -643,7 +647,10 @@ export default {
     "check_the_details": "Kiểm tra chi tiết",
     "add_call_tasks": "Thêm nhiệm vụ gọi",
     "translate": "Nút",
-    "recalculate": "Tính lại"
+    "recalculate": "Tính lại",
+    "add_schedule": "Thêm lịch trình",
+    "purchase_point_credits": "Mua điểm AI Point",
+    "submit_order": "Gửi đơn hàng"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -806,7 +813,8 @@ export default {
     "shareholder_account": "Tài khoản cổ đông",
     "x_second": "{num} 초",
     "no_reload": "Không tải lại",
-    "is_betting": "Có thể đặt cược không"
+    "is_betting": "Có thể đặt cược không",
+    "aurora_admin_agent_account": "ID đại lý"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1258,7 +1266,14 @@ export default {
     "task_name": "Tên nhiệm vụ gọi",
     "import_number": "Số lượng nhập khẩu thành công",
     "answer_number": "Số lượng kết nối",
-    "other_fees": "Chi phí khác"
+    "other_fees": "Chi phí khác",
+    "post_type": "Loại bài đăng",
+    "post_schedule": "Lịch đăng bài",
+    "platform_selection": "Chọn nền tảng",
+    "repeat_schedule": "Lập lịch lặp lại",
+    "publish_date": "Ngày & Giờ đăng",
+    "created_by": "Người tạo",
+    "language": "Ngôn ngữ"
   },
   "message": {
     "success": "Thành công",
@@ -1732,7 +1747,8 @@ export default {
     "preview_copy": "Xem trước nội dung",
     "generate_copy": "Tạo nội dung",
     "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
-    "preview_image": "Xem trước hình ảnh"
+    "preview_image": "Xem trước hình ảnh",
+    "agent_identity": "Tư cách đại lý"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2105,7 +2121,8 @@ export default {
     "area": "Khu vực",
     "postal_code": "Mã bưu điện",
     "job_type_details": "Chi tiết loại công việc",
-    "income_source_details": "Chi tiết nguồn thu nhập"
+    "income_source_details": "Chi tiết nguồn thu nhập",
+    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý"
   },
   "member_customize_column": {
     "male": "giới",
@@ -2240,7 +2257,16 @@ export default {
     "brazil": "Brazil",
     "more_than_items": "hơn {limit} cái",
     "more_than_units": "hơn {limit} bộ",
-    "more_than_100000": "hơn {limit}"
+    "more_than_100000": "hơn {limit}",
+    "auto_renewal": "Gia hạn tự động",
+    "select_marketing_budget_plan": "Chọn gói ngân sách tiếp thị",
+    "your_remaining": "Phần còn lại của bạn",
+    "exposure_platform": "Nền tảng hiển thị",
+    "please_select_platforms": "*Vui lòng chọn nền tảng hiển thị (có thể chọn nhiều) và phân bổ số lượng video theo tỷ lệ %.",
+    "exposure_time": "Thời gian hiển thị",
+    "unit": "bộ",
+    "deduct": "Khấu trừ",
+    "convert": "Chuyển đổi"
   },
   "process_status": {
     "pendings": "Đang xử lý",

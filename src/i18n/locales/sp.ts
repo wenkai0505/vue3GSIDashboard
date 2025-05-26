@@ -363,6 +363,9 @@ export default {
     "published": "Publicado",
     "current_version": "Versión actual",
     "calculating": "Calculando",
+    "scheduling": "Programando",
+    "bm": "Malay",
+    "numbers_only": "Solo se permiten números",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -557,7 +560,8 @@ export default {
     "ai_settings": "Configuración de IA",
     "proxy_settings": "Configuración de proxy",
     "agent_report": "Informe del Agente",
-    "sales_assistant": "Asistente de ventas"
+    "sales_assistant": "Asistente de ventas",
+    "ai_kol_post_schedule": "Calendario de publicaciones AI KOL"
   },
   "btn": {
     "query": "parámetros",
@@ -643,7 +647,10 @@ export default {
     "check_the_details": "Ver detalles",
     "add_call_tasks": "Agregar tareas de llamada",
     "translate": "Traducción",
-    "recalculate": "Recalcular"
+    "recalculate": "Recalcular",
+    "add_schedule": "Agregar programación",
+    "purchase_point_credits": "Comprar créditos de AI Point",
+    "submit_order": "Enviar pedido"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -806,7 +813,8 @@ export default {
     "shareholder_account": "Cuenta de Accionista",
     "x_second": "{num} segundos",
     "no_reload": "Sin Recarga",
-    "is_betting": "¿Se permite apostar"
+    "is_betting": "¿Se permite apostar",
+    "aurora_admin_agent_account": "ID del agente"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1258,7 +1266,14 @@ export default {
     "task_name": "Llamar Nombre de Tarea",
     "import_number": "Número de Importación Exitosa",
     "answer_number": "Número de Respuestas",
-    "other_fees": "Otros cargos"
+    "other_fees": "Otros cargos",
+    "post_type": "Tipo de publicación",
+    "post_schedule": "Calendario de publicaciones",
+    "platform_selection": "Selección de plataforma",
+    "repeat_schedule": "Ubicar programación repetida",
+    "publish_date": "Tiempo y fecha de publicación",
+    "created_by": "Creado por",
+    "language": "Idioma"
   },
   "message": {
     "success": "Éxito",
@@ -1732,7 +1747,8 @@ export default {
     "preview_copy": "Vista previa del texto",
     "generate_copy": "Generar Texto",
     "please_provide_copywriting_keywords": "Proporcione palabras clave del texto",
-    "preview_image": "Vista previa de imagen"
+    "preview_image": "Vista previa de imagen",
+    "agent_identity": "Identidad de agente"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2105,7 +2121,8 @@ export default {
     "area": "Área",
     "postal_code": "Código Postal",
     "job_type_details": "Detalles del Tipo de Trabajo",
-    "income_source_details": "Detalles de la Fuente de Ingresos"
+    "income_source_details": "Detalles de la Fuente de Ingresos",
+    "member_as_agents": "Los miembros se registran automáticamente como agentes"
   },
   "member_customize_column": {
     "male": "Masculino",
@@ -2240,7 +2257,16 @@ export default {
     "brazil": "Brasil",
     "more_than_items": "más de {limit} unidades",
     "more_than_units": "más de {limit} equipos",
-    "more_than_100000": "más de {limit} mil"
+    "more_than_100000": "más de {limit} mil",
+    "auto_renewal": "Renovación automática",
+    "select_marketing_budget_plan": "Seleccionar plan de marketing",
+    "your_remaining": "Tu saldo restante",
+    "exposure_platform": "Plataforma de exposición",
+    "please_select_platforms": "*Seleccione las plataformas de exposición (puede seleccionar varias) y distribuya el número de videos por porcentaje.",
+    "exposure_time": "Tiempo de exposición",
+    "unit": "unit",
+    "deduct": "Deducción",
+    "convert": "Convertir"
   },
   "process_status": {
     "pendings": "Pendiente",

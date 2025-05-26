@@ -363,6 +363,9 @@ export default {
     "published": "已发布",
     "current_version": "当前版本",
     "calculating": "计算中",
+    "scheduling": "排程中",
+    "bm": "馬來語",
+    "numbers_only": "僅可填入數字",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -557,7 +560,8 @@ export default {
     "ai_settings": "AI 設定",
     "proxy_settings": "代理设置",
     "agent_report": "代理報表",
-    "sales_assistant": "销售助手"
+    "sales_assistant": "销售助手",
+    "ai_kol_post_schedule": "AI KOL贴文排程"
   },
   "btn": {
     "query": "筛选",
@@ -643,7 +647,10 @@ export default {
     "check_the_details": "查看詳情",
     "add_call_tasks": "新增呼叫任務",
     "translate": "翻譯",
-    "recalculate": "重新计算"
+    "recalculate": "重新计算",
+    "add_schedule": "新增排程",
+    "purchase_point_credits": "购买AI Point点数",
+    "submit_order": "提交订单"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -806,7 +813,8 @@ export default {
     "shareholder_account": "股东账号",
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
-    "is_betting": "可否投注"
+    "is_betting": "可否投注",
+    "aurora_admin_agent_account": "代理ID"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1258,7 +1266,14 @@ export default {
     "task_name": "呼叫任務名稱",
     "import_number": "成功导入数",
     "answer_number": "接通数",
-    "other_fees": "其他费用"
+    "other_fees": "其他费用",
+    "post_type": "贴文类型",
+    "post_schedule": "贴文排程",
+    "platform_selection": "平台选择",
+    "repeat_schedule": "重复排程",
+    "publish_date": "发布日期时间",
+    "created_by": "建立人员",
+    "language": "语言"
   },
   "message": {
     "success": "成功",
@@ -1732,7 +1747,8 @@ export default {
     "preview_copy": "预览文案",
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
-    "preview_image": "预览图片"
+    "preview_image": "预览图片",
+    "agent_identity": "代理身分"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2105,7 +2121,8 @@ export default {
     "area": "区域",
     "postal_code": "邮政编码",
     "job_type_details": "工作性质详情",
-    "income_source_details": "收入来源详情"
+    "income_source_details": "收入来源详情",
+    "member_as_agents": "會員註冊自動成為代理"
   },
   "member_customize_column": {
     "male": "男",
@@ -2240,7 +2257,16 @@ export default {
     "brazil": "巴西",
     "more_than_items": "{limit}个以上",
     "more_than_units": "{limit}部以上",
-    "more_than_100000": "{limit}万以上"
+    "more_than_100000": "{limit}万以上",
+    "auto_renewal": "自动续约",
+    "select_marketing_budget_plan": "选择行销预算方案",
+    "your_remaining": "您剩餘的",
+    "exposure_platform": "曝光平台",
+    "please_select_platforms": "*請選擇曝光平台（可複選），並以 % 分配影片數量。",
+    "exposure_time": "曝光時間",
+    "unit": "部",
+    "deduct": "扣款",
+    "convert": "换成"
   },
   "process_status": {
     "pendings": "待处理",

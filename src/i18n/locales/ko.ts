@@ -363,6 +363,9 @@ export default {
     "published": "",
     "current_version": "",
     "calculating": "",
+    "scheduling": "",
+    "bm": "Malay",
+    "numbers_only": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -557,7 +560,8 @@ export default {
     "ai_settings": "AI 설정",
     "proxy_settings": "",
     "agent_report": "",
-    "sales_assistant": "영업 보조"
+    "sales_assistant": "영업 보조",
+    "ai_kol_post_schedule": ""
   },
   "btn": {
     "query": "",
@@ -643,7 +647,10 @@ export default {
     "check_the_details": "세부 사항 확인",
     "add_call_tasks": "통화 작업 추가",
     "translate": "번역",
-    "recalculate": ""
+    "recalculate": "",
+    "add_schedule": "",
+    "purchase_point_credits": "",
+    "submit_order": ""
   },
   "game": {
     "bingoKitty": "",
@@ -806,7 +813,8 @@ export default {
     "shareholder_account": "",
     "x_second": "{num} segundos",
     "no_reload": "Tidak memuat ulang",
-    "is_betting": ""
+    "is_betting": "",
+    "aurora_admin_agent_account": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1258,7 +1266,14 @@ export default {
     "task_name": "",
     "import_number": "",
     "answer_number": "",
-    "other_fees": ""
+    "other_fees": "",
+    "post_type": "",
+    "post_schedule": "",
+    "platform_selection": "",
+    "repeat_schedule": "",
+    "publish_date": "",
+    "created_by": "",
+    "language": ""
   },
   "message": {
     "success": "",
@@ -1732,7 +1747,8 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-    "preview_image": ""
+    "preview_image": "",
+    "agent_identity": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2105,7 +2121,8 @@ export default {
     "area": "구역",
     "postal_code": "우편번호",
     "job_type_details": "직업 유형 세부사항",
-    "income_source_details": "소득원 세부사항"
+    "income_source_details": "소득원 세부사항",
+    "member_as_agents": ""
   },
   "member_customize_column": {
     "male": "남성",
@@ -2240,7 +2257,16 @@ export default {
     "brazil": "",
     "more_than_items": "",
     "more_than_units": "",
-    "more_than_100000": ""
+    "more_than_100000": "",
+    "auto_renewal": "",
+    "select_marketing_budget_plan": "",
+    "your_remaining": "",
+    "exposure_platform": "",
+    "please_select_platforms": "",
+    "exposure_time": "",
+    "unit": "",
+    "deduct": "",
+    "convert": ""
   },
   "process_status": {
     "pendings": "",

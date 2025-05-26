@@ -363,6 +363,9 @@ export default {
     "published": "",
     "current_version": "",
     "calculating": "",
+    "scheduling": "",
+    "bm": "",
+    "numbers_only": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -557,7 +560,8 @@ export default {
     "ai_settings": "",
     "proxy_settings": "",
     "agent_report": "",
-    "sales_assistant": ""
+    "sales_assistant": "",
+    "ai_kol_post_schedule": ""
   },
   "btn": {
     "query": "",
@@ -643,7 +647,10 @@ export default {
     "check_the_details": "",
     "add_call_tasks": "",
     "translate": "",
-    "recalculate": ""
+    "recalculate": "",
+    "add_schedule": "",
+    "purchase_point_credits": "",
+    "submit_order": ""
   },
   "game": {
     "bingoKitty": "",
@@ -806,7 +813,8 @@ export default {
     "shareholder_account": "",
     "x_second": "{num} seconds",
     "no_reload": "No Reload",
-    "is_betting": ""
+    "is_betting": "",
+    "aurora_admin_agent_account": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1258,7 +1266,14 @@ export default {
     "task_name": "",
     "import_number": "",
     "answer_number": "",
-    "other_fees": ""
+    "other_fees": "",
+    "post_type": "",
+    "post_schedule": "",
+    "platform_selection": "",
+    "repeat_schedule": "",
+    "publish_date": "",
+    "created_by": "",
+    "language": ""
   },
   "message": {
     "success": "",
@@ -1732,7 +1747,8 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-    "preview_image": ""
+    "preview_image": "",
+    "agent_identity": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2105,7 +2121,8 @@ export default {
     "area": "",
     "postal_code": "",
     "job_type_details": "",
-    "income_source_details": ""
+    "income_source_details": "",
+    "member_as_agents": ""
   },
   "member_customize_column": {
     "male": "",
@@ -2240,7 +2257,16 @@ export default {
     "brazil": "",
     "more_than_items": "",
     "more_than_units": "",
-    "more_than_100000": ""
+    "more_than_100000": "",
+    "auto_renewal": "",
+    "select_marketing_budget_plan": "",
+    "your_remaining": "",
+    "exposure_platform": "",
+    "please_select_platforms": "",
+    "exposure_time": "",
+    "unit": "",
+    "deduct": "",
+    "convert": ""
   },
   "process_status": {
     "pendings": "",

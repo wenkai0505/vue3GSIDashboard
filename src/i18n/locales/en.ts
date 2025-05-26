@@ -363,6 +363,9 @@ export default {
     "published": "Published",
     "current_version": "Current Version",
     "calculating": "Calculating",
+    "scheduling": "Scheduling",
+    "bm": "Malay",
+    "numbers_only": "Numbers only",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -557,7 +560,8 @@ export default {
     "ai_settings": "AI settings",
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
-    "sales_assistant": "Sales Assistant"
+    "sales_assistant": "Sales Assistant",
+    "ai_kol_post_schedule": "AI KOL Post Schedule"
   },
   "btn": {
     "query": "params",
@@ -643,7 +647,10 @@ export default {
     "check_the_details": "Check the details",
     "add_call_tasks": "Add call tasks",
     "translate": "Translate",
-    "recalculate": "Recalculate"
+    "recalculate": "Recalculate",
+    "add_schedule": "Add Schedule",
+    "purchase_point_credits": "Purchase AI Point credits",
+    "submit_order": "Submit Order"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -806,7 +813,8 @@ export default {
     "shareholder_account": "Shareholder Account",
     "x_second": "{num} seconds",
     "no_reload": "No Reload",
-    "is_betting": "Betting"
+    "is_betting": "Betting",
+    "aurora_admin_agent_account": "Agent ID"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1258,7 +1266,14 @@ export default {
     "task_name": "Call Task Name",
     "import_number": "Successful Import Number",
     "answer_number": "Answer Number",
-    "other_fees": "Other Fees"
+    "other_fees": "Other Fees",
+    "post_type": "Post Type",
+    "post_schedule": "Post Schedule",
+    "platform_selection": "Platform Selection",
+    "repeat_schedule": "Repeat Schedule",
+    "publish_date": "Publish Date & Time",
+    "created_by": "Created By",
+    "language": "Language"
   },
   "message": {
     "success": "Success",
@@ -1732,7 +1747,8 @@ export default {
     "preview_copy": "Preview Copy",
     "generate_copy": "Generate Copy",
     "please_provide_copywriting_keywords": "Please provide copywriting keywords",
-    "preview_image": "Preview Image"
+    "preview_image": "Preview Image",
+    "agent_identity": "Agent Identity"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2105,7 +2121,8 @@ export default {
     "area": "Area",
     "postal_code": "Postal Code",
     "job_type_details": "Job Type Details",
-    "income_source_details": "Income Source Details"
+    "income_source_details": "Income Source Details",
+    "member_as_agents": "Members are automatically registered as agents"
   },
   "member_customize_column": {
     "male": "Male",
@@ -2240,7 +2257,16 @@ export default {
     "brazil": "Brazil",
     "more_than_items": "more than {limit} items",
     "more_than_units": "more than {limit} units",
-    "more_than_100000": "more than {limit}"
+    "more_than_100000": "more than {limit}",
+    "auto_renewal": "Auto Renewal",
+    "select_marketing_budget_plan": "Select marketing budget plan",
+    "your_remaining": "Your remaining",
+    "exposure_platform": "Exposure Platform",
+    "please_select_platforms": "*Please select exposure platforms (multiple selections allowed) and allocate video quantity by %.",
+    "exposure_time": "Exposure Time",
+    "unit": "unit",
+    "deduct": "Deduct",
+    "convert": "Convert"
   },
   "process_status": {
     "pendings": "Pending",
