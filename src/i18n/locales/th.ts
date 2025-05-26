@@ -1092,6 +1092,7 @@ export default {
     "member_details": "รายละเอียดสมาชิก",
     "cash_flow_details": "รายละเอียดกระแสเงินสด",
     "withdrawal_details": "รายละเอียดการถอนเงิน",
+    "withdrawal_info": "ข้อมูลการถอน",
     "deposit_details": "รายละเอียดการฝากเงิน",
     "private_remark": "หมายเหตุภายใน",
     "cash_flow_project": "โครงการกระแสเงินสด",

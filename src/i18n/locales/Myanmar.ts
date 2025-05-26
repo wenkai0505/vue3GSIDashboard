@@ -23,7 +23,9 @@ export default {
   "step_tip": {},
   "step_input_tip": {},
   "query_params": {},
-  "table_header": {},
+  "table_header": {
+    "withdrawal_info": ""
+  },
   "message": {},
   "member_level": {},
   "reward_type": {},

@@ -1092,6 +1092,7 @@ export default {
     "member_details": "",
     "cash_flow_details": "",
     "withdrawal_details": "",
+    "withdrawal_info": "",
     "deposit_details": "",
     "private_remark": "",
     "cash_flow_project": "",

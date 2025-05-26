@@ -1091,6 +1091,7 @@ export default {
     "member_details": "সদস্যের বিস্তারিত",
     "cash_flow_details": "নগদ প্রবাহের বিস্তারিত",
     "withdrawal_details": "উত্তোলনের বিস্তারিত",
+    "withdrawal_info": "প্রত্যাহারের তথ্য",
     "deposit_details": "জমার বিস্তারিত",
     "private_remark": "অভ্যন্তরীণ মন্তব্য",
     "cash_flow_project": "নগদ প্রবাহ প্রকল্প",

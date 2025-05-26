@@ -1092,6 +1092,7 @@ export default {
     "member_details": "Rincian Anggota",
     "cash_flow_details": "Rincian Aliran Kas",
     "withdrawal_details": "Rincian Penarikan",
+    "withdrawal_info": "Informasi Penarikan",
     "deposit_details": "Rincian Deposit",
     "private_remark": "Catatan Internal",
     "cash_flow_project": "Proyek Aliran Kas",

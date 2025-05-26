@@ -1092,6 +1092,7 @@ export default {
     "member_details": "Informações do Membro",
     "cash_flow_details": "Detalhes do Fluxo de Caixa",
     "withdrawal_details": "Detalhes da Retirada",
+    "withdrawal_info": "Informações de retirada",
     "deposit_details": "Detalhes do Depósito",
     "private_remark": "Observações internas",
     "cash_flow_project": "Projeto de Fluxo de Caixa",

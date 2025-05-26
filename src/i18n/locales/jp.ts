@@ -1092,6 +1092,7 @@ export default {
     "member_details": "会員詳細",
     "cash_flow_details": "金流詳細",
     "withdrawal_details": "出金詳細",
+    "withdrawal_info": "出金情報",
     "deposit_details": "入金詳細",
     "private_remark": "内部メモ",
     "cash_flow_project": "金流アイテム",

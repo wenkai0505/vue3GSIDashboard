@@ -1092,6 +1092,7 @@ export default {
     "member_details": "Butiran Ahli",
     "cash_flow_details": "Butiran Aliran Tunai",
     "withdrawal_details": "Butiran Pengeluaran",
+    "withdrawal_info": "Maklumat Pengeluaran",
     "deposit_details": "Butiran Deposit",
     "private_remark": "Catatan Dalaman",
     "cash_flow_project": "Projek Aliran Tunai",

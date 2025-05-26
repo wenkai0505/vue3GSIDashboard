@@ -1092,6 +1092,7 @@ export default {
     "member_details": "Chi tiết thành viên",
     "cash_flow_details": "Chi tiết dòng tiền",
     "withdrawal_details": "Chi tiết rút tiền",
+    "withdrawal_info": "Thông tin rút tiền",
     "deposit_details": "Chi tiết tiền gửi",
     "private_remark": "Nhận xét nội bộ",
     "cash_flow_project": "Dự án dòng tiền",

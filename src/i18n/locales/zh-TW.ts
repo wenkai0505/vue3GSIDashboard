@@ -1092,6 +1092,7 @@ export default {
     "member_details": "會員明細",
     "cash_flow_details": "金流明細",
     "withdrawal_details": "出款明細",
+    "withdrawal_info": "出款訊息",
     "deposit_details": "存款明细",
     "private_remark": "內部備註",
     "cash_flow_project": "金流項目",
