@@ -365,6 +365,7 @@ export default {
     "calculating": "গণনা চলছে",
     "scheduling": "তালিকাভুক্ত করা হচ্ছে",
     "bm": "Malay",
+    "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -646,7 +647,9 @@ export default {
     "add_call_tasks": "",
     "translate": "অনুবাদ বোতাম",
     "recalculate": "পুনরায় গণনা করুন",
-    "add_schedule": "নতুন সূচি যোগ করুন"
+    "add_schedule": "নতুন সূচি যোগ করুন",
+    "purchase_point_credits": "এআই পয়েন্ট ক্রেডিট কিনুন",
+    "submit_order": "অর্ডার জমা দিন"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -809,7 +812,8 @@ export default {
     "shareholder_account": "শেয়ারহোল্ডার অ্যাকাউন্ট",
     "x_second": "{num} সেকেন্ড",
     "no_reload": "রিলোড নয়",
-    "is_betting": "বাজি"
+    "is_betting": "বাজি",
+    "aurora_admin_agent_account": "এজেন্ট আইডি"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1742,7 +1746,8 @@ export default {
     "preview_copy": "প্রিভিউ কপি",
     "generate_copy": "কপি তৈরি করুন",
     "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
-    "preview_image": "ছবি প্রিভিউ দেখুন"
+    "preview_image": "ছবি প্রিভিউ দেখুন",
+    "agent_identity": "代理 পরিচয়"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2115,7 +2120,8 @@ export default {
     "area": "এলাকা",
     "postal_code": "পোস্টাল কোড",
     "job_type_details": "কাজের ধরণের বিস্তারিত",
-    "income_source_details": "আয়ের উৎসের বিস্তারিত"
+    "income_source_details": "আয়ের উৎসের বিস্তারিত",
+    "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়"
   },
   "member_customize_column": {
     "male": "পুরুষ",
@@ -2250,7 +2256,16 @@ export default {
     "brazil": "ব্রাজিল",
     "more_than_items": "{limit}টির বেশি",
     "more_than_units": "{limit}টি ইউনিটের বেশি",
-    "more_than_100000": "{limit}-এর বেশি"
+    "more_than_100000": "{limit}-এর বেশি",
+    "auto_renewal": "স্বয়ংক্রিয় নবায়ন",
+    "select_marketing_budget_plan": "বিপণন বাজেট পরিকল্পনা নির্বাচন করুন",
+    "your_remaining": "আপনার অবশিষ্ট",
+    "exposure_platform": "এক্সপোজার প্ল্যাটফর্ম",
+    "please_select_platforms": "*অনুগ্রহ করে এক্সপোজার প্ল্যাটফর্ম (একাধিক নির্বাচন করা যাবে) নির্বাচন করুন এবং ভিডিওর পরিমাণ % হিসেবে বরাদ্দ করুন।",
+    "exposure_time": "এক্সপোজার সময়",
+    "unit": "টি",
+    "deduct": "কেটে নেওয়া",
+    "convert": "রূপান্তর"
   },
   "process_status": {
     "pendings": "অপেক্ষমান",

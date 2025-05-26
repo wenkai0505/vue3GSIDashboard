@@ -365,6 +365,7 @@ export default {
     "calculating": "กำลังคำนวณ",
     "scheduling": "กำลังตั้งเวลา",
     "bm": "Malay",
+    "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -647,7 +648,9 @@ export default {
     "add_call_tasks": "เพิ่มงานโทรศัพท์",
     "translate": "ปุ่มแปล",
     "recalculate": "คำนวณใหม่",
-    "add_schedule": "เพิ่มการตั้งเวลา"
+    "add_schedule": "เพิ่มการตั้งเวลา",
+    "purchase_point_credits": "ซื้อเครดิต AI Point",
+    "submit_order": "ส่งคำสั่งซื้อ"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -810,7 +813,8 @@ export default {
     "shareholder_account": "บัญชีผู้ถือหุ้น",
     "x_second": "{num} giây",
     "no_reload": "ไม่รีโหลด",
-    "is_betting": "สามารถเดิมพันได้หรือไม่"
+    "is_betting": "สามารถเดิมพันได้หรือไม่",
+    "aurora_admin_agent_account": "รหัสตัวแทน"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1743,7 +1747,8 @@ export default {
     "preview_copy": "แสดงตัวอย่างข้อความ",
     "generate_copy": "สร้างข้อความ",
     "please_provide_copywriting_keywords": "กรุณาระบุคำหลักสำหรับข้อความ",
-    "preview_image": "แสดงตัวอย่างภาพ"
+    "preview_image": "แสดงตัวอย่างภาพ",
+    "agent_identity": "สถานะตัวแทน"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2116,7 +2121,8 @@ export default {
     "area": "พื้นที่",
     "postal_code": "รหัสไปรษณีย์",
     "job_type_details": "รายละเอียดประเภทงาน",
-    "income_source_details": "รายละเอียดแหล่งรายได้"
+    "income_source_details": "รายละเอียดแหล่งรายได้",
+    "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ"
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -2251,7 +2257,16 @@ export default {
     "brazil": "บราซิล",
     "more_than_items": "มากกว่า {limit} ชิ้นขึ้นไป",
     "more_than_units": "มากกว่า {limit} เครื่องขึ้นไป",
-    "more_than_100000": "มากกว่า {limit} ขึ้นไป"
+    "more_than_100000": "มากกว่า {limit} ขึ้นไป",
+    "auto_renewal": "ต่ออายุอัตโนมัติ",
+    "select_marketing_budget_plan": "เลือกแผนงบประมาณการตลาด",
+    "your_remaining": "จำนวนที่เหลือของคุณ",
+    "exposure_platform": "แพลตฟอร์มการเผยแพร่",
+    "please_select_platforms": "*กรุณาเลือกแพลตฟอร์มการเผยแพร่ (เลือกได้หลายรายการ) และแบ่งสัดส่วนวิดีโอเป็น %",
+    "exposure_time": "เวลาเผยแพร่",
+    "unit": "เรื่อง",
+    "deduct": "หักเงิน",
+    "convert": "แปลงเป็น"
   },
   "process_status": {
     "pendings": "รอดำเนินการ",

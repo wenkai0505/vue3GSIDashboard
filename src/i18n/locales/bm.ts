@@ -365,6 +365,7 @@ export default {
     "calculating": "Sedang mengira",
     "scheduling": "Menjadualkan",
     "bm": "Bahasa Melayu",
+    "numbers_only": "Hanya boleh masukkan nombor",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -549,7 +550,7 @@ export default {
     "ai_kol": "AI KOL",
     "ai_kol_overview": "Gambaran Keseluruhan AI KOL",
     "ai_kol_post_gen": "Penjana Pos AI KOL",
-    "ai_voice_bot": "",
+    "ai_voice_bot": "Bot Suara AI",
     "task_list": "Senarai Tugas",
     "single_call": "Panggilan Tunggal",
     "gash_daily_report": "Laporan Penyesuaian Harian",
@@ -647,7 +648,9 @@ export default {
     "add_call_tasks": "Tambah tugas panggilan",
     "translate": "Butang Terjemahan",
     "recalculate": "Kira semula",
-    "add_schedule": "Tambah Jadual"
+    "add_schedule": "Tambah Jadual",
+    "purchase_point_credits": "Beli kredit AI Point",
+    "submit_order": "Hantar pesanan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -810,7 +813,8 @@ export default {
     "shareholder_account": "Akaun Pemegang Saham",
     "x_second": "{num} saat",
     "no_reload": "Tiada Muat Semula",
-    "is_betting": "Pertaruhan"
+    "is_betting": "Pertaruhan",
+    "aurora_admin_agent_account": "ID Ejen"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1743,7 +1747,8 @@ export default {
     "preview_copy": "Pratonton Salinan",
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Sila berikan kata kunci teks",
-    "preview_image": "Pratonton Imej"
+    "preview_image": "Pratonton Imej",
+    "agent_identity": "Identiti ejen"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2116,7 +2121,8 @@ export default {
     "area": "Kawasan",
     "postal_code": "Kod Pos",
     "job_type_details": "Butiran Jenis Pekerjaan",
-    "income_source_details": "Butiran Sumber Pendapatan"
+    "income_source_details": "Butiran Sumber Pendapatan",
+    "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik"
   },
   "member_customize_column": {
     "male": "Lelaki",
@@ -2251,7 +2257,16 @@ export default {
     "brazil": "Brazil",
     "more_than_items": "lebih dari {limit} unit",
     "more_than_units": "lebih dari {limit} unit",
-    "more_than_100000": "lebih dari {limit} ribu"
+    "more_than_100000": "lebih dari {limit} ribu",
+    "auto_renewal": "Pembaharuan automatik",
+    "select_marketing_budget_plan": "Pilih pelan bajet pemasaran",
+    "your_remaining": "Baki anda",
+    "exposure_platform": "Platform Pendedahan",
+    "please_select_platforms": "*Sila pilih platform pendedahan (boleh pilih lebih daripada satu), dan agihkan bilangan video dalam peratusan.",
+    "exposure_time": "Waktu Pendedahan",
+    "unit": "buah",
+    "deduct": "Tolak",
+    "convert": "Tukar"
   },
   "process_status": {
     "pendings": "Tertunda",

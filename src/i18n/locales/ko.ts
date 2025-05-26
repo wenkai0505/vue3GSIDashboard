@@ -365,6 +365,7 @@ export default {
     "calculating": "",
     "scheduling": "",
     "bm": "Malay",
+    "numbers_only": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -647,7 +648,9 @@ export default {
     "add_call_tasks": "통화 작업 추가",
     "translate": "번역",
     "recalculate": "",
-    "add_schedule": ""
+    "add_schedule": "",
+    "purchase_point_credits": "",
+    "submit_order": ""
   },
   "game": {
     "bingoKitty": "",
@@ -810,7 +813,8 @@ export default {
     "shareholder_account": "",
     "x_second": "{num} segundos",
     "no_reload": "Tidak memuat ulang",
-    "is_betting": ""
+    "is_betting": "",
+    "aurora_admin_agent_account": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1743,7 +1747,8 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-    "preview_image": ""
+    "preview_image": "",
+    "agent_identity": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2116,7 +2121,8 @@ export default {
     "area": "구역",
     "postal_code": "우편번호",
     "job_type_details": "직업 유형 세부사항",
-    "income_source_details": "소득원 세부사항"
+    "income_source_details": "소득원 세부사항",
+    "member_as_agents": ""
   },
   "member_customize_column": {
     "male": "남성",
@@ -2251,7 +2257,16 @@ export default {
     "brazil": "",
     "more_than_items": "",
     "more_than_units": "",
-    "more_than_100000": ""
+    "more_than_100000": "",
+    "auto_renewal": "",
+    "select_marketing_budget_plan": "",
+    "your_remaining": "",
+    "exposure_platform": "",
+    "please_select_platforms": "",
+    "exposure_time": "",
+    "unit": "",
+    "deduct": "",
+    "convert": ""
   },
   "process_status": {
     "pendings": "",
