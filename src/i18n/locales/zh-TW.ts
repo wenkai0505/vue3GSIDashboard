@@ -328,7 +328,7 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活躍",
     "self_inactive": "不活躍",
-    "deposit_message": "存款訊息",
+    "deposit_message": "存款備註",
     "detailed_upload": "明細上傳",
     "pointing_location": "指向位置",
     "expired": "已到期",
@@ -364,6 +364,8 @@ export default {
     "current_version": "當前版本",
     "calculating": "計算中",
     "scheduling": "排程中",
+    "bm": "馬來語",
+    "numbers_only": "仅可填入数字",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -646,7 +648,9 @@ export default {
     "add_call_tasks": "新增呼叫任務",
     "translate": "翻譯",
     "recalculate": "重新計算",
-    "add_schedule": "新增排程"
+    "add_schedule": "新增排程",
+    "purchase_point_credits": "購買AI Point點數",
+    "submit_order": "提交訂單"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -809,7 +813,8 @@ export default {
     "shareholder_account": "股東帳號",
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
-    "is_betting": "可否投注"
+    "is_betting": "可否投注",
+    "aurora_admin_agent_account": "代理ID"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1742,7 +1747,8 @@ export default {
     "preview_copy": "預覽文案",
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
-    "preview_image": "預覽圖片"
+    "preview_image": "預覽圖片",
+    "agent_identity": "代理身份"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2115,7 +2121,8 @@ export default {
     "area": "區域",
     "postal_code": "郵遞區號",
     "job_type_details": "工作性質詳情",
-    "income_source_details": "收入來源詳情"
+    "income_source_details": "收入來源詳情",
+    "member_as_agents": "会员注册自动成为代理"
   },
   "member_customize_column": {
     "male": "男",
@@ -2250,7 +2257,16 @@ export default {
     "brazil": "巴西",
     "more_than_items": "{limit}個以上",
     "more_than_units": "{limit}部以上",
-    "more_than_100000": "{limit}萬以上"
+    "more_than_100000": "{limit}萬以上",
+    "auto_renewal": "自動續約",
+    "select_marketing_budget_plan": "選擇行銷預算方案",
+    "your_remaining": "您剩餘的",
+    "exposure_platform": "曝光平台",
+    "please_select_platforms": "*请选择曝光平台（可多选），并以 % 分配视频数量。",
+    "exposure_time": "曝光时间",
+    "unit": "部",
+    "deduct": "扣款",
+    "convert": "換成"
   },
   "process_status": {
     "pendings": "待處理",

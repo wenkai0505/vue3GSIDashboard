@@ -364,6 +364,8 @@ export default {
     "current_version": "現在のバージョン",
     "calculating": "計算中",
     "scheduling": "スケジューリング中",
+    "bm": "Malay",
+    "numbers_only": "数字のみ入力可能",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -646,7 +648,9 @@ export default {
     "add_call_tasks": "呼び出しタスクを追加",
     "translate": "翻訳ボタン",
     "recalculate": "再計算する",
-    "add_schedule": "スケジュールを追加"
+    "add_schedule": "スケジュールを追加",
+    "purchase_point_credits": "AIポイントを購入する",
+    "submit_order": "注文を送信する"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -809,7 +813,8 @@ export default {
     "shareholder_account": "株主アカウント",
     "x_second": "{num} วินาที",
     "no_reload": "リロードしない",
-    "is_betting": "ベット可能か"
+    "is_betting": "ベット可能か",
+    "aurora_admin_agent_account": "代理ID"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1742,7 +1747,8 @@ export default {
     "preview_copy": "コピーのプレビュー",
     "generate_copy": "コピーを生成",
     "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
-    "preview_image": "画像をプレビューする"
+    "preview_image": "画像をプレビューする",
+    "agent_identity": "代理の身分"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2115,7 +2121,8 @@ export default {
     "area": "エリア",
     "postal_code": "郵便番号",
     "job_type_details": "職種の詳細",
-    "income_source_details": "収入源の詳細"
+    "income_source_details": "収入源の詳細",
+    "member_as_agents": "会員登録で自動的に代理になります"
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -2250,7 +2257,16 @@ export default {
     "brazil": "ブラジル",
     "more_than_items": "{limit}個以上",
     "more_than_units": "{limit}部以上",
-    "more_than_100000": "{limit}万以上"
+    "more_than_100000": "{limit}万以上",
+    "auto_renewal": "自動更新",
+    "select_marketing_budget_plan": "マーケティング予算プランを選択する",
+    "your_remaining": "あなたの残り",
+    "exposure_platform": "露出プラットフォーム",
+    "please_select_platforms": "*露出プラットフォームを選択してください（複数選択可）、動画の割合（％）を分配してください。",
+    "exposure_time": "露出時間",
+    "unit": "本",
+    "deduct": "差し引き",
+    "convert": "変換"
   },
   "process_status": {
     "pendings": "処理待ち",
