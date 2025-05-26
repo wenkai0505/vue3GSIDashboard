@@ -89,7 +89,8 @@
   import {
     getShareholdersAccountSetting,
     updateShareholdersAccountSetting,
-    getShareholdersSetting
+    getShareholdersSetting,
+    shareholdersAccountExport
   } from "@/api/shareholdersSetting"
   import type { getShareholdersAccountSettings } from "@/api/request.type"
   import { useExport } from "@/hook/useExport"
@@ -243,7 +244,7 @@
   // 匯出
   const { getExportPath } = useExport()
   const onExport = async (params: getShareholdersAccountSettings) => {
-    /* const response: any = await getCashReportExport(params)
+    const response: any = await shareholdersAccountExport(params)
     if (response?.code === 0) {
       getExportPath(response.data.export_uuid)
     } else {
@@ -254,7 +255,7 @@
         icon: "warning",
         timeout: 1000
       })
-    }*/
+    }
   }
 </script>
 

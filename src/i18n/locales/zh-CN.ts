@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "预览文案",
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
-    "preview_image": "预览图片"
+    "preview_image": "预览图片",
+    "agent_identity": "代理身分"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

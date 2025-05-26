@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "Preview Copy",
     "generate_copy": "Generate Copy",
     "please_provide_copywriting_keywords": "Please provide copywriting keywords",
-    "preview_image": "Preview Image"
+    "preview_image": "Preview Image",
+    "agent_identity": "Agent Identity"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

@@ -92,7 +92,9 @@
                   rounded
                   :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
                   lazy-rules="blur"
-                  :placeholder="configs.inputPlaceholder ? $t(configs.inputPlaceholder) : ''"
+                  :placeholder="
+                    config === 'useShareholderLevel' && configs.inputPlaceholder ? $t(configs.inputPlaceholder) : ''
+                  "
                 />
               </div>
             </template>

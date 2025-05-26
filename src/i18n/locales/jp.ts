@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "コピーのプレビュー",
     "generate_copy": "コピーを生成",
     "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
-    "preview_image": "画像をプレビューする"
+    "preview_image": "画像をプレビューする",
+    "agent_identity": "代理の身分"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

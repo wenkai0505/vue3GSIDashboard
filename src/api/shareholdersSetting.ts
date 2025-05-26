@@ -33,6 +33,23 @@ export const updateShareholdersAccountSetting = async (params: Request.getShareh
   return put(`shareholders/members/${params.member_id}`, params, { name: "updatePromotionItemStatus" })
 }
 
+//匯出股東代理列表
+export const shareholdersAccountExport = async (params: Request.getShareholdersAccountSettings) => {
+  const { formatDate } = useCommon()
+
+  const payload = {
+    account: params.account,
+    tier: params.tier,
+    start_time: formatDate(params?.start as any, false),
+    end_time: formatDate(params?.end as any, true)
+  }
+  const response = await get<any>(`/shareholders/members/export`, payload, {
+    name: "shareholdersAccountExport",
+    responseType: "blob"
+  })
+  return response
+}
+
 // 股東盤明細列表
 export const getShareholdersDetailList = async (params: Request.GetShareholdersDetailList) => {
   const { formatDate } = useCommon()

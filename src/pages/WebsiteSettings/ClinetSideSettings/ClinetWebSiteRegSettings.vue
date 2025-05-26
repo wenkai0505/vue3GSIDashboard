@@ -47,11 +47,11 @@
             </div>
           </q-card-section>
 
-          <q-card-section class="row q-mb-md">
+          <q-card-section class="row q-mb-lg">
             <div class="custom-select-box">
               <div class="q-mr-md">{{ $t("website_settings_reg.member_as_agents") }}</div>
               <q-toggle
-                v-model="settingForm.auto_be_shareholder"
+                v-model="settingForm.auto_be_member_agent"
                 color="green"
                 :false-value="0"
                 :true-value="1"
@@ -409,12 +409,12 @@
     register_method: number
     member_bank_register: number
     member_bank_edit: number
-    auto_be_shareholder: number
+    auto_be_member_agent: number
   }>({
     register_method: 0,
     member_bank_register: 0,
     member_bank_edit: 0,
-    auto_be_shareholder: 0
+    auto_be_member_agent: 0
   })
   async function setSettings() {
     // 會員註冊頁推薦人、推薦碼只能打開一個
@@ -524,8 +524,8 @@
         settingForm.value.member_bank_register = settingData.data.member_bank_register
         settingForm.value.member_bank_edit = settingData.data.member_bank_edit
 
-        settingForm.value.auto_be_shareholder = settingData.data.auto_be_shareholder
-          ? settingData.data.auto_be_shareholder
+        settingForm.value.auto_be_member_agent = settingData.data.auto_be_member_agent
+          ? settingData.data.auto_be_member_agent
           : 0
 
         updateRegisterMethod()

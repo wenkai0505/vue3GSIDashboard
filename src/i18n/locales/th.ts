@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "แสดงตัวอย่างข้อความ",
     "generate_copy": "สร้างข้อความ",
     "please_provide_copywriting_keywords": "กรุณาระบุคำหลักสำหรับข้อความ",
-    "preview_image": "แสดงตัวอย่างภาพ"
+    "preview_image": "แสดงตัวอย่างภาพ",
+    "agent_identity": "สถานะตัวแทน"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

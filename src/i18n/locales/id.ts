@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "Pratinjau Salinan",
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Mohon berikan kata kunci teks",
-    "preview_image": "Pratinjau Gambar"
+    "preview_image": "Pratinjau Gambar",
+    "agent_identity": "Identitas Agen"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

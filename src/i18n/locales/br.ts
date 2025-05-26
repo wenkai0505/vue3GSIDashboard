@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "Visualizar Texto",
     "generate_copy": "Gerar Texto",
     "please_provide_copywriting_keywords": "Forneça palavras-chave do texto",
-    "preview_image": "Visualizar imagem"
+    "preview_image": "Visualizar imagem",
+    "agent_identity": "Identidade de agente"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

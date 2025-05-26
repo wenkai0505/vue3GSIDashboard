@@ -328,7 +328,7 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活躍",
     "self_inactive": "不活躍",
-    "deposit_message": "存款訊息",
+    "deposit_message": "存款備註",
     "detailed_upload": "明細上傳",
     "pointing_location": "指向位置",
     "expired": "已到期",
@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "預覽文案",
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
-    "preview_image": "預覽圖片"
+    "preview_image": "預覽圖片",
+    "agent_identity": "代理身份"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

@@ -1747,7 +1747,8 @@ export default {
     "preview_copy": "Xem trước nội dung",
     "generate_copy": "Tạo nội dung",
     "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
-    "preview_image": "Xem trước hình ảnh"
+    "preview_image": "Xem trước hình ảnh",
+    "agent_identity": "Tư cách đại lý"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

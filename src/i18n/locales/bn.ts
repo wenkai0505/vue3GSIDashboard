@@ -1746,7 +1746,8 @@ export default {
     "preview_copy": "প্রিভিউ কপি",
     "generate_copy": "কপি তৈরি করুন",
     "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
-    "preview_image": "ছবি প্রিভিউ দেখুন"
+    "preview_image": "ছবি প্রিভিউ দেখুন",
+    "agent_identity": "代理 পরিচয়"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
