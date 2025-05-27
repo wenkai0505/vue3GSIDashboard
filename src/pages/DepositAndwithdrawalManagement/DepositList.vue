@@ -1088,23 +1088,19 @@
   }
 
   const zoomInDialog = ref(false)
-  const zoomInImage = ref({ path: "", upload_at: "" })
-  const onZoomIn = (image: { path: string; upload_at: string }) => {
+  const zoomInImage = ref({ path: "", upload_at: "", base64: "" })
+  const onZoomIn = (image: { path: string; upload_at: string; base64: string }) => {
     zoomInImage.value = image
     zoomInDialog.value = true
   }
   const downloadImage = async () => {
     try {
-      const response = await fetch(zoomInImage.value.path)
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
       const link = document.createElement("a")
       link.style.display = "none"
-      link.href = url
+      link.href = zoomInImage.value.base64
       link.download = zoomInImage.value.path.split("/").pop() || "image"
       document.body.appendChild(link)
       link.click()
-      window.URL.revokeObjectURL(url)
       document.body.removeChild(link)
       zoomInDialog.value = false
     } catch (error) {
