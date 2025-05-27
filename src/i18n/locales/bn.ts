@@ -366,6 +366,7 @@ export default {
     "scheduling": "তালিকাভুক্ত করা হচ্ছে",
     "bm": "Malay",
     "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
+    "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -560,8 +561,7 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
-    "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন"
+    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী"
   },
   "btn": {
     "query": "প্যারাম",

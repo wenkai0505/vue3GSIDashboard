@@ -366,6 +366,7 @@ export default {
     "scheduling": "スケジューリング中",
     "bm": "Malay",
     "numbers_only": "数字のみ入力可能",
+    "choose_publish_platform": "公開プラットフォームを選択",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
     "sales_assistant": "セールスアシスタント",
-    "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
-    "choose_publish_platform": "公開プラットフォームを選択"
+    "ai_kol_post_schedule": "AI KOL 投稿スケジュール"
   },
   "btn": {
     "query": "フィルター",

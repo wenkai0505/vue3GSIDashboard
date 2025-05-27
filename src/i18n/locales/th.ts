@@ -366,6 +366,7 @@ export default {
     "scheduling": "กำลังตั้งเวลา",
     "bm": "Malay",
     "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
+    "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
     "sales_assistant": "ผู้ช่วยฝ่ายขาย",
-    "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
-    "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่"
+    "ai_kol_post_schedule": "AI KOL ตารางโพสต์"
   },
   "btn": {
     "query": "พารามิเตอร์",

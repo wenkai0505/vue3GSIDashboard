@@ -366,6 +366,7 @@ export default {
     "scheduling": "Agendando",
     "bm": "Malay",
     "numbers_only": "Apenas números são permitidos",
+    "choose_publish_platform": "Escolher plataforma de publicação",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
     "sales_assistant": "Assistente de vendas",
-    "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
-    "choose_publish_platform": "Escolher plataforma de publicação"
+    "ai_kol_post_schedule": "Agendamento de postagem AI KOL"
   },
   "btn": {
     "query": "parâmetros",

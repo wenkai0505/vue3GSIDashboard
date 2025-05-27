@@ -366,6 +366,7 @@ export default {
     "scheduling": "Đang lên lịch",
     "bm": "Malay",
     "numbers_only": "Chỉ được nhập số",
+    "choose_publish_platform": "Chọn nền tảng đăng",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
     "sales_assistant": "Trợ lý bán hàng",
-    "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
-    "choose_publish_platform": "Chọn nền tảng đăng"
+    "ai_kol_post_schedule": "Lịch đăng bài AI KOL"
   },
   "btn": {
     "query": "thông số",

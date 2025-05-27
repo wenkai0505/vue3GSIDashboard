@@ -366,6 +366,7 @@ export default {
     "scheduling": "排程中",
     "bm": "馬來語",
     "numbers_only": "仅可填入数字",
+    "choose_publish_platform": "選擇發佈平台",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "代理設定",
     "agent_report": "代理報表",
     "sales_assistant": "銷售助手",
-    "ai_kol_post_schedule": "AI KOL貼文排程",
-    "choose_publish_platform": "選擇發佈平台"
+    "ai_kol_post_schedule": "AI KOL貼文排程"
   },
   "btn": {
     "query": "篩選",
