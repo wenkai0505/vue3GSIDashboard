@@ -61,3 +61,20 @@ export const UpdateAgencyManagementUnbind = (params: Request.statueData) =>
   put<Response.GetGeneralAgencyManagementList>(`/agent/${params.id}/unbind`, params, {
     name: "updateAgencyManagementUnbind"
   })
+
+export const addAuroraAgent = (params: Request.AddAuroraAgent) =>
+  post<Response.GetAdminAccount>("/aurora_agent", params, {
+    name: "addAuroraAgent"
+  })
+
+export const getAuroraAgentList = (params: Request.GetAuroraAgentList) => {
+  const payload = {
+    agent_code: params.auroraAdminAgentAccount,
+    offset: params.offset,
+    size: params.size
+  }
+
+  return get<Response.GetGeneralAgencyManagementList>("/aurora_agent", payload, {
+    name: "getAuroraAgentList"
+  })
+}

@@ -540,6 +540,17 @@ export type AddAdminAccount = {
   verify_binding: boolean
   role_id: number
 }
+
+export type AddAuroraAgent = {
+  agent_code: string
+  agent_name: string
+}
+
+export type AddAdminProxy = {
+  agent_code: string
+  name: string
+}
+
 export type GetAdminAccountPermission = {
   name?: string
 }
@@ -1281,6 +1292,10 @@ export type GetAgencyManagementDetail = {
   currency_ids: number[]
 }
 
+export type GetAuroraAgentList = BaseRequest & {
+  auroraAdminAgentAccount: string
+}
+
 export type GetMemberLevelDetail = {
   id: number
 }
@@ -1757,4 +1772,10 @@ export type GetCollaborationDomain = BaseRequest & {
   title: string
   offset: number
   size: number
+}
+
+export type GetAuroraOverviewReportList = BaseRequest & {
+  auroraAdminAgentAccount: string
+  start: number
+  end: number
 }

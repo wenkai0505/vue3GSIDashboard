@@ -1750,6 +1750,13 @@ export type agencyManagementListItem = {
 
 export type GetAgencyManagementList = agencyManagementListItem[]
 
+export type GetAuroraAgentList = {
+  agent_code: string
+  agent_name: string
+  private_key: string
+  created_at: string
+}
+
 export type MemberLevelDetail = {
   level_name: {
     [key: string]: string | undefined
@@ -2382,3 +2389,26 @@ export type GiftQuota = {
     dateTime: string
   }
 }
+
+export type GetAuroraOverviewReportItem = {
+  date: string
+  agent_code: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: string
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: string
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: string
+  bettors_amount: number
+  bet_count: number
+  bet_amount: string
+  payout_amount: string
+  ggr: string
+  promo_spend: string
+}
+
+export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
