@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
     "sales_assistant": "ผู้ช่วยฝ่ายขาย",
-    "ai_kol_post_schedule": "AI KOL ตารางโพสต์"
+    "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
+    "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "คำนวณใหม่",
     "add_schedule": "เพิ่มการตั้งเวลา",
     "purchase_point_credits": "ซื้อเครดิต AI Point",
-    "submit_order": "ส่งคำสั่งซื้อ"
+    "submit_order": "ส่งคำสั่งซื้อ",
+    "download_images": "ดาวน์โหลดภาพ"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1090,6 +1092,7 @@ export default {
     "member_details": "รายละเอียดสมาชิก",
     "cash_flow_details": "รายละเอียดกระแสเงินสด",
     "withdrawal_details": "รายละเอียดการถอนเงิน",
+    "withdrawal_info": "ข้อมูลการถอน",
     "deposit_details": "รายละเอียดการฝากเงิน",
     "private_remark": "หมายเหตุภายใน",
     "cash_flow_project": "โครงการกระแสเงินสด",
@@ -1545,7 +1548,9 @@ export default {
     "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
     "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้",
     "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน",
-    "please_select_KOL_account": "กรุณาเลือกบัญชี KOL"
+    "please_select_KOL_account": "กรุณาเลือกบัญชี KOL",
+    "download_failed": "ดาวน์โหลดล้มเหลว",
+    "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1748,7 +1753,9 @@ export default {
     "generate_copy": "สร้างข้อความ",
     "please_provide_copywriting_keywords": "กรุณาระบุคำหลักสำหรับข้อความ",
     "preview_image": "แสดงตัวอย่างภาพ",
-    "agent_identity": "สถานะตัวแทน"
+    "agent_identity": "สถานะตัวแทน",
+    "generate_image_text": "สร้างภาพและข้อความ",
+    "regenerate_image": "สร้างภาพใหม่อีกครั้ง"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

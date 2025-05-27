@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
     "sales_assistant": "Sales Assistant",
-    "ai_kol_post_schedule": "AI KOL Post Schedule"
+    "ai_kol_post_schedule": "AI KOL Post Schedule",
+    "choose_publish_platform": "Choose publish platform"
   },
   "btn": {
     "query": "params",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "Recalculate",
     "add_schedule": "Add Schedule",
     "purchase_point_credits": "Purchase AI Point credits",
-    "submit_order": "Submit Order"
+    "submit_order": "Submit Order",
+    "download_images": "Download Images"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1092,7 @@ export default {
     "member_details": "Member Details",
     "cash_flow_details": "Cash Flow Details",
     "withdrawal_details": "Withdrawal Details",
+    "withdrawal_info": "Withdrawal Info",
     "deposit_details": "Deposit Details",
     "private_remark": "Internal Remarks",
     "cash_flow_project": "Cash Flow Project",
@@ -1545,7 +1548,9 @@ export default {
     "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
     "member_marked_tag": "This member is currently marked to block distribution tags",
     "please_generate_image": "Please generate the image and content first",
-    "please_select_KOL_account": "Please select a KOL account"
+    "please_select_KOL_account": "Please select a KOL account",
+    "download_failed": "Download Failed",
+    "please_select_preview_copy": "Please select preview copy"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1748,7 +1753,9 @@ export default {
     "generate_copy": "Generate Copy",
     "please_provide_copywriting_keywords": "Please provide copywriting keywords",
     "preview_image": "Preview Image",
-    "agent_identity": "Agent Identity"
+    "agent_identity": "Agent Identity",
+    "generate_image_text": "Generate image & text",
+    "regenerate_image": "Regenerate image"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
