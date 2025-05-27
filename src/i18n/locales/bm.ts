@@ -561,7 +561,8 @@ export default {
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
     "sales_assistant": "Pembantu Jualan",
-    "ai_kol_post_schedule": "Jadual Siaran AI KOL"
+    "ai_kol_post_schedule": "Jadual Siaran AI KOL",
+    "choose_publish_platform": "Pilih platform penerbitan"
   },
   "btn": {
     "query": "Parameter",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "Kira semula",
     "add_schedule": "Tambah Jadual",
     "purchase_point_credits": "Beli kredit AI Point",
-    "submit_order": "Hantar pesanan"
+    "submit_order": "Hantar pesanan",
+    "download_images": "Muat Turun Gambar"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1092,7 @@ export default {
     "member_details": "Butiran Ahli",
     "cash_flow_details": "Butiran Aliran Tunai",
     "withdrawal_details": "Butiran Pengeluaran",
+    "withdrawal_info": "Maklumat Pengeluaran",
     "deposit_details": "Butiran Deposit",
     "private_remark": "Catatan Dalaman",
     "cash_flow_project": "Projek Aliran Tunai",
@@ -1545,7 +1548,9 @@ export default {
     "the_audit_greater_than_0": "Jumlah pengganda audit mesti lebih besar daripada 0.",
     "member_marked_tag": "Ahli ini kini ditandakan dengan tag sekatan pengagihan",
     "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu",
-    "please_select_KOL_account": "Sila pilih akaun KOL"
+    "please_select_KOL_account": "Sila pilih akaun KOL",
+    "download_failed": "Gagal Memuat Turun",
+    "please_select_preview_copy": "Sila pilih salinan pratonton"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -1748,7 +1753,9 @@ export default {
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Sila berikan kata kunci teks",
     "preview_image": "Pratonton Imej",
-    "agent_identity": "Identiti ejen"
+    "agent_identity": "Identiti ejen",
+    "generate_image_text": "Hasilkan imej & teks",
+    "regenerate_image": "Jana semula imej"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2264,7 +2271,9 @@ export default {
     "exposure_platform": "Platform Pendedahan",
     "please_select_platforms": "*Sila pilih platform pendedahan (boleh pilih lebih daripada satu), dan agihkan bilangan video dalam peratusan.",
     "exposure_time": "Waktu Pendedahan",
-    "unit": "buah"
+    "unit": "buah",
+    "deduct": "Tolak",
+    "convert": "Tukar"
   },
   "process_status": {
     "pendings": "Tertunda",
