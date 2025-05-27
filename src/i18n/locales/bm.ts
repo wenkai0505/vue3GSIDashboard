@@ -366,6 +366,7 @@ export default {
     "scheduling": "Menjadualkan",
     "bm": "Bahasa Melayu",
     "numbers_only": "Hanya boleh masukkan nombor",
+    "choose_publish_platform": "Pilih platform penerbitan",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
     "sales_assistant": "Pembantu Jualan",
-    "ai_kol_post_schedule": "Jadual Siaran AI KOL",
-    "choose_publish_platform": "Pilih platform penerbitan"
+    "ai_kol_post_schedule": "Jadual Siaran AI KOL"
   },
   "btn": {
     "query": "Parameter",

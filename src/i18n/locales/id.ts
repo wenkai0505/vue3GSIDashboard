@@ -366,6 +366,7 @@ export default {
     "scheduling": "Menjadwalkan",
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
+    "choose_publish_platform": "Pilih platform publikasi",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
     "sales_assistant": "Asisten Penjualan",
-    "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
-    "choose_publish_platform": "Pilih platform publikasi"
+    "ai_kol_post_schedule": "Jadwal Postingan AI KOL"
   },
   "btn": {
     "query": "parameter",
