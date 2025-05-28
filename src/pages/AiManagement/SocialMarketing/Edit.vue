@@ -692,50 +692,50 @@
   const tableData = [
     {
       serial_number: 1,
-      video_title: "title1",
-      like_count: 1000,
-      view_count: 1500,
-      upload_time: "2025-05-16",
+      video_title: "Nhảy đẹp",
+      like_count: 5310,
+      view_count: 523123,
+      upload_time: "2025-04-28",
       link: "https://www.facebook.com/reel/651651384424479"
     },
     {
       serial_number: 2,
-      video_title: "title3",
-      like_count: 2000,
-      view_count: 2500,
-      upload_time: "2025-05-15",
+      video_title: "Sắc đẹp",
+      like_count: 1259,
+      view_count: 423123,
+      upload_time: "2025-04-28",
       link: "https://www.facebook.com/reel/2355235408211177"
     },
     {
       serial_number: 3,
-      video_title: "title3",
-      like_count: 3000,
-      view_count: 3500,
-      upload_time: "2025-05-14",
+      video_title: "Sắc đẹp",
+      like_count: 968,
+      view_count: 323123,
+      upload_time: "2025-04-28",
       link: "https://www.facebook.com/reel/985747503722519"
     },
     {
       serial_number: 4,
-      video_title: "title4",
-      like_count: 4200,
-      view_count: 2500,
-      upload_time: "2025-05-13",
+      video_title: "Phải đến nhà hàng ngon này",
+      like_count: 734,
+      view_count: 223123,
+      upload_time: "2025-04-28",
       link: "https://www.facebook.com/reel/9787293348017986"
     },
     {
-      serial_number: 4,
-      video_title: "title5",
-      like_count: 5100,
-      view_count: 8200,
-      upload_time: "2025-05-12",
+      serial_number: 5,
+      video_title: "Bạn nghĩ sao về kiểu trang điểm này?",
+      like_count: 1015,
+      view_count: 123123,
+      upload_time: "2025-04-28",
       link: "https://www.facebook.com/reel/2125124307917091"
     },
     {
-      serial_number: 4,
-      video_title: "title6",
-      like_count: 6200,
-      view_count: 7500,
-      upload_time: "2025-05-11",
+      serial_number: 6,
+      video_title: "Xây dựng mô hình này là siêu thú vị",
+      like_count: 211,
+      view_count: 23123,
+      upload_time: "2025-04-28",
       link: "https://www.facebook.com/reel/552999307833478"
     }
   ]
