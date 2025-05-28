@@ -2459,4 +2459,9 @@ export type AiKolPost = {
   image_path: string
   full_image_path: string
   description: string
+  captions: {
+    add_prompt: string
+    caption: string
+    post_id: string
+  }[]
 }

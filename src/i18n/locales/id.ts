@@ -366,6 +366,7 @@ export default {
     "scheduling": "Menjadwalkan",
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
+    "choose_publish_platform": "Pilih platform publikasi",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "Hitung ulang",
     "add_schedule": "Tambah Jadwal",
     "purchase_point_credits": "Beli kredit AI Point",
-    "submit_order": "Kirim pesanan"
+    "submit_order": "Kirim pesanan",
+    "download_images": "Unduh Gambar"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1092,7 @@ export default {
     "member_details": "Rincian Anggota",
     "cash_flow_details": "Rincian Aliran Kas",
     "withdrawal_details": "Rincian Penarikan",
+    "withdrawal_info": "Informasi Penarikan",
     "deposit_details": "Rincian Deposit",
     "private_remark": "Catatan Internal",
     "cash_flow_project": "Proyek Aliran Kas",
@@ -1545,7 +1548,9 @@ export default {
     "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
     "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
     "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
-    "please_select_KOL_account": "Silakan pilih akun KOL"
+    "please_select_KOL_account": "Silakan pilih akun KOL",
+    "download_failed": "Unduh Gagal",
+    "please_select_preview_copy": "Silakan pilih salinan pratinjau"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1748,7 +1753,9 @@ export default {
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Mohon berikan kata kunci teks",
     "preview_image": "Pratinjau Gambar",
-    "agent_identity": "Identitas Agen"
+    "agent_identity": "Identitas Agen",
+    "generate_image_text": "Hasilkan gambar & teks",
+    "regenerate_image": "Regenerasi gambar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

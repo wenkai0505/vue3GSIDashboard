@@ -94,7 +94,36 @@ export const createKolAiImg = async (params: Request.AiKolCreateImg) => {
   return post<Response.AiKolPost>(`ai/kol/generate-image`, payload, { name: "createKolAiImg", usePlatform: true })
 }
 
-export const postKolAiImg = async (params: Request.AiKolCreateImg) => {
+export const createKolAiText = async (params: Request.AiKolCreateImg) => {
+  const payload: Request.AiKolCreateImg = {
+    account: params.account,
+    language_code: params.language_code,
+    background_image_b64: params.background_image_b64,
+    pose_image_b64: params.pose_image_b64,
+    outfit_image_b64: params.outfit_image_b64,
+    expression_image_b64: params.expression_image_b64,
+    background_prompt: params.background_prompt,
+    pose_prompt: params.pose_prompt,
+    outfit_prompt: params.outfit_prompt,
+    expression_prompt: params.expression_prompt
+  }
+
+  return post<Response.AiKolPost>(`ai/kol/captions`, payload, { name: "createKolAiText", usePlatform: true })
+}
+
+export const createKolAiTextSingle = async (params: { post_id: string; post_content: string; add_prompt: string }) => {
+  const payload = {
+    post_content: params.post_content,
+    add_prompt: params.add_prompt
+  }
+
+  return post<{ post_id: string; caption: string }>(`ai/kol/captions/${params.post_id}/regenerate`, payload, {
+    name: "createKolAiTextSingle",
+    usePlatform: true
+  })
+}
+
+export const postKolAiImg = async (params: { description: string; account: string; image_path: string }) => {
   const payload: { account: string; image_path: string; description: string } = {
     account: params.account,
     image_path: params.image_path,

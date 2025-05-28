@@ -366,6 +366,7 @@ export default {
     "scheduling": "排程中",
     "bm": "馬來語",
     "numbers_only": "仅可填入数字",
+    "choose_publish_platform": "選擇發佈平台",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -650,7 +651,8 @@ export default {
     "recalculate": "重新計算",
     "add_schedule": "新增排程",
     "purchase_point_credits": "購買AI Point點數",
-    "submit_order": "提交訂單"
+    "submit_order": "提交訂單",
+    "download_images": "下載圖片"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1090,6 +1092,7 @@ export default {
     "member_details": "會員明細",
     "cash_flow_details": "金流明細",
     "withdrawal_details": "出款明細",
+    "withdrawal_info": "出款訊息",
     "deposit_details": "存款明细",
     "private_remark": "內部備註",
     "cash_flow_project": "金流項目",
@@ -1545,7 +1548,9 @@ export default {
     "the_audit_greater_than_0": "稽核倍數金額需大於0",
     "member_marked_tag": "此會員目前有標記阻擋派發標籤",
     "please_generate_image": "請先生成圖片與內容",
-    "please_select_KOL_account": "請選擇KOL帳號"
+    "please_select_KOL_account": "請選擇KOL帳號",
+    "download_failed": "下載失敗",
+    "please_select_preview_copy": "請選擇預覽文案"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1748,7 +1753,9 @@ export default {
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
     "preview_image": "預覽圖片",
-    "agent_identity": "代理身份"
+    "agent_identity": "代理身份",
+    "generate_image_text": "生成圖文",
+    "regenerate_image": "重新生成圖片"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

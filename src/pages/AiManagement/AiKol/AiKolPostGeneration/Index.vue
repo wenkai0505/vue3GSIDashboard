@@ -12,6 +12,36 @@
 
         <q-card-section class="q-pa-none">
           <div class="q-mt-xs q-col-gutter-md items-center">
+            <div class="text-subtitle2">{{ $t("common.choose_publish_platform") }}</div>
+
+            <div class="row items-center platform">
+              <div class="col-2 row items-center">
+                <q-checkbox v-model="platforms[0].selected" :true-value="true" :false-value="false" />
+                <div class="s-img-w q-ml-lg">
+                  <img src="~assets/images/common/ads/ins.png" style="height: 32px" />
+                </div>
+              </div>
+              <div class="col-2 row items-center">
+                <q-checkbox v-model="platforms[1].selected" :true-value="true" :false-value="false" />
+                <div class="s-img-w q-ml-lg">
+                  <img src="~assets/images/common/ads/fb.png" style="height: 32px" />
+                </div>
+              </div>
+              <div class="col-2 row items-center">
+                <q-checkbox v-model="platforms[2].selected" :true-value="true" :false-value="false" />
+                <div class="s-img-w q-ml-lg">
+                  <img src="~assets/images/common/ads/tik.png" style="height: 32px" />
+                </div>
+              </div>
+              <div class="col-2 row items-center">
+                <q-checkbox v-model="platforms[3].selected" :true-value="true" :false-value="false" />
+                <div class="s-img-w q-ml-lg">
+                  <img src="~assets/images/common/ads/twitter.png" style="height: 28px" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="q-mt-xs q-col-gutter-md items-center">
             <div class="text-subtitle2">{{ $t("edit_form.select_kol_account") }}</div>
             <div class="row">
               <q-option-group :options="kolsData" type="checkbox" v-model="selectedAccount" :dense="true" inline />
@@ -44,173 +74,300 @@
             </div>
           </div>
           <div class="q-mt-lg text-subtitle2">{{ $t("edit_form.upload_example_image") }}</div>
-          <div class="q-mt-xs q-col-gutter-md items-center">
-            <div class="text-caption">{{ $t("edit_form.background") }}</div>
-            <div class="row">
-              <div class="col-2">
-                <PreviewImage
-                  :parentImage="kolSendData.background_image_b64"
-                  :defaultImage="aiKol()"
-                  :previewFullHeight="true"
-                  :aspectRatio="''"
-                  @update:modelValue="(val) => (kolSendData.background_image_b64 = val)"
-                  imageToBase64
-                  :maxFileSize="512000"
-                />
-              </div>
-              <div class="col-1 q-mr-md">
-                <div class="column justify-end q-pl-md fit">
-                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('background_image_b64')">{{
-                    $t("common.delete")
-                  }}</q-btn>
-                </div>
-              </div>
-              <div class="col-6">
-                <q-input
-                  v-model="kolSendData.background_prompt"
-                  outlined
-                  type="textarea"
-                  :placeholder="$t('edit_form.please_keywords_food')"
-                  class="textarea-fixed"
-                />
-              </div>
-            </div>
+          <div class="q-mt-md text-subtitle2 text-success">
+            <q-btn color="main-color" class="createImg" @click="onCreateImg" :loading="photoLoading">{{
+              $t("edit_form.generate_image_content")
+            }}</q-btn>
+            <q-btn color="main-color" class="createImg q-ml-md" :loading="textLoading" @click="onCreateText">{{
+              $t("edit_form.generate_copy")
+            }}</q-btn>
           </div>
-          <div class="q-mt-xs q-col-gutter-md items-center">
-            <div class="text-caption">{{ $t("edit_form.pose_action") }}</div>
-            <div class="row">
-              <div class="col-2">
-                <PreviewImage
-                  :parentImage="kolSendData.pose_image_b64"
-                  :defaultImage="aiKol()"
-                  :previewFullHeight="true"
-                  :aspectRatio="''"
-                  @update:modelValue="(val) => (kolSendData.pose_image_b64 = val)"
-                  imageToBase64
-                  :maxFileSize="512000"
-                />
-              </div>
-              <div class="col-1 q-mr-md">
-                <div class="column justify-end q-pl-md fit">
-                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('pose_image_b64')">{{
-                    $t("common.delete")
-                  }}</q-btn>
+
+          <div class="row">
+            <div class="col-9">
+              <div class="q-mt-xs q-col-gutter-md items-center">
+                <div class="text-caption">{{ $t("edit_form.background") }}</div>
+                <div class="row photo-w">
+                  <div class="col-2">
+                    <PreviewImage
+                      :parentImage="kolSendData.background_image_b64"
+                      :defaultImage="aiKol()"
+                      :previewFullHeight="true"
+                      :aspectRatio="''"
+                      @update:modelValue="(val) => (kolSendData.background_image_b64 = val)"
+                      imageToBase64
+                      :maxFileSize="512000"
+                    />
+                  </div>
+                  <div class="col-1">
+                    <div class="column justify-end fit q-pl-sm q-pr-md">
+                      <q-btn
+                        size="sm"
+                        class="q-mt-xs"
+                        color="red-5"
+                        icon="delete"
+                        @click="deleteImage('background_image_b64')"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-8 q-ml-md">
+                    <q-input
+                      v-model="kolSendData.background_prompt"
+                      outlined
+                      type="textarea"
+                      :placeholder="$t('edit_form.please_keywords_food')"
+                      class="textarea-fixed"
+                    />
+                  </div>
                 </div>
               </div>
-              <div class="col-6">
-                <q-input
-                  v-model="kolSendData.pose_prompt"
-                  outlined
-                  type="textarea"
-                  :placeholder="$t('edit_form.please_keywords_food')"
-                  class="textarea-fixed"
-                />
-              </div>
-            </div>
-          </div>
-          <div class="q-mt-xs q-col-gutter-md items-center">
-            <div class="text-caption">{{ $t("edit_form.outfit") }}</div>
-            <div class="row">
-              <div class="col-2">
-                <PreviewImage
-                  :parentImage="kolSendData.outfit_image_b64"
-                  :defaultImage="aiKol()"
-                  :previewFullHeight="true"
-                  :aspectRatio="''"
-                  @update:modelValue="(val) => (kolSendData.outfit_image_b64 = val)"
-                  imageToBase64
-                  :maxFileSize="512000"
-                />
-              </div>
-              <div class="col-1 q-mr-md">
-                <div class="column justify-end q-pl-md fit">
-                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('outfit_image_b64')">{{
-                    $t("common.delete")
-                  }}</q-btn>
+              <div class="q-mt-xs q-col-gutter-md items-center">
+                <div class="text-caption">{{ $t("edit_form.pose_action") }}</div>
+                <div class="row photo-w">
+                  <div class="col-2">
+                    <PreviewImage
+                      :parentImage="kolSendData.pose_image_b64"
+                      :defaultImage="aiKol()"
+                      :previewFullHeight="true"
+                      :aspectRatio="''"
+                      @update:modelValue="(val) => (kolSendData.pose_image_b64 = val)"
+                      imageToBase64
+                      :maxFileSize="512000"
+                    />
+                  </div>
+                  <div class="col-1">
+                    <div class="column justify-end fit q-pl-sm q-pr-md">
+                      <q-btn
+                        size="sm"
+                        class="q-mt-xs"
+                        color="red-5"
+                        icon="delete"
+                        @click="deleteImage('pose_image_b64')"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-8 q-ml-md">
+                    <q-input
+                      v-model="kolSendData.pose_prompt"
+                      outlined
+                      type="textarea"
+                      :placeholder="$t('edit_form.please_keywords_food')"
+                      class="textarea-fixed"
+                    />
+                  </div>
                 </div>
               </div>
-              <div class="col-6">
-                <q-input
-                  v-model="kolSendData.outfit_prompt"
-                  outlined
-                  type="textarea"
-                  :placeholder="$t('edit_form.please_keywords_food')"
-                  class="textarea-fixed"
-                />
-              </div>
-            </div>
-          </div>
-          <div class="q-mt-xs q-col-gutter-md items-center">
-            <div class="text-caption">{{ $t("edit_form.facial_expression") }}</div>
-            <div class="row">
-              <div class="col-2">
-                <PreviewImage
-                  :parentImage="kolSendData.expression_image_b64"
-                  :defaultImage="aiKol()"
-                  :previewFullHeight="true"
-                  :aspectRatio="''"
-                  @update:modelValue="(val) => (kolSendData.expression_image_b64 = val)"
-                  imageToBase64
-                  :maxFileSize="512000"
-                />
-              </div>
-              <div class="col-1 q-mr-md">
-                <div class="column justify-end q-pl-md fit">
-                  <q-btn class="q-mt-xs" color="red-5" @click="deleteImage('expression_image_b64')">{{
-                    $t("common.delete")
-                  }}</q-btn>
+              <div class="q-mt-xs q-col-gutter-md items-center">
+                <div class="text-caption">{{ $t("edit_form.outfit") }}</div>
+                <div class="row photo-w">
+                  <div class="col-2">
+                    <PreviewImage
+                      :parentImage="kolSendData.outfit_image_b64"
+                      :defaultImage="aiKol()"
+                      :previewFullHeight="true"
+                      :aspectRatio="''"
+                      @update:modelValue="(val) => (kolSendData.outfit_image_b64 = val)"
+                      imageToBase64
+                      :maxFileSize="512000"
+                    />
+                  </div>
+                  <div class="col-1">
+                    <div class="column justify-end fit q-pl-sm q-pr-md">
+                      <q-btn
+                        size="sm"
+                        class="q-mt-xs"
+                        color="red-5"
+                        icon="delete"
+                        @click="deleteImage('outfit_image_b64')"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-8 q-ml-md">
+                    <q-input
+                      v-model="kolSendData.outfit_prompt"
+                      outlined
+                      type="textarea"
+                      :placeholder="$t('edit_form.please_keywords_food')"
+                      class="textarea-fixed"
+                    />
+                  </div>
                 </div>
               </div>
-              <div class="col-6 q-mr-md">
-                <q-input
-                  v-model="kolSendData.expression_prompt"
-                  outlined
-                  type="textarea"
-                  :placeholder="$t('edit_form.please_keywords_food')"
-                  class="textarea-fixed"
-                />
+              <div class="q-mt-xs q-col-gutter-md items-center">
+                <div class="text-caption">{{ $t("edit_form.facial_expression") }}</div>
+                <div class="row photo-w">
+                  <div class="col-2">
+                    <PreviewImage
+                      :parentImage="kolSendData.expression_image_b64"
+                      :defaultImage="aiKol()"
+                      :previewFullHeight="true"
+                      :aspectRatio="''"
+                      @update:modelValue="(val) => (kolSendData.expression_image_b64 = val)"
+                      imageToBase64
+                      :maxFileSize="512000"
+                    />
+                  </div>
+                  <div class="col-1">
+                    <div class="column justify-end fit q-pl-sm q-pr-md">
+                      <q-btn
+                        size="sm"
+                        class="q-mt-xs"
+                        color="red-5"
+                        icon="delete"
+                        @click="deleteImage('expression_image_b64')"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-8 q-ml-md">
+                    <q-input
+                      v-model="kolSendData.expression_prompt"
+                      outlined
+                      type="textarea"
+                      :placeholder="$t('edit_form.please_keywords_food')"
+                      class="textarea-fixed"
+                    />
+                  </div>
+                </div>
               </div>
-              <div class="col-2" style="display: flex">
-                <q-btn color="success" @click="onCreateImg()" :loading="spinShow" style="align-self: end">{{
+              <!--<div class="q-mt-md" style="display: flex; justify-content: end; width: 96%">
+                <q-btn color="success" outline @click="onCreateImg()" :loading="photoLoading" style="align-self: end">{{
                   $t("edit_form.generate_image_content")
                 }}</q-btn>
+              </div>-->
+            </div>
+            <div class="col-3 preview-container">
+              <div class="preview-title">{{ $t("edit_form.preview_image") }}</div>
+              <div :class="['preview-box', { 'has-image': kolSendData.full_image_path }]">
+                <template v-if="kolSendData.full_image_path">
+                  <img :src="kolSendData.full_image_path" class="preview-image" />
+                </template>
+                <template v-else>
+                  <div class="text-grey">{{ $t("edit_form.preview_image") }}</div>
+                </template>
               </div>
+              <q-btn
+                color="success"
+                outline
+                @click="onCreateImg()"
+                :loading="photoLoading"
+                style="align-self: center"
+                class="q-mt-md"
+                >{{ $t("edit_form.regenerate_image") }}</q-btn
+              >
             </div>
           </div>
-          <div class="q-mt-lg text-subtitle2">{{ $t("edit_form.preview_post_caption") }}</div>
-          <div class="q-mt-xs q-pb-xl q-col-gutter-md items-center">
-            <div class="row">
-              <div class="col-2 q-mr-md" v-if="kolSendData.full_image_path !== ''">
-                <div class="post-image">
-                  <img :src="kolSendData.full_image_path" />
-                </div>
-                <!--<PreviewImage
-                  :parentImage="kolSendData.image_b64"
-                  :defaultImage="aiKol()"
-                  :previewFullHeight="true"
-                  :aspectRatio="''"
-                  @update:modelValue="(val) => (kolSendData.image_b64 = val)"
-                  imageToBase64
-                  :maxFileSize="512000"
-                />-->
-              </div>
-              <div class="col-6 q-mr-md">
-                <q-input
-                  v-model="kolSendData.description"
-                  outlined
-                  type="textarea"
-                  :placeholder="$t('edit_form.this_area_will_display')"
-                  class="textarea-fixed"
-                />
-              </div>
-              <div class="col-2" style="display: flex">
-                <q-btn color="success" @click="onPost()" :loading="spinShow" style="align-self: end">{{
-                  $t("edit_form.confirm_publishing")
-                }}</q-btn>
-              </div>
-            </div>
-          </div>
+          <!--row-->
+
+          <div class="q-mt-lg text-subtitle2 text-success">{{ $t("edit_form.copy_command") }}</div>
         </q-card-section>
+
+        <div class="q-mt-xs q-pb-md items-center">
+          <div class="row">
+            <div class="col-5 q-mr-lg">
+              <div class="text-caption q-mb-md">{{ $t("edit_form.generatecmd") }}</div>
+              <q-input
+                v-model="kolSendData.captions[0].add_prompt"
+                outlined
+                type="textarea"
+                :placeholder="$t('edit_form.please_provide_copywriting_keywords')"
+                class="description"
+              />
+            </div>
+            <div class="col-5 q-mr-md">
+              <div class="text-caption q-mb-md platform">
+                <q-checkbox
+                  :model-value="selected === 0"
+                  :disable="textLoading"
+                  @update:model-value="(val) => handleSelect(0, val)"
+                  color="primary"
+                />
+                <span class="q-ml-lg">{{ $t("edit_form.preview_copy") }}</span>
+              </div>
+              <q-input v-model="kolSendData.captions[0].caption" outlined type="textarea" class="description" />
+            </div>
+            <div style="display: flex" class="q-mt-md">
+              <q-btn
+                color="success"
+                outline
+                @click="onCreateTextSingle(0)"
+                :loading="textLoading"
+                style="align-self: end"
+                >{{ $t("edit_form.generate_copy") }}</q-btn
+              >
+            </div>
+          </div>
+          <div class="row q-mt-md">
+            <div class="col-5 q-mr-lg">
+              <div class="text-caption q-mb-md">{{ $t("edit_form.generatecmd") }}</div>
+              <q-input
+                v-model="kolSendData.captions[1].add_prompt"
+                outlined
+                type="textarea"
+                :placeholder="$t('edit_form.please_provide_copywriting_keywords')"
+                class="description"
+              />
+            </div>
+            <div class="col-5 q-mr-md">
+              <div class="text-caption q-mb-md platform">
+                <q-checkbox
+                  :model-value="selected === 1"
+                  :disable="textLoading"
+                  @update:model-value="(val) => handleSelect(1, val)"
+                  color="primary"
+                />
+                <span class="q-ml-lg">{{ $t("edit_form.preview_copy") }}</span>
+              </div>
+              <q-input v-model="kolSendData.captions[1].caption" outlined type="textarea" class="description" />
+            </div>
+            <div style="display: flex" class="q-mt-md">
+              <q-btn
+                color="success"
+                outline
+                @click="onCreateTextSingle(1)"
+                :loading="textLoading"
+                style="align-self: end"
+                >{{ $t("edit_form.generate_copy") }}</q-btn
+              >
+            </div>
+          </div>
+          <div class="row q-mt-md">
+            <div class="col-5 q-mr-lg">
+              <div class="text-caption q-mb-md">{{ $t("edit_form.generatecmd") }}</div>
+              <q-input
+                v-model="kolSendData.captions[2].add_prompt"
+                outlined
+                type="textarea"
+                :placeholder="$t('edit_form.please_provide_copywriting_keywords')"
+                class="description"
+              />
+            </div>
+            <div class="col-5 q-mr-md">
+              <div class="text-caption q-mb-md platform">
+                <q-checkbox
+                  :model-value="selected === 2"
+                  :disable="textLoading"
+                  @update:model-value="(val) => handleSelect(2, val)"
+                  color="primary"
+                />
+                <span class="q-ml-lg">{{ $t("edit_form.preview_copy") }}</span>
+              </div>
+              <q-input v-model="kolSendData.captions[2].caption" outlined type="textarea" class="description" />
+            </div>
+            <div style="display: flex" class="q-mt-md">
+              <q-btn
+                color="success"
+                outline
+                @click="onCreateTextSingle(2)"
+                :loading="textLoading"
+                style="align-self: end"
+                >{{ $t("edit_form.generate_copy") }}</q-btn
+              >
+            </div>
+          </div>
+        </div>
+        <q-card-actions class="q-pb-lg" align="center">
+          <q-btn color="main-color" class="btnSubmit" @click="onPost">{{ $t("edit_form.confirm_publishing") }}</q-btn>
+        </q-card-actions>
       </q-form>
     </q-card>
   </div>
@@ -222,7 +379,7 @@
   import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { getKolAccount, createKolAiImg, postKolAiImg } from "@/api/ai"
+  import { getKolAccount, createKolAiImg, createKolAiText, createKolAiTextSingle, postKolAiImg } from "@/api/ai"
   import type * as Response from "@/api/response.type"
   import { LANGUAGE_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -238,23 +395,25 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const isLoading = ref(false)
-  const spinShow = ref(false)
+  const photoLoading = ref(false)
+  const textLoading = ref(false)
+
   const siteStore = useSiteStore()
   const { aiKol } = useImage()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   /*
-  const languageList = computed(() => {
-    const languageList = siteStore.langList
-    return languageList.map((e) => {
-      const label = LANGUAGE_TYPE.Abbreviation[e.label as LANGUAGE_TYPE.Enums]
-      const value = e.value
-      return {
-        label,
-        value
-      }
-    })
-  })*/
+     const languageList = computed(() => {
+       const languageList = siteStore.langList
+       return languageList.map((e) => {
+         const label = LANGUAGE_TYPE.Abbreviation[e.label as LANGUAGE_TYPE.Enums]
+         const value = e.value
+         return {
+           label,
+           value
+         }
+       })
+     })*/
   export type DropdownType = {
     label: string
     value: string | number
@@ -264,10 +423,33 @@
     { label: t("edit_form.stories"), value: 0 },
     { label: t("edit_form.posts"), value: 1 }
   ])
+
   const lanList = ref<DropdownType[]>([
     { label: "English", value: "English" },
     { label: "繁體中文", value: "繁體中文" },
     { label: "简体中文", value: "简体中文" }
+  ])
+  const platforms = ref([
+    {
+      name: "TikTok",
+      label: "TikTok",
+      selected: true
+    },
+    {
+      name: "Instagram",
+      label: "Instagram",
+      selected: true
+    },
+    {
+      name: "Facebook",
+      label: "Facebook",
+      selected: false
+    },
+    {
+      name: "YouTube",
+      label: "YouTube",
+      selected: false
+    }
   ])
   const kolSendData = reactive<Response.AiKolPost>({
     account: "",
@@ -283,9 +465,25 @@
     expression_prompt: "",
     image_path: "",
     full_image_path: "",
-    description: ""
+    description: "",
+    captions: [
+      {
+        add_prompt: "",
+        caption: "",
+        post_id: ""
+      },
+      {
+        add_prompt: "",
+        caption: "",
+        post_id: ""
+      },
+      {
+        add_prompt: "",
+        caption: "",
+        post_id: ""
+      }
+    ]
   })
-
   onMounted(async () => {
     await Promise.all([getKolAccount()])
       .then(([kolAccountRes]) => {
@@ -307,7 +505,7 @@
       })
   })
 
-  type Field = "background_image_b64" | "pose_image_b64" | "pose_prompt" | "outfit_image_b64"
+  type Field = "background_image_b64" | "pose_image_b64" | "expression_image_b64" | "outfit_image_b64"
 
   const deleteImage = (field: Field) => {
     kolSendData[field] = ""
@@ -343,14 +541,15 @@
       })
       return
     }
-    spinShow.value = true
+
+    photoLoading.value = true
     try {
       const res = await createKolAiImg(kolSendData)
 
       if (res.code === 0) {
         kolSendData.full_image_path = res.data.full_image_path
         kolSendData.image_path = res.data.image_path
-        kolSendData.description = res.data.description
+        // kolSendData.description = res.data.description
       } else {
         $q.notify({
           type: "negative",
@@ -368,11 +567,111 @@
       })
       console.error("API Error:", error)
     } finally {
-      spinShow.value = false
+      photoLoading.value = false
     }
   }
+  const onCreateText = async () => {
+    if (kolSendData.account === "") {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_select_KOL_account"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
+    textLoading.value = true
+    try {
+      const res = await createKolAiText(kolSendData)
+
+      if (res.code === 0) {
+        res.data.captions.forEach((item, index) => {
+          if (kolSendData.captions[index]) {
+            kolSendData.captions[index].caption = item.caption
+            kolSendData.captions[index].post_id = item.post_id
+          }
+        })
+        console.log(kolSendData.captions)
+        // kolSendData.description = res.data.description
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.notify({
+        type: "negative",
+        message: "timeout",
+        position: "top",
+        timeout: 2000
+      })
+      console.error("API Error:", error)
+    } finally {
+      textLoading.value = false
+    }
+  }
+  const selected = ref(0)
+
+  function handleSelect(key: any, val: boolean) {
+    selected.value = val ? key : null
+  }
+
+  const onCreateTextSingle = async (num: number) => {
+    //如果沒有先產3篇文
+    if (kolSendData.captions[num].post_id === "") {
+      onCreateText()
+      return
+    }
+
+    textLoading.value = true
+    const sendDate = {
+      post_id: kolSendData.captions[num].post_id,
+      post_content: kolSendData.captions[num].caption,
+      add_prompt: kolSendData.captions[num].add_prompt
+    }
+    try {
+      const res = await createKolAiTextSingle(sendDate)
+
+      if (res.code === 0) {
+        kolSendData.captions[num].caption = res.data.caption
+        kolSendData.captions[num].post_id = res.data.post_id
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.notify({
+        type: "negative",
+        message: "timeout",
+        position: "top",
+        timeout: 2000
+      })
+      console.error("API Error:", error)
+    } finally {
+      textLoading.value = false
+    }
+  }
+
   const onPost = async () => {
-    if (kolSendData.image_path === "" || kolSendData.description === "") {
+    if (selected.value === null) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_select_preview_copy"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
+    if (kolSendData.image_path === "" || kolSendData.captions[selected.value].caption === "") {
       $q.notify({
         type: "negative",
         message: t("error_msg.please_generate_image"),
@@ -381,10 +680,19 @@
       })
       return
     }
-    spinShow.value = true
-    const res = await postKolAiImg(kolSendData)
+
+    photoLoading.value = true
+    textLoading.value = true
+
+    const sendDate = {
+      description: kolSendData.captions[selected.value].caption,
+      account: kolSendData.account,
+      image_path: kolSendData.image_path
+    }
+    const res = await postKolAiImg(sendDate)
     if (res.code === 0) {
-      spinShow.value = false
+      photoLoading.value = false
+      textLoading.value = false
       $q.notify({
         color: "green",
         message: t("message.published_successfully"),
@@ -401,7 +709,8 @@
         position: "top",
         timeout: 1000
       })
-      spinShow.value = false
+      photoLoading.value = false
+      textLoading.value = false
     }
   }
 </script>
@@ -421,5 +730,26 @@
       width: 100%;
       background-color: rgba(63, 60, 68, 0.1);
     }
+  }
+  .description {
+    max-height: 100px;
+  }
+  .s-img-w {
+    width: 6.5625rem;
+  }
+  .platform {
+    ::v-deep(.q-checkbox__inner) {
+      width: 0px;
+      min-width: unset;
+    }
+
+    ::v-deep(.q-checkbox__bg) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+  ::v-deep(.q-checkbox) {
+    height: 0px;
+    padding: 0px !important;
   }
 </style>
