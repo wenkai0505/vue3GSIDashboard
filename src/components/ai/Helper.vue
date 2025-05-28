@@ -38,7 +38,7 @@
 
   onMounted(() => {
     iframeOrigin.value = "https://assistancebot.gpsriowdl.com"
-    iframeUrl.value = "https://assistancebot.gpsriowdl.com/assistant.html"
+    iframeUrl.value = "https://assistancebot.gpsriowdl.com/assets/assistant_backend.html"
   })
 </script>
 

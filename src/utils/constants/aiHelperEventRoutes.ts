@@ -1,17 +1,10 @@
-// TODO: 後台頁面
 export enum Enums {
-  /** 首頁 */
-  HOME = "home",
+  /** 會員管理 */
+  MEMBER_MANAGEMENT = "MemberManagement",
 
-  /** 存款頁 */
-  DEPOSIT = "deposit",
+  /** 禮金明細 */
+  GIFT_DDETAILS_LIST = "GiftDdetailsList",
 
-  /** 優惠 */
-  PROMOTION = "promotion",
-
-  /** 產品大廳 */
-  PRODUCT_LOBBY = "product_lobby",
-
-  /** 遊戲大廳 */
-  GAME_LOBBY = "game_lobby"
+  /** 產品管理 */
+  PRODUCT_MANAGE = "ProductManage"
 }

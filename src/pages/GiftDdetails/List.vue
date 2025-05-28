@@ -283,8 +283,8 @@
   import { getMemberQuotaMemberSearch, getMemberQuotaBalance, getMemberTagList } from "@/api/member"
   import type { GetGiftDetailList } from "@/api/request.type"
   import type { GiftQuota } from "@/api/response.type"
-  import { CURRENCY_TYPE, BONUS_WALLET_TYPE, ERROR_CODE } from "@/utils/constants"
-
+  import { CURRENCY_TYPE, BONUS_WALLET_TYPE, ERROR_CODE, AI_HELPER_EVENT_ROUTES } from "@/utils/constants"
+  import { useAIHelperEvent } from "@/hook/useAIHelperEvent"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -310,6 +310,7 @@
     useReceiveDateType: true
   })
 
+  const { handleAIHelperRouteEvent } = useAIHelperEvent()
   const { permission } = usePermission()
   const { t } = useI18n()
   const $q = useQuasar()
@@ -335,6 +336,7 @@
   const store = useQueryStore()
 
   onMounted(async () => {
+    handleAIHelperRouteEvent(AI_HELPER_EVENT_ROUTES.Enums.GIFT_DDETAILS_LIST)
     store.getCurrencyList()
     await store.getMemberLevel()
 
@@ -528,6 +530,17 @@
     csvResultData.value = []
 
     openAddDialog()
+
+    // TODO: 接收事件傳遞參數
+    // 預設空值為空字串
+    // const testObj = {
+    //   account: "會員帳號",
+    //   name: "qqq",
+    //   amount: "1000",
+    //   rate: "2"
+    // }
+
+    // dialogData.add = testObj
   }
 
   async function handleAdd() {
@@ -645,6 +658,7 @@
     }
   }
   const handleParsedData = async (result: Papa.ParseResult<unknown>) => {
+    console.log("handleParsedData", result)
     const sendData = {
       list: result.data.map((item: {}) => Object.values(item)[0])
     }

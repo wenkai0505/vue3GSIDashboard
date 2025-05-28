@@ -30,27 +30,14 @@ export function useAIHelperEvent() {
   } = storeToRefs(aiHelperStore)
 
   const aiHelperEventRoutes: Record<AI_HELPER_EVENT_ROUTES.Enums, AIHelperEventRoute[]> = {
-    [AI_HELPER_EVENT_ROUTES.Enums.HOME]: [
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.AGENCY_FUNCTION_PROMOTION })
+    [AI_HELPER_EVENT_ROUTES.Enums.MEMBER_MANAGEMENT]: [
+      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.MEMBER_MANAGE })
     ],
-    [AI_HELPER_EVENT_ROUTES.Enums.DEPOSIT]: [
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.FIRST_DISCOUNT }),
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.DAILY_BONUS }),
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.DEPOSIT_LOTTO_NUMBER })
+    [AI_HELPER_EVENT_ROUTES.Enums.GIFT_DDETAILS_LIST]: [
+      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.GIFT_DETAIL })
     ],
-    [AI_HELPER_EVENT_ROUTES.Enums.PROMOTION]: [
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.FIRST_DISCOUNT }),
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.DAILY_BONUS }),
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.DEPOSIT_LOTTO_NUMBER }),
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.VIP })
-    ],
-    [AI_HELPER_EVENT_ROUTES.Enums.PRODUCT_LOBBY]: [
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.BET_BONUS }),
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.DEPOSIT_LOTTO_NUMBER })
-    ],
-    [AI_HELPER_EVENT_ROUTES.Enums.GAME_LOBBY]: [
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.BET_BONUS }),
-      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.DEPOSIT_LOTTO_NUMBER })
+    [AI_HELPER_EVENT_ROUTES.Enums.PRODUCT_MANAGE]: [
+      () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.PRODUCT_MANAGE })
     ]
   }
 
@@ -113,6 +100,7 @@ export function useAIHelperEvent() {
     if (data?.status === "connected" && data?.type === AI_HELPER_EVENT.Enums.ASSISTANT_READY) {
       isAIHelperReady.value = true
     }
+    // TODO: 禮金明細回答
   }
 
   // API開關 + 登入才顯示
@@ -128,16 +116,15 @@ export function useAIHelperEvent() {
     closeAIHelper()
   })
 
-  // greeting
-  // watchEffect(() => {
-  //   if (isAIHelperShow.value && aiHelperNoGreetingsYet.value && isAIHelperReady.value) {
-  //     const data: Response.AIHelperEvent = {
-  //       event: AI_HELPER_EVENT.Enums.GREETING
-  //     }
+  watchEffect(() => {
+    if (isAIHelperShow.value && aiHelperNoGreetingsYet.value && isAIHelperReady.value) {
+      const data: Response.AIHelperEvent = {
+        event: AI_HELPER_EVENT.Enums.GREETING
+      }
 
-  //     postAIHelperIframeEvent(data)
-  //   }
-  // })
+      postAIHelperIframeEvent(data)
+    }
+  })
 
   onMounted(() => {
     window.addEventListener("message", handleAIHelperIframeMessage)

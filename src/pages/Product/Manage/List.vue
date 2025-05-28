@@ -123,7 +123,8 @@
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { usePermission } from "@/hook/usePermission"
-  import { GAME_TYPE } from "@/utils/constants"
+  import { useAIHelperEvent } from "@/hook/useAIHelperEvent"
+  import { GAME_TYPE, AI_HELPER_EVENT_ROUTES } from "@/utils/constants"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -139,6 +140,7 @@
   const { envData, isAgentMode } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   const $q = useQuasar()
+  const { handleAIHelperRouteEvent } = useAIHelperEvent()
 
   const queryConfigs = reactive<IQueryConfig>({
     allowSameSubmit: true,
@@ -352,6 +354,7 @@
   }
 
   onMounted(async () => {
+    handleAIHelperRouteEvent(AI_HELPER_EVENT_ROUTES.Enums.PRODUCT_MANAGE)
     getGameTypeList()
   })
 </script>

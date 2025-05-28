@@ -1,4 +1,3 @@
-// TODO: 後台事件
 export enum Enums {
   /** 銷售助手連接完畢 */
   ASSISTANT_READY = "assistant_ready",
@@ -6,21 +5,18 @@ export enum Enums {
   /** 網站公告 */
   GREETING = "greeting",
 
-  /** 首存優惠 */
-  FIRST_DISCOUNT = "first_discount",
+  /** 會員管理 */
+  MEMBER_MANAGE = "member_manage",
 
-  /** 每日存款送 */
-  DAILY_BONUS = "daily_bonus",
+  /** 出入款審核(不限頁面) */
+  DW_REVIEW = "dw_review",
 
-  /** 投注優惠 */
-  BET_BONUS = "bet_bonus",
+  /** 禮金明細(不限頁面) */
+  GIFT_DETAIL = "gift_detail",
 
-  /** VIP晉級 */
-  VIP = "vip",
+  /** 禮金明細回答 */
+  COMPLETE_GIFT_DETAIL = "complete_gift_detail",
 
-  /** 代理功能推廣 */
-  AGENCY_FUNCTION_PROMOTION = "agency_function_promotion",
-
-  /** 存款單樂透單號 */
-  DEPOSIT_LOTTO_NUMBER = "deposit_lotto_number"
+  /** 產品管理 */
+  PRODUCT_MANAGE = "product_manage"
 }
