@@ -366,6 +366,7 @@ export default {
     "scheduling": "スケジューリング中",
     "bm": "Malay",
     "numbers_only": "数字のみ入力可能",
+    "choose_publish_platform": "公開プラットフォームを選択",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
     "sales_assistant": "セールスアシスタント",
-    "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
-    "choose_publish_platform": "公開プラットフォームを選択"
+    "ai_kol_post_schedule": "AI KOL 投稿スケジュール"
   },
   "btn": {
     "query": "フィルター",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています",
     "please_generate_image": "先に画像と内容を生成してください",
     "please_select_KOL_account": "KOLアカウントを選択してください",
-    "download_failed": "ダウンロード失敗"
+    "download_failed": "ダウンロード失敗",
+    "please_select_preview_copy": "プレビュー文案を選択してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

@@ -366,6 +366,7 @@ export default {
     "scheduling": "Scheduling",
     "bm": "Malay",
     "numbers_only": "Numbers only",
+    "choose_publish_platform": "Choose publish platform",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
     "sales_assistant": "Sales Assistant",
-    "ai_kol_post_schedule": "AI KOL Post Schedule",
-    "choose_publish_platform": "Choose publish platform"
+    "ai_kol_post_schedule": "AI KOL Post Schedule"
   },
   "btn": {
     "query": "params",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "This member is currently marked to block distribution tags",
     "please_generate_image": "Please generate the image and content first",
     "please_select_KOL_account": "Please select a KOL account",
-    "download_failed": "Download Failed"
+    "download_failed": "Download Failed",
+    "please_select_preview_copy": "Please select preview copy"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

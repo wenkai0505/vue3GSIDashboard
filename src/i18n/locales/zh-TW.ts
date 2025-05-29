@@ -366,6 +366,7 @@ export default {
     "scheduling": "排程中",
     "bm": "馬來語",
     "numbers_only": "仅可填入数字",
+    "choose_publish_platform": "選擇發佈平台",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "代理設定",
     "agent_report": "代理報表",
     "sales_assistant": "銷售助手",
-    "ai_kol_post_schedule": "AI KOL貼文排程",
-    "choose_publish_platform": "選擇發佈平台"
+    "ai_kol_post_schedule": "AI KOL貼文排程"
   },
   "btn": {
     "query": "篩選",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "此會員目前有標記阻擋派發標籤",
     "please_generate_image": "請先生成圖片與內容",
     "please_select_KOL_account": "請選擇KOL帳號",
-    "download_failed": "下載失敗"
+    "download_failed": "下載失敗",
+    "please_select_preview_copy": "請選擇預覽文案"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

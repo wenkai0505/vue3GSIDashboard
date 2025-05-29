@@ -366,6 +366,7 @@ export default {
     "scheduling": "Menjadualkan",
     "bm": "Bahasa Melayu",
     "numbers_only": "Hanya boleh masukkan nombor",
+    "choose_publish_platform": "Pilih platform penerbitan",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
     "sales_assistant": "Pembantu Jualan",
-    "ai_kol_post_schedule": "Jadual Siaran AI KOL",
-    "choose_publish_platform": "Pilih platform penerbitan"
+    "ai_kol_post_schedule": "Jadual Siaran AI KOL"
   },
   "btn": {
     "query": "Parameter",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "Ahli ini kini ditandakan dengan tag sekatan pengagihan",
     "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu",
     "please_select_KOL_account": "Sila pilih akaun KOL",
-    "download_failed": "Gagal Memuat Turun"
+    "download_failed": "Gagal Memuat Turun",
+    "please_select_preview_copy": "Sila pilih salinan pratonton"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",

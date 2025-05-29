@@ -366,6 +366,7 @@ export default {
     "scheduling": "Đang lên lịch",
     "bm": "Malay",
     "numbers_only": "Chỉ được nhập số",
+    "choose_publish_platform": "Chọn nền tảng đăng",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
     "sales_assistant": "Trợ lý bán hàng",
-    "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
-    "choose_publish_platform": "Chọn nền tảng đăng"
+    "ai_kol_post_schedule": "Lịch đăng bài AI KOL"
   },
   "btn": {
     "query": "thông số",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối.",
     "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước",
     "please_select_KOL_account": "Vui lòng chọn tài khoản KOL",
-    "download_failed": "Tải xuống thất bại"
+    "download_failed": "Tải xuống thất bại",
+    "please_select_preview_copy": "Vui lòng chọn nội dung xem trước"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

@@ -366,6 +366,7 @@ export default {
     "scheduling": "Menjadwalkan",
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
+    "choose_publish_platform": "Pilih platform publikasi",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
     "sales_assistant": "Asisten Penjualan",
-    "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
-    "choose_publish_platform": "Pilih platform publikasi"
+    "ai_kol_post_schedule": "Jadwal Postingan AI KOL"
   },
   "btn": {
     "query": "parameter",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
     "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
     "please_select_KOL_account": "Silakan pilih akun KOL",
-    "download_failed": "Unduh Gagal"
+    "download_failed": "Unduh Gagal",
+    "please_select_preview_copy": "Silakan pilih salinan pratinjau"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",

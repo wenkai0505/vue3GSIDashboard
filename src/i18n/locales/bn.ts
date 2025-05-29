@@ -366,6 +366,7 @@ export default {
     "scheduling": "তালিকাভুক্ত করা হচ্ছে",
     "bm": "Malay",
     "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
+    "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -560,8 +561,7 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
-    "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন"
+    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1548,7 +1548,8 @@ export default {
     "member_marked_tag": "এই সদস্য বর্তমানে ব্লক ডিস্ট্রিবিউশন ট্যাগ দ্বারা চিহ্নিত",
     "please_generate_image": "অনুগ্রহ করে প্রথমে ছবি এবং বিষয়বস্তু তৈরি করুন",
     "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন",
-    "download_failed": "ডাউনলোড ব্যর্থ"
+    "download_failed": "ডাউনলোড ব্যর্থ",
+    "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",

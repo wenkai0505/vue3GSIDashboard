@@ -366,6 +366,7 @@ export default {
     "scheduling": "Agendando",
     "bm": "Malay",
     "numbers_only": "Apenas números são permitidos",
+    "choose_publish_platform": "Escolher plataforma de publicação",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
     "sales_assistant": "Assistente de vendas",
-    "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
-    "choose_publish_platform": "Escolher plataforma de publicação"
+    "ai_kol_post_schedule": "Agendamento de postagem AI KOL"
   },
   "btn": {
     "query": "parâmetros",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "Este membro está atualmente marcado para bloquear etiquetas de distribuição",
     "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro",
     "please_select_KOL_account": "Por favor, selecione uma conta KOL",
-    "download_failed": "Falha ao baixar"
+    "download_failed": "Falha ao baixar",
+    "please_select_preview_copy": "Por favor selecione o texto de visualização"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",

@@ -366,6 +366,7 @@ export default {
     "scheduling": "กำลังตั้งเวลา",
     "bm": "Malay",
     "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
+    "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
     "sales_assistant": "ผู้ช่วยฝ่ายขาย",
-    "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
-    "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่"
+    "ai_kol_post_schedule": "AI KOL ตารางโพสต์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้",
     "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน",
     "please_select_KOL_account": "กรุณาเลือกบัญชี KOL",
-    "download_failed": "ดาวน์โหลดล้มเหลว"
+    "download_failed": "ดาวน์โหลดล้มเหลว",
+    "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

@@ -366,6 +366,7 @@ export default {
     "scheduling": "",
     "bm": "",
     "numbers_only": "",
+    "choose_publish_platform": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -561,8 +562,7 @@ export default {
     "proxy_settings": "",
     "agent_report": "",
     "sales_assistant": "",
-    "ai_kol_post_schedule": "",
-    "choose_publish_platform": ""
+    "ai_kol_post_schedule": ""
   },
   "btn": {
     "query": "",
@@ -1549,7 +1549,8 @@ export default {
     "member_marked_tag": "",
     "please_generate_image": "",
     "please_select_KOL_account": "",
-    "download_failed": ""
+    "download_failed": "",
+    "please_select_preview_copy": ""
   },
   "page_log_type": {
     "general_agent_management": "",
