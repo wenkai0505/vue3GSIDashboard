@@ -199,6 +199,7 @@
     <AIHelper />
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
+  <AddGiftDdetails />
 </template>
 
 <script lang="ts">
@@ -234,6 +235,7 @@
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
   import AIHelper from "@/components/ai/Helper.vue"
+  import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
 
   export default defineComponent({
     name: "MainLayout",
@@ -243,7 +245,8 @@
       Clock,
       ChangePassword,
       SoundNotify,
-      AIHelper
+      AIHelper,
+      AddGiftDdetails
       // EssentialLink,
       // Messages
     },

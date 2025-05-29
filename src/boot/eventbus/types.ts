@@ -11,6 +11,15 @@ export type Events = {
    */
   nextPrevSteps: (arrow: boolean) => void
 
+  /** 禮金明細新增彈窗 */
+  handleAddGiftDetailShow: (show: boolean) => void
+
+  /** 禮金明細新增完成 */
+  handleAddGiftDetailFinish: () => void
+
   /** AI銷售助手事件 */
   handleAIHelperEvent: (data: Response.AIHelperEvent) => void
+
+  /** AI事件 - 完成禮金明細 */
+  handleAIAddGiftDetail: (data: Response.AICompleteGiftDetail) => void
 }

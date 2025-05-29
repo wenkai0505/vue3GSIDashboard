@@ -15,6 +15,7 @@
       </div>
     </div>
     <div class="iframe-content" :class="{ active: isAIHelperIframeShow }">
+      <q-btn class="absolute top-0 right-0" flat rounded size="lg" @click="isAIHelperIframeShow = false">X</q-btn>
       <iframe
         v-if="iframeUrl"
         :src="iframeUrl"
@@ -127,14 +128,12 @@
     }
 
     &.active {
-      .ai-helper-top {
-        visibility: hidden;
-      }
+      visibility: hidden;
     }
   }
 
   .iframe-content {
-    @apply absolute;
+    @apply fixed;
     width: 30.1875rem;
     height: 37.5rem;
     max-width: 90vw;

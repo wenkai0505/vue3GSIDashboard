@@ -2389,3 +2389,10 @@ export interface AIHelperEvent {
   [key: string]: any
   event: AI_HELPER_EVENT.Enums
 }
+
+export interface AICompleteGiftDetail {
+  account: string
+  name: string
+  amount: string
+  rate: string
+}

@@ -4,7 +4,7 @@ import { useSiteStore } from "src/stores/siteStore"
 import { useAIHelperStore } from "src/stores/aiHelperStore"
 import { injectStrict } from "src/utils/injectTyped"
 import { EventBusKey } from "src/symbols"
-import { AI_HELPER_EVENT, AI_HELPER_EVENT_ROUTES } from "src/utils/constants"
+import { AI_HELPER_EVENT, AI_HELPER_EVENT_ROUTES, AI_HELPER_STATUS } from "src/utils/constants"
 import * as Response from "src/api/response.type"
 
 interface IMessage {
@@ -97,10 +97,14 @@ export function useAIHelperEvent() {
     if (!iframeOrigin.value || event.origin !== iframeOrigin.value) return
 
     const data = event.data
-    if (data?.status === "connected" && data?.type === AI_HELPER_EVENT.Enums.ASSISTANT_READY) {
+    console.log("handleAIHelperIframeMessage", data)
+    if (data?.status === AI_HELPER_STATUS.Enums.CONNECTED && data?.type === AI_HELPER_EVENT.Enums.ASSISTANT_READY) {
       isAIHelperReady.value = true
     }
-    // TODO: 禮金明細回答
+
+    if (data?.status === AI_HELPER_STATUS.Enums.COMPLETE && data?.type === AI_HELPER_EVENT.Enums.COMPLETE_GIFT_DETAIL) {
+      eventbus.emit("handleAIAddGiftDetail", data.data)
+    }
   }
 
   // API開關 + 登入才顯示
