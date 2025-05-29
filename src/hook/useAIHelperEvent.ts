@@ -42,6 +42,13 @@ export function useAIHelperEvent() {
   }
 
   function postAIHelperIframeEvent(data: Response.AIHelperEvent) {
+    if (!isAIHelperReady.value) {
+      setTimeout(() => {
+        postAIHelperIframeEvent(data)
+      }, 1000)
+      return
+    }
+
     if (
       isAIHelperShow.value &&
       aiHelperIframeRef.value &&
@@ -72,12 +79,6 @@ export function useAIHelperEvent() {
   }
 
   function handleAIHelperRouteEvent(routeKey: AI_HELPER_EVENT_ROUTES.Enums) {
-    if (!isAIHelperReady.value) {
-      setTimeout(() => {
-        handleAIHelperRouteEvent(routeKey)
-      }, 1000)
-      return
-    }
     const events = aiHelperEventRoutes[routeKey]
     if (!events?.length) return
 
@@ -97,7 +98,7 @@ export function useAIHelperEvent() {
     if (!iframeOrigin.value || event.origin !== iframeOrigin.value) return
 
     const data = event.data
-    console.log("handleAIHelperIframeMessage", data)
+
     if (data?.status === AI_HELPER_STATUS.Enums.CONNECTED && data?.type === AI_HELPER_EVENT.Enums.ASSISTANT_READY) {
       isAIHelperReady.value = true
     }
