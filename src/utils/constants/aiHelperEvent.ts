@@ -15,7 +15,7 @@ export enum Enums {
   GIFT_DETAIL = "gift_detail",
 
   /** 禮金明細回答 */
-  COMPLETE_GIFT_DETAIL = "complete_gift_detail",
+  GIFT_QUOTA_COMPLETED = "gift_quota_completed",
 
   /** 產品管理 */
   PRODUCT_MANAGE = "product_manage"

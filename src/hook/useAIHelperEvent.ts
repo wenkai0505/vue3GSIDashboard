@@ -102,8 +102,8 @@ export function useAIHelperEvent() {
       isAIHelperReady.value = true
     }
 
-    if (data?.status === AI_HELPER_STATUS.Enums.COMPLETE && data?.type === AI_HELPER_EVENT.Enums.COMPLETE_GIFT_DETAIL) {
-      eventbus.emit("handleAIAddGiftDetail", data.data)
+    if (data?.type === AI_HELPER_EVENT.Enums.GIFT_QUOTA_COMPLETED) {
+      eventbus.emit("handleAIAddGiftDetail", data.payload)
     }
   }
 
