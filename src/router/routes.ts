@@ -32,7 +32,7 @@ export const routes: RouteRecordRaw[] = [
       {
         path: "/AiManagement",
         name: "AiManagement",
-        redirect: "/AiManagement/AiKol/",
+        redirect: "/AiManagement/AiVoiceBot/",
         meta: {
           breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
           icon: "ai",

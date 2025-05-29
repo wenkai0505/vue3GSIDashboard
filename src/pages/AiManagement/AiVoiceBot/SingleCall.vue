@@ -398,7 +398,13 @@
       content: string
     }[][]
   >([])
+
+  const aiManagementStore = useAiManagementStore()
+  const transLangCode = ref("")
+
   const loadVoiceBotInfo = async (row: VoiceBotInfoItem) => {
+    messageList.value = []
+    transLangCode.value = ""
     voiceBotInfo.value = {
       voice_type: row.voice_type,
       language: row.language,
@@ -483,8 +489,6 @@
     }
   }
 
-  const aiManagementStore = useAiManagementStore()
-  const transLangCode = ref("")
 
   const changeLanguage = async (langCode: string) => {
     transLangCode.value = transLangCode.value !== langCode ? langCode : ""
