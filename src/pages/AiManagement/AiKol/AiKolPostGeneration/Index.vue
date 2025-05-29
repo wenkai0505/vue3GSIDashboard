@@ -36,7 +36,7 @@
               <div class="col-2 row items-center">
                 <q-checkbox v-model="platforms[3].selected" :true-value="true" :false-value="false" />
                 <div class="s-img-w q-ml-lg">
-                  <img src="~assets/images/common/ads/twitter.png" style="height: 28px" />
+                  <img src="~assets/images/common/ads/twitter.png" />
                 </div>
               </div>
             </div>
@@ -438,7 +438,7 @@
     {
       name: "Instagram",
       label: "Instagram",
-      selected: true
+      selected: false
     },
     {
       name: "Facebook",

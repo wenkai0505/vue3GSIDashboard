@@ -43,7 +43,19 @@
     list: [
       {
         routerName: "AiKolOverview",
-        i18nKey: "menu.ai_kol_overview"
+        i18nKey: "Instagram"
+      },
+      {
+        routerName: "AiKolFb",
+        i18nKey: "Facebook"
+      },
+      {
+        routerName: "AiKolTiktok",
+        i18nKey: "TikTok"
+      },
+      {
+        routerName: "AiKolTwitter",
+        i18nKey: "X (Twitter)"
       },
       {
         routerName: "AiKolPostGeneration",

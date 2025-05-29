@@ -55,7 +55,25 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "",
                 name: "AiKolOverview",
-                component: () => import("pages/AiManagement/AiKol/Detail/Index.vue"),
+                component: () => import("pages/AiManagement/AiKol/Detail/Instagram.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolFb",
+                name: "AiKolFb",
+                component: () => import("pages/AiManagement/AiKol/Detail/Facebook.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolTiktok",
+                name: "AiKolTiktok",
+                component: () => import("pages/AiManagement/AiKol/Detail/Tiktok.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolTwitter",
+                name: "AiKolTwitter",
+                component: () => import("pages/AiManagement/AiKol/Detail/Twitter.vue"),
                 meta: {}
               },
               {
