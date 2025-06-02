@@ -395,8 +395,6 @@
   }
 
   async function handleCompleteGiftDetail(data: AICompleteGiftDetail) {
-    console.log("handleCompleteGiftDetail", data)
-
     onAdd()
 
     await getMember(data.account)
