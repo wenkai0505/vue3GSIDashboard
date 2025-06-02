@@ -366,6 +366,7 @@ export default {
     "scheduling": "Programando",
     "bm": "Malay",
     "numbers_only": "Solo se permiten números",
+    "choose_publish_platform": "Elegir plataforma de publicación",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -561,7 +562,9 @@ export default {
     "proxy_settings": "Configuración de proxy",
     "agent_report": "Informe del Agente",
     "sales_assistant": "Asistente de ventas",
-    "ai_kol_post_schedule": "Calendario de publicaciones AI KOL"
+    "ai_kol_post_schedule": "Calendario de publicaciones AI KOL",
+    "invitation_bonus": "Bono de invitación",
+    "invitation_bonus_settings": "Configuración del bono de invitación"
   },
   "btn": {
     "query": "parámetros",
@@ -650,7 +653,8 @@ export default {
     "recalculate": "Recalcular",
     "add_schedule": "Agregar programación",
     "purchase_point_credits": "Comprar créditos de AI Point",
-    "submit_order": "Enviar pedido"
+    "submit_order": "Enviar pedido",
+    "download_images": "Descargar imágenes"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1094,7 @@ export default {
     "member_details": "Detalles del miembro",
     "cash_flow_details": "Detalles del flujo de caja",
     "withdrawal_details": "Detalles del retiro",
+    "withdrawal_info": "Información de retiro",
     "deposit_details": "Detalles del depósito",
     "private_remark": "Observaciones internas",
     "cash_flow_project": "Proyecto de flujo de caja",
@@ -1531,6 +1536,7 @@ export default {
     "please_enter_domain_name": "Por favor, ingrese el nombre de dominio",
     "please_enter_domain": "Por favor, ingrese el dominio",
     "cannot_less_than": "No puede ser menor que",
+    "cannot_less_than_equa": "No puede ser menor o igual a",
     "cannot_be_approved": "Esta orden ha sido cancelada por el jugador y no puede ser aprobada.",
     "cannot_be_rejected": "Esta orden ha sido cancelada por el jugador y no puede ser rechazada.",
     "date_range_limit": "El rango de fechas no puede exceder los {dateRangeLimit} días",
@@ -1545,7 +1551,9 @@ export default {
     "the_audit_greater_than_0": "El múltiplo de auditoría debe ser mayor que 0.",
     "member_marked_tag": "Este miembro está actualmente marcado para bloquear etiquetas de distribución",
     "please_generate_image": "Por favor, genera primero la imagen y el contenido",
-    "please_select_KOL_account": "Por favor seleccione una cuenta KOL"
+    "please_select_KOL_account": "Por favor seleccione una cuenta KOL",
+    "download_failed": "Fallo de descarga",
+    "please_select_preview_copy": "Por favor selecciona el texto de vista previa"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1748,7 +1756,17 @@ export default {
     "generate_copy": "Generar Texto",
     "please_provide_copywriting_keywords": "Proporcione palabras clave del texto",
     "preview_image": "Vista previa de imagen",
-    "agent_identity": "Identidad de agente"
+    "agent_identity": "Identidad de agente",
+    "generate_image_text": "Generar imagen y texto",
+    "regenerate_image": "Volver a generar imagen",
+    "settlement_toggle": "Alternar estadísticas de liquidación",
+    "active_member_completion_method": "Método de cumplimiento de miembros activos",
+    "single_qualifies": "Cumplir con una sola moneda califica",
+    "tiered_reward_settings": "Configuración de recompensas escalonadas",
+    "member_display_name": "Nombre mostrado del miembro",
+    "member_promotion_display": "Promoción del miembro",
+    "add_invitation_bonus": "Agregar bono de invitación",
+    "edit_invitation_bonus": "Editar bono de invitación"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2264,7 +2282,9 @@ export default {
     "exposure_platform": "Plataforma de exposición",
     "please_select_platforms": "*Seleccione las plataformas de exposición (puede seleccionar varias) y distribuya el número de videos por porcentaje.",
     "exposure_time": "Tiempo de exposición",
-    "unit": "unit"
+    "unit": "unit",
+    "deduct": "Deducción",
+    "convert": "Convertir"
   },
   "process_status": {
     "pendings": "Pendiente",

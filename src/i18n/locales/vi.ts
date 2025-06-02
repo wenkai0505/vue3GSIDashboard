@@ -366,6 +366,7 @@ export default {
     "scheduling": "Đang lên lịch",
     "bm": "Malay",
     "numbers_only": "Chỉ được nhập số",
+    "choose_publish_platform": "Chọn nền tảng đăng",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -561,7 +562,9 @@ export default {
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
     "sales_assistant": "Trợ lý bán hàng",
-    "ai_kol_post_schedule": "Lịch đăng bài AI KOL"
+    "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
+    "invitation_bonus": "Tiền thưởng mời",
+    "invitation_bonus_settings": "Cài đặt tiền thưởng mời"
   },
   "btn": {
     "query": "thông số",
@@ -650,7 +653,8 @@ export default {
     "recalculate": "Tính lại",
     "add_schedule": "Thêm lịch trình",
     "purchase_point_credits": "Mua điểm AI Point",
-    "submit_order": "Gửi đơn hàng"
+    "submit_order": "Gửi đơn hàng",
+    "download_images": "Tải hình ảnh"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1094,7 @@ export default {
     "member_details": "Chi tiết thành viên",
     "cash_flow_details": "Chi tiết dòng tiền",
     "withdrawal_details": "Chi tiết rút tiền",
+    "withdrawal_info": "Thông tin rút tiền",
     "deposit_details": "Chi tiết tiền gửi",
     "private_remark": "Nhận xét nội bộ",
     "cash_flow_project": "Dự án dòng tiền",
@@ -1531,6 +1536,7 @@ export default {
     "please_enter_domain_name": "Vui lòng nhập tên miền",
     "please_enter_domain": "Vui lòng nhập miền",
     "cannot_less_than": "Không thể ít hơn",
+    "cannot_less_than_equa": "Không được nhỏ hơn hoặc bằng",
     "cannot_be_approved": "Đơn hàng này đã bị hủy bởi người chơi, không thể chấp thuận.",
     "cannot_be_rejected": "Đơn hàng này đã bị hủy bởi người chơi, không thể từ chối.",
     "date_range_limit": "Khoảng thời gian không được vượt quá {dateRangeLimit} ngày",
@@ -1545,7 +1551,9 @@ export default {
     "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
     "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối.",
     "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước",
-    "please_select_KOL_account": "Vui lòng chọn tài khoản KOL"
+    "please_select_KOL_account": "Vui lòng chọn tài khoản KOL",
+    "download_failed": "Tải xuống thất bại",
+    "please_select_preview_copy": "Vui lòng chọn nội dung xem trước"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1748,7 +1756,17 @@ export default {
     "generate_copy": "Tạo nội dung",
     "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
     "preview_image": "Xem trước hình ảnh",
-    "agent_identity": "Tư cách đại lý"
+    "agent_identity": "Tư cách đại lý",
+    "generate_image_text": "Tạo hình ảnh & văn bản",
+    "regenerate_image": "Tạo lại hình ảnh",
+    "settlement_toggle": "Công tắc thống kê kết toán",
+    "active_member_completion_method": "Phương thức đạt thành viên hoạt động",
+    "single_qualifies": "Đạt điều kiện nếu đạt một loại tiền tệ",
+    "tiered_reward_settings": "Cài đặt thưởng theo bậc thang",
+    "member_display_name": "Tên hiển thị phía thành viên",
+    "member_promotion_display": "Hiển thị quảng bá cho thành viên",
+    "add_invitation_bonus": "Thêm tiền thưởng mời",
+    "edit_invitation_bonus": "Chỉnh sửa tiền thưởng mời"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2264,7 +2282,9 @@ export default {
     "exposure_platform": "Nền tảng hiển thị",
     "please_select_platforms": "*Vui lòng chọn nền tảng hiển thị (có thể chọn nhiều) và phân bổ số lượng video theo tỷ lệ %.",
     "exposure_time": "Thời gian hiển thị",
-    "unit": "bộ"
+    "unit": "bộ",
+    "deduct": "Khấu trừ",
+    "convert": "Chuyển đổi"
   },
   "process_status": {
     "pendings": "Đang xử lý",

@@ -170,7 +170,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "股東代理", i18nKey: "menu.shareholder_proxy", link: "/" }],
           icon: "shareholders",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_SHAREHOLDER_MANAGEMENT]
         },
         children: [
           {
@@ -180,7 +180,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "佔成設定", i18nKey: "menu.commission_rate_setting", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
+              permission: [PERMISSION.Enums.A_F_SHAREHOLDER_SETUP]
             },
             children: [
               {
@@ -198,7 +198,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "帳號設定", i18nKey: "menu.account _settings", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
+              permission: [PERMISSION.Enums.A_F_SHAREHOLDER_PARTICIPANT]
             },
             children: [
               {
@@ -216,7 +216,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_details", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_DETAIL]
+              permission: [PERMISSION.Enums.A_F_SHAREHOLDER_DETAIL]
             },
             children: [
               {

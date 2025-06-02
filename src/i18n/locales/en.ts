@@ -366,6 +366,7 @@ export default {
     "scheduling": "Scheduling",
     "bm": "Malay",
     "numbers_only": "Numbers only",
+    "choose_publish_platform": "Choose publish platform",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -561,7 +562,9 @@ export default {
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
     "sales_assistant": "Sales Assistant",
-    "ai_kol_post_schedule": "AI KOL Post Schedule"
+    "ai_kol_post_schedule": "AI KOL Post Schedule",
+    "invitation_bonus": "Invitation Bonus",
+    "invitation_bonus_settings": "Invitation Bonus Settings"
   },
   "btn": {
     "query": "params",
@@ -650,7 +653,8 @@ export default {
     "recalculate": "Recalculate",
     "add_schedule": "Add Schedule",
     "purchase_point_credits": "Purchase AI Point credits",
-    "submit_order": "Submit Order"
+    "submit_order": "Submit Order",
+    "download_images": "Download Images"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1094,7 @@ export default {
     "member_details": "Member Details",
     "cash_flow_details": "Cash Flow Details",
     "withdrawal_details": "Withdrawal Details",
+    "withdrawal_info": "Withdrawal Info",
     "deposit_details": "Deposit Details",
     "private_remark": "Internal Remarks",
     "cash_flow_project": "Cash Flow Project",
@@ -1531,6 +1536,7 @@ export default {
     "please_enter_domain_name": "Please enter the domain name",
     "please_enter_domain": "Please enter the domain",
     "cannot_less_than": "Cannot be less than",
+    "cannot_less_than_equa": "Cannot be less than or equal to",
     "cannot_be_approved": "This order has been canceled by the player and cannot be approved.",
     "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected.",
     "date_range_limit": "The date range cannot exceed {dateRangeLimit} days",
@@ -1545,7 +1551,9 @@ export default {
     "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
     "member_marked_tag": "This member is currently marked to block distribution tags",
     "please_generate_image": "Please generate the image and content first",
-    "please_select_KOL_account": "Please select a KOL account"
+    "please_select_KOL_account": "Please select a KOL account",
+    "download_failed": "Download Failed",
+    "please_select_preview_copy": "Please select preview copy"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1748,7 +1756,17 @@ export default {
     "generate_copy": "Generate Copy",
     "please_provide_copywriting_keywords": "Please provide copywriting keywords",
     "preview_image": "Preview Image",
-    "agent_identity": "Agent Identity"
+    "agent_identity": "Agent Identity",
+    "generate_image_text": "Generate image & text",
+    "regenerate_image": "Regenerate image",
+    "settlement_toggle": "Settlement Statistics Toggle",
+    "active_member_completion_method": "Active Member Completion Method",
+    "single_qualifies": "Meeting Single Currency Qualifies",
+    "tiered_reward_settings": "Tiered Reward Settings",
+    "member_display_name": "Member Display Name",
+    "member_promotion_display": "Member Promotion Display",
+    "add_invitation_bonus": "Add Invitation Bonus",
+    "edit_invitation_bonus": "Edit Invitation Bonus"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2264,7 +2282,9 @@ export default {
     "exposure_platform": "Exposure Platform",
     "please_select_platforms": "*Please select exposure platforms (multiple selections allowed) and allocate video quantity by %.",
     "exposure_time": "Exposure Time",
-    "unit": "unit"
+    "unit": "unit",
+    "deduct": "Deduct",
+    "convert": "Convert"
   },
   "process_status": {
     "pendings": "Pending",

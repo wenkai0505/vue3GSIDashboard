@@ -203,7 +203,39 @@
     })
     form.value.base_rate = form.value.base_rate === "" ? 0 : form.value.base_rate
     form.value.rate_decay = form.value.rate_decay === "" ? 0 : form.value.rate_decay
+
+    for (let i = 0; i < form.value.levelData.length; i++) {
+      for (let j = i + 1; j < form.value.levelData.length; j++) {
+        const low = form.value.levelData[i]
+        const high = form.value.levelData[j]
+
+        if (Number(low.required_members) >= Number(high.required_members)) {
+          $q.notify({
+            color: "red",
+            message: `LV${low.level}  ${t("edit_form.active_member_count")}${t("error_msg.cannot_less_than_equa")}  LV${
+              high.level
+            }`,
+            position: "top",
+            timeout: 1000
+          })
+          return
+        }
+
+        if (Number(low.rate) >= Number(high.rate)) {
+          $q.notify({
+            color: "red",
+            message: `LV${low.level}  ${t("edit_form.commission_rate")}${t("error_msg.cannot_less_than_equa")}  LV${
+              high.level
+            }`,
+            position: "top",
+            timeout: 1000
+          })
+          return
+        }
+      }
+    }
     form.value.active_levels = form.value.levelData
+
     try {
       const response = await updateShareholdersSetting(form.value)
 

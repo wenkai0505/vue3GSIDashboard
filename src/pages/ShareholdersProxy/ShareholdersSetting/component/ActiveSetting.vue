@@ -130,20 +130,20 @@
       const prev = form.value.levelData[i - 1]
       const curr = form.value.levelData[i]
 
-      if (Number(curr.required_members) < Number(prev.required_members) && field === "required_members") {
+      if (Number(curr.required_members) <= Number(prev.required_members) && field === "required_members") {
         $q.notify({
           color: "red",
-          message: `LV${i + 1}  ${t("edit_form.active_member_count")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          message: `LV${i + 1}  ${t("edit_form.active_member_count")}${t("error_msg.cannot_less_than_equa")}  LV${i}`,
           position: "top",
           timeout: 1000
         })
         return false
       }
 
-      if (Number(curr.rate) < Number(prev.rate) && field === "rate") {
+      if (Number(curr.rate) <= Number(prev.rate) && field === "rate") {
         $q.notify({
           color: "red",
-          message: `LV${i + 1}  ${t("edit_form.commission_rate")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          message: `LV${i + 1}  ${t("edit_form.commission_rate")}${t("error_msg.cannot_less_than_equa")}  LV${i}`,
           position: "top",
           timeout: 1000
         })

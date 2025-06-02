@@ -366,6 +366,7 @@ export default {
     "scheduling": "তালিকাভুক্ত করা হচ্ছে",
     "bm": "Malay",
     "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
+    "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -560,7 +561,9 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী"
+    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
+    "invitation_bonus": "আমন্ত্রণ বোনাস",
+    "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং"
   },
   "btn": {
     "query": "প্যারাম",
@@ -649,7 +652,8 @@ export default {
     "recalculate": "পুনরায় গণনা করুন",
     "add_schedule": "নতুন সূচি যোগ করুন",
     "purchase_point_credits": "এআই পয়েন্ট ক্রেডিট কিনুন",
-    "submit_order": "অর্ডার জমা দিন"
+    "submit_order": "অর্ডার জমা দিন",
+    "download_images": "ছবি ডাউনলোড"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1089,6 +1093,7 @@ export default {
     "member_details": "সদস্যের বিস্তারিত",
     "cash_flow_details": "নগদ প্রবাহের বিস্তারিত",
     "withdrawal_details": "উত্তোলনের বিস্তারিত",
+    "withdrawal_info": "প্রত্যাহারের তথ্য",
     "deposit_details": "জমার বিস্তারিত",
     "private_remark": "অভ্যন্তরীণ মন্তব্য",
     "cash_flow_project": "নগদ প্রবাহ প্রকল্প",
@@ -1530,6 +1535,7 @@ export default {
     "please_enter_domain_name": "অনুগ্রহ করে ডোমেইনের নাম লিখুন",
     "please_enter_domain": "অনুগ্রহ করে ডোমেইন লিখুন",
     "cannot_less_than": "কম হতে পারে না",
+    "cannot_less_than_equa": "কম বা সমান হওয়া যাবে না",
     "cannot_be_approved": "এই অর্ডারটি খেলোয়াড় দ্বারা বাতিল করা হয়েছে এবং অনুমোদনযোগ্য নয়",
     "cannot_be_rejected": "এই অর্ডারটি খেলোয়াড় দ্বারা বাতিল করা হয়েছে এবং প্রত্যাখ্যানযোগ্য নয়",
     "date_range_limit": "তারিখের পরিসর {dateRangeLimit} দিনের বেশি হতে পারে না",
@@ -1544,7 +1550,9 @@ export default {
     "the_audit_greater_than_0": "অডিট গুণকের পরিমাণ অবশ্যই ০ এর বেশি হতে হবে",
     "member_marked_tag": "এই সদস্য বর্তমানে ব্লক ডিস্ট্রিবিউশন ট্যাগ দ্বারা চিহ্নিত",
     "please_generate_image": "অনুগ্রহ করে প্রথমে ছবি এবং বিষয়বস্তু তৈরি করুন",
-    "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন"
+    "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন",
+    "download_failed": "ডাউনলোড ব্যর্থ",
+    "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -1747,7 +1755,17 @@ export default {
     "generate_copy": "কপি তৈরি করুন",
     "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
     "preview_image": "ছবি প্রিভিউ দেখুন",
-    "agent_identity": "代理 পরিচয়"
+    "agent_identity": "代理 পরিচয়",
+    "generate_image_text": "চিত্র এবং লেখা তৈরি করুন",
+    "regenerate_image": "চিত্র পুনরায় তৈরি করুন",
+    "settlement_toggle": "নিষ্পত্তি পরিসংখ্যান সুইচ",
+    "active_member_completion_method": "সক্রিয় সদস্য পূরণ পদ্ধতি",
+    "single_qualifies": "একটি মুদ্রা পূরণ করলেই যোগ্যতা পূর্ণ",
+    "tiered_reward_settings": "ধাপ ভিত্তিক পুরস্কার সেটিং",
+    "member_display_name": "সদস্য প্রান্তের প্রদর্শন নাম",
+    "member_promotion_display": "সদস্য প্রান্ত প্রচার",
+    "add_invitation_bonus": "আমন্ত্রণ বোনাস যোগ করুন",
+    "edit_invitation_bonus": "আমন্ত্রণ বোনাস সম্পাদনা করুন"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2263,7 +2281,9 @@ export default {
     "exposure_platform": "এক্সপোজার প্ল্যাটফর্ম",
     "please_select_platforms": "*অনুগ্রহ করে এক্সপোজার প্ল্যাটফর্ম (একাধিক নির্বাচন করা যাবে) নির্বাচন করুন এবং ভিডিওর পরিমাণ % হিসেবে বরাদ্দ করুন।",
     "exposure_time": "এক্সপোজার সময়",
-    "unit": "টি"
+    "unit": "টি",
+    "deduct": "কেটে নেওয়া",
+    "convert": "রূপান্তর"
   },
   "process_status": {
     "pendings": "অপেক্ষমান",

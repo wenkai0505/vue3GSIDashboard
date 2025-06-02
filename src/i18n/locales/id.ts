@@ -366,6 +366,7 @@ export default {
     "scheduling": "Menjadwalkan",
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
+    "choose_publish_platform": "Pilih platform publikasi",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -561,7 +562,9 @@ export default {
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
     "sales_assistant": "Asisten Penjualan",
-    "ai_kol_post_schedule": "Jadwal Postingan AI KOL"
+    "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
+    "invitation_bonus": "Bonus Undangan",
+    "invitation_bonus_settings": "Pengaturan Bonus Undangan"
   },
   "btn": {
     "query": "parameter",
@@ -650,7 +653,8 @@ export default {
     "recalculate": "Hitung ulang",
     "add_schedule": "Tambah Jadwal",
     "purchase_point_credits": "Beli kredit AI Point",
-    "submit_order": "Kirim pesanan"
+    "submit_order": "Kirim pesanan",
+    "download_images": "Unduh Gambar"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1094,7 @@ export default {
     "member_details": "Rincian Anggota",
     "cash_flow_details": "Rincian Aliran Kas",
     "withdrawal_details": "Rincian Penarikan",
+    "withdrawal_info": "Informasi Penarikan",
     "deposit_details": "Rincian Deposit",
     "private_remark": "Catatan Internal",
     "cash_flow_project": "Proyek Aliran Kas",
@@ -1531,6 +1536,7 @@ export default {
     "please_enter_domain_name": "Harap masukkan nama domain",
     "please_enter_domain": "Harap masukkan domain",
     "cannot_less_than": "Tidak boleh kurang dari",
+    "cannot_less_than_equa": "Tidak boleh kurang atau sama dengan",
     "cannot_be_approved": "Pesanan ini telah dibatalkan oleh pemain dan tidak dapat disetujui.",
     "cannot_be_rejected": "Pesanan ini telah dibatalkan oleh pemain dan tidak dapat ditolak.",
     "date_range_limit": "Rentang tanggal tidak boleh melebihi {dateRangeLimit} hari",
@@ -1545,7 +1551,9 @@ export default {
     "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
     "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
     "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
-    "please_select_KOL_account": "Silakan pilih akun KOL"
+    "please_select_KOL_account": "Silakan pilih akun KOL",
+    "download_failed": "Unduh Gagal",
+    "please_select_preview_copy": "Silakan pilih salinan pratinjau"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1748,7 +1756,17 @@ export default {
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Mohon berikan kata kunci teks",
     "preview_image": "Pratinjau Gambar",
-    "agent_identity": "Identitas Agen"
+    "agent_identity": "Identitas Agen",
+    "generate_image_text": "Hasilkan gambar & teks",
+    "regenerate_image": "Regenerasi gambar",
+    "settlement_toggle": "Tombol Statistik Penyelesaian",
+    "active_member_completion_method": "Metode Pencapaian Anggota Aktif",
+    "single_qualifies": "Memenuhi Satu Mata Uang Sudah Memenuhi",
+    "tiered_reward_settings": "Pengaturan Hadiah Bertingkat",
+    "member_display_name": "Nama Tampilan Anggota",
+    "member_promotion_display": "Promosi untuk Anggota",
+    "add_invitation_bonus": "Tambah Bonus Undangan",
+    "edit_invitation_bonus": "Edit Bonus Undangan"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2264,7 +2282,9 @@ export default {
     "exposure_platform": "Platform Eksposur",
     "please_select_platforms": "*Pilih platform eksposur (boleh lebih dari satu), dan alokasikan jumlah video dalam bentuk persentase.",
     "exposure_time": "Waktu Eksposur",
-    "unit": "video"
+    "unit": "video",
+    "deduct": "Potong",
+    "convert": "Konversi"
   },
   "process_status": {
     "pendings": "Tertunda",

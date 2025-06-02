@@ -366,6 +366,7 @@ export default {
     "scheduling": "Agendando",
     "bm": "Malay",
     "numbers_only": "Apenas números são permitidos",
+    "choose_publish_platform": "Escolher plataforma de publicação",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -561,7 +562,9 @@ export default {
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
     "sales_assistant": "Assistente de vendas",
-    "ai_kol_post_schedule": "Agendamento de postagem AI KOL"
+    "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
+    "invitation_bonus": "Bônus de convite",
+    "invitation_bonus_settings": "Configuração do bônus de convite"
   },
   "btn": {
     "query": "parâmetros",
@@ -650,7 +653,8 @@ export default {
     "recalculate": "Recalcular",
     "add_schedule": "Adicionar agendamento",
     "purchase_point_credits": "Comprar créditos AI Point",
-    "submit_order": "Enviar pedido"
+    "submit_order": "Enviar pedido",
+    "download_images": "Baixar imagens"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1090,6 +1094,7 @@ export default {
     "member_details": "Informações do Membro",
     "cash_flow_details": "Detalhes do Fluxo de Caixa",
     "withdrawal_details": "Detalhes da Retirada",
+    "withdrawal_info": "Informações de retirada",
     "deposit_details": "Detalhes do Depósito",
     "private_remark": "Observações internas",
     "cash_flow_project": "Projeto de Fluxo de Caixa",
@@ -1531,6 +1536,7 @@ export default {
     "please_enter_domain_name": "Por favor, insira o nome do domínio",
     "please_enter_domain": "Por favor, insira o domínio",
     "cannot_less_than": "Não pode ser menor que",
+    "cannot_less_than_equa": "Não pode ser menor ou igual a",
     "cannot_be_approved": "Este pedido foi cancelado pelo jogador e não pode ser aprovado.",
     "cannot_be_rejected": "Este pedido foi cancelado pelo jogador e não pode ser rejeitado.",
     "date_range_limit": "O intervalo de datas não pode exceder {dateRangeLimit} dias",
@@ -1545,7 +1551,9 @@ export default {
     "the_audit_greater_than_0": "O múltiplo de auditoria deve ser maior que 0.",
     "member_marked_tag": "Este membro está atualmente marcado para bloquear etiquetas de distribuição",
     "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro",
-    "please_select_KOL_account": "Por favor, selecione uma conta KOL"
+    "please_select_KOL_account": "Por favor, selecione uma conta KOL",
+    "download_failed": "Falha ao baixar",
+    "please_select_preview_copy": "Por favor selecione o texto de visualização"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1748,7 +1756,17 @@ export default {
     "generate_copy": "Gerar Texto",
     "please_provide_copywriting_keywords": "Forneça palavras-chave do texto",
     "preview_image": "Visualizar imagem",
-    "agent_identity": "Identidade de agente"
+    "agent_identity": "Identidade de agente",
+    "generate_image_text": "Gerar imagem e texto",
+    "regenerate_image": "Regenerar imagem",
+    "settlement_toggle": "Alternar estatísticas de liquidação",
+    "active_member_completion_method": "Método de conclusão de membro ativo",
+    "single_qualifies": "Cumprir uma única moeda qualifica",
+    "tiered_reward_settings": "Configuração de recompensas em camadas",
+    "member_display_name": "Nome exibido do membro",
+    "member_promotion_display": "Promoção para membros",
+    "add_invitation_bonus": "Adicionar bônus de convite",
+    "edit_invitation_bonus": "Editar bônus de convite"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2264,7 +2282,9 @@ export default {
     "exposure_platform": "Plataforma de exposição",
     "please_select_platforms": "*Selecione as plataformas de exposição (múltipla escolha permitida) e distribua a quantidade de vídeos por %.",
     "exposure_time": "Tempo de exposição",
-    "unit": "unidade"
+    "unit": "unidade",
+    "deduct": "Dedução",
+    "convert": "Converter"
   },
   "process_status": {
     "pendings": "Pendente",

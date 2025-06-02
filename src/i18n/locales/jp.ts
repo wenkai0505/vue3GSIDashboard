@@ -366,6 +366,7 @@ export default {
     "scheduling": "スケジューリング中",
     "bm": "Malay",
     "numbers_only": "数字のみ入力可能",
+    "choose_publish_platform": "公開プラットフォームを選択",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -561,7 +562,9 @@ export default {
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
     "sales_assistant": "セールスアシスタント",
-    "ai_kol_post_schedule": "AI KOL 投稿スケジュール"
+    "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
+    "invitation_bonus": "招待ボーナス",
+    "invitation_bonus_settings": "招待ボーナス設定"
   },
   "btn": {
     "query": "フィルター",
@@ -650,7 +653,8 @@ export default {
     "recalculate": "再計算する",
     "add_schedule": "スケジュールを追加",
     "purchase_point_credits": "AIポイントを購入する",
-    "submit_order": "注文を送信する"
+    "submit_order": "注文を送信する",
+    "download_images": "画像をダウンロード"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1090,6 +1094,7 @@ export default {
     "member_details": "会員詳細",
     "cash_flow_details": "金流詳細",
     "withdrawal_details": "出金詳細",
+    "withdrawal_info": "出金情報",
     "deposit_details": "入金詳細",
     "private_remark": "内部メモ",
     "cash_flow_project": "金流アイテム",
@@ -1531,6 +1536,7 @@ export default {
     "please_enter_domain_name": "ドメイン名を入力してください",
     "please_enter_domain": "ドメインを入力してください",
     "cannot_less_than": "より小さくすることはできません",
+    "cannot_less_than_equa": "以下または等しくできません",
     "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
     "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。",
     "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません",
@@ -1545,7 +1551,9 @@ export default {
     "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
     "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています",
     "please_generate_image": "先に画像と内容を生成してください",
-    "please_select_KOL_account": "KOLアカウントを選択してください"
+    "please_select_KOL_account": "KOLアカウントを選択してください",
+    "download_failed": "ダウンロード失敗",
+    "please_select_preview_copy": "プレビュー文案を選択してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1748,7 +1756,17 @@ export default {
     "generate_copy": "コピーを生成",
     "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
     "preview_image": "画像をプレビューする",
-    "agent_identity": "代理の身分"
+    "agent_identity": "代理の身分",
+    "generate_image_text": "画像とテキストを生成",
+    "regenerate_image": "画像を再生成",
+    "settlement_toggle": "精算統計の切り替え",
+    "active_member_completion_method": "アクティブ会員達成方法",
+    "single_qualifies": "単一通貨達成で条件クリア",
+    "tiered_reward_settings": "段階的報酬設定",
+    "member_display_name": "会員画面表示名",
+    "member_promotion_display": "会員プロモーション",
+    "add_invitation_bonus": "招待ボーナス追加",
+    "edit_invitation_bonus": "招待ボーナス編集"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2264,7 +2282,9 @@ export default {
     "exposure_platform": "露出プラットフォーム",
     "please_select_platforms": "*露出プラットフォームを選択してください（複数選択可）、動画の割合（％）を分配してください。",
     "exposure_time": "露出時間",
-    "unit": "本"
+    "unit": "本",
+    "deduct": "差し引き",
+    "convert": "変換"
   },
   "process_status": {
     "pendings": "処理待ち",

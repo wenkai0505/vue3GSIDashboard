@@ -366,6 +366,7 @@ export default {
     "scheduling": "排程中",
     "bm": "馬來語",
     "numbers_only": "僅可填入數字",
+    "choose_publish_platform": "选择发布平台",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -561,7 +562,9 @@ export default {
     "proxy_settings": "代理设置",
     "agent_report": "代理報表",
     "sales_assistant": "销售助手",
-    "ai_kol_post_schedule": "AI KOL贴文排程"
+    "ai_kol_post_schedule": "AI KOL贴文排程",
+    "invitation_bonus": "邀请礼金",
+    "invitation_bonus_settings": "邀请礼金设置"
   },
   "btn": {
     "query": "筛选",
@@ -650,7 +653,8 @@ export default {
     "recalculate": "重新计算",
     "add_schedule": "新增排程",
     "purchase_point_credits": "购买AI Point点数",
-    "submit_order": "提交订单"
+    "submit_order": "提交订单",
+    "download_images": "下載圖片"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1090,6 +1094,7 @@ export default {
     "member_details": "会员明细",
     "cash_flow_details": "金流明细",
     "withdrawal_details": "出款明细",
+    "withdrawal_info": "出款訊息",
     "deposit_details": "存款明细",
     "private_remark": "内部备注",
     "cash_flow_project": "金流项目",
@@ -1531,6 +1536,7 @@ export default {
     "please_enter_domain_name": "请输入网域名称",
     "please_enter_domain": "请输入网域",
     "cannot_less_than": "不可小于",
+    "cannot_less_than_equa": "不可小于和等于",
     "cannot_be_approved": "此订单已由玩家取消，无法通过",
     "cannot_be_rejected": "此订单已由玩家取消，无法拒绝",
     "date_range_limit": "日期区间不可超过 {dateRangeLimit} 天",
@@ -1545,7 +1551,9 @@ export default {
     "the_audit_greater_than_0": "稽核倍数金额需大于0",
     "member_marked_tag": "此会员目前已标记阻挡派发标签",
     "please_generate_image": "请先生成图片与内容",
-    "please_select_KOL_account": "请选择KOL账号"
+    "please_select_KOL_account": "请选择KOL账号",
+    "download_failed": "下載失敗",
+    "please_select_preview_copy": "请选择预览文案"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1748,7 +1756,17 @@ export default {
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
     "preview_image": "预览图片",
-    "agent_identity": "代理身分"
+    "agent_identity": "代理身分",
+    "generate_image_text": "生成图文",
+    "regenerate_image": "重新生成图片",
+    "settlement_toggle": "结算统计开关",
+    "active_member_completion_method": "活跃会员达成方式",
+    "single_qualifies": "单一币别达成即符合条件",
+    "tiered_reward_settings": "阶梯奖励设置",
+    "member_display_name": "会员端显示名称",
+    "member_promotion_display": "会员端广宣",
+    "add_invitation_bonus": "邀请礼金新增",
+    "edit_invitation_bonus": "邀请礼金编辑"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2264,7 +2282,9 @@ export default {
     "exposure_platform": "曝光平台",
     "please_select_platforms": "*請選擇曝光平台（可複選），並以 % 分配影片數量。",
     "exposure_time": "曝光時間",
-    "unit": "部"
+    "unit": "部",
+    "deduct": "扣款",
+    "convert": "换成"
   },
   "process_status": {
     "pendings": "待处理",
