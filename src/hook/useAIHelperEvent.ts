@@ -1,4 +1,4 @@
-import { watchEffect, onMounted, onBeforeUnmount } from "vue"
+import { watchEffect, onMounted, onBeforeUnmount, reactive } from "vue"
 import { storeToRefs } from "pinia"
 import { useSiteStore } from "src/stores/siteStore"
 import { useAIHelperStore } from "src/stores/aiHelperStore"
@@ -14,7 +14,7 @@ interface IMessage {
 
 type AIHelperEventRoute = () => void
 
-export function useAIHelperEvent() {
+export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: number }) {
   const siteStore = useSiteStore()
   const eventbus = injectStrict(EventBusKey)
   const aiHelperStore = useAIHelperStore()
@@ -29,6 +29,10 @@ export function useAIHelperEvent() {
     aiHelperEventRouteIndex
   } = storeToRefs(aiHelperStore)
 
+  const maxRetry = options?.maxRetry ?? 10
+  const retryDelay = options?.retryDelay ?? 1000
+  const retryMap = reactive<Record<string, number>>({})
+
   const aiHelperEventRoutes: Record<AI_HELPER_EVENT_ROUTES.Enums, AIHelperEventRoute[]> = {
     [AI_HELPER_EVENT_ROUTES.Enums.MEMBER_MANAGEMENT]: [
       () => postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.MEMBER_MANAGE })
@@ -42,35 +46,56 @@ export function useAIHelperEvent() {
   }
 
   function postAIHelperIframeEvent(data: Response.AIHelperEvent) {
-    if (!isAIHelperReady.value) {
-      setTimeout(() => {
-        postAIHelperIframeEvent(data)
-      }, 1000)
+    const eventKey = data.event
+    if (!eventKey) {
+      console.warn("[AIHelper] Invalid event name.")
       return
     }
 
-    if (
-      isAIHelperShow.value &&
-      aiHelperIframeRef.value &&
-      aiHelperIframeRef.value.contentWindow &&
-      iframeOrigin.value &&
-      data.event
-    ) {
-      if (!isAIHelperIframeShow.value) {
-        isAIHelperIframeShow.value = true
+    const tryPost = () => {
+      if (!isAIHelperReady.value) {
+        const currentRetry = retryMap[eventKey] ?? 0
+        if (currentRetry < maxRetry) {
+          retryMap[eventKey] = currentRetry + 1
+          setTimeout(tryPost, retryDelay)
+        } else {
+          console.warn(`[AIHelper] Max retry reached for event: ${eventKey}`)
+        }
+        return
       }
 
-      const message: IMessage = {
-        type: "event",
-        data
-      }
+      if (
+        isAIHelperShow.value &&
+        aiHelperIframeRef.value &&
+        aiHelperIframeRef.value.contentWindow &&
+        iframeOrigin.value &&
+        data.event
+      ) {
+        if (!isAIHelperIframeShow.value) {
+          isAIHelperIframeShow.value = true
+        }
 
-      aiHelperIframeRef.value?.contentWindow?.postMessage(message, iframeOrigin.value)
+        const message: IMessage = {
+          type: "event",
+          data
+        }
 
-      if (data.event === AI_HELPER_EVENT.Enums.GREETING) {
-        aiHelperNoGreetingsYet.value = false
+        try {
+          aiHelperIframeRef.value.contentWindow.postMessage(message, iframeOrigin.value)
+
+          retryMap[eventKey] = 0
+
+          if (data.event === AI_HELPER_EVENT.Enums.GREETING) {
+            aiHelperNoGreetingsYet.value = false
+          }
+        } catch (err) {
+          console.error("[AIHelper] Failed to post message:", err)
+        }
       }
     }
+
+    retryMap[eventKey] = 0
+    tryPost()
   }
 
   function closeAIHelper() {
