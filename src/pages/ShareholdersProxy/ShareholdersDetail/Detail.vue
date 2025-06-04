@@ -733,7 +733,12 @@
   }
 
   async function updatedStatisticsDate() {
-    console.log(statisticsDate.value)
+    statisticsDate.value = statisticsDate.value.map((item) => ({
+      ...item,
+      valid_bet: item.valid_bet === "" ? "0" : item.valid_bet,
+      prize_amount: item.prize_amount === "" ? "0" : item.prize_amount,
+      profit: item.profit === "" ? "0" : item.profit
+    }))
 
     openDetailLoading()
     const response = await updateShareholderStatistics(route.params.id as string, statisticsDate.value)
@@ -744,6 +749,7 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
     } else {
       $q.notify({
         type: "negative",
