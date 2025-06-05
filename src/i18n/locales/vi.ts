@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "Trợ lý bán hàng",
     "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
     "invitation_bonus": "Tiền thưởng mời",
-    "invitation_bonus_settings": "Cài đặt tiền thưởng mời"
+    "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
+    "invitation_roulette": "Vòng quay mời"
   },
   "btn": {
     "query": "thông số",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước",
     "please_select_KOL_account": "Vui lòng chọn tài khoản KOL",
     "download_failed": "Tải xuống thất bại",
-    "please_select_preview_copy": "Vui lòng chọn nội dung xem trước"
+    "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
+    "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "Tên hiển thị phía thành viên",
     "member_promotion_display": "Hiển thị quảng bá cho thành viên",
     "add_invitation_bonus": "Thêm tiền thưởng mời",
-    "edit_invitation_bonus": "Chỉnh sửa tiền thưởng mời"
+    "edit_invitation_bonus": "Chỉnh sửa tiền thưởng mời",
+    "active_criteria": "Điều kiện hoạt động",
+    "membership_level": "Cấp độ thành viên",
+    "please_enter_reward_amount": "Vui lòng nhập số tiền thưởng",
+    "please_enter_active_members": "Vui lòng nhập số lượng thành viên hoạt động"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "Chuyển tiền thưởng",
     "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý",
     "referral_rebate": "Hoa hồng giới thiệu",
-    "bouns_gift": "Tiền mừng"
+    "bouns_gift": "Tiền mừng",
+    "profit_sharing_commission": "Hoàn tiền chia lợi nhuận cho cổ đông"
   },
   "kyc_type": {
     "id": "CMND",

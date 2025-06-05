@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "Asisten Penjualan",
     "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
     "invitation_bonus": "Bonus Undangan",
-    "invitation_bonus_settings": "Pengaturan Bonus Undangan"
+    "invitation_bonus_settings": "Pengaturan Bonus Undangan",
+    "invitation_roulette": "Roda Undangan"
   },
   "btn": {
     "query": "parameter",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
     "please_select_KOL_account": "Silakan pilih akun KOL",
     "download_failed": "Unduh Gagal",
-    "please_select_preview_copy": "Silakan pilih salinan pratinjau"
+    "please_select_preview_copy": "Silakan pilih salinan pratinjau",
+    "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "Nama Tampilan Anggota",
     "member_promotion_display": "Promosi untuk Anggota",
     "add_invitation_bonus": "Tambah Bonus Undangan",
-    "edit_invitation_bonus": "Edit Bonus Undangan"
+    "edit_invitation_bonus": "Edit Bonus Undangan",
+    "active_criteria": "Kriteria Aktif",
+    "membership_level": "Tingkat Keanggotaan",
+    "please_enter_reward_amount": "Silakan masukkan jumlah hadiah",
+    "please_enter_active_members": "Silakan masukkan jumlah anggota aktif"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "Transfer Bonus",
     "affiliate_agent_rebate": "Komisi Kolaborasi Agen",
     "referral_rebate": "Komisi Rujukan",
-    "bouns_gift": "Hadiah Bonus"
+    "bouns_gift": "Hadiah Bonus",
+    "profit_sharing_commission": "Rebat bagi Pemegang Saham"
   },
   "kyc_type": {
     "id": "Kartu ID",

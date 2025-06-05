@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "销售助手",
     "ai_kol_post_schedule": "AI KOL贴文排程",
     "invitation_bonus": "邀请礼金",
-    "invitation_bonus_settings": "邀请礼金设置"
+    "invitation_bonus_settings": "邀请礼金设置",
+    "invitation_roulette": "邀請輪盤"
   },
   "btn": {
     "query": "筛选",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "请先生成图片与内容",
     "please_select_KOL_account": "请选择KOL账号",
     "download_failed": "下載失敗",
-    "please_select_preview_copy": "请选择预览文案"
+    "please_select_preview_copy": "请选择预览文案",
+    "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "会员端显示名称",
     "member_promotion_display": "会员端广宣",
     "add_invitation_bonus": "邀请礼金新增",
-    "edit_invitation_bonus": "邀请礼金编辑"
+    "edit_invitation_bonus": "邀请礼金编辑",
+    "active_criteria": "活跃条件",
+    "membership_level": "会员等级",
+    "please_enter_reward_amount": "请输入奖励金额",
+    "please_enter_active_members": "请输入活跃会员人数"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "赠金转账",
     "affiliate_agent_rebate": "合营代理返佣",
     "referral_rebate": "上级返佣",
-    "bouns_gift": "礼金"
+    "bouns_gift": "礼金",
+    "profit_sharing_commission": "合盈股东返佣"
   },
   "kyc_type": {
     "id": "身分证",

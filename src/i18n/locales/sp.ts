@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "Asistente de ventas",
     "ai_kol_post_schedule": "Calendario de publicaciones AI KOL",
     "invitation_bonus": "Bono de invitación",
-    "invitation_bonus_settings": "Configuración del bono de invitación"
+    "invitation_bonus_settings": "Configuración del bono de invitación",
+    "invitation_roulette": "Ruleta de invitación"
   },
   "btn": {
     "query": "parámetros",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "Por favor, genera primero la imagen y el contenido",
     "please_select_KOL_account": "Por favor seleccione una cuenta KOL",
     "download_failed": "Fallo de descarga",
-    "please_select_preview_copy": "Por favor selecciona el texto de vista previa"
+    "please_select_preview_copy": "Por favor selecciona el texto de vista previa",
+    "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "Nombre mostrado del miembro",
     "member_promotion_display": "Promoción del miembro",
     "add_invitation_bonus": "Agregar bono de invitación",
-    "edit_invitation_bonus": "Editar bono de invitación"
+    "edit_invitation_bonus": "Editar bono de invitación",
+    "active_criteria": "Criterios de actividad",
+    "membership_level": "Nivel de membresía",
+    "please_enter_reward_amount": "Por favor ingresa la cantidad del premio",
+    "please_enter_active_members": "Por favor ingresa el número de miembros activos"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "Transferencia de Bonos",
     "affiliate_agent_rebate": "Comisión por Colaboración con Agentes",
     "referral_rebate": "Comisión por Referidos",
-    "bouns_gift": "Regalo de Bono"
+    "bouns_gift": "Regalo de Bono",
+    "profit_sharing_commission": "Hipoteca de reparto de beneficios a accionistas"
   },
   "kyc_type": {
     "id": "Documento de identidad",

@@ -561,9 +561,11 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
+    "sales_assistant": "",
     "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
-    "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং"
+    "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
+    "invitation_roulette": "আমন্ত্রণ রুলেট"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1552,7 +1554,8 @@ export default {
     "please_generate_image": "অনুগ্রহ করে প্রথমে ছবি এবং বিষয়বস্তু তৈরি করুন",
     "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন",
     "download_failed": "ডাউনলোড ব্যর্থ",
-    "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন"
+    "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন",
+    "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -1765,7 +1768,11 @@ export default {
     "member_display_name": "সদস্য প্রান্তের প্রদর্শন নাম",
     "member_promotion_display": "সদস্য প্রান্ত প্রচার",
     "add_invitation_bonus": "আমন্ত্রণ বোনাস যোগ করুন",
-    "edit_invitation_bonus": "আমন্ত্রণ বোনাস সম্পাদনা করুন"
+    "edit_invitation_bonus": "আমন্ত্রণ বোনাস সম্পাদনা করুন",
+    "active_criteria": "সক্রিয় শর্ত",
+    "membership_level": "সদস্য স্তর",
+    "please_enter_reward_amount": "অনুগ্রহ করে পুরস্কারের পরিমাণ লিখুন",
+    "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2065,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "বোনাস ট্রান্সফার",
     "affiliate_agent_rebate": "এজেন্ট সহযোগিতা কমিশন",
     "referral_rebate": "রেফারেল কমিশন",
-    "bouns_gift": "বোনাস উপহার"
+    "bouns_gift": "বোনাস উপহার",
+    "profit_sharing_commission": "লাভ ভাগ করে শেয়ারহোল্ডারদের রিবেট"
   },
   "kyc_type": {
     "id": "জাতীয় পরিচয়পত্র",

@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "Sales Assistant",
     "ai_kol_post_schedule": "AI KOL Post Schedule",
     "invitation_bonus": "Invitation Bonus",
-    "invitation_bonus_settings": "Invitation Bonus Settings"
+    "invitation_bonus_settings": "Invitation Bonus Settings",
+    "invitation_roulette": "Invitation Roulette"
   },
   "btn": {
     "query": "params",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "Please generate the image and content first",
     "please_select_KOL_account": "Please select a KOL account",
     "download_failed": "Download Failed",
-    "please_select_preview_copy": "Please select preview copy"
+    "please_select_preview_copy": "Please select preview copy",
+    "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "Member Display Name",
     "member_promotion_display": "Member Promotion Display",
     "add_invitation_bonus": "Add Invitation Bonus",
-    "edit_invitation_bonus": "Edit Invitation Bonus"
+    "edit_invitation_bonus": "Edit Invitation Bonus",
+    "active_criteria": "Active Criteria",
+    "membership_level": "Membership Level",
+    "please_enter_reward_amount": "Please enter the reward amount",
+    "please_enter_active_members": "Please enter the number of active members"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "Bonus Transfer",
     "affiliate_agent_rebate": "Agent Collaboration Commission",
     "referral_rebate": "Referral Commission",
-    "bouns_gift": "Bouns Gift"
+    "bouns_gift": "Bouns Gift",
+    "profit_sharing_commission": "Profit-sharing commission"
   },
   "kyc_type": {
     "id": "ID card",

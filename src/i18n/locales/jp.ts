@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "セールスアシスタント",
     "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
     "invitation_bonus": "招待ボーナス",
-    "invitation_bonus_settings": "招待ボーナス設定"
+    "invitation_bonus_settings": "招待ボーナス設定",
+    "invitation_roulette": "招待ルーレット"
   },
   "btn": {
     "query": "フィルター",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "先に画像と内容を生成してください",
     "please_select_KOL_account": "KOLアカウントを選択してください",
     "download_failed": "ダウンロード失敗",
-    "please_select_preview_copy": "プレビュー文案を選択してください"
+    "please_select_preview_copy": "プレビュー文案を選択してください",
+    "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "会員画面表示名",
     "member_promotion_display": "会員プロモーション",
     "add_invitation_bonus": "招待ボーナス追加",
-    "edit_invitation_bonus": "招待ボーナス編集"
+    "edit_invitation_bonus": "招待ボーナス編集",
+    "active_criteria": "アクティブ条件",
+    "membership_level": "会員レベル",
+    "please_enter_reward_amount": "報酬額を入力してください",
+    "please_enter_active_members": "アクティブ会員数を入力してください"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "ボーナス送金",
     "affiliate_agent_rebate": "エージェント協業コミッション",
     "referral_rebate": "紹介手数料",
-    "bouns_gift": "贈与金"
+    "bouns_gift": "贈与金",
+    "profit_sharing_commission": "株主への利益還元リベート"
   },
   "kyc_type": {
     "id": "IDカード",

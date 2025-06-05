@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "Assistente de vendas",
     "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
     "invitation_bonus": "Bônus de convite",
-    "invitation_bonus_settings": "Configuração do bônus de convite"
+    "invitation_bonus_settings": "Configuração do bônus de convite",
+    "invitation_roulette": "Roleta de convite"
   },
   "btn": {
     "query": "parâmetros",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro",
     "please_select_KOL_account": "Por favor, selecione uma conta KOL",
     "download_failed": "Falha ao baixar",
-    "please_select_preview_copy": "Por favor selecione o texto de visualização"
+    "please_select_preview_copy": "Por favor selecione o texto de visualização",
+    "the_number_active_members_cannot_less": "O número de membros ativos não pode ser menor ou igual a"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "Nome exibido do membro",
     "member_promotion_display": "Promoção para membros",
     "add_invitation_bonus": "Adicionar bônus de convite",
-    "edit_invitation_bonus": "Editar bônus de convite"
+    "edit_invitation_bonus": "Editar bônus de convite",
+    "active_criteria": "Critérios de atividade",
+    "membership_level": "Nível de associação",
+    "please_enter_reward_amount": "Por favor, insira o valor da recompensa",
+    "please_enter_active_members": "Por favor, insira o número de membros ativos"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "Transferência de Bônus",
     "affiliate_agent_rebate": "Comissão de Colaboração com Agente",
     "referral_rebate": "Comissão de Indicação",
-    "bouns_gift": "Presente de Bônus"
+    "bouns_gift": "Presente de Bônus",
+    "profit_sharing_commission": "Reembolso de divisão de lucros aos acionistas"
   },
   "kyc_type": {
     "id": "Carteira de identidade",

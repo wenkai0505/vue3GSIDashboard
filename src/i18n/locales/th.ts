@@ -564,7 +564,8 @@ export default {
     "sales_assistant": "ผู้ช่วยฝ่ายขาย",
     "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
     "invitation_bonus": "โบนัสเชิญชวน",
-    "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน"
+    "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
+    "invitation_roulette": "การเชิญรูเล็ต"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1553,7 +1554,8 @@ export default {
     "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน",
     "please_select_KOL_account": "กรุณาเลือกบัญชี KOL",
     "download_failed": "ดาวน์โหลดล้มเหลว",
-    "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง"
+    "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
+    "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1766,7 +1768,11 @@ export default {
     "member_display_name": "ชื่อที่แสดงฝั่งสมาชิก",
     "member_promotion_display": "การแสดงโปรโมชันฝั่งสมาชิก",
     "add_invitation_bonus": "เพิ่มโบนัสเชิญชวน",
-    "edit_invitation_bonus": "แก้ไขโบนัสเชิญชวน"
+    "edit_invitation_bonus": "แก้ไขโบนัสเชิญชวน",
+    "active_criteria": "เงื่อนไขความเคลื่อนไหว",
+    "membership_level": "ระดับสมาชิก",
+    "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
+    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2066,7 +2072,8 @@ export default {
     "bonus_wallet_trans": "การโอนโบนัส",
     "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
     "referral_rebate": "ค่าคอมมิชชั่นแนะนำ",
-    "bouns_gift": "เงินของขวัญ"
+    "bouns_gift": "เงินของขวัญ",
+    "profit_sharing_commission": "ส่วนลดคืนให้ผู้ถือหุ้น"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",
