@@ -562,7 +562,10 @@ export default {
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
     "sales_assistant": "ผู้ช่วยฝ่ายขาย",
-    "ai_kol_post_schedule": "AI KOL ตารางโพสต์"
+    "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
+    "invitation_bonus": "โบนัสเชิญชวน",
+    "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
+    "invitation_roulette": "การเชิญรูเล็ต"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1534,6 +1537,7 @@ export default {
     "please_enter_domain_name": "กรุณากรอกชื่อโดเมน",
     "please_enter_domain": "กรุณากรอกโดเมน",
     "cannot_less_than": "ไม่สามารถน้อยกว่าได้",
+    "cannot_less_than_equa": "ต้องไม่ต่ำกว่าหรือเท่ากับ",
     "cannot_be_approved": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถอนุมัติได้",
     "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้",
     "date_range_limit": "ช่วงวันที่ต้องไม่เกิน {dateRangeLimit} วัน",
@@ -1550,7 +1554,9 @@ export default {
     "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน",
     "please_select_KOL_account": "กรุณาเลือกบัญชี KOL",
     "download_failed": "ดาวน์โหลดล้มเหลว",
-    "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง"
+    "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
+    "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
+    "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1755,7 +1761,19 @@ export default {
     "preview_image": "แสดงตัวอย่างภาพ",
     "agent_identity": "สถานะตัวแทน",
     "generate_image_text": "สร้างภาพและข้อความ",
-    "regenerate_image": "สร้างภาพใหม่อีกครั้ง"
+    "regenerate_image": "สร้างภาพใหม่อีกครั้ง",
+    "settlement_toggle": "การเปิด/ปิดสถิติการชำระบัญชี",
+    "active_member_completion_method": "วิธีการบรรลุสมาชิกที่ใช้งานอยู่",
+    "single_qualifies": "บรรลุสกุลเงินเดียวถือว่าเข้าเงื่อนไข",
+    "tiered_reward_settings": "การตั้งค่ารางวัลแบบขั้นบันได",
+    "member_display_name": "ชื่อที่แสดงฝั่งสมาชิก",
+    "member_promotion_display": "การแสดงโปรโมชันฝั่งสมาชิก",
+    "add_invitation_bonus": "เพิ่มโบนัสเชิญชวน",
+    "edit_invitation_bonus": "แก้ไขโบนัสเชิญชวน",
+    "active_criteria": "เงื่อนไขความเคลื่อนไหว",
+    "membership_level": "ระดับสมาชิก",
+    "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
+    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2055,7 +2073,8 @@ export default {
     "bonus_wallet_trans": "การโอนโบนัส",
     "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
     "referral_rebate": "ค่าคอมมิชชั่นแนะนำ",
-    "bouns_gift": "เงินของขวัญ"
+    "bouns_gift": "เงินของขวัญ",
+    "profit_sharing_commission": "ส่วนลดคืนให้ผู้ถือหุ้น"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",

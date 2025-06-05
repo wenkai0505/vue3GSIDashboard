@@ -562,7 +562,10 @@ export default {
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
     "sales_assistant": "セールスアシスタント",
-    "ai_kol_post_schedule": "AI KOL 投稿スケジュール"
+    "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
+    "invitation_bonus": "招待ボーナス",
+    "invitation_bonus_settings": "招待ボーナス設定",
+    "invitation_roulette": "招待ルーレット"
   },
   "btn": {
     "query": "フィルター",
@@ -1534,6 +1537,7 @@ export default {
     "please_enter_domain_name": "ドメイン名を入力してください",
     "please_enter_domain": "ドメインを入力してください",
     "cannot_less_than": "より小さくすることはできません",
+    "cannot_less_than_equa": "以下または等しくできません",
     "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
     "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。",
     "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません",
@@ -1550,7 +1554,9 @@ export default {
     "please_generate_image": "先に画像と内容を生成してください",
     "please_select_KOL_account": "KOLアカウントを選択してください",
     "download_failed": "ダウンロード失敗",
-    "please_select_preview_copy": "プレビュー文案を選択してください"
+    "please_select_preview_copy": "プレビュー文案を選択してください",
+    "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません",
+    "active_member_cannot_empty": "「アクティブ会員数」は空にできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1755,7 +1761,19 @@ export default {
     "preview_image": "画像をプレビューする",
     "agent_identity": "代理の身分",
     "generate_image_text": "画像とテキストを生成",
-    "regenerate_image": "画像を再生成"
+    "regenerate_image": "画像を再生成",
+    "settlement_toggle": "精算統計の切り替え",
+    "active_member_completion_method": "アクティブ会員達成方法",
+    "single_qualifies": "単一通貨達成で条件クリア",
+    "tiered_reward_settings": "段階的報酬設定",
+    "member_display_name": "会員画面表示名",
+    "member_promotion_display": "会員プロモーション",
+    "add_invitation_bonus": "招待ボーナス追加",
+    "edit_invitation_bonus": "招待ボーナス編集",
+    "active_criteria": "アクティブ条件",
+    "membership_level": "会員レベル",
+    "please_enter_reward_amount": "報酬額を入力してください",
+    "please_enter_active_members": "アクティブ会員数を入力してください"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2055,7 +2073,8 @@ export default {
     "bonus_wallet_trans": "ボーナス送金",
     "affiliate_agent_rebate": "エージェント協業コミッション",
     "referral_rebate": "紹介手数料",
-    "bouns_gift": "贈与金"
+    "bouns_gift": "贈与金",
+    "profit_sharing_commission": "株主への利益還元リベート"
   },
   "kyc_type": {
     "id": "IDカード",

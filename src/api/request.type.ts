@@ -1095,6 +1095,41 @@ export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
 }
 
+export type InvitationBonusInfo = {
+  language: LANGUAGE_TYPE.Enums
+  title: string
+  description_page: string
+  images: string
+}
+export type AddInvitationBonusItem = {
+  content_setting: PromotionInfo[]
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  payout_method: number
+  turnover_rate: number
+  i18n: InvitationBonusInfo[]
+  labels: number[]
+  levelData: {
+    level_name: string
+    level: number
+    active_member_count: number | string
+    rewards: {
+      currency_id: number
+      reward_amount: number | string
+    }[]
+  }[]
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type UpdateInvitationBonusItem = AddInvitationBonusItem & {
+  id?: number
+}
+
 export type CollaborationContent = {
   lang: LANGUAGE_TYPE.Enums
   title: string

@@ -562,7 +562,10 @@ export default {
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
     "sales_assistant": "Pembantu Jualan",
-    "ai_kol_post_schedule": "Jadual Siaran AI KOL"
+    "ai_kol_post_schedule": "Jadual Siaran AI KOL",
+    "invitation_bonus": "Bonus Jemputan",
+    "invitation_bonus_settings": "Tetapan Bonus Jemputan",
+    "invitation_roulette": "Roda Jemputan"
   },
   "btn": {
     "query": "Parameter",
@@ -1534,6 +1537,7 @@ export default {
     "please_enter_domain_name": "Sila masukkan nama domain",
     "please_enter_domain": "Sila masukkan domain",
     "cannot_less_than": "Tidak boleh kurang daripada",
+    "cannot_less_than_equa": "Tidak boleh kurang atau sama",
     "cannot_be_approved": "Pesanan ini telah dibatalkan oleh pemain dan tidak boleh diluluskan.",
     "cannot_be_rejected": "Pesanan ini telah dibatalkan oleh pemain dan tidak boleh ditolak.",
     "date_range_limit": "Julat tarikh tidak boleh melebihi {dateRangeLimit} hari",
@@ -1550,7 +1554,9 @@ export default {
     "please_generate_image": "Sila jana imej dan kandungan terlebih dahulu",
     "please_select_KOL_account": "Sila pilih akaun KOL",
     "download_failed": "Gagal Memuat Turun",
-    "please_select_preview_copy": "Sila pilih salinan pratonton"
+    "please_select_preview_copy": "Sila pilih salinan pratonton",
+    "the_number_active_members_cannot_less": "Jumlah ahli aktif tidak boleh kurang atau sama",
+    "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -1755,7 +1761,19 @@ export default {
     "preview_image": "Pratonton Imej",
     "agent_identity": "Identiti ejen",
     "generate_image_text": "Hasilkan imej & teks",
-    "regenerate_image": "Jana semula imej"
+    "regenerate_image": "Jana semula imej",
+    "settlement_toggle": "Togol Statistik Penyelesaian",
+    "active_member_completion_method": "Kaedah Pencapaian Ahli Aktif",
+    "single_qualifies": "Memenuhi Satu Mata Wang Sudah Memenuhi",
+    "tiered_reward_settings": "Tetapan Ganjaran Bertingkat",
+    "member_display_name": "Nama Paparan Ahli",
+    "member_promotion_display": "Paparan Promosi Ahli",
+    "add_invitation_bonus": "Tambah Bonus Jemputan",
+    "edit_invitation_bonus": "Edit Bonus Jemputan",
+    "active_criteria": "Kriteria Aktif",
+    "membership_level": "Tahap Keahlian",
+    "please_enter_reward_amount": "Sila masukkan jumlah ganjaran",
+    "please_enter_active_members": "Sila masukkan bilangan ahli aktif"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2055,7 +2073,8 @@ export default {
     "bonus_wallet_trans": "Pemindahan Bonus",
     "affiliate_agent_rebate": "Komisen Kerjasama Ejen",
     "referral_rebate": "Komisen Rujukan",
-    "bouns_gift": "Hadiah Bonus"
+    "bouns_gift": "Hadiah Bonus",
+    "profit_sharing_commission": "Rebat Pembahagian Keuntungan kepada Pemegang Saham"
   },
   "kyc_type": {
     "id": "Kad Pengenalan",
