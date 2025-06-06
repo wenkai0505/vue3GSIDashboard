@@ -562,7 +562,10 @@ export default {
     "proxy_settings": "Configuración de proxy",
     "agent_report": "Informe del Agente",
     "sales_assistant": "Asistente de ventas",
-    "ai_kol_post_schedule": "Calendario de publicaciones AI KOL"
+    "ai_kol_post_schedule": "Calendario de publicaciones AI KOL",
+    "invitation_bonus": "Bono de invitación",
+    "invitation_bonus_settings": "Configuración del bono de invitación",
+    "invitation_roulette": "Ruleta de invitación"
   },
   "btn": {
     "query": "parámetros",
@@ -1276,7 +1279,9 @@ export default {
     "repeat_schedule": "Ubicar programación repetida",
     "publish_date": "Tiempo y fecha de publicación",
     "created_by": "Creado por",
-    "language": "Idioma"
+    "language": "Idioma",
+    "issue_no": "Número de emisión",
+    "last_updated": "Actualizado por"
   },
   "message": {
     "success": "Éxito",
@@ -1534,6 +1539,7 @@ export default {
     "please_enter_domain_name": "Por favor, ingrese el nombre de dominio",
     "please_enter_domain": "Por favor, ingrese el dominio",
     "cannot_less_than": "No puede ser menor que",
+    "cannot_less_than_equa": "No puede ser menor o igual a",
     "cannot_be_approved": "Esta orden ha sido cancelada por el jugador y no puede ser aprobada.",
     "cannot_be_rejected": "Esta orden ha sido cancelada por el jugador y no puede ser rechazada.",
     "date_range_limit": "El rango de fechas no puede exceder los {dateRangeLimit} días",
@@ -1550,7 +1556,9 @@ export default {
     "please_generate_image": "Por favor, genera primero la imagen y el contenido",
     "please_select_KOL_account": "Por favor seleccione una cuenta KOL",
     "download_failed": "Fallo de descarga",
-    "please_select_preview_copy": "Por favor selecciona el texto de vista previa"
+    "please_select_preview_copy": "Por favor selecciona el texto de vista previa",
+    "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
+    "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1755,7 +1763,19 @@ export default {
     "preview_image": "Vista previa de imagen",
     "agent_identity": "Identidad de agente",
     "generate_image_text": "Generar imagen y texto",
-    "regenerate_image": "Volver a generar imagen"
+    "regenerate_image": "Volver a generar imagen",
+    "settlement_toggle": "Alternar estadísticas de liquidación",
+    "active_member_completion_method": "Método de cumplimiento de miembros activos",
+    "single_qualifies": "Cumplir con una sola moneda califica",
+    "tiered_reward_settings": "Configuración de recompensas escalonadas",
+    "member_display_name": "Nombre mostrado del miembro",
+    "member_promotion_display": "Promoción del miembro",
+    "add_invitation_bonus": "Agregar bono de invitación",
+    "edit_invitation_bonus": "Editar bono de invitación",
+    "active_criteria": "Criterios de actividad",
+    "membership_level": "Nivel de membresía",
+    "please_enter_reward_amount": "Por favor ingresa la cantidad del premio",
+    "please_enter_active_members": "Por favor ingresa el número de miembros activos"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2055,7 +2075,8 @@ export default {
     "bonus_wallet_trans": "Transferencia de Bonos",
     "affiliate_agent_rebate": "Comisión por Colaboración con Agentes",
     "referral_rebate": "Comisión por Referidos",
-    "bouns_gift": "Regalo de Bono"
+    "bouns_gift": "Regalo de Bono",
+    "profit_sharing_commission": "Hipoteca de reparto de beneficios a accionistas"
   },
   "kyc_type": {
     "id": "Documento de identidad",

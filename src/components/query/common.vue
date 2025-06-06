@@ -36,6 +36,18 @@
                   :class="configs.useTimePicker ? 'time-picker' : 'date-picker'"
                 />
               </div>
+              <div v-else-if="config === 'useDatePickerSingle'" class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3">
+                <DateTimePickerSingle
+                  :date-time-model="dateTimeSelector"
+                  class="configs.useTimePicker ? 'time-picker' : 'date-picker'"
+                  :with-dense="true"
+                  :label="configs.customDateTimeLabelI18nKey"
+                  :with-outlined="true"
+                  :with-borderless="false"
+                  :useTimePicker="configs.useTimePicker"
+                  :on-update-date-time="onUpdateDateTime"
+                />
+              </div>
               <!-- 日期類型(申請日期/核准日期) -->
               <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-3 q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
@@ -141,6 +153,7 @@
 </script>
 <script lang="ts" setup>
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import DateTimePickerSingle from "@/components/query/dateTimePickerSingle.vue"
   import DateTimeQuickSelector from "@/components/query/buttons/dateTimeQuickSelector.vue"
   import dynamicComponent from "@/components/query/dynamicComponent.vue"
   import queryInput from "@/components/query/input.vue"
@@ -324,6 +337,11 @@
       } else {
         queryForm.end = undefined
       }
+    } else if (props.configs.useDatePickerSingle) {
+      if (!dateTimeSelector.from) {
+        return
+      }
+      queryForm.date = new Date(`${dateTimeSelector.from} ${dateTimeSelector.fromHms}`).valueOf()
     }
 
     // if (props.configs.useDateType && !queryForm?.dateType?.length) {
@@ -726,6 +744,13 @@
             dateTimeSelector.toHms = "23:59:59"
           }
         }
+      }
+    } else if (props.configs.useDatePickerSingle) {
+      if (!dateTimeSelector.from) {
+        dateTimeSelector.from = genDate(new Date(), "yyyy-MM-dd")
+      }
+      if (props.configs.useTimePicker) {
+        dateTimeSelector.fromHms = "00:00:00"
       }
     }
 
