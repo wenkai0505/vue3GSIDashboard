@@ -562,7 +562,10 @@ export default {
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
     "sales_assistant": "Sales Assistant",
-    "ai_kol_post_schedule": "AI KOL Post Schedule"
+    "ai_kol_post_schedule": "AI KOL Post Schedule",
+    "invitation_bonus": "Invitation Bonus",
+    "invitation_bonus_settings": "Invitation Bonus Settings",
+    "invitation_roulette": "Invitation Roulette"
   },
   "btn": {
     "query": "params",
@@ -1276,7 +1279,9 @@ export default {
     "repeat_schedule": "Repeat Schedule",
     "publish_date": "Publish Date & Time",
     "created_by": "Created By",
-    "language": "Language"
+    "language": "Language",
+    "issue_no": "Issue No.",
+    "last_updated": "Last updated by"
   },
   "message": {
     "success": "Success",
@@ -1534,6 +1539,7 @@ export default {
     "please_enter_domain_name": "Please enter the domain name",
     "please_enter_domain": "Please enter the domain",
     "cannot_less_than": "Cannot be less than",
+    "cannot_less_than_equa": "Cannot be less than or equal to",
     "cannot_be_approved": "This order has been canceled by the player and cannot be approved.",
     "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected.",
     "date_range_limit": "The date range cannot exceed {dateRangeLimit} days",
@@ -1550,7 +1556,9 @@ export default {
     "please_generate_image": "Please generate the image and content first",
     "please_select_KOL_account": "Please select a KOL account",
     "download_failed": "Download Failed",
-    "please_select_preview_copy": "Please select preview copy"
+    "please_select_preview_copy": "Please select preview copy",
+    "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to",
+    "active_member_cannot_empty": "Active member count cannot be empty"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1755,7 +1763,19 @@ export default {
     "preview_image": "Preview Image",
     "agent_identity": "Agent Identity",
     "generate_image_text": "Generate image & text",
-    "regenerate_image": "Regenerate image"
+    "regenerate_image": "Regenerate image",
+    "settlement_toggle": "Settlement Statistics Toggle",
+    "active_member_completion_method": "Active Member Completion Method",
+    "single_qualifies": "Meeting Single Currency Qualifies",
+    "tiered_reward_settings": "Tiered Reward Settings",
+    "member_display_name": "Member Display Name",
+    "member_promotion_display": "Member Promotion Display",
+    "add_invitation_bonus": "Add Invitation Bonus",
+    "edit_invitation_bonus": "Edit Invitation Bonus",
+    "active_criteria": "Active Criteria",
+    "membership_level": "Membership Level",
+    "please_enter_reward_amount": "Please enter the reward amount",
+    "please_enter_active_members": "Please enter the number of active members"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2055,7 +2075,8 @@ export default {
     "bonus_wallet_trans": "Bonus Transfer",
     "affiliate_agent_rebate": "Agent Collaboration Commission",
     "referral_rebate": "Referral Commission",
-    "bouns_gift": "Bouns Gift"
+    "bouns_gift": "Bouns Gift",
+    "profit_sharing_commission": "Profit-sharing commission"
   },
   "kyc_type": {
     "id": "ID card",
