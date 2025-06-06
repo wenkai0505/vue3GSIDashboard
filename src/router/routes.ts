@@ -1943,7 +1943,7 @@ export const routes: RouteRecordRaw[] = [
         component: () => import("pages/InvitationRoulette/Index.vue"),
         meta: {
           breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/InvitationRoulette" }],
-          icon: "money",
+          icon: "website_settings",
           menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
           // permission: [
           //   PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT
