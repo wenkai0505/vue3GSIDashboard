@@ -292,7 +292,8 @@
     shareholdersDetailCancel,
     shareholdersDetailExport,
     shareholderStatistics,
-    updateShareholderStatistics
+    updateShareholderStatistics,
+    getShareholderSingleEvent
   } from "@/api/shareholdersSetting"
 
   import type { ShareholdersCancell, ShareholdersDistribution, GetShareholdersDetails } from "@/api/request.type"
@@ -323,7 +324,6 @@
       item[field] = ""
     }
   }
-  const { status, rate_base, version } = route.query
   const isBatch = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -340,36 +340,56 @@
     queryForm.id = Number(event_id)
     catchQueryForm = queryForm
     await search(queryForm)
+    reLoadEventStatue()
   }
   onMounted(async () => {
     await queryStore.getGameTypeList()
   })
 
-  /*const dropdownData = reactive<{
-      tag: {
-        label: string
-        value: number
-      }[]
-    }>({
-      tag: []
-    })
-    //取得活動列表
-    const getTaglist = async (currency: number) => {
-      const { data } = await getTagList()
-
-      if (!data || !Object.keys(data).length) {
-        return
-      }
-      dropdownData.tag.length = 0
-      dropdownData.tag.push({ label: "", value: 0 })
-      data.list.forEach((item) => {
-        const newItem = {
-          label: item.name,
-          value: item.id
-        }
-        dropdownData.tag.push(newItem)
+  const status = ref(0)
+  const rate_base = ref(0)
+  const version = ref("")
+  async function reLoadEventStatue() {
+    const response = await getShareholderSingleEvent(event_id)
+    if (response?.code === 0) {
+      status.value = response.data.status
+      rate_base.value = response.data.rate_base
+      version.value = response.data.version
+    } else {
+      $q.notify({
+        type: "negative",
+        message: response.msg,
+        position: "top",
+        timeout: 300
       })
-    }*/
+    }
+  }
+
+  /*const dropdownData = reactive<{
+       tag: {
+         label: string
+         value: number
+       }[]
+     }>({
+       tag: []
+     })
+     //取得活動列表
+     const getTaglist = async (currency: number) => {
+       const { data } = await getTagList()
+
+       if (!data || !Object.keys(data).length) {
+         return
+       }
+       dropdownData.tag.length = 0
+       dropdownData.tag.push({ label: "", value: 0 })
+       data.list.forEach((item) => {
+         const newItem = {
+           label: item.name,
+           value: item.id
+         }
+         dropdownData.tag.push(newItem)
+       })
+     }*/
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const columns: CustomQTableProps["columns"] = [
       {
@@ -696,12 +716,12 @@
       })
     }
     /*statisticsDate.value = statisticsDate.value.map((stat) => {
-      const matched = queryStore.gameTypeList.find((item) => item.value === stat.game_type)
-      return {
-        ...stat,
-        type_name: matched ? GAME_TYPE.I18nKeys[stat.game_type as keyof typeof GAME_TYPE.I18nKeys] : undefined
-      }
-    })*/
+       const matched = queryStore.gameTypeList.find((item) => item.value === stat.game_type)
+       return {
+         ...stat,
+         type_name: matched ? GAME_TYPE.I18nKeys[stat.game_type as keyof typeof GAME_TYPE.I18nKeys] : undefined
+       }
+     })*/
     const currencyID = statisticsDate.value[0]?.currency_id || 1
 
     const existingGameTypeIDs = new Set(statisticsDate.value.map((item) => item.game_type))

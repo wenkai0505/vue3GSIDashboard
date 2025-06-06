@@ -113,6 +113,17 @@ export const shareholdersDetailExport = async (event_id: string) => {
   return response
 }
 
+//單一傭金事件
+export const getShareholderSingleEvent = async (event_id: string) => {
+  return await get<{ status: number; rate_base: number; version: string }>(
+    `/shareholders/events/${event_id}`,
+    {},
+    {
+      name: "getShareholderSingleEvent"
+    }
+  )
+}
+
 // 全部派發
 export const postShareholdersDetailDistAll = async (event_id: string) => {
   return post(

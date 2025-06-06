@@ -145,9 +145,6 @@
       },
       query: {
         currency,
-        rate_base,
-        status,
-        version,
         start,
         end
       }
