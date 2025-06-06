@@ -92,8 +92,12 @@
   const onSubmit = async (queryForm: any) => {
     console.log(queryForm.start)
     tableData.value.length = 0
+    totalSize.value = 0
     const res = await getReferralWheel(queryForm)
-    tableData.value.push(res.data)
+    if (res.data) {
+      tableData.value.push(res.data)
+      totalSize.value = 1
+    }
   }
   // 匯出
   const { getExportPath } = useExport()
