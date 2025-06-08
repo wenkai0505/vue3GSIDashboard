@@ -1281,7 +1281,8 @@ export default {
     "created_by": "Người tạo",
     "language": "Ngôn ngữ",
     "issue_no": "Số kỳ",
-    "last_updated": "Cập nhật lần cuối bởi"
+    "last_updated": "Cập nhật lần cuối bởi",
+    "first_deposit_at": "Thời gian gửi lần đầu"
   },
   "message": {
     "success": "Thành công",

@@ -1177,7 +1177,7 @@ export default {
     "failure_message": "",
     "new_users": "",
     "first_depositors_count": "",
-    "first_deposit_amount": "",
+    "first_deposit_amount": "Unang Halaga ng Deposito",
     "avg_first_deposit_amount": "",
     "retained_deposit_users": "",
     "depositors_count": "",
@@ -1279,7 +1279,8 @@ export default {
     "repeat_schedule": "",
     "publish_date": "",
     "created_by": "",
-    "language": ""
+    "language": "",
+    "first_deposit_at": "Unang Oras ng Deposito"
   },
   "message": {
     "success": "",

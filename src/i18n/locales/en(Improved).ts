@@ -1281,7 +1281,8 @@ export default {
     "created_by": "",
     "language": "",
     "issue_no": "",
-    "last_updated": ""
+    "last_updated": "",
+    "first_deposit_at": ""
   },
   "message": {
     "success": "",

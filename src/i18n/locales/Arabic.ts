@@ -1176,7 +1176,6 @@ export default {
     "failure_message": "رسالة الفشل",
     "new_users": "مستخدمون جدد",
     "first_depositors_count": "عدد أول المودعين",
-    "first_deposit_amount": "قيمة أول إيداع",
     "avg_first_deposit_amount": "متوسط قيمة أول إيداع لكل لاعب",
     "retained_deposit_users": "المستخدمون المحتفظون بإيداع",
     "depositors_count": "عدد المودعين",

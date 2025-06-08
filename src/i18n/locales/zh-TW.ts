@@ -1281,7 +1281,8 @@ export default {
     "created_by": "建立人員",
     "language": "語言",
     "issue_no": "期號",
-    "last_updated": "最後更新人員"
+    "last_updated": "最後更新人員",
+    "first_deposit_at": "首存時間"
   },
   "message": {
     "success": "成功",

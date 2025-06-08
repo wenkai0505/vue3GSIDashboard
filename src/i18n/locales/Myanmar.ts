@@ -1279,7 +1279,8 @@ export default {
     "repeat_schedule": "",
     "publish_date": "",
     "created_by": "",
-    "language": ""
+    "language": "",
+    "first_deposit_at": ""
   },
   "message": {
     "success": "",

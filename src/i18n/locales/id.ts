@@ -1281,7 +1281,8 @@ export default {
     "created_by": "Dibuat oleh",
     "language": "Bahasa",
     "issue_no": "Nomor periode",
-    "last_updated": "Diperbarui terakhir oleh"
+    "last_updated": "Diperbarui terakhir oleh",
+    "first_deposit_at": "Waktu Deposit Pertama"
   },
   "message": {
     "success": "Sukses",

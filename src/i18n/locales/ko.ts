@@ -1177,7 +1177,7 @@ export default {
     "failure_message": "",
     "new_users": "",
     "first_depositors_count": "",
-    "first_deposit_amount": "",
+    "first_deposit_amount": "첫 입금 금액",
     "avg_first_deposit_amount": "",
     "retained_deposit_users": "",
     "depositors_count": "",
@@ -1281,7 +1281,8 @@ export default {
     "created_by": "",
     "language": "",
     "issue_no": "",
-    "last_updated": ""
+    "last_updated": "",
+    "first_deposit_at": "첫 입금 시간"
   },
   "message": {
     "success": "",

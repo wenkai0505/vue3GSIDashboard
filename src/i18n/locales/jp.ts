@@ -1281,7 +1281,8 @@ export default {
     "created_by": "作成者",
     "language": "言語",
     "issue_no": "期号",
-    "last_updated": "最終更新者"
+    "last_updated": "最終更新者",
+    "first_deposit_at": "初回入金時間"
   },
   "message": {
     "success": "成功",

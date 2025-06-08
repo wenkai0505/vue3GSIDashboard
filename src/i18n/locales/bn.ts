@@ -1281,7 +1281,8 @@ export default {
     "created_by": "তৈরি করেছেন",
     "language": "ভাষা",
     "issue_no": "ইস্যু নম্বর",
-    "last_updated": "সর্বশেষ হালনাগাদ করেছেন"
+    "last_updated": "সর্বশেষ হালনাগাদ করেছেন",
+    "first_deposit_at": "প্রথম জমার সময়"
   },
   "message": {
     "success": "সফল হয়েছে",

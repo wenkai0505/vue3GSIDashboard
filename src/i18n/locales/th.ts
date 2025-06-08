@@ -1281,7 +1281,8 @@ export default {
     "created_by": "ผู้สร้าง",
     "language": "ภาษา",
     "issue_no": "หมายเลขงวด",
-    "last_updated": "อัปเดตล่าสุดโดย"
+    "last_updated": "อัปเดตล่าสุดโดย",
+    "first_deposit_at": "เวลาฝากเงินครั้งแรก"
   },
   "message": {
     "success": "ความสำเร็จ",

@@ -1177,7 +1177,7 @@ export default {
     "failure_message": "失败讯息",
     "new_users": "新用户",
     "first_depositors_count": "首存人数",
-    "first_deposit_amount": "首存金额",
+    "first_deposit_amount": "首存金額",
     "avg_first_deposit_amount": "人均首存金额",
     "retained_deposit_users": "续存人数",
     "depositors_count": "存款人数",
@@ -1281,7 +1281,8 @@ export default {
     "created_by": "建立人员",
     "language": "语言",
     "issue_no": "期号",
-    "last_updated": "最后更新人员"
+    "last_updated": "最后更新人员",
+    "first_deposit_at": "首存時間"
   },
   "message": {
     "success": "成功",

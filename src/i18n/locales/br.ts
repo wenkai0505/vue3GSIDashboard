@@ -1177,7 +1177,7 @@ export default {
     "failure_message": "Mensaje de Error",
     "new_users": "Nuevos Usuarios",
     "first_depositors_count": "Cantidad de Primeros Depositantes",
-    "first_deposit_amount": "Monto del Primer Depósito",
+    "first_deposit_amount": "Valor do primeiro depósito",
     "avg_first_deposit_amount": "Promedio del Primer Depósito por Jugador",
     "retained_deposit_users": "Usuarios Retenidos con Depósito",
     "depositors_count": "Cantidad de Depositantes",
@@ -1281,7 +1281,8 @@ export default {
     "created_by": "Criado por",
     "language": "Idioma",
     "issue_no": "Número da edição",
-    "last_updated": "Atualizado por"
+    "last_updated": "Atualizado por",
+    "first_deposit_at": "Hora de primeiro depósito"
   },
   "message": {
     "success": "Sucesso",

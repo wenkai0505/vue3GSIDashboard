@@ -1281,7 +1281,8 @@ export default {
     "created_by": "Created By",
     "language": "Language",
     "issue_no": "Issue No.",
-    "last_updated": "Last updated by"
+    "last_updated": "Last updated by",
+    "first_deposit_at": "First Deposit Time"
   },
   "message": {
     "success": "Success",
