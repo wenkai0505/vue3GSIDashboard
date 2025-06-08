@@ -562,7 +562,10 @@ export default {
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
     "sales_assistant": "Assistente de vendas",
-    "ai_kol_post_schedule": "Agendamento de postagem AI KOL"
+    "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
+    "invitation_bonus": "Bônus de convite",
+    "invitation_bonus_settings": "Configuração do bônus de convite",
+    "invitation_roulette": "Roleta de convite"
   },
   "btn": {
     "query": "parâmetros",
@@ -1174,7 +1177,7 @@ export default {
     "failure_message": "Mensaje de Error",
     "new_users": "Nuevos Usuarios",
     "first_depositors_count": "Cantidad de Primeros Depositantes",
-    "first_deposit_amount": "Monto del Primer Depósito",
+    "first_deposit_amount": "Valor do primeiro depósito",
     "avg_first_deposit_amount": "Promedio del Primer Depósito por Jugador",
     "retained_deposit_users": "Usuarios Retenidos con Depósito",
     "depositors_count": "Cantidad de Depositantes",
@@ -1276,7 +1279,10 @@ export default {
     "repeat_schedule": "Agendamento repetido",
     "publish_date": "Data e hora de publicação",
     "created_by": "Criado por",
-    "language": "Idioma"
+    "language": "Idioma",
+    "issue_no": "Número da edição",
+    "last_updated": "Atualizado por",
+    "first_deposit_at": "Hora de primeiro depósito"
   },
   "message": {
     "success": "Sucesso",
@@ -1534,6 +1540,7 @@ export default {
     "please_enter_domain_name": "Por favor, insira o nome do domínio",
     "please_enter_domain": "Por favor, insira o domínio",
     "cannot_less_than": "Não pode ser menor que",
+    "cannot_less_than_equa": "Não pode ser menor ou igual a",
     "cannot_be_approved": "Este pedido foi cancelado pelo jogador e não pode ser aprovado.",
     "cannot_be_rejected": "Este pedido foi cancelado pelo jogador e não pode ser rejeitado.",
     "date_range_limit": "O intervalo de datas não pode exceder {dateRangeLimit} dias",
@@ -1550,7 +1557,9 @@ export default {
     "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro",
     "please_select_KOL_account": "Por favor, selecione uma conta KOL",
     "download_failed": "Falha ao baixar",
-    "please_select_preview_copy": "Por favor selecione o texto de visualização"
+    "please_select_preview_copy": "Por favor selecione o texto de visualização",
+    "the_number_active_members_cannot_less": "O número de membros ativos não pode ser menor ou igual a",
+    "active_member_cannot_empty": "O número de membros ativos não pode estar vazio"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1755,7 +1764,19 @@ export default {
     "preview_image": "Visualizar imagem",
     "agent_identity": "Identidade de agente",
     "generate_image_text": "Gerar imagem e texto",
-    "regenerate_image": "Regenerar imagem"
+    "regenerate_image": "Regenerar imagem",
+    "settlement_toggle": "Alternar estatísticas de liquidação",
+    "active_member_completion_method": "Método de conclusão de membro ativo",
+    "single_qualifies": "Cumprir uma única moeda qualifica",
+    "tiered_reward_settings": "Configuração de recompensas em camadas",
+    "member_display_name": "Nome exibido do membro",
+    "member_promotion_display": "Promoção para membros",
+    "add_invitation_bonus": "Adicionar bônus de convite",
+    "edit_invitation_bonus": "Editar bônus de convite",
+    "active_criteria": "Critérios de atividade",
+    "membership_level": "Nível de associação",
+    "please_enter_reward_amount": "Por favor, insira o valor da recompensa",
+    "please_enter_active_members": "Por favor, insira o número de membros ativos"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2055,7 +2076,8 @@ export default {
     "bonus_wallet_trans": "Transferência de Bônus",
     "affiliate_agent_rebate": "Comissão de Colaboração com Agente",
     "referral_rebate": "Comissão de Indicação",
-    "bouns_gift": "Presente de Bônus"
+    "bouns_gift": "Presente de Bônus",
+    "profit_sharing_commission": "Reembolso de divisão de lucros aos acionistas"
   },
   "kyc_type": {
     "id": "Carteira de identidade",

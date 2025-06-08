@@ -562,7 +562,11 @@ export default {
     "proxy_settings": "代理设置",
     "agent_report": "代理報表",
     "sales_assistant": "销售助手",
-    "ai_kol_post_schedule": "AI KOL贴文排程"
+    "ai_kol_post_schedule": "AI KOL贴文排程",
+    "invitation_bonus": "邀请礼金",
+    "invitation_bonus_settings": "邀请礼金设置",
+    "invitation_roulette": "邀請輪盤",
+    "agent_quota": ""
   },
   "btn": {
     "query": "筛选",
@@ -1174,7 +1178,7 @@ export default {
     "failure_message": "失败讯息",
     "new_users": "新用户",
     "first_depositors_count": "首存人数",
-    "first_deposit_amount": "首存金额",
+    "first_deposit_amount": "首存金額",
     "avg_first_deposit_amount": "人均首存金额",
     "retained_deposit_users": "续存人数",
     "depositors_count": "存款人数",
@@ -1276,7 +1280,10 @@ export default {
     "repeat_schedule": "重复排程",
     "publish_date": "发布日期时间",
     "created_by": "建立人员",
-    "language": "语言"
+    "language": "语言",
+    "issue_no": "期号",
+    "last_updated": "最后更新人员",
+    "first_deposit_at": "首存時間"
   },
   "message": {
     "success": "成功",
@@ -1534,6 +1541,7 @@ export default {
     "please_enter_domain_name": "请输入网域名称",
     "please_enter_domain": "请输入网域",
     "cannot_less_than": "不可小于",
+    "cannot_less_than_equa": "不可小于和等于",
     "cannot_be_approved": "此订单已由玩家取消，无法通过",
     "cannot_be_rejected": "此订单已由玩家取消，无法拒绝",
     "date_range_limit": "日期区间不可超过 {dateRangeLimit} 天",
@@ -1550,7 +1558,9 @@ export default {
     "please_generate_image": "请先生成图片与内容",
     "please_select_KOL_account": "请选择KOL账号",
     "download_failed": "下載失敗",
-    "please_select_preview_copy": "请选择预览文案"
+    "please_select_preview_copy": "请选择预览文案",
+    "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于",
+    "active_member_cannot_empty": "「活跃会员数」不可为空"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1755,7 +1765,19 @@ export default {
     "preview_image": "预览图片",
     "agent_identity": "代理身分",
     "generate_image_text": "生成图文",
-    "regenerate_image": "重新生成图片"
+    "regenerate_image": "重新生成图片",
+    "settlement_toggle": "结算统计开关",
+    "active_member_completion_method": "活跃会员达成方式",
+    "single_qualifies": "单一币别达成即符合条件",
+    "tiered_reward_settings": "阶梯奖励设置",
+    "member_display_name": "会员端显示名称",
+    "member_promotion_display": "会员端广宣",
+    "add_invitation_bonus": "邀请礼金新增",
+    "edit_invitation_bonus": "邀请礼金编辑",
+    "active_criteria": "活跃条件",
+    "membership_level": "会员等级",
+    "please_enter_reward_amount": "请输入奖励金额",
+    "please_enter_active_members": "请输入活跃会员人数"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2055,7 +2077,8 @@ export default {
     "bonus_wallet_trans": "赠金转账",
     "affiliate_agent_rebate": "合营代理返佣",
     "referral_rebate": "上级返佣",
-    "bouns_gift": "礼金"
+    "bouns_gift": "礼金",
+    "profit_sharing_commission": "合盈股东返佣"
   },
   "kyc_type": {
     "id": "身分证",
