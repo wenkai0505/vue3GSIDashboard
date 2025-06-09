@@ -20,7 +20,8 @@ export enum Enums {
   JP = "jp",
   BN = "bn",
   SP = "sp",
-  BR = "br"
+  BR = "br",
+  BM = "bm"
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -35,7 +36,8 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.JP]: "common.japan",
   [Enums.BN]: "common.bn",
   [Enums.SP]: "common.sp",
-  [Enums.BR]: "common.br"
+  [Enums.BR]: "common.br",
+  [Enums.BM]: "common.bm"
 }
 
 export const Labels: Record<Enums, string> = {
@@ -47,9 +49,10 @@ export const Labels: Record<Enums, string> = {
   [Enums.CN]: "中文（简体）",
   [Enums.TW]: "中文（繁體）",
   [Enums.JP]: "日本語",
-  [Enums.BN]: "孟加拉語",
+  [Enums.BN]: "Bengali",
   [Enums.SP]: "Español",
-  [Enums.BR]: "Brazilian Portuguese"
+  [Enums.BR]: "Brazilian Portuguese",
+  [Enums.BM]: "Bahasa Melayu"
 }
 
 export const Abbreviation: Record<Enums, string> = {
@@ -62,5 +65,6 @@ export const Abbreviation: Record<Enums, string> = {
   [Enums.JP]: "JP",
   [Enums.BN]: "BN",
   [Enums.SP]: "SP",
-  [Enums.BR]: "BR"
+  [Enums.BR]: "BR",
+  [Enums.BM]: "BM"
 }

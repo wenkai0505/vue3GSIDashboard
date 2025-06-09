@@ -516,7 +516,10 @@
     }
     const res = await getExportExcel(sendData)
     if (res?.code === 0) {
-      const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
+      const fileUrl = res.data.path.startsWith("http://") || res.data.path.startsWith("https://")
+        ? res.data.path
+        : `${VITE_APP_BASE_API}/${res.data.path}`
+      // const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
       // 生成一個隱藏的 <a> 標籤
       const a = document.createElement("a")
       a.href = fileUrl
