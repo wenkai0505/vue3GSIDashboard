@@ -45,7 +45,7 @@
 
 <style scoped lang="scss">
   .ai-helper-content {
-    @apply absolute;
+    @apply fixed;
     width: 7.25rem;
     z-index: 10002;
     top: 9.125rem;

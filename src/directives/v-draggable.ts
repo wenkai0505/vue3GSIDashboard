@@ -10,7 +10,7 @@ const vDraggableCollision: ObjectDirective<HTMLElement, any> = {
     const computedStyle = getComputedStyle(el)
     el.style.touchAction = "none"
     el.style.userSelect = "none"
-    el.style.position = "absolute"
+    el.style.position = el.style.position || computedStyle.position || "absolute"
     el.style.top = el.style.top || computedStyle.top || "0px"
     el.style.left = el.style.left || computedStyle.left || "0px"
 
