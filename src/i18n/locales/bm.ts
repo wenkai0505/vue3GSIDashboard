@@ -655,7 +655,9 @@ export default {
     "add_schedule": "Tambah Jadual",
     "purchase_point_credits": "Beli kredit AI Point",
     "submit_order": "Hantar pesanan",
-    "download_images": "Muat Turun Gambar"
+    "download_images": "Muat Turun Gambar",
+    "add_quota": "Tambah Kuota",
+    "remove_quota": "Buang Kuota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +821,8 @@ export default {
     "x_second": "{num} saat",
     "no_reload": "Tiada Muat Semula",
     "is_betting": "Pertaruhan",
-    "aurora_admin_agent_account": "ID Ejen"
+    "aurora_admin_agent_account": "ID Ejen",
+    "code": "Kod"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1279,7 +1282,12 @@ export default {
     "repeat_schedule": "Jadual Berulang",
     "publish_date": "Tarikh & Masa Siaran",
     "created_by": "Dicipta oleh",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "issue_no": "Nombor isu",
+    "last_updated": "Dikemas kini oleh",
+    "first_deposit_at": "Masa Deposit Pertama",
+    "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
+    "created_by_account": "Pengendali"
   },
   "message": {
     "success": "Berjaya",
@@ -2302,5 +2310,10 @@ export default {
     "processing": "Sedang diproses",
     "success": "Berjaya",
     "failed": "Gagal"
+  },
+  "progress_status": {
+    "not_started": "Belum Bermula",
+    "in_progress": "Sedang Berjalan",
+    "ended": "Telah Tamat"
   }
 };

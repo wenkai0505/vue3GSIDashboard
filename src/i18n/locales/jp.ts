@@ -655,7 +655,9 @@ export default {
     "add_schedule": "スケジュールを追加",
     "purchase_point_credits": "AIポイントを購入する",
     "submit_order": "注文を送信する",
-    "download_images": "画像をダウンロード"
+    "download_images": "画像をダウンロード",
+    "add_quota": "クォータを追加",
+    "remove_quota": "クォータを削除"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -819,7 +821,8 @@ export default {
     "x_second": "{num} วินาที",
     "no_reload": "リロードしない",
     "is_betting": "ベット可能か",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "コード"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1279,7 +1282,12 @@ export default {
     "repeat_schedule": "繰り返しスケジュール",
     "publish_date": "公開日時",
     "created_by": "作成者",
-    "language": "言語"
+    "language": "言語",
+    "issue_no": "期号",
+    "last_updated": "最終更新者",
+    "first_deposit_at": "初回入金時間",
+    "cumulative_valid_new_members": "有効な新規会員数の累計",
+    "created_by_account": "操作人"
   },
   "message": {
     "success": "成功",
@@ -2302,5 +2310,10 @@ export default {
     "processing": "処理中",
     "success": "成功",
     "failed": "失敗"
+  },
+  "progress_status": {
+    "not_started": "未開始",
+    "in_progress": "進行中",
+    "ended": "終了済み"
   }
 };

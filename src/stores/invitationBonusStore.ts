@@ -25,7 +25,7 @@ export const useInvitationBonusStore = defineStore("invitationBonusStore", {
         payout_method: 1,
         turnover_rate: 0,
         i18n: [],
-        block_label_ids: [],
+        labels: [],
         levelData: [],
         metrics: []
       }

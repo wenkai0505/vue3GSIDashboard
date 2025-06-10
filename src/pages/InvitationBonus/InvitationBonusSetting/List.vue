@@ -14,7 +14,6 @@
               <th v-for="item in tableColumn">{{ item.label }}</th>
             </tr>
           </thead>
-          <!-- disabled => 讓整行不能拉取 -->
           <VueDraggableNext
             class="drag-container"
             :list="tableData"
@@ -24,39 +23,29 @@
           >
             <tr v-for="item in tableData">
               <td>
-                {{ item.id }}
-                <!-- TODO: 事件判斷drag status -->
-                <!-- <q-icon
-                  name="menu"
-                  class="drag-icon"
-                  @mouseenter="disabledDrag = false"
-                  @mouseleave="disabledDrag = true"
-                  @touchstart="disabledDrag = false"
-                  @touchend="disabledDrag = true"
-                /> -->
+                {{ item.campaign_no }}
               </td>
-              <td>{{ getDynamicLangValue(item.title) }}</td>
-              <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
-              <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
               <td>
-                {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
-                {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
+                {{ format(new Date(item.period_start_at), "yyyy-MM-dd") }} -
+                {{ format(new Date(item.period_end_at), "yyyy-MM-dd") }}
               </td>
-              <td>{{ item.currencies ? item.currencies.join("、") : "-" }}</td>
+              <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.payout_method)]) }}</td>
               <td>
-                <q-toggle
-                  v-model="item.enabled"
-                  color="green"
-                  @update:model-value="updatePromotionStatus($event, item.id)"
-                  :disable="!permission.edit"
-                />
+                {{ $t(PROGRESS_STATUS.I18nKeys[item.status as PROGRESS_STATUS.Enums] || "common.unknow") }}
               </td>
+              <td>{{ item.updated_by_username }}</td>
               <td v-if="permission.edit">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
               </td>
             </tr>
           </VueDraggableNext>
+          <!-- 查無資料 -->
+          <template v-if="!tableData.length">
+            <tr>
+              <td colspan="8" class="text-center">{{ $t("common.no_data") }}</td>
+            </tr>
+            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+          </template>
         </q-markup-table>
       </template>
     </query>
@@ -82,10 +71,10 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { getPromotionList, updatePromotionItemStatus, deletePromotionItem } from "@/api/promotion"
+  import { getInvitationBounsList, deletePromotionItem } from "@/api/invitationBouns"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { PROGRESS_STATUS, REWARD_TYPE } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useSiteStore } from "@/stores/siteStore"
@@ -125,51 +114,37 @@
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const columns: CustomQTableProps["columns"] = [
       {
-        name: "sorts",
-        label: t("table_header.order"),
-        field: "sorts",
+        name: "campaign_no",
+        label: t("table_header.issue_no"),
+        field: "campaign_no",
         sortable: false,
         align: "center"
       },
       {
-        name: "title",
-        label: t("query_params.event_name"),
-        field: "title",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "type",
-        label: t("query_params.event_type"),
-        field: "type",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "distribution_type",
-        label: t("query_params.distribution_type"),
-        field: "distribution_type",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "event_time",
+        name: "period_start_at",
         label: t("query_params.event_time"),
-        field: "event_time",
+        field: "period_start_at",
         sortable: false,
         align: "center"
       },
       {
-        name: "currencies",
-        label: t("table_header.currency"),
-        field: "currencies",
+        name: "payout_method",
+        label: t("query_params.distribution_type"),
+        field: "payout_method",
         sortable: false,
         align: "center"
       },
       {
-        name: "enabled",
-        label: t("table_header.active_disabled"),
-        field: "enabled",
+        name: "settlement_enabled",
+        label: t("table_header.status"),
+        field: "settlement_enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "updated_by_username",
+        label: t("table_header.last_updated"),
+        field: "updated_by_username",
         sortable: false,
         align: "center"
       },
@@ -191,29 +166,24 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useEventName: true,
-      useEventType: true,
-      useEnableStatus: true,
+      useDatePicker: true,
+      useProgressStatus: true,
       customDateTimeLabelI18nKey: "query_params.event_time",
       dateTimeIsUnnecessary: true
     }
-    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
-      baseConfig.useWalletType = true
-    }
-    baseConfig.useDatePicker = true
     return baseConfig
   })
 
-  let { search, tableData, totalSize } = useSearch(getPromotionList)
-  let catchQueryForm: Request.GetPromotionList
-  async function onSubmit(queryForm: Request.GetPromotionList) {
+  let { search, tableData, totalSize } = useSearch(getInvitationBounsList)
+  let catchQueryForm: Request.GetInvitationBonusList
+  async function onSubmit(queryForm: Request.GetInvitationBonusList) {
     catchQueryForm = queryForm
     await search(queryForm)
   }
 
-  function onAction(row: Response.generalPromotionListItem) {
+  function onAction(row: { id: number }) {
     router.push({
-      name: "TieredRewardSettingEdit",
+      name: "InvitationBonusSettingEdit",
       params: {
         id: row.id
       }
@@ -225,50 +195,6 @@
     } else {
       return REWARD_TYPE.Enums.Manual
     }
-  }
-
-  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
-    if (!data) return ""
-    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
-    if (nowLang in data) {
-      return data[nowLang]
-    } else {
-      // 没有 MYR 的值，则取第一个值
-      for (const key in data) {
-        return data[key as LANGUAGE_TYPE.Enums]
-      }
-    }
-    return ""
-  }
-
-  async function updatePromotionStatus(enabled: boolean, promotion_id: number) {
-    const payload: Request.UpdatePromotionItemStatus = {
-      id: promotion_id,
-      enabled
-    }
-    $q.loading.show()
-    try {
-      const { code, msg } = await updatePromotionItemStatus(payload)
-      if (code === 0) {
-        $q.notify({
-          color: "green",
-          message: t("message.edit_success"),
-          position: "top",
-          timeout: 1000
-        })
-      } else {
-        onSubmit(catchQueryForm)
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
-      }
-    } catch (error) {
-      $q.loading.hide()
-    }
-    $q.loading.hide()
   }
 
   async function onAdd() {

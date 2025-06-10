@@ -31,20 +31,22 @@
 
   onMounted(async () => {
     await queryStore.getCurrencyList()
-    form.value.levelData = [
-      {
-        level_name: "Lv1",
-        level: 1,
-        active_member_count: "",
-        rewards: []
-      }
-    ]
-    queryStore.currencyList.forEach((currency) => {
-      form.value.levelData[0].rewards.push({
-        currency_id: currency.value,
-        reward_amount: ""
+    if (form.value.levelData.length <= 0) {
+      form.value.levelData = [
+        {
+          level_name: "Lv1",
+          level: 1,
+          active_member_count: "",
+          rewards: []
+        }
+      ]
+      queryStore.currencyList.forEach((currency) => {
+        form.value.levelData[0].rewards.push({
+          currency_id: currency.value,
+          reward_amount: ""
+        })
       })
-    })
+    }
   })
 
   async function onSubmit() {
@@ -86,6 +88,19 @@
         }
       })
     }
+
+    //空字串API會報錯 所以強制給-1
+    form.value.metrics.forEach((item) => {
+      if (item.valid_bet === "") {
+        item.valid_bet = -1
+      }
+      if (item.deposit === "") {
+        item.deposit = -1
+      }
+    })
+    form.value.levelData.forEach((item: { active_member_count: string | number }) => {
+      item.active_member_count = parseInt(item.active_member_count)
+    })
 
     const { code, msg } = await AddInvitationBouns(form.value)
     if (code !== 0) {

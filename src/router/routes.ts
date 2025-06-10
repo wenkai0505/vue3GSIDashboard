@@ -754,6 +754,42 @@ export const routes: RouteRecordRaw[] = [
                 }
               }
             ]
+          },
+          {
+            path: "/InvitationBonus/InvitationBonusDetail",
+            component: () => import("pages/InvitationBonus/InvitationBonusDetail/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "邀請禮金設定明細", i18nKey: "menu.send_rewards_list", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_SETTINGS]
+            },
+            children: [
+              {
+                path: "",
+                name: "InvitationBonusDetailList",
+                component: () => import("pages/InvitationBonus/InvitationBonusDetail/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:campaign_id/:event_id",
+                name: "InvitationBonusDetail",
+                component: () => import("pages/InvitationBonus/InvitationBonusDetail/Detail.vue"),
+                meta: {
+                  backRouteName: "InvitationBonusDetailList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "NestedDetail/:campaign_id/:parent_id/:active_member_count",
+                name: "InvitationBonusDetailNestedDetail",
+                component: () => import("pages/InvitationBonus/InvitationBonusDetail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "InvitationBonusDetail",
+                  disableTabs: true
+                }
+              }
+            ]
           }
           /*
           {

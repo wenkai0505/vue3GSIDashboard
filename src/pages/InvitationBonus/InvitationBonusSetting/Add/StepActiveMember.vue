@@ -32,9 +32,7 @@
   const { nextPrevStep } = useStepper()
 
   onMounted(async () => {
-    await queryStore.getCurrencyList()
     form.value.metrics = []
-
     queryStore.currencyList.forEach((currency) => {
       form.value.metrics.push({
         currency_id: currency.value,

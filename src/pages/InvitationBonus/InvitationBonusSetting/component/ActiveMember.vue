@@ -106,9 +106,6 @@
       metric[field] = ""
     }
   }
-  onMounted(async () => {
-    await queryStore.getCurrencyList()
-  })
 </script>
 
 <style lang="scss" scoped>

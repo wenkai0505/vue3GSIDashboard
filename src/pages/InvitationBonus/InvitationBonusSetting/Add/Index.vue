@@ -28,9 +28,9 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref } from "vue"
+  import { computed, ref, onMounted } from "vue"
   import { useRouter } from "vue-router"
-  import { EVENT_TYPE } from "@/utils/constants"
+  import { useQueryStore } from "@/stores/queryStore"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"
   import StepEventInfo from "./StepEventInfo.vue"
@@ -40,7 +40,7 @@
   import DoneComp from "@/components/stepper/Done.vue"
 
   const router = useRouter()
-
+  const queryStore = useQueryStore()
   const stepLabels = computed(() => {
     return ["", "", "", "", "step_label.finish"]
   })
@@ -49,6 +49,9 @@
     return ["", "", "", "", "step_tip.added_successfully"]
   })
 
+  onMounted(async () => {
+    await queryStore.getCurrencyList()
+  })
   function SuccessFunc() {
     router.push({
       name: "InvitationBonusSettingList"

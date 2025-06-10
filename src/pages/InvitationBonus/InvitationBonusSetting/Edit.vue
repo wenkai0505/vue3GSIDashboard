@@ -1,18 +1,26 @@
 <template>
   <div class="q-pl-md q-pt-md q-pr-md">
-    <SubPage action-label-i18n-key="btn.add" :dialog-btn="true" @update:openDialog="openDialog" />
+    <SubPage
+      action-label-i18n-key="btn.edit"
+      @update:openDialog="openDialog"
+      back-label-i18n-key="menu.invitation_bonus"
+    />
   </div>
   <div v-if="showComponent" class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
         <EventInfo>
           <template #title>
-            <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
+            <div class="text-h5 text-bold text-dark">{{ $t("edit_form.edit_invitation_bonus") }}</div>
           </template>
         </EventInfo>
-        <q-separator class="q-my-md" />
         <BlockTags />
+        <q-separator class="q-my-md" />
 
+        <ActiveMember />
+        <q-separator class="q-my-md" />
+
+        <LevelAmount />
         <q-card-actions class="q-mt-xl q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
             {{ $t("btn.cancel") }}
@@ -34,37 +42,30 @@
   import { useI18n } from "vue-i18n"
   import { format } from "date-fns"
   import { storeToRefs } from "pinia"
-  import { usePromotionStore } from "@/stores/promotionStore"
+  import { useInvitationBonusStore } from "@/stores/invitationBonusStore"
   import { useSearch } from "@/hook/useSearch"
-  import { useSiteStore } from "@/stores/siteStore"
-  import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
-  import type * as Response from "@/api/response.type"
+  import { getInvitationBounsDetail, updateInvitationBounsItem } from "@/api/invitationBouns"
   import type * as Request from "@/api/request.type"
-  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { useQueryStore } from "@/stores/queryStore"
+  import { LANGUAGE_TYPE } from "@/utils/constants"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
-  import MemberLevelTags from "./component/MemberLevelTags.vue"
-  import CurrencyTags from "./component/CurrencyTags.vue"
-  import DepositMethodTags from "./component/DepositMethodTags.vue"
-  import SingleDepositThreshold from "./component/SingleDepositThreshold.vue"
-  import PromotionAmount from "./component/PromotionAmount.vue"
-  import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
-  import Product from "./component/Product.vue"
-  import PromotionGuild from "./component/PromotionGuild.vue"
+  import ActiveMember from "./component/ActiveMember.vue"
+  import LevelAmount from "./component/LevelAmount.vue"
+
   import { useEnv } from "src/hook/useEnv"
   import SubPage from "layouts/SubPage/Index.vue"
 
-  const promotionStore = usePromotionStore()
-  promotionStore.initPromotionItem()
-  const { promotionItem: form } = storeToRefs(promotionStore)
+  const invitationBonusStore = useInvitationBonusStore()
+  invitationBonusStore.initItem()
+  const { invitationBonusItem: form } = storeToRefs(invitationBonusStore)
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const siteStore = useSiteStore()
+  const queryStore = useQueryStore()
 
   const { envData } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
 
   const showComponent = ref(false)
 
@@ -72,82 +73,42 @@
     router.back()
   }
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getPromotionDetail)
-  onMounted(() => {
-    const id = route.params.id as string
+  const { search, spinShow, isSuccess, tableData } = useSearch(getInvitationBounsDetail)
+  const id = route.params.id as string
+  onMounted(async () => {
+    await queryStore.getCurrencyList()
     Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           goBack()
         }
-        form.value.mode = "edit"
-        form.value.id = tableData.value.id
-        form.value.type = tableData.value.type
-        form.value.category = tableData.value.category
-        form.value.offer_type = tableData.value.offer_type
-        form.value.show = tableData.value.show
-        form.value.start_date = format(new Date(tableData.value.start_date), "yyyy-MM-dd")
-        form.value.end_date = format(new Date(tableData.value.end_date), "yyyy-MM-dd")
-        form.value.allow_same_ip = tableData.value.allow_same_ip
-        form.value.auto_payout = tableData.value.auto_payout
-        form.value.audit_rate = tableData.value.audit_rate
 
-        form.value.wallet_type = tableData.value.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
-        //API來的資料把沒有的語系資料過濾掉
-        const validLangs = siteStore.langList.map((item) => item.label)
-        let filtered = tableData.value.details.filter((item: any) => validLangs.includes(item.lang))
-        //如果API來的資料沒有目前設定的語系要加上去
-        const promotionId = tableData.value.details[0].promotion_id
-        const newEntries = siteStore.langList
-          .filter((item) => !filtered.some((a: { lang: string }) => a.lang === item.label))
-          .map((lang) => {
-            return {
-              promotion_id: promotionId,
-              lang: lang.label,
-              title: "",
-              content: "",
-              image: ""
-            }
-          })
-        filtered = [...filtered, ...newEntries]
-        form.value.info = filtered.map((e: Response.PromotionDetail) => {
-          delete e.promotions_id
-          if (e.image.includes("uploads")) {
-            e.image = `${VITE_APP_BASE_API}/${e.image}`
+        form.value.settlement_enabled = tableData.value.settlement_enabled
+        form.value.start_date = format(new Date(tableData.value.period_start_at), "yyyy-MM-dd")
+        form.value.end_date = format(new Date(tableData.value.period_end_at), "yyyy-MM-dd")
+        form.value.payout_method = tableData.value.payout_method
+        form.value.turnover_rate = tableData.value.turnover_rate
+        form.value.i18n = tableData.value.i18n
+        form.value.labels = tableData.value.labels
+        form.value.levelData = tableData.value.levels
+        form.value.metrics = tableData.value.metrics
+
+        /*  form.value.i18n.forEach((item) => {
+          if (item.images.includes("referral_signup")) {
+            item.images = `${VITE_APP_BASE_API}/${item.images}`
           }
-          return e
+        })*/
+        form.value.metrics.forEach((item) => {
+          if (Number(item.valid_bet) === -1) {
+            item.valid_bet = ""
+          }
+          if (Number(item.deposit) === -1) {
+            item.deposit = ""
+          }
         })
 
-        form.value.block_label_ids = tableData.value.block_lebel.map((e: Response.PromotionBlockLebel) => e.label_id)
-        form.value.member_levels = tableData.value.member_level.map((e: Response.PromotionMemberLevel) => e.level_id)
-        form.value.payment_gateway = tableData.value.payment_gateway
-        if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
-          form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
-            form.value.rewardType = e.type
-            return {
-              currency: CURRENCY_TYPE.Enums[e.currency_id],
-              condition: parseFloat(e.condition),
-              type: e.type,
-              amount: parseFloat(e.amount),
-              limit: e.limit === "0" ? "" : e.limit
-            }
-          })
-        } else {
-          //投注優惠
-          form.value.mode = "edit"
-          form.value.reward = tableData.value.reward
-
-          const rewardList = tableData.value.reward.filter((item: { condition: string }) => item.condition !== "0")
-          if (rewardList.length > 0) {
-            form.value.rewardType = rewardList[0].type
-          }
-          form.value.settlement_type = tableData.value.settlement_type
-          form.value.settlement_week = tableData.value.settlement_week === 0 ? 1 : tableData.value.settlement_week
-          form.value.game_type = JSON.parse(tableData.value.game_type_json)
-          form.value.product_code = JSON.parse(tableData.value.product_code_json)
-        }
-
+        console.log(form.value)
         showComponent.value = true
       })
       .catch((e: any) => {
@@ -156,33 +117,33 @@
       })
   })
   function onCancel() {
-    router.push({ name: "PromotionSettingList" })
+    router.push({ name: "InvitationBonusSettingList" })
   }
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
+  function checkInfoValidity(info: Request.InvitationBonusInfo[]): boolean {
     for (let obj of info) {
       if (obj.title === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.please_enter_event_name")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          message: `${t("error_msg.please_enter_event_name")} (${t(LANGUAGE_TYPE.I18nKeys[obj.language])})`,
           position: "top",
           timeout: 1000
         })
         return false
-      } else if (obj.content === "") {
+      } else if (obj.description_page === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.language])})`,
           position: "top",
           timeout: 1000
         })
         return false
-      } else if (obj.image === "") {
+      } else if (obj.images === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[obj.language])})`,
           position: "top",
           timeout: 1000
         })
@@ -192,67 +153,56 @@
     return true
   }
 
-  //投注優惠金額有設定門檻時獎金是否為０
-  function checkLevelDataValidity() {
-    for (const levelItem of form.value.levelData) {
-      const level = levelItem.level
+  async function onSubmit() {
+    if (!checkInfoValidity(form.value.i18n)) {
+      return false
+    }
+    const levelData = form.value.levelData
 
-      for (const currencyItem of levelItem.currency) {
-        const { currency, condition, amount } = currencyItem
+    for (let i = 0; i < levelData.length; i++) {
+      const current = levelData[i]
 
-        if (condition !== "" && (Math.round(amount) === 0 || amount === "")) {
+      if (current.active_member_count === "") {
+        $q.notify({
+          type: "negative",
+          message: `${current.level_name}  ${t("error_msg.active_member_cannot_empty")}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+
+      const currentCount = Number(current.active_member_count)
+      for (let j = 0; j < i; j++) {
+        const prevCount = Number(levelData[j].active_member_count)
+        if (currentCount <= prevCount) {
           $q.notify({
-            color: "green",
-            message: `LV${level} 的 ${currency} ${t("error_msg.bonus_cannot_be_0")}`,
+            type: "negative",
+            message: `${current.level_name}  ${t("error_msg.the_number_active_members_cannot_less")} ${
+              levelData[j].level_name
+            }`,
             position: "top",
             timeout: 1000
           })
           return false
         }
       }
+
+      //處理 reward_amount 補 0
+      current.rewards.forEach((reward) => {
+        if (reward.reward_amount === "") {
+          reward.reward_amount = "0"
+        }
+      })
     }
 
-    return true
-  }
-  //存款優惠金額獎金是否為０
-  function checkCurrencyDataValidity() {
-    for (const currencyItem of form.value.reward) {
-      const { currency, condition, amount } = currencyItem
-
-      // 檢查 condition 為 0 或 amount 等於 0
-      if (Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") {
-        $q.notify({
-          color: "green",
-          message: `${currency} ${t("error_msg.amount_cannot_be_0")}`,
-          position: "top",
-          timeout: 1000
-        })
-        return false
-      }
-    }
-
-    return true
-  }
-  async function onSubmit() {
-    if (!checkInfoValidity(form.value.info)) {
-      return false
-    }
-
-    //投注優惠
-    if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
-      if (!checkLevelDataValidity()) {
-        return false
-      }
-    }
-    //存款優惠
-    if (form.value.type === EVENT_TYPE.Enums.DepositBonus) {
-      if (!checkCurrencyDataValidity()) {
-        return false
-      }
-    }
+    form.value.levelData.forEach((item: { active_member_count: string | number }) => {
+      item.active_member_count = parseInt(item.active_member_count)
+    })
 
     isLoading.value = true
-    const { code, msg } = await updatePromotionItem(form.value)
+
+    const { code, msg } = await updateInvitationBounsItem(form.value, parseInt(id))
     if (code !== 0) {
       $q.notify({
         type: "negative",
@@ -271,7 +221,7 @@
     }
 
     setTimeout(() => {
-      router.push({ name: "PromotionSettingList" })
+      router.push({ name: "InvitationBonusSettingList" })
       isLoading.value = false
     }, 500)
   }

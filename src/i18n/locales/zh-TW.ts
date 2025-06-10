@@ -565,7 +565,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL貼文排程",
     "invitation_bonus": "邀請禮金",
     "invitation_bonus_settings": "邀請禮金設定",
-    "invitation_roulette": "邀請輪盤"
+    "invitation_roulette": "邀請輪盤",
+    "agent_quota": "代理額度調整"
   },
   "btn": {
     "query": "篩選",
@@ -655,7 +656,9 @@ export default {
     "add_schedule": "新增排程",
     "purchase_point_credits": "購買AI Point點數",
     "submit_order": "提交訂單",
-    "download_images": "下載圖片"
+    "download_images": "下載圖片",
+    "add_quota": "增加額度",
+    "remove_quota": "扣除額度"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -819,7 +822,8 @@ export default {
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "單號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1279,7 +1283,12 @@ export default {
     "repeat_schedule": "重複排程",
     "publish_date": "發佈日期時間",
     "created_by": "建立人員",
-    "language": "語言"
+    "language": "語言",
+    "issue_no": "期號",
+    "last_updated": "最後更新人員",
+    "first_deposit_at": "首存時間",
+    "cumulative_valid_new_members": "累計有效新會員人數",
+    "created_by_account": "操作人"
   },
   "message": {
     "success": "成功",
@@ -2302,5 +2311,10 @@ export default {
     "processing": "處理中",
     "success": "處理成功",
     "failed": "處理失敗"
+  },
+  "progress_status": {
+    "not_started": "未開始",
+    "in_progress": "進行中",
+    "ended": "已結束"
   }
 };

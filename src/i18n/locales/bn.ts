@@ -655,7 +655,9 @@ export default {
     "add_schedule": "নতুন সূচি যোগ করুন",
     "purchase_point_credits": "এআই পয়েন্ট ক্রেডিট কিনুন",
     "submit_order": "অর্ডার জমা দিন",
-    "download_images": "ছবি ডাউনলোড"
+    "download_images": "ছবি ডাউনলোড",
+    "add_quota": "কোটা বাড়ান",
+    "remove_quota": "কোটা কমান"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -819,7 +821,8 @@ export default {
     "x_second": "{num} সেকেন্ড",
     "no_reload": "রিলোড নয়",
     "is_betting": "বাজি",
-    "aurora_admin_agent_account": "এজেন্ট আইডি"
+    "aurora_admin_agent_account": "এজেন্ট আইডি",
+    "code": "কোড"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1279,7 +1282,12 @@ export default {
     "repeat_schedule": "পুনরাবৃত্ত সময়সূচী",
     "publish_date": "প্রকাশের তারিখ ও সময়",
     "created_by": "তৈরি করেছেন",
-    "language": "ভাষা"
+    "language": "ভাষা",
+    "issue_no": "ইস্যু নম্বর",
+    "last_updated": "সর্বশেষ হালনাগাদ করেছেন",
+    "first_deposit_at": "প্রথম জমার সময়",
+    "cumulative_valid_new_members": "বৈধ নতুন সদস্যের মোট সংখ্যা",
+    "created_by_account": "অপারেটর"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -2302,5 +2310,10 @@ export default {
     "processing": "প্রক্রিয়াধীন",
     "success": "সফলভাবে সম্পন্ন",
     "failed": "ব্যর্থ হয়েছে"
+  },
+  "progress_status": {
+    "not_started": "এখনো শুরু হয়নি",
+    "in_progress": "চলমান",
+    "ended": "শেষ হয়ে গেছে"
   }
 };

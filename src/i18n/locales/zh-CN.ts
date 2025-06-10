@@ -565,7 +565,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL贴文排程",
     "invitation_bonus": "邀请礼金",
     "invitation_bonus_settings": "邀请礼金设置",
-    "invitation_roulette": "邀請輪盤"
+    "invitation_roulette": "邀請輪盤",
+    "agent_quota": ""
   },
   "btn": {
     "query": "筛选",
@@ -655,7 +656,9 @@ export default {
     "add_schedule": "新增排程",
     "purchase_point_credits": "购买AI Point点数",
     "submit_order": "提交订单",
-    "download_images": "下載圖片"
+    "download_images": "下載圖片",
+    "add_quota": "增加額度",
+    "remove_quota": "扣除額度"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -819,7 +822,8 @@ export default {
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "單號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1177,7 +1181,7 @@ export default {
     "failure_message": "失败讯息",
     "new_users": "新用户",
     "first_depositors_count": "首存人数",
-    "first_deposit_amount": "首存金额",
+    "first_deposit_amount": "首存金額",
     "avg_first_deposit_amount": "人均首存金额",
     "retained_deposit_users": "续存人数",
     "depositors_count": "存款人数",
@@ -1279,7 +1283,12 @@ export default {
     "repeat_schedule": "重复排程",
     "publish_date": "发布日期时间",
     "created_by": "建立人员",
-    "language": "语言"
+    "language": "语言",
+    "issue_no": "期号",
+    "last_updated": "最后更新人员",
+    "first_deposit_at": "首存時間",
+    "cumulative_valid_new_members": "累计有效新会员人数",
+    "created_by_account": "操作人"
   },
   "message": {
     "success": "成功",
@@ -2302,5 +2311,10 @@ export default {
     "processing": "处理中",
     "success": "处理成功",
     "failed": "处理失败"
+  },
+  "progress_status": {
+    "not_started": "未开始",
+    "in_progress": "进行中",
+    "ended": "已结束"
   }
 };

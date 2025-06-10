@@ -655,7 +655,9 @@ export default {
     "add_schedule": "Adicionar agendamento",
     "purchase_point_credits": "Comprar créditos AI Point",
     "submit_order": "Enviar pedido",
-    "download_images": "Baixar imagens"
+    "download_images": "Baixar imagens",
+    "add_quota": "Adicionar cota",
+    "remove_quota": "Remover cota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +821,8 @@ export default {
     "x_second": "{num} segundos",
     "no_reload": "Sem Recarregar",
     "is_betting": "É permitido apostar",
-    "aurora_admin_agent_account": "ID do Agente"
+    "aurora_admin_agent_account": "ID do Agente",
+    "code": "Código"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1177,7 +1180,7 @@ export default {
     "failure_message": "Mensaje de Error",
     "new_users": "Nuevos Usuarios",
     "first_depositors_count": "Cantidad de Primeros Depositantes",
-    "first_deposit_amount": "Monto del Primer Depósito",
+    "first_deposit_amount": "Valor do primeiro depósito",
     "avg_first_deposit_amount": "Promedio del Primer Depósito por Jugador",
     "retained_deposit_users": "Usuarios Retenidos con Depósito",
     "depositors_count": "Cantidad de Depositantes",
@@ -1279,7 +1282,12 @@ export default {
     "repeat_schedule": "Agendamento repetido",
     "publish_date": "Data e hora de publicação",
     "created_by": "Criado por",
-    "language": "Idioma"
+    "language": "Idioma",
+    "issue_no": "Número da edição",
+    "last_updated": "Atualizado por",
+    "first_deposit_at": "Hora de primeiro depósito",
+    "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
+    "created_by_account": "Operador"
   },
   "message": {
     "success": "Sucesso",
@@ -2302,5 +2310,10 @@ export default {
     "processing": "Processando",
     "success": "Sucesso",
     "failed": "Falha"
+  },
+  "progress_status": {
+    "not_started": "Ainda não iniciado",
+    "in_progress": "Em andamento",
+    "ended": "Encerrado"
   }
 };

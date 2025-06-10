@@ -1,7 +1,7 @@
 <template>
   <!-- 優惠金額設定 -->
   <q-card-section class="q-pb-xs">
-    <div class="text-subtitle2 text-bold">{{ $t("edit_form.tiered_reward_settings") }}</div>
+    <div class="text-subtitle2 text-bold q-mb-md">{{ $t("edit_form.tiered_reward_settings") }}</div>
 
     <q-markup-table no-hover square separator="none" 　class="no-hover">
       <thead class="bg-success">

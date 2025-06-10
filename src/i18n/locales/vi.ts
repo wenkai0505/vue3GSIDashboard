@@ -655,7 +655,9 @@ export default {
     "add_schedule": "Thêm lịch trình",
     "purchase_point_credits": "Mua điểm AI Point",
     "submit_order": "Gửi đơn hàng",
-    "download_images": "Tải hình ảnh"
+    "download_images": "Tải hình ảnh",
+    "add_quota": "Thêm hạn ngạch",
+    "remove_quota": "Xóa hạn ngạch"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +821,8 @@ export default {
     "x_second": "{num} 초",
     "no_reload": "Không tải lại",
     "is_betting": "Có thể đặt cược không",
-    "aurora_admin_agent_account": "ID đại lý"
+    "aurora_admin_agent_account": "ID đại lý",
+    "code": "Mã"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1279,7 +1282,12 @@ export default {
     "repeat_schedule": "Lập lịch lặp lại",
     "publish_date": "Ngày & Giờ đăng",
     "created_by": "Người tạo",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "issue_no": "Số kỳ",
+    "last_updated": "Cập nhật lần cuối bởi",
+    "first_deposit_at": "Thời gian gửi lần đầu",
+    "cumulative_valid_new_members": "Tổng số thành viên mới hợp lệ",
+    "created_by_account": "Người thực hiện"
   },
   "message": {
     "success": "Thành công",
@@ -2302,5 +2310,10 @@ export default {
     "processing": "Đang xử lý",
     "success": "Thành công",
     "failed": "Thất bại"
+  },
+  "progress_status": {
+    "not_started": "Chưa bắt đầu",
+    "in_progress": "Đang tiến hành",
+    "ended": "Đã kết thúc"
   }
 };
