@@ -325,7 +325,7 @@
       Notify.create({
         type: "positive",
         position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        message: t("message.success"),
         icon: "check",
         timeout: 1000
       })
