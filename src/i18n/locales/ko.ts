@@ -367,6 +367,8 @@ export default {
     "bm": "Malay",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "에이전트 할당량 조정",
+    "agent_quota": "Agent Quota",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": "초대 룰렛"
+    "invitation_roulette": "초대 룰렛",
+    "agent_quota": "에이전트 할당량 조정"
   },
   "btn": {
     "query": "",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": "이미지 다운로드"
+    "download_images": "이미지 다운로드",
+    "add_quota": "쿼터 추가",
+    "remove_quota": "쿼터 제거"
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} segundos",
     "no_reload": "Tidak memuat ulang",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": "코드"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1282,7 +1288,9 @@ export default {
     "language": "",
     "issue_no": "",
     "last_updated": "",
-    "first_deposit_at": "첫 입금 시간"
+    "first_deposit_at": "첫 입금 시간",
+    "cumulative_valid_new_members": "",
+    "created_by_account": "운영자"
   },
   "message": {
     "success": "",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
+  },
+  "progress_status": {
+    "not_started": "",
+    "in_progress": "",
+    "ended": ""
   }
 };

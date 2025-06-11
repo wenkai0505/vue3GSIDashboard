@@ -367,6 +367,8 @@ export default {
     "bm": "",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "Pag-aayos ng Quota ng Ahente",
+    "agent_quota": "Quota ng Ahente",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": "Imbitasyon Rulito"
+    "invitation_roulette": "Imbitasyon Rulito",
+    "agent_quota": "Pag-aayos ng Quota ng Ahente"
   },
   "btn": {
     "query": "",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": "I-download ang mga larawan"
+    "download_images": "I-download ang mga larawan",
+    "add_quota": "Magdagdag ng Quota",
+    "remove_quota": "Alisin ang Quota"
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +824,8 @@ export default {
     "x_second": "",
     "no_reload": "",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": "Kodigo"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1280,7 +1286,8 @@ export default {
     "publish_date": "",
     "created_by": "",
     "language": "",
-    "first_deposit_at": "Unang Oras ng Deposito"
+    "first_deposit_at": "Unang Oras ng Deposito",
+    "created_by_account": "Operator"
   },
   "message": {
     "success": "",
@@ -2299,5 +2306,6 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
-  }
+  },
+  "progress_status": {}
 };

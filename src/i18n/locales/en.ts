@@ -367,6 +367,8 @@ export default {
     "bm": "Malay",
     "numbers_only": "Numbers only",
     "choose_publish_platform": "Choose publish platform",
+    "agent_quota_adjustment": "Agent Quota Adjustment",
+    "agent_quota": "Agent Quota",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL Post Schedule",
     "invitation_bonus": "Invitation Bonus",
     "invitation_bonus_settings": "Invitation Bonus Settings",
-    "invitation_roulette": "Invitation Roulette"
+    "invitation_roulette": "Invitation Roulette",
+    "agent_quota": "Agent Quota Adjustment"
   },
   "btn": {
     "query": "params",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "Add Schedule",
     "purchase_point_credits": "Purchase AI Point credits",
     "submit_order": "Submit Order",
-    "download_images": "Download Images"
+    "download_images": "Download Images",
+    "add_quota": "Add Quota",
+    "remove_quota": "Remove Quota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} seconds",
     "no_reload": "No Reload",
     "is_betting": "Betting",
-    "aurora_admin_agent_account": "Agent ID"
+    "aurora_admin_agent_account": "Agent ID",
+    "code": "Code"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1282,7 +1288,9 @@ export default {
     "language": "Language",
     "issue_no": "Issue No.",
     "last_updated": "Last updated by",
-    "first_deposit_at": "First Deposit Time"
+    "first_deposit_at": "First Deposit Time",
+    "cumulative_valid_new_members": "Cumulative Valid New Members",
+    "created_by_account": "Operator"
   },
   "message": {
     "success": "Success",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "Processing",
     "success": "Success",
     "failed": "Failed"
+  },
+  "progress_status": {
+    "not_started": "Not Started",
+    "in_progress": "In Progress",
+    "ended": "Ended"
   }
 };

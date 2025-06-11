@@ -367,6 +367,8 @@ export default {
     "bm": "Malay",
     "numbers_only": "Apenas números são permitidos",
     "choose_publish_platform": "Escolher plataforma de publicação",
+    "agent_quota_adjustment": "Ajuste de cota de agente",
+    "agent_quota": "Quota de agente",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
     "invitation_bonus": "Bônus de convite",
     "invitation_bonus_settings": "Configuração do bônus de convite",
-    "invitation_roulette": "Roleta de convite"
+    "invitation_roulette": "Roleta de convite",
+    "agent_quota": "Ajuste de cota de agente"
   },
   "btn": {
     "query": "parâmetros",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "Adicionar agendamento",
     "purchase_point_credits": "Comprar créditos AI Point",
     "submit_order": "Enviar pedido",
-    "download_images": "Baixar imagens"
+    "download_images": "Baixar imagens",
+    "add_quota": "Adicionar cota",
+    "remove_quota": "Remover cota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} segundos",
     "no_reload": "Sem Recarregar",
     "is_betting": "É permitido apostar",
-    "aurora_admin_agent_account": "ID do Agente"
+    "aurora_admin_agent_account": "ID do Agente",
+    "code": "Código"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1282,7 +1288,9 @@ export default {
     "language": "Idioma",
     "issue_no": "Número da edição",
     "last_updated": "Atualizado por",
-    "first_deposit_at": "Hora de primeiro depósito"
+    "first_deposit_at": "Hora de primeiro depósito",
+    "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
+    "created_by_account": "Operador"
   },
   "message": {
     "success": "Sucesso",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "Processando",
     "success": "Sucesso",
     "failed": "Falha"
+  },
+  "progress_status": {
+    "not_started": "Ainda não iniciado",
+    "in_progress": "Em andamento",
+    "ended": "Encerrado"
   }
 };

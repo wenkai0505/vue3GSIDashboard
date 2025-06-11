@@ -367,6 +367,8 @@ export default {
     "bm": "Bahasa Melayu",
     "numbers_only": "Hanya boleh masukkan nombor",
     "choose_publish_platform": "Pilih platform penerbitan",
+    "agent_quota_adjustment": "Penyesuaian Kuota Ejen",
+    "agent_quota": "Kuota Ejen",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "Jadual Siaran AI KOL",
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
-    "invitation_roulette": "Roda Jemputan"
+    "invitation_roulette": "Roda Jemputan",
+    "agent_quota": "Penyesuaian Kuota Ejen"
   },
   "btn": {
     "query": "Parameter",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "Tambah Jadual",
     "purchase_point_credits": "Beli kredit AI Point",
     "submit_order": "Hantar pesanan",
-    "download_images": "Muat Turun Gambar"
+    "download_images": "Muat Turun Gambar",
+    "add_quota": "Tambah Kuota",
+    "remove_quota": "Buang Kuota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} saat",
     "no_reload": "Tiada Muat Semula",
     "is_betting": "Pertaruhan",
-    "aurora_admin_agent_account": "ID Ejen"
+    "aurora_admin_agent_account": "ID Ejen",
+    "code": "Kod"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1282,7 +1288,9 @@ export default {
     "language": "Bahasa",
     "issue_no": "Nombor isu",
     "last_updated": "Dikemas kini oleh",
-    "first_deposit_at": "Masa Deposit Pertama"
+    "first_deposit_at": "Masa Deposit Pertama",
+    "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
+    "created_by_account": "Pengendali"
   },
   "message": {
     "success": "Berjaya",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "Sedang diproses",
     "success": "Berjaya",
     "failed": "Gagal"
+  },
+  "progress_status": {
+    "not_started": "Belum Bermula",
+    "in_progress": "Sedang Berjalan",
+    "ended": "Telah Tamat"
   }
 };

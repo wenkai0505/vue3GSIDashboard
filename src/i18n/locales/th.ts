@@ -367,6 +367,8 @@ export default {
     "bm": "Malay",
     "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
     "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่",
+    "agent_quota_adjustment": "การปรับโควตาตัวแทน",
+    "agent_quota": "エージェントのクォータ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
     "invitation_bonus": "โบนัสเชิญชวน",
     "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
-    "invitation_roulette": "การเชิญรูเล็ต"
+    "invitation_roulette": "การเชิญรูเล็ต",
+    "agent_quota": "การปรับโควตาตัวแทน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "เพิ่มการตั้งเวลา",
     "purchase_point_credits": "ซื้อเครดิต AI Point",
     "submit_order": "ส่งคำสั่งซื้อ",
-    "download_images": "ดาวน์โหลดภาพ"
+    "download_images": "ดาวน์โหลดภาพ",
+    "add_quota": "เพิ่มโควต้า",
+    "remove_quota": "ลดโควต้า"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} giây",
     "no_reload": "ไม่รีโหลด",
     "is_betting": "สามารถเดิมพันได้หรือไม่",
-    "aurora_admin_agent_account": "รหัสตัวแทน"
+    "aurora_admin_agent_account": "รหัสตัวแทน",
+    "code": "รหัส"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1282,7 +1288,9 @@ export default {
     "language": "ภาษา",
     "issue_no": "หมายเลขงวด",
     "last_updated": "อัปเดตล่าสุดโดย",
-    "first_deposit_at": "เวลาฝากเงินครั้งแรก"
+    "first_deposit_at": "เวลาฝากเงินครั้งแรก",
+    "cumulative_valid_new_members": "จำนวนสมาชิกใหม่ที่มีผลรวมทั้งหมด",
+    "created_by_account": "ผู้ดำเนินการ"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "กำลังดำเนินการ",
     "success": "ดำเนินการสำเร็จ",
     "failed": "ล้มเหลว"
+  },
+  "progress_status": {
+    "not_started": "ยังไม่เริ่ม",
+    "in_progress": "กำลังดำเนินการ",
+    "ended": "สิ้นสุดแล้ว"
   }
 };

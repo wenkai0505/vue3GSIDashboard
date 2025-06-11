@@ -2296,5 +2296,6 @@ export default {
     "processing": "قيد المعالجة",
     "success": "نجاح",
     "failed": "فشل"
-  }
+  },
+  "progress_status": {}
 };

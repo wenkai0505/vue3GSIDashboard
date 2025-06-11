@@ -367,6 +367,8 @@ export default {
     "bm": "馬來語",
     "numbers_only": "僅可填入數字",
     "choose_publish_platform": "选择发布平台",
+    "agent_quota_adjustment": "代理額度調整",
+    "agent_quota": "代理額度",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL贴文排程",
     "invitation_bonus": "邀请礼金",
     "invitation_bonus_settings": "邀请礼金设置",
-    "invitation_roulette": "邀請輪盤"
+    "invitation_roulette": "邀請輪盤",
+    "agent_quota": "代理額度調整"
   },
   "btn": {
     "query": "筛选",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "新增排程",
     "purchase_point_credits": "购买AI Point点数",
     "submit_order": "提交订单",
-    "download_images": "下載圖片"
+    "download_images": "下載圖片",
+    "add_quota": "增加額度",
+    "remove_quota": "扣除額度"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "單號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1282,7 +1288,9 @@ export default {
     "language": "语言",
     "issue_no": "期号",
     "last_updated": "最后更新人员",
-    "first_deposit_at": "首存時間"
+    "first_deposit_at": "首存時間",
+    "cumulative_valid_new_members": "累计有效新会员人数",
+    "created_by_account": "操作人"
   },
   "message": {
     "success": "成功",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "处理中",
     "success": "处理成功",
     "failed": "处理失败"
+  },
+  "progress_status": {
+    "not_started": "未开始",
+    "in_progress": "进行中",
+    "ended": "已结束"
   }
 };
