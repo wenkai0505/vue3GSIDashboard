@@ -593,5 +593,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail",
 
   [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
-  [Enums.A_F_HOME_SETTING]: "menu.dashboard"
+  [Enums.A_F_HOME_SETTING]: "menu.dashboard",
+
+  [Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT]: "menu.invitation_bonus",
+  [Enums.A_F_REFERRAL_SIGNUP_SETTING]: "menu.invitation_bonus_settings",
+  [Enums.A_F_REFERRAL_SIGNUP_DETAIL]: "menu.send_rewards_list"
 }

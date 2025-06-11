@@ -29,7 +29,15 @@
               </q-td>
               <!-- 狀態 -->
               <q-td key="status" :props="props">
-                {{ $t(PROCESS_STATUS.I18nKeys[props.row.status as PROCESS_STATUS.Enums] || "common.unknow") }}
+                <template v-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED">
+                  {{ $t("common.published") }}
+                </template>
+                <template v-else-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_CANCELED">
+                  {{ $t("process_status.cancelled") }}
+                </template>
+                <template v-else-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED">
+                  {{ $t("common.unpublished") }}
+                </template>
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
