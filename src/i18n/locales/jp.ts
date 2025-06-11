@@ -367,6 +367,8 @@ export default {
     "bm": "Malay",
     "numbers_only": "数字のみ入力可能",
     "choose_publish_platform": "公開プラットフォームを選択",
+    "agent_quota_adjustment": "エージェントクォータ調整",
+    "agent_quota": "エージェントクォータ",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
     "invitation_bonus": "招待ボーナス",
     "invitation_bonus_settings": "招待ボーナス設定",
-    "invitation_roulette": "招待ルーレット"
+    "invitation_roulette": "招待ルーレット",
+    "agent_quota": "エージェントクォータ調整"
   },
   "btn": {
     "query": "フィルター",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "スケジュールを追加",
     "purchase_point_credits": "AIポイントを購入する",
     "submit_order": "注文を送信する",
-    "download_images": "画像をダウンロード"
+    "download_images": "画像をダウンロード",
+    "add_quota": "クォータを追加",
+    "remove_quota": "クォータを削除"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} วินาที",
     "no_reload": "リロードしない",
     "is_betting": "ベット可能か",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "コード"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1282,7 +1288,9 @@ export default {
     "language": "言語",
     "issue_no": "期号",
     "last_updated": "最終更新者",
-    "first_deposit_at": "初回入金時間"
+    "first_deposit_at": "初回入金時間",
+    "cumulative_valid_new_members": "有効な新規会員数の累計",
+    "created_by_account": "操作人"
   },
   "message": {
     "success": "成功",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "処理中",
     "success": "成功",
     "failed": "失敗"
+  },
+  "progress_status": {
+    "not_started": "未開始",
+    "in_progress": "進行中",
+    "ended": "終了済み"
   }
 };

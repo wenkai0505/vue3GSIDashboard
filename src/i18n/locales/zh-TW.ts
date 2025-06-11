@@ -367,6 +367,8 @@ export default {
     "bm": "馬來語",
     "numbers_only": "仅可填入数字",
     "choose_publish_platform": "選擇發佈平台",
+    "agent_quota_adjustment": "代理額度調整",
+    "agent_quota": "代理額度",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -656,7 +658,9 @@ export default {
     "add_schedule": "新增排程",
     "purchase_point_credits": "購買AI Point點數",
     "submit_order": "提交訂單",
-    "download_images": "下載圖片"
+    "download_images": "下載圖片",
+    "add_quota": "增加額度",
+    "remove_quota": "扣除額度"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -820,7 +824,8 @@ export default {
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "單號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1283,7 +1288,9 @@ export default {
     "language": "語言",
     "issue_no": "期號",
     "last_updated": "最後更新人員",
-    "first_deposit_at": "首存時間"
+    "first_deposit_at": "首存時間",
+    "cumulative_valid_new_members": "累計有效新會員人數",
+    "created_by_account": "操作人"
   },
   "message": {
     "success": "成功",
@@ -2306,5 +2313,10 @@ export default {
     "processing": "處理中",
     "success": "處理成功",
     "failed": "處理失敗"
+  },
+  "progress_status": {
+    "not_started": "未開始",
+    "in_progress": "進行中",
+    "ended": "已結束"
   }
 };

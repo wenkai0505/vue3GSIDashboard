@@ -1779,3 +1779,24 @@ export type GetAuroraOverviewReportList = BaseRequest & {
   start: number
   end: number
 }
+
+export type GetMemberAgentQuotaList = BaseRequest & {
+  code: string
+  account: string
+  currency_id: number
+  type: number
+  start: number
+  end: number
+}
+
+export type GetMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+}
+
+export type EditMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+  type: number
+  amount: number
+}

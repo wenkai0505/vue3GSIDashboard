@@ -454,7 +454,8 @@
     "gamingSiteAll",
     "calculateType",
     "receiveDateType",
-    "bettingStatus"
+    "bettingStatus",
+    "agentQuotaAdjustType"
   ]
 
   // 映射配置和相應的name值
@@ -507,6 +508,7 @@
     useEventName: "title",
     useEventType: "type",
     useDistributionStatus: "status",
+    useCode: "code",
     useCommissionGroup: "commissionGroup",
     useRewardType: "rewardType",
     useMonitoringType: "monitoringType",
@@ -546,7 +548,8 @@
     useGamingSite: "gaming_site",
     useGamingSiteAll: "gaming_site",
     useCalculateType: "calculate_type",
-    useBettingStatus: "enable"
+    useBettingStatus: "enable",
+    useAgentQuotaAdjustType: "type"
   }
 
   const resetFields = Object.keys(configToNameMap)

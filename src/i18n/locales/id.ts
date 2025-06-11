@@ -367,6 +367,8 @@ export default {
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
     "choose_publish_platform": "Pilih platform publikasi",
+    "agent_quota_adjustment": "Penyesuaian Kuota Agen",
+    "agent_quota": "Kuota Agen",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
     "invitation_bonus": "Bonus Undangan",
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
-    "invitation_roulette": "Roda Undangan"
+    "invitation_roulette": "Roda Undangan",
+    "agent_quota": "Penyesuaian Kuota Agen"
   },
   "btn": {
     "query": "parameter",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "Tambah Jadwal",
     "purchase_point_credits": "Beli kredit AI Point",
     "submit_order": "Kirim pesanan",
-    "download_images": "Unduh Gambar"
+    "download_images": "Unduh Gambar",
+    "add_quota": "Tambah Kuota",
+    "remove_quota": "Hapus Kuota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} segundos",
     "no_reload": "No recargar",
     "is_betting": "Apakah bisa bertaruh",
-    "aurora_admin_agent_account": "ID Agen"
+    "aurora_admin_agent_account": "ID Agen",
+    "code": "Kode"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1282,7 +1288,9 @@ export default {
     "language": "Bahasa",
     "issue_no": "Nomor periode",
     "last_updated": "Diperbarui terakhir oleh",
-    "first_deposit_at": "Waktu Deposit Pertama"
+    "first_deposit_at": "Waktu Deposit Pertama",
+    "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
+    "created_by_account": "Pengendali"
   },
   "message": {
     "success": "Sukses",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "Sedang diproses",
     "success": "Berhasil",
     "failed": "Gagal"
+  },
+  "progress_status": {
+    "not_started": "Belum Dimulai",
+    "in_progress": "Sedang Berlangsung",
+    "ended": "Sudah Berakhir"
   }
 };

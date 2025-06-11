@@ -338,6 +338,29 @@
         </template>
       </q-table>
 
+      <!-- 代理額度 -->
+      <q-card-section class="q-pb-xs" v-if="!siteStore.isCredit">
+        <div class="text-h6 text-bold">{{ $t("common.agent_quota") }}</div>
+      </q-card-section>
+      <q-table
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="agentQuota"
+        :columns="balanceTableColumn"
+        row-key="currency"
+        table-header-class="bg-success"
+        v-if="!siteStore.isCredit"
+      >
+        <template #body="props">
+          <q-tr :props="props">
+            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+              {{ props.row[col.name] }}
+            </q-td>
+          </q-tr>
+        </template>
+      </q-table>
+
       <q-card-actions class="action-btns" :style="{ width: elementWidth + 'px' }" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" type="reset">
           {{ $t("btn.cancel") }}
@@ -542,6 +565,7 @@
 
   const currency: Ref<CurrencyBalances[]> = ref([])
   const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([])
+  const agentQuota: Ref<CurrencyBalances[]> = ref([])
 
   function goBack() {
     router.back()
@@ -634,9 +658,17 @@
                     "common.unknow"
                 }
               }
+              if (!agentQuota.value[wallet.wallet_type]) {
+                agentQuota.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
+              }
               // 將當前錢包的 balance 值寫入對應的貨幣
               currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
               currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
+              agentQuota.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
             }
           }
         )

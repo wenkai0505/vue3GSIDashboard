@@ -367,6 +367,8 @@ export default {
     "bm": "Malay",
     "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
     "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন",
+    "agent_quota_adjustment": "এজেন্ট কোটা সমন্বয়",
+    "agent_quota": "এজেন্ট কোটা",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -565,7 +567,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
-    "invitation_roulette": "আমন্ত্রণ রুলেট"
+    "invitation_roulette": "আমন্ত্রণ রুলেট",
+    "agent_quota": "এজেন্ট কোটা সমন্বয়"
   },
   "btn": {
     "query": "প্যারাম",
@@ -655,7 +658,9 @@ export default {
     "add_schedule": "নতুন সূচি যোগ করুন",
     "purchase_point_credits": "এআই পয়েন্ট ক্রেডিট কিনুন",
     "submit_order": "অর্ডার জমা দিন",
-    "download_images": "ছবি ডাউনলোড"
+    "download_images": "ছবি ডাউনলোড",
+    "add_quota": "কোটা বাড়ান",
+    "remove_quota": "কোটা কমান"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -819,7 +824,8 @@ export default {
     "x_second": "{num} সেকেন্ড",
     "no_reload": "রিলোড নয়",
     "is_betting": "বাজি",
-    "aurora_admin_agent_account": "এজেন্ট আইডি"
+    "aurora_admin_agent_account": "এজেন্ট আইডি",
+    "code": "কোড"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1282,7 +1288,9 @@ export default {
     "language": "ভাষা",
     "issue_no": "ইস্যু নম্বর",
     "last_updated": "সর্বশেষ হালনাগাদ করেছেন",
-    "first_deposit_at": "প্রথম জমার সময়"
+    "first_deposit_at": "প্রথম জমার সময়",
+    "cumulative_valid_new_members": "বৈধ নতুন সদস্যের মোট সংখ্যা",
+    "created_by_account": "অপারেটর"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -2305,5 +2313,10 @@ export default {
     "processing": "প্রক্রিয়াধীন",
     "success": "সফলভাবে সম্পন্ন",
     "failed": "ব্যর্থ হয়েছে"
+  },
+  "progress_status": {
+    "not_started": "এখনো শুরু হয়নি",
+    "in_progress": "চলমান",
+    "ended": "শেষ হয়ে গেছে"
   }
 };
