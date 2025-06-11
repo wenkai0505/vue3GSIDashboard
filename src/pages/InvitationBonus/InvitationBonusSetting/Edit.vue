@@ -44,6 +44,8 @@
   import { storeToRefs } from "pinia"
   import { useInvitationBonusStore } from "@/stores/invitationBonusStore"
   import { useSearch } from "@/hook/useSearch"
+  import { useSiteStore } from "@/stores/siteStore"
+
   import { getInvitationBounsDetail, updateInvitationBounsItem } from "@/api/invitationBouns"
   import type * as Request from "@/api/request.type"
   import { useQueryStore } from "@/stores/queryStore"
@@ -52,8 +54,6 @@
   import BlockTags from "./component/BlockTags.vue"
   import ActiveMember from "./component/ActiveMember.vue"
   import LevelAmount from "./component/LevelAmount.vue"
-
-  import { useEnv } from "src/hook/useEnv"
   import SubPage from "layouts/SubPage/Index.vue"
 
   const invitationBonusStore = useInvitationBonusStore()
@@ -64,8 +64,8 @@
   const router = useRouter()
   const { t } = useI18n()
   const queryStore = useQueryStore()
-
-  const { envData } = useEnv()
+  const siteStore = useSiteStore()
+  //const { envData } = useEnv()
 
   const showComponent = ref(false)
 
@@ -89,11 +89,27 @@
         form.value.end_date = format(new Date(tableData.value.period_end_at), "yyyy-MM-dd")
         form.value.payout_method = tableData.value.payout_method
         form.value.turnover_rate = tableData.value.turnover_rate
-        form.value.i18n = tableData.value.i18n
+
         form.value.labels = tableData.value.labels
         form.value.levelData = tableData.value.levels
         form.value.metrics = tableData.value.metrics
 
+        //API來的資料把沒有的語系資料過濾掉
+        const validLangs = siteStore.langList.map((item) => item.label)
+        let filtered = tableData.value.i18n.filter((item: any) => validLangs.includes(item.language))
+        //如果API來的資料沒有目前設定的語系要加上去
+        const newEntries = siteStore.langList
+          .filter((item) => !filtered.some((a: { language: string }) => a.language === item.label))
+          .map((lang) => {
+            return {
+              language: lang.label,
+              title: "",
+              description_page: "",
+              images: ""
+            }
+          })
+        filtered = [...filtered, ...newEntries]
+        form.value.i18n = filtered
         /*  form.value.i18n.forEach((item) => {
           if (item.images.includes("referral_signup")) {
             item.images = `${VITE_APP_BASE_API}/${item.images}`

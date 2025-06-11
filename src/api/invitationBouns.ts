@@ -5,7 +5,7 @@ import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE, EVENT_TYPE, SETTLEMEN
 import { useCommon } from "@/hook/useCommon"
 import { format } from "date-fns"
 
-const { formatDate } = useCommon()
+const { formatDate, genTimeFormat } = useCommon()
 export const getInvitationBounsList = async (params?: Request.GetInvitationBonusList) => {
   const payload: Request.GetInvitationBonusList = {
     status: params?.status,
@@ -31,8 +31,8 @@ export const getInvitationBounsDetail = async (id: number) => {
 export const updateInvitationBounsItem = async (params: Request.AddInvitationBonusItem, id: number) => {
   const payload: Request.AddInvitationBonusItem = {
     settlement_enabled: params.settlement_enabled,
-    period_start_at: formatDate(params.start_date, false),
-    period_end_at: formatDate(params.end_date, true),
+    period_start_at: `${params.start_date}T00:00:00Z`,
+    period_end_at: `${params.end_date}T23:59:59Z`,
     payout_method: params.payout_method,
     turnover_rate: parseFloat(params.turnover_rate as any as string),
     i18n: params.i18n,
@@ -61,8 +61,8 @@ export const deletePromotionItem = async (id: number) => {
 export const AddInvitationBouns = async (params: Request.AddInvitationBonusItem) => {
   const payload: Request.AddInvitationBonusItem = {
     settlement_enabled: params.settlement_enabled,
-    period_start_at: formatDate(params.start_date, false),
-    period_end_at: formatDate(params.end_date, true),
+    period_start_at: `${params.start_date}T00:00:00Z`,
+    period_end_at: `${params.end_date}T23:59:59Z`,
     payout_method: params.payout_method,
     turnover_rate: parseFloat(params.turnover_rate as any as string),
     i18n: params.i18n,

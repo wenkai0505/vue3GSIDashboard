@@ -712,9 +712,9 @@ export const routes: RouteRecordRaw[] = [
         redirect: "/InvitationBonus/Setting",
         meta: {
           breadcrumb: [{ name: "invitation_bonus", i18nKey: "menu.invitation_bonus", link: "/" }],
-          icon: "discount",
+          icon: "invitationBonus",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT]
         },
         children: [
           {
@@ -724,7 +724,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "邀請禮金設定", i18nKey: "menu.invitation_bonus_settings", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_PROMOTION_SETTINGS]
+              permission: [PERMISSION.Enums.A_F_REFERRAL_SIGNUP_SETTING]
             },
             children: [
               {
@@ -762,7 +762,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "邀請禮金設定明細", i18nKey: "menu.send_rewards_list", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_PROMOTION_SETTINGS]
+              permission: [PERMISSION.Enums.A_F_REFERRAL_SIGNUP_DETAIL]
             },
             children: [
               {
