@@ -87,7 +87,7 @@
           @blur="handleGetMemberAgentQuota"
           @focus="memberAgentQuota = null"
         />
-        <span class="text-positive" v-if="memberAgentQuota !== null">{{ `${$t("table_header.level_quota")}: ${moneyFormat(memberAgentQuota)}` }}</span>
+        <span class="text-info" v-if="memberAgentQuota !== null">{{ `${$t("table_header.level_quota")}: ${moneyFormat(memberAgentQuota)}` }}</span>
         <q-input
           outlined
           dense
