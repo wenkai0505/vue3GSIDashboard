@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "",
     "agent_quota_adjustment": "",
     "agent_quota": "",
+    "agent_adjustment": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1306,7 +1307,8 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": ""
   },
   "member_level": {
     "modify_by_single": "",

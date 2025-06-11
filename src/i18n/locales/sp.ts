@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "Elegir plataforma de publicación",
     "agent_quota_adjustment": "Ajuste de cuota de agente",
     "agent_quota": "Cuota de agente",
+    "agent_adjustment": "Ajuste de agente",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío",
     "cancellation_successful": "Cancelación exitosa",
     "cancellation_failed": "Error en la cancelación",
-    "published_successfully": "Publicado con éxito"
+    "published_successfully": "Publicado con éxito",
+    "agent_quota_error": "La cuenta especificada no es un agente y no puede ajustar la cuota."
   },
   "member_level": {
     "modify_by_single": "Cambio único",

@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "Pilih platform penerbitan",
     "agent_quota_adjustment": "Penyesuaian Kuota Ejen",
     "agent_quota": "Kuota Ejen",
+    "agent_adjustment": "Penyesuaian Ejen",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "ID Tahap Tidak Boleh Kosong",
     "cancellation_successful": "Pembatalan Berjaya",
     "cancellation_failed": "Pembatalan Gagal",
-    "published_successfully": "Berjaya diterbitkan"
+    "published_successfully": "Berjaya diterbitkan",
+    "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota."
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",

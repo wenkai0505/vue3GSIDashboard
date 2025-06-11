@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "",
     "agent_quota_adjustment": "Pag-aayos ng Quota ng Ahente",
     "agent_quota": "Quota ng Ahente",
+    "agent_adjustment": "Pag-aayos ng Ahente",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1306,7 +1307,8 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "Ang tinukoy na account ay hindi isang ahente at hindi maiaayos ang quota."
   },
   "member_level": {
     "modify_by_single": "",

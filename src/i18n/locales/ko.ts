@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "",
     "agent_quota_adjustment": "에이전트 할당량 조정",
     "agent_quota": "Agent Quota",
+    "agent_adjustment": "에이전트 조정",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "레벨 ID는 비어 있을 수 없습니다",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "지정된 계정은 에이전트가 아니므로 쿼터를 조정할 수 없습니다."
   },
   "member_level": {
     "modify_by_single": "",

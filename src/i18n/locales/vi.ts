@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "Chọn nền tảng đăng",
     "agent_quota_adjustment": "Điều chỉnh hạn ngạch đại lý",
     "agent_quota": "การปรับโควตาตัวแทน",
+    "agent_adjustment": "Điều chỉnh đại lý",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "ID cấp không được để trống",
     "cancellation_successful": "Hủy thành công",
     "cancellation_failed": "Hủy thất bại",
-    "published_successfully": "Đăng thành công"
+    "published_successfully": "Đăng thành công",
+    "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch."
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",

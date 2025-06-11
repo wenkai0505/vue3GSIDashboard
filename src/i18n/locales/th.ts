@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่",
     "agent_quota_adjustment": "การปรับโควตาตัวแทน",
     "agent_quota": "エージェントのクォータ",
+    "agent_adjustment": "การปรับตัวแทน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
     "cancellation_successful": "ยกเลิกสำเร็จ",
     "cancellation_failed": "ยกเลิกไม่สำเร็จ",
-    "published_successfully": "เผยแพร่สำเร็จแล้ว"
+    "published_successfully": "เผยแพร่สำเร็จแล้ว",
+    "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",

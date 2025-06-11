@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "公開プラットフォームを選択",
     "agent_quota_adjustment": "エージェントクォータ調整",
     "agent_quota": "エージェントクォータ",
+    "agent_adjustment": "エージェント調整",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "レベルIDは空にできません",
     "cancellation_successful": "キャンセル成功",
     "cancellation_failed": "キャンセル失敗",
-    "published_successfully": "公開に成功しました"
+    "published_successfully": "公開に成功しました",
+    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。"
   },
   "member_level": {
     "modify_by_single": "単一の変更",

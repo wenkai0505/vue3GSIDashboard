@@ -73,12 +73,13 @@
           dense
           :hide-bottom-space="true"
           v-model="editData.member_account"
-          :label="$t('query_params.account')"
+          :label="`${$t('query_params.account')} *`"
           :rules="[Rules.required()]"
           @blur="handleGetMemberAgentQuota"
           @focus="memberAgentQuota = null"
         />
         <currency
+          class="required"
           outlined
           :rounded="false"
           dense
@@ -94,7 +95,7 @@
           :hide-bottom-space="true"
           v-model="editData.amount"
           type="number"
-          :label="$t('table_header.amount')"
+          :label="`${$t('table_header.amount')} *`"
           :rules="[Rules.required()]"
         />
         <div class="row justify-end">
@@ -339,7 +340,7 @@
       Notify.create({
         type: "negative",
         position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        message: `${response.code === 307005 ? t('message.agent_quota_error') : ''}`,
         icon: "warning",
         timeout: 1000
       })
@@ -433,5 +434,13 @@
     align-items: start;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+
+  :deep(.required) {
+    .q-field__label {
+      &::after {
+        content: ' *';
+      }
+    }
   }
 </style>

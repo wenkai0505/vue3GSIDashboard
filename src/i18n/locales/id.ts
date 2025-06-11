@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "Pilih platform publikasi",
     "agent_quota_adjustment": "Penyesuaian Kuota Agen",
     "agent_quota": "Kuota Agen",
+    "agent_adjustment": "Penyesuaian Agen",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "ID Level tidak boleh kosong",
     "cancellation_successful": "Pembatalan berhasil",
     "cancellation_failed": "Pembatalan gagal",
-    "published_successfully": "Berhasil dipublikasikan"
+    "published_successfully": "Berhasil dipublikasikan",
+    "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota."
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",

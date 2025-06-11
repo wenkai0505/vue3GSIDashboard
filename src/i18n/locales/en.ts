@@ -12,8 +12,8 @@ export default {
     "fast_deposit": "Quick deposit",
     "bet_flow_type": "Bet",
     "commission_flow_type": "Commission",
-    "deposit_flow_type": "Deposit",
-    "withdrawal_flow_type": "Withdrawal",
+    "deposit_flow_type": "Withdrawal",
+    "withdrawal_flow_type": "",
     "payout_flow_type": "Payout",
     "enable": "Enable",
     "disable": "Disable",
@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "Choose publish platform",
     "agent_quota_adjustment": "Agent Quota Adjustment",
     "agent_quota": "Agent Quota",
+    "agent_adjustment": "Agent Adjustment",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "Level ID cannot be empty",
     "cancellation_successful": "Cancellation successful",
     "cancellation_failed": "Cancellation failed",
-    "published_successfully": "Published successfully"
+    "published_successfully": "Published successfully",
+    "agent_quota_error": "The specified account is not an agent and cannot adjust the quota."
   },
   "member_level": {
     "modify_by_single": "Single change",

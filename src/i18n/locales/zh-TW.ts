@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "選擇發佈平台",
     "agent_quota_adjustment": "代理額度調整",
     "agent_quota": "代理額度",
+    "agent_adjustment": "代理調整",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "等級 ID 不能為空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失敗",
-    "published_successfully": "發佈成功"
+    "published_successfully": "發佈成功",
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

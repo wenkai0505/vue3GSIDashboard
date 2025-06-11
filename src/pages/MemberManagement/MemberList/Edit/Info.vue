@@ -309,7 +309,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ props.row[col.name] }}
+              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -332,7 +332,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ props.row[col.name] }}
+              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -355,7 +355,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ props.row[col.name] }}
+              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -629,7 +629,7 @@
 
         const addedCurrencies = new Set<string>()
         data.wallets.forEach(
-          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string }) => {
+          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string, remaining_agent_quota: string }) => {
             if (!addedCurrencies.has(wallet.currency)) {
               // 如果沒有，則添加到 balanceTableColumn
               balanceTableColumn.value?.push({
@@ -668,7 +668,7 @@
               // 將當前錢包的 balance 值寫入對應的貨幣
               currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
               currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
-              agentQuota.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
+              agentQuota.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_agent_quota)
             }
           }
         )

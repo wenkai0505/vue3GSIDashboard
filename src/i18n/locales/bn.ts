@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন",
     "agent_quota_adjustment": "এজেন্ট কোটা সমন্বয়",
     "agent_quota": "এজেন্ট কোটা",
+    "agent_adjustment": "এজেন্ট সমন্বয়",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "স্তরের আইডি খালি রাখা যাবে না",
     "cancellation_successful": "বাতিলকরণ সফল হয়েছে",
     "cancellation_failed": "বাতিলকরণ ব্যর্থ হয়েছে",
-    "published_successfully": "প্রকাশ সফল হয়েছে"
+    "published_successfully": "প্রকাশ সফল হয়েছে",
+    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。"
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",

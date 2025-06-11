@@ -369,6 +369,7 @@ export default {
     "choose_publish_platform": "Escolher plataforma de publicação",
     "agent_quota_adjustment": "Ajuste de cota de agente",
     "agent_quota": "Quota de agente",
+    "agent_adjustment": "Ajuste de agente",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -1309,7 +1310,8 @@ export default {
     "level_id_cannot_be_empty": "O ID de nível não pode estar vazio",
     "cancellation_successful": "Cancelamento realizado com sucesso",
     "cancellation_failed": "Falha no cancelamento",
-    "published_successfully": "Publicado com sucesso"
+    "published_successfully": "Publicado com sucesso",
+    "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota."
   },
   "member_level": {
     "modify_by_single": "Alteração única",

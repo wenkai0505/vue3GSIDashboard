@@ -10,7 +10,7 @@ export enum Enums {
   /** 額度異常扣除 */
   AbnormalDeduct,
 
-  /** 代理額度調整 */
+  /** 代理調整 */
   AgentQuotaAdjustment
 }
 
@@ -19,5 +19,5 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.Promotion]: "common.promotion",
   [Enums.Rebate]: "common.rebate",
   [Enums.AbnormalDeduct]: "common.abnormal_deduct",
-  [Enums.AgentQuotaAdjustment]: "common.agent_quota_adjustment"
+  [Enums.AgentQuotaAdjustment]: "common.agent_adjustment"
 }
