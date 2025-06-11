@@ -1311,7 +1311,8 @@ export default {
     "cancellation_successful": "Hủy thành công",
     "cancellation_failed": "Hủy thất bại",
     "published_successfully": "Đăng thành công",
-    "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch."
+    "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch.",
+    "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng."
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",

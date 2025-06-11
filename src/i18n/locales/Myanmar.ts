@@ -1308,7 +1308,8 @@ export default {
     "cancellation_successful": "",
     "cancellation_failed": "",
     "published_successfully": "",
-    "agent_quota_error": ""
+    "agent_quota_error": "",
+    "agent_quota_no_balance": ""
   },
   "member_level": {
     "modify_by_single": "",

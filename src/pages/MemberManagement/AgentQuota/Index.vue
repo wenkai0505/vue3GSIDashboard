@@ -88,7 +88,9 @@
           @blur="handleGetMemberAgentQuota"
           @focus="memberAgentQuota = null"
         />
-        <span class="text-info" v-if="memberAgentQuota !== null">{{ `${$t("table_header.level_quota")}: ${moneyFormat(memberAgentQuota)}` }}</span>
+        <span class="text-info" v-if="memberAgentQuota !== null">{{
+          `${$t("table_header.level_quota")}: ${moneyFormat(memberAgentQuota)}`
+        }}</span>
         <q-input
           outlined
           dense
@@ -121,7 +123,12 @@
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import currency from "@/components/query/selects/currency.vue"
-  import { getMemberAgentQuotaListExport, getMemberAgentQuotaList, getMemberAgentQuota, editMemberAgentQuota } from "@/api/member"
+  import {
+    getMemberAgentQuotaListExport,
+    getMemberAgentQuotaList,
+    getMemberAgentQuota,
+    editMemberAgentQuota
+  } from "@/api/member"
   import type { GetMemberAgentQuotaItem } from "@/api/response.type"
   import type { GetMemberAgentQuotaList } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
@@ -340,12 +347,16 @@
       Notify.create({
         type: "negative",
         position: "top",
-        message: `${response.code === 307005 ? t('message.agent_quota_error') : ''}`,
+        message: `${
+          response.code === 301004
+            ? t("message.agent_quota_error")
+            : response.code === 331001
+            ? t("message.agent_quota_no_balance") : response.msg + (response.code ? " (" + response.code + ")" : "")
+        }`,
         icon: "warning",
         timeout: 1000
       })
     }
-
   }
 
   const handleReset = () => {
@@ -439,7 +450,7 @@
   :deep(.required) {
     .q-field__label {
       &::after {
-        content: ' *';
+        content: " *";
       }
     }
   }

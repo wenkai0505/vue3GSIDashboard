@@ -1311,7 +1311,8 @@ export default {
     "cancellation_successful": "Cancelación exitosa",
     "cancellation_failed": "Error en la cancelación",
     "published_successfully": "Publicado con éxito",
-    "agent_quota_error": "La cuenta especificada no es un agente y no puede ajustar la cuota."
+    "agent_quota_error": "La cuenta especificada no es un agente y no puede ajustar la cuota.",
+    "agent_quota_no_balance": "El agente no tiene saldo suficiente. No se puede completar la operación de crédito."
   },
   "member_level": {
     "modify_by_single": "Cambio único",

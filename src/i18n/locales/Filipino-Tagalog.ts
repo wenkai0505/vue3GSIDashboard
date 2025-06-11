@@ -1308,7 +1308,8 @@ export default {
     "cancellation_successful": "",
     "cancellation_failed": "",
     "published_successfully": "",
-    "agent_quota_error": "Ang tinukoy na account ay hindi isang ahente at hindi maiaayos ang quota."
+    "agent_quota_error": "Ang tinukoy na account ay hindi isang ahente at hindi maiaayos ang quota.",
+    "agent_quota_no_balance": "Ahente ay walang sapat na balanse. Hindi makumpleto ang operasyon ng kredito."
   },
   "member_level": {
     "modify_by_single": "",

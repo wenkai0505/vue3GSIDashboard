@@ -1311,7 +1311,8 @@ export default {
     "cancellation_successful": "キャンセル成功",
     "cancellation_failed": "キャンセル失敗",
     "published_successfully": "公開に成功しました",
-    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。"
+    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
   },
   "member_level": {
     "modify_by_single": "単一の変更",

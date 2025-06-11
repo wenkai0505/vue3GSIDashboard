@@ -1311,7 +1311,8 @@ export default {
     "cancellation_successful": "Cancellation successful",
     "cancellation_failed": "Cancellation failed",
     "published_successfully": "Published successfully",
-    "agent_quota_error": "The specified account is not an agent and cannot adjust the quota."
+    "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
+    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation."
   },
   "member_level": {
     "modify_by_single": "Single change",

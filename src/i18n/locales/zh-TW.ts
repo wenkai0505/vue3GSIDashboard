@@ -1311,7 +1311,8 @@ export default {
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失敗",
     "published_successfully": "發佈成功",
-    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。"
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

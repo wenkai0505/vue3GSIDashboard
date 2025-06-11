@@ -1311,7 +1311,8 @@ export default {
     "cancellation_successful": "Pembatalan Berjaya",
     "cancellation_failed": "Pembatalan Gagal",
     "published_successfully": "Berjaya diterbitkan",
-    "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota."
+    "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota.",
+    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit."
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",

@@ -1311,7 +1311,8 @@ export default {
     "cancellation_successful": "",
     "cancellation_failed": "",
     "published_successfully": "",
-    "agent_quota_error": "지정된 계정은 에이전트가 아니므로 쿼터를 조정할 수 없습니다."
+    "agent_quota_error": "지정된 계정은 에이전트가 아니므로 쿼터를 조정할 수 없습니다.",
+    "agent_quota_no_balance": "에이전트의 잔액이 부족하여 크레딧 작업을 완료할 수 없습니다."
   },
   "member_level": {
     "modify_by_single": "",
