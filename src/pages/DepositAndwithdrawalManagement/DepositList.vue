@@ -433,7 +433,7 @@
               :key="`${item.upload_at}-${index}`"
             >
               <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
-              <q-img class="cursor-pointer" loading="lazy" width="300px" :src="item.path" @click="onZoomIn(item)" />
+              <q-img class="cursor-pointer" loading="lazy" width="300px" :src="`${item.path}?t=${Date.now()}`" @click="onZoomIn(item)" />
             </div>
           </div>
         </div>
