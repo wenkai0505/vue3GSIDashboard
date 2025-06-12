@@ -430,6 +430,7 @@
               v-if="dialogData.remark?.images?.length > 0"
               class="items-center column"
               v-for="(item, index) in dialogData.remark.images"
+              :key="`${item.upload_at}-${index}`"
             >
               <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
               <q-img class="cursor-pointer" loading="lazy" width="300px" :src="item.path" @click="onZoomIn(item)" />
