@@ -366,7 +366,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "代理額度調整", i18nKey: "menu.agent_quota", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_MEMBER_QUOTA]
+              permission: [PERMISSION.Enums.A_F_MEMBER_AGENT_QUOTA]
             }
           },
           {

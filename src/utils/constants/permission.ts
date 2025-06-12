@@ -450,7 +450,11 @@ export const enum Enums {
   S_M_AURORA_AGENT_MANAGEMENT = 1090000, // Menu AURORA代理管理
   S_F_AURORA_AGENT_MANAGEMENT = 1090100, // Function AURORA代理管理
   S_A_AURORA_AGENT_MANAGEMENT_VIEW = 1090101, // Action AURORA代理管理_VIEW
-  S_A_AURORA_AGENT_MANAGEMENT_EDIT = 1090102 // Action AURORA代理管理_EDIT
+  S_A_AURORA_AGENT_MANAGEMENT_EDIT = 1090102, // Action AURORA代理管理_EDIT
+
+  A_F_MEMBER_AGENT_QUOTA = 3100600, // Function 會員代理額度調整
+  A_A_MEMBER_AGENT_QUOTA_VIEW = 3100601, // Action 會員代理額度調整_VIEW
+  A_A_MEMBER_AGENT_QUOTA_EDIT = 3100602, // Action 會員代理額度調整_EDIT
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -585,5 +589,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail",
 
   [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
-  [Enums.A_F_HOME_SETTING]: "menu.dashboard"
+  [Enums.A_F_HOME_SETTING]: "menu.dashboard",
+
+  [Enums.A_F_MEMBER_AGENT_QUOTA]: "menu.agent_quota",
+  [Enums.A_A_MEMBER_AGENT_QUOTA_VIEW]: "menu.agent_quota",
+  [Enums.A_A_MEMBER_AGENT_QUOTA_EDIT]: "menu.agent_quota"
 }
