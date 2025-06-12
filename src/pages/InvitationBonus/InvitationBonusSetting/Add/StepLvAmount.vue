@@ -4,13 +4,15 @@
 
     <q-card-section align="center" class="q-mt-xl">
       <q-btn class="q-px-xl" color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
-      <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit" :loading="isLoading">{{
+        $t("btn.next_step")
+      }}</q-btn>
     </q-card-section>
   </q-card>
 </template>
 
 <script lang="ts" setup>
-  import { onMounted } from "vue"
+  import { onMounted, ref } from "vue"
   import { useQueryStore } from "@/stores/queryStore"
 
   import { useQuasar } from "quasar"
@@ -21,6 +23,7 @@
   import { useStepper } from "@/hook/useStepper"
   import { AddInvitationBouns } from "@/api/invitationBouns"
   import LevelAmount from "@/pages/InvitationBonus/InvitationBonusSetting/component/LevelAmount.vue"
+  import { ERROR_CODE } from "@/utils/constants"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -28,6 +31,7 @@
   const invitationBonusStore = useInvitationBonusStore()
   const { invitationBonusItem: form } = storeToRefs(invitationBonusStore)
   const { nextPrevStep } = useStepper()
+  const isLoading = ref(false)
 
   onMounted(async () => {
     await queryStore.getCurrencyList()
@@ -101,9 +105,26 @@
     form.value.levelData.forEach((item: { active_member_count: string | number }) => {
       item.active_member_count = parseInt(item.active_member_count)
     })
-
+    isLoading.value = true
     const { code, msg } = await AddInvitationBouns(form.value)
-    if (code !== 0) {
+    isLoading.value = false
+    console.log(code)
+    if (code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 1000
+      })
+    } else if (code === ERROR_CODE.Enums.CAMPAIGN_TIME_OVERLAP_ADD) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.the_event_period_overlaps"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
       $q.notify({
         type: "negative",
         message: msg,
@@ -111,13 +132,6 @@
         timeout: 1000
       })
       return
-    } else {
-      $q.notify({
-        color: "green",
-        message: t("message.add_success"),
-        position: "top",
-        timeout: 1000
-      })
     }
     nextPrevStep(true)
   }

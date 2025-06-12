@@ -367,6 +367,9 @@ export default {
     "bm": "馬來語",
     "numbers_only": "僅可填入數字",
     "choose_publish_platform": "选择发布平台",
+    "agent_quota_adjustment": "代理額度調整",
+    "agent_quota": "代理額度",
+    "agent_adjustment": "代理調整",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -566,7 +569,7 @@ export default {
     "invitation_bonus": "邀请礼金",
     "invitation_bonus_settings": "邀请礼金设置",
     "invitation_roulette": "邀請輪盤",
-    "agent_quota": ""
+    "agent_quota": "代理額度調整"
   },
   "btn": {
     "query": "筛选",
@@ -1307,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "级别 ID 不能为空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失败",
-    "published_successfully": "发布成功"
+    "published_successfully": "发布成功",
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -1565,7 +1570,8 @@ export default {
     "download_failed": "下載失敗",
     "please_select_preview_copy": "请选择预览文案",
     "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于",
-    "active_member_cannot_empty": "「活跃会员数」不可为空"
+    "active_member_cannot_empty": "「活跃会员数」不可为空",
+    "the_event_period_overlaps": "活動期間與現有活動重疊"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

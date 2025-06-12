@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
     "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่",
+    "agent_quota_adjustment": "การปรับโควตาตัวแทน",
+    "agent_quota": "エージェントのクォータ",
+    "agent_adjustment": "การปรับตัวแทน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -565,7 +568,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
     "invitation_bonus": "โบนัสเชิญชวน",
     "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
-    "invitation_roulette": "การเชิญรูเล็ต"
+    "invitation_roulette": "การเชิญรูเล็ต",
+    "agent_quota": "การปรับโควตาตัวแทน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1306,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
     "cancellation_successful": "ยกเลิกสำเร็จ",
     "cancellation_failed": "ยกเลิกไม่สำเร็จ",
-    "published_successfully": "เผยแพร่สำเร็จแล้ว"
+    "published_successfully": "เผยแพร่สำเร็จแล้ว",
+    "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
+    "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1564,7 +1570,8 @@ export default {
     "download_failed": "ดาวน์โหลดล้มเหลว",
     "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
     "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
-    "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง"
+    "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
+    "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

@@ -45,7 +45,7 @@
   import { useInvitationBonusStore } from "@/stores/invitationBonusStore"
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "@/stores/siteStore"
-
+  import { ERROR_CODE } from "@/utils/constants"
   import { getInvitationBounsDetail, updateInvitationBounsItem } from "@/api/invitationBouns"
   import type * as Request from "@/api/request.type"
   import { useQueryStore } from "@/stores/queryStore"
@@ -85,8 +85,8 @@
         }
 
         form.value.settlement_enabled = tableData.value.settlement_enabled
-        form.value.start_date = format(new Date(tableData.value.period_start_at), "yyyy-MM-dd")
-        form.value.end_date = format(new Date(tableData.value.period_end_at), "yyyy-MM-dd")
+        form.value.start_date = tableData.value.period_start_at.slice(0, 10)
+        form.value.end_date = tableData.value.period_end_at.slice(0, 10)
         form.value.payout_method = tableData.value.payout_method
         form.value.turnover_rate = tableData.value.turnover_rate
 
@@ -219,7 +219,23 @@
     isLoading.value = true
 
     const { code, msg } = await updateInvitationBounsItem(form.value, parseInt(id))
-    if (code !== 0) {
+    isLoading.value = false
+    if (code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 1000
+      })
+    } else if (code === ERROR_CODE.Enums.CAMPAIGN_TIME_OVERLAP_EDIT) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.the_event_period_overlaps"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
       $q.notify({
         type: "negative",
         message: msg,
@@ -227,13 +243,6 @@
         timeout: 1000
       })
       return
-    } else {
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 1000
-      })
     }
 
     setTimeout(() => {

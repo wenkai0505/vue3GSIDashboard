@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
     "choose_publish_platform": "Pilih platform publikasi",
+    "agent_quota_adjustment": "Penyesuaian Kuota Agen",
+    "agent_quota": "Kuota Agen",
+    "agent_adjustment": "Penyesuaian Agen",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -565,7 +568,8 @@ export default {
     "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
     "invitation_bonus": "Bonus Undangan",
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
-    "invitation_roulette": "Roda Undangan"
+    "invitation_roulette": "Roda Undangan",
+    "agent_quota": "Penyesuaian Kuota Agen"
   },
   "btn": {
     "query": "parameter",
@@ -1306,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "ID Level tidak boleh kosong",
     "cancellation_successful": "Pembatalan berhasil",
     "cancellation_failed": "Pembatalan gagal",
-    "published_successfully": "Berhasil dipublikasikan"
+    "published_successfully": "Berhasil dipublikasikan",
+    "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
+    "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit."
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1564,7 +1570,8 @@ export default {
     "download_failed": "Unduh Gagal",
     "please_select_preview_copy": "Silakan pilih salinan pratinjau",
     "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan",
-    "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong"
+    "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
+    "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",

@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Apenas números são permitidos",
     "choose_publish_platform": "Escolher plataforma de publicação",
+    "agent_quota_adjustment": "Ajuste de cota de agente",
+    "agent_quota": "Quota de agente",
+    "agent_adjustment": "Ajuste de agente",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -565,7 +568,8 @@ export default {
     "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
     "invitation_bonus": "Bônus de convite",
     "invitation_bonus_settings": "Configuração do bônus de convite",
-    "invitation_roulette": "Roleta de convite"
+    "invitation_roulette": "Roleta de convite",
+    "agent_quota": "Ajuste de cota de agente"
   },
   "btn": {
     "query": "parâmetros",
@@ -1306,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "O ID de nível não pode estar vazio",
     "cancellation_successful": "Cancelamento realizado com sucesso",
     "cancellation_failed": "Falha no cancelamento",
-    "published_successfully": "Publicado com sucesso"
+    "published_successfully": "Publicado com sucesso",
+    "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
+    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito."
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1564,7 +1570,8 @@ export default {
     "download_failed": "Falha ao baixar",
     "please_select_preview_copy": "Por favor selecione o texto de visualização",
     "the_number_active_members_cannot_less": "O número de membros ativos não pode ser menor ou igual a",
-    "active_member_cannot_empty": "O número de membros ativos não pode estar vazio"
+    "active_member_cannot_empty": "O número de membros ativos não pode estar vazio",
+    "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",

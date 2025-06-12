@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
     "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন",
+    "agent_quota_adjustment": "এজেন্ট কোটা সমন্বয়",
+    "agent_quota": "এজেন্ট কোটা",
+    "agent_adjustment": "এজেন্ট সমন্বয়",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -565,7 +568,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
-    "invitation_roulette": "আমন্ত্রণ রুলেট"
+    "invitation_roulette": "আমন্ত্রণ রুলেট",
+    "agent_quota": "এজেন্ট কোটা সমন্বয়"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1306,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "স্তরের আইডি খালি রাখা যাবে না",
     "cancellation_successful": "বাতিলকরণ সফল হয়েছে",
     "cancellation_failed": "বাতিলকরণ ব্যর্থ হয়েছে",
-    "published_successfully": "প্রকাশ সফল হয়েছে"
+    "published_successfully": "প্রকাশ সফল হয়েছে",
+    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1564,7 +1570,8 @@ export default {
     "download_failed": "ডাউনলোড ব্যর্থ",
     "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন",
     "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না",
-    "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না"
+    "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না",
+    "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",

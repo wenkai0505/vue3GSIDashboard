@@ -367,6 +367,9 @@ export default {
     "bm": "馬來語",
     "numbers_only": "仅可填入数字",
     "choose_publish_platform": "選擇發佈平台",
+    "agent_quota_adjustment": "代理額度調整",
+    "agent_quota": "代理額度",
+    "agent_adjustment": "代理調整",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -1307,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "等級 ID 不能為空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失敗",
-    "published_successfully": "發佈成功"
+    "published_successfully": "發佈成功",
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -1565,7 +1570,8 @@ export default {
     "download_failed": "下載失敗",
     "please_select_preview_copy": "請選擇預覽文案",
     "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
-    "active_member_cannot_empty": "「活躍會員數」不可為空"
+    "active_member_cannot_empty": "「活躍會員數」不可為空",
+    "the_event_period_overlaps": "活動期間與現有活動重疊"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

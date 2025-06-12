@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Chỉ được nhập số",
     "choose_publish_platform": "Chọn nền tảng đăng",
+    "agent_quota_adjustment": "Điều chỉnh hạn ngạch đại lý",
+    "agent_quota": "การปรับโควตาตัวแทน",
+    "agent_adjustment": "Điều chỉnh đại lý",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -565,7 +568,8 @@ export default {
     "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
     "invitation_bonus": "Tiền thưởng mời",
     "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
-    "invitation_roulette": "Vòng quay mời"
+    "invitation_roulette": "Vòng quay mời",
+    "agent_quota": "Điều chỉnh hạn ngạch đại lý"
   },
   "btn": {
     "query": "thông số",
@@ -1306,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "ID cấp không được để trống",
     "cancellation_successful": "Hủy thành công",
     "cancellation_failed": "Hủy thất bại",
-    "published_successfully": "Đăng thành công"
+    "published_successfully": "Đăng thành công",
+    "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch.",
+    "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng."
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1564,7 +1570,8 @@ export default {
     "download_failed": "Tải xuống thất bại",
     "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
     "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
-    "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống"
+    "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
+    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

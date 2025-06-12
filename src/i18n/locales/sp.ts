@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Solo se permiten números",
     "choose_publish_platform": "Elegir plataforma de publicación",
+    "agent_quota_adjustment": "Ajuste de cuota de agente",
+    "agent_quota": "Cuota de agente",
+    "agent_adjustment": "Ajuste de agente",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -565,7 +568,8 @@ export default {
     "ai_kol_post_schedule": "Calendario de publicaciones AI KOL",
     "invitation_bonus": "Bono de invitación",
     "invitation_bonus_settings": "Configuración del bono de invitación",
-    "invitation_roulette": "Ruleta de invitación"
+    "invitation_roulette": "Ruleta de invitación",
+    "agent_quota": "Ajuste de cuota de agente"
   },
   "btn": {
     "query": "parámetros",
@@ -1306,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío",
     "cancellation_successful": "Cancelación exitosa",
     "cancellation_failed": "Error en la cancelación",
-    "published_successfully": "Publicado con éxito"
+    "published_successfully": "Publicado con éxito",
+    "agent_quota_error": "La cuenta especificada no es un agente y no puede ajustar la cuota.",
+    "agent_quota_no_balance": "El agente no tiene saldo suficiente. No se puede completar la operación de crédito."
   },
   "member_level": {
     "modify_by_single": "Cambio único",
@@ -1564,7 +1570,8 @@ export default {
     "download_failed": "Fallo de descarga",
     "please_select_preview_copy": "Por favor selecciona el texto de vista previa",
     "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
-    "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'"
+    "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'",
+    "the_event_period_overlaps": "El período del evento se superpone con un evento existente"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",

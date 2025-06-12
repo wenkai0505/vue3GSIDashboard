@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "数字のみ入力可能",
     "choose_publish_platform": "公開プラットフォームを選択",
+    "agent_quota_adjustment": "エージェントクォータ調整",
+    "agent_quota": "エージェントクォータ",
+    "agent_adjustment": "エージェント調整",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -565,7 +568,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
     "invitation_bonus": "招待ボーナス",
     "invitation_bonus_settings": "招待ボーナス設定",
-    "invitation_roulette": "招待ルーレット"
+    "invitation_roulette": "招待ルーレット",
+    "agent_quota": "エージェントクォータ調整"
   },
   "btn": {
     "query": "フィルター",
@@ -1306,7 +1310,9 @@ export default {
     "level_id_cannot_be_empty": "レベルIDは空にできません",
     "cancellation_successful": "キャンセル成功",
     "cancellation_failed": "キャンセル失敗",
-    "published_successfully": "公開に成功しました"
+    "published_successfully": "公開に成功しました",
+    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1564,7 +1570,8 @@ export default {
     "download_failed": "ダウンロード失敗",
     "please_select_preview_copy": "プレビュー文案を選択してください",
     "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません",
-    "active_member_cannot_empty": "「アクティブ会員数」は空にできません"
+    "active_member_cannot_empty": "「アクティブ会員数」は空にできません",
+    "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

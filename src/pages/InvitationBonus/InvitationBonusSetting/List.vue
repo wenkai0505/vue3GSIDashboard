@@ -26,10 +26,10 @@
                 {{ item.campaign_no }}
               </td>
               <td>
-                {{ format(new Date(item.period_start_at), "yyyy-MM-dd") }} -
-                {{ format(new Date(item.period_end_at), "yyyy-MM-dd") }}
+                {{ item.period_start_at.slice(0, 10) }} -
+                {{ item.period_end_at.slice(0, 10) }}
               </td>
-              <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.payout_method)]) }}</td>
+              <td>{{ $t(REWARD_TYPE.I18nKeys[item.payout_method as REWARD_TYPE.Enums] || "common.unknow") }}</td>
               <td>
                 {{ $t(PROGRESS_STATUS.I18nKeys[item.status as PROGRESS_STATUS.Enums] || "common.unknow") }}
               </td>
@@ -79,6 +79,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useSiteStore } from "@/stores/siteStore"
   import { usePermission } from "@/hook/usePermission"
+  import { useCommon } from "@/hook/useCommon"
 
   const { permission } = usePermission()
   const siteStore = useSiteStore()
@@ -87,6 +88,7 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const invitationBonusStore = useInvitationBonusStore()
+  const { genTimeFormat } = useCommon()
 
   const languageStore = useLanguageStore()
   const {
@@ -189,8 +191,8 @@
       }
     })
   }
-  function convertRewardType(isAutoPayout: boolean): REWARD_TYPE.Enums {
-    if (isAutoPayout) {
+  function convertRewardType(isAutoPayout: number): REWARD_TYPE.Enums {
+    if (isAutoPayout === 1) {
       return REWARD_TYPE.Enums.Auto
     } else {
       return REWARD_TYPE.Enums.Manual
