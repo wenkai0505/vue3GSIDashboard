@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Chỉ được nhập số",
     "choose_publish_platform": "Chọn nền tảng đăng",
+    "agent_quota_adjustment": "Điều chỉnh hạn ngạch đại lý",
+    "agent_quota": "การปรับโควตาตัวแทน",
+    "agent_adjustment": "Điều chỉnh đại lý",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -407,6 +410,10 @@ export default {
     "username": "Tên người dùng",
     "remark": "Nhận xét",
     "file_download": "Tải tập tin xuống",
+    "confirm_proceed_payment": "Xác nhận thanh toán?",
+    "no_response_paid": "Hệ thống chưa nhận được phản hồi. Sau khi xác nhận, sẽ được xem là thanh toán thành công và không thể hủy bỏ. Vui lòng đảm bảo bạn đã thanh toán.",
+    "confirm_reject_payment": "Xác nhận từ chối thanh toán?",
+    "once_confirmed_not": "Sau khi xác nhận, giao dịch sẽ được coi là thất bại và không thể khôi phục. Vui lòng xác nhận bạn chưa thanh toán.",
     "changePassword": {
       "original_password": "mật khẩu gốc",
       "new_password": "Mật khẩu mới",
@@ -565,7 +572,9 @@ export default {
     "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
     "invitation_bonus": "Tiền thưởng mời",
     "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
-    "invitation_roulette": "Vòng quay mời"
+    "invitation_roulette": "Vòng quay mời",
+    "agent_quota": "Điều chỉnh hạn ngạch đại lý",
+    "personal_profit_loss": "Lợi nhuận và lỗ cá nhân"
   },
   "btn": {
     "query": "thông số",
@@ -655,7 +664,9 @@ export default {
     "add_schedule": "Thêm lịch trình",
     "purchase_point_credits": "Mua điểm AI Point",
     "submit_order": "Gửi đơn hàng",
-    "download_images": "Tải hình ảnh"
+    "download_images": "Tải hình ảnh",
+    "add_quota": "Thêm hạn ngạch",
+    "remove_quota": "Xóa hạn ngạch"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +830,8 @@ export default {
     "x_second": "{num} 초",
     "no_reload": "Không tải lại",
     "is_betting": "Có thể đặt cược không",
-    "aurora_admin_agent_account": "ID đại lý"
+    "aurora_admin_agent_account": "ID đại lý",
+    "code": "Mã"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1281,7 +1293,10 @@ export default {
     "created_by": "Người tạo",
     "language": "Ngôn ngữ",
     "issue_no": "Số kỳ",
-    "last_updated": "Cập nhật lần cuối bởi"
+    "last_updated": "Cập nhật lần cuối bởi",
+    "first_deposit_at": "Thời gian gửi lần đầu",
+    "cumulative_valid_new_members": "Tổng số thành viên mới hợp lệ",
+    "created_by_account": "Người thực hiện"
   },
   "message": {
     "success": "Thành công",
@@ -1300,7 +1315,9 @@ export default {
     "level_id_cannot_be_empty": "ID cấp không được để trống",
     "cancellation_successful": "Hủy thành công",
     "cancellation_failed": "Hủy thất bại",
-    "published_successfully": "Đăng thành công"
+    "published_successfully": "Đăng thành công",
+    "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch.",
+    "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng."
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1558,7 +1575,8 @@ export default {
     "download_failed": "Tải xuống thất bại",
     "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
     "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
-    "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống"
+    "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
+    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2304,5 +2322,10 @@ export default {
     "processing": "Đang xử lý",
     "success": "Thành công",
     "failed": "Thất bại"
+  },
+  "progress_status": {
+    "not_started": "Chưa bắt đầu",
+    "in_progress": "Đang tiến hành",
+    "ended": "Đã kết thúc"
   }
 };

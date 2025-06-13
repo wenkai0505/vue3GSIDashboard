@@ -367,6 +367,9 @@ export default {
     "bm": "馬來語",
     "numbers_only": "僅可填入數字",
     "choose_publish_platform": "选择发布平台",
+    "agent_quota_adjustment": "代理額度調整",
+    "agent_quota": "代理額度",
+    "agent_adjustment": "代理調整",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -407,6 +410,10 @@ export default {
     "username": "名称",
     "remark": "备注",
     "file_download": "档案下载",
+    "confirm_proceed_payment": "確定同意付款？",
+    "no_response_paid": "系統尚未收到回應，確認後將視為付款成功，無法取消。請確保已付款。",
+    "confirm_reject_payment": "確定拒絕付款？",
+    "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
     "changePassword": {
       "original_password": "原始密码",
       "new_password": "新密码",
@@ -565,7 +572,9 @@ export default {
     "ai_kol_post_schedule": "AI KOL贴文排程",
     "invitation_bonus": "邀请礼金",
     "invitation_bonus_settings": "邀请礼金设置",
-    "invitation_roulette": "邀請輪盤"
+    "invitation_roulette": "邀請輪盤",
+    "agent_quota": "代理額度調整",
+    "personal_profit_loss": "个人盈亏"
   },
   "btn": {
     "query": "筛选",
@@ -655,7 +664,9 @@ export default {
     "add_schedule": "新增排程",
     "purchase_point_credits": "购买AI Point点数",
     "submit_order": "提交订单",
-    "download_images": "下載圖片"
+    "download_images": "下載圖片",
+    "add_quota": "增加額度",
+    "remove_quota": "扣除額度"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -819,7 +830,8 @@ export default {
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "單號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1177,7 +1189,7 @@ export default {
     "failure_message": "失败讯息",
     "new_users": "新用户",
     "first_depositors_count": "首存人数",
-    "first_deposit_amount": "首存金额",
+    "first_deposit_amount": "首存金額",
     "avg_first_deposit_amount": "人均首存金额",
     "retained_deposit_users": "续存人数",
     "depositors_count": "存款人数",
@@ -1281,7 +1293,10 @@ export default {
     "created_by": "建立人员",
     "language": "语言",
     "issue_no": "期号",
-    "last_updated": "最后更新人员"
+    "last_updated": "最后更新人员",
+    "first_deposit_at": "首存時間",
+    "cumulative_valid_new_members": "累计有效新会员人数",
+    "created_by_account": "操作人"
   },
   "message": {
     "success": "成功",
@@ -1300,7 +1315,9 @@ export default {
     "level_id_cannot_be_empty": "级别 ID 不能为空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失败",
-    "published_successfully": "发布成功"
+    "published_successfully": "发布成功",
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -1558,7 +1575,8 @@ export default {
     "download_failed": "下載失敗",
     "please_select_preview_copy": "请选择预览文案",
     "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于",
-    "active_member_cannot_empty": "「活跃会员数」不可为空"
+    "active_member_cannot_empty": "「活跃会员数」不可为空",
+    "the_event_period_overlaps": "活動期間與現有活動重疊"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -2304,5 +2322,10 @@ export default {
     "processing": "处理中",
     "success": "处理成功",
     "failed": "处理失败"
+  },
+  "progress_status": {
+    "not_started": "未开始",
+    "in_progress": "进行中",
+    "ended": "已结束"
   }
 };

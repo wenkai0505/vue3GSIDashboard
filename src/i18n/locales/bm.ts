@@ -367,6 +367,9 @@ export default {
     "bm": "Bahasa Melayu",
     "numbers_only": "Hanya boleh masukkan nombor",
     "choose_publish_platform": "Pilih platform penerbitan",
+    "agent_quota_adjustment": "Penyesuaian Kuota Ejen",
+    "agent_quota": "Kuota Ejen",
+    "agent_adjustment": "Penyesuaian Ejen",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -407,6 +410,10 @@ export default {
     "username": "Nama Pengguna",
     "remark": "Catatan",
     "file_download": "Muat Turun Fail",
+    "confirm_proceed_payment": "Sahkan pembayaran?",
+    "no_response_paid": "Sistem masih belum menerima maklum balas. Setelah disahkan, pembayaran akan dianggap berjaya dan tidak boleh dibatalkan. Sila pastikan anda telah membayar.",
+    "confirm_reject_payment": "Sahkan penolakan pembayaran?",
+    "once_confirmed_not": "Setelah disahkan, transaksi akan dianggap gagal dan tidak boleh dipulihkan. Sila pastikan anda belum membuat pembayaran.",
     "changePassword": {
       "original_password": "Kata Laluan Asal",
       "new_password": "Kata Laluan Baharu",
@@ -565,7 +572,9 @@ export default {
     "ai_kol_post_schedule": "Jadual Siaran AI KOL",
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
-    "invitation_roulette": "Roda Jemputan"
+    "invitation_roulette": "Roda Jemputan",
+    "agent_quota": "Penyesuaian Kuota Ejen",
+    "personal_profit_loss": "Keuntungan dan Kerugian Peribadi"
   },
   "btn": {
     "query": "Parameter",
@@ -655,7 +664,9 @@ export default {
     "add_schedule": "Tambah Jadual",
     "purchase_point_credits": "Beli kredit AI Point",
     "submit_order": "Hantar pesanan",
-    "download_images": "Muat Turun Gambar"
+    "download_images": "Muat Turun Gambar",
+    "add_quota": "Tambah Kuota",
+    "remove_quota": "Buang Kuota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +830,8 @@ export default {
     "x_second": "{num} saat",
     "no_reload": "Tiada Muat Semula",
     "is_betting": "Pertaruhan",
-    "aurora_admin_agent_account": "ID Ejen"
+    "aurora_admin_agent_account": "ID Ejen",
+    "code": "Kod"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1281,7 +1293,10 @@ export default {
     "created_by": "Dicipta oleh",
     "language": "Bahasa",
     "issue_no": "Nombor isu",
-    "last_updated": "Dikemas kini oleh"
+    "last_updated": "Dikemas kini oleh",
+    "first_deposit_at": "Masa Deposit Pertama",
+    "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
+    "created_by_account": "Pengendali"
   },
   "message": {
     "success": "Berjaya",
@@ -1300,7 +1315,9 @@ export default {
     "level_id_cannot_be_empty": "ID Tahap Tidak Boleh Kosong",
     "cancellation_successful": "Pembatalan Berjaya",
     "cancellation_failed": "Pembatalan Gagal",
-    "published_successfully": "Berjaya diterbitkan"
+    "published_successfully": "Berjaya diterbitkan",
+    "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota.",
+    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit."
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",
@@ -1558,7 +1575,8 @@ export default {
     "download_failed": "Gagal Memuat Turun",
     "please_select_preview_copy": "Sila pilih salinan pratonton",
     "the_number_active_members_cannot_less": "Jumlah ahli aktif tidak boleh kurang atau sama",
-    "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong"
+    "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong",
+    "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -2304,5 +2322,10 @@ export default {
     "processing": "Sedang diproses",
     "success": "Berjaya",
     "failed": "Gagal"
+  },
+  "progress_status": {
+    "not_started": "Belum Bermula",
+    "in_progress": "Sedang Berjalan",
+    "ended": "Telah Tamat"
   }
 };

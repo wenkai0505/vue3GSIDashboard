@@ -367,6 +367,9 @@ export default {
     "bm": "",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "",
+    "agent_quota": "",
+    "agent_adjustment": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -407,6 +410,10 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "confirm_proceed_payment": "",
+    "no_response_paid": "",
+    "confirm_reject_payment": "",
+    "once_confirmed_not": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -565,7 +572,9 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": ""
+    "invitation_roulette": "",
+    "agent_quota": "",
+    "personal_profit_loss": ""
   },
   "btn": {
     "query": "",
@@ -655,7 +664,9 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": ""
+    "download_images": "",
+    "add_quota": "",
+    "remove_quota": ""
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +830,8 @@ export default {
     "x_second": "{num} seconds",
     "no_reload": "No Reload",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1281,7 +1293,10 @@ export default {
     "created_by": "",
     "language": "",
     "issue_no": "",
-    "last_updated": ""
+    "last_updated": "",
+    "first_deposit_at": "",
+    "cumulative_valid_new_members": "",
+    "created_by_account": ""
   },
   "message": {
     "success": "",
@@ -1300,7 +1315,9 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "",
+    "agent_quota_no_balance": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1558,7 +1575,8 @@ export default {
     "download_failed": "",
     "please_select_preview_copy": "",
     "the_number_active_members_cannot_less": "",
-    "active_member_cannot_empty": ""
+    "active_member_cannot_empty": "",
+    "the_event_period_overlaps": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2304,5 +2322,10 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
+  },
+  "progress_status": {
+    "not_started": "",
+    "in_progress": "",
+    "ended": ""
   }
 };

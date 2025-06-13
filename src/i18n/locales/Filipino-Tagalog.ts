@@ -367,6 +367,9 @@ export default {
     "bm": "",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "Pag-aayos ng Quota ng Ahente",
+    "agent_quota": "Quota ng Ahente",
+    "agent_adjustment": "Pag-aayos ng Ahente",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -565,7 +568,9 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": "Imbitasyon Rulito"
+    "invitation_roulette": "Imbitasyon Rulito",
+    "agent_quota": "Pag-aayos ng Quota ng Ahente",
+    "personal_profit_loss": "Personal na Kita at Pagkalugi"
   },
   "btn": {
     "query": "",
@@ -655,7 +660,9 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": "I-download ang mga larawan"
+    "download_images": "I-download ang mga larawan",
+    "add_quota": "Magdagdag ng Quota",
+    "remove_quota": "Alisin ang Quota"
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +826,8 @@ export default {
     "x_second": "",
     "no_reload": "",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": "Kodigo"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1177,7 +1185,7 @@ export default {
     "failure_message": "",
     "new_users": "",
     "first_depositors_count": "",
-    "first_deposit_amount": "",
+    "first_deposit_amount": "Unang Halaga ng Deposito",
     "avg_first_deposit_amount": "",
     "retained_deposit_users": "",
     "depositors_count": "",
@@ -1279,7 +1287,9 @@ export default {
     "repeat_schedule": "",
     "publish_date": "",
     "created_by": "",
-    "language": ""
+    "language": "",
+    "first_deposit_at": "Unang Oras ng Deposito",
+    "created_by_account": "Operator"
   },
   "message": {
     "success": "",
@@ -1298,7 +1308,9 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "Ang tinukoy na account ay hindi isang ahente at hindi maiaayos ang quota.",
+    "agent_quota_no_balance": "Ahente ay walang sapat na balanse. Hindi makumpleto ang operasyon ng kredito."
   },
   "member_level": {
     "modify_by_single": "",
@@ -2298,5 +2310,6 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
-  }
+  },
+  "progress_status": {}
 };

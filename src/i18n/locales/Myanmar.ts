@@ -367,6 +367,9 @@ export default {
     "bm": "",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "",
+    "agent_quota": "",
+    "agent_adjustment": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -565,7 +568,9 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": ""
+    "invitation_roulette": "",
+    "agent_quota": "",
+    "personal_profit_loss": ""
   },
   "btn": {
     "query": "",
@@ -655,7 +660,9 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": ""
+    "download_images": "",
+    "add_quota": "",
+    "remove_quota": ""
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +826,8 @@ export default {
     "x_second": "",
     "no_reload": "",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1279,7 +1287,9 @@ export default {
     "repeat_schedule": "",
     "publish_date": "",
     "created_by": "",
-    "language": ""
+    "language": "",
+    "first_deposit_at": "",
+    "created_by_account": ""
   },
   "message": {
     "success": "",
@@ -1298,7 +1308,9 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "",
+    "agent_quota_no_balance": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -2298,5 +2310,6 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
-  }
+  },
+  "progress_status": {}
 };

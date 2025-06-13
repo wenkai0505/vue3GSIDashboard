@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
     "choose_publish_platform": "Pilih platform publikasi",
+    "agent_quota_adjustment": "Penyesuaian Kuota Agen",
+    "agent_quota": "Kuota Agen",
+    "agent_adjustment": "Penyesuaian Agen",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -407,6 +410,10 @@ export default {
     "username": "Nama Pengguna",
     "remark": "Keterangan",
     "file_download": "Unduh file",
+    "confirm_proceed_payment": "",
+    "no_response_paid": "",
+    "confirm_reject_payment": "",
+    "once_confirmed_not": "",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -565,7 +572,9 @@ export default {
     "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
     "invitation_bonus": "Bonus Undangan",
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
-    "invitation_roulette": "Roda Undangan"
+    "invitation_roulette": "Roda Undangan",
+    "agent_quota": "Penyesuaian Kuota Agen",
+    "personal_profit_loss": "Laba dan Rugi Pribadi"
   },
   "btn": {
     "query": "parameter",
@@ -655,7 +664,9 @@ export default {
     "add_schedule": "Tambah Jadwal",
     "purchase_point_credits": "Beli kredit AI Point",
     "submit_order": "Kirim pesanan",
-    "download_images": "Unduh Gambar"
+    "download_images": "Unduh Gambar",
+    "add_quota": "Tambah Kuota",
+    "remove_quota": "Hapus Kuota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +830,8 @@ export default {
     "x_second": "{num} segundos",
     "no_reload": "No recargar",
     "is_betting": "Apakah bisa bertaruh",
-    "aurora_admin_agent_account": "ID Agen"
+    "aurora_admin_agent_account": "ID Agen",
+    "code": "Kode"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1281,7 +1293,10 @@ export default {
     "created_by": "Dibuat oleh",
     "language": "Bahasa",
     "issue_no": "Nomor periode",
-    "last_updated": "Diperbarui terakhir oleh"
+    "last_updated": "Diperbarui terakhir oleh",
+    "first_deposit_at": "Waktu Deposit Pertama",
+    "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
+    "created_by_account": "Pengendali"
   },
   "message": {
     "success": "Sukses",
@@ -1300,7 +1315,9 @@ export default {
     "level_id_cannot_be_empty": "ID Level tidak boleh kosong",
     "cancellation_successful": "Pembatalan berhasil",
     "cancellation_failed": "Pembatalan gagal",
-    "published_successfully": "Berhasil dipublikasikan"
+    "published_successfully": "Berhasil dipublikasikan",
+    "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
+    "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit."
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1558,7 +1575,8 @@ export default {
     "download_failed": "Unduh Gagal",
     "please_select_preview_copy": "Silakan pilih salinan pratinjau",
     "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan",
-    "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong"
+    "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
+    "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2304,5 +2322,10 @@ export default {
     "processing": "Sedang diproses",
     "success": "Berhasil",
     "failed": "Gagal"
+  },
+  "progress_status": {
+    "not_started": "Belum Dimulai",
+    "in_progress": "Sedang Berlangsung",
+    "ended": "Sudah Berakhir"
   }
 };
