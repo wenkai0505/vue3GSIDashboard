@@ -12,8 +12,8 @@ export default {
     "fast_deposit": "Quick deposit",
     "bet_flow_type": "Bet",
     "commission_flow_type": "Commission",
-    "deposit_flow_type": "Deposit",
-    "withdrawal_flow_type": "Withdrawal",
+    "deposit_flow_type": "Withdrawal",
+    "withdrawal_flow_type": "",
     "payout_flow_type": "Payout",
     "enable": "Enable",
     "disable": "Disable",
@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Numbers only",
     "choose_publish_platform": "Choose publish platform",
+    "agent_quota_adjustment": "Agent Quota Adjustment",
+    "agent_quota": "Agent Quota",
+    "agent_adjustment": "Agent Adjustment",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -407,6 +410,10 @@ export default {
     "username": "Username",
     "remark": "Remark",
     "file_download": "File download",
+    "confirm_proceed_payment": "Confirm to proceed with payment?",
+    "no_response_paid": "No response from system yet. Once confirmed, payment will be considered successful and cannot be canceled. Please ensure you have paid.",
+    "confirm_reject_payment": "Confirm to reject payment?",
+    "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -565,7 +572,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL Post Schedule",
     "invitation_bonus": "Invitation Bonus",
     "invitation_bonus_settings": "Invitation Bonus Settings",
-    "invitation_roulette": "Invitation Roulette"
+    "invitation_roulette": "Invitation Roulette",
+    "agent_quota": "Agent Quota Adjustment"
   },
   "btn": {
     "query": "params",
@@ -655,7 +663,9 @@ export default {
     "add_schedule": "Add Schedule",
     "purchase_point_credits": "Purchase AI Point credits",
     "submit_order": "Submit Order",
-    "download_images": "Download Images"
+    "download_images": "Download Images",
+    "add_quota": "Add Quota",
+    "remove_quota": "Remove Quota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +829,8 @@ export default {
     "x_second": "{num} seconds",
     "no_reload": "No Reload",
     "is_betting": "Betting",
-    "aurora_admin_agent_account": "Agent ID"
+    "aurora_admin_agent_account": "Agent ID",
+    "code": "Code"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1281,7 +1292,10 @@ export default {
     "created_by": "Created By",
     "language": "Language",
     "issue_no": "Issue No.",
-    "last_updated": "Last updated by"
+    "last_updated": "Last updated by",
+    "first_deposit_at": "First Deposit Time",
+    "cumulative_valid_new_members": "Cumulative Valid New Members",
+    "created_by_account": "Operator"
   },
   "message": {
     "success": "Success",
@@ -1300,7 +1314,9 @@ export default {
     "level_id_cannot_be_empty": "Level ID cannot be empty",
     "cancellation_successful": "Cancellation successful",
     "cancellation_failed": "Cancellation failed",
-    "published_successfully": "Published successfully"
+    "published_successfully": "Published successfully",
+    "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
+    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation."
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1558,7 +1574,8 @@ export default {
     "download_failed": "Download Failed",
     "please_select_preview_copy": "Please select preview copy",
     "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to",
-    "active_member_cannot_empty": "Active member count cannot be empty"
+    "active_member_cannot_empty": "Active member count cannot be empty",
+    "the_event_period_overlaps": "The event period overlaps with an existing event"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2304,5 +2321,10 @@ export default {
     "processing": "Processing",
     "success": "Success",
     "failed": "Failed"
+  },
+  "progress_status": {
+    "not_started": "Not Started",
+    "in_progress": "In Progress",
+    "ended": "Ended"
   }
 };

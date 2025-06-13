@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
     "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่",
+    "agent_quota_adjustment": "การปรับโควตาตัวแทน",
+    "agent_quota": "エージェントのクォータ",
+    "agent_adjustment": "การปรับตัวแทน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -407,6 +410,10 @@ export default {
     "username": "ชื่อผู้ใช้",
     "remark": "หมายเหตุ",
     "file_download": "ดาวน์โหลดไฟล์",
+    "confirm_proceed_payment": "ยืนยันที่จะชำระเงินหรือไม่？",
+    "no_response_paid": "ระบบยังไม่ได้รับการตอบกลับ หลังจากยืนยันแล้วจะถือว่าการชำระเงินสำเร็จและไม่สามารถยกเลิกได้ โปรดตรวจสอบให้แน่ใจว่าคุณได้ชำระเงินแล้ว",
+    "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
+    "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -565,7 +572,8 @@ export default {
     "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
     "invitation_bonus": "โบนัสเชิญชวน",
     "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
-    "invitation_roulette": "การเชิญรูเล็ต"
+    "invitation_roulette": "การเชิญรูเล็ต",
+    "agent_quota": "การปรับโควตาตัวแทน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -655,7 +663,9 @@ export default {
     "add_schedule": "เพิ่มการตั้งเวลา",
     "purchase_point_credits": "ซื้อเครดิต AI Point",
     "submit_order": "ส่งคำสั่งซื้อ",
-    "download_images": "ดาวน์โหลดภาพ"
+    "download_images": "ดาวน์โหลดภาพ",
+    "add_quota": "เพิ่มโควต้า",
+    "remove_quota": "ลดโควต้า"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -819,7 +829,8 @@ export default {
     "x_second": "{num} giây",
     "no_reload": "ไม่รีโหลด",
     "is_betting": "สามารถเดิมพันได้หรือไม่",
-    "aurora_admin_agent_account": "รหัสตัวแทน"
+    "aurora_admin_agent_account": "รหัสตัวแทน",
+    "code": "รหัส"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1281,7 +1292,10 @@ export default {
     "created_by": "ผู้สร้าง",
     "language": "ภาษา",
     "issue_no": "หมายเลขงวด",
-    "last_updated": "อัปเดตล่าสุดโดย"
+    "last_updated": "อัปเดตล่าสุดโดย",
+    "first_deposit_at": "เวลาฝากเงินครั้งแรก",
+    "cumulative_valid_new_members": "จำนวนสมาชิกใหม่ที่มีผลรวมทั้งหมด",
+    "created_by_account": "ผู้ดำเนินการ"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1300,7 +1314,9 @@ export default {
     "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
     "cancellation_successful": "ยกเลิกสำเร็จ",
     "cancellation_failed": "ยกเลิกไม่สำเร็จ",
-    "published_successfully": "เผยแพร่สำเร็จแล้ว"
+    "published_successfully": "เผยแพร่สำเร็จแล้ว",
+    "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
+    "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1558,7 +1574,8 @@ export default {
     "download_failed": "ดาวน์โหลดล้มเหลว",
     "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
     "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
-    "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง"
+    "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
+    "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -2304,5 +2321,10 @@ export default {
     "processing": "กำลังดำเนินการ",
     "success": "ดำเนินการสำเร็จ",
     "failed": "ล้มเหลว"
+  },
+  "progress_status": {
+    "not_started": "ยังไม่เริ่ม",
+    "in_progress": "กำลังดำเนินการ",
+    "ended": "สิ้นสุดแล้ว"
   }
 };

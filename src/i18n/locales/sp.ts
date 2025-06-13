@@ -367,6 +367,9 @@ export default {
     "bm": "Malay",
     "numbers_only": "Solo se permiten números",
     "choose_publish_platform": "Elegir plataforma de publicación",
+    "agent_quota_adjustment": "Ajuste de cuota de agente",
+    "agent_quota": "Cuota de agente",
+    "agent_adjustment": "Ajuste de agente",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -407,6 +410,10 @@ export default {
     "username": "Nombre de usuario",
     "remark": "Comentario",
     "file_download": "Descarga de archivos",
+    "confirm_proceed_payment": "¿Confirmar el pago?",
+    "no_response_paid": "El sistema aún no ha recibido respuesta. Una vez confirmado, se considerará como pago exitoso y no se podrá cancelar. Asegúrese de haber realizado el pago.",
+    "confirm_reject_payment": "¿Confirmar el rechazo del pago?",
+    "once_confirmed_not": "Una vez confirmado, la transacción se considerará fallida y no podrá recuperarse. Asegúrese de no haber realizado el pago.",
     "changePassword": {
       "original_password": "contraseña original",
       "new_password": "Nueva contraseña",
@@ -565,7 +572,8 @@ export default {
     "ai_kol_post_schedule": "Calendario de publicaciones AI KOL",
     "invitation_bonus": "Bono de invitación",
     "invitation_bonus_settings": "Configuración del bono de invitación",
-    "invitation_roulette": "Ruleta de invitación"
+    "invitation_roulette": "Ruleta de invitación",
+    "agent_quota": "Ajuste de cuota de agente"
   },
   "btn": {
     "query": "parámetros",
@@ -655,7 +663,9 @@ export default {
     "add_schedule": "Agregar programación",
     "purchase_point_credits": "Comprar créditos de AI Point",
     "submit_order": "Enviar pedido",
-    "download_images": "Descargar imágenes"
+    "download_images": "Descargar imágenes",
+    "add_quota": "Agregar cuota",
+    "remove_quota": "Eliminar cuota"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -819,7 +829,8 @@ export default {
     "x_second": "{num} segundos",
     "no_reload": "Sin Recarga",
     "is_betting": "¿Se permite apostar",
-    "aurora_admin_agent_account": "ID del agente"
+    "aurora_admin_agent_account": "ID del agente",
+    "code": "Código"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1177,7 +1188,7 @@ export default {
     "failure_message": "Failure message",
     "new_users": "New Users",
     "first_depositors_count": "Number of First Depositors",
-    "first_deposit_amount": "First Deposit Amount",
+    "first_deposit_amount": "Monto del primer depósito",
     "avg_first_deposit_amount": "Average First Deposit Amount per Player",
     "retained_deposit_users": "Retained Deposit Users",
     "depositors_count": "Number of Depositors",
@@ -1281,7 +1292,10 @@ export default {
     "created_by": "Creado por",
     "language": "Idioma",
     "issue_no": "Número de emisión",
-    "last_updated": "Actualizado por"
+    "last_updated": "Actualizado por",
+    "first_deposit_at": "Hora de primer depósito",
+    "cumulative_valid_new_members": "Número acumulado de nuevos miembros válidos",
+    "created_by_account": "Operador"
   },
   "message": {
     "success": "Éxito",
@@ -1300,7 +1314,9 @@ export default {
     "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío",
     "cancellation_successful": "Cancelación exitosa",
     "cancellation_failed": "Error en la cancelación",
-    "published_successfully": "Publicado con éxito"
+    "published_successfully": "Publicado con éxito",
+    "agent_quota_error": "La cuenta especificada no es un agente y no puede ajustar la cuota.",
+    "agent_quota_no_balance": "El agente no tiene saldo suficiente. No se puede completar la operación de crédito."
   },
   "member_level": {
     "modify_by_single": "Cambio único",
@@ -1558,7 +1574,8 @@ export default {
     "download_failed": "Fallo de descarga",
     "please_select_preview_copy": "Por favor selecciona el texto de vista previa",
     "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
-    "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'"
+    "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'",
+    "the_event_period_overlaps": "El período del evento se superpone con un evento existente"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -2304,5 +2321,10 @@ export default {
     "processing": "Procesando",
     "success": "Éxito",
     "failed": "Fallido"
+  },
+  "progress_status": {
+    "not_started": "No iniciado",
+    "in_progress": "En curso",
+    "ended": "Finalizado"
   }
 };

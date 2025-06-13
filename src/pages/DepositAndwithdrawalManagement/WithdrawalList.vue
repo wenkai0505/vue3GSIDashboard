@@ -159,6 +159,8 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
+                <q-btn color="green" class="q-mr-xs" @click="openRiskAgree(props.row.id)">{{ $t("btn.pass") }}</q-btn>
+                <q-btn color="red" @click="openRiskDisagree(props.row.id)">{{ $t("btn.reject") }}</q-btn>
                 <template
                   v-if="
                     props.row.payment_type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
@@ -663,6 +665,46 @@
       <div>{{ $t("common.sure_to_lock") }}</div>
     </template>
   </dialog-comp>
+
+  <!-- 風控同意 -->
+  <dialog-comp
+    v-model="riskAgreeDialog"
+    :configs="dialogConfigs.riskAgree"
+    :loading="riskAgreeLoading"
+    max-width="30rem"
+  >
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div class="q-pb-md q-pt-md">{{ $t("dialog.confirm_proceed_payment") }}</div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+        <div>{{ $t("dialog.no_response_paid") }}</div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 風控取消 -->
+  <dialog-comp
+    v-model="riskDisagreeDialog"
+    :configs="dialogConfigs.riskDisagree"
+    :loading="riskDisagreeLoading"
+    max-width="30rem"
+  >
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div class="q-pb-md q-pt-md">{{ $t("dialog.confirm_reject_payment") }}</div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+        <div>{{ $t("dialog.once_confirmed_not") }}</div>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -913,7 +955,9 @@
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
     edit: {},
-    locked: {}
+    locked: {},
+    riskAgree: { id: 0 },
+    riskDisagree: { id: 0 }
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -935,6 +979,18 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleLocked
+    },
+    riskAgree: {
+      dialogLabelI18nKey: "",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRiskAgree
+    },
+    riskDisagree: {
+      dialogLabelI18nKey: "",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRiskDisagree
     }
   })
   const {
@@ -1320,6 +1376,80 @@
       }
     }
     return ""
+  }
+
+  const {
+    dialog: riskAgreeDialog,
+    openDialog: openRiskAgreeDialog,
+    loading: riskAgreeLoading,
+    openLoading: openRiskAgreeLoading,
+    closeLoading: closeRiskAgreeLoading,
+    closeDialog: closeRiskAgreeDialog
+  } = useDialog()
+
+  function openRiskAgree(id: number) {
+    dialogData.riskAgree.id = id
+    openRiskAgreeDialog()
+  }
+
+  async function handleRiskAgree() {
+    openRiskAgreeLoading()
+    /*const res = await updateCheckTag({ labels: tagLabel })
+    if (res.code === 0) {
+      checkLabel = tagLabel
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeRiskAgreeDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }*/
+
+    closeRiskAgreeDialog()
+  }
+  const {
+    dialog: riskDisagreeDialog,
+    openDialog: openRiskDisagreeDialog,
+    loading: riskDisagreeLoading,
+    openLoading: openDisagreeLoading,
+    closeLoading: closeDisagreeLoading,
+    closeDialog: closeDisagreeDialog
+  } = useDialog()
+
+  function openRiskDisagree(id: number) {
+    dialogData.riskDisagree.id = id
+    openRiskDisagreeDialog()
+  }
+  async function handleRiskDisagree() {
+    openDisagreeLoading()
+    /*const res = await updateCheckTag({ labels: tagLabel })
+    if (res.code === 0) {
+      checkLabel = tagLabel
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeDisagreeDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }*/
+
+    closeDisagreeDialog()
   }
 </script>
 
