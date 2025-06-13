@@ -1956,14 +1956,18 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"]
+              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+              permission: [
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW,
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT,
+                PERMISSION.Enums.A_F_REFERRAL_WHEEL_SETTINGS
+              ]
             },
             children: [
               {
                 path: "",
                 name: "InvitationRouletteList",
-                component: () => import("pages/InvitationRoulette/List.vue"),
-                meta: {}
+                component: () => import("pages/InvitationRoulette/List.vue")
               }
             ]
           }
