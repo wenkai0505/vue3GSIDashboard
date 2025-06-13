@@ -770,9 +770,9 @@
       }
     }
 
-    if (props.configs.useGameType) {
-      queryForm.game_type = store.gameTypeList.map((item) => item.value as number)
-    }
+    // if (props.configs.useGameType) {
+    //   queryForm.game_type = store.gameTypeList.map((item) => item.value as number)
+    // }
 
     if (props.configs.submitOnLoaded) {
       nextTick(() => {
