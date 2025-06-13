@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "Ajuste de cuota de agente",
     "agent_quota": "Cuota de agente",
     "agent_adjustment": "Ajuste de agente",
+    "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para la distribución. ¿Desea continuar?",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -410,6 +411,10 @@ export default {
     "username": "Nombre de usuario",
     "remark": "Comentario",
     "file_download": "Descarga de archivos",
+    "confirm_proceed_payment": "¿Confirmar el pago?",
+    "no_response_paid": "El sistema aún no ha recibido respuesta. Una vez confirmado, se considerará como pago exitoso y no se podrá cancelar. Asegúrese de haber realizado el pago.",
+    "confirm_reject_payment": "¿Confirmar el rechazo del pago?",
+    "once_confirmed_not": "Una vez confirmado, la transacción se considerará fallida y no podrá recuperarse. Asegúrese de no haber realizado el pago.",
     "changePassword": {
       "original_password": "contraseña original",
       "new_password": "Nueva contraseña",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "Bono de invitación",
     "invitation_bonus_settings": "Configuración del bono de invitación",
     "invitation_roulette": "Ruleta de invitación",
-    "agent_quota": "Ajuste de cuota de agente"
+    "agent_quota": "Ajuste de cuota de agente",
+    "personal_profit_loss": "Ganancias y Pérdidas Personales"
   },
   "btn": {
     "query": "parámetros",

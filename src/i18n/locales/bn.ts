@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "এজেন্ট কোটা সমন্বয়",
     "agent_quota": "এজেন্ট কোটা",
     "agent_adjustment": "এজেন্ট সমন্বয়",
+    "this_offer_blocked_tip1_2": "এই এন্ট্রিটি বিতরণে বাধা পেয়েছে। আপনি কি তাও বিতরণ করতে চান?",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -410,6 +411,10 @@ export default {
     "username": "ব্যবহারকারীর নাম",
     "remark": "মন্তব্য",
     "file_download": "ফাইল ডাউনলোড",
+    "confirm_proceed_payment": "আপনি কি নিশ্চিতভাবে পেমেন্ট করতে চান?",
+    "no_response_paid": "সিস্টেম এখনও প্রতিক্রিয়া পায়নি। নিশ্চিত করার পর এটি সফল পেমেন্ট হিসাবে বিবেচিত হবে এবং বাতিল করা যাবে না। অনুগ্রহ করে নিশ্চিত করুন যে আপনি পেমেন্ট করেছেন।",
+    "confirm_reject_payment": "আপনি কি নিশ্চিতভাবে পেমেন্ট প্রত্যাখ্যান করতে চান?",
+    "once_confirmed_not": "নিশ্চিত করার পর লেনদেনটি ব্যর্থ হিসাবে বিবেচিত হবে এবং এটি পুনরুদ্ধারযোগ্য নয়। অনুগ্রহ করে নিশ্চিত করুন যে আপনি এখনও পেমেন্ট করেননি।",
     "changePassword": {
       "original_password": "মূল পাসওয়ার্ড",
       "new_password": "নতুন পাসওয়ার্ড",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
     "invitation_roulette": "আমন্ত্রণ রুলেট",
-    "agent_quota": "এজেন্ট কোটা সমন্বয়"
+    "agent_quota": "এজেন্ট কোটা সমন্বয়",
+    "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি"
   },
   "btn": {
     "query": "প্যারাম",

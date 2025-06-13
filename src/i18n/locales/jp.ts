@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "エージェントクォータ調整",
     "agent_quota": "エージェントクォータ",
     "agent_adjustment": "エージェント調整",
+    "this_offer_blocked_tip1_2": "このエントリーは配布がブロックされています。配布を続けますか？",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -410,6 +411,10 @@ export default {
     "username": "名前",
     "remark": "備考",
     "file_download": "ファイルのダウンロード",
+    "confirm_proceed_payment": "支払いに同意しますか？",
+    "no_response_paid": "システムからの応答がまだありません。確認後は支払い成功と見なされ、キャンセルできません。支払いが完了していることを確認してください。",
+    "confirm_reject_payment": "支払いを拒否しますか？",
+    "once_confirmed_not": "確認後、取引は失敗と見なされ、元に戻すことはできません。支払いが完了していないことを確認してください。",
     "changePassword": {
       "original_password": "元のパスワード",
       "new_password": "新しいパスワード",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "招待ボーナス",
     "invitation_bonus_settings": "招待ボーナス設定",
     "invitation_roulette": "招待ルーレット",
-    "agent_quota": "エージェントクォータ調整"
+    "agent_quota": "エージェントクォータ調整",
+    "personal_profit_loss": "個人の利益と損失"
   },
   "btn": {
     "query": "フィルター",

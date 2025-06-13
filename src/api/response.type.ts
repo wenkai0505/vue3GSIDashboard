@@ -1622,6 +1622,7 @@ export type GetInvitationBonusDetail = {
   campaign_id: number
   event_id: number
   id: number
+  blocked_count: number
 }
 
 export type monitoringSettingItem = {

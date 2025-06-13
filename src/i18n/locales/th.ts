@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "การปรับโควตาตัวแทน",
     "agent_quota": "エージェントのクォータ",
     "agent_adjustment": "การปรับตัวแทน",
+    "this_offer_blocked_tip1_2": "รายการนี้ถูกบล็อกการแจกจ่าย ต้องการดำเนินการต่อหรือไม่？",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -410,6 +411,10 @@ export default {
     "username": "ชื่อผู้ใช้",
     "remark": "หมายเหตุ",
     "file_download": "ดาวน์โหลดไฟล์",
+    "confirm_proceed_payment": "ยืนยันที่จะชำระเงินหรือไม่？",
+    "no_response_paid": "ระบบยังไม่ได้รับการตอบกลับ หลังจากยืนยันแล้วจะถือว่าการชำระเงินสำเร็จและไม่สามารถยกเลิกได้ โปรดตรวจสอบให้แน่ใจว่าคุณได้ชำระเงินแล้ว",
+    "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
+    "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "โบนัสเชิญชวน",
     "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
     "invitation_roulette": "การเชิญรูเล็ต",
-    "agent_quota": "การปรับโควตาตัวแทน"
+    "agent_quota": "การปรับโควตาตัวแทน",
+    "personal_profit_loss": "ขาดทุนและกำไรส่วนบุคคล"
   },
   "btn": {
     "query": "พารามิเตอร์",

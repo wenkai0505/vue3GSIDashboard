@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "代理額度調整",
     "agent_quota": "代理額度",
     "agent_adjustment": "代理調整",
+    "this_offer_blocked_tip1_2": "此筆因阻擋派發，請問是否仍要派發",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -410,6 +411,10 @@ export default {
     "username": "名稱",
     "remark": "備註",
     "file_download": "檔案下載",
+    "confirm_proceed_payment": "确定同意付款？",
+    "no_response_paid": "系统尚未收到回应，确认后将视为付款成功，无法取消。请确保已付款。",
+    "confirm_reject_payment": "确定拒绝付款？",
+    "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
     "changePassword": {
       "original_password": "原始密碼",
       "new_password": "新密碼",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "邀請禮金",
     "invitation_bonus_settings": "邀請禮金設定",
     "invitation_roulette": "邀請輪盤",
-    "agent_quota": "代理額度調整"
+    "agent_quota": "代理額度調整",
+    "personal_profit_loss": "個人盈虧"
   },
   "btn": {
     "query": "篩選",

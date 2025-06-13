@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "Điều chỉnh hạn ngạch đại lý",
     "agent_quota": "การปรับโควตาตัวแทน",
     "agent_adjustment": "Điều chỉnh đại lý",
+    "this_offer_blocked_tip1_2": "Khoản này bị chặn phân phối. Bạn vẫn muốn tiếp tục không?",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -410,6 +411,10 @@ export default {
     "username": "Tên người dùng",
     "remark": "Nhận xét",
     "file_download": "Tải tập tin xuống",
+    "confirm_proceed_payment": "Xác nhận thanh toán?",
+    "no_response_paid": "Hệ thống chưa nhận được phản hồi. Sau khi xác nhận, sẽ được xem là thanh toán thành công và không thể hủy bỏ. Vui lòng đảm bảo bạn đã thanh toán.",
+    "confirm_reject_payment": "Xác nhận từ chối thanh toán?",
+    "once_confirmed_not": "Sau khi xác nhận, giao dịch sẽ được coi là thất bại và không thể khôi phục. Vui lòng xác nhận bạn chưa thanh toán.",
     "changePassword": {
       "original_password": "mật khẩu gốc",
       "new_password": "Mật khẩu mới",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "Tiền thưởng mời",
     "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
     "invitation_roulette": "Vòng quay mời",
-    "agent_quota": "Điều chỉnh hạn ngạch đại lý"
+    "agent_quota": "Điều chỉnh hạn ngạch đại lý",
+    "personal_profit_loss": "Lợi nhuận và lỗ cá nhân"
   },
   "btn": {
     "query": "thông số",

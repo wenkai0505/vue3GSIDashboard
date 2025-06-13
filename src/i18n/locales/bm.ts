@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "Penyesuaian Kuota Ejen",
     "agent_quota": "Kuota Ejen",
     "agent_adjustment": "Penyesuaian Ejen",
+    "this_offer_blocked_tip1_2": "Entri ini disekat daripada diedarkan. Masih mahu teruskan?",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -410,6 +411,10 @@ export default {
     "username": "Nama Pengguna",
     "remark": "Catatan",
     "file_download": "Muat Turun Fail",
+    "confirm_proceed_payment": "Sahkan pembayaran?",
+    "no_response_paid": "Sistem masih belum menerima maklum balas. Setelah disahkan, pembayaran akan dianggap berjaya dan tidak boleh dibatalkan. Sila pastikan anda telah membayar.",
+    "confirm_reject_payment": "Sahkan penolakan pembayaran?",
+    "once_confirmed_not": "Setelah disahkan, transaksi akan dianggap gagal dan tidak boleh dipulihkan. Sila pastikan anda belum membuat pembayaran.",
     "changePassword": {
       "original_password": "Kata Laluan Asal",
       "new_password": "Kata Laluan Baharu",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
     "invitation_roulette": "Roda Jemputan",
-    "agent_quota": "Penyesuaian Kuota Ejen"
+    "agent_quota": "Penyesuaian Kuota Ejen",
+    "personal_profit_loss": "Keuntungan dan Kerugian Peribadi"
   },
   "btn": {
     "query": "Parameter",

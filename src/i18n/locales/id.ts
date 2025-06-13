@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "Penyesuaian Kuota Agen",
     "agent_quota": "Kuota Agen",
     "agent_adjustment": "Penyesuaian Agen",
+    "this_offer_blocked_tip1_2": "Entri ini diblokir untuk distribusi. Apakah Anda masih ingin melanjutkan?",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -410,6 +411,10 @@ export default {
     "username": "Nama Pengguna",
     "remark": "Keterangan",
     "file_download": "Unduh file",
+    "confirm_proceed_payment": "",
+    "no_response_paid": "",
+    "confirm_reject_payment": "",
+    "once_confirmed_not": "",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "Bonus Undangan",
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
     "invitation_roulette": "Roda Undangan",
-    "agent_quota": "Penyesuaian Kuota Agen"
+    "agent_quota": "Penyesuaian Kuota Agen",
+    "personal_profit_loss": "Laba dan Rugi Pribadi"
   },
   "btn": {
     "query": "parameter",

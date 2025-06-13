@@ -45,7 +45,7 @@
                   :color="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : 'green'"
                   :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
                   class="q-mr-md"
-                  @click="onDistributionSingle(props.row)"
+                  @click="onDistributionCheck(props.row)"
                 >
                   {{ $t("btn.distribute") }}
                 </q-btn>
@@ -74,12 +74,13 @@
       </template>
     </query>
   </div>
-  <!-- 確認全部派發彈窗 -->
-  <!--<dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading" max-width="20rem">
+  <!-- 確認派發彈窗 -->
+
+  <dialog-comp v-model="DistributionDialog" :configs="dialogConfigs.distribute" :loading="distributionLoading">
     <template #mainContent>
-      <div>{{ $t("common.sure_to_force_all_send_reward") }}</div>
+      <span>{{ $t("common.this_offer_blocked_tip1_2") }}</span>
     </template>
-  </dialog-comp>-->
+  </dialog-comp>
 
   <!-- 全部取消彈窗 -->
   <!--  <dialog-comp
@@ -121,6 +122,7 @@
   import { useDialog } from "src/hook/useDialog"
   import { useQueryStore } from "src/stores/queryStore"
   import { update } from "ramda"
+  import id from "@/i18n/locales/id"
 
   const { permission } = usePermission()
   const $q = useQuasar()
@@ -193,10 +195,10 @@
   })
 
   //一般派發
-  async function onDistributionSingle(row?: Response.GetInvitationBonusDetail) {
+  async function onDistributionSingle() {
     const payload = {
       event_id: event_id,
-      entry_id: row?.id
+      entry_id: dialogData.distribute.id
     }
     try {
       const response = await postInvitationBounsDist(payload)
@@ -280,82 +282,46 @@
       }
     })
   }
-  /*
+
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
-    batch: {
-      dialogLabelI18nKey: "btn.tip",
+    distribute: {
+      dialogLabelI18nKey: "btn.distribute",
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handleBatchAll
-    },
-    cancel: {
-      dialogLabelI18nKey: "btn.tip",
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleCancellBatchAll
-    },
-    detail: {
-      dialogLabelI18nKey: "",
-      type: DialogType.ADD,
-      useActions: false,
-      submitFunction: handleOpenDetail
+      submitFunction: handleDistribution
     }
   })
 
   const dialogData = reactive<{
-    batch: {
-      id?: number
-    }
-    cancellbatch: {
-      id?: number
-    }
-    detail: {
+    distribute: {
       id?: number
     }
   }>({
-    batch: { id: 0 },
-    cancellbatch: { id: 0 },
-    detail: { id: 0 }
+    distribute: { id: 0 }
   })
   const {
-    dialog: batchDialog,
-    openDialog: openbatchDialog,
-    loading: batchLoading,
-    openLoading: openbatchLoading,
-    closeLoading: closebatchLoading,
-    closeDialog: closebatch
+    dialog: DistributionDialog,
+    openDialog: openDistributionDialog,
+    loading: distributionLoading,
+    openLoading: openDistributionLoading,
+    closeLoading: closeDistributionLoading,
+    closeDialog: closeDistribution
   } = useDialog()
 
-  const {
-    dialog: cancellBatchDialog,
-    openDialog: opencancellBatchDialog,
-    loading: cancellBatchLoading,
-    openLoading: opencancellBatchLoading,
-    closeLoading: closecancellBatchLoading,
-    closeDialog: closecancellBatch
-  } = useDialog()
-
-  const {
-    dialog: detailDialog,
-    openDialog: openDetailDialog,
-    loading: detailLoading,
-    openLoading: openDetailLoading,
-    closeLoading: closeDetailLoading,
-    closeDialog: closeDetailDialog
-  } = useDialog()
-
-  const disId = ref(-1)
-  const disEventId = ref(-1)
-
-  function onCancellAll() {
-    opencancellBatchDialog()
+  function onDistributionCheck(row?: Response.GetInvitationBonusDetail) {
+    dialogData.distribute.id = row?.id
+    if (row?.blocked_count > 0) {
+      openDistributionDialog()
+    } else {
+      onDistributionSingle()
+    }
   }
-  function onBatchAll() {
-    openbatchDialog()
+  function handleDistribution() {
+    closeDistribution()
+    onDistributionSingle()
   }
- */
 
   function onAction(row: any) {
     const { start, end } = route.query

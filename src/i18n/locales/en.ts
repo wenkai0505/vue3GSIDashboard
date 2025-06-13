@@ -370,6 +370,7 @@ export default {
     "agent_quota_adjustment": "Agent Quota Adjustment",
     "agent_quota": "Agent Quota",
     "agent_adjustment": "Agent Adjustment",
+    "this_offer_blocked_tip1_2": "This entry is blocked from distribution. Do you still want to proceed?",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -410,6 +411,10 @@ export default {
     "username": "Username",
     "remark": "Remark",
     "file_download": "File download",
+    "confirm_proceed_payment": "Confirm to proceed with payment?",
+    "no_response_paid": "No response from system yet. Once confirmed, payment will be considered successful and cannot be canceled. Please ensure you have paid.",
+    "confirm_reject_payment": "Confirm to reject payment?",
+    "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "Invitation Bonus",
     "invitation_bonus_settings": "Invitation Bonus Settings",
     "invitation_roulette": "Invitation Roulette",
-    "agent_quota": "Agent Quota Adjustment"
+    "agent_quota": "Agent Quota Adjustment",
+    "personal_profit_loss": "Personal Profit and Loss"
   },
   "btn": {
     "query": "params",
