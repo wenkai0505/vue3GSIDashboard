@@ -61,12 +61,12 @@
                 </div>
               </div>
             </div>
-            <div class="col-6">
+            <!--<div class="col-6">
               <div>{{ $t("edit_form.detailed_description_page") }}</div>
               <div>
                 <Editor :model-value="item.description_page" @update:model-value="handelEditor($event, item)" />
               </div>
-            </div>
+            </div>-->
           </div>
         </q-tab-panel>
       </q-tab-panels>

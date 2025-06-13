@@ -148,7 +148,7 @@
           timeout: 1000
         })
         return false
-      } else if (obj.description_page === "") {
+      } /*else if (obj.description_page === "") {
         $q.notify({
           type: "negative",
           message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.language])})`,
@@ -156,7 +156,7 @@
           timeout: 1000
         })
         return false
-      } else if (obj.images === "") {
+      }*/ else if (obj.images === "") {
         $q.notify({
           type: "negative",
           message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[obj.language])})`,
