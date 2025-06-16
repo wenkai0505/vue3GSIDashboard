@@ -341,6 +341,11 @@ export type DepositAndWithdrawalItem = {
   remark_template: number
   remark: string | number
   payment_type_id: number
+  images: {
+    base64: string
+    path: string
+    upload_at: string
+  }[]
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
@@ -376,6 +381,11 @@ export type DepositAndWithdrawalDetailItem = {
     chain: string
     wallet_address: string
   }
+  images: {
+    base64: string
+    path: string
+    upload_at: string
+  }[]
 }
 
 export type MemberLevelModifyItem = {

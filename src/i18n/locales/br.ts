@@ -369,6 +369,9 @@ export default {
     "choose_publish_platform": "Escolher plataforma de publicação",
     "agent_quota_adjustment": "Ajuste de cota de agente",
     "agent_quota": "Quota de agente",
+    "agent_adjustment": "Ajuste de agente",
+    "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para distribuição. Deseja continuar?",
+    "summary_tip": "Fornece um resumo de todos os dados acumulados para o membro desde a data de registro.",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -409,6 +412,10 @@ export default {
     "username": "Nome de usuário",
     "remark": "Observação",
     "file_download": "Baixar um arquivo",
+    "confirm_proceed_payment": "Confirmar o pagamento?",
+    "no_response_paid": "O sistema ainda não recebeu uma resposta. Após a confirmação, o pagamento será considerado bem-sucedido e não poderá ser cancelado. Certifique-se de que o pagamento foi feito.",
+    "confirm_reject_payment": "Confirmar rejeição do pagamento?",
+    "once_confirmed_not": "Após a confirmação, a transação será considerada como falha e não poderá ser revertida. Certifique-se de que o pagamento ainda não foi feito.",
     "changePassword": {
       "original_password": "senha original",
       "new_password": "Nova Senha",
@@ -568,7 +575,9 @@ export default {
     "invitation_bonus": "Bônus de convite",
     "invitation_bonus_settings": "Configuração do bônus de convite",
     "invitation_roulette": "Roleta de convite",
-    "agent_quota": "Ajuste de cota de agente"
+    "agent_quota": "Ajuste de cota de agente",
+    "personal_profit_loss": "Lucros e Prejuízos Pessoais",
+    "risk_control_settings": "Configurações de controle de risco"
   },
   "btn": {
     "query": "parâmetros",
@@ -1085,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "ID do Depósito/da Retirada",
     "motion": "Ação",
     "total_deposit": "Total de depósitos",
+    "total_withdraw": "Total de Retiradas",
     "auditors": "Fiscalizadores",
     "agent_ID": "ID do Agente",
     "site_operation": "Site Operação",
@@ -1133,6 +1143,7 @@ export default {
     "total_bet_amount": "Valor Total de Apostas",
     "total_effective_bet_amount": "Valor Total de Apostas Efetivas",
     "total_profit_and_loss_amount": "Valor Total de Lucro/Perda",
+    "total_profit": "Total de Lucros e Prejuízos",
     "total_activity_amount": "Valor Total de Atividades",
     "no_distribute_reason": "Razão por não ser distribuido",
     "bank_card_name": "Nome do cartão bancário",
@@ -1290,7 +1301,9 @@ export default {
     "last_updated": "Atualizado por",
     "first_deposit_at": "Hora de primeiro depósito",
     "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
-    "created_by_account": "Operador"
+    "created_by_account": "Operador",
+    "updated_time": "Hora Atualizada",
+    "total_bet": "Total de Apostas"
   },
   "message": {
     "success": "Sucesso",
@@ -1309,7 +1322,9 @@ export default {
     "level_id_cannot_be_empty": "O ID de nível não pode estar vazio",
     "cancellation_successful": "Cancelamento realizado com sucesso",
     "cancellation_failed": "Falha no cancelamento",
-    "published_successfully": "Publicado com sucesso"
+    "published_successfully": "Publicado com sucesso",
+    "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
+    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito."
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1405,7 +1420,8 @@ export default {
     "playerRejectButton": "Conteúdo do Botão de Rejeição do Jogador",
     "popImgUpload": "Upload de Imagem do Pop-up",
     "popWindowTitle": "Título da Janela Pop-up",
-    "view_all": "Mostrar Ver Tudo"
+    "view_all": "Mostrar Ver Tudo",
+    "column_3": "Rolagem de 3 colunas"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1567,7 +1583,8 @@ export default {
     "download_failed": "Falha ao baixar",
     "please_select_preview_copy": "Por favor selecione o texto de visualização",
     "the_number_active_members_cannot_less": "O número de membros ativos não pode ser menor ou igual a",
-    "active_member_cannot_empty": "O número de membros ativos não pode estar vazio"
+    "active_member_cannot_empty": "O número de membros ativos não pode estar vazio",
+    "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -2318,5 +2335,13 @@ export default {
     "not_started": "Ainda não iniciado",
     "in_progress": "Em andamento",
     "ended": "Encerrado"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Interruptor de controle de risco de saque",
+    "withdrawal_risk_control_conditions": "Condições de controle de risco de saque",
+    "first_withdrawal": "Saque inicial",
+    "bonus_claimed": "Bônus recebido antes do saque",
+    "total_withdrawal": "O saque total > O depósito total",
+    "withdrawal_amount_than": "O valor do saque é maior que"
   }
 };

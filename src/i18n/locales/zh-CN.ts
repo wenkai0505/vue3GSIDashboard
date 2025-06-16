@@ -369,6 +369,9 @@ export default {
     "choose_publish_platform": "选择发布平台",
     "agent_quota_adjustment": "代理額度調整",
     "agent_quota": "代理額度",
+    "agent_adjustment": "代理調整",
+    "this_offer_blocked_tip1_2": "此笔因阻挡派发，请问是否仍要派发",
+    "summary_tip": "提供会员自注册日起至今的各项累计数据统计",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -409,6 +412,10 @@ export default {
     "username": "名称",
     "remark": "备注",
     "file_download": "档案下载",
+    "confirm_proceed_payment": "確定同意付款？",
+    "no_response_paid": "系統尚未收到回應，確認後將視為付款成功，無法取消。請確保已付款。",
+    "confirm_reject_payment": "確定拒絕付款？",
+    "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
     "changePassword": {
       "original_password": "原始密码",
       "new_password": "新密码",
@@ -568,7 +575,9 @@ export default {
     "invitation_bonus": "邀请礼金",
     "invitation_bonus_settings": "邀请礼金设置",
     "invitation_roulette": "邀請輪盤",
-    "agent_quota": "代理額度調整"
+    "agent_quota": "代理額度調整",
+    "personal_profit_loss": "个人盈亏",
+    "risk_control_settings": "风控设置"
   },
   "btn": {
     "query": "筛选",
@@ -1085,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "存/取款编号",
     "motion": "动作",
     "total_deposit": "存款总额",
+    "total_withdraw": "提现总额",
     "auditors": "审核人员",
     "agent_ID": "代理ID",
     "site_operation": "站点营运",
@@ -1133,6 +1143,7 @@ export default {
     "total_bet_amount": "总投注金额",
     "total_effective_bet_amount": "总有效投注金额",
     "total_profit_and_loss_amount": "总盈亏金额",
+    "total_profit": "总盈亏",
     "total_activity_amount": "总活动金额",
     "no_distribute_reason": "未派发原因",
     "bank_card_name": "银行卡名称",
@@ -1290,7 +1301,9 @@ export default {
     "last_updated": "最后更新人员",
     "first_deposit_at": "首存時間",
     "cumulative_valid_new_members": "累计有效新会员人数",
-    "created_by_account": "操作人"
+    "created_by_account": "操作人",
+    "updated_time": "更新时间",
+    "total_bet": "总投注金额"
   },
   "message": {
     "success": "成功",
@@ -1309,7 +1322,9 @@ export default {
     "level_id_cannot_be_empty": "级别 ID 不能为空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失败",
-    "published_successfully": "发布成功"
+    "published_successfully": "发布成功",
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -1405,7 +1420,8 @@ export default {
     "playerRejectButton": "玩家拒绝按钮内容",
     "popImgUpload": "弹窗图片上传",
     "popWindowTitle": "弹窗标题",
-    "view_all": "显示查看全部"
+    "view_all": "显示查看全部",
+    "column_3": "3列滑动"
   },
   "action_type": {
     "deposit": "存款",
@@ -1567,7 +1583,8 @@ export default {
     "download_failed": "下載失敗",
     "please_select_preview_copy": "请选择预览文案",
     "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于",
-    "active_member_cannot_empty": "「活跃会员数」不可为空"
+    "active_member_cannot_empty": "「活跃会员数」不可为空",
+    "the_event_period_overlaps": "活動期間與現有活動重疊"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -2318,5 +2335,13 @@ export default {
     "not_started": "未开始",
     "in_progress": "进行中",
     "ended": "已结束"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "出款風控開關",
+    "withdrawal_risk_control_conditions": "出款風控條件",
+    "first_withdrawal": "首次提現",
+    "bonus_claimed": "提現前領取彩金",
+    "total_withdrawal": "總提現大於總充值",
+    "withdrawal_amount_than": "提現金額大於"
   }
 };
