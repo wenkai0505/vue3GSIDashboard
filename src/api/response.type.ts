@@ -2422,3 +2422,18 @@ export type GetAuroraOverviewReportItem = {
 }
 
 export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
+
+export type GetReferralWheel = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type ExportReferralWheel = {
+  export_uuid: string
+}

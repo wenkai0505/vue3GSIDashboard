@@ -1779,3 +1779,7 @@ export type GetAuroraOverviewReportList = BaseRequest & {
   start: number
   end: number
 }
+
+export type GetReferralWheel = {
+  date?: string
+}

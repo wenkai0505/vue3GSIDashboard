@@ -1938,6 +1938,42 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/InvitationRoulette",
+        redirect: "/InvitationRoulette/List/",
+        component: () => import("pages/InvitationRoulette/Index.vue"),
+        meta: {
+          breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/InvitationRoulette" }],
+          icon: "website_settings",
+          menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
+          permission: [
+            PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT
+          ]
+        },
+        children: [
+          {
+            path: "/InvitationRoulette/List/",
+            component: () => import("pages/InvitationRoulette/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+              permission: [
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW,
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT,
+                PERMISSION.Enums.A_F_REFERRAL_WHEEL_SETTINGS
+              ]
+            },
+            children: [
+              {
+                path: "",
+                name: "InvitationRouletteList",
+                component: () => import("pages/InvitationRoulette/List.vue")
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/Announcement",
         redirect: "/Announcement",
         meta: {

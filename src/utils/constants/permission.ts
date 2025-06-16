@@ -450,7 +450,12 @@ export const enum Enums {
   S_M_AURORA_AGENT_MANAGEMENT = 1090000, // Menu AURORA代理管理
   S_F_AURORA_AGENT_MANAGEMENT = 1090100, // Function AURORA代理管理
   S_A_AURORA_AGENT_MANAGEMENT_VIEW = 1090101, // Action AURORA代理管理_VIEW
-  S_A_AURORA_AGENT_MANAGEMENT_EDIT = 1090102 // Action AURORA代理管理_EDIT
+  S_A_AURORA_AGENT_MANAGEMENT_EDIT = 1090102, // Action AURORA代理管理_EDIT
+
+  A_M_REFERRAL_WHEEL_MANAGEMENT = 3230000, // Menu 轉盤管理
+  A_F_REFERRAL_WHEEL_SETTINGS = 3230100, // Function 轉盤設定
+  A_A_REFERRAL_WHEEL_SETTINGS_VIEW = 3230101, // Action 轉盤設定_VIEW
+  A_A_REFERRAL_WHEEL_SETTINGS_EDIT = 3230102, // Action 轉盤設定_EDIT
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -585,5 +590,10 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail",
 
   [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
-  [Enums.A_F_HOME_SETTING]: "menu.dashboard"
+  [Enums.A_F_HOME_SETTING]: "menu.dashboard",
+
+  [Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]: "menu.invitation_roulette",
+  [Enums.A_F_REFERRAL_WHEEL_SETTINGS]: "menu.invitation_roulette",
+  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW]: "menu.invitation_roulette",
+  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT]: "menu.invitation_roulette"
 }
