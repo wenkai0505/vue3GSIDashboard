@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "Jadwal Ulang",
     "publish_date": "Beranda & Waktu Post",
     "created_by": "Dibuat oleh",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "issue_no": "Nomor periode",
+    "last_updated": "Diperbarui terakhir oleh"
   },
   "message": {
     "success": "Sukses",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "Silakan pilih akun KOL",
     "download_failed": "Unduh Gagal",
     "please_select_preview_copy": "Silakan pilih salinan pratinjau",
-    "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan"
+    "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan",
+    "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",

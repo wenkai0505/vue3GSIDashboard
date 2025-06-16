@@ -366,6 +366,7 @@ export default {
     "scheduling": "",
     "bm": "Malay",
     "numbers_only": "",
+    "choose_publish_platform": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -561,7 +562,10 @@ export default {
     "proxy_settings": "",
     "agent_report": "",
     "sales_assistant": "영업 보조",
-    "ai_kol_post_schedule": ""
+    "ai_kol_post_schedule": "",
+    "invitation_bonus": "",
+    "invitation_bonus_settings": "",
+    "invitation_roulette": "초대 룰렛"
   },
   "btn": {
     "query": "",
@@ -650,7 +654,8 @@ export default {
     "recalculate": "",
     "add_schedule": "",
     "purchase_point_credits": "",
-    "submit_order": ""
+    "submit_order": "",
+    "download_images": "이미지 다운로드"
   },
   "game": {
     "bingoKitty": "",
@@ -1090,6 +1095,7 @@ export default {
     "member_details": "",
     "cash_flow_details": "",
     "withdrawal_details": "",
+    "withdrawal_info": "출금 정보",
     "deposit_details": "",
     "private_remark": "",
     "cash_flow_project": "",
@@ -1273,7 +1279,9 @@ export default {
     "repeat_schedule": "",
     "publish_date": "",
     "created_by": "",
-    "language": ""
+    "language": "",
+    "issue_no": "",
+    "last_updated": ""
   },
   "message": {
     "success": "",
@@ -1531,6 +1539,7 @@ export default {
     "please_enter_domain_name": "",
     "please_enter_domain": "",
     "cannot_less_than": "",
+    "cannot_less_than_equa": "",
     "cannot_be_approved": "",
     "cannot_be_rejected": "",
     "date_range_limit": "",
@@ -1545,7 +1554,11 @@ export default {
     "the_audit_greater_than_0": "",
     "member_marked_tag": "",
     "please_generate_image": "",
-    "please_select_KOL_account": ""
+    "please_select_KOL_account": "",
+    "download_failed": "다운로드 실패",
+    "please_select_preview_copy": "",
+    "the_number_active_members_cannot_less": "",
+    "active_member_cannot_empty": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1747,7 +1760,22 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-    "preview_image": ""
+    "preview_image": "",
+    "agent_identity": "",
+    "generate_image_text": "",
+    "regenerate_image": "",
+    "settlement_toggle": "",
+    "active_member_completion_method": "",
+    "single_qualifies": "",
+    "tiered_reward_settings": "",
+    "member_display_name": "",
+    "member_promotion_display": "",
+    "add_invitation_bonus": "",
+    "edit_invitation_bonus": "",
+    "active_criteria": "",
+    "membership_level": "",
+    "please_enter_reward_amount": "",
+    "please_enter_active_members": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2047,7 +2075,8 @@ export default {
     "bonus_wallet_trans": "",
     "affiliate_agent_rebate": "",
     "referral_rebate": "추천 리베이트",
-    "bouns_gift": ""
+    "bouns_gift": "",
+    "profit_sharing_commission": ""
   },
   "kyc_type": {
     "id": "",
@@ -2263,7 +2292,9 @@ export default {
     "exposure_platform": "",
     "please_select_platforms": "",
     "exposure_time": "",
-    "unit": ""
+    "unit": "",
+    "deduct": "",
+    "convert": ""
   },
   "process_status": {
     "pendings": "",

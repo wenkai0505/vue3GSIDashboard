@@ -500,7 +500,13 @@
               </q-tr>
             </template>
           </q-table>
-
+          <div class="q-my-md">
+            {{ $t("table_header.withdrawal_info") }}
+          </div>
+          <div v-for="(item, index) in dialogData.detail.images" :key="index" class="column items-center q-mb-lg">
+            <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
+            <q-img :src="item.path" alt="withdrawal_info" width="300px" />
+          </div>
           <div class="q-my-md">
             {{ $t("table_header.private_remark") }}
           </div>
@@ -691,6 +697,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useNotifyStore } from "@/stores/notifyStore"
   import { useIntervalFn } from "@vueuse/core"
+  import { useEnv } from "src/hook/useEnv"
 
   const reloadInterval = shallowRef(0)
   const queryStore = useQueryStore()
@@ -698,6 +705,8 @@
   const queryRef = ref(null)
   const reloadIntervalMillisecond = computed(() => reloadInterval.value * 1000)
 
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const { pause, resume, isActive } = useIntervalFn(() => {
     queryRef.value?.onSubmit()
     closeEditDialog()
@@ -1014,6 +1023,13 @@
 
     dialogData.detail.member_id = data.member_id
     dialogData.detail.trans_code = data.trans_code
+    dialogData.detail.images = data.images.map((image) => {
+      return {
+        path: `${VITE_APP_BASE_API}/${image.path}`,
+        base64: image.base64,
+        upload_at: image.upload_at
+      }
+    })
 
     dialogData.detail.status = data.status
     dialogData.detail.remark = data.status === 1 ? "" : data.remark

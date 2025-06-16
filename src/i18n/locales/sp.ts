@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "Ubicar programación repetida",
     "publish_date": "Tiempo y fecha de publicación",
     "created_by": "Creado por",
-    "language": "Idioma"
+    "language": "Idioma",
+    "issue_no": "Número de emisión",
+    "last_updated": "Actualizado por"
   },
   "message": {
     "success": "Éxito",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "Por favor seleccione una cuenta KOL",
     "download_failed": "Fallo de descarga",
     "please_select_preview_copy": "Por favor selecciona el texto de vista previa",
-    "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a"
+    "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
+    "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",

@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "পুনরাবৃত্ত সময়সূচী",
     "publish_date": "প্রকাশের তারিখ ও সময়",
     "created_by": "তৈরি করেছেন",
-    "language": "ভাষা"
+    "language": "ভাষা",
+    "issue_no": "ইস্যু নম্বর",
+    "last_updated": "সর্বশেষ হালনাগাদ করেছেন"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন",
     "download_failed": "ডাউনলোড ব্যর্থ",
     "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন",
-    "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না"
+    "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না",
+    "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",

@@ -14,7 +14,10 @@ export function useExport() {
     }
     const res = await getExportExcel(sendData)
     if (res?.code === 0) {
-      const fileUrl = res.data.path
+      const fileUrl =
+        res.data.path.startsWith("http://") || res.data.path.startsWith("https://")
+          ? res.data.path
+          : `${VITE_APP_BASE_API}/${res.data.path}`
       const response = await fetch(fileUrl)
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`)

@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "重複排程",
     "publish_date": "發佈日期時間",
     "created_by": "建立人員",
-    "language": "語言"
+    "language": "語言",
+    "issue_no": "期號",
+    "last_updated": "最後更新人員"
   },
   "message": {
     "success": "成功",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "請選擇KOL帳號",
     "download_failed": "下載失敗",
     "please_select_preview_copy": "請選擇預覽文案",
-    "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於"
+    "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
+    "active_member_cannot_empty": "「活躍會員數」不可為空"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "กำหนดการซ้ำ",
     "publish_date": "วันและเวลาที่โพสต์",
     "created_by": "ผู้สร้าง",
-    "language": "ภาษา"
+    "language": "ภาษา",
+    "issue_no": "หมายเลขงวด",
+    "last_updated": "อัปเดตล่าสุดโดย"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "กรุณาเลือกบัญชี KOL",
     "download_failed": "ดาวน์โหลดล้มเหลว",
     "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
-    "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ"
+    "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
+    "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

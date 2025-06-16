@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "Lập lịch lặp lại",
     "publish_date": "Ngày & Giờ đăng",
     "created_by": "Người tạo",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "issue_no": "Số kỳ",
+    "last_updated": "Cập nhật lần cuối bởi"
   },
   "message": {
     "success": "Thành công",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "Vui lòng chọn tài khoản KOL",
     "download_failed": "Tải xuống thất bại",
     "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
-    "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng"
+    "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
+    "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "繰り返しスケジュール",
     "publish_date": "公開日時",
     "created_by": "作成者",
-    "language": "言語"
+    "language": "言語",
+    "issue_no": "期号",
+    "last_updated": "最終更新者"
   },
   "message": {
     "success": "成功",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "KOLアカウントを選択してください",
     "download_failed": "ダウンロード失敗",
     "please_select_preview_copy": "プレビュー文案を選択してください",
-    "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません"
+    "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません",
+    "active_member_cannot_empty": "「アクティブ会員数」は空にできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

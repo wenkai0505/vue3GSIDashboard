@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "Repeat Schedule",
     "publish_date": "Publish Date & Time",
     "created_by": "Created By",
-    "language": "Language"
+    "language": "Language",
+    "issue_no": "Issue No.",
+    "last_updated": "Last updated by"
   },
   "message": {
     "success": "Success",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "Please select a KOL account",
     "download_failed": "Download Failed",
     "please_select_preview_copy": "Please select preview copy",
-    "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to"
+    "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to",
+    "active_member_cannot_empty": "Active member count cannot be empty"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

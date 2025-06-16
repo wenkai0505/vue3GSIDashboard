@@ -1279,7 +1279,9 @@ export default {
     "repeat_schedule": "重复排程",
     "publish_date": "发布日期时间",
     "created_by": "建立人员",
-    "language": "语言"
+    "language": "语言",
+    "issue_no": "期号",
+    "last_updated": "最后更新人员"
   },
   "message": {
     "success": "成功",
@@ -1555,7 +1557,8 @@ export default {
     "please_select_KOL_account": "请选择KOL账号",
     "download_failed": "下載失敗",
     "please_select_preview_copy": "请选择预览文案",
-    "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于"
+    "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于",
+    "active_member_cannot_empty": "「活跃会员数」不可为空"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
