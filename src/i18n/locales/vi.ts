@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "Điều chỉnh hạn ngạch đại lý",
     "agent_quota": "การปรับโควตาตัวแทน",
     "agent_adjustment": "Điều chỉnh đại lý",
+    "this_offer_blocked_tip1_2": "Khoản này bị chặn phân phối. Bạn vẫn muốn tiếp tục không?",
+    "summary_tip": "Cung cấp tóm tắt về tất cả dữ liệu tích lũy cho thành viên kể từ ngày đăng ký.",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -573,7 +575,9 @@ export default {
     "invitation_bonus": "Tiền thưởng mời",
     "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
     "invitation_roulette": "Vòng quay mời",
-    "agent_quota": "Điều chỉnh hạn ngạch đại lý"
+    "agent_quota": "Điều chỉnh hạn ngạch đại lý",
+    "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
+    "risk_control_settings": "Cài đặt kiểm soát rủi ro"
   },
   "btn": {
     "query": "thông số",
@@ -1090,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "ID gửi tiền/rút tiền",
     "motion": "Hoạt động",
     "total_deposit": "Tổng số tiền gửi",
+    "total_withdraw": "Tổng số tiền rút",
     "auditors": "Kiểm toán viên",
     "agent_ID": "ID đại lý",
     "site_operation": "Vận hành trang web",
@@ -1138,6 +1143,7 @@ export default {
     "total_bet_amount": "Tổng số tiền đặt cược",
     "total_effective_bet_amount": "Tổng số tiền đặt cược hiệu quả",
     "total_profit_and_loss_amount": "Tổng số tiền lãi và lỗ",
+    "total_profit": "Tổng lợi nhuận và lỗ",
     "total_activity_amount": "Tổng số tiền hoạt động",
     "no_distribute_reason": "Lý do không được phân phối",
     "bank_card_name": "Tên thẻ ngân hàng",
@@ -1295,7 +1301,9 @@ export default {
     "last_updated": "Cập nhật lần cuối bởi",
     "first_deposit_at": "Thời gian gửi lần đầu",
     "cumulative_valid_new_members": "Tổng số thành viên mới hợp lệ",
-    "created_by_account": "Người thực hiện"
+    "created_by_account": "Người thực hiện",
+    "updated_time": "Thời gian cập nhật",
+    "total_bet": "Tổng số tiền đặt cược"
   },
   "message": {
     "success": "Thành công",
@@ -2326,5 +2334,13 @@ export default {
     "not_started": "Chưa bắt đầu",
     "in_progress": "Đang tiến hành",
     "ended": "Đã kết thúc"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Công tắc kiểm soát rủi ro rút tiền",
+    "withdrawal_risk_control_conditions": "Điều kiện kiểm soát rủi ro rút tiền",
+    "first_withdrawal": "Rút tiền lần đầu",
+    "bonus_claimed": "Nhận thưởng trước khi rút tiền",
+    "total_withdrawal": "Tổng rút > Tổng nạp",
+    "withdrawal_amount_than": "Khối lượng rút tiền lớn hơn"
   }
 };

@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "代理額度調整",
     "agent_quota": "代理額度",
     "agent_adjustment": "代理調整",
+    "this_offer_blocked_tip1_2": "此筆因阻擋派發，請問是否仍要派發",
+    "summary_tip": "提供會員自註冊日起至今的各項累計數據統計",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -573,7 +575,9 @@ export default {
     "invitation_bonus": "邀請禮金",
     "invitation_bonus_settings": "邀請禮金設定",
     "invitation_roulette": "邀請輪盤",
-    "agent_quota": "代理額度調整"
+    "agent_quota": "代理額度調整",
+    "personal_profit_loss": "個人盈虧",
+    "risk_control_settings": "風控設定"
   },
   "btn": {
     "query": "篩選",
@@ -1090,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "存/取款編號",
     "motion": "動作",
     "total_deposit": "存款總額",
+    "total_withdraw": "提現總額",
     "auditors": "審核人員",
     "agent_ID": "代理ID",
     "site_operation": "站點營運",
@@ -1138,6 +1143,7 @@ export default {
     "total_bet_amount": "總投注金額",
     "total_effective_bet_amount": "總有效投注金額",
     "total_profit_and_loss_amount": "總盈虧金額",
+    "total_profit": "總盈虧",
     "total_activity_amount": "總活動金額",
     "no_distribute_reason": "未派發原因",
     "bank_card_name": "銀行卡名稱",
@@ -1295,7 +1301,9 @@ export default {
     "last_updated": "最後更新人員",
     "first_deposit_at": "首存時間",
     "cumulative_valid_new_members": "累計有效新會員人數",
-    "created_by_account": "操作人"
+    "created_by_account": "操作人",
+    "updated_time": "更新時間",
+    "total_bet": "總投注金額"
   },
   "message": {
     "success": "成功",
@@ -2326,5 +2334,13 @@ export default {
     "not_started": "未開始",
     "in_progress": "進行中",
     "ended": "已結束"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "出款風控開關",
+    "withdrawal_risk_control_conditions": "出款風控條件",
+    "first_withdrawal": "首次提現",
+    "bonus_claimed": "提現前領取彩金",
+    "total_withdrawal": "總提現大於總充值",
+    "withdrawal_amount_than": "提現金額大於"
   }
 };

@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "Penyesuaian Kuota Ejen",
     "agent_quota": "Kuota Ejen",
     "agent_adjustment": "Penyesuaian Ejen",
+    "this_offer_blocked_tip1_2": "Entri ini disekat daripada diedarkan. Masih mahu teruskan?",
+    "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -573,7 +575,9 @@ export default {
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
     "invitation_roulette": "Roda Jemputan",
-    "agent_quota": "Penyesuaian Kuota Ejen"
+    "agent_quota": "Penyesuaian Kuota Ejen",
+    "personal_profit_loss": "Keuntungan dan Kerugian Peribadi",
+    "risk_control_settings": "Tetapan Kawalan Risiko"
   },
   "btn": {
     "query": "Parameter",
@@ -1090,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "ID Deposit/Pengeluaran",
     "motion": "Tindakan",
     "total_deposit": "Jumlah Deposit",
+    "total_withdraw": "Jumlah Pengeluaran",
     "auditors": "Juruaudit",
     "agent_ID": "ID Ejen",
     "site_operation": "Operasi Tapak",
@@ -1138,6 +1143,7 @@ export default {
     "total_bet_amount": "Jumlah Pertaruhan Keseluruhan",
     "total_effective_bet_amount": "Jumlah Pertaruhan Sah Keseluruhan",
     "total_profit_and_loss_amount": "GGR (Hasil Kasar Permainan)",
+    "total_profit": "Jumlah Keuntungan dan Kerugian",
     "total_activity_amount": "Jumlah Bonus",
     "no_distribute_reason": "Sebab Tidak Diagihkan",
     "bank_card_name": "Nama Kad Bank",
@@ -1295,7 +1301,9 @@ export default {
     "last_updated": "Dikemas kini oleh",
     "first_deposit_at": "Masa Deposit Pertama",
     "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
-    "created_by_account": "Pengendali"
+    "created_by_account": "Pengendali",
+    "updated_time": "Waktu Diperbarui",
+    "total_bet": "Jumlah Taruhan"
   },
   "message": {
     "success": "Berjaya",
@@ -2326,5 +2334,13 @@ export default {
     "not_started": "Belum Bermula",
     "in_progress": "Sedang Berjalan",
     "ended": "Telah Tamat"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Suis Kawalan Risiko Pengeluaran",
+    "withdrawal_risk_control_conditions": "Syarat Kawalan Risiko Pengeluaran",
+    "first_withdrawal": "Pengeluaran Pertama",
+    "bonus_claimed": "Tuntutan Bonus Sebelum Pengeluaran",
+    "total_withdrawal": "Pengeluaran Jumlah Besar Daripada Jumlah Deposit",
+    "withdrawal_amount_than": "Pengeluaran Melebihi"
   }
 };

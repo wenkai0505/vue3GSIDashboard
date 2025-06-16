@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "Penyesuaian Kuota Agen",
     "agent_quota": "Kuota Agen",
     "agent_adjustment": "Penyesuaian Agen",
+    "this_offer_blocked_tip1_2": "Entri ini diblokir untuk distribusi. Apakah Anda masih ingin melanjutkan?",
+    "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -573,7 +575,9 @@ export default {
     "invitation_bonus": "Bonus Undangan",
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
     "invitation_roulette": "Roda Undangan",
-    "agent_quota": "Penyesuaian Kuota Agen"
+    "agent_quota": "Penyesuaian Kuota Agen",
+    "personal_profit_loss": "Laba dan Rugi Pribadi",
+    "risk_control_settings": "Pengaturan Kontrol Risiko"
   },
   "btn": {
     "query": "parameter",
@@ -1090,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "ID Deposit/Penarikan",
     "motion": "Tindakan",
     "total_deposit": "Total Deposit",
+    "total_withdraw": "Jumlah Penarikan",
     "auditors": "Auditor",
     "agent_ID": "ID Agen",
     "site_operation": "Operasi Situs",
@@ -1138,6 +1143,7 @@ export default {
     "total_bet_amount": "Total Jumlah Taruhan",
     "total_effective_bet_amount": "Total Jumlah Taruhan Valid",
     "total_profit_and_loss_amount": "GGR",
+    "total_profit": "Total Laba dan Rugi",
     "total_activity_amount": "Jumlah Bonus",
     "no_distribute_reason": "Alasan Tidak Didistribusikan",
     "bank_card_name": "Nama Kartu Bank",
@@ -1295,7 +1301,9 @@ export default {
     "last_updated": "Diperbarui terakhir oleh",
     "first_deposit_at": "Waktu Deposit Pertama",
     "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
-    "created_by_account": "Pengendali"
+    "created_by_account": "Pengendali",
+    "updated_time": "Waktu Diperbarui",
+    "total_bet": "Jumlah Taruhan"
   },
   "message": {
     "success": "Sukses",
@@ -2326,5 +2334,13 @@ export default {
     "not_started": "Belum Dimulai",
     "in_progress": "Sedang Berlangsung",
     "ended": "Sudah Berakhir"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Tombol kontrol risiko penarikan",
+    "withdrawal_risk_control_conditions": "Kondisi kontrol risiko penarikan",
+    "first_withdrawal": "Penarikan pertama",
+    "bonus_claimed": "Mengklaim bonus sebelum penarikan",
+    "total_withdrawal": "Total penarikan > Total deposit",
+    "withdrawal_amount_than": "Penarikan lebih besar dari"
   }
 };

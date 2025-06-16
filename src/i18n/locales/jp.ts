@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "エージェントクォータ調整",
     "agent_quota": "エージェントクォータ",
     "agent_adjustment": "エージェント調整",
+    "this_offer_blocked_tip1_2": "このエントリーは配布がブロックされています。配布を続けますか？",
+    "summary_tip": "登録日からの累積データの概要を提供",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -573,7 +575,9 @@ export default {
     "invitation_bonus": "招待ボーナス",
     "invitation_bonus_settings": "招待ボーナス設定",
     "invitation_roulette": "招待ルーレット",
-    "agent_quota": "エージェントクォータ調整"
+    "agent_quota": "エージェントクォータ調整",
+    "personal_profit_loss": "個人の利益と損失",
+    "risk_control_settings": "リスク管理設定"
   },
   "btn": {
     "query": "フィルター",
@@ -1090,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "入出金番号",
     "motion": "アクション",
     "total_deposit": "入金総額",
+    "total_withdraw": "合計引き出し",
     "auditors": "審査者",
     "agent_ID": "代理ID",
     "site_operation": "サイト運営",
@@ -1138,6 +1143,7 @@ export default {
     "total_bet_amount": "総投注額",
     "total_effective_bet_amount": "総有効投注額",
     "total_profit_and_loss_amount": "総収支額",
+    "total_profit": "総利益と損失",
     "total_activity_amount": "総活動金額",
     "no_distribute_reason": "未配布理由",
     "bank_card_name": "銀行カード名",
@@ -1295,7 +1301,9 @@ export default {
     "last_updated": "最終更新者",
     "first_deposit_at": "初回入金時間",
     "cumulative_valid_new_members": "有効な新規会員数の累計",
-    "created_by_account": "操作人"
+    "created_by_account": "操作人",
+    "updated_time": "更新時刻",
+    "total_bet": "総賭金額"
   },
   "message": {
     "success": "成功",
@@ -2326,5 +2334,13 @@ export default {
     "not_started": "未開始",
     "in_progress": "進行中",
     "ended": "終了済み"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "出金リスク管理スイッチ",
+    "withdrawal_risk_control_conditions": "出金リスク管理条件",
+    "first_withdrawal": "初回出金",
+    "bonus_claimed": "出金前のボーナス受領",
+    "total_withdrawal": "総出金額 > 総入金額",
+    "withdrawal_amount_than": "出金額が〜より多い"
   }
 };

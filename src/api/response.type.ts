@@ -2422,3 +2422,19 @@ export type GetAuroraOverviewReportItem = {
 }
 
 export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
+
+export type GetRiskControl = {
+  currency_id: number
+  agent_id: number
+  is_enabled: boolean
+  conditions: {
+    is_first_withdrawal?: boolean
+    is_bonus_before?: boolean
+    is_withdrawal_gt_deposit?: boolean
+    is_amount_threshold?: boolean
+    withdrawal_amount_threshold?: number
+  }
+  remark: string
+  created_at: string
+  updated_at: string
+}

@@ -1934,6 +1934,28 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/CashFlow/riskControl/",
+            component: () => import("pages/CashFlow/riskControl/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "风控设置", i18nKey: "menu.risk_control_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [
+                PERMISSION.Enums.S_F_CASH_FLOW,
+                PERMISSION.Enums.M_F_CASH_FLOW,
+                PERMISSION.Enums.A_F_CASH_FLOW
+              ]
+            },
+            children: [
+              {
+                path: "riskControl",
+                name: "riskControl",
+                component: () => import("pages/CashFlow/riskControl/Index.vue"),
+                meta: {}
+              }
+            ]
           }
         ]
       },
