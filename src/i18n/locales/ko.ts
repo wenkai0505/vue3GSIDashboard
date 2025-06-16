@@ -367,6 +367,11 @@ export default {
     "bm": "Malay",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "에이전트 할당량 조정",
+    "agent_quota": "Agent Quota",
+    "agent_adjustment": "에이전트 조정",
+    "this_offer_blocked_tip1_2": "",
+    "summary_tip": "회원 가입일 이후 누적된 모든 데이터의 요약을 제공합니다.",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -407,6 +412,10 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "confirm_proceed_payment": "",
+    "no_response_paid": "",
+    "confirm_reject_payment": "",
+    "once_confirmed_not": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -565,7 +574,10 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": "초대 룰렛"
+    "invitation_roulette": "초대 룰렛",
+    "agent_quota": "에이전트 할당량 조정",
+    "personal_profit_loss": "개인 손익",
+    "risk_control_settings": ""
   },
   "btn": {
     "query": "",
@@ -655,7 +667,9 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": "이미지 다운로드"
+    "download_images": "이미지 다운로드",
+    "add_quota": "쿼터 추가",
+    "remove_quota": "쿼터 제거"
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +833,8 @@ export default {
     "x_second": "{num} segundos",
     "no_reload": "Tidak memuat ulang",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": "코드"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1079,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "",
     "motion": "",
     "total_deposit": "",
+    "total_withdraw": "총 인출액",
     "auditors": "",
     "agent_ID": "",
     "site_operation": "",
@@ -1127,6 +1143,7 @@ export default {
     "total_bet_amount": "",
     "total_effective_bet_amount": "",
     "total_profit_and_loss_amount": "",
+    "total_profit": "총 손익",
     "total_activity_amount": "",
     "no_distribute_reason": "",
     "bank_card_name": "",
@@ -1177,7 +1194,7 @@ export default {
     "failure_message": "",
     "new_users": "",
     "first_depositors_count": "",
-    "first_deposit_amount": "",
+    "first_deposit_amount": "첫 입금 금액",
     "avg_first_deposit_amount": "",
     "retained_deposit_users": "",
     "depositors_count": "",
@@ -1281,7 +1298,12 @@ export default {
     "created_by": "",
     "language": "",
     "issue_no": "",
-    "last_updated": ""
+    "last_updated": "",
+    "first_deposit_at": "첫 입금 시간",
+    "cumulative_valid_new_members": "",
+    "created_by_account": "운영자",
+    "updated_time": "업데이트 시간",
+    "total_bet": "총 베팅 금액"
   },
   "message": {
     "success": "",
@@ -1300,7 +1322,9 @@ export default {
     "level_id_cannot_be_empty": "레벨 ID는 비어 있을 수 없습니다",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "지정된 계정은 에이전트가 아니므로 쿼터를 조정할 수 없습니다.",
+    "agent_quota_no_balance": "에이전트의 잔액이 부족하여 크레딧 작업을 완료할 수 없습니다."
   },
   "member_level": {
     "modify_by_single": "",
@@ -1396,7 +1420,8 @@ export default {
     "playerRejectButton": "",
     "popImgUpload": "",
     "popWindowTitle": "",
-    "view_all": ""
+    "view_all": "",
+    "column_3": ""
   },
   "action_type": {
     "deposit": "",
@@ -1558,7 +1583,8 @@ export default {
     "download_failed": "다운로드 실패",
     "please_select_preview_copy": "",
     "the_number_active_members_cannot_less": "",
-    "active_member_cannot_empty": ""
+    "active_member_cannot_empty": "",
+    "the_event_period_overlaps": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2304,5 +2330,18 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
+  },
+  "progress_status": {
+    "not_started": "",
+    "in_progress": "",
+    "ended": ""
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "",
+    "withdrawal_risk_control_conditions": "",
+    "first_withdrawal": "",
+    "bonus_claimed": "",
+    "total_withdrawal": "",
+    "withdrawal_amount_than": ""
   }
 };

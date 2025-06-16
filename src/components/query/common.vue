@@ -36,6 +36,19 @@
                   :class="configs.useTimePicker ? 'time-picker' : 'date-picker'"
                 />
               </div>
+              <div
+                v-else-if="config === 'useDatePickerSingle'"
+                class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3"
+              >
+                <DateTimePickerSingle
+                  :date-time-model="dateTimeSelector"
+                  :label="`${$t('common.select_date')}`"
+                  :with-dense="true"
+                  :useTimePicker="false"
+                  :on-update-date-time="onUpdateDateTime"
+                  :class="configs.useTimePicker ? 'time-picker' : 'date-picker'"
+                />
+              </div>
               <!-- 日期類型(申請日期/核准日期) -->
               <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-3 q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
@@ -144,6 +157,8 @@
 </script>
 <script lang="ts" setup>
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import DateTimePickerSingle from "@/components/query/dateTimePickerSingle.vue"
+
   import DateTimeQuickSelector from "@/components/query/buttons/dateTimeQuickSelector.vue"
   import dynamicComponent from "@/components/query/dynamicComponent.vue"
   import queryInput from "@/components/query/input.vue"
@@ -301,7 +316,8 @@
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
       props.configs.useReceiveDateType ||
-      props.configs.useMultiDateType
+      props.configs.useMultiDateType ||
+      props.configs.useDatePickerSingle
     ) {
       if (!props.configs.dateTimeIsUnnecessary && (!dateTimeSelector.from || !dateTimeSelector.to)) {
         return
@@ -380,6 +396,7 @@
     toHms: undefined
   })
   const onUpdateDateTime = (newValue: { from: string; fromHms?: string; to: string; toHms?: string }) => {
+    console.log(newValue)
     if (!newValue) {
       dateTimeSelector.from = undefined
       dateTimeSelector.fromHms = undefined
@@ -450,14 +467,17 @@
     "memberLevelAfterChange",
     "excludeMemberTag",
     "excludeMemberLevel",
-    "walletType",
     "selfExclusionStatus",
+    "walletType",
     "activeStatus",
     "gamingSite",
     "gamingSiteAll",
     "calculateType",
     "receiveDateType",
-    "bettingStatus"
+    "bettingStatus",
+    "intent",
+    "taskName",
+    "taskStatus"
   ]
 
   // 映射配置和相應的name值
@@ -542,14 +562,17 @@
     useUsername: "username",
     useAccount: "account",
     useMemberLevelAfterChange: "memberLevel",
-    useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
+    useWalletType: "wallet_type",
     useActiveStatus: "activeStatus",
     useCollaborationDomain: "title",
     useGamingSite: "gaming_site",
     useGamingSiteAll: "gaming_site",
     useCalculateType: "calculate_type",
     useBettingStatus: "enable",
+    useIntent: "intent",
+    useTaskName: "taskName",
+    useTaskStatus: "taskStatus",
     useShareholderAccount: "account",
     useShareholderLevel: "tier"
   }
@@ -611,6 +634,7 @@
 
   // 初始化元件
   onMounted(async () => {
+    await store.getGameTypeList()
     for (const key in route.query) {
       if (Object.prototype.hasOwnProperty.call(route.query, key)) {
         const value = route.query[key] as (typeof queryForm)[typeof key]
@@ -669,7 +693,8 @@
       props.configs.useDateType ||
       props.configs.useBetReportDateType ||
       props.configs.useReceiveDateType ||
-      props.configs.useMultiDateType
+      props.configs.useMultiDateType ||
+      props.configs.useDatePickerSingle
     ) {
       const now = new Date()
       const daysAgo = new Date(now)
@@ -684,6 +709,7 @@
           dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd", false)
           console.log(dateTimeSelector.from)
         } catch (e: any) {
+          // dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
           dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
         }
 
@@ -699,8 +725,8 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.from = undefined
         } else {
+          // dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
           dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
-
           if (props.configs.useTimePicker) {
             dateTimeSelector.fromHms = "00:00:00"
           }
@@ -743,6 +769,10 @@
         queryForm.currency = store.currencyList[0].value
       }
     }
+
+    // if (props.configs.useGameType) {
+    //   queryForm.game_type = store.gameTypeList.map((item) => item.value as number)
+    // }
 
     if (props.configs.submitOnLoaded) {
       nextTick(() => {

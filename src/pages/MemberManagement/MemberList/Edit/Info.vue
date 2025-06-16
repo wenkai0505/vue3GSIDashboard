@@ -313,6 +313,32 @@
         </template>
       </q-table>
 
+      <!-- 首存表單 -->
+      <q-table
+        class="q-mt-md"
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="firstDeposit"
+        :columns="firstDepositTableColumn"
+        row-key="id"
+        table-header-class="bg-success"
+      >
+        <template #body="props">
+          <q-tr>
+            <q-td key="currency_id" :props="props">
+              {{ CURRENCY_TYPE.Enums[props.row.currency_id as CURRENCY_TYPE.Enums] }}
+            </q-td>
+            <q-td key="first_deposit_at" :props="props">
+              {{ genTimeFormat(props.row.first_deposit_at, "yyyy-MM-dd HH:mm:ss") }}
+            </q-td>
+            <q-td key="actual_amount" :props="props">
+              {{ props.row.actual_amount }}
+            </q-td>
+          </q-tr>
+        </template>
+      </q-table>
+
       <!-- 當前餘額 -->
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.current_balance") }}</div>
@@ -457,6 +483,8 @@
   import MemberLevel from "src/pages/MemberManagement/MemberList/components/MemberLevel.vue"
   import { useUserInfo } from "src/hook/useUserInfo"
 
+  import { CURRENCY_TYPE } from "@/utils/constants"
+
   type CurrencyBalances = {
     [key: string]: number
   }
@@ -562,8 +590,8 @@
     showFullscreenImage.value = true
   }
   const onHide = () => (showFullscreenImage.value = false)
-
   const currency: Ref<CurrencyBalances[]> = ref([])
+  const firstDeposit = ref([])
   const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([])
 
   function goBack() {
@@ -594,9 +622,9 @@
           goBack()
         }
         let data = tableData.value
-
+        console.log(data.first_deposit)
         activeStatus.value = data.active_status
-
+        firstDeposit.value = data.first_deposit
         memberColumnList.value.forEach((e) => {
           accountInfoForm[e.column_name] = data[e.column_name]
         })
@@ -787,6 +815,31 @@
       align: "center"
     }
   ])
+
+  const firstDepositTableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "currency_id",
+      label: t("table_header.currency"),
+      field: "currency_id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "first_deposit_at",
+      label: t("table_header.first_deposit_at"),
+      field: "first_deposit_at",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actual_amount",
+      label: t("table_header.first_deposit_amount"),
+      field: "actual_amount",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
   const optColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "send_time",

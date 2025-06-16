@@ -367,6 +367,11 @@ export default {
     "bm": "馬來語",
     "numbers_only": "仅可填入数字",
     "choose_publish_platform": "選擇發佈平台",
+    "agent_quota_adjustment": "代理額度調整",
+    "agent_quota": "代理額度",
+    "agent_adjustment": "代理調整",
+    "this_offer_blocked_tip1_2": "此筆因阻擋派發，請問是否仍要派發",
+    "summary_tip": "提供會員自註冊日起至今的各項累計數據統計",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -407,6 +412,10 @@ export default {
     "username": "名稱",
     "remark": "備註",
     "file_download": "檔案下載",
+    "confirm_proceed_payment": "确定同意付款？",
+    "no_response_paid": "系统尚未收到回应，确认后将视为付款成功，无法取消。请确保已付款。",
+    "confirm_reject_payment": "确定拒绝付款？",
+    "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
     "changePassword": {
       "original_password": "原始密碼",
       "new_password": "新密碼",
@@ -565,7 +574,10 @@ export default {
     "ai_kol_post_schedule": "AI KOL貼文排程",
     "invitation_bonus": "邀請禮金",
     "invitation_bonus_settings": "邀請禮金設定",
-    "invitation_roulette": "邀請輪盤"
+    "invitation_roulette": "邀請輪盤",
+    "agent_quota": "代理額度調整",
+    "personal_profit_loss": "個人盈虧",
+    "risk_control_settings": "風控設定"
   },
   "btn": {
     "query": "篩選",
@@ -655,7 +667,9 @@ export default {
     "add_schedule": "新增排程",
     "purchase_point_credits": "購買AI Point點數",
     "submit_order": "提交訂單",
-    "download_images": "下載圖片"
+    "download_images": "下載圖片",
+    "add_quota": "增加額度",
+    "remove_quota": "扣除額度"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -819,7 +833,8 @@ export default {
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
-    "aurora_admin_agent_account": "代理ID"
+    "aurora_admin_agent_account": "代理ID",
+    "code": "單號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1079,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "存/取款編號",
     "motion": "動作",
     "total_deposit": "存款總額",
+    "total_withdraw": "提現總額",
     "auditors": "審核人員",
     "agent_ID": "代理ID",
     "site_operation": "站點營運",
@@ -1127,6 +1143,7 @@ export default {
     "total_bet_amount": "總投注金額",
     "total_effective_bet_amount": "總有效投注金額",
     "total_profit_and_loss_amount": "總盈虧金額",
+    "total_profit": "總盈虧",
     "total_activity_amount": "總活動金額",
     "no_distribute_reason": "未派發原因",
     "bank_card_name": "銀行卡名稱",
@@ -1281,7 +1298,12 @@ export default {
     "created_by": "建立人員",
     "language": "語言",
     "issue_no": "期號",
-    "last_updated": "最後更新人員"
+    "last_updated": "最後更新人員",
+    "first_deposit_at": "首存時間",
+    "cumulative_valid_new_members": "累計有效新會員人數",
+    "created_by_account": "操作人",
+    "updated_time": "更新時間",
+    "total_bet": "總投注金額"
   },
   "message": {
     "success": "成功",
@@ -1300,7 +1322,9 @@ export default {
     "level_id_cannot_be_empty": "等級 ID 不能為空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失敗",
-    "published_successfully": "發佈成功"
+    "published_successfully": "發佈成功",
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -1396,7 +1420,8 @@ export default {
     "playerRejectButton": "玩家拒絕按鈕內容",
     "popImgUpload": "彈窗圖片上傳",
     "popWindowTitle": "彈窗標題",
-    "view_all": "顯示查看全部"
+    "view_all": "顯示查看全部",
+    "column_3": "3列滑動"
   },
   "action_type": {
     "deposit": "存款",
@@ -1558,7 +1583,8 @@ export default {
     "download_failed": "下載失敗",
     "please_select_preview_copy": "請選擇預覽文案",
     "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
-    "active_member_cannot_empty": "「活躍會員數」不可為空"
+    "active_member_cannot_empty": "「活躍會員數」不可為空",
+    "the_event_period_overlaps": "活動期間與現有活動重疊"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2304,5 +2330,18 @@ export default {
     "processing": "處理中",
     "success": "處理成功",
     "failed": "處理失敗"
+  },
+  "progress_status": {
+    "not_started": "未開始",
+    "in_progress": "進行中",
+    "ended": "已結束"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "出款風控開關",
+    "withdrawal_risk_control_conditions": "出款風控條件",
+    "first_withdrawal": "首次提現",
+    "bonus_claimed": "提現前領取彩金",
+    "total_withdrawal": "總提現大於總充值",
+    "withdrawal_amount_than": "提現金額大於"
   }
 };
