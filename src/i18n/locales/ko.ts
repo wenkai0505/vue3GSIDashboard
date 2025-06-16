@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "에이전트 할당량 조정",
     "agent_quota": "Agent Quota",
     "agent_adjustment": "에이전트 조정",
+    "this_offer_blocked_tip1_2": "",
+    "summary_tip": "회원 가입일 이후 누적된 모든 데이터의 요약을 제공합니다.",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -574,7 +576,8 @@ export default {
     "invitation_bonus_settings": "",
     "invitation_roulette": "초대 룰렛",
     "agent_quota": "에이전트 할당량 조정",
-    "personal_profit_loss": "개인 손익"
+    "personal_profit_loss": "개인 손익",
+    "risk_control_settings": ""
   },
   "btn": {
     "query": "",
@@ -1091,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "",
     "motion": "",
     "total_deposit": "",
+    "total_withdraw": "총 인출액",
     "auditors": "",
     "agent_ID": "",
     "site_operation": "",
@@ -1139,6 +1143,7 @@ export default {
     "total_bet_amount": "",
     "total_effective_bet_amount": "",
     "total_profit_and_loss_amount": "",
+    "total_profit": "총 손익",
     "total_activity_amount": "",
     "no_distribute_reason": "",
     "bank_card_name": "",
@@ -1296,7 +1301,9 @@ export default {
     "last_updated": "",
     "first_deposit_at": "첫 입금 시간",
     "cumulative_valid_new_members": "",
-    "created_by_account": "운영자"
+    "created_by_account": "운영자",
+    "updated_time": "업데이트 시간",
+    "total_bet": "총 베팅 금액"
   },
   "message": {
     "success": "",
@@ -2327,5 +2334,13 @@ export default {
     "not_started": "",
     "in_progress": "",
     "ended": ""
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "",
+    "withdrawal_risk_control_conditions": "",
+    "first_withdrawal": "",
+    "bonus_claimed": "",
+    "total_withdrawal": "",
+    "withdrawal_amount_than": ""
   }
 };

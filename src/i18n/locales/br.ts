@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "Ajuste de cota de agente",
     "agent_quota": "Quota de agente",
     "agent_adjustment": "Ajuste de agente",
+    "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para distribuição. Deseja continuar?",
+    "summary_tip": "Fornece um resumo de todos os dados acumulados para o membro desde a data de registro.",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -574,7 +576,8 @@ export default {
     "invitation_bonus_settings": "Configuração do bônus de convite",
     "invitation_roulette": "Roleta de convite",
     "agent_quota": "Ajuste de cota de agente",
-    "personal_profit_loss": "Lucros e Prejuízos Pessoais"
+    "personal_profit_loss": "Lucros e Prejuízos Pessoais",
+    "risk_control_settings": "Configurações de controle de risco"
   },
   "btn": {
     "query": "parâmetros",
@@ -1091,6 +1094,7 @@ export default {
     "deposit_and_withdrawal_number": "ID do Depósito/da Retirada",
     "motion": "Ação",
     "total_deposit": "Total de depósitos",
+    "total_withdraw": "Total de Retiradas",
     "auditors": "Fiscalizadores",
     "agent_ID": "ID do Agente",
     "site_operation": "Site Operação",
@@ -1139,6 +1143,7 @@ export default {
     "total_bet_amount": "Valor Total de Apostas",
     "total_effective_bet_amount": "Valor Total de Apostas Efetivas",
     "total_profit_and_loss_amount": "Valor Total de Lucro/Perda",
+    "total_profit": "Total de Lucros e Prejuízos",
     "total_activity_amount": "Valor Total de Atividades",
     "no_distribute_reason": "Razão por não ser distribuido",
     "bank_card_name": "Nome do cartão bancário",
@@ -1296,7 +1301,9 @@ export default {
     "last_updated": "Atualizado por",
     "first_deposit_at": "Hora de primeiro depósito",
     "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
-    "created_by_account": "Operador"
+    "created_by_account": "Operador",
+    "updated_time": "Hora Atualizada",
+    "total_bet": "Total de Apostas"
   },
   "message": {
     "success": "Sucesso",
@@ -2327,5 +2334,13 @@ export default {
     "not_started": "Ainda não iniciado",
     "in_progress": "Em andamento",
     "ended": "Encerrado"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Interruptor de controle de risco de saque",
+    "withdrawal_risk_control_conditions": "Condições de controle de risco de saque",
+    "first_withdrawal": "Saque inicial",
+    "bonus_claimed": "Bônus recebido antes do saque",
+    "total_withdrawal": "O saque total > O depósito total",
+    "withdrawal_amount_than": "O valor do saque é maior que"
   }
 };

@@ -1033,3 +1033,10 @@ export const getGameSiteList = (displayAllOption = false) => {
     needToken: true
   })
 }
+
+export const getMemberStatistics = (id: number) => {
+  return get<Response.GetMemberStatistics>(`/member/${id}/statistics`, {
+    name: "getMemberStatistics",
+    needToken: true
+  })
+}

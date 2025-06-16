@@ -2422,3 +2422,12 @@ export type GetAuroraOverviewReportItem = {
 }
 
 export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
+
+export type GetMemberStatisticsItem = {
+  currency_id: CURRENCY_TYPE.Enums
+  total_deposit: string
+  total_profit: string
+  total_withdraw: string
+}
+
+export type GetMemberStatistics = GetMemberStatisticsItem[]

@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "",
     "agent_quota": "",
     "agent_adjustment": "",
+    "this_offer_blocked_tip1_2": "",
+    "summary_tip": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -570,7 +572,8 @@ export default {
     "invitation_bonus_settings": "",
     "invitation_roulette": "",
     "agent_quota": "",
-    "personal_profit_loss": ""
+    "personal_profit_loss": "",
+    "risk_control_settings": ""
   },
   "btn": {
     "query": "",
@@ -1087,6 +1090,7 @@ export default {
     "deposit_and_withdrawal_number": "",
     "motion": "",
     "total_deposit": "",
+    "total_withdraw": "",
     "auditors": "",
     "agent_ID": "",
     "site_operation": "",
@@ -1135,6 +1139,7 @@ export default {
     "total_bet_amount": "",
     "total_effective_bet_amount": "",
     "total_profit_and_loss_amount": "",
+    "total_profit": "",
     "total_activity_amount": "",
     "no_distribute_reason": "",
     "bank_card_name": "",
@@ -1289,7 +1294,9 @@ export default {
     "created_by": "",
     "language": "",
     "first_deposit_at": "",
-    "created_by_account": ""
+    "created_by_account": "",
+    "updated_time": "",
+    "total_bet": ""
   },
   "message": {
     "success": "",
@@ -2311,5 +2318,13 @@ export default {
     "success": "",
     "failed": ""
   },
-  "progress_status": {}
+  "progress_status": {},
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "",
+    "withdrawal_risk_control_conditions": "",
+    "first_withdrawal": "",
+    "bonus_claimed": "",
+    "total_withdrawal": "",
+    "withdrawal_amount_than": ""
+  }
 };

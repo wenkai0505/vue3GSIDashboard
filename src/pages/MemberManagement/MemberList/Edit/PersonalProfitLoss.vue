@@ -2,6 +2,9 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="tip bg-orange-1 q-py-xs q-px-sm q-mb-md text-orange-8">
+          {{ $t("common.summary_tip") }}
+        </div>
         <q-table
           square
           hide-pagination
@@ -13,25 +16,24 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="access_point" :props="props">
-                {{ props.row.access_point }}
+              <q-td key="currency_id" :props="props">
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) }}
               </q-td>
-              <q-td key="login_time" :props="props">
-                {{ genTimeFormat(props.row.login_time) }}
+              <q-td key="total_deposit" :props="props">
+                {{ moneyFormat(props.row.total_deposit) }}
               </q-td>
-              <q-td key="ip_address" :props="props">
-                {{ props.row.ip_address }}
+              <q-td key="total_withdraw" :props="props">
+                {{ moneyFormat(props.row.total_withdraw) }}
               </q-td>
-              <q-td key="location" :props="props">
-                {{ props.row.location }}
+              <q-td key="total_bet" :props="props">
+                {{ props.row.total_bet }}
               </q-td>
 
-              <q-td key="device_info" :props="props">
-                {{ props.row.device_info }}
+              <q-td key="total_profit" :props="props">
+                {{ moneyFormat(props.row.total_profit) }}
               </q-td>
-              <q-td key="is_successful" :props="props">
-                <span v-if="!props.row.is_successful">{{ $t("save_status_type.fail") }}</span>
-                <span v-else>{{ $t("save_status_type.success") }}</span>
+              <q-td key="updated_time" :props="props">
+                {{ genTimeFormat(props.row.updated_time) }}
               </q-td>
             </q-tr>
           </template>
@@ -52,71 +54,73 @@
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getMemberSessionLogtList } from "@/api/member"
-  import type { GetMemberOperationReportList } from "@/api/request.type"
+  import { getMemberStatistics } from "@/api/member"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useRoute } from "vue-router"
+  import { CURRENCY_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: true
+    usePagination: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberSessionLogtList)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberStatistics)
   const route = useRoute()
 
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
-  async function onSubmit(queryForm: GetMemberOperationReportList) {
-    queryForm.member_id = route.params.id as string
-    await search(queryForm)
+  async function onSubmit() {
+    const id = route.params.id as string
+    console.log(id)
+    await search(id)
+    console.log(tableData.value)
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    // {
-    //   name: "access_point",
-    //   label: t("table_header.access_point"),
-    //   field: "access_point",
-    //   sortable: false,
-    //   align: "center"
-    // },
     {
-      name: "login_time",
-      label: t("table_header.login_time"),
-      field: "login_time",
+      name: "currency_id",
+      label: t("table_header.currency"),
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "ip_address",
-      label: "IP",
-      field: "ip_address",
+      name: "total_deposit",
+      label: t("table_header.total_deposit"),
+      field: "total_deposit",
       sortable: false,
       align: "center"
     },
     {
-      name: "location",
-      label: t("table_header.location"),
-      field: "location",
+      name: "total_withdraw",
+      label: t("table_header.total_withdraw"),
+      field: "total_withdraw",
       sortable: false,
       align: "center"
     },
     {
-      name: "device_info",
-      label: t("table_header.device_browser"),
-      field: "device_info",
+      name: "total_bet",
+      label: t("table_header.total_bet"),
+      field: "total_bet",
       sortable: false,
       align: "center"
     },
     {
-      name: "is_successful",
-      label: t("table_header.login_status"),
-      field: "is_successful",
+      name: "total_profit",
+      label: t("table_header.total_profit"),
+      field: "total_profit",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "updated_time",
+      label: t("table_header.updated_time"),
+      field: "updated_time",
       sortable: false,
       align: "center"
     }
@@ -132,5 +136,13 @@
 
   :deep(.custom-hide) {
     display: none !important;
+  }
+
+  .tip {
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid $orange-8;
+    border-radius: 4px;
+    width: fit-content;
   }
 </style>

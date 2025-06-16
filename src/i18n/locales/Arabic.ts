@@ -367,6 +367,7 @@ export default {
     "bm": "اللغة الماليزية",
     "numbers_only": "أرقام فقط",
     "choose_publish_platform": "اختر منصة النشر",
+    "this_offer_blocked_tip1_2": "هذا العرض محظور من التوزيع بسبب",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -564,7 +565,8 @@ export default {
     "sales_assistant": "مساعد المبيعات",
     "ai_kol_post_schedule": "جدولة منشورات AI KOL",
     "invitation_bonus": "مكافأة الدعوة",
-    "invitation_bonus_settings": "إعدادات مكافأة الدعوة"
+    "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
+    "risk_control_settings": "إعدادات التحكم في المخاطر"
   },
   "btn": {
     "query": "المعلمات",
@@ -2297,5 +2299,13 @@ export default {
     "success": "نجاح",
     "failed": "فشل"
   },
-  "progress_status": {}
+  "progress_status": {},
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "مفتاح التحكم في مخاطر السحب",
+    "withdrawal_risk_control_conditions": "شروط التحكم في مخاطر السحب",
+    "first_withdrawal": "السحب الأول",
+    "bonus_claimed": "المطالبة بالمكافأة قبل السحب",
+    "total_withdrawal": "إجمالي السحب أكبر من إجمالي الإيداع",
+    "withdrawal_amount_than": "مبلغ السحب أكبر من"
+  }
 };
