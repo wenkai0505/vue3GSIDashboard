@@ -441,6 +441,55 @@ export function useCommon() {
     return isValid(parsedDate) && dateString === format(parsedDate, "yyyy-MM-dd")
   }
 
+  function formatDate(dateStr: string, isEnd: boolean, useTimezoneOffset: boolean = true) {
+    const timezoneStore = useTimeZoneStore()
+
+    const date = new Date(dateStr)
+
+    if (isEnd) {
+      date.setHours(23, 59, 59)
+    } else {
+      date.setHours(0, 0, 0)
+    }
+
+    // 設定時區
+    let offset = 0 * 60
+    if (useTimezoneOffset) {
+      if (timezoneStore.isClientTimezone) {
+        offset = 8 * 60
+      }
+    }
+    const tzOffset =
+      (offset >= 0 ? "+" : "-") +
+      String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0") +
+      ":" +
+      String(Math.abs(offset) % 60).padStart(2, "0")
+
+    const isoString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+      date.getDate()
+    ).padStart(2, "0")}T${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(
+      2,
+      "0"
+    )}:${String(date.getSeconds()).padStart(2, "0")}${tzOffset}`
+
+    return isoString
+  }
+
+  function parseDate(dateStr: string) {
+    if (!dateStr) return "- -"
+    const date = new Date(dateStr)
+
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, "0") // 月份從 0 開始
+    const day = String(date.getDate()).padStart(2, "0")
+
+    const hours = String(date.getHours()).padStart(2, "0")
+    const minutes = String(date.getMinutes()).padStart(2, "0")
+    const seconds = String(date.getSeconds()).padStart(2, "0")
+
+    return `${year}/${month}/${day} ${hours}:${minutes}:${seconds}`
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -466,6 +515,8 @@ export function useCommon() {
     genDate,
     objectFilterEmptyValues,
     convertToTimestamp,
-    isValidDateFormat
+    isValidDateFormat,
+    formatDate,
+    parseDate
   }
 }

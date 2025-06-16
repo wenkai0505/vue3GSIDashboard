@@ -1,0 +1,148 @@
+@import './_variable.sass';
+
+.q-markup-table.q-table__container {
+  thead {
+    tr {
+      th {
+        border: none !important;
+        text-align: end;
+        padding: 0 !important;
+        padding-right: 5px !important;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      background-color: #fff !important;
+      min-width: 5rem;
+
+      td {
+        padding: 0 !important;
+        border-right: none !important;
+        min-width: 5rem;
+
+        //border-bottom: 1px solid #666 !important;
+        ::v-deep(.q-field__control) {
+          &::before {
+            //border: 1px solid #666 !important;
+          }
+
+          padding-right: 5px;
+        }
+      }
+    }
+  }
+}
+
+.threshold {
+  display: flex;
+  align-items: center;
+}
+
+::v-deep(.q-markup-table td:hover),
+::v-deep(.q-markup-table th:hover) {
+  background-color: transparent !important;
+  transition: none !important;
+}
+
+::v-deep(input.q-field__input) {
+  text-align: end;
+}
+
+.msk {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 99;
+  cursor: not-allowed;
+}
+
+.d-flex {
+  display: flex;
+  align-items: center;
+}
+
+.tab-container {
+  border-bottom: 0.0313rem solid #999;
+
+  ::v-deep(.q-tabs__content) {
+    justify-content: flex-start;
+  }
+
+  .q-tab--active {
+    color: $mainColor;
+  }
+}
+
+.q-tab-panels {
+  background-color: transparent !important;
+}
+
+.edit-input {
+  border: 0.0625rem solid #c2c2ca;
+  border-radius: 0.25rem;
+  padding: 0.0313rem 0.625rem;
+}
+
+.preview-image {
+  aspect-ratio: 236/132;
+  overflow: auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+::v-deep(.q-field__control) {
+  background-color: transparent !important;
+}
+
+.audit-multiple-container {
+  max-width: 175px;
+  border: 0.0625rem solid #999;
+
+  .q-btn {
+    height: 1.25rem;
+    background-color: #f3f4ff;
+    font-size: 0.625rem;
+  }
+
+  .audit-multiple {
+    border-left: 0.0625rem solid #999;
+    border-right: 0.0625rem solid #999;
+
+    ::v-deep(input.q-field__input) {
+      text-align: center;
+    }
+  }
+}
+
+::v-deep([disabled]) * {
+  cursor: default !important;
+}
+
+::v-deep(.custom-hide) {
+  display: none;
+}
+
+.m-12-t {
+  margin-top: -1rem;
+}
+
+.input_parcent {
+  display: flex;
+  justify-content: end;
+
+  span {
+    margin-right: 5px;
+    align-items: center;
+    display: flex;
+    padding-top: 2px;
+  }
+}
