@@ -124,7 +124,34 @@
           }
         })
 
-        console.log(form.value)
+        const validCurrencyIds = queryStore.currencyList.map((item) => item.value)
+
+        // 補齊缺少的幣別（用 currency_id 判斷）
+        for (const currencyId of validCurrencyIds) {
+          if (!form.value.metrics.some((setting) => setting.currency_id === currencyId)) {
+            form.value.metrics.push({
+              currency_id: currencyId,
+              valid_bet: "0",
+              deposit: "0"
+            })
+          }
+        }
+        // 移除已不存在於 currencyList 的幣別
+        form.value.metrics = form.value.metrics.filter((setting) => validCurrencyIds.includes(setting.currency_id))
+
+        form.value.levelData.forEach((level) => {
+          const existingCurrencyIds = new Set(level.rewards.map((r) => r.currency_id))
+          validCurrencyIds.forEach((currencyId) => {
+            if (!existingCurrencyIds.has(currencyId)) {
+              level.rewards.push({
+                currency_id: currencyId,
+                reward_amount: "0"
+              })
+            }
+          })
+          level.rewards = level.rewards.filter((r) => validCurrencyIds.includes(r.currency_id))
+        })
+
         showComponent.value = true
       })
       .catch((e: any) => {
