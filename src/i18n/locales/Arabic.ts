@@ -1357,6 +1357,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "شريحة عمود واحد",
+    "multiple_rows_scroll": "تمرير صفوف متعددة",
     "multiple_columns": "أعمدة متعددة",
     "custom_sorting": "ترتيب مخصص",
     "random_sorting": "ترتيب عشوائي",
@@ -1380,6 +1381,7 @@ export default {
     "supplier_sorting": "ترتيب المزود",
     "click_add_entrance": "اضغط لإضافة مدخل",
     "display_quantity_per_colum": "عدد العناصر في كل عمود",
+    "how_many_rows": "كم عدد الصفوف التي سيتم عرضها",
     "page_address": "عنوان الصفحة",
     "page_url": "رابط الصفحة",
     "about_us": "من نحن",

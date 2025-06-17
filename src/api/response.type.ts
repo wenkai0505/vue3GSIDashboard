@@ -2312,6 +2312,8 @@ export type CmsSettingItem = {
     opening_method: CMS_OPENING_METHOD.Enums
     row_show_pc: number
     row_show_mob: number
+    arrangement_pc_row: number
+    arrangement_mob_row: number
   }
   logo_sort: string[]
   updated_time: number

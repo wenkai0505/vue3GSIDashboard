@@ -1659,6 +1659,8 @@ export type CmsSettingItem = {
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
   pop_up_content: string
+  arrangement_row_pc: number
+  arrangement_row_mob: number
 }
 
 export type CmsEntranceItem = {

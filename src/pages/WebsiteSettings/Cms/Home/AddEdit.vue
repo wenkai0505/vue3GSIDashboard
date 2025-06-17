@@ -119,6 +119,36 @@
                   <q-btn size="md" square flat @click="rowAdd('mob')">+</q-btn>
                 </div>
               </div>
+              <!-- 顯示幾列 -->
+              <div v-if="cmsForm.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_COLUMNS">
+                <span>{{ $t("cms.how_many_rows") }}</span>
+                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                  <span class="q-ml-sm">PC:</span>
+                  <q-btn size="md" square flat @click="multiReduceRow('pc')">-</q-btn>
+                  <q-input
+                    v-model.number="cmsForm.setting.arrangement_row_pc"
+                    dense
+                    borderless
+                    square
+                    class="audit-multiple"
+                    @update:model-value="changeMultiArrangement()"
+                  />
+                  <q-btn size="md" square flat @click="multiRowAdd('pc')">+</q-btn>
+                </div>
+                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                  <span class="q-ml-sm">MOB:</span>
+                  <q-btn size="md" square flat @click="multiReduceRow('mob')">-</q-btn>
+                  <q-input
+                    v-model.number="cmsForm.setting.arrangement_row_mob"
+                    dense
+                    borderless
+                    square
+                    class="audit-multiple"
+                    @update:model-value="changeMultiArrangement()"
+                  />
+                  <q-btn size="md" square flat @click="multiRowAdd('mob')">+</q-btn>
+                </div>
+              </div>
               <!-- 顯示裝置 -->
               <div>
                 <span>{{ $t("cms.display_device") }}</span>
@@ -251,7 +281,7 @@
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
   import { useSiteStore } from "@/stores/siteStore"
-  import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, LANGUAGE_TYPE, CMS_ARRANGEMENT } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
@@ -294,14 +324,25 @@
   }
 
   const auditStep = ref(1)
-  const updateRowValue = (mode: string, operation: "add" | "reduce") => {
-    const key = mode === "pc" ? "row_show_pc" : "row_show_mob"
+  const auditMutliStep = ref(1)
+  const updateRowValue = (mode: string, operation: "add" | "reduce", colums: string) => {
+    let key = mode === "pc" ? "row_show_pc" : "row_show_mob"
+
+    if (colums === "arrangement_row") {
+      key = mode === "pc" ? "arrangement_row_pc" : "arrangement_row_mob"
+    }
 
     const currentValue =
       typeof cmsForm.value.setting[key] === "string"
         ? parseFloat(cmsForm.value.setting[key] as string) || 0
         : (cmsForm.value.setting[key] as number)
-    const changeValue = operation === "add" ? auditStep.value : -auditStep.value
+
+    let changeValue
+    if (colums === "arrangement_row") {
+      changeValue = operation === "add" ? auditMutliStep.value : -auditMutliStep.value
+    } else {
+      changeValue = operation === "add" ? auditStep.value : -auditStep.value
+    }
 
     cmsForm.value.setting[key] = normalizeNumber(currentValue + changeValue)
 
@@ -310,8 +351,8 @@
     }
   }
 
-  const rowReduce = (mode: string) => updateRowValue(mode, "reduce")
-  const rowAdd = (mode: string) => updateRowValue(mode, "add")
+  const rowReduce = (mode: string) => updateRowValue(mode, "reduce", "row")
+  const rowAdd = (mode: string) => updateRowValue(mode, "add", "row")
 
   const normalizeNumber = (num: number) => Math.round(num * 10) / 10
 
@@ -331,6 +372,16 @@
     auditStep.value = cmsForm.value.setting.arrangement === 0 ? 0.1 : 1
   }
 
+  const multiReduceRow = (mode: string) => updateRowValue(mode, "reduce", "arrangement_row")
+  const multiRowAdd = (mode: string) => updateRowValue(mode, "add", "arrangement_row")
+  const changeMultiArrangement = () => {
+    if (cmsForm.value.setting.arrangement_row_pc < 1) {
+      cmsForm.value.setting.arrangement_row_pc = 1
+    }
+    if (cmsForm.value.setting.arrangement_row_mob < 1) {
+      cmsForm.value.setting.arrangement_row_mob = 1
+    }
+  }
   const handleSubmit = () => {
     if (!cmsForm.value.entrance.length) {
       $q.notify({

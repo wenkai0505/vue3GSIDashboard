@@ -1383,6 +1383,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "สไลด์คอลัมน์เดี่ยว",
+    "multiple_rows_scroll": "เลื่อนหลายแถว",
     "multiple_columns": "หลายคอลัมน์",
     "custom_sorting": "การเรียงลำดับแบบกำหนดเอง",
     "random_sorting": "การเรียงลำดับแบบสุ่ม",
@@ -1406,6 +1407,7 @@ export default {
     "supplier_sorting": "การเรียงลำดับซัพพลายเออร์",
     "click_add_entrance": "คลิกเพื่อเพิ่มทางเข้า",
     "display_quantity_per_colum": "แสดงปริมาณต่อคอลัมน์",
+    "how_many_rows": "แสดงกี่แถว",
     "page_address": "ที่อยู่เพจ",
     "page_url": "URL ของหน้า",
     "about_us": "เกี่ยวกับเรา",
