@@ -87,6 +87,7 @@ export type GetSettings = {
   withdraw_kyc_verify: number
   is_bulk_data: number
   agent_code: string
+  auto_be_shareholder: number
 }
 
 export type GetLanSettings = {
@@ -2400,6 +2401,45 @@ export type GiftQuota = {
   }
 }
 
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  total_deposit: number
+  total_valid_bet: number
+  commission_cap: number
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+}
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}
+
 export type GetAuroraOverviewReportItem = {
   date: string
   agent_code: string
@@ -2422,3 +2462,18 @@ export type GetAuroraOverviewReportItem = {
 }
 
 export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
+
+export type GetReferralWheel = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type ExportReferralWheel = {
+  export_uuid: string
+}

@@ -367,6 +367,11 @@ export default {
     "bm": "",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "",
+    "agent_quota": "",
+    "agent_adjustment": "",
+    "this_offer_blocked_tip1_2": "",
+    "summary_tip": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -565,7 +570,10 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": ""
+    "invitation_roulette": "",
+    "agent_quota": "",
+    "personal_profit_loss": "",
+    "risk_control_settings": ""
   },
   "btn": {
     "query": "",
@@ -655,7 +663,9 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": ""
+    "download_images": "",
+    "add_quota": "",
+    "remove_quota": ""
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +829,8 @@ export default {
     "x_second": "",
     "no_reload": "",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1079,6 +1090,7 @@ export default {
     "deposit_and_withdrawal_number": "",
     "motion": "",
     "total_deposit": "",
+    "total_withdraw": "",
     "auditors": "",
     "agent_ID": "",
     "site_operation": "",
@@ -1127,6 +1139,7 @@ export default {
     "total_bet_amount": "",
     "total_effective_bet_amount": "",
     "total_profit_and_loss_amount": "",
+    "total_profit": "",
     "total_activity_amount": "",
     "no_distribute_reason": "",
     "bank_card_name": "",
@@ -1279,7 +1292,11 @@ export default {
     "repeat_schedule": "",
     "publish_date": "",
     "created_by": "",
-    "language": ""
+    "language": "",
+    "first_deposit_at": "",
+    "created_by_account": "",
+    "updated_time": "",
+    "total_bet": ""
   },
   "message": {
     "success": "",
@@ -1298,7 +1315,9 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "",
+    "agent_quota_no_balance": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1394,7 +1413,8 @@ export default {
     "playerRejectButton": "",
     "popImgUpload": "",
     "popWindowTitle": "",
-    "view_all": ""
+    "view_all": "",
+    "column_3": ""
   },
   "action_type": {
     "deposit": "",
@@ -2298,5 +2318,14 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
+  },
+  "progress_status": {},
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "",
+    "withdrawal_risk_control_conditions": "",
+    "first_withdrawal": "",
+    "bonus_claimed": "",
+    "total_withdrawal": "",
+    "withdrawal_amount_than": ""
   }
 };
