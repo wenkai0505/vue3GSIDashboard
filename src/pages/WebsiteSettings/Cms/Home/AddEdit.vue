@@ -120,7 +120,7 @@
                 </div>
               </div>
               <!-- 顯示幾列 -->
-              <div v-if="cmsForm.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_COLUMNS">
+              <div v-if="cmsForm.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL">
                 <span>{{ $t("cms.how_many_rows") }}</span>
                 <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
                   <span class="q-ml-sm">PC:</span>
