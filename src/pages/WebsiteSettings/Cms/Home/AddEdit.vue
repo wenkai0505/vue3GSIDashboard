@@ -76,18 +76,29 @@
               <!-- 入口排序 -->
               <div>
                 <span>{{ $t("cms.entrance_sorting") }}</span>
-                <q-select
-                  v-model="cmsForm.setting.arrangement"
-                  :options="arrangementList"
-                  dense
-                  options-dense
-                  outlined
-                  map-options
-                  emit-value
-                  class="cms-form-input"
-                  @update:model-value="changeArrangement()"
-                >
-                </q-select>
+                <div class="row items-center">
+                  <q-radio
+                    v-model="cmsForm.setting.arrangement"
+                    :val="0"
+                    :label="$t('cms.multiple_rows_scroll')"
+                    size="md"
+                  />
+                  <div class="row items-center no-wrap audit-multiple-container">
+                    <q-btn size="md" square flat @click="multiReduceRow('pc')">-</q-btn>
+                    <q-input
+                      v-model.number="cmsForm.setting.arrangement_row_pc"
+                      dense
+                      borderless
+                      square
+                      class="audit-multiple"
+                      style="width: 50%"
+                      @update:model-value="changeMultiArrangement()"
+                    />
+                    <q-btn size="md" square flat @click="multiRowAdd('pc')">+</q-btn>
+                  </div>
+                </div>
+
+                <q-radio v-model="cmsForm.setting.arrangement" :val="1" :label="$t('cms.multiple_columns')" size="md" />
               </div>
               <!-- 每列顯示數量 -->
               <div>
@@ -117,36 +128,6 @@
                     @update:model-value="changeArrangement()"
                   />
                   <q-btn size="md" square flat @click="rowAdd('mob')">+</q-btn>
-                </div>
-              </div>
-              <!-- 顯示幾列 -->
-              <div v-if="cmsForm.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL">
-                <span>{{ $t("cms.how_many_rows") }}</span>
-                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                  <span class="q-ml-sm">PC:</span>
-                  <q-btn size="md" square flat @click="multiReduceRow('pc')">-</q-btn>
-                  <q-input
-                    v-model.number="cmsForm.setting.arrangement_row_pc"
-                    dense
-                    borderless
-                    square
-                    class="audit-multiple"
-                    @update:model-value="changeMultiArrangement()"
-                  />
-                  <q-btn size="md" square flat @click="multiRowAdd('pc')">+</q-btn>
-                </div>
-                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                  <span class="q-ml-sm">MOB:</span>
-                  <q-btn size="md" square flat @click="multiReduceRow('mob')">-</q-btn>
-                  <q-input
-                    v-model.number="cmsForm.setting.arrangement_row_mob"
-                    dense
-                    borderless
-                    square
-                    class="audit-multiple"
-                    @update:model-value="changeMultiArrangement()"
-                  />
-                  <q-btn size="md" square flat @click="multiRowAdd('mob')">+</q-btn>
                 </div>
               </div>
               <!-- 顯示裝置 -->
