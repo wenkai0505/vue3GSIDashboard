@@ -92,7 +92,7 @@
                       square
                       class="audit-multiple"
                       style="width: 50%"
-                      @update:model-value="changeMultiArrangement()"
+                      @blur="changeMultiArrangement()"
                     />
                     <q-btn size="md" square flat @click="multiRowAdd('pc')">+</q-btn>
                   </div>
@@ -306,29 +306,38 @@
 
   const auditStep = ref(1)
   const auditMutliStep = ref(1)
-  const updateRowValue = (mode: string, operation: "add" | "reduce", colums: string) => {
-    let key = mode === "pc" ? "row_show_pc" : "row_show_mob"
+  const updateRowValue = (mode: string, operation: "add" | "reduce", columns: string) => {
+    auditStep.value = cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL ? 0.1 : 1
+    console.log("x")
+    // 取得 key
+    let key =
+      columns === "arrangement_row"
+        ? mode === "pc"
+          ? "arrangement_row_pc"
+          : "arrangement_row_mob"
+        : mode === "pc"
+        ? "row_show_pc"
+        : "row_show_mob"
 
-    if (colums === "arrangement_row") {
-      key = mode === "pc" ? "arrangement_row_pc" : "arrangement_row_mob"
-    }
+    const rawValue = cmsForm.value.setting[key]
+    const currentValue = typeof rawValue === "string" ? parseFloat(rawValue) || 0 : (rawValue as number)
 
-    const currentValue =
-      typeof cmsForm.value.setting[key] === "string"
-        ? parseFloat(cmsForm.value.setting[key] as string) || 0
-        : (cmsForm.value.setting[key] as number)
+    const changeValue =
+      columns === "arrangement_row"
+        ? operation === "add"
+          ? auditMutliStep.value
+          : -auditMutliStep.value
+        : operation === "add"
+        ? auditStep.value
+        : -auditStep.value
 
-    let changeValue
-    if (colums === "arrangement_row") {
-      changeValue = operation === "add" ? auditMutliStep.value : -auditMutliStep.value
-    } else {
-      changeValue = operation === "add" ? auditStep.value : -auditStep.value
-    }
+    const newValue = normalizeNumber(currentValue + changeValue)
 
-    cmsForm.value.setting[key] = normalizeNumber(currentValue + changeValue)
+    cmsForm.value.setting[key] = newValue <= 0 ? (columns === "arrangement_row" ? 1 : 0) : newValue
 
-    if (cmsForm.value.setting[key] <= 0) {
-      cmsForm.value.setting[key] = 0
+    if (cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_COLUMNS) {
+      cmsForm.value.setting.row_show_pc = Math.floor(cmsForm.value.setting.row_show_pc)
+      cmsForm.value.setting.row_show_mob = Math.floor(cmsForm.value.setting.row_show_mob)
     }
   }
 
@@ -338,7 +347,7 @@
   const normalizeNumber = (num: number) => Math.round(num * 10) / 10
 
   const changeArrangement = () => {
-    if (cmsForm.value.setting.arrangement === 1) {
+    if (cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_COLUMNS) {
       // 將 row_show_pc 和 row_show_mob 變整數
       cmsForm.value.setting.row_show_pc = Math.floor(cmsForm.value.setting.row_show_pc)
       cmsForm.value.setting.row_show_mob = Math.floor(cmsForm.value.setting.row_show_mob)
@@ -350,7 +359,7 @@
     if (cmsForm.value.setting.row_show_mob < 1) {
       cmsForm.value.setting.row_show_mob = 1
     }
-    auditStep.value = cmsForm.value.setting.arrangement === 0 ? 0.1 : 1
+    auditStep.value = cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL ? 0.1 : 1
   }
 
   const multiReduceRow = (mode: string) => updateRowValue(mode, "reduce", "arrangement_row")
