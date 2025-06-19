@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "邀請輪盤",
     "agent_quota": "代理額度調整",
     "personal_profit_loss": "个人盈亏",
-    "risk_control_settings": "风控设置"
+    "risk_control_settings": "风控设置",
+    "chat_room": "聊天室"
   },
   "btn": {
     "query": "筛选",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "一列滑动",
+    "multiple_rows_scroll": "多列滑动",
     "multiple_columns": "多列",
     "custom_sorting": "自定义排序",
     "random_sorting": "随机排序",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "供应商排序",
     "click_add_entrance": "点击新增入口",
     "display_quantity_per_colum": "每列显示数量",
+    "how_many_rows": "顯示幾列",
     "page_address": "页面位址",
     "page_url": "页面网址",
     "about_us": "关于我们",

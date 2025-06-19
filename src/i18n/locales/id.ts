@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roda Undangan",
     "agent_quota": "Penyesuaian Kuota Agen",
     "personal_profit_loss": "Laba dan Rugi Pribadi",
-    "risk_control_settings": "Pengaturan Kontrol Risiko"
+    "risk_control_settings": "Pengaturan Kontrol Risiko",
+    "chat_room": "Ruang obrolan"
   },
   "btn": {
     "query": "parameter",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slide Kolom Tunggal",
+    "multiple_rows_scroll": "Gulir beberapa baris",
     "multiple_columns": "Kolom Berganda",
     "custom_sorting": "Penyortiran Kustom",
     "random_sorting": "Penyortiran Acak",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "Penyortiran Pemasok",
     "click_add_entrance": "Klik untuk Menambah Masuk",
     "display_quantity_per_colum": "Tampilkan Jumlah per Kolom",
+    "how_many_rows": "Tampilkan berapa baris",
     "page_address": "Alamat Halaman",
     "page_url": "URL Halaman",
     "about_us": "Tentang Kami",

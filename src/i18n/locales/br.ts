@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roleta de convite",
     "agent_quota": "Ajuste de cota de agente",
     "personal_profit_loss": "Lucros e Prejuízos Pessoais",
-    "risk_control_settings": "Configurações de controle de risco"
+    "risk_control_settings": "Configurações de controle de risco",
+    "chat_room": "Sala de bate-papo"
   },
   "btn": {
     "query": "parâmetros",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slide de Coluna Única",
+    "multiple_rows_scroll": "Rolagem de várias linhas",
     "multiple_columns": "Várias Colunas",
     "custom_sorting": "Classificação personalizada",
     "random_sorting": "Classificação aleatória",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "Classificação de Fornecedores",
     "click_add_entrance": "Clique para Adicionar uma Entrada",
     "display_quantity_per_colum": "Exibir Quantidade por Coluna",
+    "how_many_rows": "Quantas linhas exibir",
     "page_address": "Endereço da Página",
     "page_url": "Página URL",
     "about_us": "Sobre Nós",

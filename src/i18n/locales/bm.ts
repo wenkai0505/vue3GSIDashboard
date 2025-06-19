@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roda Jemputan",
     "agent_quota": "Penyesuaian Kuota Ejen",
     "personal_profit_loss": "Keuntungan dan Kerugian Peribadi",
-    "risk_control_settings": "Tetapan Kawalan Risiko"
+    "risk_control_settings": "Tetapan Kawalan Risiko",
+    "chat_room": "Bilik sembang"
   },
   "btn": {
     "query": "Parameter",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slaid Lajur Tunggal",
+    "multiple_rows_scroll": "Skrol berbilang baris",
     "multiple_columns": "Berbilang Lajur",
     "custom_sorting": "Susunan Tersuai",
     "random_sorting": "Susunan Rawak",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "Penyusunan Pembekal",
     "click_add_entrance": "Klik untuk Tambah Pintu Masuk",
     "display_quantity_per_colum": "Bilangan Paparan Setiap Lajur",
+    "how_many_rows": "Paparkan berapa baris",
     "page_address": "Alamat Halaman",
     "page_url": "URL Halaman",
     "about_us": "Tentang Kami",

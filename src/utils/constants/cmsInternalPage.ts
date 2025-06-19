@@ -87,7 +87,10 @@ export enum Enums {
   SHAREHOLDER_STRATEGY = 29,
 
   /** ai */
-  AI_AGENT = 30
+  AI_AGENT = 30,
+
+  /** 聊天室 */
+  CHAT_ROOM = 31
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -120,5 +123,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.MEMBER_LEVEL]: "menu.member_level",
   [Enums.INTERNAL_POP]: "menu.internal_popup",
   [Enums.SHAREHOLDER_STRATEGY]: "menu.shareholder_proxy",
-  [Enums.AI_AGENT]: "menu.ai_agent"
+  [Enums.AI_AGENT]: "menu.ai_agent",
+  [Enums.CHAT_ROOM]: "menu.chat_room"
 }

@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Invitation Roulette",
     "agent_quota": "Agent Quota Adjustment",
     "personal_profit_loss": "Personal Profit and Loss",
-    "risk_control_settings": "Risk Control Settings"
+    "risk_control_settings": "Risk Control Settings",
+    "chat_room": "Chat Room"
   },
   "btn": {
     "query": "params",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Single Column Slide",
+    "multiple_rows_scroll": "Multiple rows scroll",
     "multiple_columns": "Multiple Columns",
     "custom_sorting": "Custom Sorting",
     "random_sorting": "Random Sorting",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "Supplier Sorting",
     "click_add_entrance": "Click to Add Entrance",
     "display_quantity_per_colum": "Display Quantity Per Column",
+    "how_many_rows": "How many rows to display",
     "page_address": "Page address",
     "page_url": "Page URL",
     "about_us": "About Us",

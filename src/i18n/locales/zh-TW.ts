@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "邀請輪盤",
     "agent_quota": "代理額度調整",
     "personal_profit_loss": "個人盈虧",
-    "risk_control_settings": "風控設定"
+    "risk_control_settings": "風控設定",
+    "chat_room": "聊天室"
   },
   "btn": {
     "query": "篩選",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "一列滑動",
+    "multiple_rows_scroll": "多列滑動",
     "multiple_columns": "多列",
     "custom_sorting": "自訂排序",
     "random_sorting": "隨機排序",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "供應商排序",
     "click_add_entrance": "點擊新增入口",
     "display_quantity_per_colum": "每列顯示數量",
+    "how_many_rows": "顯示幾列",
     "page_address": "頁面位址",
     "page_url": "頁面網址",
     "about_us": "關於我們",

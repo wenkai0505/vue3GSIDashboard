@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "",
     "agent_quota": "",
     "personal_profit_loss": "",
-    "risk_control_settings": ""
+    "risk_control_settings": "",
+    "chat_room": ""
   },
   "btn": {
     "query": "",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "",
+    "multiple_rows_scroll": "",
     "multiple_columns": "",
     "custom_sorting": "",
     "random_sorting": "",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "",
     "click_add_entrance": "",
     "display_quantity_per_colum": "",
+    "how_many_rows": "",
     "page_address": "",
     "page_url": "",
     "about_us": "",

@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Vòng quay mời",
     "agent_quota": "Điều chỉnh hạn ngạch đại lý",
     "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
-    "risk_control_settings": "Cài đặt kiểm soát rủi ro"
+    "risk_control_settings": "Cài đặt kiểm soát rủi ro",
+    "chat_room": "Phòng trò chuyện"
   },
   "btn": {
     "query": "thông số",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Trang trình bày một cột",
+    "multiple_rows_scroll": "Kéo cuộn nhiều hàng",
     "multiple_columns": "Nhiều cột",
     "custom_sorting": "Sắp xếp tùy chỉnh",
     "random_sorting": "Sắp xếp ngẫu nhiên",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "Sắp xếp nhà cung cấp",
     "click_add_entrance": "Bấm để thêm lối vào",
     "display_quantity_per_colum": "Hiển thị số lượng trên mỗi cột",
+    "how_many_rows": "Hiển thị bao nhiêu hàng",
     "page_address": "Địa chỉ trang",
     "page_url": "URL trang",
     "about_us": "Về chúng tôi",

@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "招待ルーレット",
     "agent_quota": "エージェントクォータ調整",
     "personal_profit_loss": "個人の利益と損失",
-    "risk_control_settings": "リスク管理設定"
+    "risk_control_settings": "リスク管理設定",
+    "chat_room": "チャットルーム"
   },
   "btn": {
     "query": "フィルター",
@@ -1383,6 +1384,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "1列スライド",
+    "multiple_rows_scroll": "複数行スクロール",
     "multiple_columns": "複数列",
     "custom_sorting": "カスタム並び替え",
     "random_sorting": "ランダム並び替え",
@@ -1406,6 +1408,7 @@ export default {
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
     "display_quantity_per_colum": "列ごとの表示数量",
+    "how_many_rows": "何行表示しますか",
     "page_address": "ページアドレス",
     "page_url": "ページURL",
     "about_us": "私たちについて",
