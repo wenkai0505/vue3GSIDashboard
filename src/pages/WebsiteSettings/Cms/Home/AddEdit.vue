@@ -85,11 +85,12 @@
                   />
                   <div class="row items-center no-wrap audit-multiple-container">
                     <q-btn size="md" square flat @click="multiReduceRow('pc')">-</q-btn>
-                    <q-input
+                    <q-number
                       v-model.number="cmsForm.setting.arrangement_row_pc"
                       dense
                       borderless
                       square
+                      :options="generalOptions"
                       class="audit-multiple"
                       style="width: 50%"
                       @blur="changeMultiArrangement()"
@@ -275,6 +276,12 @@
   const route = useRoute()
   const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
   const Rules = useRule()
+
+  const generalOptions = {
+    min: 1,
+    minimumFractionDigits: "0",
+    nullValue: 0
+  }
   const {
     isLoading,
     cmsForm,
@@ -371,6 +378,8 @@
     if (cmsForm.value.setting.arrangement_row_mob < 1) {
       cmsForm.value.setting.arrangement_row_mob = 1
     }
+    cmsForm.value.setting.arrangement_row_pc = Math.floor(cmsForm.value.setting.arrangement_row_pc)
+    cmsForm.value.setting.arrangement_row_mob = Math.floor(cmsForm.value.setting.arrangement_row_mob)
   }
   const handleSubmit = () => {
     if (!cmsForm.value.entrance.length) {
