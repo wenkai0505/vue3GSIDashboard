@@ -339,7 +339,7 @@
       </q-table>
 
       <!-- 代理額度 -->
-      <q-card-section class="q-pb-xs" v-if="!siteStore.isCredit">
+      <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.agent_quota") }}</div>
       </q-card-section>
       <q-table
@@ -350,7 +350,6 @@
         :columns="balanceTableColumn"
         row-key="currency"
         table-header-class="bg-success"
-        v-if="!siteStore.isCredit"
       >
         <template #body="props">
           <q-tr :props="props">
