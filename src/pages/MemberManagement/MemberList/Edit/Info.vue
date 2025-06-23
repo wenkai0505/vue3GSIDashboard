@@ -106,7 +106,7 @@
           </q-card-actions>
         </q-card>
         <!-- 代理身分 -->
-        <q-card class="my-card q-mt-sm bg-transparent" v-if="!isAMUSEVIP">
+        <q-card class="my-card q-mt-sm bg-transparent">
           <q-card-section class="text-black q-py-sm q-px-none">
             <div>{{ $t("edit_form.agent_identity") }}</div>
           </q-card-section>
@@ -500,7 +500,6 @@
   const store = useQueryStore()
   const siteStore = useSiteStore()
   const { walletSwitch } = useWalletBouns()
-  const { isAMUSEVIP } = useUserInfo()
 
   interface IDropdownItem<T> {
     label: string
