@@ -665,7 +665,8 @@ export default {
     "submit_order": "",
     "download_images": "I-download ang mga larawan",
     "add_quota": "Magdagdag ng Quota",
-    "remove_quota": "Alisin ang Quota"
+    "remove_quota": "Alisin ang Quota",
+    "risk_control_lock": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1317,7 +1318,8 @@ export default {
     "cancellation_failed": "",
     "published_successfully": "",
     "agent_quota_error": "Ang tinukoy na account ay hindi isang ahente at hindi maiaayos ang quota.",
-    "agent_quota_no_balance": "Ahente ay walang sapat na balanse. Hindi makumpleto ang operasyon ng kredito."
+    "agent_quota_no_balance": "Ahente ay walang sapat na balanse. Hindi makumpleto ang operasyon ng kredito.",
+    "order_locked_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1376,6 +1378,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "",
+    "multiple_rows_scroll": "",
     "multiple_columns": "",
     "custom_sorting": "",
     "random_sorting": "",
@@ -1399,6 +1402,7 @@ export default {
     "supplier_sorting": "",
     "click_add_entrance": "",
     "display_quantity_per_colum": "",
+    "how_many_rows": "",
     "page_address": "",
     "page_url": "",
     "about_us": "",
@@ -1928,7 +1932,10 @@ export default {
     "fail": "",
     "failed_tag_blocking": "",
     "order_locked": "",
-    "membership_cancelled": ""
+    "membership_cancelled": "",
+    "risk_control_progress": "",
+    "risk_control_locked": "",
+    "waiting_for_callback": ""
   },
   "first_deposit_type": {
     "yes": "",

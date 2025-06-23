@@ -355,7 +355,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ props.row[col.name] }}
+              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -378,7 +378,29 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ props.row[col.name] }}
+              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+            </q-td>
+          </q-tr>
+        </template>
+      </q-table>
+
+      <!-- 代理額度 -->
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("common.agent_quota") }}</div>
+      </q-card-section>
+      <q-table
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="agentQuota"
+        :columns="balanceTableColumn"
+        row-key="currency"
+        table-header-class="bg-success"
+      >
+        <template #body="props">
+          <q-tr :props="props">
+            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -592,6 +614,7 @@
   const currency: Ref<CurrencyBalances[]> = ref([])
   const firstDeposit = ref([])
   const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([])
+  const agentQuota: Ref<CurrencyBalances[]> = ref([])
 
   function goBack() {
     router.back()
@@ -656,7 +679,7 @@
 
         const addedCurrencies = new Set<string>()
         data.wallets.forEach(
-          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string }) => {
+          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string, remaining_agent_quota: string }) => {
             if (!addedCurrencies.has(wallet.currency)) {
               // 如果沒有，則添加到 balanceTableColumn
               balanceTableColumn.value?.push({
@@ -685,9 +708,17 @@
                     "common.unknow"
                 }
               }
+              if (!agentQuota.value[wallet.wallet_type]) {
+                agentQuota.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
+              }
               // 將當前錢包的 balance 值寫入對應的貨幣
               currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
               currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
+              agentQuota.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_agent_quota)
             }
           }
         )

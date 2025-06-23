@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "招待ルーレット",
     "agent_quota": "エージェントクォータ調整",
     "personal_profit_loss": "個人の利益と損失",
-    "risk_control_settings": "リスク管理設定"
+    "risk_control_settings": "リスク管理設定",
+    "chat_room": "チャットルーム"
   },
   "btn": {
     "query": "フィルター",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "注文を送信する",
     "download_images": "画像をダウンロード",
     "add_quota": "クォータを追加",
-    "remove_quota": "クォータを削除"
+    "remove_quota": "クォータを削除",
+    "risk_control_lock": "リスクによるロック中"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "キャンセル失敗",
     "published_successfully": "公開に成功しました",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
-    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "ロックが成功しました"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1942,7 +1945,10 @@ export default {
     "fail": "失敗",
     "failed_tag_blocking": "失敗 - ラベルブロック",
     "order_locked": "注文ロック",
-    "membership_cancelled": "会員キャンセル"
+    "membership_cancelled": "会員キャンセル",
+    "risk_control_progress": "リスク管理中",
+    "risk_control_locked": "リスク管理ロック中",
+    "waiting_for_callback": "コールバック待ち"
   },
   "first_deposit_type": {
     "yes": "はい",

@@ -475,6 +475,7 @@
     "calculateType",
     "receiveDateType",
     "bettingStatus",
+    "agentQuotaAdjustType",
     "intent",
     "taskName",
     "taskStatus"
@@ -530,6 +531,7 @@
     useEventName: "title",
     useEventType: "type",
     useDistributionStatus: "status",
+    useCode: "code",
     useCommissionGroup: "commissionGroup",
     useRewardType: "rewardType",
     useMonitoringType: "monitoringType",
@@ -570,6 +572,7 @@
     useGamingSiteAll: "gaming_site",
     useCalculateType: "calculate_type",
     useBettingStatus: "enable",
+    useAgentQuotaAdjustType: "type",
     useIntent: "intent",
     useTaskName: "taskName",
     useTaskStatus: "taskStatus",

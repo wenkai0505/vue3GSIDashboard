@@ -443,6 +443,17 @@ export const routes: RouteRecordRaw[] = [
             }
           },
           {
+            path: "/MemberManagement/AgentQuota",
+            name: "AgentQuota",
+            component: () => import("pages/MemberManagement/AgentQuota/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理額度調整", i18nKey: "menu.agent_quota", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_AGENT_QUOTA]
+            }
+          },
+          {
             path: "/MemberManagement/Tag",
             component: () => import("pages/MemberManagement/MemberTag/Index.vue"),
             meta: {

@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "",
     "agent_quota": "",
     "personal_profit_loss": "",
-    "risk_control_settings": ""
+    "risk_control_settings": "",
+    "chat_room": ""
   },
   "btn": {
     "query": "",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "",
     "download_images": "",
     "add_quota": "",
-    "remove_quota": ""
+    "remove_quota": "",
+    "risk_control_lock": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "",
     "published_successfully": "",
     "agent_quota_error": "",
-    "agent_quota_no_balance": ""
+    "agent_quota_no_balance": "",
+    "order_locked_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1383,6 +1386,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "",
+    "multiple_rows_scroll": "",
     "multiple_columns": "",
     "custom_sorting": "",
     "random_sorting": "",
@@ -1406,6 +1410,7 @@ export default {
     "supplier_sorting": "",
     "click_add_entrance": "",
     "display_quantity_per_colum": "",
+    "how_many_rows": "",
     "page_address": "",
     "page_url": "",
     "about_us": "",
@@ -1940,7 +1945,10 @@ export default {
     "fail": "",
     "failed_tag_blocking": "",
     "order_locked": "",
-    "membership_cancelled": ""
+    "membership_cancelled": "",
+    "risk_control_progress": "",
+    "risk_control_locked": "",
+    "waiting_for_callback": ""
   },
   "first_deposit_type": {
     "yes": "",

@@ -656,7 +656,8 @@ export default {
     "add_schedule": "إضافة جدول",
     "purchase_point_credits": "شراء نقاط AI",
     "submit_order": "إرسال الطلب",
-    "download_images": "تحميل الصور"
+    "download_images": "تحميل الصور",
+    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر"
   },
   "game": {
     "bingoKitty": "كيتي بينغو",
@@ -1298,7 +1299,8 @@ export default {
     "level_id_cannot_be_empty": "معرف المستوى لا يمكن أن يكون فارغًا",
     "cancellation_successful": "تم الإلغاء بنجاح",
     "cancellation_failed": "فشل الإلغاء",
-    "published_successfully": "تم النشر بنجاح"
+    "published_successfully": "تم النشر بنجاح",
+    "order_locked_successfully": "تم قفل الطلب بنجاح"
   },
   "member_level": {
     "modify_by_single": "تغيير فردي",
@@ -1911,7 +1913,10 @@ export default {
     "fail": "فشل",
     "failed_tag_blocking": "فشل - تم الحظر بواسطة الوسم",
     "order_locked": "تم قفل الطلب",
-    "membership_cancelled": "تم إلغاء العضوية"
+    "membership_cancelled": "تم إلغاء العضوية",
+    "risk_control_progress": "قيد التحكم بالمخاطر",
+    "risk_control_locked": "تم القفل بسبب التحكم بالمخاطر",
+    "waiting_for_callback": "في انتظار رد الاتصال"
   },
   "first_deposit_type": {
     "yes": "نعم",

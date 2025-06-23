@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "การเชิญรูเล็ต",
     "agent_quota": "การปรับโควตาตัวแทน",
     "personal_profit_loss": "ขาดทุนและกำไรส่วนบุคคล",
-    "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง"
+    "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
+    "chat_room": "ห้องแชท"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "ส่งคำสั่งซื้อ",
     "download_images": "ดาวน์โหลดภาพ",
     "add_quota": "เพิ่มโควต้า",
-    "remove_quota": "ลดโควต้า"
+    "remove_quota": "ลดโควต้า",
+    "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "ยกเลิกไม่สำเร็จ",
     "published_successfully": "เผยแพร่สำเร็จแล้ว",
     "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
-    "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้"
+    "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
+    "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1942,7 +1945,10 @@ export default {
     "fail": "ล้มเหลว",
     "failed_tag_blocking": "การบล็อกแท็กล้มเหลว",
     "order_locked": "ล็อกคำสั่งซื้อ",
-    "membership_cancelled": "ยกเลิกสมาชิก"
+    "membership_cancelled": "ยกเลิกสมาชิก",
+    "risk_control_progress": "อยู่ระหว่างการควบคุมความเสี่ยง",
+    "risk_control_locked": "ถูกล็อกโดยการควบคุมความเสี่ยง",
+    "waiting_for_callback": "กำลังรอการเรียกกลับ"
   },
   "first_deposit_type": {
     "yes": "ย",

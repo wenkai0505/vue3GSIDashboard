@@ -2465,6 +2465,20 @@ export type GetAuroraOverviewReportItem = {
 
 export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
 
+export type GetMemberAgentQuotaItem = {
+  code: string
+  member_id: number
+  member_account: string
+  currency_id: number
+  currency_code: string
+  amount: string
+  type: number
+  created_at: string
+  created_by: number
+  created_by_account: string
+}
+
+export type GetMemberAgentQuotaList = GetMemberAgentQuotaItem[]
 export type GetReferralWheel = {
   id: number
   agent_id: number

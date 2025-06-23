@@ -463,6 +463,9 @@ export const enum Enums {
   S_A_AURORA_AGENT_MANAGEMENT_VIEW = 1090101, // Action AURORA代理管理_VIEW
   S_A_AURORA_AGENT_MANAGEMENT_EDIT = 1090102, // Action AURORA代理管理_EDIT
 
+  A_F_MEMBER_AGENT_QUOTA = 3100600, // Function 會員代理額度調整
+  A_A_MEMBER_AGENT_QUOTA_VIEW = 3100601, // Action 會員代理額度調整_VIEW
+  A_A_MEMBER_AGENT_QUOTA_EDIT = 3100602, // Action 會員代理額度調整_EDIT
   A_M_REFERRAL_WHEEL_MANAGEMENT = 3230000, // Menu 轉盤管理
   A_F_REFERRAL_WHEEL_SETTINGS = 3230100, // Function 轉盤設定
   A_A_REFERRAL_WHEEL_SETTINGS_VIEW = 3230101, // Action 轉盤設定_VIEW
@@ -603,6 +606,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
   [Enums.A_F_HOME_SETTING]: "menu.dashboard",
 
+  [Enums.A_F_MEMBER_AGENT_QUOTA]: "menu.agent_quota",
+  [Enums.A_A_MEMBER_AGENT_QUOTA_VIEW]: "menu.agent_quota",
+  [Enums.A_A_MEMBER_AGENT_QUOTA_EDIT]: "menu.agent_quota"
   [Enums.A_M_SHAREHOLDER_MANAGEMENT]: "menu.shareholder_proxy",
   [Enums.A_F_SHAREHOLDER_SETUP]: "menu.commission_rate_setting",
   [Enums.A_F_SHAREHOLDER_DETAIL]: "menu.commission_details",

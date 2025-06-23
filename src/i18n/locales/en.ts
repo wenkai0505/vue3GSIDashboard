@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Invitation Roulette",
     "agent_quota": "Agent Quota Adjustment",
     "personal_profit_loss": "Personal Profit and Loss",
-    "risk_control_settings": "Risk Control Settings"
+    "risk_control_settings": "Risk Control Settings",
+    "chat_room": "Chat Room"
   },
   "btn": {
     "query": "params",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "Submit Order",
     "download_images": "Download Images",
     "add_quota": "Add Quota",
-    "remove_quota": "Remove Quota"
+    "remove_quota": "Remove Quota",
+    "risk_control_lock": "Risk Control Order Lock"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "Cancellation failed",
     "published_successfully": "Published successfully",
     "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
-    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation."
+    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation.",
+    "order_locked_successfully": "Order Locked Successfully"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1942,7 +1945,10 @@ export default {
     "fail": "Fail",
     "failed_tag_blocking": "Failed  Tag Blocking",
     "order_locked": "Order Locked",
-    "membership_cancelled": "Membership Cancelled"
+    "membership_cancelled": "Membership Cancelled",
+    "risk_control_progress": "Risk Control in Progress",
+    "risk_control_locked": "Risk Control Locked",
+    "waiting_for_callback": "Waiting for Callback"
   },
   "first_deposit_type": {
     "yes": "Y",

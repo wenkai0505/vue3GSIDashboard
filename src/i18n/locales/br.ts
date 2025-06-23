@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roleta de convite",
     "agent_quota": "Ajuste de cota de agente",
     "personal_profit_loss": "Lucros e Prejuízos Pessoais",
-    "risk_control_settings": "Configurações de controle de risco"
+    "risk_control_settings": "Configurações de controle de risco",
+    "chat_room": "Sala de bate-papo"
   },
   "btn": {
     "query": "parâmetros",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "Enviar pedido",
     "download_images": "Baixar imagens",
     "add_quota": "Adicionar cota",
-    "remove_quota": "Remover cota"
+    "remove_quota": "Remover cota",
+    "risk_control_lock": "Pedido bloqueado por controle de risco"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "Falha no cancelamento",
     "published_successfully": "Publicado com sucesso",
     "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
-    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito."
+    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito.",
+    "order_locked_successfully": "Pedido bloqueado com sucesso"
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1942,7 +1945,10 @@ export default {
     "fail": "Falhou",
     "failed_tag_blocking": "Falha no Bloqueio de Etiquetas",
     "order_locked": "Pedido Bloqueado",
-    "membership_cancelled": "Assinatura Cancelada"
+    "membership_cancelled": "Assinatura Cancelada",
+    "risk_control_progress": "Em controle de risco",
+    "risk_control_locked": "Bloqueado por controle de risco",
+    "waiting_for_callback": "Aguardando retorno"
   },
   "first_deposit_type": {
     "yes": "S",

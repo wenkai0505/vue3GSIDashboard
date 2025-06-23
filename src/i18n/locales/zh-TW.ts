@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "邀請輪盤",
     "agent_quota": "代理額度調整",
     "personal_profit_loss": "個人盈虧",
-    "risk_control_settings": "風控設定"
+    "risk_control_settings": "風控設定",
+    "chat_room": "聊天室"
   },
   "btn": {
     "query": "篩選",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "提交訂單",
     "download_images": "下載圖片",
     "add_quota": "增加額度",
-    "remove_quota": "扣除額度"
+    "remove_quota": "扣除額度",
+    "risk_control_lock": "風控鎖單"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "取消失敗",
     "published_successfully": "發佈成功",
     "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
-    "agent_quota_no_balance": "代理餘額不足無法完成加款操作"
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作",
+    "order_locked_successfully": "鎖單成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -1942,7 +1945,10 @@ export default {
     "fail": "失敗",
     "failed_tag_blocking": "失敗-標籤阻擋",
     "order_locked": "鎖單",
-    "membership_cancelled": "會員取消"
+    "membership_cancelled": "會員取消",
+    "risk_control_progress": "風控中",
+    "risk_control_locked": "風控鎖定",
+    "waiting_for_callback": "等待回調"
   },
   "first_deposit_type": {
     "yes": "是",

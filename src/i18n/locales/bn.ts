@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "আমন্ত্রণ রুলেট",
     "agent_quota": "এজেন্ট কোটা সমন্বয়",
     "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি",
-    "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস"
+    "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
+    "chat_room": "চ্যাটরুম"
   },
   "btn": {
     "query": "প্যারাম",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "অর্ডার জমা দিন",
     "download_images": "ছবি ডাউনলোড",
     "add_quota": "কোটা বাড়ান",
-    "remove_quota": "কোটা কমান"
+    "remove_quota": "কোটা কমান",
+    "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "বাতিলকরণ ব্যর্থ হয়েছে",
     "published_successfully": "প্রকাশ সফল হয়েছে",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
-    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে"
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1942,7 +1945,10 @@ export default {
     "fail": "ব্যর্থ হয়েছে",
     "failed_tag_blocking": "ব্যর্থ – ট্যাগ ব্লকিং",
     "order_locked": "অর্ডার লক করা হয়েছে",
-    "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে"
+    "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে",
+    "risk_control_progress": "ঝুঁকি নিয়ন্ত্রণে",
+    "risk_control_locked": "ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে",
+    "waiting_for_callback": "কলব্যাকের জন্য অপেক্ষা করছি"
   },
   "first_deposit_type": {
     "yes": "হ্যাঁ",

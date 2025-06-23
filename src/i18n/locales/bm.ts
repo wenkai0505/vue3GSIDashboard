@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roda Jemputan",
     "agent_quota": "Penyesuaian Kuota Ejen",
     "personal_profit_loss": "Keuntungan dan Kerugian Peribadi",
-    "risk_control_settings": "Tetapan Kawalan Risiko"
+    "risk_control_settings": "Tetapan Kawalan Risiko",
+    "chat_room": "Bilik sembang"
   },
   "btn": {
     "query": "Parameter",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "Hantar pesanan",
     "download_images": "Muat Turun Gambar",
     "add_quota": "Tambah Kuota",
-    "remove_quota": "Buang Kuota"
+    "remove_quota": "Buang Kuota",
+    "risk_control_lock": "Pesanan Dikunci oleh Kawalan Risiko"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1324,7 +1326,8 @@ export default {
     "cancellation_failed": "Pembatalan Gagal",
     "published_successfully": "Berjaya diterbitkan",
     "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota.",
-    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit."
+    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit.",
+    "order_locked_successfully": "Pesanan berjaya dikunci"
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",
@@ -1942,7 +1945,10 @@ export default {
     "fail": "Gagal",
     "failed_tag_blocking": "Gagal Sekatan Tag",
     "order_locked": "Pesanan Dikunci",
-    "membership_cancelled": "Keahlian Dibatalkan"
+    "membership_cancelled": "Keahlian Dibatalkan",
+    "risk_control_progress": "Dalam Kawalan Risiko",
+    "risk_control_locked": "Terkunci oleh Kawalan Risiko",
+    "waiting_for_callback": "Menunggu Panggilan Balik"
   },
   "first_deposit_type": {
     "yes": "Y",
