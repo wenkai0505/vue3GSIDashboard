@@ -1383,6 +1383,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "একক কলাম স্লাইড",
+    "multiple_rows_scroll": "একাধিক সারি স্ক্রল",
     "multiple_columns": "একাধিক কলাম",
     "custom_sorting": "কাস্টম সাজানো",
     "random_sorting": "র্যান্ডম সাজানো",
@@ -1406,6 +1407,7 @@ export default {
     "supplier_sorting": "সরবরাহকারীর সাজানো",
     "click_add_entrance": "প্রবেশ যোগ করতে ক্লিক করুন",
     "display_quantity_per_colum": "প্রতি কলামে প্রদর্শনের সংখ্যা",
+    "how_many_rows": "কতটি সারি দেখাতে হবে",
     "page_address": "পৃষ্ঠার ঠিকানা",
     "page_url": "পৃষ্ঠার URL",
     "about_us": "আমাদের সম্পর্কে",
