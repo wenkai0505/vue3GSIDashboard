@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "Pag-aayos ng Quota ng Ahente",
     "agent_quota": "Quota ng Ahente",
     "agent_adjustment": "Pag-aayos ng Ahente",
+    "this_offer_blocked_tip1_2": "",
+    "summary_tip": "Nagbibigay ng buod ng lahat ng naipon na data para sa miyembro mula sa petsa ng pagpaparehistro.",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -569,7 +571,9 @@ export default {
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
     "invitation_roulette": "Imbitasyon Rulito",
-    "agent_quota": "Pag-aayos ng Quota ng Ahente"
+    "agent_quota": "Pag-aayos ng Quota ng Ahente",
+    "personal_profit_loss": "Personal na Kita at Pagkalugi",
+    "risk_control_settings": ""
   },
   "btn": {
     "query": "",
@@ -661,7 +665,8 @@ export default {
     "submit_order": "",
     "download_images": "I-download ang mga larawan",
     "add_quota": "Magdagdag ng Quota",
-    "remove_quota": "Alisin ang Quota"
+    "remove_quota": "Alisin ang Quota",
+    "risk_control_lock": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1086,6 +1091,7 @@ export default {
     "deposit_and_withdrawal_number": "",
     "motion": "",
     "total_deposit": "",
+    "total_withdraw": "Kabuuang Pag-withdraw",
     "auditors": "",
     "agent_ID": "",
     "site_operation": "",
@@ -1134,6 +1140,7 @@ export default {
     "total_bet_amount": "",
     "total_effective_bet_amount": "",
     "total_profit_and_loss_amount": "",
+    "total_profit": "Kabuuang Kita at Pagkalugi",
     "total_activity_amount": "",
     "no_distribute_reason": "",
     "bank_card_name": "",
@@ -1288,7 +1295,9 @@ export default {
     "created_by": "",
     "language": "",
     "first_deposit_at": "Unang Oras ng Deposito",
-    "created_by_account": "Operator"
+    "created_by_account": "Operator",
+    "updated_time": "Oras ng Pag-update",
+    "total_bet": "Kabuuang Halaga ng Taya"
   },
   "message": {
     "success": "",
@@ -1309,7 +1318,8 @@ export default {
     "cancellation_failed": "",
     "published_successfully": "",
     "agent_quota_error": "Ang tinukoy na account ay hindi isang ahente at hindi maiaayos ang quota.",
-    "agent_quota_no_balance": "Ahente ay walang sapat na balanse. Hindi makumpleto ang operasyon ng kredito."
+    "agent_quota_no_balance": "Ahente ay walang sapat na balanse. Hindi makumpleto ang operasyon ng kredito.",
+    "order_locked_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1368,6 +1378,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "",
+    "multiple_rows_scroll": "",
     "multiple_columns": "",
     "custom_sorting": "",
     "random_sorting": "",
@@ -1391,6 +1402,7 @@ export default {
     "supplier_sorting": "",
     "click_add_entrance": "",
     "display_quantity_per_colum": "",
+    "how_many_rows": "",
     "page_address": "",
     "page_url": "",
     "about_us": "",
@@ -1405,7 +1417,8 @@ export default {
     "playerRejectButton": "",
     "popImgUpload": "",
     "popWindowTitle": "",
-    "view_all": ""
+    "view_all": "",
+    "column_3": ""
   },
   "action_type": {
     "deposit": "",
@@ -1919,7 +1932,10 @@ export default {
     "fail": "",
     "failed_tag_blocking": "",
     "order_locked": "",
-    "membership_cancelled": ""
+    "membership_cancelled": "",
+    "risk_control_progress": "",
+    "risk_control_locked": "",
+    "waiting_for_callback": ""
   },
   "first_deposit_type": {
     "yes": "",
@@ -2310,5 +2326,13 @@ export default {
     "success": "",
     "failed": ""
   },
-  "progress_status": {}
+  "progress_status": {},
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "",
+    "withdrawal_risk_control_conditions": "",
+    "first_withdrawal": "",
+    "bonus_claimed": "",
+    "total_withdrawal": "",
+    "withdrawal_amount_than": ""
+  }
 };

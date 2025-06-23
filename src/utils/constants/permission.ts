@@ -442,6 +442,17 @@ export const enum Enums {
   A_A_REFERRAL_REBATE_DETAIL_VIEW = 3190201, // Action 上級佣金明細_VIEW
   A_A_REFERRAL_REBATE_DETAIL_EDIT = 3190202, // Action 上級佣金明細_EDIT
 
+  A_M_SHAREHOLDER_MANAGEMENT = 3220000, // Menu 股東盤佣金管理
+  A_F_SHAREHOLDER_SETUP = 3220100, // Function 股東盤佣金設定
+  A_A_SHAREHOLDER_SETUP_VIEW = 3220101, // Action 股東盤佣金設定_VIEW
+  A_A_SHAREHOLDER_SETUP_EDIT = 3220102, // Action 股東盤佣金設定_EDIT
+  A_F_SHAREHOLDER_DETAIL = 3220200, // Function 股東盤佣金明細
+  A_A_SHAREHOLDER_DETAIL_VIEW = 3220201, // Action 股東盤佣金明細_VIEW
+  A_A_SHAREHOLDER_DETAIL_EDIT = 3220202, // Action 股東盤佣金明細_EDIT
+  A_F_SHAREHOLDER_PARTICIPANT = 3220300, // Function 股東盤參與者
+  A_A_SHAREHOLDER_PARTICIPANT_VIEW = 3220301, // Action 股東盤參與者_VIEW
+  A_A_SHAREHOLDER_PARTICIPANT_EDIT = 3220302, // Action 股東盤參與者_EDIT
+
   S_F_AURORA_OVERVIEW_REPORT = 1040500,
   S_A_AURORA_OVERVIEW_REPORT_VIEW = 1040501, // Action Aurora代理報表_VIEW
   S_A_AURORA_OVERVIEW_REPORT_EDIT = 1040502, // Action Aurora代理報表_EDIT
@@ -455,6 +466,10 @@ export const enum Enums {
   A_F_MEMBER_AGENT_QUOTA = 3100600, // Function 會員代理額度調整
   A_A_MEMBER_AGENT_QUOTA_VIEW = 3100601, // Action 會員代理額度調整_VIEW
   A_A_MEMBER_AGENT_QUOTA_EDIT = 3100602, // Action 會員代理額度調整_EDIT
+  A_M_REFERRAL_WHEEL_MANAGEMENT = 3230000, // Menu 轉盤管理
+  A_F_REFERRAL_WHEEL_SETTINGS = 3230100, // Function 轉盤設定
+  A_A_REFERRAL_WHEEL_SETTINGS_VIEW = 3230101, // Action 轉盤設定_VIEW
+  A_A_REFERRAL_WHEEL_SETTINGS_EDIT = 3230102 // Action 轉盤設定_EDIT
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -594,4 +609,13 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_MEMBER_AGENT_QUOTA]: "menu.agent_quota",
   [Enums.A_A_MEMBER_AGENT_QUOTA_VIEW]: "menu.agent_quota",
   [Enums.A_A_MEMBER_AGENT_QUOTA_EDIT]: "menu.agent_quota"
+  [Enums.A_M_SHAREHOLDER_MANAGEMENT]: "menu.shareholder_proxy",
+  [Enums.A_F_SHAREHOLDER_SETUP]: "menu.commission_rate_setting",
+  [Enums.A_F_SHAREHOLDER_DETAIL]: "menu.commission_details",
+  [Enums.A_F_SHAREHOLDER_PARTICIPANT]: "menu.account _settings",
+
+  [Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]: "menu.invitation_roulette",
+  [Enums.A_F_REFERRAL_WHEEL_SETTINGS]: "menu.invitation_roulette",
+  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW]: "menu.invitation_roulette",
+  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT]: "menu.invitation_roulette"
 }

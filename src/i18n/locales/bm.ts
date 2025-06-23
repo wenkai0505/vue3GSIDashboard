@@ -370,6 +370,8 @@ export default {
     "agent_quota_adjustment": "Penyesuaian Kuota Ejen",
     "agent_quota": "Kuota Ejen",
     "agent_adjustment": "Penyesuaian Ejen",
+    "this_offer_blocked_tip1_2": "Entri ini disekat daripada diedarkan. Masih mahu teruskan?",
+    "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -410,6 +412,10 @@ export default {
     "username": "Nama Pengguna",
     "remark": "Catatan",
     "file_download": "Muat Turun Fail",
+    "confirm_proceed_payment": "Sahkan pembayaran?",
+    "no_response_paid": "Sistem masih belum menerima maklum balas. Setelah disahkan, pembayaran akan dianggap berjaya dan tidak boleh dibatalkan. Sila pastikan anda telah membayar.",
+    "confirm_reject_payment": "Sahkan penolakan pembayaran?",
+    "once_confirmed_not": "Setelah disahkan, transaksi akan dianggap gagal dan tidak boleh dipulihkan. Sila pastikan anda belum membuat pembayaran.",
     "changePassword": {
       "original_password": "Kata Laluan Asal",
       "new_password": "Kata Laluan Baharu",
@@ -569,7 +575,10 @@ export default {
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
     "invitation_roulette": "Roda Jemputan",
-    "agent_quota": "Penyesuaian Kuota Ejen"
+    "agent_quota": "Penyesuaian Kuota Ejen",
+    "personal_profit_loss": "Keuntungan dan Kerugian Peribadi",
+    "risk_control_settings": "Tetapan Kawalan Risiko",
+    "chat_room": "Bilik sembang"
   },
   "btn": {
     "query": "Parameter",
@@ -661,7 +670,8 @@ export default {
     "submit_order": "Hantar pesanan",
     "download_images": "Muat Turun Gambar",
     "add_quota": "Tambah Kuota",
-    "remove_quota": "Buang Kuota"
+    "remove_quota": "Buang Kuota",
+    "risk_control_lock": "Pesanan Dikunci oleh Kawalan Risiko"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1086,6 +1096,7 @@ export default {
     "deposit_and_withdrawal_number": "ID Deposit/Pengeluaran",
     "motion": "Tindakan",
     "total_deposit": "Jumlah Deposit",
+    "total_withdraw": "Jumlah Pengeluaran",
     "auditors": "Juruaudit",
     "agent_ID": "ID Ejen",
     "site_operation": "Operasi Tapak",
@@ -1134,6 +1145,7 @@ export default {
     "total_bet_amount": "Jumlah Pertaruhan Keseluruhan",
     "total_effective_bet_amount": "Jumlah Pertaruhan Sah Keseluruhan",
     "total_profit_and_loss_amount": "GGR (Hasil Kasar Permainan)",
+    "total_profit": "Jumlah Keuntungan dan Kerugian",
     "total_activity_amount": "Jumlah Bonus",
     "no_distribute_reason": "Sebab Tidak Diagihkan",
     "bank_card_name": "Nama Kad Bank",
@@ -1291,7 +1303,9 @@ export default {
     "last_updated": "Dikemas kini oleh",
     "first_deposit_at": "Masa Deposit Pertama",
     "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
-    "created_by_account": "Pengendali"
+    "created_by_account": "Pengendali",
+    "updated_time": "Waktu Diperbarui",
+    "total_bet": "Jumlah Taruhan"
   },
   "message": {
     "success": "Berjaya",
@@ -1312,7 +1326,8 @@ export default {
     "cancellation_failed": "Pembatalan Gagal",
     "published_successfully": "Berjaya diterbitkan",
     "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota.",
-    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit."
+    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit.",
+    "order_locked_successfully": "Pesanan berjaya dikunci"
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",
@@ -1371,6 +1386,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slaid Lajur Tunggal",
+    "multiple_rows_scroll": "Skrol berbilang baris",
     "multiple_columns": "Berbilang Lajur",
     "custom_sorting": "Susunan Tersuai",
     "random_sorting": "Susunan Rawak",
@@ -1394,6 +1410,7 @@ export default {
     "supplier_sorting": "Penyusunan Pembekal",
     "click_add_entrance": "Klik untuk Tambah Pintu Masuk",
     "display_quantity_per_colum": "Bilangan Paparan Setiap Lajur",
+    "how_many_rows": "Paparkan berapa baris",
     "page_address": "Alamat Halaman",
     "page_url": "URL Halaman",
     "about_us": "Tentang Kami",
@@ -1408,7 +1425,8 @@ export default {
     "playerRejectButton": "Kandungan Butang Penolakan Pemain",
     "popImgUpload": "Muat Naik Imej Pop-up",
     "popWindowTitle": "Tajuk Tetingkap Pop-up",
-    "view_all": "Tunjuk Lihat Semua"
+    "view_all": "Tunjuk Lihat Semua",
+    "column_3": "Tatal 3 Lajur"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -1570,7 +1588,8 @@ export default {
     "download_failed": "Gagal Memuat Turun",
     "please_select_preview_copy": "Sila pilih salinan pratonton",
     "the_number_active_members_cannot_less": "Jumlah ahli aktif tidak boleh kurang atau sama",
-    "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong"
+    "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong",
+    "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -1926,7 +1945,10 @@ export default {
     "fail": "Gagal",
     "failed_tag_blocking": "Gagal Sekatan Tag",
     "order_locked": "Pesanan Dikunci",
-    "membership_cancelled": "Keahlian Dibatalkan"
+    "membership_cancelled": "Keahlian Dibatalkan",
+    "risk_control_progress": "Dalam Kawalan Risiko",
+    "risk_control_locked": "Terkunci oleh Kawalan Risiko",
+    "waiting_for_callback": "Menunggu Panggilan Balik"
   },
   "first_deposit_type": {
     "yes": "Y",
@@ -2321,5 +2343,13 @@ export default {
     "not_started": "Belum Bermula",
     "in_progress": "Sedang Berjalan",
     "ended": "Telah Tamat"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Suis Kawalan Risiko Pengeluaran",
+    "withdrawal_risk_control_conditions": "Syarat Kawalan Risiko Pengeluaran",
+    "first_withdrawal": "Pengeluaran Pertama",
+    "bonus_claimed": "Tuntutan Bonus Sebelum Pengeluaran",
+    "total_withdrawal": "Pengeluaran Jumlah Besar Daripada Jumlah Deposit",
+    "withdrawal_amount_than": "Pengeluaran Melebihi"
   }
 };

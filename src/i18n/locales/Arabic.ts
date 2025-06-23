@@ -367,6 +367,7 @@ export default {
     "bm": "اللغة الماليزية",
     "numbers_only": "أرقام فقط",
     "choose_publish_platform": "اختر منصة النشر",
+    "this_offer_blocked_tip1_2": "هذا العرض محظور من التوزيع بسبب",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -564,7 +565,8 @@ export default {
     "sales_assistant": "مساعد المبيعات",
     "ai_kol_post_schedule": "جدولة منشورات AI KOL",
     "invitation_bonus": "مكافأة الدعوة",
-    "invitation_bonus_settings": "إعدادات مكافأة الدعوة"
+    "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
+    "risk_control_settings": "إعدادات التحكم في المخاطر"
   },
   "btn": {
     "query": "المعلمات",
@@ -654,7 +656,8 @@ export default {
     "add_schedule": "إضافة جدول",
     "purchase_point_credits": "شراء نقاط AI",
     "submit_order": "إرسال الطلب",
-    "download_images": "تحميل الصور"
+    "download_images": "تحميل الصور",
+    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر"
   },
   "game": {
     "bingoKitty": "كيتي بينغو",
@@ -1296,7 +1299,8 @@ export default {
     "level_id_cannot_be_empty": "معرف المستوى لا يمكن أن يكون فارغًا",
     "cancellation_successful": "تم الإلغاء بنجاح",
     "cancellation_failed": "فشل الإلغاء",
-    "published_successfully": "تم النشر بنجاح"
+    "published_successfully": "تم النشر بنجاح",
+    "order_locked_successfully": "تم قفل الطلب بنجاح"
   },
   "member_level": {
     "modify_by_single": "تغيير فردي",
@@ -1355,6 +1359,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "شريحة عمود واحد",
+    "multiple_rows_scroll": "تمرير صفوف متعددة",
     "multiple_columns": "أعمدة متعددة",
     "custom_sorting": "ترتيب مخصص",
     "random_sorting": "ترتيب عشوائي",
@@ -1378,6 +1383,7 @@ export default {
     "supplier_sorting": "ترتيب المزود",
     "click_add_entrance": "اضغط لإضافة مدخل",
     "display_quantity_per_colum": "عدد العناصر في كل عمود",
+    "how_many_rows": "كم عدد الصفوف التي سيتم عرضها",
     "page_address": "عنوان الصفحة",
     "page_url": "رابط الصفحة",
     "about_us": "من نحن",
@@ -1392,7 +1398,8 @@ export default {
     "playerRejectButton": "زر الرفض من اللاعب",
     "popImgUpload": "تحميل صورة النافذة المنبثقة",
     "popWindowTitle": "عنوان النافذة المنبثقة",
-    "view_all": "عرض زر \"عرض الكل\""
+    "view_all": "عرض زر \"عرض الكل\"",
+    "column_3": "تمرير 3 أعمدة"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1906,7 +1913,10 @@ export default {
     "fail": "فشل",
     "failed_tag_blocking": "فشل - تم الحظر بواسطة الوسم",
     "order_locked": "تم قفل الطلب",
-    "membership_cancelled": "تم إلغاء العضوية"
+    "membership_cancelled": "تم إلغاء العضوية",
+    "risk_control_progress": "قيد التحكم بالمخاطر",
+    "risk_control_locked": "تم القفل بسبب التحكم بالمخاطر",
+    "waiting_for_callback": "في انتظار رد الاتصال"
   },
   "first_deposit_type": {
     "yes": "نعم",
@@ -2297,5 +2307,13 @@ export default {
     "success": "نجاح",
     "failed": "فشل"
   },
-  "progress_status": {}
+  "progress_status": {},
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "مفتاح التحكم في مخاطر السحب",
+    "withdrawal_risk_control_conditions": "شروط التحكم في مخاطر السحب",
+    "first_withdrawal": "السحب الأول",
+    "bonus_claimed": "المطالبة بالمكافأة قبل السحب",
+    "total_withdrawal": "إجمالي السحب أكبر من إجمالي الإيداع",
+    "withdrawal_amount_than": "مبلغ السحب أكبر من"
+  }
 };
