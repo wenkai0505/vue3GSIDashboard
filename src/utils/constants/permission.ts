@@ -608,7 +608,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
 
   [Enums.A_F_MEMBER_AGENT_QUOTA]: "menu.agent_quota",
   [Enums.A_A_MEMBER_AGENT_QUOTA_VIEW]: "menu.agent_quota",
-  [Enums.A_A_MEMBER_AGENT_QUOTA_EDIT]: "menu.agent_quota"
+  [Enums.A_A_MEMBER_AGENT_QUOTA_EDIT]: "menu.agent_quota",
   [Enums.A_M_SHAREHOLDER_MANAGEMENT]: "menu.shareholder_proxy",
   [Enums.A_F_SHAREHOLDER_SETUP]: "menu.commission_rate_setting",
   [Enums.A_F_SHAREHOLDER_DETAIL]: "menu.commission_details",
