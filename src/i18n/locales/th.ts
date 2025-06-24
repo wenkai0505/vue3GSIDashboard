@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "การเชิญรูเล็ต",
     "agent_quota": "การปรับโควตาตัวแทน",
     "personal_profit_loss": "ขาดทุนและกำไรส่วนบุคคล",
-    "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง"
+    "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
+    "chat_room": "ห้องแชท"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "ส่งคำสั่งซื้อ",
     "download_images": "ดาวน์โหลดภาพ",
     "add_quota": "เพิ่มโควต้า",
-    "remove_quota": "ลดโควต้า"
+    "remove_quota": "ลดโควต้า",
+    "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1303,7 +1305,8 @@ export default {
     "cumulative_valid_new_members": "จำนวนสมาชิกใหม่ที่มีผลรวมทั้งหมด",
     "created_by_account": "ผู้ดำเนินการ",
     "updated_time": "เวลาที่อัปเดต",
-    "total_bet": "จำนวนเงินเดิมพันรวม"
+    "total_bet": "จำนวนเงินเดิมพันรวม",
+    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1324,7 +1327,8 @@ export default {
     "cancellation_failed": "ยกเลิกไม่สำเร็จ",
     "published_successfully": "เผยแพร่สำเร็จแล้ว",
     "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
-    "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้"
+    "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
+    "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1383,6 +1387,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "สไลด์คอลัมน์เดี่ยว",
+    "multiple_rows_scroll": "เลื่อนหลายแถว",
     "multiple_columns": "หลายคอลัมน์",
     "custom_sorting": "การเรียงลำดับแบบกำหนดเอง",
     "random_sorting": "การเรียงลำดับแบบสุ่ม",
@@ -1406,6 +1411,7 @@ export default {
     "supplier_sorting": "การเรียงลำดับซัพพลายเออร์",
     "click_add_entrance": "คลิกเพื่อเพิ่มทางเข้า",
     "display_quantity_per_colum": "แสดงปริมาณต่อคอลัมน์",
+    "how_many_rows": "แสดงกี่แถว",
     "page_address": "ที่อยู่เพจ",
     "page_url": "URL ของหน้า",
     "about_us": "เกี่ยวกับเรา",
@@ -1420,7 +1426,8 @@ export default {
     "playerRejectButton": "เนื้อหาปุ่มปฏิเสธของผู้เล่น",
     "popImgUpload": "การอัพโหลดภาพป๊อปอัป",
     "popWindowTitle": "ชื่อหน้าต่างป๊อปอัป",
-    "view_all": "แสดง ดูทั้งหมด"
+    "view_all": "แสดง ดูทั้งหมด",
+    "column_3": "เลื่อนแบบ 3 คอลัมน์"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1939,7 +1946,10 @@ export default {
     "fail": "ล้มเหลว",
     "failed_tag_blocking": "การบล็อกแท็กล้มเหลว",
     "order_locked": "ล็อกคำสั่งซื้อ",
-    "membership_cancelled": "ยกเลิกสมาชิก"
+    "membership_cancelled": "ยกเลิกสมาชิก",
+    "risk_control_progress": "อยู่ระหว่างการควบคุมความเสี่ยง",
+    "risk_control_locked": "ถูกล็อกโดยการควบคุมความเสี่ยง",
+    "waiting_for_callback": "กำลังรอการเรียกกลับ"
   },
   "first_deposit_type": {
     "yes": "ย",

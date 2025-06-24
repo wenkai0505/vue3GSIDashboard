@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "招待ルーレット",
     "agent_quota": "エージェントクォータ調整",
     "personal_profit_loss": "個人の利益と損失",
-    "risk_control_settings": "リスク管理設定"
+    "risk_control_settings": "リスク管理設定",
+    "chat_room": "チャットルーム"
   },
   "btn": {
     "query": "フィルター",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "注文を送信する",
     "download_images": "画像をダウンロード",
     "add_quota": "クォータを追加",
-    "remove_quota": "クォータを削除"
+    "remove_quota": "クォータを削除",
+    "risk_control_lock": "リスクによるロック中"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1303,7 +1305,8 @@ export default {
     "cumulative_valid_new_members": "有効な新規会員数の累計",
     "created_by_account": "操作人",
     "updated_time": "更新時刻",
-    "total_bet": "総賭金額"
+    "total_bet": "総賭金額",
+    "risk_control_reason": "リスク管理の理由"
   },
   "message": {
     "success": "成功",
@@ -1324,7 +1327,8 @@ export default {
     "cancellation_failed": "キャンセル失敗",
     "published_successfully": "公開に成功しました",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
-    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "ロックが成功しました"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1383,6 +1387,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "1列スライド",
+    "multiple_rows_scroll": "複数行スクロール",
     "multiple_columns": "複数列",
     "custom_sorting": "カスタム並び替え",
     "random_sorting": "ランダム並び替え",
@@ -1406,6 +1411,7 @@ export default {
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
     "display_quantity_per_colum": "列ごとの表示数量",
+    "how_many_rows": "何行表示しますか",
     "page_address": "ページアドレス",
     "page_url": "ページURL",
     "about_us": "私たちについて",
@@ -1420,7 +1426,8 @@ export default {
     "playerRejectButton": "プレーヤー拒否ボタンの内容",
     "popImgUpload": "ポップアップ画像のアップロード",
     "popWindowTitle": "ポップアップウィンドウのタイトル",
-    "view_all": "すべて表示する"
+    "view_all": "すべて表示する",
+    "column_3": "3列スクロール"
   },
   "action_type": {
     "deposit": "入金",
@@ -1939,7 +1946,10 @@ export default {
     "fail": "失敗",
     "failed_tag_blocking": "失敗 - ラベルブロック",
     "order_locked": "注文ロック",
-    "membership_cancelled": "会員キャンセル"
+    "membership_cancelled": "会員キャンセル",
+    "risk_control_progress": "リスク管理中",
+    "risk_control_locked": "リスク管理ロック中",
+    "waiting_for_callback": "コールバック待ち"
   },
   "first_deposit_type": {
     "yes": "はい",

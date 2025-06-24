@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Vòng quay mời",
     "agent_quota": "Điều chỉnh hạn ngạch đại lý",
     "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
-    "risk_control_settings": "Cài đặt kiểm soát rủi ro"
+    "risk_control_settings": "Cài đặt kiểm soát rủi ro",
+    "chat_room": "Phòng trò chuyện"
   },
   "btn": {
     "query": "thông số",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "Gửi đơn hàng",
     "download_images": "Tải hình ảnh",
     "add_quota": "Thêm hạn ngạch",
-    "remove_quota": "Xóa hạn ngạch"
+    "remove_quota": "Xóa hạn ngạch",
+    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1303,7 +1305,8 @@ export default {
     "cumulative_valid_new_members": "Tổng số thành viên mới hợp lệ",
     "created_by_account": "Người thực hiện",
     "updated_time": "Thời gian cập nhật",
-    "total_bet": "Tổng số tiền đặt cược"
+    "total_bet": "Tổng số tiền đặt cược",
+    "risk_control_reason": "Lý do kiểm soát rủi ro"
   },
   "message": {
     "success": "Thành công",
@@ -1324,7 +1327,8 @@ export default {
     "cancellation_failed": "Hủy thất bại",
     "published_successfully": "Đăng thành công",
     "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch.",
-    "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng."
+    "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng.",
+    "order_locked_successfully": "Đã khóa đơn hàng thành công"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1383,6 +1387,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Trang trình bày một cột",
+    "multiple_rows_scroll": "Kéo cuộn nhiều hàng",
     "multiple_columns": "Nhiều cột",
     "custom_sorting": "Sắp xếp tùy chỉnh",
     "random_sorting": "Sắp xếp ngẫu nhiên",
@@ -1406,6 +1411,7 @@ export default {
     "supplier_sorting": "Sắp xếp nhà cung cấp",
     "click_add_entrance": "Bấm để thêm lối vào",
     "display_quantity_per_colum": "Hiển thị số lượng trên mỗi cột",
+    "how_many_rows": "Hiển thị bao nhiêu hàng",
     "page_address": "Địa chỉ trang",
     "page_url": "URL trang",
     "about_us": "Về chúng tôi",
@@ -1420,7 +1426,8 @@ export default {
     "playerRejectButton": "Nội dung nút từ chối người chơi",
     "popImgUpload": "Tải lên hình ảnh bật lên",
     "popWindowTitle": "Tiêu đề cửa sổ bật lên",
-    "view_all": "hiển thị xem tất cả"
+    "view_all": "hiển thị xem tất cả",
+    "column_3": "Cuộn 3 cột"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1939,7 +1946,10 @@ export default {
     "fail": "Thất bại",
     "failed_tag_blocking": "Chặn thẻ không thành công",
     "order_locked": "Khóa Đơn Hàng",
-    "membership_cancelled": "Hủy Thành Viên"
+    "membership_cancelled": "Hủy Thành Viên",
+    "risk_control_progress": "Đang kiểm soát rủi ro",
+    "risk_control_locked": "Đã khóa do kiểm soát rủi ro",
+    "waiting_for_callback": "Đang chờ phản hồi"
   },
   "first_deposit_type": {
     "yes": "Y",

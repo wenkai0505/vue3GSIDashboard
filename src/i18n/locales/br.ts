@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roleta de convite",
     "agent_quota": "Ajuste de cota de agente",
     "personal_profit_loss": "Lucros e Prejuízos Pessoais",
-    "risk_control_settings": "Configurações de controle de risco"
+    "risk_control_settings": "Configurações de controle de risco",
+    "chat_room": "Sala de bate-papo"
   },
   "btn": {
     "query": "parâmetros",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "Enviar pedido",
     "download_images": "Baixar imagens",
     "add_quota": "Adicionar cota",
-    "remove_quota": "Remover cota"
+    "remove_quota": "Remover cota",
+    "risk_control_lock": "Pedido bloqueado por controle de risco"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1303,7 +1305,8 @@ export default {
     "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
     "created_by_account": "Operador",
     "updated_time": "Hora Atualizada",
-    "total_bet": "Total de Apostas"
+    "total_bet": "Total de Apostas",
+    "risk_control_reason": "Motivo do controle de risco"
   },
   "message": {
     "success": "Sucesso",
@@ -1324,7 +1327,8 @@ export default {
     "cancellation_failed": "Falha no cancelamento",
     "published_successfully": "Publicado com sucesso",
     "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
-    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito."
+    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito.",
+    "order_locked_successfully": "Pedido bloqueado com sucesso"
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1383,6 +1387,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slide de Coluna Única",
+    "multiple_rows_scroll": "Rolagem de várias linhas",
     "multiple_columns": "Várias Colunas",
     "custom_sorting": "Classificação personalizada",
     "random_sorting": "Classificação aleatória",
@@ -1406,6 +1411,7 @@ export default {
     "supplier_sorting": "Classificação de Fornecedores",
     "click_add_entrance": "Clique para Adicionar uma Entrada",
     "display_quantity_per_colum": "Exibir Quantidade por Coluna",
+    "how_many_rows": "Quantas linhas exibir",
     "page_address": "Endereço da Página",
     "page_url": "Página URL",
     "about_us": "Sobre Nós",
@@ -1420,7 +1426,8 @@ export default {
     "playerRejectButton": "Conteúdo do Botão de Rejeição do Jogador",
     "popImgUpload": "Upload de Imagem do Pop-up",
     "popWindowTitle": "Título da Janela Pop-up",
-    "view_all": "Mostrar Ver Tudo"
+    "view_all": "Mostrar Ver Tudo",
+    "column_3": "Rolagem de 3 colunas"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1939,7 +1946,10 @@ export default {
     "fail": "Falhou",
     "failed_tag_blocking": "Falha no Bloqueio de Etiquetas",
     "order_locked": "Pedido Bloqueado",
-    "membership_cancelled": "Assinatura Cancelada"
+    "membership_cancelled": "Assinatura Cancelada",
+    "risk_control_progress": "Em controle de risco",
+    "risk_control_locked": "Bloqueado por controle de risco",
+    "waiting_for_callback": "Aguardando retorno"
   },
   "first_deposit_type": {
     "yes": "S",

@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roda Jemputan",
     "agent_quota": "Penyesuaian Kuota Ejen",
     "personal_profit_loss": "Keuntungan dan Kerugian Peribadi",
-    "risk_control_settings": "Tetapan Kawalan Risiko"
+    "risk_control_settings": "Tetapan Kawalan Risiko",
+    "chat_room": "Bilik sembang"
   },
   "btn": {
     "query": "Parameter",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "Hantar pesanan",
     "download_images": "Muat Turun Gambar",
     "add_quota": "Tambah Kuota",
-    "remove_quota": "Buang Kuota"
+    "remove_quota": "Buang Kuota",
+    "risk_control_lock": "Pesanan Dikunci oleh Kawalan Risiko"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1303,7 +1305,8 @@ export default {
     "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
-    "total_bet": "Jumlah Taruhan"
+    "total_bet": "Jumlah Taruhan",
+    "risk_control_reason": "Sebab kawalan risiko"
   },
   "message": {
     "success": "Berjaya",
@@ -1324,7 +1327,8 @@ export default {
     "cancellation_failed": "Pembatalan Gagal",
     "published_successfully": "Berjaya diterbitkan",
     "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota.",
-    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit."
+    "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit.",
+    "order_locked_successfully": "Pesanan berjaya dikunci"
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",
@@ -1383,6 +1387,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slaid Lajur Tunggal",
+    "multiple_rows_scroll": "Skrol berbilang baris",
     "multiple_columns": "Berbilang Lajur",
     "custom_sorting": "Susunan Tersuai",
     "random_sorting": "Susunan Rawak",
@@ -1406,6 +1411,7 @@ export default {
     "supplier_sorting": "Penyusunan Pembekal",
     "click_add_entrance": "Klik untuk Tambah Pintu Masuk",
     "display_quantity_per_colum": "Bilangan Paparan Setiap Lajur",
+    "how_many_rows": "Paparkan berapa baris",
     "page_address": "Alamat Halaman",
     "page_url": "URL Halaman",
     "about_us": "Tentang Kami",
@@ -1420,7 +1426,8 @@ export default {
     "playerRejectButton": "Kandungan Butang Penolakan Pemain",
     "popImgUpload": "Muat Naik Imej Pop-up",
     "popWindowTitle": "Tajuk Tetingkap Pop-up",
-    "view_all": "Tunjuk Lihat Semua"
+    "view_all": "Tunjuk Lihat Semua",
+    "column_3": "Tatal 3 Lajur"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -1939,7 +1946,10 @@ export default {
     "fail": "Gagal",
     "failed_tag_blocking": "Gagal Sekatan Tag",
     "order_locked": "Pesanan Dikunci",
-    "membership_cancelled": "Keahlian Dibatalkan"
+    "membership_cancelled": "Keahlian Dibatalkan",
+    "risk_control_progress": "Dalam Kawalan Risiko",
+    "risk_control_locked": "Terkunci oleh Kawalan Risiko",
+    "waiting_for_callback": "Menunggu Panggilan Balik"
   },
   "first_deposit_type": {
     "yes": "Y",

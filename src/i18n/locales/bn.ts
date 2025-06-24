@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "আমন্ত্রণ রুলেট",
     "agent_quota": "এজেন্ট কোটা সমন্বয়",
     "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি",
-    "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস"
+    "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
+    "chat_room": "চ্যাটরুম"
   },
   "btn": {
     "query": "প্যারাম",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "অর্ডার জমা দিন",
     "download_images": "ছবি ডাউনলোড",
     "add_quota": "কোটা বাড়ান",
-    "remove_quota": "কোটা কমান"
+    "remove_quota": "কোটা কমান",
+    "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1303,7 +1305,8 @@ export default {
     "cumulative_valid_new_members": "বৈধ নতুন সদস্যের মোট সংখ্যা",
     "created_by_account": "অপারেটর",
     "updated_time": "আপডেট সময়",
-    "total_bet": "মোট বাজির পরিমাণ"
+    "total_bet": "মোট বাজির পরিমাণ",
+    "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1324,7 +1327,8 @@ export default {
     "cancellation_failed": "বাতিলকরণ ব্যর্থ হয়েছে",
     "published_successfully": "প্রকাশ সফল হয়েছে",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
-    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে"
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1383,6 +1387,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "একক কলাম স্লাইড",
+    "multiple_rows_scroll": "একাধিক সারি স্ক্রল",
     "multiple_columns": "একাধিক কলাম",
     "custom_sorting": "কাস্টম সাজানো",
     "random_sorting": "র্যান্ডম সাজানো",
@@ -1406,6 +1411,7 @@ export default {
     "supplier_sorting": "সরবরাহকারীর সাজানো",
     "click_add_entrance": "প্রবেশ যোগ করতে ক্লিক করুন",
     "display_quantity_per_colum": "প্রতি কলামে প্রদর্শনের সংখ্যা",
+    "how_many_rows": "কতটি সারি দেখাতে হবে",
     "page_address": "পৃষ্ঠার ঠিকানা",
     "page_url": "পৃষ্ঠার URL",
     "about_us": "আমাদের সম্পর্কে",
@@ -1420,7 +1426,8 @@ export default {
     "playerRejectButton": "খেলোয়াড় প্রত্যাখ্যান বোতামের বিষয়বস্তু",
     "popImgUpload": "পপ-আপ চিত্র আপলোড",
     "popWindowTitle": "পপ-আপ উইন্ডোর শিরোনাম",
-    "view_all": "সব দেখুন বোতাম দেখান"
+    "view_all": "সব দেখুন বোতাম দেখান",
+    "column_3": "৩-কলাম স্ক্রোল"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1939,7 +1946,10 @@ export default {
     "fail": "ব্যর্থ হয়েছে",
     "failed_tag_blocking": "ব্যর্থ – ট্যাগ ব্লকিং",
     "order_locked": "অর্ডার লক করা হয়েছে",
-    "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে"
+    "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে",
+    "risk_control_progress": "ঝুঁকি নিয়ন্ত্রণে",
+    "risk_control_locked": "ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে",
+    "waiting_for_callback": "কলব্যাকের জন্য অপেক্ষা করছি"
   },
   "first_deposit_type": {
     "yes": "হ্যাঁ",

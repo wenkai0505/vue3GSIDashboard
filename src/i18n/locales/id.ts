@@ -577,7 +577,8 @@ export default {
     "invitation_roulette": "Roda Undangan",
     "agent_quota": "Penyesuaian Kuota Agen",
     "personal_profit_loss": "Laba dan Rugi Pribadi",
-    "risk_control_settings": "Pengaturan Kontrol Risiko"
+    "risk_control_settings": "Pengaturan Kontrol Risiko",
+    "chat_room": "Ruang obrolan"
   },
   "btn": {
     "query": "parameter",
@@ -669,7 +670,8 @@ export default {
     "submit_order": "Kirim pesanan",
     "download_images": "Unduh Gambar",
     "add_quota": "Tambah Kuota",
-    "remove_quota": "Hapus Kuota"
+    "remove_quota": "Hapus Kuota",
+    "risk_control_lock": "Pesanan Dikunci oleh Pengawasan Risiko"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1303,7 +1305,8 @@ export default {
     "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
-    "total_bet": "Jumlah Taruhan"
+    "total_bet": "Jumlah Taruhan",
+    "risk_control_reason": "Alasan kontrol risiko"
   },
   "message": {
     "success": "Sukses",
@@ -1324,7 +1327,8 @@ export default {
     "cancellation_failed": "Pembatalan gagal",
     "published_successfully": "Berhasil dipublikasikan",
     "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
-    "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit."
+    "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
+    "order_locked_successfully": "Pesanan berhasil dikunci"
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1383,6 +1387,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slide Kolom Tunggal",
+    "multiple_rows_scroll": "Gulir beberapa baris",
     "multiple_columns": "Kolom Berganda",
     "custom_sorting": "Penyortiran Kustom",
     "random_sorting": "Penyortiran Acak",
@@ -1406,6 +1411,7 @@ export default {
     "supplier_sorting": "Penyortiran Pemasok",
     "click_add_entrance": "Klik untuk Menambah Masuk",
     "display_quantity_per_colum": "Tampilkan Jumlah per Kolom",
+    "how_many_rows": "Tampilkan berapa baris",
     "page_address": "Alamat Halaman",
     "page_url": "URL Halaman",
     "about_us": "Tentang Kami",
@@ -1420,7 +1426,8 @@ export default {
     "playerRejectButton": "Konten tombol tolak pemain",
     "popImgUpload": "Unggah gambar pop-up",
     "popWindowTitle": "Judul jendela pop-up",
-    "view_all": "Tampilkan Lihat Semua"
+    "view_all": "Tampilkan Lihat Semua",
+    "column_3": "Gulir 3 Kolom"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1939,7 +1946,10 @@ export default {
     "fail": "Gagal",
     "failed_tag_blocking": "Gagal Pemblokiran Tag",
     "order_locked": "Pesanan Terkunci",
-    "membership_cancelled": "Keanggotaan Dibatalkan"
+    "membership_cancelled": "Keanggotaan Dibatalkan",
+    "risk_control_progress": "Dalam Pengawasan Risiko",
+    "risk_control_locked": "Terkunci karena Pengawasan Risiko",
+    "waiting_for_callback": "Sedang menunggu panggilan balik"
   },
   "first_deposit_type": {
     "yes": "Ya",

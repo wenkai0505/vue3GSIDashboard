@@ -656,7 +656,8 @@ export default {
     "add_schedule": "إضافة جدول",
     "purchase_point_credits": "شراء نقاط AI",
     "submit_order": "إرسال الطلب",
-    "download_images": "تحميل الصور"
+    "download_images": "تحميل الصور",
+    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر"
   },
   "game": {
     "bingoKitty": "كيتي بينغو",
@@ -1279,7 +1280,8 @@ export default {
     "repeat_schedule": "جدول التكرار",
     "publish_date": "تاريخ ووقت النشر",
     "created_by": "تم الإنشاء بواسطة",
-    "language": "اللغة"
+    "language": "اللغة",
+    "risk_control_reason": "سبب الرقابة على المخاطر"
   },
   "message": {
     "success": "تمت العملية بنجاح",
@@ -1298,7 +1300,8 @@ export default {
     "level_id_cannot_be_empty": "معرف المستوى لا يمكن أن يكون فارغًا",
     "cancellation_successful": "تم الإلغاء بنجاح",
     "cancellation_failed": "فشل الإلغاء",
-    "published_successfully": "تم النشر بنجاح"
+    "published_successfully": "تم النشر بنجاح",
+    "order_locked_successfully": "تم قفل الطلب بنجاح"
   },
   "member_level": {
     "modify_by_single": "تغيير فردي",
@@ -1357,6 +1360,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "شريحة عمود واحد",
+    "multiple_rows_scroll": "تمرير صفوف متعددة",
     "multiple_columns": "أعمدة متعددة",
     "custom_sorting": "ترتيب مخصص",
     "random_sorting": "ترتيب عشوائي",
@@ -1380,6 +1384,7 @@ export default {
     "supplier_sorting": "ترتيب المزود",
     "click_add_entrance": "اضغط لإضافة مدخل",
     "display_quantity_per_colum": "عدد العناصر في كل عمود",
+    "how_many_rows": "كم عدد الصفوف التي سيتم عرضها",
     "page_address": "عنوان الصفحة",
     "page_url": "رابط الصفحة",
     "about_us": "من نحن",
@@ -1394,7 +1399,8 @@ export default {
     "playerRejectButton": "زر الرفض من اللاعب",
     "popImgUpload": "تحميل صورة النافذة المنبثقة",
     "popWindowTitle": "عنوان النافذة المنبثقة",
-    "view_all": "عرض زر \"عرض الكل\""
+    "view_all": "عرض زر \"عرض الكل\"",
+    "column_3": "تمرير 3 أعمدة"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1908,7 +1914,10 @@ export default {
     "fail": "فشل",
     "failed_tag_blocking": "فشل - تم الحظر بواسطة الوسم",
     "order_locked": "تم قفل الطلب",
-    "membership_cancelled": "تم إلغاء العضوية"
+    "membership_cancelled": "تم إلغاء العضوية",
+    "risk_control_progress": "قيد التحكم بالمخاطر",
+    "risk_control_locked": "تم القفل بسبب التحكم بالمخاطر",
+    "waiting_for_callback": "في انتظار رد الاتصال"
   },
   "first_deposit_type": {
     "yes": "نعم",

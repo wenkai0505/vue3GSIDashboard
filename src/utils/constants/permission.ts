@@ -280,6 +280,11 @@ export const enum Enums {
   A_A_CASH_FLOW_VIEW = 3080101,
   A_A_CASH_FLOW_EDIT = 3080102,
 
+  /** 會員出款風控 */
+  A_F_WITHDRAWAL_RISK = 3110300,
+  A_A_WITHDRAWAL_RISK_VIEW = 3110301,
+  A_A_WITHDRAWAL_RISK_EDIT = 3110302,
+
   /** 公告管理 */
   S_M_ANNOUCEMENT_MANAGEMENT = 1030000,
   M_M_ANNOUCEMENT_MANAGEMENT = 2030000,
@@ -534,6 +539,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.S_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.M_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.A_F_CASH_FLOW]: "menu.cash_flow",
+  [Enums.A_F_WITHDRAWAL_RISK]: "menu.risk_control_settings",
 
   [Enums.S_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
   [Enums.M_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
