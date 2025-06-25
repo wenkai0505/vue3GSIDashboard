@@ -26,7 +26,7 @@
                 {{ moneyFormat(props.row.total_withdraw) }}
               </q-td>
               <q-td key="total_bet" :props="props">
-                {{ props.row.total_bet }}
+                {{ moneyFormat(props.row.total_bet) }}
               </q-td>
 
               <q-td key="total_profit" :props="props">
