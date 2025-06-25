@@ -41,7 +41,7 @@ export const dialOut = async (params: Request.DialOut) => {
     to_number: params.to_number
   }
 
-  return await post<{ status: boolean }>(`/ai_voice_bot/dial_out`, payload, {
+  return await post(`/ai_voice_bot/dial_out`, payload, {
     name: "dialOut",
     usePlatform: true
   })

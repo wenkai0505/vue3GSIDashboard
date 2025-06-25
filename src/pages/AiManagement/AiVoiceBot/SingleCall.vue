@@ -432,7 +432,9 @@
   }
 
   const downloadText = async () => {
-    const textUrl = transLangCode.value ? voiceBotInfo.value.text_url[transLangCode.value] : voiceBotInfo.value.text_url[voiceBotInfo.value.language]
+    const textUrl = transLangCode.value
+      ? voiceBotInfo.value.text_url[transLangCode.value]
+      : voiceBotInfo.value.text_url[voiceBotInfo.value.language]
     if (textUrl) {
       window.open(textUrl, "_blank")
     }
@@ -461,12 +463,12 @@
         position: "top"
       })
     }
-    const { data } = await dialOut({
+    const response = await dialOut({
       voice_type: voice_bot?.value?.voice_type || "",
       to_number: countryCode.value + phone_number.value
     })
-    console.log(data)
-    if (data?.status) {
+    console.log(response)
+    if (response?.code === 0) {
       $q.notify({
         color: "green-5",
         textColor: "white",
@@ -488,7 +490,6 @@
       })
     }
   }
-
 
   const changeLanguage = async (langCode: string) => {
     transLangCode.value = transLangCode.value !== langCode ? langCode : ""
