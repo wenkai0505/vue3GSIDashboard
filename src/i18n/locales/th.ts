@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "เพิ่ม/แก้ไขการแจ้งเตือนการตรวจสอบ",
     "warning_amount": "จำนวนคำเตือน",
     "game_list": "รายการเกม",
+    "single_entry": "ทางเข้าเดียว",
     "please_enter_title": "กรุณากรอกชื่อเรื่อง",
     "export": "ส่งออก",
     "virtualSport": "กีฬาเสมือนจริง",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "ระบบยังไม่ได้รับการตอบกลับ หลังจากยืนยันแล้วจะถือว่าการชำระเงินสำเร็จและไม่สามารถยกเลิกได้ โปรดตรวจสอบให้แน่ใจว่าคุณได้ชำระเงินแล้ว",
     "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
     "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
+    "opening_method": "การตั้งค่าวิธีการเปิด",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -836,7 +838,11 @@ export default {
     "no_reload": "ไม่รีโหลด",
     "is_betting": "สามารถเดิมพันได้หรือไม่",
     "aurora_admin_agent_account": "รหัสตัวแทน",
-    "code": "รหัส"
+    "code": "รหัส",
+    "gsc_name": "ชื่อการรวม",
+    "gsc_switch_status": "สถานะสวิตช์การรวม",
+    "product_status": "สถานะสวิตช์ผลิตภัณฑ์",
+    "product_code": "รหัสสินค้า"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -2351,6 +2357,7 @@ export default {
     "first_withdrawal": "การถอนเงินครั้งแรก",
     "bonus_claimed": "รับโบนัสก่อนถอนเงิน",
     "total_withdrawal": "ยอดถอนทั้งหมด > ยอดฝากทั้งหมด",
-    "withdrawal_amount_than": "ยอดถอนเงินมากกว่า"
+    "withdrawal_amount_than": "ยอดถอนเงินมากกว่า",
+    "withdrawal_amount_than_set": "จำนวนเงินที่ถอนเกินจำนวนที่กำหนด"
   }
 };

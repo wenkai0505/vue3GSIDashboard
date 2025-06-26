@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "إضافة / تعديل تنبيهات المراقبة",
     "warning_amount": "قيمة التحذير",
     "game_list": "قائمة الألعاب",
+    "single_entry": "مدخل واحد",
     "please_enter_title": "يرجى إدخال العنوان",
     "export": "تصدير",
     "virtualSport": "رياضات افتراضية",
@@ -408,6 +409,7 @@ export default {
     "username": "اسم المستخدم",
     "remark": "ملاحظة",
     "file_download": "تحميل الملف",
+    "opening_method": "إعداد طريقة الفتح",
     "changePassword": {
       "original_password": "كلمة المرور الأصلية",
       "new_password": "كلمة المرور الجديدة",
@@ -821,7 +823,11 @@ export default {
     "x_second": "{num} ثانية",
     "no_reload": "عدم التحديث",
     "is_betting": "المراهنة",
-    "aurora_admin_agent_account": "معرف الوكيل"
+    "aurora_admin_agent_account": "معرف الوكيل",
+    "gsc_name": "اسم التكامل",
+    "gsc_switch_status": "حالة زر التبديل للتكامل",
+    "product_status": "حالة زر التبديل للمنتج",
+    "product_code": "رمز المنتج"
   },
   "table_header": {
     "payment_gateway": "بوابة الدفع",
@@ -2315,6 +2321,7 @@ export default {
     "first_withdrawal": "السحب الأول",
     "bonus_claimed": "المطالبة بالمكافأة قبل السحب",
     "total_withdrawal": "إجمالي السحب أكبر من إجمالي الإيداع",
-    "withdrawal_amount_than": "مبلغ السحب أكبر من"
+    "withdrawal_amount_than": "مبلغ السحب أكبر من",
+    "withdrawal_amount_than_set": "مبلغ السحب يتجاوز الحد المحدد"
   }
 };

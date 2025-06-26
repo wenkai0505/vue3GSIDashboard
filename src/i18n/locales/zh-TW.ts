@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "新增/編輯監控警示",
     "warning_amount": "警示額度",
     "game_list": "遊戲清單",
+    "single_entry": "單一入口",
     "please_enter_title": "請輸入標題",
     "export": "匯出",
     "virtualSport": "虛擬體育",
@@ -412,10 +413,11 @@ export default {
     "username": "名稱",
     "remark": "備註",
     "file_download": "檔案下載",
-    "confirm_proceed_payment": "确定同意付款？",
-    "no_response_paid": "系统尚未收到回应，确认后将视为付款成功，无法取消。请确保已付款。",
-    "confirm_reject_payment": "确定拒绝付款？",
-    "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
+    "confirm_proceed_payment": "確定同意付款？",
+    "no_response_paid": "系統尚未收到回應，確認後將視為付款成功，無法取消。請確保已付款。",
+    "confirm_reject_payment": "確定拒絕付款？",
+    "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
+    "opening_method": "開啟方式設定",
     "changePassword": {
       "original_password": "原始密碼",
       "new_password": "新密碼",
@@ -836,7 +838,11 @@ export default {
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
     "aurora_admin_agent_account": "代理ID",
-    "code": "單號"
+    "code": "單號",
+    "gsc_name": "集成名稱",
+    "gsc_switch_status": "集成開關狀態",
+    "product_status": "產品開關狀態",
+    "product_code": "產品代碼"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -2351,6 +2357,7 @@ export default {
     "first_withdrawal": "首次提現",
     "bonus_claimed": "提現前領取彩金",
     "total_withdrawal": "總提現大於總充值",
-    "withdrawal_amount_than": "提現金額大於"
+    "withdrawal_amount_than": "提現金額大於",
+    "withdrawal_amount_than_set": "提現金額大於設定金額"
   }
 };

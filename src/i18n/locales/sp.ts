@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Añadir/editar alertas de supervisión",
     "warning_amount": "Cantidad de avisos",
     "game_list": "Lista de juegos",
+    "single_entry": "Entrada única",
     "please_enter_title": "Introducir título",
     "export": "Exportar",
     "virtualSport": "Deporte virtual",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "El sistema aún no ha recibido respuesta. Una vez confirmado, se considerará como pago exitoso y no se podrá cancelar. Asegúrese de haber realizado el pago.",
     "confirm_reject_payment": "¿Confirmar el rechazo del pago?",
     "once_confirmed_not": "Una vez confirmado, la transacción se considerará fallida y no podrá recuperarse. Asegúrese de no haber realizado el pago.",
+    "opening_method": "Configurar método de apertura",
     "changePassword": {
       "original_password": "contraseña original",
       "new_password": "Nueva contraseña",
@@ -836,7 +838,11 @@ export default {
     "no_reload": "Sin Recarga",
     "is_betting": "¿Se permite apostar",
     "aurora_admin_agent_account": "ID del agente",
-    "code": "Código"
+    "code": "Código",
+    "gsc_name": "Nombre de integración",
+    "gsc_switch_status": "Estado del interruptor de integración",
+    "product_status": "Estado del interruptor del producto",
+    "product_code": "Código de producto"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -2351,6 +2357,7 @@ export default {
     "first_withdrawal": "Retiros iniciales",
     "bonus_claimed": "Bonificación reclamada antes del retiro",
     "total_withdrawal": "El retiro total > El depósito total",
-    "withdrawal_amount_than": "El retiro es mayor que"
+    "withdrawal_amount_than": "El retiro es mayor que",
+    "withdrawal_amount_than_set": "El monto del retiro excede el límite establecido"
   }
 };
