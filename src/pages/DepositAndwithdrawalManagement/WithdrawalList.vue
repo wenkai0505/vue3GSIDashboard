@@ -595,7 +595,7 @@
                   <q-btn color="red" @click="riskDisagree(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
                 </template>
                 <template v-else-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK">
-                  <q-btn color="green" class="q-mr-xs" @click="onConfirm(dialogData.detail.id)">{{
+                  <q-btn color="green" class="q-mr-xs q-ml-xs" @click="onConfirm(dialogData.detail.id)">{{
                     $t("btn.pass")
                   }}</q-btn>
                   <q-btn color="red" @click="onReject(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
@@ -1408,11 +1408,11 @@
   }
 
   //風控
-  const riskReasonMap = {
-    1: "risk_control_settings.first_withdrawal", // 首次提現
-    2: "risk_control_settings.total_withdrawal", // 金額閾值
-    3: "risk_control_settings.bonus_claimed", // 彩金檢查
-    4: "risk_control_settings.withdrawal_amount_than_set" // 提現金額大於充值
+  const riskReasonMap: Record<number, string> = {
+    1: "risk_control_settings.first_withdrawal",
+    2: "risk_control_settings.total_withdrawal",
+    3: "risk_control_settings.bonus_claimed",
+    4: "risk_control_settings.withdrawal_amount_than_set"
   }
   const {
     dialog: riskAgreeDialog,
@@ -1468,6 +1468,7 @@
       })
     }
     closeRiskAgreeDialog()
+    closeRiskAgreeLoading()
     closeDetailDialog()
   }
 
@@ -1531,6 +1532,7 @@
       })
     }
     closeDisagreeDialog()
+    closeDisagreeLoading()
     closeDetailDialog()
   }
   //風控鎖單
