@@ -1441,8 +1441,8 @@
   //風控
   const riskReasonMap = {
     1: "risk_control_settings.first_withdrawal", // 首次提現
-    2: "risk_control_settings.bonus_claimed", // 金額閾值
-    3: "risk_control_settings.total_withdrawal", // 彩金檢查
+    2: "risk_control_settings.total_withdrawal", // 金額閾值
+    3: "risk_control_settings.bonus_claimed", // 彩金檢查
     4: "risk_control_settings.withdrawal_amount_than_set" // 提現金額大於充值
   }
   const {
