@@ -182,10 +182,13 @@
                     }}</q-btn>
                   </template>
                   <template v-else-if="props.row.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED">
-                    <q-btn color="green" class="q-mr-xs" @click="openRiskAgree(props.row.id)">{{
-                      $t("btn.pass")
-                    }}</q-btn>
-                    <q-btn color="red" @click="openRiskDisagree(props.row.id)">{{ $t("btn.reject") }}</q-btn>
+                    <q-btn color="green" class="q-mr-xs" @click="riskAgree(props.row.id)">{{ $t("btn.pass") }}</q-btn>
+                    <q-btn color="red" @click="riskDisagree(props.row.id)">{{ $t("btn.reject") }}</q-btn>
+                  </template>
+
+                  <template v-else-if="props.row.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK">
+                    <q-btn color="green" class="q-mr-xs" @click="onConfirm(props.row.id)">{{ $t("btn.pass") }}</q-btn>
+                    <q-btn color="red" @click="onReject(props.row.id)">{{ $t("btn.reject") }}</q-btn>
                   </template>
                 </template>
                 <template v-else>
@@ -586,10 +589,16 @@
                   }}</q-btn>
                 </template>
                 <template v-else-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED">
-                  <q-btn color="green" class="q-mr-xs q-ml-xs" @click="openRiskAgree(dialogData.detail.id)">{{
+                  <q-btn color="green" class="q-mr-xs q-ml-xs" @click="riskAgree(dialogData.detail.id)">{{
                     $t("btn.pass")
                   }}</q-btn>
-                  <q-btn color="red" @click="openRiskDisagree(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
+                  <q-btn color="red" @click="riskDisagree(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
+                </template>
+                <template v-else-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK">
+                  <q-btn color="green" class="q-mr-xs" @click="onConfirm(dialogData.detail.id)">{{
+                    $t("btn.pass")
+                  }}</q-btn>
+                  <q-btn color="red" @click="onReject(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
                 </template>
               </template>
               <template v-else>
@@ -1016,8 +1025,8 @@
     detail: {} as DepositAndWithdrawalItem,
     edit: {},
     locked: {},
-    riskAgree: { id: 0 },
-    riskDisagree: { id: 0 }
+    riskAgree: { id: 0, content: "" } as { id: number; content: string | number },
+    riskDisagree: { id: 0, content: "" } as { id: number; content: string | number }
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -1292,60 +1301,20 @@
     tagLabel = value
   }
   const onConfirm = async (id: number, content: string | number = "") => {
+    dialogData.riskAgree.id = id
+    dialogData.riskAgree.content = content
+    openRiskAgreeDialog()
     //取得該會員的標籤
     /*await getMemberInfo(row.member_id)
         //核對是否有彈窗設定的標籤 有的話要跳出警告
         const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
         if (memberTags.length > 0) {
         }*/
-    let sendData = {
-      id: id,
-      remark: content
-    }
-
-    const res = await withdrawConfirm(sendData)
-    if (res.code === 0) {
-      $q.notify({
-        type: "positive",
-        message: t("message.success"),
-        position: "top",
-        timeout: 300
-      })
-      onSubmit(catchQueryForm)
-      closeDetailDialog()
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
-    }
   }
   const onReject = async (id: number, content: string | number = "") => {
-    let sendData = {
-      id: id,
-      remark: content
-    }
-
-    const res = await withdrawReject(sendData)
-    if (res.code === 0) {
-      $q.notify({
-        type: "positive",
-        message: t("message.success"),
-        position: "top",
-        timeout: 300
-      })
-      onSubmit(catchQueryForm)
-      closeDetailDialog()
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
-    }
+    dialogData.riskDisagree.id = id
+    dialogData.riskDisagree.content = content
+    openRiskDisagreeDialog()
   }
 
   const onExport = async () => {
@@ -1454,14 +1423,8 @@
     closeDialog: closeRiskAgreeDialog
   } = useDialog()
 
-  function openRiskAgree(id: number) {
-    dialogData.riskAgree.id = id
-    openRiskAgreeDialog()
-  }
-
-  async function handleRiskAgree() {
-    openRiskAgreeLoading()
-    const res = await riskConfirm(dialogData.riskAgree.id)
+  async function riskAgree(id: number) {
+    const res = await riskConfirm(id)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -1478,10 +1441,36 @@
         timeout: 300
       })
     }
+  }
 
+  async function handleRiskAgree() {
+    openRiskAgreeLoading()
+    let sendData = {
+      id: dialogData.riskAgree.id,
+      remark: dialogData.riskAgree.content
+    }
+    const res = await withdrawConfirm(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeDetailDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
     closeRiskAgreeDialog()
     closeDetailDialog()
   }
+
   const {
     dialog: riskDisagreeDialog,
     openDialog: openRiskDisagreeDialog,
@@ -1491,14 +1480,9 @@
     closeDialog: closeDisagreeDialog
   } = useDialog()
 
-  function openRiskDisagree(id: number) {
-    dialogData.riskDisagree.id = id
-    openRiskDisagreeDialog()
-  }
-  async function handleRiskDisagree() {
-    openDisagreeLoading()
+  async function riskDisagree(id: number) {
     let sendData = {
-      id: dialogData.riskDisagree.id,
+      id: id,
       remark: ""
     }
     const res = await withdrawReject(sendData)
@@ -1519,11 +1503,37 @@
         timeout: 300
       })
     }
+  }
 
+  async function handleRiskDisagree() {
+    openDisagreeLoading()
+    let sendData = {
+      id: dialogData.riskDisagree.id,
+      remark: dialogData.riskDisagree.content
+    }
+
+    const res = await withdrawReject(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeDetailDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
     closeDisagreeDialog()
     closeDetailDialog()
   }
-
+  //風控鎖單
   async function riskLock(id: number) {
     const res = await riskLocked(id)
     if (res.code === 0) {
