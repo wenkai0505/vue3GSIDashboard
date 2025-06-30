@@ -363,6 +363,18 @@ export default {
     "published": "Publicado",
     "current_version": "Versão atual",
     "calculating": "Calculando",
+<<<<<<< HEAD
+=======
+    "scheduling": "Agendando",
+    "bm": "Malay",
+    "numbers_only": "Apenas números são permitidos",
+    "choose_publish_platform": "Escolher plataforma de publicação",
+    "agent_quota_adjustment": "Ajuste de cota de agente",
+    "agent_quota": "Quota de agente",
+    "agent_adjustment": "Ajuste de agente",
+    "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para distribuição. Deseja continuar?",
+    "summary_tip": "Fornece um resumo de todos os dados acumulados para o membro desde a data de registro.",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -403,6 +415,10 @@ export default {
     "username": "Nome de usuário",
     "remark": "Observação",
     "file_download": "Baixar um arquivo",
+    "confirm_proceed_payment": "Confirmar o pagamento?",
+    "no_response_paid": "O sistema ainda não recebeu uma resposta. Após a confirmação, o pagamento será considerado bem-sucedido e não poderá ser cancelado. Certifique-se de que o pagamento foi feito.",
+    "confirm_reject_payment": "Confirmar rejeição do pagamento?",
+    "once_confirmed_not": "Após a confirmação, a transação será considerada como falha e não poderá ser revertida. Certifique-se de que o pagamento ainda não foi feito.",
     "changePassword": {
       "original_password": "senha original",
       "new_password": "Nova Senha",
@@ -557,7 +573,19 @@ export default {
     "ai_settings": "Configurações de IA",
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
+<<<<<<< HEAD
     "sales_assistant": "Assistente de vendas"
+=======
+    "sales_assistant": "Assistente de vendas",
+    "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
+    "invitation_bonus": "Bônus de convite",
+    "invitation_bonus_settings": "Configuração do bônus de convite",
+    "invitation_roulette": "Roleta de convite",
+    "agent_quota": "Ajuste de cota de agente",
+    "personal_profit_loss": "Lucros e Prejuízos Pessoais",
+    "risk_control_settings": "Configurações de controle de risco",
+    "chat_room": "Sala de bate-papo"
+>>>>>>> main
   },
   "btn": {
     "query": "parâmetros",
@@ -643,7 +671,18 @@ export default {
     "check_the_details": "Ver detalhes",
     "add_call_tasks": "Adicionar tarefas de chamada",
     "translate": "Botão de Tradução",
+<<<<<<< HEAD
     "recalculate": "Recalcular"
+=======
+    "recalculate": "Recalcular",
+    "add_schedule": "Adicionar agendamento",
+    "purchase_point_credits": "Comprar créditos AI Point",
+    "submit_order": "Enviar pedido",
+    "download_images": "Baixar imagens",
+    "add_quota": "Adicionar cota",
+    "remove_quota": "Remover cota",
+    "risk_control_lock": "Pedido bloqueado por controle de risco"
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -806,7 +845,9 @@ export default {
     "shareholder_account": "Conta do Acionista",
     "x_second": "{num} segundos",
     "no_reload": "Sem Recarregar",
-    "is_betting": "É permitido apostar"
+    "is_betting": "É permitido apostar",
+    "aurora_admin_agent_account": "ID do Agente",
+    "code": "Código"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1066,6 +1107,7 @@ export default {
     "deposit_and_withdrawal_number": "ID do Depósito/da Retirada",
     "motion": "Ação",
     "total_deposit": "Total de depósitos",
+    "total_withdraw": "Total de Retiradas",
     "auditors": "Fiscalizadores",
     "agent_ID": "ID do Agente",
     "site_operation": "Site Operação",
@@ -1082,6 +1124,7 @@ export default {
     "member_details": "Informações do Membro",
     "cash_flow_details": "Detalhes do Fluxo de Caixa",
     "withdrawal_details": "Detalhes da Retirada",
+    "withdrawal_info": "Informações de retirada",
     "deposit_details": "Detalhes do Depósito",
     "private_remark": "Observações internas",
     "cash_flow_project": "Projeto de Fluxo de Caixa",
@@ -1113,6 +1156,7 @@ export default {
     "total_bet_amount": "Valor Total de Apostas",
     "total_effective_bet_amount": "Valor Total de Apostas Efetivas",
     "total_profit_and_loss_amount": "Valor Total de Lucro/Perda",
+    "total_profit": "Total de Lucros e Prejuízos",
     "total_activity_amount": "Valor Total de Atividades",
     "no_distribute_reason": "Razão por não ser distribuido",
     "bank_card_name": "Nome do cartão bancário",
@@ -1163,7 +1207,7 @@ export default {
     "failure_message": "Mensaje de Error",
     "new_users": "Nuevos Usuarios",
     "first_depositors_count": "Cantidad de Primeros Depositantes",
-    "first_deposit_amount": "Monto del Primer Depósito",
+    "first_deposit_amount": "Valor do primeiro depósito",
     "avg_first_deposit_amount": "Promedio del Primer Depósito por Jugador",
     "retained_deposit_users": "Usuarios Retenidos con Depósito",
     "depositors_count": "Cantidad de Depositantes",
@@ -1258,7 +1302,25 @@ export default {
     "task_name": "Chamar Nome da Tarefa",
     "import_number": "Número de Importação Bem-Sucedida",
     "answer_number": "Número de Respostas",
+<<<<<<< HEAD
     "other_fees": "Outras taxas"
+=======
+    "other_fees": "Outras taxas",
+    "post_type": "Tipo de postagem",
+    "post_schedule": "Agendamento de postagem",
+    "platform_selection": "Seleção de plataforma",
+    "repeat_schedule": "Agendamento repetido",
+    "publish_date": "Data e hora de publicação",
+    "created_by": "Criado por",
+    "language": "Idioma",
+    "issue_no": "Número da edição",
+    "last_updated": "Atualizado por",
+    "first_deposit_at": "Hora de primeiro depósito",
+    "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
+    "created_by_account": "Operador",
+    "updated_time": "Hora Atualizada",
+    "total_bet": "Total de Apostas"
+>>>>>>> main
   },
   "message": {
     "success": "Sucesso",
@@ -1277,7 +1339,14 @@ export default {
     "level_id_cannot_be_empty": "O ID de nível não pode estar vazio",
     "cancellation_successful": "Cancelamento realizado com sucesso",
     "cancellation_failed": "Falha no cancelamento",
+<<<<<<< HEAD
     "published_successfully": "Publicado com sucesso"
+=======
+    "published_successfully": "Publicado com sucesso",
+    "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
+    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito.",
+    "order_locked_successfully": "Pedido bloqueado com sucesso"
+>>>>>>> main
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1336,6 +1405,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slide de Coluna Única",
+    "multiple_rows_scroll": "Rolagem de várias linhas",
     "multiple_columns": "Várias Colunas",
     "custom_sorting": "Classificação personalizada",
     "random_sorting": "Classificação aleatória",
@@ -1359,6 +1429,7 @@ export default {
     "supplier_sorting": "Classificação de Fornecedores",
     "click_add_entrance": "Clique para Adicionar uma Entrada",
     "display_quantity_per_colum": "Exibir Quantidade por Coluna",
+    "how_many_rows": "Quantas linhas exibir",
     "page_address": "Endereço da Página",
     "page_url": "Página URL",
     "about_us": "Sobre Nós",
@@ -1373,7 +1444,8 @@ export default {
     "playerRejectButton": "Conteúdo do Botão de Rejeição do Jogador",
     "popImgUpload": "Upload de Imagem do Pop-up",
     "popWindowTitle": "Título da Janela Pop-up",
-    "view_all": "Mostrar Ver Tudo"
+    "view_all": "Mostrar Ver Tudo",
+    "column_3": "Rolagem de 3 colunas"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1516,6 +1588,7 @@ export default {
     "please_enter_domain_name": "Por favor, insira o nome do domínio",
     "please_enter_domain": "Por favor, insira o domínio",
     "cannot_less_than": "Não pode ser menor que",
+    "cannot_less_than_equa": "Não pode ser menor ou igual a",
     "cannot_be_approved": "Este pedido foi cancelado pelo jogador e não pode ser aprovado.",
     "cannot_be_rejected": "Este pedido foi cancelado pelo jogador e não pode ser rejeitado.",
     "date_range_limit": "O intervalo de datas não pode exceder {dateRangeLimit} dias",
@@ -1530,7 +1603,16 @@ export default {
     "the_audit_greater_than_0": "O múltiplo de auditoria deve ser maior que 0.",
     "member_marked_tag": "Este membro está atualmente marcado para bloquear etiquetas de distribuição",
     "please_generate_image": "Por favor, gere a imagem e o conteúdo primeiro",
+<<<<<<< HEAD
     "please_select_KOL_account": "Por favor, selecione uma conta KOL"
+=======
+    "please_select_KOL_account": "Por favor, selecione uma conta KOL",
+    "download_failed": "Falha ao baixar",
+    "please_select_preview_copy": "Por favor selecione o texto de visualização",
+    "the_number_active_members_cannot_less": "O número de membros ativos não pode ser menor ou igual a",
+    "active_member_cannot_empty": "O número de membros ativos não pode estar vazio",
+    "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente"
+>>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1732,7 +1814,26 @@ export default {
     "preview_copy": "Visualizar Texto",
     "generate_copy": "Gerar Texto",
     "please_provide_copywriting_keywords": "Forneça palavras-chave do texto",
+<<<<<<< HEAD
     "preview_image": "Visualizar imagem"
+=======
+    "preview_image": "Visualizar imagem",
+    "agent_identity": "Identidade de agente",
+    "generate_image_text": "Gerar imagem e texto",
+    "regenerate_image": "Regenerar imagem",
+    "settlement_toggle": "Alternar estatísticas de liquidação",
+    "active_member_completion_method": "Método de conclusão de membro ativo",
+    "single_qualifies": "Cumprir uma única moeda qualifica",
+    "tiered_reward_settings": "Configuração de recompensas em camadas",
+    "member_display_name": "Nome exibido do membro",
+    "member_promotion_display": "Promoção para membros",
+    "add_invitation_bonus": "Adicionar bônus de convite",
+    "edit_invitation_bonus": "Editar bônus de convite",
+    "active_criteria": "Critérios de atividade",
+    "membership_level": "Nível de associação",
+    "please_enter_reward_amount": "Por favor, insira o valor da recompensa",
+    "please_enter_active_members": "Por favor, insira o número de membros ativos"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -1871,7 +1972,10 @@ export default {
     "fail": "Falhou",
     "failed_tag_blocking": "Falha no Bloqueio de Etiquetas",
     "order_locked": "Pedido Bloqueado",
-    "membership_cancelled": "Assinatura Cancelada"
+    "membership_cancelled": "Assinatura Cancelada",
+    "risk_control_progress": "Em controle de risco",
+    "risk_control_locked": "Bloqueado por controle de risco",
+    "waiting_for_callback": "Aguardando retorno"
   },
   "first_deposit_type": {
     "yes": "S",
@@ -2032,7 +2136,8 @@ export default {
     "bonus_wallet_trans": "Transferência de Bônus",
     "affiliate_agent_rebate": "Comissão de Colaboração com Agente",
     "referral_rebate": "Comissão de Indicação",
-    "bouns_gift": "Presente de Bônus"
+    "bouns_gift": "Presente de Bônus",
+    "profit_sharing_commission": "Reembolso de divisão de lucros aos acionistas"
   },
   "kyc_type": {
     "id": "Carteira de identidade",
@@ -2105,7 +2210,8 @@ export default {
     "area": "Área",
     "postal_code": "Código Postal",
     "job_type_details": "Detalhes do Tipo de Trabalho",
-    "income_source_details": "Detalhes da Fonte de Renda"
+    "income_source_details": "Detalhes da Fonte de Renda",
+    "member_as_agents": "Membros são automaticamente registrados como agentes"
   },
   "member_customize_column": {
     "male": "Masculino",
@@ -2240,7 +2346,20 @@ export default {
     "brazil": "Brasil",
     "more_than_items": "mais de {limit} itens",
     "more_than_units": "mais de {limit} unidades",
+<<<<<<< HEAD
     "more_than_100000": "mais de {limit} mil"
+=======
+    "more_than_100000": "mais de {limit} mil",
+    "auto_renewal": "Renovação automática",
+    "select_marketing_budget_plan": "Selecionar plano de marketing",
+    "your_remaining": "Seu saldo restante",
+    "exposure_platform": "Plataforma de exposição",
+    "please_select_platforms": "*Selecione as plataformas de exposição (múltipla escolha permitida) e distribua a quantidade de vídeos por %.",
+    "exposure_time": "Tempo de exposição",
+    "unit": "unidade",
+    "deduct": "Dedução",
+    "convert": "Converter"
+>>>>>>> main
   },
   "process_status": {
     "pendings": "Pendente",
@@ -2250,5 +2369,21 @@ export default {
     "processing": "Processando",
     "success": "Sucesso",
     "failed": "Falha"
+<<<<<<< HEAD
+=======
+  },
+  "progress_status": {
+    "not_started": "Ainda não iniciado",
+    "in_progress": "Em andamento",
+    "ended": "Encerrado"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Interruptor de controle de risco de saque",
+    "withdrawal_risk_control_conditions": "Condições de controle de risco de saque",
+    "first_withdrawal": "Saque inicial",
+    "bonus_claimed": "Bônus recebido antes do saque",
+    "total_withdrawal": "O saque total > O depósito total",
+    "withdrawal_amount_than": "O valor do saque é maior que"
+>>>>>>> main
   }
 };

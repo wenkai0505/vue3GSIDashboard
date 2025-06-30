@@ -540,6 +540,17 @@ export type AddAdminAccount = {
   verify_binding: boolean
   role_id: number
 }
+
+export type AddAuroraAgent = {
+  agent_code: string
+  agent_name: string
+}
+
+export type AddAdminProxy = {
+  agent_code: string
+  name: string
+}
+
 export type GetAdminAccountPermission = {
   name?: string
 }
@@ -1281,6 +1292,10 @@ export type GetAgencyManagementDetail = {
   currency_ids: number[]
 }
 
+export type GetAuroraAgentList = BaseRequest & {
+  auroraAdminAgentAccount: string
+}
+
 export type GetMemberLevelDetail = {
   id: number
 }
@@ -1644,6 +1659,8 @@ export type CmsSettingItem = {
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
   pop_up_content: string
+  arrangement_row_pc: number
+  arrangement_row_mob: number
 }
 
 export type CmsEntranceItem = {
@@ -1757,4 +1774,125 @@ export type GetCollaborationDomain = BaseRequest & {
   title: string
   offset: number
   size: number
+}
+
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number | string
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  currency_code: string
+  total_deposit: number | string
+  total_valid_bet: number | string
+  commission_cap: number | string
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+  rate_base: number
+}
+
+export type UpdateShareholderProxyItem = AddShareholderProxyItem & {
+  id?: number
+}
+
+export type getShareholdersAccountSettings = BaseRequest & {
+  account?: string
+  member_id?: number
+  tier?: number
+  start_time?: string
+  end_time?: string
+  start?: number
+  end?: number
+  status?: string
+}
+
+export type GetShareholdersDetailList = BaseRequest & {
+  memberAccount?: string
+  currency?: string
+  start: number
+  end: number
+}
+
+export type GetShareholdersDetails = BaseRequest & {
+  id?: number | string
+  group_name?: string
+  currency?: string
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
+export type ShareholdersCancell = BaseRequest & {
+  id?: string
+  currency_id?: string
+  dispatch_type?: string
+}
+
+export type ShareholdersDistribution = BaseRequest & {
+  id?: number
+  event_id?: number | string
+  entry_id?: number | string
+  force?: boolean
+}
+export type GetShareholderNested = BaseRequest & {
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}
+
+export type GetAuroraOverviewReportList = BaseRequest & {
+  auroraAdminAgentAccount: string
+  start: number
+  end: number
+}
+
+export type GetMemberAgentQuotaList = BaseRequest & {
+  code: string
+  account: string
+  currency_id: number
+  type: number
+  start: number
+  end: number
+}
+
+export type GetMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+}
+
+export type EditMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+  type: number
+  amount: number
+}
+export type GetReferralWheel = {
+  date?: string
 }

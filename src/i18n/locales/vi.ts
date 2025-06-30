@@ -363,6 +363,18 @@ export default {
     "published": "Đã đăng",
     "current_version": "Phiên bản hiện tại",
     "calculating": "Đang tính toán",
+<<<<<<< HEAD
+=======
+    "scheduling": "Đang lên lịch",
+    "bm": "Malay",
+    "numbers_only": "Chỉ được nhập số",
+    "choose_publish_platform": "Chọn nền tảng đăng",
+    "agent_quota_adjustment": "Điều chỉnh hạn ngạch đại lý",
+    "agent_quota": "การปรับโควตาตัวแทน",
+    "agent_adjustment": "Điều chỉnh đại lý",
+    "this_offer_blocked_tip1_2": "Khoản này bị chặn phân phối. Bạn vẫn muốn tiếp tục không?",
+    "summary_tip": "Cung cấp tóm tắt về tất cả dữ liệu tích lũy cho thành viên kể từ ngày đăng ký.",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -403,6 +415,10 @@ export default {
     "username": "Tên người dùng",
     "remark": "Nhận xét",
     "file_download": "Tải tập tin xuống",
+    "confirm_proceed_payment": "Xác nhận thanh toán?",
+    "no_response_paid": "Hệ thống chưa nhận được phản hồi. Sau khi xác nhận, sẽ được xem là thanh toán thành công và không thể hủy bỏ. Vui lòng đảm bảo bạn đã thanh toán.",
+    "confirm_reject_payment": "Xác nhận từ chối thanh toán?",
+    "once_confirmed_not": "Sau khi xác nhận, giao dịch sẽ được coi là thất bại và không thể khôi phục. Vui lòng xác nhận bạn chưa thanh toán.",
     "changePassword": {
       "original_password": "mật khẩu gốc",
       "new_password": "Mật khẩu mới",
@@ -557,7 +573,19 @@ export default {
     "ai_settings": "Cài đặt AI",
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
+<<<<<<< HEAD
     "sales_assistant": "Trợ lý bán hàng"
+=======
+    "sales_assistant": "Trợ lý bán hàng",
+    "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
+    "invitation_bonus": "Tiền thưởng mời",
+    "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
+    "invitation_roulette": "Vòng quay mời",
+    "agent_quota": "Điều chỉnh hạn ngạch đại lý",
+    "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
+    "risk_control_settings": "Cài đặt kiểm soát rủi ro",
+    "chat_room": "Phòng trò chuyện"
+>>>>>>> main
   },
   "btn": {
     "query": "thông số",
@@ -643,7 +671,18 @@ export default {
     "check_the_details": "Kiểm tra chi tiết",
     "add_call_tasks": "Thêm nhiệm vụ gọi",
     "translate": "Nút",
+<<<<<<< HEAD
     "recalculate": "Tính lại"
+=======
+    "recalculate": "Tính lại",
+    "add_schedule": "Thêm lịch trình",
+    "purchase_point_credits": "Mua điểm AI Point",
+    "submit_order": "Gửi đơn hàng",
+    "download_images": "Tải hình ảnh",
+    "add_quota": "Thêm hạn ngạch",
+    "remove_quota": "Xóa hạn ngạch",
+    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro"
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -806,7 +845,9 @@ export default {
     "shareholder_account": "Tài khoản cổ đông",
     "x_second": "{num} 초",
     "no_reload": "Không tải lại",
-    "is_betting": "Có thể đặt cược không"
+    "is_betting": "Có thể đặt cược không",
+    "aurora_admin_agent_account": "ID đại lý",
+    "code": "Mã"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1066,6 +1107,7 @@ export default {
     "deposit_and_withdrawal_number": "ID gửi tiền/rút tiền",
     "motion": "Hoạt động",
     "total_deposit": "Tổng số tiền gửi",
+    "total_withdraw": "Tổng số tiền rút",
     "auditors": "Kiểm toán viên",
     "agent_ID": "ID đại lý",
     "site_operation": "Vận hành trang web",
@@ -1082,6 +1124,7 @@ export default {
     "member_details": "Chi tiết thành viên",
     "cash_flow_details": "Chi tiết dòng tiền",
     "withdrawal_details": "Chi tiết rút tiền",
+    "withdrawal_info": "Thông tin rút tiền",
     "deposit_details": "Chi tiết tiền gửi",
     "private_remark": "Nhận xét nội bộ",
     "cash_flow_project": "Dự án dòng tiền",
@@ -1113,6 +1156,7 @@ export default {
     "total_bet_amount": "Tổng số tiền đặt cược",
     "total_effective_bet_amount": "Tổng số tiền đặt cược hiệu quả",
     "total_profit_and_loss_amount": "Tổng số tiền lãi và lỗ",
+    "total_profit": "Tổng lợi nhuận và lỗ",
     "total_activity_amount": "Tổng số tiền hoạt động",
     "no_distribute_reason": "Lý do không được phân phối",
     "bank_card_name": "Tên thẻ ngân hàng",
@@ -1258,7 +1302,25 @@ export default {
     "task_name": "Tên nhiệm vụ gọi",
     "import_number": "Số lượng nhập khẩu thành công",
     "answer_number": "Số lượng kết nối",
+<<<<<<< HEAD
     "other_fees": "Chi phí khác"
+=======
+    "other_fees": "Chi phí khác",
+    "post_type": "Loại bài đăng",
+    "post_schedule": "Lịch đăng bài",
+    "platform_selection": "Chọn nền tảng",
+    "repeat_schedule": "Lập lịch lặp lại",
+    "publish_date": "Ngày & Giờ đăng",
+    "created_by": "Người tạo",
+    "language": "Ngôn ngữ",
+    "issue_no": "Số kỳ",
+    "last_updated": "Cập nhật lần cuối bởi",
+    "first_deposit_at": "Thời gian gửi lần đầu",
+    "cumulative_valid_new_members": "Tổng số thành viên mới hợp lệ",
+    "created_by_account": "Người thực hiện",
+    "updated_time": "Thời gian cập nhật",
+    "total_bet": "Tổng số tiền đặt cược"
+>>>>>>> main
   },
   "message": {
     "success": "Thành công",
@@ -1277,7 +1339,14 @@ export default {
     "level_id_cannot_be_empty": "ID cấp không được để trống",
     "cancellation_successful": "Hủy thành công",
     "cancellation_failed": "Hủy thất bại",
+<<<<<<< HEAD
     "published_successfully": "Đăng thành công"
+=======
+    "published_successfully": "Đăng thành công",
+    "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch.",
+    "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng.",
+    "order_locked_successfully": "Đã khóa đơn hàng thành công"
+>>>>>>> main
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1336,6 +1405,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Trang trình bày một cột",
+    "multiple_rows_scroll": "Kéo cuộn nhiều hàng",
     "multiple_columns": "Nhiều cột",
     "custom_sorting": "Sắp xếp tùy chỉnh",
     "random_sorting": "Sắp xếp ngẫu nhiên",
@@ -1359,6 +1429,7 @@ export default {
     "supplier_sorting": "Sắp xếp nhà cung cấp",
     "click_add_entrance": "Bấm để thêm lối vào",
     "display_quantity_per_colum": "Hiển thị số lượng trên mỗi cột",
+    "how_many_rows": "Hiển thị bao nhiêu hàng",
     "page_address": "Địa chỉ trang",
     "page_url": "URL trang",
     "about_us": "Về chúng tôi",
@@ -1373,7 +1444,8 @@ export default {
     "playerRejectButton": "Nội dung nút từ chối người chơi",
     "popImgUpload": "Tải lên hình ảnh bật lên",
     "popWindowTitle": "Tiêu đề cửa sổ bật lên",
-    "view_all": "hiển thị xem tất cả"
+    "view_all": "hiển thị xem tất cả",
+    "column_3": "Cuộn 3 cột"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1516,6 +1588,7 @@ export default {
     "please_enter_domain_name": "Vui lòng nhập tên miền",
     "please_enter_domain": "Vui lòng nhập miền",
     "cannot_less_than": "Không thể ít hơn",
+    "cannot_less_than_equa": "Không được nhỏ hơn hoặc bằng",
     "cannot_be_approved": "Đơn hàng này đã bị hủy bởi người chơi, không thể chấp thuận.",
     "cannot_be_rejected": "Đơn hàng này đã bị hủy bởi người chơi, không thể từ chối.",
     "date_range_limit": "Khoảng thời gian không được vượt quá {dateRangeLimit} ngày",
@@ -1530,7 +1603,16 @@ export default {
     "the_audit_greater_than_0": "Số tiền kiểm toán bội số phải lớn hơn 0.",
     "member_marked_tag": "Thành viên này hiện đang được đánh dấu để chặn thẻ phân phối.",
     "please_generate_image": "Vui lòng tạo hình ảnh và nội dung trước",
+<<<<<<< HEAD
     "please_select_KOL_account": "Vui lòng chọn tài khoản KOL"
+=======
+    "please_select_KOL_account": "Vui lòng chọn tài khoản KOL",
+    "download_failed": "Tải xuống thất bại",
+    "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
+    "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
+    "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
+    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có"
+>>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1732,7 +1814,26 @@ export default {
     "preview_copy": "Xem trước nội dung",
     "generate_copy": "Tạo nội dung",
     "please_provide_copywriting_keywords": "Vui lòng cung cấp từ khóa nội dung",
+<<<<<<< HEAD
     "preview_image": "Xem trước hình ảnh"
+=======
+    "preview_image": "Xem trước hình ảnh",
+    "agent_identity": "Tư cách đại lý",
+    "generate_image_text": "Tạo hình ảnh & văn bản",
+    "regenerate_image": "Tạo lại hình ảnh",
+    "settlement_toggle": "Công tắc thống kê kết toán",
+    "active_member_completion_method": "Phương thức đạt thành viên hoạt động",
+    "single_qualifies": "Đạt điều kiện nếu đạt một loại tiền tệ",
+    "tiered_reward_settings": "Cài đặt thưởng theo bậc thang",
+    "member_display_name": "Tên hiển thị phía thành viên",
+    "member_promotion_display": "Hiển thị quảng bá cho thành viên",
+    "add_invitation_bonus": "Thêm tiền thưởng mời",
+    "edit_invitation_bonus": "Chỉnh sửa tiền thưởng mời",
+    "active_criteria": "Điều kiện hoạt động",
+    "membership_level": "Cấp độ thành viên",
+    "please_enter_reward_amount": "Vui lòng nhập số tiền thưởng",
+    "please_enter_active_members": "Vui lòng nhập số lượng thành viên hoạt động"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1871,7 +1972,10 @@ export default {
     "fail": "Thất bại",
     "failed_tag_blocking": "Chặn thẻ không thành công",
     "order_locked": "Khóa Đơn Hàng",
-    "membership_cancelled": "Hủy Thành Viên"
+    "membership_cancelled": "Hủy Thành Viên",
+    "risk_control_progress": "Đang kiểm soát rủi ro",
+    "risk_control_locked": "Đã khóa do kiểm soát rủi ro",
+    "waiting_for_callback": "Đang chờ phản hồi"
   },
   "first_deposit_type": {
     "yes": "Y",
@@ -2032,7 +2136,8 @@ export default {
     "bonus_wallet_trans": "Chuyển tiền thưởng",
     "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý",
     "referral_rebate": "Hoa hồng giới thiệu",
-    "bouns_gift": "Tiền mừng"
+    "bouns_gift": "Tiền mừng",
+    "profit_sharing_commission": "Hoàn tiền chia lợi nhuận cho cổ đông"
   },
   "kyc_type": {
     "id": "CMND",
@@ -2105,7 +2210,8 @@ export default {
     "area": "Khu vực",
     "postal_code": "Mã bưu điện",
     "job_type_details": "Chi tiết loại công việc",
-    "income_source_details": "Chi tiết nguồn thu nhập"
+    "income_source_details": "Chi tiết nguồn thu nhập",
+    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý"
   },
   "member_customize_column": {
     "male": "giới",
@@ -2240,7 +2346,20 @@ export default {
     "brazil": "Brazil",
     "more_than_items": "hơn {limit} cái",
     "more_than_units": "hơn {limit} bộ",
+<<<<<<< HEAD
     "more_than_100000": "hơn {limit}"
+=======
+    "more_than_100000": "hơn {limit}",
+    "auto_renewal": "Gia hạn tự động",
+    "select_marketing_budget_plan": "Chọn gói ngân sách tiếp thị",
+    "your_remaining": "Phần còn lại của bạn",
+    "exposure_platform": "Nền tảng hiển thị",
+    "please_select_platforms": "*Vui lòng chọn nền tảng hiển thị (có thể chọn nhiều) và phân bổ số lượng video theo tỷ lệ %.",
+    "exposure_time": "Thời gian hiển thị",
+    "unit": "bộ",
+    "deduct": "Khấu trừ",
+    "convert": "Chuyển đổi"
+>>>>>>> main
   },
   "process_status": {
     "pendings": "Đang xử lý",
@@ -2250,5 +2369,21 @@ export default {
     "processing": "Đang xử lý",
     "success": "Thành công",
     "failed": "Thất bại"
+<<<<<<< HEAD
+=======
+  },
+  "progress_status": {
+    "not_started": "Chưa bắt đầu",
+    "in_progress": "Đang tiến hành",
+    "ended": "Đã kết thúc"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Công tắc kiểm soát rủi ro rút tiền",
+    "withdrawal_risk_control_conditions": "Điều kiện kiểm soát rủi ro rút tiền",
+    "first_withdrawal": "Rút tiền lần đầu",
+    "bonus_claimed": "Nhận thưởng trước khi rút tiền",
+    "total_withdrawal": "Tổng rút > Tổng nạp",
+    "withdrawal_amount_than": "Khối lượng rút tiền lớn hơn"
+>>>>>>> main
   }
 };

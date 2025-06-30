@@ -15,6 +15,8 @@ import { LANGUAGE_TYPE } from "src/utils/constants"
   印度：hi
   西班牙：sp
   巴西：br
+  孟加拉：bn
+  馬來西亞：bm
  */
 
 export function useLanguage() {

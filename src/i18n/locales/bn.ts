@@ -363,6 +363,18 @@ export default {
     "published": "প্রকাশিত হয়েছে",
     "current_version": "বর্তমান সংস্করণ",
     "calculating": "গণনা চলছে",
+<<<<<<< HEAD
+=======
+    "scheduling": "তালিকাভুক্ত করা হচ্ছে",
+    "bm": "Malay",
+    "numbers_only": "শুধুমাত্র সংখ্যা প্রবেশ করা যাবে",
+    "choose_publish_platform": "প্রকাশের প্ল্যাটফর্ম নির্বাচন করুন",
+    "agent_quota_adjustment": "এজেন্ট কোটা সমন্বয়",
+    "agent_quota": "এজেন্ট কোটা",
+    "agent_adjustment": "এজেন্ট সমন্বয়",
+    "this_offer_blocked_tip1_2": "এই এন্ট্রিটি বিতরণে বাধা পেয়েছে। আপনি কি তাও বিতরণ করতে চান?",
+    "summary_tip": "নিবন্ধনের তারিখ থেকে সদস্যের জন্য সমস্ত জমা দেওয়া ডেটার একটি সারসংক্ষেপ প্রদান করে।",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -403,6 +415,13 @@ export default {
     "username": "ব্যবহারকারীর নাম",
     "remark": "মন্তব্য",
     "file_download": "ফাইল ডাউনলোড",
+<<<<<<< HEAD
+=======
+    "confirm_proceed_payment": "আপনি কি নিশ্চিতভাবে পেমেন্ট করতে চান?",
+    "no_response_paid": "সিস্টেম এখনও প্রতিক্রিয়া পায়নি। নিশ্চিত করার পর এটি সফল পেমেন্ট হিসাবে বিবেচিত হবে এবং বাতিল করা যাবে না। অনুগ্রহ করে নিশ্চিত করুন যে আপনি পেমেন্ট করেছেন।",
+    "confirm_reject_payment": "আপনি কি নিশ্চিতভাবে পেমেন্ট প্রত্যাখ্যান করতে চান?",
+    "once_confirmed_not": "নিশ্চিত করার পর লেনদেনটি ব্যর্থ হিসাবে বিবেচিত হবে এবং এটি পুনরুদ্ধারযোগ্য নয়। অনুগ্রহ করে নিশ্চিত করুন যে আপনি এখনও পেমেন্ট করেননি।",
+>>>>>>> main
     "changePassword": {
       "original_password": "মূল পাসওয়ার্ড",
       "new_password": "নতুন পাসওয়ার্ড",
@@ -556,7 +575,20 @@ export default {
     "social_marketing": "সোশ্যাল মার্কেটিং",
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
+<<<<<<< HEAD
     "agent_report": "এজেন্ট রিপোর্ট"
+=======
+    "agent_report": "এজেন্ট রিপোর্ট",
+    "sales_assistant": "",
+    "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
+    "invitation_bonus": "আমন্ত্রণ বোনাস",
+    "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
+    "invitation_roulette": "আমন্ত্রণ রুলেট",
+    "agent_quota": "এজেন্ট কোটা সমন্বয়",
+    "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি",
+    "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
+    "chat_room": "চ্যাটরুম"
+>>>>>>> main
   },
   "btn": {
     "query": "প্যারাম",
@@ -642,7 +674,18 @@ export default {
     "check_the_details": "",
     "add_call_tasks": "",
     "translate": "অনুবাদ বোতাম",
+<<<<<<< HEAD
     "recalculate": "পুনরায় গণনা করুন"
+=======
+    "recalculate": "পুনরায় গণনা করুন",
+    "add_schedule": "নতুন সূচি যোগ করুন",
+    "purchase_point_credits": "এআই পয়েন্ট ক্রেডিট কিনুন",
+    "submit_order": "অর্ডার জমা দিন",
+    "download_images": "ছবি ডাউনলোড",
+    "add_quota": "কোটা বাড়ান",
+    "remove_quota": "কোটা কমান",
+    "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে"
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -805,7 +848,13 @@ export default {
     "shareholder_account": "শেয়ারহোল্ডার অ্যাকাউন্ট",
     "x_second": "{num} সেকেন্ড",
     "no_reload": "রিলোড নয়",
+<<<<<<< HEAD
     "is_betting": "বাজি"
+=======
+    "is_betting": "বাজি",
+    "aurora_admin_agent_account": "এজেন্ট আইডি",
+    "code": "কোড"
+>>>>>>> main
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1065,6 +1114,10 @@ export default {
     "deposit_and_withdrawal_number": "জমা/উত্তোলনের আইডি",
     "motion": "কার্যকলাপ",
     "total_deposit": "মোট জমা",
+<<<<<<< HEAD
+=======
+    "total_withdraw": "মোট প্রত্যাহার",
+>>>>>>> main
     "auditors": "অডিটর",
     "agent_ID": "এজেন্ট আইডি",
     "site_operation": "সাইট অপারেশন",
@@ -1081,6 +1134,10 @@ export default {
     "member_details": "সদস্যের বিস্তারিত",
     "cash_flow_details": "নগদ প্রবাহের বিস্তারিত",
     "withdrawal_details": "উত্তোলনের বিস্তারিত",
+<<<<<<< HEAD
+=======
+    "withdrawal_info": "প্রত্যাহারের তথ্য",
+>>>>>>> main
     "deposit_details": "জমার বিস্তারিত",
     "private_remark": "অভ্যন্তরীণ মন্তব্য",
     "cash_flow_project": "নগদ প্রবাহ প্রকল্প",
@@ -1112,6 +1169,10 @@ export default {
     "total_bet_amount": "মোট বাজির পরিমাণ",
     "total_effective_bet_amount": "মোট বৈধ বাজির পরিমাণ",
     "total_profit_and_loss_amount": "GGR",
+<<<<<<< HEAD
+=======
+    "total_profit": "মোট লাভ এবং ক্ষতি",
+>>>>>>> main
     "total_activity_amount": "বোনাসের পরিমাণ",
     "no_distribute_reason": "বিতরণ না হওয়ার কারণ",
     "bank_card_name": "ব্যাংক কার্ডের নাম",
@@ -1257,7 +1318,25 @@ export default {
     "task_name": "কাজের নাম কল",
     "import_number": "সফল আমদানি সংখ্যা",
     "answer_number": "উত্তর সংখ্যা",
+<<<<<<< HEAD
     "other_fees": "অন্যান্য ফি"
+=======
+    "other_fees": "অন্যান্য ফি",
+    "post_type": "পোস্টের ধরন",
+    "post_schedule": "পোস্টের সময়সূচী",
+    "platform_selection": "প্ল্যাটফর্ম নির্বাচন",
+    "repeat_schedule": "পুনরাবৃত্ত সময়সূচী",
+    "publish_date": "প্রকাশের তারিখ ও সময়",
+    "created_by": "তৈরি করেছেন",
+    "language": "ভাষা",
+    "issue_no": "ইস্যু নম্বর",
+    "last_updated": "সর্বশেষ হালনাগাদ করেছেন",
+    "first_deposit_at": "প্রথম জমার সময়",
+    "cumulative_valid_new_members": "বৈধ নতুন সদস্যের মোট সংখ্যা",
+    "created_by_account": "অপারেটর",
+    "updated_time": "আপডেট সময়",
+    "total_bet": "মোট বাজির পরিমাণ"
+>>>>>>> main
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1276,7 +1355,14 @@ export default {
     "level_id_cannot_be_empty": "স্তরের আইডি খালি রাখা যাবে না",
     "cancellation_successful": "বাতিলকরণ সফল হয়েছে",
     "cancellation_failed": "বাতিলকরণ ব্যর্থ হয়েছে",
+<<<<<<< HEAD
     "published_successfully": "প্রকাশ সফল হয়েছে"
+=======
+    "published_successfully": "প্রকাশ সফল হয়েছে",
+    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে"
+>>>>>>> main
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1335,6 +1421,10 @@ export default {
   },
   "cms": {
     "single_column_slide": "একক কলাম স্লাইড",
+<<<<<<< HEAD
+=======
+    "multiple_rows_scroll": "একাধিক সারি স্ক্রল",
+>>>>>>> main
     "multiple_columns": "একাধিক কলাম",
     "custom_sorting": "কাস্টম সাজানো",
     "random_sorting": "র্যান্ডম সাজানো",
@@ -1358,6 +1448,10 @@ export default {
     "supplier_sorting": "সরবরাহকারীর সাজানো",
     "click_add_entrance": "প্রবেশ যোগ করতে ক্লিক করুন",
     "display_quantity_per_colum": "প্রতি কলামে প্রদর্শনের সংখ্যা",
+<<<<<<< HEAD
+=======
+    "how_many_rows": "কতটি সারি দেখাতে হবে",
+>>>>>>> main
     "page_address": "পৃষ্ঠার ঠিকানা",
     "page_url": "পৃষ্ঠার URL",
     "about_us": "আমাদের সম্পর্কে",
@@ -1372,7 +1466,12 @@ export default {
     "playerRejectButton": "খেলোয়াড় প্রত্যাখ্যান বোতামের বিষয়বস্তু",
     "popImgUpload": "পপ-আপ চিত্র আপলোড",
     "popWindowTitle": "পপ-আপ উইন্ডোর শিরোনাম",
+<<<<<<< HEAD
     "view_all": "সব দেখুন বোতাম দেখান"
+=======
+    "view_all": "সব দেখুন বোতাম দেখান",
+    "column_3": "৩-কলাম স্ক্রোল"
+>>>>>>> main
   },
   "action_type": {
     "deposit": "জমা",
@@ -1515,6 +1614,10 @@ export default {
     "please_enter_domain_name": "অনুগ্রহ করে ডোমেইনের নাম লিখুন",
     "please_enter_domain": "অনুগ্রহ করে ডোমেইন লিখুন",
     "cannot_less_than": "কম হতে পারে না",
+<<<<<<< HEAD
+=======
+    "cannot_less_than_equa": "কম বা সমান হওয়া যাবে না",
+>>>>>>> main
     "cannot_be_approved": "এই অর্ডারটি খেলোয়াড় দ্বারা বাতিল করা হয়েছে এবং অনুমোদনযোগ্য নয়",
     "cannot_be_rejected": "এই অর্ডারটি খেলোয়াড় দ্বারা বাতিল করা হয়েছে এবং প্রত্যাখ্যানযোগ্য নয়",
     "date_range_limit": "তারিখের পরিসর {dateRangeLimit} দিনের বেশি হতে পারে না",
@@ -1529,7 +1632,16 @@ export default {
     "the_audit_greater_than_0": "অডিট গুণকের পরিমাণ অবশ্যই ০ এর বেশি হতে হবে",
     "member_marked_tag": "এই সদস্য বর্তমানে ব্লক ডিস্ট্রিবিউশন ট্যাগ দ্বারা চিহ্নিত",
     "please_generate_image": "অনুগ্রহ করে প্রথমে ছবি এবং বিষয়বস্তু তৈরি করুন",
+<<<<<<< HEAD
     "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন"
+=======
+    "please_select_KOL_account": "অনুগ্রহ করে একটি KOL অ্যাকাউন্ট নির্বাচন করুন",
+    "download_failed": "ডাউনলোড ব্যর্থ",
+    "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন",
+    "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না",
+    "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না",
+    "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে"
+>>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -1731,7 +1843,26 @@ export default {
     "preview_copy": "প্রিভিউ কপি",
     "generate_copy": "কপি তৈরি করুন",
     "please_provide_copywriting_keywords": "অনুগ্রহ করে লেখার কীওয়ার্ড দিন",
+<<<<<<< HEAD
     "preview_image": "ছবি প্রিভিউ দেখুন"
+=======
+    "preview_image": "ছবি প্রিভিউ দেখুন",
+    "agent_identity": "代理 পরিচয়",
+    "generate_image_text": "চিত্র এবং লেখা তৈরি করুন",
+    "regenerate_image": "চিত্র পুনরায় তৈরি করুন",
+    "settlement_toggle": "নিষ্পত্তি পরিসংখ্যান সুইচ",
+    "active_member_completion_method": "সক্রিয় সদস্য পূরণ পদ্ধতি",
+    "single_qualifies": "একটি মুদ্রা পূরণ করলেই যোগ্যতা পূর্ণ",
+    "tiered_reward_settings": "ধাপ ভিত্তিক পুরস্কার সেটিং",
+    "member_display_name": "সদস্য প্রান্তের প্রদর্শন নাম",
+    "member_promotion_display": "সদস্য প্রান্ত প্রচার",
+    "add_invitation_bonus": "আমন্ত্রণ বোনাস যোগ করুন",
+    "edit_invitation_bonus": "আমন্ত্রণ বোনাস সম্পাদনা করুন",
+    "active_criteria": "সক্রিয় শর্ত",
+    "membership_level": "সদস্য স্তর",
+    "please_enter_reward_amount": "অনুগ্রহ করে পুরস্কারের পরিমাণ লিখুন",
+    "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -1870,7 +2001,14 @@ export default {
     "fail": "ব্যর্থ হয়েছে",
     "failed_tag_blocking": "ব্যর্থ – ট্যাগ ব্লকিং",
     "order_locked": "অর্ডার লক করা হয়েছে",
+<<<<<<< HEAD
     "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে"
+=======
+    "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে",
+    "risk_control_progress": "ঝুঁকি নিয়ন্ত্রণে",
+    "risk_control_locked": "ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে",
+    "waiting_for_callback": "কলব্যাকের জন্য অপেক্ষা করছি"
+>>>>>>> main
   },
   "first_deposit_type": {
     "yes": "হ্যাঁ",
@@ -2031,7 +2169,12 @@ export default {
     "bonus_wallet_trans": "বোনাস ট্রান্সফার",
     "affiliate_agent_rebate": "এজেন্ট সহযোগিতা কমিশন",
     "referral_rebate": "রেফারেল কমিশন",
+<<<<<<< HEAD
     "bouns_gift": "বোনাস উপহার"
+=======
+    "bouns_gift": "বোনাস উপহার",
+    "profit_sharing_commission": "লাভ ভাগ করে শেয়ারহোল্ডারদের রিবেট"
+>>>>>>> main
   },
   "kyc_type": {
     "id": "জাতীয় পরিচয়পত্র",
@@ -2104,7 +2247,12 @@ export default {
     "area": "এলাকা",
     "postal_code": "পোস্টাল কোড",
     "job_type_details": "কাজের ধরণের বিস্তারিত",
+<<<<<<< HEAD
     "income_source_details": "আয়ের উৎসের বিস্তারিত"
+=======
+    "income_source_details": "আয়ের উৎসের বিস্তারিত",
+    "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়"
+>>>>>>> main
   },
   "member_customize_column": {
     "male": "পুরুষ",
@@ -2239,7 +2387,20 @@ export default {
     "brazil": "ব্রাজিল",
     "more_than_items": "{limit}টির বেশি",
     "more_than_units": "{limit}টি ইউনিটের বেশি",
+<<<<<<< HEAD
     "more_than_100000": "{limit}-এর বেশি"
+=======
+    "more_than_100000": "{limit}-এর বেশি",
+    "auto_renewal": "স্বয়ংক্রিয় নবায়ন",
+    "select_marketing_budget_plan": "বিপণন বাজেট পরিকল্পনা নির্বাচন করুন",
+    "your_remaining": "আপনার অবশিষ্ট",
+    "exposure_platform": "এক্সপোজার প্ল্যাটফর্ম",
+    "please_select_platforms": "*অনুগ্রহ করে এক্সপোজার প্ল্যাটফর্ম (একাধিক নির্বাচন করা যাবে) নির্বাচন করুন এবং ভিডিওর পরিমাণ % হিসেবে বরাদ্দ করুন।",
+    "exposure_time": "এক্সপোজার সময়",
+    "unit": "টি",
+    "deduct": "কেটে নেওয়া",
+    "convert": "রূপান্তর"
+>>>>>>> main
   },
   "process_status": {
     "pendings": "অপেক্ষমান",
@@ -2249,5 +2410,21 @@ export default {
     "processing": "প্রক্রিয়াধীন",
     "success": "সফলভাবে সম্পন্ন",
     "failed": "ব্যর্থ হয়েছে"
+<<<<<<< HEAD
+=======
+  },
+  "progress_status": {
+    "not_started": "এখনো শুরু হয়নি",
+    "in_progress": "চলমান",
+    "ended": "শেষ হয়ে গেছে"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "উত্তোলনের ঝুঁকি নিয়ন্ত্রণ সুইচ",
+    "withdrawal_risk_control_conditions": "উত্তোলনের ঝুঁকি নিয়ন্ত্রণ শর্তাবলী",
+    "first_withdrawal": "প্রথম উত্তোলন",
+    "bonus_claimed": "উত্তোলনের আগে বোনাস গ্রহণ করা হয়েছে",
+    "total_withdrawal": "মোট উত্তোলন > মোট জমা",
+    "withdrawal_amount_than": "উত্তোলনের পরিমাণ বেশি"
+>>>>>>> main
   }
 };

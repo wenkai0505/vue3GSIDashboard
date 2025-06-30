@@ -363,6 +363,18 @@ export default {
     "published": "เผยแพร่แล้ว",
     "current_version": "เวอร์ชันปัจจุบัน",
     "calculating": "กำลังคำนวณ",
+<<<<<<< HEAD
+=======
+    "scheduling": "กำลังตั้งเวลา",
+    "bm": "Malay",
+    "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
+    "choose_publish_platform": "เลือกแพลตฟอร์มเผยแพร่",
+    "agent_quota_adjustment": "การปรับโควตาตัวแทน",
+    "agent_quota": "エージェントのクォータ",
+    "agent_adjustment": "การปรับตัวแทน",
+    "this_offer_blocked_tip1_2": "รายการนี้ถูกบล็อกการแจกจ่าย ต้องการดำเนินการต่อหรือไม่？",
+    "summary_tip": "登録日からの累積データの概要を提供",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -403,6 +415,10 @@ export default {
     "username": "ชื่อผู้ใช้",
     "remark": "หมายเหตุ",
     "file_download": "ดาวน์โหลดไฟล์",
+    "confirm_proceed_payment": "ยืนยันที่จะชำระเงินหรือไม่？",
+    "no_response_paid": "ระบบยังไม่ได้รับการตอบกลับ หลังจากยืนยันแล้วจะถือว่าการชำระเงินสำเร็จและไม่สามารถยกเลิกได้ โปรดตรวจสอบให้แน่ใจว่าคุณได้ชำระเงินแล้ว",
+    "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
+    "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -557,7 +573,19 @@ export default {
     "ai_settings": "การตั้งค่า AI",
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
+<<<<<<< HEAD
     "sales_assistant": "ผู้ช่วยฝ่ายขาย"
+=======
+    "sales_assistant": "ผู้ช่วยฝ่ายขาย",
+    "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
+    "invitation_bonus": "โบนัสเชิญชวน",
+    "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
+    "invitation_roulette": "การเชิญรูเล็ต",
+    "agent_quota": "การปรับโควตาตัวแทน",
+    "personal_profit_loss": "ขาดทุนและกำไรส่วนบุคคล",
+    "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
+    "chat_room": "ห้องแชท"
+>>>>>>> main
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -643,7 +671,18 @@ export default {
     "check_the_details": "ตรวจสอบรายละเอียด",
     "add_call_tasks": "เพิ่มงานโทรศัพท์",
     "translate": "ปุ่มแปล",
+<<<<<<< HEAD
     "recalculate": "คำนวณใหม่"
+=======
+    "recalculate": "คำนวณใหม่",
+    "add_schedule": "เพิ่มการตั้งเวลา",
+    "purchase_point_credits": "ซื้อเครดิต AI Point",
+    "submit_order": "ส่งคำสั่งซื้อ",
+    "download_images": "ดาวน์โหลดภาพ",
+    "add_quota": "เพิ่มโควต้า",
+    "remove_quota": "ลดโควต้า",
+    "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง"
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -806,7 +845,9 @@ export default {
     "shareholder_account": "บัญชีผู้ถือหุ้น",
     "x_second": "{num} giây",
     "no_reload": "ไม่รีโหลด",
-    "is_betting": "สามารถเดิมพันได้หรือไม่"
+    "is_betting": "สามารถเดิมพันได้หรือไม่",
+    "aurora_admin_agent_account": "รหัสตัวแทน",
+    "code": "รหัส"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1066,6 +1107,7 @@ export default {
     "deposit_and_withdrawal_number": "รหัสการฝาก/ถอนเงิน",
     "motion": "การกระทำ",
     "total_deposit": "เงินฝากทั้งหมด",
+    "total_withdraw": "ยอดถอนรวม",
     "auditors": "ผู้ตรวจสอบบัญชี",
     "agent_ID": "รหัสตัวแทน",
     "site_operation": "การดำเนินงานไซต์",
@@ -1082,6 +1124,7 @@ export default {
     "member_details": "รายละเอียดสมาชิก",
     "cash_flow_details": "รายละเอียดกระแสเงินสด",
     "withdrawal_details": "รายละเอียดการถอนเงิน",
+    "withdrawal_info": "ข้อมูลการถอน",
     "deposit_details": "รายละเอียดการฝากเงิน",
     "private_remark": "หมายเหตุภายใน",
     "cash_flow_project": "โครงการกระแสเงินสด",
@@ -1113,6 +1156,7 @@ export default {
     "total_bet_amount": "จำนวนเงินเดิมพันทั้งหมด",
     "total_effective_bet_amount": "จำนวนเงินเดิมพันที่มีผลรวม",
     "total_profit_and_loss_amount": "จำนวนกำไรและขาดทุนทั้งหมด",
+    "total_profit": "กำไรขาดทุนรวม",
     "total_activity_amount": "จำนวนกิจกรรมทั้งหมด",
     "no_distribute_reason": "สาเหตุที่ไม่แจก",
     "bank_card_name": "ชื่อบัตรธนาคาร",
@@ -1258,7 +1302,25 @@ export default {
     "task_name": "ชื่อภารกิจเรียก",
     "import_number": "จำนวนการนำเข้าที่สำเร็จ",
     "answer_number": "จำนวนการเชื่อมต่อ",
+<<<<<<< HEAD
     "other_fees": "ค่าธรรมเนียมอื่น ๆ"
+=======
+    "other_fees": "ค่าธรรมเนียมอื่น ๆ",
+    "post_type": "ประเภทโพสต์",
+    "post_schedule": "ตารางโพสต์",
+    "platform_selection": "เลือกแพลตฟอร์ม",
+    "repeat_schedule": "กำหนดการซ้ำ",
+    "publish_date": "วันและเวลาที่โพสต์",
+    "created_by": "ผู้สร้าง",
+    "language": "ภาษา",
+    "issue_no": "หมายเลขงวด",
+    "last_updated": "อัปเดตล่าสุดโดย",
+    "first_deposit_at": "เวลาฝากเงินครั้งแรก",
+    "cumulative_valid_new_members": "จำนวนสมาชิกใหม่ที่มีผลรวมทั้งหมด",
+    "created_by_account": "ผู้ดำเนินการ",
+    "updated_time": "เวลาที่อัปเดต",
+    "total_bet": "จำนวนเงินเดิมพันรวม"
+>>>>>>> main
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1277,7 +1339,14 @@ export default {
     "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
     "cancellation_successful": "ยกเลิกสำเร็จ",
     "cancellation_failed": "ยกเลิกไม่สำเร็จ",
+<<<<<<< HEAD
     "published_successfully": "เผยแพร่สำเร็จแล้ว"
+=======
+    "published_successfully": "เผยแพร่สำเร็จแล้ว",
+    "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
+    "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
+    "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว"
+>>>>>>> main
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1336,6 +1405,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "สไลด์คอลัมน์เดี่ยว",
+    "multiple_rows_scroll": "เลื่อนหลายแถว",
     "multiple_columns": "หลายคอลัมน์",
     "custom_sorting": "การเรียงลำดับแบบกำหนดเอง",
     "random_sorting": "การเรียงลำดับแบบสุ่ม",
@@ -1359,6 +1429,7 @@ export default {
     "supplier_sorting": "การเรียงลำดับซัพพลายเออร์",
     "click_add_entrance": "คลิกเพื่อเพิ่มทางเข้า",
     "display_quantity_per_colum": "แสดงปริมาณต่อคอลัมน์",
+    "how_many_rows": "แสดงกี่แถว",
     "page_address": "ที่อยู่เพจ",
     "page_url": "URL ของหน้า",
     "about_us": "เกี่ยวกับเรา",
@@ -1373,7 +1444,8 @@ export default {
     "playerRejectButton": "เนื้อหาปุ่มปฏิเสธของผู้เล่น",
     "popImgUpload": "การอัพโหลดภาพป๊อปอัป",
     "popWindowTitle": "ชื่อหน้าต่างป๊อปอัป",
-    "view_all": "แสดง ดูทั้งหมด"
+    "view_all": "แสดง ดูทั้งหมด",
+    "column_3": "เลื่อนแบบ 3 คอลัมน์"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1516,6 +1588,7 @@ export default {
     "please_enter_domain_name": "กรุณากรอกชื่อโดเมน",
     "please_enter_domain": "กรุณากรอกโดเมน",
     "cannot_less_than": "ไม่สามารถน้อยกว่าได้",
+    "cannot_less_than_equa": "ต้องไม่ต่ำกว่าหรือเท่ากับ",
     "cannot_be_approved": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถอนุมัติได้",
     "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้",
     "date_range_limit": "ช่วงวันที่ต้องไม่เกิน {dateRangeLimit} วัน",
@@ -1530,7 +1603,16 @@ export default {
     "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
     "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้",
     "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน",
+<<<<<<< HEAD
     "please_select_KOL_account": "กรุณาเลือกบัญชี KOL"
+=======
+    "please_select_KOL_account": "กรุณาเลือกบัญชี KOL",
+    "download_failed": "ดาวน์โหลดล้มเหลว",
+    "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
+    "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
+    "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
+    "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่"
+>>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1732,7 +1814,26 @@ export default {
     "preview_copy": "แสดงตัวอย่างข้อความ",
     "generate_copy": "สร้างข้อความ",
     "please_provide_copywriting_keywords": "กรุณาระบุคำหลักสำหรับข้อความ",
+<<<<<<< HEAD
     "preview_image": "แสดงตัวอย่างภาพ"
+=======
+    "preview_image": "แสดงตัวอย่างภาพ",
+    "agent_identity": "สถานะตัวแทน",
+    "generate_image_text": "สร้างภาพและข้อความ",
+    "regenerate_image": "สร้างภาพใหม่อีกครั้ง",
+    "settlement_toggle": "การเปิด/ปิดสถิติการชำระบัญชี",
+    "active_member_completion_method": "วิธีการบรรลุสมาชิกที่ใช้งานอยู่",
+    "single_qualifies": "บรรลุสกุลเงินเดียวถือว่าเข้าเงื่อนไข",
+    "tiered_reward_settings": "การตั้งค่ารางวัลแบบขั้นบันได",
+    "member_display_name": "ชื่อที่แสดงฝั่งสมาชิก",
+    "member_promotion_display": "การแสดงโปรโมชันฝั่งสมาชิก",
+    "add_invitation_bonus": "เพิ่มโบนัสเชิญชวน",
+    "edit_invitation_bonus": "แก้ไขโบนัสเชิญชวน",
+    "active_criteria": "เงื่อนไขความเคลื่อนไหว",
+    "membership_level": "ระดับสมาชิก",
+    "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
+    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1871,7 +1972,10 @@ export default {
     "fail": "ล้มเหลว",
     "failed_tag_blocking": "การบล็อกแท็กล้มเหลว",
     "order_locked": "ล็อกคำสั่งซื้อ",
-    "membership_cancelled": "ยกเลิกสมาชิก"
+    "membership_cancelled": "ยกเลิกสมาชิก",
+    "risk_control_progress": "อยู่ระหว่างการควบคุมความเสี่ยง",
+    "risk_control_locked": "ถูกล็อกโดยการควบคุมความเสี่ยง",
+    "waiting_for_callback": "กำลังรอการเรียกกลับ"
   },
   "first_deposit_type": {
     "yes": "ย",
@@ -2032,7 +2136,8 @@ export default {
     "bonus_wallet_trans": "การโอนโบนัส",
     "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
     "referral_rebate": "ค่าคอมมิชชั่นแนะนำ",
-    "bouns_gift": "เงินของขวัญ"
+    "bouns_gift": "เงินของขวัญ",
+    "profit_sharing_commission": "ส่วนลดคืนให้ผู้ถือหุ้น"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",
@@ -2105,7 +2210,8 @@ export default {
     "area": "พื้นที่",
     "postal_code": "รหัสไปรษณีย์",
     "job_type_details": "รายละเอียดประเภทงาน",
-    "income_source_details": "รายละเอียดแหล่งรายได้"
+    "income_source_details": "รายละเอียดแหล่งรายได้",
+    "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ"
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -2240,7 +2346,20 @@ export default {
     "brazil": "บราซิล",
     "more_than_items": "มากกว่า {limit} ชิ้นขึ้นไป",
     "more_than_units": "มากกว่า {limit} เครื่องขึ้นไป",
+<<<<<<< HEAD
     "more_than_100000": "มากกว่า {limit} ขึ้นไป"
+=======
+    "more_than_100000": "มากกว่า {limit} ขึ้นไป",
+    "auto_renewal": "ต่ออายุอัตโนมัติ",
+    "select_marketing_budget_plan": "เลือกแผนงบประมาณการตลาด",
+    "your_remaining": "จำนวนที่เหลือของคุณ",
+    "exposure_platform": "แพลตฟอร์มการเผยแพร่",
+    "please_select_platforms": "*กรุณาเลือกแพลตฟอร์มการเผยแพร่ (เลือกได้หลายรายการ) และแบ่งสัดส่วนวิดีโอเป็น %",
+    "exposure_time": "เวลาเผยแพร่",
+    "unit": "เรื่อง",
+    "deduct": "หักเงิน",
+    "convert": "แปลงเป็น"
+>>>>>>> main
   },
   "process_status": {
     "pendings": "รอดำเนินการ",
@@ -2250,5 +2369,21 @@ export default {
     "processing": "กำลังดำเนินการ",
     "success": "ดำเนินการสำเร็จ",
     "failed": "ล้มเหลว"
+<<<<<<< HEAD
+=======
+  },
+  "progress_status": {
+    "not_started": "ยังไม่เริ่ม",
+    "in_progress": "กำลังดำเนินการ",
+    "ended": "สิ้นสุดแล้ว"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "สวิตช์ควบคุมความเสี่ยงการถอนเงิน",
+    "withdrawal_risk_control_conditions": "เงื่อนไขควบคุมความเสี่ยงการถอนเงิน",
+    "first_withdrawal": "การถอนเงินครั้งแรก",
+    "bonus_claimed": "รับโบนัสก่อนถอนเงิน",
+    "total_withdrawal": "ยอดถอนทั้งหมด > ยอดฝากทั้งหมด",
+    "withdrawal_amount_than": "ยอดถอนเงินมากกว่า"
+>>>>>>> main
   }
 };

@@ -363,6 +363,18 @@ export default {
     "published": "公開済み",
     "current_version": "現在のバージョン",
     "calculating": "計算中",
+<<<<<<< HEAD
+=======
+    "scheduling": "スケジューリング中",
+    "bm": "Malay",
+    "numbers_only": "数字のみ入力可能",
+    "choose_publish_platform": "公開プラットフォームを選択",
+    "agent_quota_adjustment": "エージェントクォータ調整",
+    "agent_quota": "エージェントクォータ",
+    "agent_adjustment": "エージェント調整",
+    "this_offer_blocked_tip1_2": "このエントリーは配布がブロックされています。配布を続けますか？",
+    "summary_tip": "登録日からの累積データの概要を提供",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -403,6 +415,10 @@ export default {
     "username": "名前",
     "remark": "備考",
     "file_download": "ファイルのダウンロード",
+    "confirm_proceed_payment": "支払いに同意しますか？",
+    "no_response_paid": "システムからの応答がまだありません。確認後は支払い成功と見なされ、キャンセルできません。支払いが完了していることを確認してください。",
+    "confirm_reject_payment": "支払いを拒否しますか？",
+    "once_confirmed_not": "確認後、取引は失敗と見なされ、元に戻すことはできません。支払いが完了していないことを確認してください。",
     "changePassword": {
       "original_password": "元のパスワード",
       "new_password": "新しいパスワード",
@@ -557,7 +573,19 @@ export default {
     "ai_settings": "AI設定",
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
+<<<<<<< HEAD
     "sales_assistant": "セールスアシスタント"
+=======
+    "sales_assistant": "セールスアシスタント",
+    "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
+    "invitation_bonus": "招待ボーナス",
+    "invitation_bonus_settings": "招待ボーナス設定",
+    "invitation_roulette": "招待ルーレット",
+    "agent_quota": "エージェントクォータ調整",
+    "personal_profit_loss": "個人の利益と損失",
+    "risk_control_settings": "リスク管理設定",
+    "chat_room": "チャットルーム"
+>>>>>>> main
   },
   "btn": {
     "query": "フィルター",
@@ -643,7 +671,18 @@ export default {
     "check_the_details": "詳細を確認する",
     "add_call_tasks": "呼び出しタスクを追加",
     "translate": "翻訳ボタン",
+<<<<<<< HEAD
     "recalculate": "再計算する"
+=======
+    "recalculate": "再計算する",
+    "add_schedule": "スケジュールを追加",
+    "purchase_point_credits": "AIポイントを購入する",
+    "submit_order": "注文を送信する",
+    "download_images": "画像をダウンロード",
+    "add_quota": "クォータを追加",
+    "remove_quota": "クォータを削除",
+    "risk_control_lock": "リスクによるロック中"
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -806,7 +845,9 @@ export default {
     "shareholder_account": "株主アカウント",
     "x_second": "{num} วินาที",
     "no_reload": "リロードしない",
-    "is_betting": "ベット可能か"
+    "is_betting": "ベット可能か",
+    "aurora_admin_agent_account": "代理ID",
+    "code": "コード"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1066,6 +1107,7 @@ export default {
     "deposit_and_withdrawal_number": "入出金番号",
     "motion": "アクション",
     "total_deposit": "入金総額",
+    "total_withdraw": "合計引き出し",
     "auditors": "審査者",
     "agent_ID": "代理ID",
     "site_operation": "サイト運営",
@@ -1082,6 +1124,7 @@ export default {
     "member_details": "会員詳細",
     "cash_flow_details": "金流詳細",
     "withdrawal_details": "出金詳細",
+    "withdrawal_info": "出金情報",
     "deposit_details": "入金詳細",
     "private_remark": "内部メモ",
     "cash_flow_project": "金流アイテム",
@@ -1113,6 +1156,7 @@ export default {
     "total_bet_amount": "総投注額",
     "total_effective_bet_amount": "総有効投注額",
     "total_profit_and_loss_amount": "総収支額",
+    "total_profit": "総利益と損失",
     "total_activity_amount": "総活動金額",
     "no_distribute_reason": "未配布理由",
     "bank_card_name": "銀行カード名",
@@ -1258,7 +1302,25 @@ export default {
     "task_name": "タスク名を呼び出す",
     "import_number": "成功したインポート数",
     "answer_number": "接続数",
+<<<<<<< HEAD
     "other_fees": "その他の費用"
+=======
+    "other_fees": "その他の費用",
+    "post_type": "投稿タイプ",
+    "post_schedule": "投稿スケジュール",
+    "platform_selection": "プラットフォーム選択",
+    "repeat_schedule": "繰り返しスケジュール",
+    "publish_date": "公開日時",
+    "created_by": "作成者",
+    "language": "言語",
+    "issue_no": "期号",
+    "last_updated": "最終更新者",
+    "first_deposit_at": "初回入金時間",
+    "cumulative_valid_new_members": "有効な新規会員数の累計",
+    "created_by_account": "操作人",
+    "updated_time": "更新時刻",
+    "total_bet": "総賭金額"
+>>>>>>> main
   },
   "message": {
     "success": "成功",
@@ -1277,7 +1339,14 @@ export default {
     "level_id_cannot_be_empty": "レベルIDは空にできません",
     "cancellation_successful": "キャンセル成功",
     "cancellation_failed": "キャンセル失敗",
+<<<<<<< HEAD
     "published_successfully": "公開に成功しました"
+=======
+    "published_successfully": "公開に成功しました",
+    "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "ロックが成功しました"
+>>>>>>> main
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1336,6 +1405,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "1列スライド",
+    "multiple_rows_scroll": "複数行スクロール",
     "multiple_columns": "複数列",
     "custom_sorting": "カスタム並び替え",
     "random_sorting": "ランダム並び替え",
@@ -1359,6 +1429,7 @@ export default {
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
     "display_quantity_per_colum": "列ごとの表示数量",
+    "how_many_rows": "何行表示しますか",
     "page_address": "ページアドレス",
     "page_url": "ページURL",
     "about_us": "私たちについて",
@@ -1373,7 +1444,8 @@ export default {
     "playerRejectButton": "プレーヤー拒否ボタンの内容",
     "popImgUpload": "ポップアップ画像のアップロード",
     "popWindowTitle": "ポップアップウィンドウのタイトル",
-    "view_all": "すべて表示する"
+    "view_all": "すべて表示する",
+    "column_3": "3列スクロール"
   },
   "action_type": {
     "deposit": "入金",
@@ -1516,6 +1588,7 @@ export default {
     "please_enter_domain_name": "ドメイン名を入力してください",
     "please_enter_domain": "ドメインを入力してください",
     "cannot_less_than": "より小さくすることはできません",
+    "cannot_less_than_equa": "以下または等しくできません",
     "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
     "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。",
     "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません",
@@ -1530,7 +1603,16 @@ export default {
     "the_audit_greater_than_0": "監査倍率の金額は0より大きくなければなりません。",
     "member_marked_tag": "このメンバーは現在、配布タグをブロックするようにマークされています",
     "please_generate_image": "先に画像と内容を生成してください",
+<<<<<<< HEAD
     "please_select_KOL_account": "KOLアカウントを選択してください"
+=======
+    "please_select_KOL_account": "KOLアカウントを選択してください",
+    "download_failed": "ダウンロード失敗",
+    "please_select_preview_copy": "プレビュー文案を選択してください",
+    "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません",
+    "active_member_cannot_empty": "「アクティブ会員数」は空にできません",
+    "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています"
+>>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1732,7 +1814,26 @@ export default {
     "preview_copy": "コピーのプレビュー",
     "generate_copy": "コピーを生成",
     "please_provide_copywriting_keywords": "コピーのキーワードを入力してください",
+<<<<<<< HEAD
     "preview_image": "画像をプレビューする"
+=======
+    "preview_image": "画像をプレビューする",
+    "agent_identity": "代理の身分",
+    "generate_image_text": "画像とテキストを生成",
+    "regenerate_image": "画像を再生成",
+    "settlement_toggle": "精算統計の切り替え",
+    "active_member_completion_method": "アクティブ会員達成方法",
+    "single_qualifies": "単一通貨達成で条件クリア",
+    "tiered_reward_settings": "段階的報酬設定",
+    "member_display_name": "会員画面表示名",
+    "member_promotion_display": "会員プロモーション",
+    "add_invitation_bonus": "招待ボーナス追加",
+    "edit_invitation_bonus": "招待ボーナス編集",
+    "active_criteria": "アクティブ条件",
+    "membership_level": "会員レベル",
+    "please_enter_reward_amount": "報酬額を入力してください",
+    "please_enter_active_members": "アクティブ会員数を入力してください"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1871,7 +1972,10 @@ export default {
     "fail": "失敗",
     "failed_tag_blocking": "失敗 - ラベルブロック",
     "order_locked": "注文ロック",
-    "membership_cancelled": "会員キャンセル"
+    "membership_cancelled": "会員キャンセル",
+    "risk_control_progress": "リスク管理中",
+    "risk_control_locked": "リスク管理ロック中",
+    "waiting_for_callback": "コールバック待ち"
   },
   "first_deposit_type": {
     "yes": "はい",
@@ -2032,7 +2136,8 @@ export default {
     "bonus_wallet_trans": "ボーナス送金",
     "affiliate_agent_rebate": "エージェント協業コミッション",
     "referral_rebate": "紹介手数料",
-    "bouns_gift": "贈与金"
+    "bouns_gift": "贈与金",
+    "profit_sharing_commission": "株主への利益還元リベート"
   },
   "kyc_type": {
     "id": "IDカード",
@@ -2105,7 +2210,8 @@ export default {
     "area": "エリア",
     "postal_code": "郵便番号",
     "job_type_details": "職種の詳細",
-    "income_source_details": "収入源の詳細"
+    "income_source_details": "収入源の詳細",
+    "member_as_agents": "会員登録で自動的に代理になります"
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -2240,7 +2346,20 @@ export default {
     "brazil": "ブラジル",
     "more_than_items": "{limit}個以上",
     "more_than_units": "{limit}部以上",
+<<<<<<< HEAD
     "more_than_100000": "{limit}万以上"
+=======
+    "more_than_100000": "{limit}万以上",
+    "auto_renewal": "自動更新",
+    "select_marketing_budget_plan": "マーケティング予算プランを選択する",
+    "your_remaining": "あなたの残り",
+    "exposure_platform": "露出プラットフォーム",
+    "please_select_platforms": "*露出プラットフォームを選択してください（複数選択可）、動画の割合（％）を分配してください。",
+    "exposure_time": "露出時間",
+    "unit": "本",
+    "deduct": "差し引き",
+    "convert": "変換"
+>>>>>>> main
   },
   "process_status": {
     "pendings": "処理待ち",
@@ -2250,5 +2369,21 @@ export default {
     "processing": "処理中",
     "success": "成功",
     "failed": "失敗"
+<<<<<<< HEAD
+=======
+  },
+  "progress_status": {
+    "not_started": "未開始",
+    "in_progress": "進行中",
+    "ended": "終了済み"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "出金リスク管理スイッチ",
+    "withdrawal_risk_control_conditions": "出金リスク管理条件",
+    "first_withdrawal": "初回出金",
+    "bonus_claimed": "出金前のボーナス受領",
+    "total_withdrawal": "総出金額 > 総入金額",
+    "withdrawal_amount_than": "出金額が〜より多い"
+>>>>>>> main
   }
 };

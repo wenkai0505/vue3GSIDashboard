@@ -89,6 +89,7 @@ export type GetSettings = {
   is_bulk_data: number
   agent_code: string
   bo_ai_helper: number
+  auto_be_shareholder: number
 }
 
 export type GetLanSettings = {
@@ -343,6 +344,11 @@ export type DepositAndWithdrawalItem = {
   remark_template: number
   remark: string | number
   payment_type_id: number
+  images: {
+    base64: string
+    path: string
+    upload_at: string
+  }[]
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
@@ -378,6 +384,11 @@ export type DepositAndWithdrawalDetailItem = {
     chain: string
     wallet_address: string
   }
+  images: {
+    base64: string
+    path: string
+    upload_at: string
+  }[]
 }
 
 export type MemberLevelModifyItem = {
@@ -1752,6 +1763,13 @@ export type agencyManagementListItem = {
 
 export type GetAgencyManagementList = agencyManagementListItem[]
 
+export type GetAuroraAgentList = {
+  agent_code: string
+  agent_name: string
+  private_key: string
+  created_at: string
+}
+
 export type MemberLevelDetail = {
   level_name: {
     [key: string]: string | undefined
@@ -2296,6 +2314,8 @@ export type CmsSettingItem = {
     opening_method: CMS_OPENING_METHOD.Enums
     row_show_pc: number
     row_show_mob: number
+    arrangement_pc_row: number
+    arrangement_mob_row: number
   }
   logo_sort: string[]
   updated_time: number
@@ -2395,4 +2415,95 @@ export interface AICompleteGiftDetail {
   name: string
   amount: string
   rate: string
+}
+
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  total_deposit: number
+  total_valid_bet: number
+  commission_cap: number
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+}
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}
+
+export type GetAuroraOverviewReportItem = {
+  date: string
+  agent_code: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: string
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: string
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: string
+  bettors_amount: number
+  bet_count: number
+  bet_amount: string
+  payout_amount: string
+  ggr: string
+  promo_spend: string
+}
+
+export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
+
+export type GetMemberAgentQuotaItem = {
+  code: string
+  member_id: number
+  member_account: string
+  currency_id: number
+  currency_code: string
+  amount: string
+  type: number
+  created_at: string
+  created_by: number
+  created_by_account: string
+}
+
+export type GetMemberAgentQuotaList = GetMemberAgentQuotaItem[]
+export type GetReferralWheel = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type ExportReferralWheel = {
+  export_uuid: string
 }

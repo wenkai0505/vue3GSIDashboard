@@ -103,6 +103,9 @@ export function useImage() {
   const commonImg = (file: string) => new URL(`../assets/images/common/${file}`, import.meta.url).href
   const aiImg = (file: string) => new URL(`../assets/images/ai/${file}`, import.meta.url).href
 
+  const adminLogo = () => new URL(`../assets/images/common/aurora_logo.png`, import.meta.url).href
+  const adminFav = () => new URL(`../assets/images/common/aurora.ico`, import.meta.url).href
+
   return {
     statisticsImg,
     logoImg,
@@ -134,6 +137,8 @@ export function useImage() {
     getGametImg,
     dashboardImg,
     commonImg,
-    aiImg
+    aiImg,
+    adminLogo,
+    adminFav
   }
 }

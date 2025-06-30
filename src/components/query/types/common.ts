@@ -216,6 +216,9 @@ export type IQueryConfig = {
   /** 是否啟用「總代」 */
   useAdminAgentAccount?: boolean
 
+  /** 是否啟用「Aurora 總代」 */
+  useAuroraAdminAgentAccount?: boolean
+
   /** 是否啟用「傭金名稱」 */
   useCommissionName?: boolean
 
@@ -293,6 +296,12 @@ export type IQueryConfig = {
 
   /*啟用可否投注 */
   useBettingStatus?: boolean
+
+  /** 是否啟用股東帳號 */
+  useShareholderAccount?: boolean
+
+  /** 是否啟用股東級數 */
+  useShareholderLevel?: boolean
 
   [key: string]:
     | boolean
@@ -386,6 +395,8 @@ export type IQueryParams = {
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
   bettingStatus?: CONSTANTS.STATUS.Enums
+  shareholderAccount?: string
+  shareholderLevel?: number
   [key: string]:
     | string
     | string[]

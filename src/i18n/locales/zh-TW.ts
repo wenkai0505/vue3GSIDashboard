@@ -328,7 +328,7 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活躍",
     "self_inactive": "不活躍",
-    "deposit_message": "存款訊息",
+    "deposit_message": "存款備註",
     "detailed_upload": "明細上傳",
     "pointing_location": "指向位置",
     "expired": "已到期",
@@ -363,6 +363,18 @@ export default {
     "published": "已發佈",
     "current_version": "當前版本",
     "calculating": "計算中",
+<<<<<<< HEAD
+=======
+    "scheduling": "排程中",
+    "bm": "馬來語",
+    "numbers_only": "仅可填入数字",
+    "choose_publish_platform": "選擇發佈平台",
+    "agent_quota_adjustment": "代理額度調整",
+    "agent_quota": "代理額度",
+    "agent_adjustment": "代理調整",
+    "this_offer_blocked_tip1_2": "此筆因阻擋派發，請問是否仍要派發",
+    "summary_tip": "提供會員自註冊日起至今的各項累計數據統計",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -403,6 +415,10 @@ export default {
     "username": "名稱",
     "remark": "備註",
     "file_download": "檔案下載",
+    "confirm_proceed_payment": "确定同意付款？",
+    "no_response_paid": "系统尚未收到回应，确认后将视为付款成功，无法取消。请确保已付款。",
+    "confirm_reject_payment": "确定拒绝付款？",
+    "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
     "changePassword": {
       "original_password": "原始密碼",
       "new_password": "新密碼",
@@ -557,7 +573,19 @@ export default {
     "ai_settings": "AI 設定",
     "proxy_settings": "代理設定",
     "agent_report": "代理報表",
+<<<<<<< HEAD
     "sales_assistant": "銷售助手"
+=======
+    "sales_assistant": "銷售助手",
+    "ai_kol_post_schedule": "AI KOL貼文排程",
+    "invitation_bonus": "邀請禮金",
+    "invitation_bonus_settings": "邀請禮金設定",
+    "invitation_roulette": "邀請輪盤",
+    "agent_quota": "代理額度調整",
+    "personal_profit_loss": "個人盈虧",
+    "risk_control_settings": "風控設定",
+    "chat_room": "聊天室"
+>>>>>>> main
   },
   "btn": {
     "query": "篩選",
@@ -643,7 +671,18 @@ export default {
     "check_the_details": "查看詳情",
     "add_call_tasks": "新增呼叫任務",
     "translate": "翻譯",
+<<<<<<< HEAD
     "recalculate": "重新計算"
+=======
+    "recalculate": "重新計算",
+    "add_schedule": "新增排程",
+    "purchase_point_credits": "購買AI Point點數",
+    "submit_order": "提交訂單",
+    "download_images": "下載圖片",
+    "add_quota": "增加額度",
+    "remove_quota": "扣除額度",
+    "risk_control_lock": "風控鎖單"
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -806,7 +845,9 @@ export default {
     "shareholder_account": "股東帳號",
     "x_second": "{num} 秒",
     "no_reload": "不自動刷新",
-    "is_betting": "可否投注"
+    "is_betting": "可否投注",
+    "aurora_admin_agent_account": "代理ID",
+    "code": "單號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1066,6 +1107,7 @@ export default {
     "deposit_and_withdrawal_number": "存/取款編號",
     "motion": "動作",
     "total_deposit": "存款總額",
+    "total_withdraw": "提現總額",
     "auditors": "審核人員",
     "agent_ID": "代理ID",
     "site_operation": "站點營運",
@@ -1082,6 +1124,7 @@ export default {
     "member_details": "會員明細",
     "cash_flow_details": "金流明細",
     "withdrawal_details": "出款明細",
+    "withdrawal_info": "出款訊息",
     "deposit_details": "存款明细",
     "private_remark": "內部備註",
     "cash_flow_project": "金流項目",
@@ -1113,6 +1156,7 @@ export default {
     "total_bet_amount": "總投注金額",
     "total_effective_bet_amount": "總有效投注金額",
     "total_profit_and_loss_amount": "總盈虧金額",
+    "total_profit": "總盈虧",
     "total_activity_amount": "總活動金額",
     "no_distribute_reason": "未派發原因",
     "bank_card_name": "銀行卡名稱",
@@ -1258,7 +1302,25 @@ export default {
     "task_name": "呼叫任務名稱",
     "import_number": "成功導入數",
     "answer_number": "接通數",
+<<<<<<< HEAD
     "other_fees": "其他費用"
+=======
+    "other_fees": "其他費用",
+    "post_type": "貼文類型",
+    "post_schedule": "貼文排程",
+    "platform_selection": "平台選擇",
+    "repeat_schedule": "重複排程",
+    "publish_date": "發佈日期時間",
+    "created_by": "建立人員",
+    "language": "語言",
+    "issue_no": "期號",
+    "last_updated": "最後更新人員",
+    "first_deposit_at": "首存時間",
+    "cumulative_valid_new_members": "累計有效新會員人數",
+    "created_by_account": "操作人",
+    "updated_time": "更新時間",
+    "total_bet": "總投注金額"
+>>>>>>> main
   },
   "message": {
     "success": "成功",
@@ -1277,7 +1339,14 @@ export default {
     "level_id_cannot_be_empty": "等級 ID 不能為空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失敗",
+<<<<<<< HEAD
     "published_successfully": "發佈成功"
+=======
+    "published_successfully": "發佈成功",
+    "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
+    "agent_quota_no_balance": "代理餘額不足無法完成加款操作",
+    "order_locked_successfully": "鎖單成功"
+>>>>>>> main
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -1336,6 +1405,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "一列滑動",
+    "multiple_rows_scroll": "多列滑動",
     "multiple_columns": "多列",
     "custom_sorting": "自訂排序",
     "random_sorting": "隨機排序",
@@ -1359,6 +1429,7 @@ export default {
     "supplier_sorting": "供應商排序",
     "click_add_entrance": "點擊新增入口",
     "display_quantity_per_colum": "每列顯示數量",
+    "how_many_rows": "顯示幾列",
     "page_address": "頁面位址",
     "page_url": "頁面網址",
     "about_us": "關於我們",
@@ -1373,7 +1444,8 @@ export default {
     "playerRejectButton": "玩家拒絕按鈕內容",
     "popImgUpload": "彈窗圖片上傳",
     "popWindowTitle": "彈窗標題",
-    "view_all": "顯示查看全部"
+    "view_all": "顯示查看全部",
+    "column_3": "3列滑動"
   },
   "action_type": {
     "deposit": "存款",
@@ -1516,6 +1588,7 @@ export default {
     "please_enter_domain_name": "請輸入網域名稱",
     "please_enter_domain": "請輸入網域",
     "cannot_less_than": "不可小於",
+    "cannot_less_than_equa": "不可小於和等於",
     "cannot_be_approved": "此訂單已由玩家取消，無法通過",
     "cannot_be_rejected": "此訂單已由玩家取消，無法拒絕",
     "date_range_limit": "日期區間不可超過 {dateRangeLimit} 天",
@@ -1530,7 +1603,16 @@ export default {
     "the_audit_greater_than_0": "稽核倍數金額需大於0",
     "member_marked_tag": "此會員目前有標記阻擋派發標籤",
     "please_generate_image": "請先生成圖片與內容",
+<<<<<<< HEAD
     "please_select_KOL_account": "請選擇KOL帳號"
+=======
+    "please_select_KOL_account": "請選擇KOL帳號",
+    "download_failed": "下載失敗",
+    "please_select_preview_copy": "請選擇預覽文案",
+    "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
+    "active_member_cannot_empty": "「活躍會員數」不可為空",
+    "the_event_period_overlaps": "活動期間與現有活動重疊"
+>>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1732,7 +1814,26 @@ export default {
     "preview_copy": "預覽文案",
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
+<<<<<<< HEAD
     "preview_image": "預覽圖片"
+=======
+    "preview_image": "預覽圖片",
+    "agent_identity": "代理身份",
+    "generate_image_text": "生成圖文",
+    "regenerate_image": "重新生成圖片",
+    "settlement_toggle": "結算統計開關",
+    "active_member_completion_method": "活躍會員達成方式",
+    "single_qualifies": "單一幣別達成即符合條件",
+    "tiered_reward_settings": "階梯獎勵設定",
+    "member_display_name": "會員端顯示名稱",
+    "member_promotion_display": "會員端廣宣",
+    "add_invitation_bonus": "邀請禮金新增",
+    "edit_invitation_bonus": "邀請禮金編輯",
+    "active_criteria": "活躍條件",
+    "membership_level": "會員等級",
+    "please_enter_reward_amount": "請輸入獎勵金額",
+    "please_enter_active_members": "請輸入活躍會員人數"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1871,7 +1972,10 @@ export default {
     "fail": "失敗",
     "failed_tag_blocking": "失敗-標籤阻擋",
     "order_locked": "鎖單",
-    "membership_cancelled": "會員取消"
+    "membership_cancelled": "會員取消",
+    "risk_control_progress": "風控中",
+    "risk_control_locked": "風控鎖定",
+    "waiting_for_callback": "等待回調"
   },
   "first_deposit_type": {
     "yes": "是",
@@ -2032,7 +2136,8 @@ export default {
     "bonus_wallet_trans": "贈金轉帳",
     "affiliate_agent_rebate": "合營代理返佣",
     "referral_rebate": "上級返佣",
-    "bouns_gift": "禮金"
+    "bouns_gift": "禮金",
+    "profit_sharing_commission": "合盈股東返佣"
   },
   "kyc_type": {
     "id": "身分證",
@@ -2105,7 +2210,8 @@ export default {
     "area": "區域",
     "postal_code": "郵遞區號",
     "job_type_details": "工作性質詳情",
-    "income_source_details": "收入來源詳情"
+    "income_source_details": "收入來源詳情",
+    "member_as_agents": "会员注册自动成为代理"
   },
   "member_customize_column": {
     "male": "男",
@@ -2240,7 +2346,20 @@ export default {
     "brazil": "巴西",
     "more_than_items": "{limit}個以上",
     "more_than_units": "{limit}部以上",
+<<<<<<< HEAD
     "more_than_100000": "{limit}萬以上"
+=======
+    "more_than_100000": "{limit}萬以上",
+    "auto_renewal": "自動續約",
+    "select_marketing_budget_plan": "選擇行銷預算方案",
+    "your_remaining": "您剩餘的",
+    "exposure_platform": "曝光平台",
+    "please_select_platforms": "*请选择曝光平台（可多选），并以 % 分配视频数量。",
+    "exposure_time": "曝光时间",
+    "unit": "部",
+    "deduct": "扣款",
+    "convert": "換成"
+>>>>>>> main
   },
   "process_status": {
     "pendings": "待處理",
@@ -2250,5 +2369,21 @@ export default {
     "processing": "處理中",
     "success": "處理成功",
     "failed": "處理失敗"
+<<<<<<< HEAD
+=======
+  },
+  "progress_status": {
+    "not_started": "未開始",
+    "in_progress": "進行中",
+    "ended": "已結束"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "出款風控開關",
+    "withdrawal_risk_control_conditions": "出款風控條件",
+    "first_withdrawal": "首次提現",
+    "bonus_claimed": "提現前領取彩金",
+    "total_withdrawal": "總提現大於總充值",
+    "withdrawal_amount_than": "提現金額大於"
+>>>>>>> main
   }
 };
