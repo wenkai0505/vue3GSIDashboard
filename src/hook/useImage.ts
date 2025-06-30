@@ -100,6 +100,8 @@ export function useImage() {
     return `${VITE_APP_STATIC_RESOURCE_URL}/images/games/${productCode}/${gameType}/${gameCode}.png`
   }
   const dashboardImg = () => new URL(`../assets/images/common/dashboard.png`, import.meta.url).href
+  const commonImg = (file: string) => new URL(`../assets/images/common/${file}`, import.meta.url).href
+  const aiImg = (file: string) => new URL(`../assets/images/ai/${file}`, import.meta.url).href
 
   const adminLogo = () => new URL(`../assets/images/common/aurora_logo.png`, import.meta.url).href
   const adminFav = () => new URL(`../assets/images/common/aurora.ico`, import.meta.url).href
@@ -134,6 +136,8 @@ export function useImage() {
     setGameDefaultImg,
     getGametImg,
     dashboardImg,
+    commonImg,
+    aiImg,
     adminLogo,
     adminFav
   }
