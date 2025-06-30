@@ -48,7 +48,9 @@
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
               <q-td key="prize_amount" :props="props">
-                {{ moneyFormat(props.row.prize_amount, 2) }}
+                <span class="text-blue-7 cursor-pointer" @click="handleDetails(props.row)">
+                  {{ moneyFormat(props.row.prize_amount, 2) }}
+                </span>
               </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
@@ -92,7 +94,7 @@
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getMemberBetReportDetail } from "@/api/report"
+  import { getMemberBetReportDetail, getAgentWagerGameHistory } from "@/api/report"
   import type { GetMemberBettingReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -103,6 +105,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQueryStore } from "@/stores/queryStore"
   import { useUserInfo } from "@/hook/useUserInfo"
+  import { Notify } from "quasar"
 
   const { t } = useI18n()
   const isLoading = ref(false)
@@ -268,6 +271,26 @@
 
   function onAction() {
     window.open("https://i.imgur.com/PEEY4jc.png", "_blank")
+  }
+
+  async function handleDetails(data: any) {
+    console.log("details", data)
+    const response = await getAgentWagerGameHistory({
+      code: data.code,
+      productCode: data.product_code
+    })
+    if (response?.code === 0) {
+      console.log("Agent wager game history:", response)
+      window.open((response.data as any).content, "_blank")
+    } else {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 3000
+      })
+    }
   }
 </script>
 

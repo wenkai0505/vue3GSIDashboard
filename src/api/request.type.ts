@@ -1896,3 +1896,8 @@ export type EditMemberAgentQuota = BaseRequest & {
 export type GetReferralWheel = {
   date?: string
 }
+
+export type GetAgentWagerGameHistory = BaseRequest & {
+  code: string
+  productCode: number
+}
