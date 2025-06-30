@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "新增/编辑监控警示",
     "warning_amount": "警示额度",
     "game_list": "游戏清单",
+    "single_entry": "单一入口",
     "please_enter_title": "请输入内容标题",
     "export": "汇出",
     "virtualSport": "虚拟体育",
@@ -363,8 +364,6 @@ export default {
     "published": "已发布",
     "current_version": "当前版本",
     "calculating": "计算中",
-<<<<<<< HEAD
-=======
     "scheduling": "排程中",
     "bm": "馬來語",
     "numbers_only": "僅可填入數字",
@@ -374,7 +373,6 @@ export default {
     "agent_adjustment": "代理調整",
     "this_offer_blocked_tip1_2": "此笔因阻挡派发，请问是否仍要派发",
     "summary_tip": "提供会员自注册日起至今的各项累计数据统计",
->>>>>>> main
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -415,10 +413,11 @@ export default {
     "username": "名称",
     "remark": "备注",
     "file_download": "档案下载",
-    "confirm_proceed_payment": "確定同意付款？",
-    "no_response_paid": "系統尚未收到回應，確認後將視為付款成功，無法取消。請確保已付款。",
-    "confirm_reject_payment": "確定拒絕付款？",
-    "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
+    "confirm_proceed_payment": "确定同意付款？",
+    "no_response_paid": "系统尚未收到回应，确认后将视为付款成功，无法取消。请确保已付款。",
+    "confirm_reject_payment": "确定拒绝付款？",
+    "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
+    "opening_method": "开启方式设置",
     "changePassword": {
       "original_password": "原始密码",
       "new_password": "新密码",
@@ -573,9 +572,6 @@ export default {
     "ai_settings": "AI 設定",
     "proxy_settings": "代理设置",
     "agent_report": "代理報表",
-<<<<<<< HEAD
-    "sales_assistant": "销售助手"
-=======
     "sales_assistant": "销售助手",
     "ai_kol_post_schedule": "AI KOL贴文排程",
     "invitation_bonus": "邀请礼金",
@@ -584,8 +580,8 @@ export default {
     "agent_quota": "代理額度調整",
     "personal_profit_loss": "个人盈亏",
     "risk_control_settings": "风控设置",
-    "chat_room": "聊天室"
->>>>>>> main
+    "chat_room": "聊天室",
+    "product_management_image": "产品管理入口图"
   },
   "btn": {
     "query": "筛选",
@@ -671,9 +667,6 @@ export default {
     "check_the_details": "查看詳情",
     "add_call_tasks": "新增呼叫任務",
     "translate": "翻譯",
-<<<<<<< HEAD
-    "recalculate": "重新计算"
-=======
     "recalculate": "重新计算",
     "add_schedule": "新增排程",
     "purchase_point_credits": "购买AI Point点数",
@@ -682,7 +675,6 @@ export default {
     "add_quota": "增加額度",
     "remove_quota": "扣除額度",
     "risk_control_lock": "风控锁单"
->>>>>>> main
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -847,7 +839,11 @@ export default {
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
     "aurora_admin_agent_account": "代理ID",
-    "code": "單號"
+    "code": "單號",
+    "gsc_name": "集成名称",
+    "gsc_switch_status": "集成开关状态",
+    "product_status": "产品开关状态",
+    "product_code": "产品代码"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1302,9 +1298,6 @@ export default {
     "task_name": "呼叫任務名稱",
     "import_number": "成功导入数",
     "answer_number": "接通数",
-<<<<<<< HEAD
-    "other_fees": "其他费用"
-=======
     "other_fees": "其他费用",
     "post_type": "贴文类型",
     "post_schedule": "贴文排程",
@@ -1319,8 +1312,8 @@ export default {
     "cumulative_valid_new_members": "累计有效新会员人数",
     "created_by_account": "操作人",
     "updated_time": "更新时间",
-    "total_bet": "总投注金额"
->>>>>>> main
+    "total_bet": "总投注金额",
+    "risk_control_reason": "風控原因"
   },
   "message": {
     "success": "成功",
@@ -1339,14 +1332,10 @@ export default {
     "level_id_cannot_be_empty": "级别 ID 不能为空",
     "cancellation_successful": "取消成功",
     "cancellation_failed": "取消失败",
-<<<<<<< HEAD
-    "published_successfully": "发布成功"
-=======
     "published_successfully": "发布成功",
     "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
     "agent_quota_no_balance": "代理餘額不足無法完成加款操作",
     "order_locked_successfully": "锁单成功"
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -1603,16 +1592,12 @@ export default {
     "the_audit_greater_than_0": "稽核倍数金额需大于0",
     "member_marked_tag": "此会员目前已标记阻挡派发标签",
     "please_generate_image": "请先生成图片与内容",
-<<<<<<< HEAD
-    "please_select_KOL_account": "请选择KOL账号"
-=======
     "please_select_KOL_account": "请选择KOL账号",
     "download_failed": "下載失敗",
     "please_select_preview_copy": "请选择预览文案",
     "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于",
     "active_member_cannot_empty": "「活跃会员数」不可为空",
     "the_event_period_overlaps": "活動期間與現有活動重疊"
->>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1814,9 +1799,6 @@ export default {
     "preview_copy": "预览文案",
     "generate_copy": "生成文案",
     "please_provide_copywriting_keywords": "請提供文案關鍵字",
-<<<<<<< HEAD
-    "preview_image": "预览图片"
-=======
     "preview_image": "预览图片",
     "agent_identity": "代理身分",
     "generate_image_text": "生成图文",
@@ -1833,7 +1815,6 @@ export default {
     "membership_level": "会员等级",
     "please_enter_reward_amount": "请输入奖励金额",
     "please_enter_active_members": "请输入活跃会员人数"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2346,9 +2327,6 @@ export default {
     "brazil": "巴西",
     "more_than_items": "{limit}个以上",
     "more_than_units": "{limit}部以上",
-<<<<<<< HEAD
-    "more_than_100000": "{limit}万以上"
-=======
     "more_than_100000": "{limit}万以上",
     "auto_renewal": "自动续约",
     "select_marketing_budget_plan": "选择行销预算方案",
@@ -2359,7 +2337,6 @@ export default {
     "unit": "部",
     "deduct": "扣款",
     "convert": "换成"
->>>>>>> main
   },
   "process_status": {
     "pendings": "待处理",
@@ -2369,8 +2346,6 @@ export default {
     "processing": "处理中",
     "success": "处理成功",
     "failed": "处理失败"
-<<<<<<< HEAD
-=======
   },
   "progress_status": {
     "not_started": "未开始",
@@ -2383,7 +2358,7 @@ export default {
     "first_withdrawal": "首次提現",
     "bonus_claimed": "提現前領取彩金",
     "total_withdrawal": "總提現大於總充值",
-    "withdrawal_amount_than": "提現金額大於"
->>>>>>> main
+    "withdrawal_amount_than": "提現金額大於",
+    "withdrawal_amount_than_set": "提现金额大于设定金额"
   }
 };

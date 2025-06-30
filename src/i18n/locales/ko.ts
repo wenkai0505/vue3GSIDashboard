@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -363,8 +364,6 @@ export default {
     "published": "",
     "current_version": "",
     "calculating": "",
-<<<<<<< HEAD
-=======
     "scheduling": "",
     "bm": "Malay",
     "numbers_only": "",
@@ -374,7 +373,6 @@ export default {
     "agent_adjustment": "에이전트 조정",
     "this_offer_blocked_tip1_2": "",
     "summary_tip": "회원 가입일 이후 누적된 모든 데이터의 요약을 제공합니다.",
->>>>>>> main
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -419,6 +417,7 @@ export default {
     "no_response_paid": "",
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -573,9 +572,6 @@ export default {
     "ai_settings": "AI 설정",
     "proxy_settings": "",
     "agent_report": "",
-<<<<<<< HEAD
-    "sales_assistant": "영업 보조"
-=======
     "sales_assistant": "영업 보조",
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
@@ -584,8 +580,8 @@ export default {
     "agent_quota": "에이전트 할당량 조정",
     "personal_profit_loss": "개인 손익",
     "risk_control_settings": "",
-    "chat_room": "채팅방"
->>>>>>> main
+    "chat_room": "채팅방",
+    "product_management_image": ""
   },
   "btn": {
     "query": "",
@@ -671,9 +667,6 @@ export default {
     "check_the_details": "세부 사항 확인",
     "add_call_tasks": "통화 작업 추가",
     "translate": "번역",
-<<<<<<< HEAD
-    "recalculate": ""
-=======
     "recalculate": "",
     "add_schedule": "",
     "purchase_point_credits": "",
@@ -682,7 +675,6 @@ export default {
     "add_quota": "쿼터 추가",
     "remove_quota": "쿼터 제거",
     "risk_control_lock": ""
->>>>>>> main
   },
   "game": {
     "bingoKitty": "",
@@ -847,7 +839,11 @@ export default {
     "no_reload": "Tidak memuat ulang",
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": "코드"
+    "code": "코드",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1302,9 +1298,6 @@ export default {
     "task_name": "",
     "import_number": "",
     "answer_number": "",
-<<<<<<< HEAD
-    "other_fees": ""
-=======
     "other_fees": "",
     "post_type": "",
     "post_schedule": "",
@@ -1319,8 +1312,8 @@ export default {
     "cumulative_valid_new_members": "",
     "created_by_account": "운영자",
     "updated_time": "업데이트 시간",
-    "total_bet": "총 베팅 금액"
->>>>>>> main
+    "total_bet": "총 베팅 금액",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -1339,14 +1332,10 @@ export default {
     "level_id_cannot_be_empty": "레벨 ID는 비어 있을 수 없습니다",
     "cancellation_successful": "",
     "cancellation_failed": "",
-<<<<<<< HEAD
-    "published_successfully": ""
-=======
     "published_successfully": "",
     "agent_quota_error": "지정된 계정은 에이전트가 아니므로 쿼터를 조정할 수 없습니다.",
     "agent_quota_no_balance": "에이전트의 잔액이 부족하여 크레딧 작업을 완료할 수 없습니다.",
     "order_locked_successfully": ""
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "",
@@ -1603,16 +1592,12 @@ export default {
     "the_audit_greater_than_0": "",
     "member_marked_tag": "",
     "please_generate_image": "",
-<<<<<<< HEAD
-    "please_select_KOL_account": ""
-=======
     "please_select_KOL_account": "",
     "download_failed": "다운로드 실패",
     "please_select_preview_copy": "",
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": ""
->>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1814,9 +1799,6 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-<<<<<<< HEAD
-    "preview_image": ""
-=======
     "preview_image": "",
     "agent_identity": "",
     "generate_image_text": "",
@@ -1833,7 +1815,6 @@ export default {
     "membership_level": "",
     "please_enter_reward_amount": "",
     "please_enter_active_members": ""
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2346,9 +2327,6 @@ export default {
     "brazil": "",
     "more_than_items": "",
     "more_than_units": "",
-<<<<<<< HEAD
-    "more_than_100000": ""
-=======
     "more_than_100000": "",
     "auto_renewal": "",
     "select_marketing_budget_plan": "",
@@ -2359,7 +2337,6 @@ export default {
     "unit": "",
     "deduct": "",
     "convert": ""
->>>>>>> main
   },
   "process_status": {
     "pendings": "",
@@ -2369,8 +2346,6 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
-<<<<<<< HEAD
-=======
   },
   "progress_status": {
     "not_started": "",
@@ -2383,7 +2358,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
->>>>>>> main
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

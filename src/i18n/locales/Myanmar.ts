@@ -1,11 +1,5 @@
 export default {
   "common": {
-<<<<<<< HEAD
-    "member": "",
-    "call_failed": "",
-    "external_information": "",
-    "validate": {}
-=======
     "agent": "",
     "general_agent": "",
     "money_report": "",
@@ -264,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -412,13 +407,13 @@ export default {
     "of": "",
     "to": "",
     "items": ""
->>>>>>> main
   },
   "dialog": {
     "account": "",
     "username": "",
     "remark": "",
     "file_download": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -580,7 +575,8 @@ export default {
     "invitation_roulette": "",
     "agent_quota": "",
     "personal_profit_loss": "",
-    "risk_control_settings": ""
+    "risk_control_settings": "",
+    "product_management_image": ""
   },
   "btn": {
     "query": "",
@@ -838,7 +834,11 @@ export default {
     "no_reload": "",
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": ""
+    "code": "",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1304,7 +1304,8 @@ export default {
     "first_deposit_at": "",
     "created_by_account": "",
     "updated_time": "",
-    "total_bet": ""
+    "total_bet": "",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -2080,78 +2081,6 @@ export default {
     "achieved_in_all_currencies": "",
     "single_currency_achieved": ""
   },
-<<<<<<< HEAD
-  "menu": {
-    "ai_settings": ""
-  },
-  "btn": {
-    "pop_up_switch": "Pop-up na switch",
-    "check_the_details": "",
-    "add_call_tasks": ""
-  },
-  "game": {},
-  "step_label": {},
-  "step_tip": {},
-  "step_input_tip": {},
-  "query_params": {},
-  "table_header": {},
-  "message": {},
-  "member_level": {},
-  "reward_type": {},
-  "reward_status": {},
-  "commission_group": {},
-  "member_tag_type": {},
-  "download_type": {},
-  "download_object": {},
-  "cms": {},
-  "action_type": {},
-  "currency": {},
-  "statistics_label": {},
-  "settlement_type": {},
-  "error_msg": {},
-  "page_log_type": {},
-  "permission_level": {},
-  "announcement_type": {},
-  "event_type": {},
-  "category_type": {},
-  "distribution_type": {},
-  "promo_time": {},
-  "auto_payout_reason": {},
-  "edit_form": {
-    "minimum_first_deposit": ""
-  },
-  "block_dispatch_tag": {},
-  "membership_level": {},
-  "bank_card": {},
-  "announcement_tag": {},
-  "electronic_wallet": {},
-  "website_settings": {},
-  "site_operation_type": {},
-  "settlement_cycle": {},
-  "send_type": {},
-  "level_up_condition_since": {},
-  "protect_level": {},
-  "block_tag": {},
-  "fund_method_type": {},
-  "service_type": {},
-  "display_object_type": {},
-  "save_status_type": {},
-  "first_deposit_type": {},
-  "tier_when_depositing": {},
-  "payer_list": {},
-  "operator_list": {},
-  "gift_type": {},
-  "week_abridge": {},
-  "week_full": {},
-  "site_message_type": {},
-  "announcement_object": {},
-  "account_management": {},
-  "permission_menu": {},
-  "chart_header": {},
-  "repeat_distribution_type": {},
-  "level_up_type": {},
-=======
->>>>>>> main
   "receive_status": {
     "received": "",
     "unaccalimed": "",
@@ -2159,17 +2088,6 @@ export default {
     "overdue": "",
     "receive_status": "状态接收"
   },
-<<<<<<< HEAD
-  "account_flow_type": {},
-  "kyc_type": {},
-  "kyc_status": {},
-  "kyc_common": {},
-  "website_settings_reg": {},
-  "member_customize_column": {},
-  "promotion": {},
-  "ads_marketing_service": {},
-  "process_status": {}
-=======
   "account_flow_type": {
     "deposit": "",
     "withdrawal": "",
@@ -2423,7 +2341,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
->>>>>>> main
 };

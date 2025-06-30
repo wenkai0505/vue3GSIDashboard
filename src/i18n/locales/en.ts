@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
     "warning_amount": "Warning Amount",
     "game_list": "Game list",
+    "single_entry": "Single Entry",
     "please_enter_title": "Please Enter Title",
     "export": "Export",
     "virtualSport": "Virtual sport",
@@ -363,8 +364,6 @@ export default {
     "published": "Published",
     "current_version": "Current Version",
     "calculating": "Calculating",
-<<<<<<< HEAD
-=======
     "scheduling": "Scheduling",
     "bm": "Malay",
     "numbers_only": "Numbers only",
@@ -374,7 +373,6 @@ export default {
     "agent_adjustment": "Agent Adjustment",
     "this_offer_blocked_tip1_2": "This entry is blocked from distribution. Do you still want to proceed?",
     "summary_tip": "Provides a summary of all accumulated data for the member since the date of registration.",
->>>>>>> main
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -419,6 +417,7 @@ export default {
     "no_response_paid": "No response from system yet. Once confirmed, payment will be considered successful and cannot be canceled. Please ensure you have paid.",
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
+    "opening_method": "Opening Method Setting",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -573,9 +572,6 @@ export default {
     "ai_settings": "AI settings",
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
-<<<<<<< HEAD
-    "sales_assistant": "Sales Assistant"
-=======
     "sales_assistant": "Sales Assistant",
     "ai_kol_post_schedule": "AI KOL Post Schedule",
     "invitation_bonus": "Invitation Bonus",
@@ -584,8 +580,8 @@ export default {
     "agent_quota": "Agent Quota Adjustment",
     "personal_profit_loss": "Personal Profit and Loss",
     "risk_control_settings": "Risk Control Settings",
-    "chat_room": "Chat Room"
->>>>>>> main
+    "chat_room": "Chat Room",
+    "product_management_image": "Product Management Entry Image"
   },
   "btn": {
     "query": "params",
@@ -671,9 +667,6 @@ export default {
     "check_the_details": "Check the details",
     "add_call_tasks": "Add call tasks",
     "translate": "Translate",
-<<<<<<< HEAD
-    "recalculate": "Recalculate"
-=======
     "recalculate": "Recalculate",
     "add_schedule": "Add Schedule",
     "purchase_point_credits": "Purchase AI Point credits",
@@ -682,7 +675,6 @@ export default {
     "add_quota": "Add Quota",
     "remove_quota": "Remove Quota",
     "risk_control_lock": "Risk Control Order Lock"
->>>>>>> main
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -847,7 +839,11 @@ export default {
     "no_reload": "No Reload",
     "is_betting": "Betting",
     "aurora_admin_agent_account": "Agent ID",
-    "code": "Code"
+    "code": "Code",
+    "gsc_name": "Integration Name",
+    "gsc_switch_status": "Integration Toggle Status",
+    "product_status": "Product Toggle Status",
+    "product_code": "Product Code"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1302,9 +1298,6 @@ export default {
     "task_name": "Call Task Name",
     "import_number": "Successful Import Number",
     "answer_number": "Answer Number",
-<<<<<<< HEAD
-    "other_fees": "Other Fees"
-=======
     "other_fees": "Other Fees",
     "post_type": "Post Type",
     "post_schedule": "Post Schedule",
@@ -1319,8 +1312,8 @@ export default {
     "cumulative_valid_new_members": "Cumulative Valid New Members",
     "created_by_account": "Operator",
     "updated_time": "Updated Time",
-    "total_bet": "Total Bet Amount"
->>>>>>> main
+    "total_bet": "Total Bet Amount",
+    "risk_control_reason": "Risk Control Reason"
   },
   "message": {
     "success": "Success",
@@ -1339,14 +1332,10 @@ export default {
     "level_id_cannot_be_empty": "Level ID cannot be empty",
     "cancellation_successful": "Cancellation successful",
     "cancellation_failed": "Cancellation failed",
-<<<<<<< HEAD
-    "published_successfully": "Published successfully"
-=======
     "published_successfully": "Published successfully",
     "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
     "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation.",
     "order_locked_successfully": "Order Locked Successfully"
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1603,16 +1592,12 @@ export default {
     "the_audit_greater_than_0": "The audit multiple amount must be greater than 0.",
     "member_marked_tag": "This member is currently marked to block distribution tags",
     "please_generate_image": "Please generate the image and content first",
-<<<<<<< HEAD
-    "please_select_KOL_account": "Please select a KOL account"
-=======
     "please_select_KOL_account": "Please select a KOL account",
     "download_failed": "Download Failed",
     "please_select_preview_copy": "Please select preview copy",
     "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to",
     "active_member_cannot_empty": "Active member count cannot be empty",
     "the_event_period_overlaps": "The event period overlaps with an existing event"
->>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1814,9 +1799,6 @@ export default {
     "preview_copy": "Preview Copy",
     "generate_copy": "Generate Copy",
     "please_provide_copywriting_keywords": "Please provide copywriting keywords",
-<<<<<<< HEAD
-    "preview_image": "Preview Image"
-=======
     "preview_image": "Preview Image",
     "agent_identity": "Agent Identity",
     "generate_image_text": "Generate image & text",
@@ -1833,7 +1815,6 @@ export default {
     "membership_level": "Membership Level",
     "please_enter_reward_amount": "Please enter the reward amount",
     "please_enter_active_members": "Please enter the number of active members"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2346,9 +2327,6 @@ export default {
     "brazil": "Brazil",
     "more_than_items": "more than {limit} items",
     "more_than_units": "more than {limit} units",
-<<<<<<< HEAD
-    "more_than_100000": "more than {limit}"
-=======
     "more_than_100000": "more than {limit}",
     "auto_renewal": "Auto Renewal",
     "select_marketing_budget_plan": "Select marketing budget plan",
@@ -2359,7 +2337,6 @@ export default {
     "unit": "unit",
     "deduct": "Deduct",
     "convert": "Convert"
->>>>>>> main
   },
   "process_status": {
     "pendings": "Pending",
@@ -2369,8 +2346,6 @@ export default {
     "processing": "Processing",
     "success": "Success",
     "failed": "Failed"
-<<<<<<< HEAD
-=======
   },
   "progress_status": {
     "not_started": "Not Started",
@@ -2383,7 +2358,7 @@ export default {
     "first_withdrawal": "First Withdrawal",
     "bonus_claimed": "Bonus Claimed Before Withdrawal",
     "total_withdrawal": "Total Withdrawal > Total Deposit",
-    "withdrawal_amount_than": "Withdrawal Amount Greater Than"
->>>>>>> main
+    "withdrawal_amount_than": "Withdrawal Amount Greater Than",
+    "withdrawal_amount_than_set": "Withdrawal amount exceeds the set limit"
   }
 };

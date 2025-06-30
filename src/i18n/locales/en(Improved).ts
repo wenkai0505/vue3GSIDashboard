@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -363,8 +364,6 @@ export default {
     "published": "",
     "current_version": "",
     "calculating": "",
-<<<<<<< HEAD
-=======
     "scheduling": "",
     "bm": "",
     "numbers_only": "",
@@ -374,7 +373,6 @@ export default {
     "agent_adjustment": "",
     "this_offer_blocked_tip1_2": "",
     "summary_tip": "",
->>>>>>> main
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -419,6 +417,7 @@ export default {
     "no_response_paid": "",
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -573,9 +572,6 @@ export default {
     "ai_settings": "",
     "proxy_settings": "",
     "agent_report": "",
-<<<<<<< HEAD
-    "sales_assistant": ""
-=======
     "sales_assistant": "",
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
@@ -584,8 +580,8 @@ export default {
     "agent_quota": "",
     "personal_profit_loss": "",
     "risk_control_settings": "",
-    "chat_room": ""
->>>>>>> main
+    "chat_room": "",
+    "product_management_image": ""
   },
   "btn": {
     "query": "",
@@ -671,9 +667,6 @@ export default {
     "check_the_details": "",
     "add_call_tasks": "",
     "translate": "",
-<<<<<<< HEAD
-    "recalculate": ""
-=======
     "recalculate": "",
     "add_schedule": "",
     "purchase_point_credits": "",
@@ -682,7 +675,6 @@ export default {
     "add_quota": "",
     "remove_quota": "",
     "risk_control_lock": ""
->>>>>>> main
   },
   "game": {
     "bingoKitty": "",
@@ -845,13 +837,13 @@ export default {
     "shareholder_account": "",
     "x_second": "{num} seconds",
     "no_reload": "No Reload",
-<<<<<<< HEAD
-    "is_betting": ""
-=======
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": ""
->>>>>>> main
+    "code": "",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1306,9 +1298,6 @@ export default {
     "task_name": "",
     "import_number": "",
     "answer_number": "",
-<<<<<<< HEAD
-    "other_fees": ""
-=======
     "other_fees": "",
     "post_type": "",
     "post_schedule": "",
@@ -1323,8 +1312,8 @@ export default {
     "cumulative_valid_new_members": "",
     "created_by_account": "",
     "updated_time": "",
-    "total_bet": ""
->>>>>>> main
+    "total_bet": "",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -1343,14 +1332,10 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-<<<<<<< HEAD
-    "published_successfully": ""
-=======
     "published_successfully": "",
     "agent_quota_error": "",
     "agent_quota_no_balance": "",
     "order_locked_successfully": ""
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "",
@@ -1607,16 +1592,12 @@ export default {
     "the_audit_greater_than_0": "",
     "member_marked_tag": "",
     "please_generate_image": "",
-<<<<<<< HEAD
-    "please_select_KOL_account": ""
-=======
     "please_select_KOL_account": "",
     "download_failed": "",
     "please_select_preview_copy": "",
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": ""
->>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1818,9 +1799,6 @@ export default {
     "preview_copy": "",
     "generate_copy": "",
     "please_provide_copywriting_keywords": "",
-<<<<<<< HEAD
-    "preview_image": ""
-=======
     "preview_image": "",
     "agent_identity": "",
     "generate_image_text": "",
@@ -1837,7 +1815,6 @@ export default {
     "membership_level": "",
     "please_enter_reward_amount": "",
     "please_enter_active_members": ""
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2350,9 +2327,6 @@ export default {
     "brazil": "",
     "more_than_items": "",
     "more_than_units": "",
-<<<<<<< HEAD
-    "more_than_100000": ""
-=======
     "more_than_100000": "",
     "auto_renewal": "",
     "select_marketing_budget_plan": "",
@@ -2363,7 +2337,6 @@ export default {
     "unit": "",
     "deduct": "",
     "convert": ""
->>>>>>> main
   },
   "process_status": {
     "pendings": "",
@@ -2373,8 +2346,6 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
-<<<<<<< HEAD
-=======
   },
   "progress_status": {
     "not_started": "",
@@ -2387,7 +2358,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
->>>>>>> main
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

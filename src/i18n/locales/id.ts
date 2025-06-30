@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Tambah/Edit Peringatan Pemantauan",
     "warning_amount": "Jumlah Peringatan",
     "game_list": "Daftar Permainan",
+    "single_entry": "Entri Tunggal",
     "please_enter_title": "Harap masukkan judul",
     "export": "Ekspor",
     "virtualSport": "Olahraga Virtual",
@@ -363,8 +364,6 @@ export default {
     "published": "Publikasi berhasil",
     "current_version": "Versi Saat Ini",
     "calculating": "Sedang menghitung",
-<<<<<<< HEAD
-=======
     "scheduling": "Menjadwalkan",
     "bm": "Malay",
     "numbers_only": "Hanya boleh isi angka",
@@ -374,7 +373,6 @@ export default {
     "agent_adjustment": "Penyesuaian Agen",
     "this_offer_blocked_tip1_2": "Entri ini diblokir untuk distribusi. Apakah Anda masih ingin melanjutkan?",
     "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
->>>>>>> main
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -419,6 +417,7 @@ export default {
     "no_response_paid": "",
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
+    "opening_method": "Pengaturan Metode Pembukaan",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -573,9 +572,6 @@ export default {
     "ai_settings": "Pengaturan AI",
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
-<<<<<<< HEAD
-    "sales_assistant": "Asisten Penjualan"
-=======
     "sales_assistant": "Asisten Penjualan",
     "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
     "invitation_bonus": "Bonus Undangan",
@@ -584,8 +580,8 @@ export default {
     "agent_quota": "Penyesuaian Kuota Agen",
     "personal_profit_loss": "Laba dan Rugi Pribadi",
     "risk_control_settings": "Pengaturan Kontrol Risiko",
-    "chat_room": "Ruang obrolan"
->>>>>>> main
+    "chat_room": "Ruang obrolan",
+    "product_management_image": "Gambar Entri Manajemen Produk"
   },
   "btn": {
     "query": "parameter",
@@ -671,9 +667,6 @@ export default {
     "check_the_details": "Periksa detail",
     "add_call_tasks": "Tambah tugas panggilan",
     "translate": "Terjemahan ",
-<<<<<<< HEAD
-    "recalculate": "Hitung ulang"
-=======
     "recalculate": "Hitung ulang",
     "add_schedule": "Tambah Jadwal",
     "purchase_point_credits": "Beli kredit AI Point",
@@ -682,7 +675,6 @@ export default {
     "add_quota": "Tambah Kuota",
     "remove_quota": "Hapus Kuota",
     "risk_control_lock": "Pesanan Dikunci oleh Pengawasan Risiko"
->>>>>>> main
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -847,7 +839,11 @@ export default {
     "no_reload": "No recargar",
     "is_betting": "Apakah bisa bertaruh",
     "aurora_admin_agent_account": "ID Agen",
-    "code": "Kode"
+    "code": "Kode",
+    "gsc_name": "Nama Integrasi",
+    "gsc_switch_status": "Status Saklar Integrasi",
+    "product_status": "Status Saklar Produk",
+    "product_code": "Kode Produk"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1302,9 +1298,6 @@ export default {
     "task_name": "Nama Tugas Panggilan",
     "import_number": "Jumlah Impor Berhasil",
     "answer_number": "Jumlah Jawaban",
-<<<<<<< HEAD
-    "other_fees": "Biaya lain"
-=======
     "other_fees": "Biaya lain",
     "post_type": "Jenis Postingan",
     "post_schedule": "Jadwal Postingan",
@@ -1319,8 +1312,8 @@ export default {
     "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
-    "total_bet": "Jumlah Taruhan"
->>>>>>> main
+    "total_bet": "Jumlah Taruhan",
+    "risk_control_reason": "Alasan kontrol risiko"
   },
   "message": {
     "success": "Sukses",
@@ -1339,14 +1332,10 @@ export default {
     "level_id_cannot_be_empty": "ID Level tidak boleh kosong",
     "cancellation_successful": "Pembatalan berhasil",
     "cancellation_failed": "Pembatalan gagal",
-<<<<<<< HEAD
-    "published_successfully": "Berhasil dipublikasikan"
-=======
     "published_successfully": "Berhasil dipublikasikan",
     "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
     "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
     "order_locked_successfully": "Pesanan berhasil dikunci"
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1603,16 +1592,12 @@ export default {
     "the_audit_greater_than_0": "Jumlah kelipatan audit harus lebih dari 0.",
     "member_marked_tag": "Anggota ini saat ini ditandai untuk memblokir tag distribusi.",
     "please_generate_image": "Silakan buat gambar dan konten terlebih dahulu",
-<<<<<<< HEAD
-    "please_select_KOL_account": "Silakan pilih akun KOL"
-=======
     "please_select_KOL_account": "Silakan pilih akun KOL",
     "download_failed": "Unduh Gagal",
     "please_select_preview_copy": "Silakan pilih salinan pratinjau",
     "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan",
     "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada"
->>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1814,9 +1799,6 @@ export default {
     "preview_copy": "Pratinjau Salinan",
     "generate_copy": "Hasilkan Salinan",
     "please_provide_copywriting_keywords": "Mohon berikan kata kunci teks",
-<<<<<<< HEAD
-    "preview_image": "Pratinjau Gambar"
-=======
     "preview_image": "Pratinjau Gambar",
     "agent_identity": "Identitas Agen",
     "generate_image_text": "Hasilkan gambar & teks",
@@ -1833,7 +1815,6 @@ export default {
     "membership_level": "Tingkat Keanggotaan",
     "please_enter_reward_amount": "Silakan masukkan jumlah hadiah",
     "please_enter_active_members": "Silakan masukkan jumlah anggota aktif"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2346,9 +2327,6 @@ export default {
     "brazil": "Brasil",
     "more_than_items": "lebih dari {limit} buah",
     "more_than_units": "lebih dari {limit} unit",
-<<<<<<< HEAD
-    "more_than_100000": "lebih dari {limit} ribu"
-=======
     "more_than_100000": "lebih dari {limit} ribu",
     "auto_renewal": "Perpanjangan otomatis",
     "select_marketing_budget_plan": "Pilih paket anggaran pemasaran",
@@ -2359,7 +2337,6 @@ export default {
     "unit": "video",
     "deduct": "Potong",
     "convert": "Konversi"
->>>>>>> main
   },
   "process_status": {
     "pendings": "Tertunda",
@@ -2369,8 +2346,6 @@ export default {
     "processing": "Sedang diproses",
     "success": "Berhasil",
     "failed": "Gagal"
-<<<<<<< HEAD
-=======
   },
   "progress_status": {
     "not_started": "Belum Dimulai",
@@ -2383,7 +2358,7 @@ export default {
     "first_withdrawal": "Penarikan pertama",
     "bonus_claimed": "Mengklaim bonus sebelum penarikan",
     "total_withdrawal": "Total penarikan > Total deposit",
-    "withdrawal_amount_than": "Penarikan lebih besar dari"
->>>>>>> main
+    "withdrawal_amount_than": "Penarikan lebih besar dari",
+    "withdrawal_amount_than_set": "Jumlah penarikan melebihi batas yang ditetapkan"
   }
 };

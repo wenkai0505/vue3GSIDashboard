@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "เพิ่ม/แก้ไขการแจ้งเตือนการตรวจสอบ",
     "warning_amount": "จำนวนคำเตือน",
     "game_list": "รายการเกม",
+    "single_entry": "ทางเข้าเดียว",
     "please_enter_title": "กรุณากรอกชื่อเรื่อง",
     "export": "ส่งออก",
     "virtualSport": "กีฬาเสมือนจริง",
@@ -363,8 +364,6 @@ export default {
     "published": "เผยแพร่แล้ว",
     "current_version": "เวอร์ชันปัจจุบัน",
     "calculating": "กำลังคำนวณ",
-<<<<<<< HEAD
-=======
     "scheduling": "กำลังตั้งเวลา",
     "bm": "Malay",
     "numbers_only": "ใส่ได้เฉพาะตัวเลขเท่านั้น",
@@ -374,7 +373,6 @@ export default {
     "agent_adjustment": "การปรับตัวแทน",
     "this_offer_blocked_tip1_2": "รายการนี้ถูกบล็อกการแจกจ่าย ต้องการดำเนินการต่อหรือไม่？",
     "summary_tip": "登録日からの累積データの概要を提供",
->>>>>>> main
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -419,6 +417,7 @@ export default {
     "no_response_paid": "ระบบยังไม่ได้รับการตอบกลับ หลังจากยืนยันแล้วจะถือว่าการชำระเงินสำเร็จและไม่สามารถยกเลิกได้ โปรดตรวจสอบให้แน่ใจว่าคุณได้ชำระเงินแล้ว",
     "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
     "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
+    "opening_method": "การตั้งค่าวิธีการเปิด",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -573,9 +572,6 @@ export default {
     "ai_settings": "การตั้งค่า AI",
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
-<<<<<<< HEAD
-    "sales_assistant": "ผู้ช่วยฝ่ายขาย"
-=======
     "sales_assistant": "ผู้ช่วยฝ่ายขาย",
     "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
     "invitation_bonus": "โบนัสเชิญชวน",
@@ -584,8 +580,8 @@ export default {
     "agent_quota": "การปรับโควตาตัวแทน",
     "personal_profit_loss": "ขาดทุนและกำไรส่วนบุคคล",
     "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
-    "chat_room": "ห้องแชท"
->>>>>>> main
+    "chat_room": "ห้องแชท",
+    "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -671,9 +667,6 @@ export default {
     "check_the_details": "ตรวจสอบรายละเอียด",
     "add_call_tasks": "เพิ่มงานโทรศัพท์",
     "translate": "ปุ่มแปล",
-<<<<<<< HEAD
-    "recalculate": "คำนวณใหม่"
-=======
     "recalculate": "คำนวณใหม่",
     "add_schedule": "เพิ่มการตั้งเวลา",
     "purchase_point_credits": "ซื้อเครดิต AI Point",
@@ -682,7 +675,6 @@ export default {
     "add_quota": "เพิ่มโควต้า",
     "remove_quota": "ลดโควต้า",
     "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง"
->>>>>>> main
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -847,7 +839,11 @@ export default {
     "no_reload": "ไม่รีโหลด",
     "is_betting": "สามารถเดิมพันได้หรือไม่",
     "aurora_admin_agent_account": "รหัสตัวแทน",
-    "code": "รหัส"
+    "code": "รหัส",
+    "gsc_name": "ชื่อการรวม",
+    "gsc_switch_status": "สถานะสวิตช์การรวม",
+    "product_status": "สถานะสวิตช์ผลิตภัณฑ์",
+    "product_code": "รหัสสินค้า"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1302,9 +1298,6 @@ export default {
     "task_name": "ชื่อภารกิจเรียก",
     "import_number": "จำนวนการนำเข้าที่สำเร็จ",
     "answer_number": "จำนวนการเชื่อมต่อ",
-<<<<<<< HEAD
-    "other_fees": "ค่าธรรมเนียมอื่น ๆ"
-=======
     "other_fees": "ค่าธรรมเนียมอื่น ๆ",
     "post_type": "ประเภทโพสต์",
     "post_schedule": "ตารางโพสต์",
@@ -1319,8 +1312,8 @@ export default {
     "cumulative_valid_new_members": "จำนวนสมาชิกใหม่ที่มีผลรวมทั้งหมด",
     "created_by_account": "ผู้ดำเนินการ",
     "updated_time": "เวลาที่อัปเดต",
-    "total_bet": "จำนวนเงินเดิมพันรวม"
->>>>>>> main
+    "total_bet": "จำนวนเงินเดิมพันรวม",
+    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1339,14 +1332,10 @@ export default {
     "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
     "cancellation_successful": "ยกเลิกสำเร็จ",
     "cancellation_failed": "ยกเลิกไม่สำเร็จ",
-<<<<<<< HEAD
-    "published_successfully": "เผยแพร่สำเร็จแล้ว"
-=======
     "published_successfully": "เผยแพร่สำเร็จแล้ว",
     "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
     "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
     "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว"
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1603,16 +1592,12 @@ export default {
     "the_audit_greater_than_0": "จำนวนเงินคูณตรวจสอบต้องมากกว่า 0",
     "member_marked_tag": "สมาชิกนี้ถูกทำเครื่องหมายให้บล็อกแท็กการแจกจ่ายในขณะนี้",
     "please_generate_image": "กรุณาสร้างภาพและเนื้อหาก่อน",
-<<<<<<< HEAD
-    "please_select_KOL_account": "กรุณาเลือกบัญชี KOL"
-=======
     "please_select_KOL_account": "กรุณาเลือกบัญชี KOL",
     "download_failed": "ดาวน์โหลดล้มเหลว",
     "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
     "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
     "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่"
->>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1814,9 +1799,6 @@ export default {
     "preview_copy": "แสดงตัวอย่างข้อความ",
     "generate_copy": "สร้างข้อความ",
     "please_provide_copywriting_keywords": "กรุณาระบุคำหลักสำหรับข้อความ",
-<<<<<<< HEAD
-    "preview_image": "แสดงตัวอย่างภาพ"
-=======
     "preview_image": "แสดงตัวอย่างภาพ",
     "agent_identity": "สถานะตัวแทน",
     "generate_image_text": "สร้างภาพและข้อความ",
@@ -1833,7 +1815,6 @@ export default {
     "membership_level": "ระดับสมาชิก",
     "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
     "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2346,9 +2327,6 @@ export default {
     "brazil": "บราซิล",
     "more_than_items": "มากกว่า {limit} ชิ้นขึ้นไป",
     "more_than_units": "มากกว่า {limit} เครื่องขึ้นไป",
-<<<<<<< HEAD
-    "more_than_100000": "มากกว่า {limit} ขึ้นไป"
-=======
     "more_than_100000": "มากกว่า {limit} ขึ้นไป",
     "auto_renewal": "ต่ออายุอัตโนมัติ",
     "select_marketing_budget_plan": "เลือกแผนงบประมาณการตลาด",
@@ -2359,7 +2337,6 @@ export default {
     "unit": "เรื่อง",
     "deduct": "หักเงิน",
     "convert": "แปลงเป็น"
->>>>>>> main
   },
   "process_status": {
     "pendings": "รอดำเนินการ",
@@ -2369,8 +2346,6 @@ export default {
     "processing": "กำลังดำเนินการ",
     "success": "ดำเนินการสำเร็จ",
     "failed": "ล้มเหลว"
-<<<<<<< HEAD
-=======
   },
   "progress_status": {
     "not_started": "ยังไม่เริ่ม",
@@ -2383,7 +2358,7 @@ export default {
     "first_withdrawal": "การถอนเงินครั้งแรก",
     "bonus_claimed": "รับโบนัสก่อนถอนเงิน",
     "total_withdrawal": "ยอดถอนทั้งหมด > ยอดฝากทั้งหมด",
-    "withdrawal_amount_than": "ยอดถอนเงินมากกว่า"
->>>>>>> main
+    "withdrawal_amount_than": "ยอดถอนเงินมากกว่า",
+    "withdrawal_amount_than_set": "จำนวนเงินที่ถอนเกินจำนวนที่กำหนด"
   }
 };
