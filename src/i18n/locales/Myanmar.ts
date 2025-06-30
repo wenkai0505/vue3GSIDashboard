@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -412,6 +413,7 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -573,7 +575,8 @@ export default {
     "invitation_roulette": "",
     "agent_quota": "",
     "personal_profit_loss": "",
-    "risk_control_settings": ""
+    "risk_control_settings": "",
+    "product_management_image": ""
   },
   "btn": {
     "query": "",
@@ -665,7 +668,8 @@ export default {
     "submit_order": "",
     "download_images": "",
     "add_quota": "",
-    "remove_quota": ""
+    "remove_quota": "",
+    "risk_control_lock": ""
   },
   "game": {
     "bingoKitty": "",
@@ -830,7 +834,14 @@ export default {
     "no_reload": "",
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": ""
+    "code": "",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": "",
+    "product_names": "",
+    "product_game_code": "",
+    "product_game_name": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1296,7 +1307,8 @@ export default {
     "first_deposit_at": "",
     "created_by_account": "",
     "updated_time": "",
-    "total_bet": ""
+    "total_bet": "",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -1317,7 +1329,8 @@ export default {
     "cancellation_failed": "",
     "published_successfully": "",
     "agent_quota_error": "",
-    "agent_quota_no_balance": ""
+    "agent_quota_no_balance": "",
+    "order_locked_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1376,6 +1389,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "",
+    "multiple_rows_scroll": "",
     "multiple_columns": "",
     "custom_sorting": "",
     "random_sorting": "",
@@ -1399,6 +1413,7 @@ export default {
     "supplier_sorting": "",
     "click_add_entrance": "",
     "display_quantity_per_colum": "",
+    "how_many_rows": "",
     "page_address": "",
     "page_url": "",
     "about_us": "",
@@ -1413,7 +1428,8 @@ export default {
     "playerRejectButton": "",
     "popImgUpload": "",
     "popWindowTitle": "",
-    "view_all": ""
+    "view_all": "",
+    "column_3": ""
   },
   "action_type": {
     "deposit": "",
@@ -1927,7 +1943,10 @@ export default {
     "fail": "",
     "failed_tag_blocking": "",
     "order_locked": "",
-    "membership_cancelled": ""
+    "membership_cancelled": "",
+    "risk_control_progress": "",
+    "risk_control_locked": "",
+    "waiting_for_callback": ""
   },
   "first_deposit_type": {
     "yes": "",
@@ -2325,6 +2344,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

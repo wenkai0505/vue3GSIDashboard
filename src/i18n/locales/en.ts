@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
     "warning_amount": "Warning Amount",
     "game_list": "Game list",
+    "single_entry": "Single Entry",
     "please_enter_title": "Please Enter Title",
     "export": "Export",
     "virtualSport": "Virtual sport",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "No response from system yet. Once confirmed, payment will be considered successful and cannot be canceled. Please ensure you have paid.",
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
+    "opening_method": "Opening Method Setting",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -577,7 +579,9 @@ export default {
     "invitation_roulette": "Invitation Roulette",
     "agent_quota": "Agent Quota Adjustment",
     "personal_profit_loss": "Personal Profit and Loss",
-    "risk_control_settings": "Risk Control Settings"
+    "risk_control_settings": "Risk Control Settings",
+    "chat_room": "Chat Room",
+    "product_management_image": "Product Management Entry Image"
   },
   "btn": {
     "query": "params",
@@ -669,7 +673,8 @@ export default {
     "submit_order": "Submit Order",
     "download_images": "Download Images",
     "add_quota": "Add Quota",
-    "remove_quota": "Remove Quota"
+    "remove_quota": "Remove Quota",
+    "risk_control_lock": "Risk Control Order Lock"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -834,7 +839,14 @@ export default {
     "no_reload": "No Reload",
     "is_betting": "Betting",
     "aurora_admin_agent_account": "Agent ID",
-    "code": "Code"
+    "code": "Code",
+    "gsc_name": "Integration Name",
+    "gsc_switch_status": "Integration Toggle Status",
+    "product_status": "Product Toggle Status",
+    "product_code": "Product Code",
+    "product_names": "Product",
+    "product_game_code": "Game Code",
+    "product_game_name": "Game Name"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1303,7 +1315,8 @@ export default {
     "cumulative_valid_new_members": "Cumulative Valid New Members",
     "created_by_account": "Operator",
     "updated_time": "Updated Time",
-    "total_bet": "Total Bet Amount"
+    "total_bet": "Total Bet Amount",
+    "risk_control_reason": "Risk Control Reason"
   },
   "message": {
     "success": "Success",
@@ -1324,7 +1337,8 @@ export default {
     "cancellation_failed": "Cancellation failed",
     "published_successfully": "Published successfully",
     "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
-    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation."
+    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation.",
+    "order_locked_successfully": "Order Locked Successfully"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1383,6 +1397,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Single Column Slide",
+    "multiple_rows_scroll": "Multiple rows scroll",
     "multiple_columns": "Multiple Columns",
     "custom_sorting": "Custom Sorting",
     "random_sorting": "Random Sorting",
@@ -1406,6 +1421,7 @@ export default {
     "supplier_sorting": "Supplier Sorting",
     "click_add_entrance": "Click to Add Entrance",
     "display_quantity_per_colum": "Display Quantity Per Column",
+    "how_many_rows": "How many rows to display",
     "page_address": "Page address",
     "page_url": "Page URL",
     "about_us": "About Us",
@@ -1420,7 +1436,8 @@ export default {
     "playerRejectButton": "Player reject button content",
     "popImgUpload": "Pop-up image upload",
     "popWindowTitle": "Pop-up window title",
-    "view_all": "Show View All"
+    "view_all": "Show View All",
+    "column_3": "3-Column Scroll"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1939,7 +1956,10 @@ export default {
     "fail": "Fail",
     "failed_tag_blocking": "Failed  Tag Blocking",
     "order_locked": "Order Locked",
-    "membership_cancelled": "Membership Cancelled"
+    "membership_cancelled": "Membership Cancelled",
+    "risk_control_progress": "Risk Control in Progress",
+    "risk_control_locked": "Risk Control Locked",
+    "waiting_for_callback": "Waiting for Callback"
   },
   "first_deposit_type": {
     "yes": "Y",
@@ -2341,6 +2361,7 @@ export default {
     "first_withdrawal": "First Withdrawal",
     "bonus_claimed": "Bonus Claimed Before Withdrawal",
     "total_withdrawal": "Total Withdrawal > Total Deposit",
-    "withdrawal_amount_than": "Withdrawal Amount Greater Than"
+    "withdrawal_amount_than": "Withdrawal Amount Greater Than",
+    "withdrawal_amount_than_set": "Withdrawal amount exceeds the set limit"
   }
 };

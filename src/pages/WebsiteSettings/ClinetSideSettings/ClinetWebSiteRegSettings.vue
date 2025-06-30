@@ -20,7 +20,7 @@
               />
             </div>
           </q-card-section>
-          <q-card-section class="row q-mb-md">
+          <q-card-section class="row">
             <div class="custom-select-box">
               <div class="q-mr-md">{{ $t("website_settings_reg.register_card") }}</div>
 
@@ -33,12 +33,25 @@
               />
             </div>
           </q-card-section>
-          <q-card-section class="row q-mb-md">
+          <q-card-section class="row">
             <div class="custom-select-box">
               <div class="q-mr-md">{{ $t("website_settings_reg.bank_card_cannot_edited") }}</div>
 
               <q-toggle
                 v-model="settingForm.member_bank_edit"
+                color="green"
+                :false-value="0"
+                :true-value="1"
+                keep-color
+              />
+            </div>
+          </q-card-section>
+
+          <q-card-section class="row q-mb-lg">
+            <div class="custom-select-box">
+              <div class="q-mr-md">{{ $t("website_settings_reg.member_as_agents") }}</div>
+              <q-toggle
+                v-model="settingForm.auto_be_member_agent"
                 color="green"
                 :false-value="0"
                 :true-value="1"
@@ -392,10 +405,16 @@
     })
   )
   const form = ref<Response.GetRegSettings[]>([])
-  const settingForm = ref<{ register_method: number; member_bank_register: number; member_bank_edit: number }>({
+  const settingForm = ref<{
+    register_method: number
+    member_bank_register: number
+    member_bank_edit: number
+    auto_be_member_agent: number
+  }>({
     register_method: 0,
     member_bank_register: 0,
-    member_bank_edit: 0
+    member_bank_edit: 0,
+    auto_be_member_agent: 0
   })
   async function setSettings() {
     // 會員註冊頁推薦人、推薦碼只能打開一個
@@ -504,6 +523,11 @@
         settingForm.value.register_method = settingData.data.register_method
         settingForm.value.member_bank_register = settingData.data.member_bank_register
         settingForm.value.member_bank_edit = settingData.data.member_bank_edit
+
+        settingForm.value.auto_be_member_agent = settingData.data.auto_be_member_agent
+          ? settingData.data.auto_be_member_agent
+          : 0
+
         updateRegisterMethod()
 
         isLoading.value = false

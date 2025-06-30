@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "",
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -577,7 +579,9 @@ export default {
     "invitation_roulette": "초대 룰렛",
     "agent_quota": "에이전트 할당량 조정",
     "personal_profit_loss": "개인 손익",
-    "risk_control_settings": ""
+    "risk_control_settings": "",
+    "chat_room": "채팅방",
+    "product_management_image": ""
   },
   "btn": {
     "query": "",
@@ -669,7 +673,8 @@ export default {
     "submit_order": "",
     "download_images": "이미지 다운로드",
     "add_quota": "쿼터 추가",
-    "remove_quota": "쿼터 제거"
+    "remove_quota": "쿼터 제거",
+    "risk_control_lock": ""
   },
   "game": {
     "bingoKitty": "",
@@ -834,7 +839,14 @@ export default {
     "no_reload": "Tidak memuat ulang",
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": "코드"
+    "code": "코드",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": "",
+    "product_names": "",
+    "product_game_code": "",
+    "product_game_name": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1303,7 +1315,8 @@ export default {
     "cumulative_valid_new_members": "",
     "created_by_account": "운영자",
     "updated_time": "업데이트 시간",
-    "total_bet": "총 베팅 금액"
+    "total_bet": "총 베팅 금액",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -1324,7 +1337,8 @@ export default {
     "cancellation_failed": "",
     "published_successfully": "",
     "agent_quota_error": "지정된 계정은 에이전트가 아니므로 쿼터를 조정할 수 없습니다.",
-    "agent_quota_no_balance": "에이전트의 잔액이 부족하여 크레딧 작업을 완료할 수 없습니다."
+    "agent_quota_no_balance": "에이전트의 잔액이 부족하여 크레딧 작업을 완료할 수 없습니다.",
+    "order_locked_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1383,6 +1397,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "",
+    "multiple_rows_scroll": "",
     "multiple_columns": "",
     "custom_sorting": "",
     "random_sorting": "",
@@ -1406,6 +1421,7 @@ export default {
     "supplier_sorting": "",
     "click_add_entrance": "",
     "display_quantity_per_colum": "",
+    "how_many_rows": "",
     "page_address": "",
     "page_url": "",
     "about_us": "",
@@ -1420,7 +1436,8 @@ export default {
     "playerRejectButton": "",
     "popImgUpload": "",
     "popWindowTitle": "",
-    "view_all": ""
+    "view_all": "",
+    "column_3": ""
   },
   "action_type": {
     "deposit": "",
@@ -1939,7 +1956,10 @@ export default {
     "fail": "",
     "failed_tag_blocking": "",
     "order_locked": "",
-    "membership_cancelled": ""
+    "membership_cancelled": "",
+    "risk_control_progress": "",
+    "risk_control_locked": "",
+    "waiting_for_callback": ""
   },
   "first_deposit_type": {
     "yes": "",
@@ -2341,6 +2361,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

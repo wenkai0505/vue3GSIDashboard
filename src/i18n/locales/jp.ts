@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "新規作成/編集監視アラート",
     "warning_amount": "アラートの制限額",
     "game_list": "ゲームリスト",
+    "single_entry": "単一エントリ",
     "please_enter_title": "タイトルを入力してください",
     "export": "エクスポート",
     "virtualSport": "バーチャルスポーツ",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "システムからの応答がまだありません。確認後は支払い成功と見なされ、キャンセルできません。支払いが完了していることを確認してください。",
     "confirm_reject_payment": "支払いを拒否しますか？",
     "once_confirmed_not": "確認後、取引は失敗と見なされ、元に戻すことはできません。支払いが完了していないことを確認してください。",
+    "opening_method": "起動方法の設定",
     "changePassword": {
       "original_password": "元のパスワード",
       "new_password": "新しいパスワード",
@@ -577,7 +579,9 @@ export default {
     "invitation_roulette": "招待ルーレット",
     "agent_quota": "エージェントクォータ調整",
     "personal_profit_loss": "個人の利益と損失",
-    "risk_control_settings": "リスク管理設定"
+    "risk_control_settings": "リスク管理設定",
+    "chat_room": "チャットルーム",
+    "product_management_image": "製品管理エントリー画像"
   },
   "btn": {
     "query": "フィルター",
@@ -669,7 +673,8 @@ export default {
     "submit_order": "注文を送信する",
     "download_images": "画像をダウンロード",
     "add_quota": "クォータを追加",
-    "remove_quota": "クォータを削除"
+    "remove_quota": "クォータを削除",
+    "risk_control_lock": "リスクによるロック中"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -834,7 +839,14 @@ export default {
     "no_reload": "リロードしない",
     "is_betting": "ベット可能か",
     "aurora_admin_agent_account": "代理ID",
-    "code": "コード"
+    "code": "コード",
+    "gsc_name": "統合名",
+    "gsc_switch_status": "統合スイッチ状態",
+    "product_status": "製品スイッチ状態",
+    "product_code": "製品コード ",
+    "product_names": "製品",
+    "product_game_code": "ゲームコード",
+    "product_game_name": "ゲーム名"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1303,7 +1315,8 @@ export default {
     "cumulative_valid_new_members": "有効な新規会員数の累計",
     "created_by_account": "操作人",
     "updated_time": "更新時刻",
-    "total_bet": "総賭金額"
+    "total_bet": "総賭金額",
+    "risk_control_reason": "リスク管理の理由"
   },
   "message": {
     "success": "成功",
@@ -1324,7 +1337,8 @@ export default {
     "cancellation_failed": "キャンセル失敗",
     "published_successfully": "公開に成功しました",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
-    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "ロックが成功しました"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1383,6 +1397,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "1列スライド",
+    "multiple_rows_scroll": "複数行スクロール",
     "multiple_columns": "複数列",
     "custom_sorting": "カスタム並び替え",
     "random_sorting": "ランダム並び替え",
@@ -1406,6 +1421,7 @@ export default {
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
     "display_quantity_per_colum": "列ごとの表示数量",
+    "how_many_rows": "何行表示しますか",
     "page_address": "ページアドレス",
     "page_url": "ページURL",
     "about_us": "私たちについて",
@@ -1420,7 +1436,8 @@ export default {
     "playerRejectButton": "プレーヤー拒否ボタンの内容",
     "popImgUpload": "ポップアップ画像のアップロード",
     "popWindowTitle": "ポップアップウィンドウのタイトル",
-    "view_all": "すべて表示する"
+    "view_all": "すべて表示する",
+    "column_3": "3列スクロール"
   },
   "action_type": {
     "deposit": "入金",
@@ -1939,7 +1956,10 @@ export default {
     "fail": "失敗",
     "failed_tag_blocking": "失敗 - ラベルブロック",
     "order_locked": "注文ロック",
-    "membership_cancelled": "会員キャンセル"
+    "membership_cancelled": "会員キャンセル",
+    "risk_control_progress": "リスク管理中",
+    "risk_control_locked": "リスク管理ロック中",
+    "waiting_for_callback": "コールバック待ち"
   },
   "first_deposit_type": {
     "yes": "はい",
@@ -2341,6 +2361,7 @@ export default {
     "first_withdrawal": "初回出金",
     "bonus_claimed": "出金前のボーナス受領",
     "total_withdrawal": "総出金額 > 総入金額",
-    "withdrawal_amount_than": "出金額が〜より多い"
+    "withdrawal_amount_than": "出金額が〜より多い",
+    "withdrawal_amount_than_set": "出金額が設定金額を超えています"
   }
 };

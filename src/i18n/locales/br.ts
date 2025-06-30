@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Adicionar/editar Alertas de Monitoramento",
     "warning_amount": "Valor do Aviso",
     "game_list": "Lista dos Jogos",
+    "single_entry": "Entrada única",
     "please_enter_title": "Por favor, insira o título",
     "export": "Exportar",
     "virtualSport": "Esporte virtual",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "O sistema ainda não recebeu uma resposta. Após a confirmação, o pagamento será considerado bem-sucedido e não poderá ser cancelado. Certifique-se de que o pagamento foi feito.",
     "confirm_reject_payment": "Confirmar rejeição do pagamento?",
     "once_confirmed_not": "Após a confirmação, a transação será considerada como falha e não poderá ser revertida. Certifique-se de que o pagamento ainda não foi feito.",
+    "opening_method": "Configuração do método de abertura",
     "changePassword": {
       "original_password": "senha original",
       "new_password": "Nova Senha",
@@ -577,7 +579,9 @@ export default {
     "invitation_roulette": "Roleta de convite",
     "agent_quota": "Ajuste de cota de agente",
     "personal_profit_loss": "Lucros e Prejuízos Pessoais",
-    "risk_control_settings": "Configurações de controle de risco"
+    "risk_control_settings": "Configurações de controle de risco",
+    "chat_room": "Sala de bate-papo",
+    "product_management_image": "Imagem de entrada de gerenciamento de produtos"
   },
   "btn": {
     "query": "parâmetros",
@@ -669,7 +673,8 @@ export default {
     "submit_order": "Enviar pedido",
     "download_images": "Baixar imagens",
     "add_quota": "Adicionar cota",
-    "remove_quota": "Remover cota"
+    "remove_quota": "Remover cota",
+    "risk_control_lock": "Pedido bloqueado por controle de risco"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -834,7 +839,14 @@ export default {
     "no_reload": "Sem Recarregar",
     "is_betting": "É permitido apostar",
     "aurora_admin_agent_account": "ID do Agente",
-    "code": "Código"
+    "code": "Código",
+    "gsc_name": "Nome da Integração",
+    "gsc_switch_status": "Estado da Alternância de Integração",
+    "product_status": "Estado da Alternância do Produto",
+    "product_code": "Código do Produto",
+    "product_names": "Produto",
+    "product_game_code": "Código do Jogo",
+    "product_game_name": "Nome do Jogo"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1303,7 +1315,8 @@ export default {
     "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
     "created_by_account": "Operador",
     "updated_time": "Hora Atualizada",
-    "total_bet": "Total de Apostas"
+    "total_bet": "Total de Apostas",
+    "risk_control_reason": "Motivo do controle de risco"
   },
   "message": {
     "success": "Sucesso",
@@ -1324,7 +1337,8 @@ export default {
     "cancellation_failed": "Falha no cancelamento",
     "published_successfully": "Publicado com sucesso",
     "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
-    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito."
+    "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito.",
+    "order_locked_successfully": "Pedido bloqueado com sucesso"
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1383,6 +1397,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slide de Coluna Única",
+    "multiple_rows_scroll": "Rolagem de várias linhas",
     "multiple_columns": "Várias Colunas",
     "custom_sorting": "Classificação personalizada",
     "random_sorting": "Classificação aleatória",
@@ -1406,6 +1421,7 @@ export default {
     "supplier_sorting": "Classificação de Fornecedores",
     "click_add_entrance": "Clique para Adicionar uma Entrada",
     "display_quantity_per_colum": "Exibir Quantidade por Coluna",
+    "how_many_rows": "Quantas linhas exibir",
     "page_address": "Endereço da Página",
     "page_url": "Página URL",
     "about_us": "Sobre Nós",
@@ -1420,7 +1436,8 @@ export default {
     "playerRejectButton": "Conteúdo do Botão de Rejeição do Jogador",
     "popImgUpload": "Upload de Imagem do Pop-up",
     "popWindowTitle": "Título da Janela Pop-up",
-    "view_all": "Mostrar Ver Tudo"
+    "view_all": "Mostrar Ver Tudo",
+    "column_3": "Rolagem de 3 colunas"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1939,7 +1956,10 @@ export default {
     "fail": "Falhou",
     "failed_tag_blocking": "Falha no Bloqueio de Etiquetas",
     "order_locked": "Pedido Bloqueado",
-    "membership_cancelled": "Assinatura Cancelada"
+    "membership_cancelled": "Assinatura Cancelada",
+    "risk_control_progress": "Em controle de risco",
+    "risk_control_locked": "Bloqueado por controle de risco",
+    "waiting_for_callback": "Aguardando retorno"
   },
   "first_deposit_type": {
     "yes": "S",
@@ -2341,6 +2361,7 @@ export default {
     "first_withdrawal": "Saque inicial",
     "bonus_claimed": "Bônus recebido antes do saque",
     "total_withdrawal": "O saque total > O depósito total",
-    "withdrawal_amount_than": "O valor do saque é maior que"
+    "withdrawal_amount_than": "O valor do saque é maior que",
+    "withdrawal_amount_than_set": "O valor do saque excede o limite definido"
   }
 };

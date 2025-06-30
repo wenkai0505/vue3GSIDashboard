@@ -34,8 +34,8 @@ export function useSearch(searchFunction?: any) {
       const response = await searchFunction(params)
       isSuccess.value = response.status
       tableData.value = response.data?.list || response.data || []
-      totalSize.value = response.data?.pagination?.total || undefined
-      pageSize.value = response.data?.pagination?.size || undefined
+      totalSize.value = response.data?.pagination?.total || response.data?.total || undefined
+      pageSize.value = response.data?.pagination?.size || response.data?.size || undefined
       spinShow.value = false
       tableTotal.value = response.data?.summary?.total || undefined
       tableSubTotal.value = response.data?.summary?.page || undefined
