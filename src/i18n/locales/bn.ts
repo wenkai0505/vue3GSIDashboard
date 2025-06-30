@@ -371,6 +371,7 @@ export default {
     "agent_quota": "এজেন্ট কোটা",
     "agent_adjustment": "এজেন্ট সমন্বয়",
     "this_offer_blocked_tip1_2": "এই এন্ট্রিটি বিতরণে বাধা পেয়েছে। আপনি কি তাও বিতরণ করতে চান?",
+    "summary_tip": "নিবন্ধনের তারিখ থেকে সদস্যের জন্য সমস্ত জমা দেওয়া ডেটার একটি সারসংক্ষেপ প্রদান করে।",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -575,7 +576,9 @@ export default {
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
     "invitation_roulette": "আমন্ত্রণ রুলেট",
     "agent_quota": "এজেন্ট কোটা সমন্বয়",
-    "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি"
+    "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি",
+    "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
+    "chat_room": "চ্যাটরুম"
   },
   "btn": {
     "query": "প্যারাম",
@@ -667,7 +670,8 @@ export default {
     "submit_order": "অর্ডার জমা দিন",
     "download_images": "ছবি ডাউনলোড",
     "add_quota": "কোটা বাড়ান",
-    "remove_quota": "কোটা কমান"
+    "remove_quota": "কোটা কমান",
+    "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1092,6 +1096,7 @@ export default {
     "deposit_and_withdrawal_number": "জমা/উত্তোলনের আইডি",
     "motion": "কার্যকলাপ",
     "total_deposit": "মোট জমা",
+    "total_withdraw": "মোট প্রত্যাহার",
     "auditors": "অডিটর",
     "agent_ID": "এজেন্ট আইডি",
     "site_operation": "সাইট অপারেশন",
@@ -1140,6 +1145,7 @@ export default {
     "total_bet_amount": "মোট বাজির পরিমাণ",
     "total_effective_bet_amount": "মোট বৈধ বাজির পরিমাণ",
     "total_profit_and_loss_amount": "GGR",
+    "total_profit": "মোট লাভ এবং ক্ষতি",
     "total_activity_amount": "বোনাসের পরিমাণ",
     "no_distribute_reason": "বিতরণ না হওয়ার কারণ",
     "bank_card_name": "ব্যাংক কার্ডের নাম",
@@ -1297,7 +1303,9 @@ export default {
     "last_updated": "সর্বশেষ হালনাগাদ করেছেন",
     "first_deposit_at": "প্রথম জমার সময়",
     "cumulative_valid_new_members": "বৈধ নতুন সদস্যের মোট সংখ্যা",
-    "created_by_account": "অপারেটর"
+    "created_by_account": "অপারেটর",
+    "updated_time": "আপডেট সময়",
+    "total_bet": "মোট বাজির পরিমাণ"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1318,7 +1326,8 @@ export default {
     "cancellation_failed": "বাতিলকরণ ব্যর্থ হয়েছে",
     "published_successfully": "প্রকাশ সফল হয়েছে",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
-    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。"
+    "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
+    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে"
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1377,6 +1386,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "একক কলাম স্লাইড",
+    "multiple_rows_scroll": "একাধিক সারি স্ক্রল",
     "multiple_columns": "একাধিক কলাম",
     "custom_sorting": "কাস্টম সাজানো",
     "random_sorting": "র্যান্ডম সাজানো",
@@ -1400,6 +1410,7 @@ export default {
     "supplier_sorting": "সরবরাহকারীর সাজানো",
     "click_add_entrance": "প্রবেশ যোগ করতে ক্লিক করুন",
     "display_quantity_per_colum": "প্রতি কলামে প্রদর্শনের সংখ্যা",
+    "how_many_rows": "কতটি সারি দেখাতে হবে",
     "page_address": "পৃষ্ঠার ঠিকানা",
     "page_url": "পৃষ্ঠার URL",
     "about_us": "আমাদের সম্পর্কে",
@@ -1414,7 +1425,8 @@ export default {
     "playerRejectButton": "খেলোয়াড় প্রত্যাখ্যান বোতামের বিষয়বস্তু",
     "popImgUpload": "পপ-আপ চিত্র আপলোড",
     "popWindowTitle": "পপ-আপ উইন্ডোর শিরোনাম",
-    "view_all": "সব দেখুন বোতাম দেখান"
+    "view_all": "সব দেখুন বোতাম দেখান",
+    "column_3": "৩-কলাম স্ক্রোল"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1933,7 +1945,10 @@ export default {
     "fail": "ব্যর্থ হয়েছে",
     "failed_tag_blocking": "ব্যর্থ – ট্যাগ ব্লকিং",
     "order_locked": "অর্ডার লক করা হয়েছে",
-    "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে"
+    "membership_cancelled": "সদস্যপদ বাতিল করা হয়েছে",
+    "risk_control_progress": "ঝুঁকি নিয়ন্ত্রণে",
+    "risk_control_locked": "ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে",
+    "waiting_for_callback": "কলব্যাকের জন্য অপেক্ষা করছি"
   },
   "first_deposit_type": {
     "yes": "হ্যাঁ",
@@ -2328,5 +2343,13 @@ export default {
     "not_started": "এখনো শুরু হয়নি",
     "in_progress": "চলমান",
     "ended": "শেষ হয়ে গেছে"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "উত্তোলনের ঝুঁকি নিয়ন্ত্রণ সুইচ",
+    "withdrawal_risk_control_conditions": "উত্তোলনের ঝুঁকি নিয়ন্ত্রণ শর্তাবলী",
+    "first_withdrawal": "প্রথম উত্তোলন",
+    "bonus_claimed": "উত্তোলনের আগে বোনাস গ্রহণ করা হয়েছে",
+    "total_withdrawal": "মোট উত্তোলন > মোট জমা",
+    "withdrawal_amount_than": "উত্তোলনের পরিমাণ বেশি"
   }
 };

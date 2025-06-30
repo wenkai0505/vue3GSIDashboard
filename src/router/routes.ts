@@ -164,6 +164,90 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/ShareholdersProxy",
+        redirect: "/ShareholdersProxy/ShareholdersSetting",
+        meta: {
+          breadcrumb: [{ name: "股東代理", i18nKey: "menu.shareholder_proxy", link: "/" }],
+          icon: "shareholders",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_SHAREHOLDER_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/ShareholdersProxy/ShareholdersSetting",
+            component: () => import("pages/ShareholdersProxy/ShareholdersSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "佔成設定", i18nKey: "menu.commission_rate_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_SHAREHOLDER_SETUP]
+            },
+            children: [
+              {
+                path: "",
+                name: "ShareholdersProxyEdit",
+                component: () => import("pages/ShareholdersProxy/ShareholdersSetting/Edit.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/ShareholdersProxy/ShareholdersAccountSetting",
+            component: () => import("pages/ShareholdersProxy/ShareholdersAccountSetting/List.vue"),
+            meta: {
+              breadcrumb: [{ name: "帳號設定", i18nKey: "menu.account _settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_SHAREHOLDER_PARTICIPANT]
+            },
+            children: [
+              {
+                path: "",
+                name: "ShareholdersAccountSettingList",
+                component: () => import("pages/ShareholdersProxy/ShareholdersAccountSetting/List.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/ShareholdersProxy/ShareholdersDetail",
+            component: () => import("pages/ShareholdersProxy/ShareholdersDetail/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_details", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_SHAREHOLDER_DETAIL]
+            },
+            children: [
+              {
+                path: "",
+                name: "ShareholdersDetailList",
+                component: () => import("pages/ShareholdersProxy/ShareholdersDetail/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "ShareholdersDetail",
+                component: () => import("pages/ShareholdersProxy/ShareholdersDetail/Detail.vue"),
+                meta: {
+                  backRouteName: "ShareholdersDetail",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "NestedDetail/:event_id/:entry_id",
+                name: "ShareholdersDetailNestedDetail",
+                component: () => import("pages/ShareholdersProxy/ShareholdersDetail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "ShareholdersDetail",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/MemberManagement",
         redirect: "/MemberManagement/List/",
         name: "MemberManagement",
@@ -356,6 +440,17 @@ export const routes: RouteRecordRaw[] = [
               icon: "insert_chart",
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_MEMBER_QUOTA]
+            }
+          },
+          {
+            path: "/MemberManagement/AgentQuota",
+            name: "AgentQuota",
+            component: () => import("pages/MemberManagement/AgentQuota/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理額度調整", i18nKey: "menu.agent_quota", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_AGENT_QUOTA]
             }
           },
           {
@@ -2029,6 +2124,42 @@ export const routes: RouteRecordRaw[] = [
                   default: () => import("pages/CashFlow/Add/Index.vue")
                 },
                 meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        path: "/InvitationRoulette",
+        redirect: "/InvitationRoulette/List/",
+        component: () => import("pages/InvitationRoulette/Index.vue"),
+        meta: {
+          breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/InvitationRoulette" }],
+          icon: "website_settings",
+          menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
+          permission: [
+            PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT
+          ]
+        },
+        children: [
+          {
+            path: "/InvitationRoulette/List/",
+            component: () => import("pages/InvitationRoulette/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+              permission: [
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW,
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT,
+                PERMISSION.Enums.A_F_REFERRAL_WHEEL_SETTINGS
+              ]
+            },
+            children: [
+              {
+                path: "",
+                name: "InvitationRouletteList",
+                component: () => import("pages/InvitationRoulette/List.vue")
               }
             ]
           }

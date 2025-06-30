@@ -371,6 +371,7 @@ export default {
     "agent_quota": "Agent Quota",
     "agent_adjustment": "Agent Adjustment",
     "this_offer_blocked_tip1_2": "This entry is blocked from distribution. Do you still want to proceed?",
+    "summary_tip": "Provides a summary of all accumulated data for the member since the date of registration.",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -575,7 +576,9 @@ export default {
     "invitation_bonus_settings": "Invitation Bonus Settings",
     "invitation_roulette": "Invitation Roulette",
     "agent_quota": "Agent Quota Adjustment",
-    "personal_profit_loss": "Personal Profit and Loss"
+    "personal_profit_loss": "Personal Profit and Loss",
+    "risk_control_settings": "Risk Control Settings",
+    "chat_room": "Chat Room"
   },
   "btn": {
     "query": "params",
@@ -667,7 +670,8 @@ export default {
     "submit_order": "Submit Order",
     "download_images": "Download Images",
     "add_quota": "Add Quota",
-    "remove_quota": "Remove Quota"
+    "remove_quota": "Remove Quota",
+    "risk_control_lock": "Risk Control Order Lock"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1092,6 +1096,7 @@ export default {
     "deposit_and_withdrawal_number": "Deposit/Withdrawal ID",
     "motion": "Action",
     "total_deposit": "Total Deposits",
+    "total_withdraw": "Total Withdrawal",
     "auditors": "Auditors",
     "agent_ID": "Agent ID",
     "site_operation": "Site Operation",
@@ -1140,6 +1145,7 @@ export default {
     "total_bet_amount": "Total Bet Amount",
     "total_effective_bet_amount": "Total Valid Bet Amount",
     "total_profit_and_loss_amount": "GGR",
+    "total_profit": "Total Profit and Loss",
     "total_activity_amount": "Bonus Amount",
     "no_distribute_reason": "Reason for not being distributed",
     "bank_card_name": "Bank card name",
@@ -1297,7 +1303,9 @@ export default {
     "last_updated": "Last updated by",
     "first_deposit_at": "First Deposit Time",
     "cumulative_valid_new_members": "Cumulative Valid New Members",
-    "created_by_account": "Operator"
+    "created_by_account": "Operator",
+    "updated_time": "Updated Time",
+    "total_bet": "Total Bet Amount"
   },
   "message": {
     "success": "Success",
@@ -1318,7 +1326,8 @@ export default {
     "cancellation_failed": "Cancellation failed",
     "published_successfully": "Published successfully",
     "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
-    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation."
+    "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation.",
+    "order_locked_successfully": "Order Locked Successfully"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1377,6 +1386,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Single Column Slide",
+    "multiple_rows_scroll": "Multiple rows scroll",
     "multiple_columns": "Multiple Columns",
     "custom_sorting": "Custom Sorting",
     "random_sorting": "Random Sorting",
@@ -1400,6 +1410,7 @@ export default {
     "supplier_sorting": "Supplier Sorting",
     "click_add_entrance": "Click to Add Entrance",
     "display_quantity_per_colum": "Display Quantity Per Column",
+    "how_many_rows": "How many rows to display",
     "page_address": "Page address",
     "page_url": "Page URL",
     "about_us": "About Us",
@@ -1414,7 +1425,8 @@ export default {
     "playerRejectButton": "Player reject button content",
     "popImgUpload": "Pop-up image upload",
     "popWindowTitle": "Pop-up window title",
-    "view_all": "Show View All"
+    "view_all": "Show View All",
+    "column_3": "3-Column Scroll"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1933,7 +1945,10 @@ export default {
     "fail": "Fail",
     "failed_tag_blocking": "Failed  Tag Blocking",
     "order_locked": "Order Locked",
-    "membership_cancelled": "Membership Cancelled"
+    "membership_cancelled": "Membership Cancelled",
+    "risk_control_progress": "Risk Control in Progress",
+    "risk_control_locked": "Risk Control Locked",
+    "waiting_for_callback": "Waiting for Callback"
   },
   "first_deposit_type": {
     "yes": "Y",
@@ -2328,5 +2343,13 @@ export default {
     "not_started": "Not Started",
     "in_progress": "In Progress",
     "ended": "Ended"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Withdrawal Risk Control Toggle",
+    "withdrawal_risk_control_conditions": "Withdrawal Risk Control Conditions",
+    "first_withdrawal": "First Withdrawal",
+    "bonus_claimed": "Bonus Claimed Before Withdrawal",
+    "total_withdrawal": "Total Withdrawal > Total Deposit",
+    "withdrawal_amount_than": "Withdrawal Amount Greater Than"
   }
 };

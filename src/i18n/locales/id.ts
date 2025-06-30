@@ -371,6 +371,7 @@ export default {
     "agent_quota": "Kuota Agen",
     "agent_adjustment": "Penyesuaian Agen",
     "this_offer_blocked_tip1_2": "Entri ini diblokir untuk distribusi. Apakah Anda masih ingin melanjutkan?",
+    "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -575,7 +576,9 @@ export default {
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
     "invitation_roulette": "Roda Undangan",
     "agent_quota": "Penyesuaian Kuota Agen",
-    "personal_profit_loss": "Laba dan Rugi Pribadi"
+    "personal_profit_loss": "Laba dan Rugi Pribadi",
+    "risk_control_settings": "Pengaturan Kontrol Risiko",
+    "chat_room": "Ruang obrolan"
   },
   "btn": {
     "query": "parameter",
@@ -667,7 +670,8 @@ export default {
     "submit_order": "Kirim pesanan",
     "download_images": "Unduh Gambar",
     "add_quota": "Tambah Kuota",
-    "remove_quota": "Hapus Kuota"
+    "remove_quota": "Hapus Kuota",
+    "risk_control_lock": "Pesanan Dikunci oleh Pengawasan Risiko"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1092,6 +1096,7 @@ export default {
     "deposit_and_withdrawal_number": "ID Deposit/Penarikan",
     "motion": "Tindakan",
     "total_deposit": "Total Deposit",
+    "total_withdraw": "Jumlah Penarikan",
     "auditors": "Auditor",
     "agent_ID": "ID Agen",
     "site_operation": "Operasi Situs",
@@ -1140,6 +1145,7 @@ export default {
     "total_bet_amount": "Total Jumlah Taruhan",
     "total_effective_bet_amount": "Total Jumlah Taruhan Valid",
     "total_profit_and_loss_amount": "GGR",
+    "total_profit": "Total Laba dan Rugi",
     "total_activity_amount": "Jumlah Bonus",
     "no_distribute_reason": "Alasan Tidak Didistribusikan",
     "bank_card_name": "Nama Kartu Bank",
@@ -1297,7 +1303,9 @@ export default {
     "last_updated": "Diperbarui terakhir oleh",
     "first_deposit_at": "Waktu Deposit Pertama",
     "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
-    "created_by_account": "Pengendali"
+    "created_by_account": "Pengendali",
+    "updated_time": "Waktu Diperbarui",
+    "total_bet": "Jumlah Taruhan"
   },
   "message": {
     "success": "Sukses",
@@ -1318,7 +1326,8 @@ export default {
     "cancellation_failed": "Pembatalan gagal",
     "published_successfully": "Berhasil dipublikasikan",
     "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
-    "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit."
+    "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
+    "order_locked_successfully": "Pesanan berhasil dikunci"
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1377,6 +1386,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "Slide Kolom Tunggal",
+    "multiple_rows_scroll": "Gulir beberapa baris",
     "multiple_columns": "Kolom Berganda",
     "custom_sorting": "Penyortiran Kustom",
     "random_sorting": "Penyortiran Acak",
@@ -1400,6 +1410,7 @@ export default {
     "supplier_sorting": "Penyortiran Pemasok",
     "click_add_entrance": "Klik untuk Menambah Masuk",
     "display_quantity_per_colum": "Tampilkan Jumlah per Kolom",
+    "how_many_rows": "Tampilkan berapa baris",
     "page_address": "Alamat Halaman",
     "page_url": "URL Halaman",
     "about_us": "Tentang Kami",
@@ -1414,7 +1425,8 @@ export default {
     "playerRejectButton": "Konten tombol tolak pemain",
     "popImgUpload": "Unggah gambar pop-up",
     "popWindowTitle": "Judul jendela pop-up",
-    "view_all": "Tampilkan Lihat Semua"
+    "view_all": "Tampilkan Lihat Semua",
+    "column_3": "Gulir 3 Kolom"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1933,7 +1945,10 @@ export default {
     "fail": "Gagal",
     "failed_tag_blocking": "Gagal Pemblokiran Tag",
     "order_locked": "Pesanan Terkunci",
-    "membership_cancelled": "Keanggotaan Dibatalkan"
+    "membership_cancelled": "Keanggotaan Dibatalkan",
+    "risk_control_progress": "Dalam Pengawasan Risiko",
+    "risk_control_locked": "Terkunci karena Pengawasan Risiko",
+    "waiting_for_callback": "Sedang menunggu panggilan balik"
   },
   "first_deposit_type": {
     "yes": "Ya",
@@ -2328,5 +2343,13 @@ export default {
     "not_started": "Belum Dimulai",
     "in_progress": "Sedang Berlangsung",
     "ended": "Sudah Berakhir"
+  },
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "Tombol kontrol risiko penarikan",
+    "withdrawal_risk_control_conditions": "Kondisi kontrol risiko penarikan",
+    "first_withdrawal": "Penarikan pertama",
+    "bonus_claimed": "Mengklaim bonus sebelum penarikan",
+    "total_withdrawal": "Total penarikan > Total deposit",
+    "withdrawal_amount_than": "Penarikan lebih besar dari"
   }
 };
