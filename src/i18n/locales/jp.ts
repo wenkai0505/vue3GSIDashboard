@@ -843,7 +843,10 @@ export default {
     "gsc_name": "統合名",
     "gsc_switch_status": "統合スイッチ状態",
     "product_status": "製品スイッチ状態",
-    "product_code": "製品コード "
+    "product_code": "製品コード ",
+    "product_names": "製品",
+    "product_game_code": "ゲームコード",
+    "product_game_name": "ゲーム名"
   },
   "table_header": {
     "payment_gateway": "支払い方法",

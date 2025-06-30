@@ -304,12 +304,17 @@ export const routes: RouteRecordRaw[] = [
                       i18nKey: "menu.member_info"
                     }
                   },
-
                   {
                     path: "WithdrawSetting",
                     name: "EditWithdrawSetting",
                     component: () => import("pages/MemberManagement/MemberList/Edit/WithdrawSetting.vue"),
                     meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.withdraw_setting" }
+                  },
+                  {
+                    path: "PersonalProfitLoss",
+                    name: "EditPersonalProfitLoss",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/PersonalProfitLoss.vue"),
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.personal_profit_loss" }
                   },
                   {
                     path: "TransactionReport",

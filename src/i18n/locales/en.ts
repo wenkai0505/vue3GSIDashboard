@@ -843,7 +843,10 @@ export default {
     "gsc_name": "Integration Name",
     "gsc_switch_status": "Integration Toggle Status",
     "product_status": "Product Toggle Status",
-    "product_code": "Product Code"
+    "product_code": "Product Code",
+    "product_names": "Product",
+    "product_game_code": "Game Code",
+    "product_game_name": "Game Name"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",

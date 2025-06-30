@@ -843,7 +843,10 @@ export default {
     "gsc_name": "ชื่อการรวม",
     "gsc_switch_status": "สถานะสวิตช์การรวม",
     "product_status": "สถานะสวิตช์ผลิตภัณฑ์",
-    "product_code": "รหัสสินค้า"
+    "product_code": "รหัสสินค้า",
+    "product_names": "ผลิตภัณฑ์",
+    "product_game_code": "รหัสเกม",
+    "product_game_name": "ชื่อเกม"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",

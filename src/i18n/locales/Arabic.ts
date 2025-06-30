@@ -828,7 +828,10 @@ export default {
     "gsc_name": "اسم التكامل",
     "gsc_switch_status": "حالة زر التبديل للتكامل",
     "product_status": "حالة زر التبديل للمنتج",
-    "product_code": "رمز المنتج"
+    "product_code": "رمز المنتج",
+    "product_names": "المنتج",
+    "product_game_code": "رمز اللعبة",
+    "product_game_name": "اسم اللعبة"
   },
   "table_header": {
     "payment_gateway": "بوابة الدفع",

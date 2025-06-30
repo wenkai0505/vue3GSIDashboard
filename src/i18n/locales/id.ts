@@ -843,7 +843,10 @@ export default {
     "gsc_name": "Nama Integrasi",
     "gsc_switch_status": "Status Saklar Integrasi",
     "product_status": "Status Saklar Produk",
-    "product_code": "Kode Produk"
+    "product_code": "Kode Produk",
+    "product_names": "Produk",
+    "product_game_code": "Kode Permainan",
+    "product_game_name": "Nama Permainan"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",

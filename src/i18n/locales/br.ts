@@ -843,7 +843,10 @@ export default {
     "gsc_name": "Nome da Integração",
     "gsc_switch_status": "Estado da Alternância de Integração",
     "product_status": "Estado da Alternância do Produto",
-    "product_code": "Código do Produto"
+    "product_code": "Código do Produto",
+    "product_names": "Produto",
+    "product_game_code": "Código do Jogo",
+    "product_game_name": "Nome do Jogo"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",

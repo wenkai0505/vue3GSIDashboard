@@ -843,7 +843,10 @@ export default {
     "gsc_name": "ইন্টিগ্রেশন নাম",
     "gsc_switch_status": "ইন্টিগ্রেশন সুইচ স্ট্যাটাস",
     "product_status": "পণ্যের সুইচ স্ট্যাটাস",
-    "product_code": "পণ্যের কোড"
+    "product_code": "পণ্যের কোড",
+    "product_names": "পণ্য",
+    "product_game_code": "গেম কোড",
+    "product_game_name": "গেমের নাম"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",

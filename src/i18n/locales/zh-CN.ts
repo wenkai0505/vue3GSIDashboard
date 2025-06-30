@@ -843,7 +843,10 @@ export default {
     "gsc_name": "集成名称",
     "gsc_switch_status": "集成开关状态",
     "product_status": "产品开关状态",
-    "product_code": "产品代码"
+    "product_code": "产品代码",
+    "product_names": "产品",
+    "product_game_code": "游戏代码",
+    "product_game_name": "游戏名称"
   },
   "table_header": {
     "payment_gateway": "支付方式",

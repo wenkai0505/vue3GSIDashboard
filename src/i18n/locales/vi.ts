@@ -843,7 +843,10 @@ export default {
     "gsc_name": "Tên tích hợp",
     "gsc_switch_status": "Trạng thái công tắc tích hợp",
     "product_status": "Trạng thái công tắc sản phẩm",
-    "product_code": "Mã sản phẩm"
+    "product_code": "Mã sản phẩm",
+    "product_names": "Sản phẩm",
+    "product_game_code": "Mã trò chơi",
+    "product_game_name": "Tên trò chơi"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",

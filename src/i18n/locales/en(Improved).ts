@@ -843,7 +843,10 @@ export default {
     "gsc_name": "",
     "gsc_switch_status": "",
     "product_status": "",
-    "product_code": ""
+    "product_code": "",
+    "product_names": "",
+    "product_game_code": "",
+    "product_game_name": ""
   },
   "table_header": {
     "payment_gateway": "",
