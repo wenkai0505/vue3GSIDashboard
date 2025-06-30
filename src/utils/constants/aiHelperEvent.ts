@@ -1,0 +1,22 @@
+export enum Enums {
+  /** 銷售助手連接完畢 */
+  ASSISTANT_READY = "assistant_ready",
+
+  /** 網站公告 */
+  GREETING = "greeting",
+
+  /** 會員管理 */
+  MEMBER_MANAGE = "member_manage",
+
+  /** 出入款審核(不限頁面) */
+  DW_REVIEW = "dw_review",
+
+  /** 禮金明細(不限頁面) */
+  GIFT_DETAIL = "gift_detail",
+
+  /** 禮金明細回答 */
+  GIFT_QUOTA_COMPLETED = "gift_quota_completed",
+
+  /** 產品管理 */
+  PRODUCT_MANAGE = "product_manage"
+}

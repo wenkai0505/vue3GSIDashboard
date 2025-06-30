@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "",
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "",
     "personal_profit_loss": "",
     "risk_control_settings": "",
-    "chat_room": ""
+    "chat_room": "",
+    "product_management_image": ""
   },
   "btn": {
     "query": "",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "No Reload",
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": ""
+    "code": "",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "",
     "created_by_account": "",
     "updated_time": "",
-    "total_bet": ""
+    "total_bet": "",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

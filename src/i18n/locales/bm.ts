@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Tambah/edit Amaran Pemantauan",
     "warning_amount": "Amaun Amaran",
     "game_list": "Senarai Permainan",
+    "single_entry": "Kemasukan Tunggal",
     "please_enter_title": "Sila Masukkan Tajuk",
     "export": "Eksport",
     "virtualSport": "Sukan Maya",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "Sistem masih belum menerima maklum balas. Setelah disahkan, pembayaran akan dianggap berjaya dan tidak boleh dibatalkan. Sila pastikan anda telah membayar.",
     "confirm_reject_payment": "Sahkan penolakan pembayaran?",
     "once_confirmed_not": "Setelah disahkan, transaksi akan dianggap gagal dan tidak boleh dipulihkan. Sila pastikan anda belum membuat pembayaran.",
+    "opening_method": "Tetapan Kaedah Pembukaan",
     "changePassword": {
       "original_password": "Kata Laluan Asal",
       "new_password": "Kata Laluan Baharu",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "Penyesuaian Kuota Ejen",
     "personal_profit_loss": "Keuntungan dan Kerugian Peribadi",
     "risk_control_settings": "Tetapan Kawalan Risiko",
-    "chat_room": "Bilik sembang"
+    "chat_room": "Bilik sembang",
+    "product_management_image": "Imej Akses Pengurusan Produk"
   },
   "btn": {
     "query": "Parameter",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "Tiada Muat Semula",
     "is_betting": "Pertaruhan",
     "aurora_admin_agent_account": "ID Ejen",
-    "code": "Kod"
+    "code": "Kod",
+    "gsc_name": "Nama Integrasi",
+    "gsc_switch_status": "Status Suis Integrasi",
+    "product_status": "Status Suis Produk",
+    "product_code": "Kod Produk"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
-    "total_bet": "Jumlah Taruhan"
+    "total_bet": "Jumlah Taruhan",
+    "risk_control_reason": "Sebab kawalan risiko"
   },
   "message": {
     "success": "Berjaya",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "Pengeluaran Pertama",
     "bonus_claimed": "Tuntutan Bonus Sebelum Pengeluaran",
     "total_withdrawal": "Pengeluaran Jumlah Besar Daripada Jumlah Deposit",
-    "withdrawal_amount_than": "Pengeluaran Melebihi"
+    "withdrawal_amount_than": "Pengeluaran Melebihi",
+    "withdrawal_amount_than_set": "Jumlah pengeluaran melebihi had yang ditetapkan"
   }
 };

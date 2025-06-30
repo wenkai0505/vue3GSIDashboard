@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -412,6 +413,7 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -573,7 +575,8 @@ export default {
     "invitation_roulette": "Imbitasyon Rulito",
     "agent_quota": "Pag-aayos ng Quota ng Ahente",
     "personal_profit_loss": "Personal na Kita at Pagkalugi",
-    "risk_control_settings": ""
+    "risk_control_settings": "",
+    "product_management_image": ""
   },
   "btn": {
     "query": "",
@@ -831,7 +834,11 @@ export default {
     "no_reload": "",
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": "Kodigo"
+    "code": "Kodigo",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1297,7 +1304,8 @@ export default {
     "first_deposit_at": "Unang Oras ng Deposito",
     "created_by_account": "Operator",
     "updated_time": "Oras ng Pag-update",
-    "total_bet": "Kabuuang Halaga ng Taya"
+    "total_bet": "Kabuuang Halaga ng Taya",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -2333,6 +2341,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

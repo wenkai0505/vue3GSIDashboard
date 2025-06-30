@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Adicionar/editar Alertas de Monitoramento",
     "warning_amount": "Valor do Aviso",
     "game_list": "Lista dos Jogos",
+    "single_entry": "Entrada única",
     "please_enter_title": "Por favor, insira o título",
     "export": "Exportar",
     "virtualSport": "Esporte virtual",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "O sistema ainda não recebeu uma resposta. Após a confirmação, o pagamento será considerado bem-sucedido e não poderá ser cancelado. Certifique-se de que o pagamento foi feito.",
     "confirm_reject_payment": "Confirmar rejeição do pagamento?",
     "once_confirmed_not": "Após a confirmação, a transação será considerada como falha e não poderá ser revertida. Certifique-se de que o pagamento ainda não foi feito.",
+    "opening_method": "Configuração do método de abertura",
     "changePassword": {
       "original_password": "senha original",
       "new_password": "Nova Senha",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "Ajuste de cota de agente",
     "personal_profit_loss": "Lucros e Prejuízos Pessoais",
     "risk_control_settings": "Configurações de controle de risco",
-    "chat_room": "Sala de bate-papo"
+    "chat_room": "Sala de bate-papo",
+    "product_management_image": "Imagem de entrada de gerenciamento de produtos"
   },
   "btn": {
     "query": "parâmetros",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "Sem Recarregar",
     "is_betting": "É permitido apostar",
     "aurora_admin_agent_account": "ID do Agente",
-    "code": "Código"
+    "code": "Código",
+    "gsc_name": "Nome da Integração",
+    "gsc_switch_status": "Estado da Alternância de Integração",
+    "product_status": "Estado da Alternância do Produto",
+    "product_code": "Código do Produto"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
     "created_by_account": "Operador",
     "updated_time": "Hora Atualizada",
-    "total_bet": "Total de Apostas"
+    "total_bet": "Total de Apostas",
+    "risk_control_reason": "Motivo do controle de risco"
   },
   "message": {
     "success": "Sucesso",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "Saque inicial",
     "bonus_claimed": "Bônus recebido antes do saque",
     "total_withdrawal": "O saque total > O depósito total",
-    "withdrawal_amount_than": "O valor do saque é maior que"
+    "withdrawal_amount_than": "O valor do saque é maior que",
+    "withdrawal_amount_than_set": "O valor do saque excede o limite definido"
   }
 };

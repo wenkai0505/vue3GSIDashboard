@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Thêm/chỉnh sửa Cảnh báo Giám sát",
     "warning_amount": "Số tiền cảnh báo",
     "game_list": "Danh sách trò chơi",
+    "single_entry": "Đầu vào duy nhất",
     "please_enter_title": "Vui lòng nhập tiêu đề nội dung",
     "export": "Xuất ",
     "virtualSport": "Thể thao ảo",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "Hệ thống chưa nhận được phản hồi. Sau khi xác nhận, sẽ được xem là thanh toán thành công và không thể hủy bỏ. Vui lòng đảm bảo bạn đã thanh toán.",
     "confirm_reject_payment": "Xác nhận từ chối thanh toán?",
     "once_confirmed_not": "Sau khi xác nhận, giao dịch sẽ được coi là thất bại và không thể khôi phục. Vui lòng xác nhận bạn chưa thanh toán.",
+    "opening_method": "Cài đặt phương thức mở",
     "changePassword": {
       "original_password": "mật khẩu gốc",
       "new_password": "Mật khẩu mới",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "Điều chỉnh hạn ngạch đại lý",
     "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
     "risk_control_settings": "Cài đặt kiểm soát rủi ro",
-    "chat_room": "Phòng trò chuyện"
+    "chat_room": "Phòng trò chuyện",
+    "product_management_image": "Hình ảnh truy cập quản lý sản phẩm"
   },
   "btn": {
     "query": "thông số",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "Không tải lại",
     "is_betting": "Có thể đặt cược không",
     "aurora_admin_agent_account": "ID đại lý",
-    "code": "Mã"
+    "code": "Mã",
+    "gsc_name": "Tên tích hợp",
+    "gsc_switch_status": "Trạng thái công tắc tích hợp",
+    "product_status": "Trạng thái công tắc sản phẩm",
+    "product_code": "Mã sản phẩm"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "Tổng số thành viên mới hợp lệ",
     "created_by_account": "Người thực hiện",
     "updated_time": "Thời gian cập nhật",
-    "total_bet": "Tổng số tiền đặt cược"
+    "total_bet": "Tổng số tiền đặt cược",
+    "risk_control_reason": "Lý do kiểm soát rủi ro"
   },
   "message": {
     "success": "Thành công",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "Rút tiền lần đầu",
     "bonus_claimed": "Nhận thưởng trước khi rút tiền",
     "total_withdrawal": "Tổng rút > Tổng nạp",
-    "withdrawal_amount_than": "Khối lượng rút tiền lớn hơn"
+    "withdrawal_amount_than": "Khối lượng rút tiền lớn hơn",
+    "withdrawal_amount_than_set": "Số tiền rút vượt quá giới hạn đặt trước"
   }
 };

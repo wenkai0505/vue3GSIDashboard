@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "মনিটরিং সতর্কতা যোগ/সম্পাদনা করুন",
     "warning_amount": "সতর্কতার পরিমাণ",
     "game_list": "গেম তালিকা",
+    "single_entry": "একক প্রবেশদ্বার",
     "please_enter_title": "শিরোনাম লিখুন",
     "export": "রপ্তানি",
     "virtualSport": "ভার্চুয়াল স্পোর্টস",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "সিস্টেম এখনও প্রতিক্রিয়া পায়নি। নিশ্চিত করার পর এটি সফল পেমেন্ট হিসাবে বিবেচিত হবে এবং বাতিল করা যাবে না। অনুগ্রহ করে নিশ্চিত করুন যে আপনি পেমেন্ট করেছেন।",
     "confirm_reject_payment": "আপনি কি নিশ্চিতভাবে পেমেন্ট প্রত্যাখ্যান করতে চান?",
     "once_confirmed_not": "নিশ্চিত করার পর লেনদেনটি ব্যর্থ হিসাবে বিবেচিত হবে এবং এটি পুনরুদ্ধারযোগ্য নয়। অনুগ্রহ করে নিশ্চিত করুন যে আপনি এখনও পেমেন্ট করেননি।",
+    "opening_method": "খোলার পদ্ধতির সেটিং",
     "changePassword": {
       "original_password": "মূল পাসওয়ার্ড",
       "new_password": "নতুন পাসওয়ার্ড",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "এজেন্ট কোটা সমন্বয়",
     "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি",
     "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
-    "chat_room": "চ্যাটরুম"
+    "chat_room": "চ্যাটরুম",
+    "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ"
   },
   "btn": {
     "query": "প্যারাম",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "রিলোড নয়",
     "is_betting": "বাজি",
     "aurora_admin_agent_account": "এজেন্ট আইডি",
-    "code": "কোড"
+    "code": "কোড",
+    "gsc_name": "ইন্টিগ্রেশন নাম",
+    "gsc_switch_status": "ইন্টিগ্রেশন সুইচ স্ট্যাটাস",
+    "product_status": "পণ্যের সুইচ স্ট্যাটাস",
+    "product_code": "পণ্যের কোড"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "বৈধ নতুন সদস্যের মোট সংখ্যা",
     "created_by_account": "অপারেটর",
     "updated_time": "আপডেট সময়",
-    "total_bet": "মোট বাজির পরিমাণ"
+    "total_bet": "মোট বাজির পরিমাণ",
+    "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "প্রথম উত্তোলন",
     "bonus_claimed": "উত্তোলনের আগে বোনাস গ্রহণ করা হয়েছে",
     "total_withdrawal": "মোট উত্তোলন > মোট জমা",
-    "withdrawal_amount_than": "উত্তোলনের পরিমাণ বেশি"
+    "withdrawal_amount_than": "উত্তোলনের পরিমাণ বেশি",
+    "withdrawal_amount_than_set": "তোলার পরিমাণ নির্ধারিত সীমা ছাড়িয়ে গেছে"
   }
 };

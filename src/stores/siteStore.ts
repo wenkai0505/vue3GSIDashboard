@@ -13,7 +13,8 @@ export const useSiteStore = defineStore("siteStore", {
       langList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
       agentType: Constants.AGENT_TYPE.Enums.Cash,
       is_bulk_data: 0,
-      agent_code: ""
+      agent_code: "",
+      bo_ai_helper: 0
     }
   },
   getters: {
@@ -52,6 +53,7 @@ export const useSiteStore = defineStore("siteStore", {
 
       // 處理代理制度資料
       this.agentType = data.agent_type
+      this.bo_ai_helper = data.bo_ai_helper ? data.bo_ai_helper : 0
       setUtcOffset(data.utc_offset || 0)
 
       this.is_bulk_data = data.is_bulk_data ? data.is_bulk_data : 0

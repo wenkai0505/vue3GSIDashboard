@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
     "warning_amount": "Warning Amount",
     "game_list": "Game list",
+    "single_entry": "Single Entry",
     "please_enter_title": "Please Enter Title",
     "export": "Export",
     "virtualSport": "Virtual sport",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "No response from system yet. Once confirmed, payment will be considered successful and cannot be canceled. Please ensure you have paid.",
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
+    "opening_method": "Opening Method Setting",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "Agent Quota Adjustment",
     "personal_profit_loss": "Personal Profit and Loss",
     "risk_control_settings": "Risk Control Settings",
-    "chat_room": "Chat Room"
+    "chat_room": "Chat Room",
+    "product_management_image": "Product Management Entry Image"
   },
   "btn": {
     "query": "params",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "No Reload",
     "is_betting": "Betting",
     "aurora_admin_agent_account": "Agent ID",
-    "code": "Code"
+    "code": "Code",
+    "gsc_name": "Integration Name",
+    "gsc_switch_status": "Integration Toggle Status",
+    "product_status": "Product Toggle Status",
+    "product_code": "Product Code"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "Cumulative Valid New Members",
     "created_by_account": "Operator",
     "updated_time": "Updated Time",
-    "total_bet": "Total Bet Amount"
+    "total_bet": "Total Bet Amount",
+    "risk_control_reason": "Risk Control Reason"
   },
   "message": {
     "success": "Success",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "First Withdrawal",
     "bonus_claimed": "Bonus Claimed Before Withdrawal",
     "total_withdrawal": "Total Withdrawal > Total Deposit",
-    "withdrawal_amount_than": "Withdrawal Amount Greater Than"
+    "withdrawal_amount_than": "Withdrawal Amount Greater Than",
+    "withdrawal_amount_than_set": "Withdrawal amount exceeds the set limit"
   }
 };

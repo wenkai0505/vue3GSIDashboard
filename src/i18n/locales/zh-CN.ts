@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "新增/编辑监控警示",
     "warning_amount": "警示额度",
     "game_list": "游戏清单",
+    "single_entry": "单一入口",
     "please_enter_title": "请输入内容标题",
     "export": "汇出",
     "virtualSport": "虚拟体育",
@@ -412,10 +413,11 @@ export default {
     "username": "名称",
     "remark": "备注",
     "file_download": "档案下载",
-    "confirm_proceed_payment": "確定同意付款？",
-    "no_response_paid": "系統尚未收到回應，確認後將視為付款成功，無法取消。請確保已付款。",
-    "confirm_reject_payment": "確定拒絕付款？",
-    "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
+    "confirm_proceed_payment": "确定同意付款？",
+    "no_response_paid": "系统尚未收到回应，确认后将视为付款成功，无法取消。请确保已付款。",
+    "confirm_reject_payment": "确定拒绝付款？",
+    "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
+    "opening_method": "开启方式设置",
     "changePassword": {
       "original_password": "原始密码",
       "new_password": "新密码",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "代理額度調整",
     "personal_profit_loss": "个人盈亏",
     "risk_control_settings": "风控设置",
-    "chat_room": "聊天室"
+    "chat_room": "聊天室",
+    "product_management_image": "产品管理入口图"
   },
   "btn": {
     "query": "筛选",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
     "aurora_admin_agent_account": "代理ID",
-    "code": "單號"
+    "code": "單號",
+    "gsc_name": "集成名称",
+    "gsc_switch_status": "集成开关状态",
+    "product_status": "产品开关状态",
+    "product_code": "产品代码"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "累计有效新会员人数",
     "created_by_account": "操作人",
     "updated_time": "更新时间",
-    "total_bet": "总投注金额"
+    "total_bet": "总投注金额",
+    "risk_control_reason": "風控原因"
   },
   "message": {
     "success": "成功",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "首次提現",
     "bonus_claimed": "提現前領取彩金",
     "total_withdrawal": "總提現大於總充值",
-    "withdrawal_amount_than": "提現金額大於"
+    "withdrawal_amount_than": "提現金額大於",
+    "withdrawal_amount_than_set": "提现金额大于设定金额"
   }
 };

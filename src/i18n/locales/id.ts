@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Tambah/Edit Peringatan Pemantauan",
     "warning_amount": "Jumlah Peringatan",
     "game_list": "Daftar Permainan",
+    "single_entry": "Entri Tunggal",
     "please_enter_title": "Harap masukkan judul",
     "export": "Ekspor",
     "virtualSport": "Olahraga Virtual",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "",
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
+    "opening_method": "Pengaturan Metode Pembukaan",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -578,7 +580,8 @@ export default {
     "agent_quota": "Penyesuaian Kuota Agen",
     "personal_profit_loss": "Laba dan Rugi Pribadi",
     "risk_control_settings": "Pengaturan Kontrol Risiko",
-    "chat_room": "Ruang obrolan"
+    "chat_room": "Ruang obrolan",
+    "product_management_image": "Gambar Entri Manajemen Produk"
   },
   "btn": {
     "query": "parameter",
@@ -836,7 +839,11 @@ export default {
     "no_reload": "No recargar",
     "is_betting": "Apakah bisa bertaruh",
     "aurora_admin_agent_account": "ID Agen",
-    "code": "Kode"
+    "code": "Kode",
+    "gsc_name": "Nama Integrasi",
+    "gsc_switch_status": "Status Saklar Integrasi",
+    "product_status": "Status Saklar Produk",
+    "product_code": "Kode Produk"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1305,7 +1312,8 @@ export default {
     "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
-    "total_bet": "Jumlah Taruhan"
+    "total_bet": "Jumlah Taruhan",
+    "risk_control_reason": "Alasan kontrol risiko"
   },
   "message": {
     "success": "Sukses",
@@ -2350,6 +2358,7 @@ export default {
     "first_withdrawal": "Penarikan pertama",
     "bonus_claimed": "Mengklaim bonus sebelum penarikan",
     "total_withdrawal": "Total penarikan > Total deposit",
-    "withdrawal_amount_than": "Penarikan lebih besar dari"
+    "withdrawal_amount_than": "Penarikan lebih besar dari",
+    "withdrawal_amount_than_set": "Jumlah penarikan melebihi batas yang ditetapkan"
   }
 };
