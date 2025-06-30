@@ -808,6 +808,103 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/InvitationBonus",
+        redirect: "/InvitationBonus/Setting",
+        meta: {
+          breadcrumb: [{ name: "invitation_bonus", i18nKey: "menu.invitation_bonus", link: "/" }],
+          icon: "invitationBonus",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/InvitationBonus/Setting",
+            component: () => import("pages/InvitationBonus/InvitationBonusSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "邀請禮金設定", i18nKey: "menu.invitation_bonus_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REFERRAL_SIGNUP_SETTING]
+            },
+            children: [
+              {
+                path: "",
+                name: "InvitationBonusSettingList",
+                component: () => import("pages/InvitationBonus/InvitationBonusSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "InvitationBonusSettingEdit",
+                components: {
+                  default: () => import("pages/InvitationBonus/InvitationBonusSetting/Edit.vue")
+                },
+                meta: {
+                  backRouteName: "InvitationBonusSettingList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "Add",
+                name: "InvitationBonusSettingAdd",
+                component: () => import("pages/InvitationBonus/InvitationBonusSetting/Add/Index.vue"),
+                meta: {
+                  backRouteName: "InvitationBonusSettingList",
+                  disableTabs: true
+                }
+              }
+            ]
+          },
+          {
+            path: "/InvitationBonus/InvitationBonusDetail",
+            component: () => import("pages/InvitationBonus/InvitationBonusDetail/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "邀請禮金設定明細", i18nKey: "menu.send_rewards_list", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REFERRAL_SIGNUP_DETAIL]
+            },
+            children: [
+              {
+                path: "",
+                name: "InvitationBonusDetailList",
+                component: () => import("pages/InvitationBonus/InvitationBonusDetail/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:campaign_id/:event_id",
+                name: "InvitationBonusDetail",
+                component: () => import("pages/InvitationBonus/InvitationBonusDetail/Detail.vue"),
+                meta: {
+                  backRouteName: "InvitationBonusDetailList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "NestedDetail/:campaign_id/:parent_id/:active_member_count",
+                name: "InvitationBonusDetailNestedDetail",
+                component: () => import("pages/InvitationBonus/InvitationBonusDetail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "InvitationBonusDetail",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
+          /*
+          {
+            path: "/Promotion/Review",
+            component: () => import("pages/Promotion/PromotionReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
+              icon: "article",
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_VERIFY]
+            }
+          }*/
+        ]
+      },
+      {
         path: "/AgentMemberManagement",
         redirect: "/AgentMemberManagement/AgentMemberCommissionSetting",
         meta: {

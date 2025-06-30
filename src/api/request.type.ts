@@ -1095,6 +1095,71 @@ export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
 }
 
+export type InvitationBonusInfo = {
+  language: LANGUAGE_TYPE.Enums
+  title: string
+  description_page: string
+  images: string
+}
+export type InvitationBonusLevel = {
+  level_name: string
+  level: number
+  active_member_count: number | string
+  rewards: {
+    currency_id: number
+    reward_amount: number | string
+  }[]
+}[]
+export type AddInvitationBonusItem = {
+  content_setting: PromotionInfo[]
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  period_start_at: string
+  period_end_at: string
+  payout_method: number
+  turnover_rate: number
+  i18n: InvitationBonusInfo[]
+  labels: number[]
+  levelData: InvitationBonusLevel
+  levels: InvitationBonusLevel
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type UpdateInvitationBonusItem = AddInvitationBonusItem & {
+  id?: number
+}
+
+export type GetInvitationBonusList = BaseRequest & {
+  settlement_enabled?: boolean | number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+
+export type GetInvitationBonusEventList = BaseRequest & {
+  payout_method?: number
+  rewardType?: number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+export type GetInvitationBonusDetail = BaseRequest & {
+  campaign_id: number
+  event_id: number
+  entry_id: number
+  parent_id: number
+  active_member_count: number
+}
+
 export type CollaborationContent = {
   lang: LANGUAGE_TYPE.Enums
   title: string

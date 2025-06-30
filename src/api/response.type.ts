@@ -1607,6 +1607,37 @@ export type GetPromotionReviewItem = {
 
 export type GetPromotionReviewList = GetPromotionReviewItem[]
 
+export type GetInvitationBonus = {
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  payout_method: number
+  turnover_rate: number
+  i18n: I18nTab<EventInfo>
+  labels: number[]
+  levels: {
+    level_name: string
+    level: number
+    active_member_count: number | string
+    rewards: {
+      currency_id: number
+      reward_amount: number | string
+    }[]
+  }[]
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type GetInvitationBonusDetail = {
+  campaign_id: number
+  event_id: number
+  id: number
+  blocked_count: number
+}
+
 export type monitoringSettingItem = {
   id: number
   monitoring_type: MONITORING_TYPE.Enums
