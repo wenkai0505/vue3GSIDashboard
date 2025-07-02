@@ -180,11 +180,16 @@
 
   function onAction(row: any) {
     const { statement_id } = route.params
+    let statementId = statement_id
+
+    if (statementId === "N/A") {
+      statementId = row.statement_id
+    }
 
     router.push({
       name: "AgentMemberCommissioDetailNestedDetail",
       params: {
-        statement_id: statement_id,
+        statement_id: statementId,
         account: row.account
       },
       query: {
