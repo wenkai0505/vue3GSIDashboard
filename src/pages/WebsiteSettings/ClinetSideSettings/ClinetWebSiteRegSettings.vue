@@ -40,8 +40,8 @@
               <q-toggle
                 v-model="settingForm.member_bank_edit"
                 color="green"
-                :false-value="0"
-                :true-value="1"
+                :false-value="1"
+                :true-value="0"
                 keep-color
               />
             </div>
