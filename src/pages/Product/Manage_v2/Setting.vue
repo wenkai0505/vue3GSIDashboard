@@ -1,0 +1,574 @@
+<template>
+  <OnlyTitle backLabelI18nKey="btn.settings" :custom-back-func="router.back" />
+  <div class="q-pa-md">
+    <query :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-select
+            v-model="selectedLanguage"
+            :options="availableLanguages"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            style="min-width: 4.6875rem"
+            :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
+            @update:model-value="updateLanguage"
+          />
+        </div>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableList"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <!--  排序  -->
+              <q-td key="sequence" :props="props">
+                <q-number
+                  v-model="props.row.position"
+                  :options="{
+                    min: 1,
+                    minimumFractionDigits: '0',
+                    precision: '0',
+                    nullValue: '',
+                    separator: ''
+                  }"
+                  dense
+                  outlined
+                  class="sort-input"
+                  @blur="handlePositionInput(props.row)"
+                  placeholder=""
+                />
+              </q-td>
+              <!--  產品代碼 -->
+              <q-td key="code" :props="props">
+                {{ props.row.code }}
+              </q-td>
+              <!--  產品名稱 -->
+              <q-td key="name" :props="props">
+                {{ props.row.name }}
+              </q-td>
+
+              <!--  產品類型 -->
+              <q-td v-if="showProductType" key="product_type" :props="props">
+                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
+              </q-td>
+              <!--熱門 -->
+              <q-td key="hot" :props="props">
+                <q-toggle
+                  v-model="props.row.hot"
+                  :disable="!permission.edit"
+                  color="green"
+                  :false-value="0"
+                  :true-value="1"
+                  @update:model-value="updateProductStatus($event, props.row)"
+                />
+              </q-td>
+              <!--新 -->
+              <q-td key="new" :props="props">
+                <q-toggle
+                  v-model="props.row.new"
+                  :disable="!permission.edit"
+                  color="green"
+                  :false-value="0"
+                  :true-value="1"
+                  @update:model-value="updateProductStatus($event, props.row)"
+                />
+              </q-td>
+              <!--入口開關 -->
+              <q-td key="status" :props="props">
+                <q-toggle
+                  v-model="props.row.status"
+                  :disable="!permission.edit"
+                  color="green"
+                  :false-value="0"
+                  :true-value="1"
+                  @update:model-value="updateProductStatus($event, props.row)"
+                />
+              </q-td>
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
+                  {{ $t("btn.entrance_image") }}
+                </q-btn>
+              </q-td>
+            </q-tr>
+          </template>
+
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
+    <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="34.25rem">
+      <template #mainContent>
+        <div class="custom-image-form">
+          <!-- TAB -->
+          <div class="custom-image-content">
+            <div class="custom-image-row">
+              <!-- 語系按鈕欄 -->
+              <div class="custom-image-col column items-center" style="width: 160px">
+                <q-btn
+                  :label="$t('btn.apply_all_languages')"
+                  class="q-mb-sm lang-btn"
+                  :class="{ 'bg-main-color text-white': selectedImgLanguage === '' }"
+                  flat
+                  unelevated
+                  no-caps
+                  @click="onSelectLanguage('')"
+                />
+                <q-btn
+                  v-for="lang in availableLanguages"
+                  :key="lang"
+                  :label="LANGUAGE_TYPE.Labels[lang]"
+                  class="q-mb-sm lang-btn"
+                  :class="{ 'bg-main-color text-white': selectedImgLanguage === lang }"
+                  flat
+                  unelevated
+                  no-caps
+                  @click="onSelectLanguage(lang)"
+                />
+              </div>
+              <div class="custom-image-col">
+                <q-radio
+                  v-model="dialogData.customImageForm.is_custom_image"
+                  :val="false"
+                  :label="$t('common.default')"
+                />
+              </div>
+              <div class="custom-image-col">
+                <q-radio
+                  v-model="dialogData.customImageForm.is_custom_image"
+                  :val="true"
+                  :label="$t('common.custom')"
+                />
+                <PreviewImage
+                  :parentImage="dialogData.customImageForm.custom_image"
+                  :defaultImage="addProductCustomTabDefault()"
+                  @update:modelValue="($event) => (dialogData.customImageForm.custom_image = $event)"
+                  imageToBase64
+                />
+                <div class="q-mt-xs">
+                  {{ $t("edit_form.recommended_square") }}
+                </div>
+                <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </dialog-comp>
+  </div>
+</template>
+
+<script lang="ts" setup>
+  import { ref, reactive, computed, watch } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
+  import { CustomQTableProps, useQuasar } from "quasar"
+  import { useSearch } from "@/hook/useSearch"
+  import { useEnv } from "src/hook/useEnv"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getProductList, setProductStstus, setProductCustomImage, setProductPosition } from "@/api/product"
+  import { getProductGameList } from "@/api/productV2"
+
+  import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
+  import { usePermission } from "@/hook/usePermission"
+  import { useImage } from "@/hook/useImage"
+  import { GAME_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
+  import OnlyTitle from "src/layouts/SubPage/OnlyTitle.vue"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import { useDialog } from "src/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useLanguage } from "src/composables/useLanguage"
+  import { useLanguageStore } from "src/stores/languageStore"
+
+  const { permission } = usePermission()
+  const { t } = useI18n()
+  const $q = useQuasar()
+  const route = useRoute()
+  const router = useRouter()
+  const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
+  const { envData, isAgentMode } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
+  const languageStore = useLanguageStore()
+
+  const { availableLanguages } = useLanguage()
+  const selectedLanguage = ref(languageStore.currentLanguage)
+  const selectedImgLanguage = ref("")
+  const updateLanguage = (newLanguage: any) => {
+    selectedLanguage.value = newLanguage
+    languageStore.setLanguage(newLanguage)
+  }
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      useProductGameCode: true,
+      useProductGameName: true,
+      useGameType: true,
+      useProductStatus: true,
+      usePagination: true
+    }
+    return baseConfig
+  })
+
+  const showProductType = computed(() => !!route.query.code)
+
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    let result: CustomQTableProps["columns"] = [
+      {
+        name: "code",
+        label: t("query_params.product_game_code"),
+        field: "code",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "name",
+        label: t("query_params.product_game_name"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "product_type",
+        label: t("table_header.product_type"),
+        field: "product_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "hot",
+        label: t("table_header.hot"),
+        field: "hot",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "new",
+        label: t("table_header.new"),
+        field: "new",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status",
+        label: t("table_header.personnel_switch"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    /*if (showProductType.value) {
+      result.push({
+        name: "product_type",
+        label: t("table_header.product_type"),
+        field: "product_type",
+        sortable: false,
+        align: "center"
+      })
+    }
+    let lastColumn: CustomQTableProps["columns"] = [
+      {
+        name: "status",
+        label: t("table_header.personnel_switch"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    result = result.concat(lastColumn)*/
+
+    if (isAgentMode) {
+      result.unshift({
+        name: "sequence",
+        label: t("table_header.sequence"),
+        field: "sequence",
+        sortable: false,
+        align: "center"
+      })
+      result.push({
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      })
+    }
+    return result
+  })
+
+  const tableList = ref<Response.GetProductList>([])
+
+  const { search, tableData, totalSize } = useSearch(getProductList)
+
+  let catchQueryForm: Request.GetProductList
+  async function onSubmit(queryForm: Request.GetProductList) {
+    catchQueryForm = queryForm
+    await search(queryForm)
+    const searchResult = tableData.value as Response.GetProductList
+    tableList.value = searchResult.map((e) => {
+      e.origin_position = e.position
+      return e
+    })
+  }
+
+  const updateProductStatus = async (value: number, item: Response.ProductItem) => {
+    const payload: Request.SetProductStatus = {
+      product_code: item.code,
+      game_type: item.game_type,
+      status: value === 1 ? true : false
+    }
+    $q.loading.show()
+    try {
+      const { search, status } = useSearch(setProductStstus)
+      await search(payload)
+      if (status.value) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        onSubmit(catchQueryForm)
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
+
+  const handlePositionInput = async (row: Response.ProductItem) => {
+    const position = row.position * 1
+    if (position === row.origin_position) return
+
+    $q.loading.show()
+    try {
+      const { search, status } = useSearch(setProductPosition)
+      const payload: Request.setProductPosition = {
+        product_id: row.agent_product_id,
+        position
+      }
+      await search(payload)
+      if (status.value) {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
+
+  const dialogConfigs = reactive<{
+    edit: IDialogConfig
+  }>({
+    edit: {
+      dialogLabelI18nKey: "btn.entrance_image",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit,
+      showLabelCloseBtn: true
+    }
+  })
+
+  function onSelectLanguage(lang: string) {
+    selectedImgLanguage.value = lang
+
+    if (lang === "") {
+      // 全語系
+      dialogData.customImageForm.is_custom_image = false
+      dialogData.customImageForm.custom_image = ""
+    } else {
+      const target = dialogData.customize.find((item) => item.lang === lang)
+
+      if (target) {
+        dialogData.customImageForm.is_custom_image = target.is_custom_image
+        dialogData.customImageForm.custom_image = target.custom_image
+      } else {
+        dialogData.customImageForm.is_custom_image = false
+        dialogData.customImageForm.custom_image = ""
+      }
+    }
+  }
+
+  interface CustomizeItem {
+    lang: string
+    is_custom_image: boolean
+    custom_image: string
+  }
+  const dialogData = reactive<{
+    productId: number
+    customImageForm: Request.ProductCustomImageFormV2
+    customize: CustomizeItem[]
+  }>({
+    productId: 0,
+    customImageForm: {
+      is_custom_image: false,
+      custom_image: ""
+    },
+    customize: [
+      {
+        lang: "zh-tw",
+        is_custom_image: true,
+        custom_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472"
+      },
+      {
+        lang: "en",
+        is_custom_image: true,
+        custom_image: ""
+      }
+    ]
+  })
+  watch(
+    () => [
+      dialogData.customImageForm.is_custom_image,
+      dialogData.customImageForm.custom_image,
+      selectedImgLanguage.value
+    ],
+    () => {
+      if (selectedImgLanguage.value === "") {
+        /*
+        availableLanguages.value.forEach((lang) => {
+          const target = dialogData.customize.find((item) => item.lang === lang)
+          if (target) {
+            target.is_custom_image = dialogData.customImageForm.is_custom_image
+            target.custom_image = dialogData.customImageForm.custom_image
+          } else {
+            dialogData.customize.push({
+              lang,
+              is_custom_image: dialogData.customImageForm.is_custom_image,
+              custom_image: dialogData.customImageForm.custom_image
+            })
+          }
+        })*/
+      } else {
+        // 🔥 單一語系
+        const target = dialogData.customize.find((item) => item.lang === selectedImgLanguage.value)
+        if (target) {
+          target.is_custom_image = dialogData.customImageForm.is_custom_image
+          target.custom_image = dialogData.customImageForm.custom_image
+        } else {
+          dialogData.customize.push({
+            lang: selectedImgLanguage.value,
+            is_custom_image: dialogData.customImageForm.is_custom_image,
+            custom_image: dialogData.customImageForm.custom_image
+          })
+        }
+      }
+    },
+    { deep: true }
+  )
+
+  const {
+    dialog: editDialog,
+    openDialog: openEditDialog,
+    loading: editLoading,
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading,
+    closeDialog: closeEdit
+  } = useDialog()
+
+  function onEdit(row: Response.ProductItem) {
+    dialogData.productId = row.agent_product_id
+    selectedImgLanguage.value = ""
+    /* dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
+    dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")
+      ? `${VITE_APP_BASE_API}/${row.tab_image}?v=${row.updated_at}`
+      : row.tab_image
+    dialogData.customImageForm.enable_square_image = row.use_square_image ? 1 : 0
+    dialogData.customImageForm.square_image_code = row.square_image.includes("uploads")
+      ? `${VITE_APP_BASE_API}/${row.square_image}?v=${row.updated_at}`
+      : row.square_image
+    dialogData.customImageForm.enable_wide_image = row.use_wide_image ? 1 : 0
+    dialogData.customImageForm.wide_image_code = row.wide_image.includes("uploads")
+      ? `${VITE_APP_BASE_API}/${row.wide_image}?v=${row.updated_at}`
+      : row.wide_image*/
+
+    openEditDialog()
+  }
+
+  async function handleEdit() {
+    openEditLoading()
+    const payload: Request.SetProductCustomImage = {
+      product_id: dialogData.productId,
+      enable_tab_image: dialogData.customImageForm.enable_tab_image ? true : false,
+      enable_square_image: dialogData.customImageForm.enable_square_image ? true : false,
+      enable_wide_image: dialogData.customImageForm.enable_wide_image ? true : false,
+      tab_image_code: dialogData.customImageForm.tab_image_code,
+      square_image_code: dialogData.customImageForm.square_image_code,
+      wide_image_code: dialogData.customImageForm.wide_image_code
+    }
+    const { search, status } = useSearch(setProductCustomImage)
+    await search(payload)
+    closeEditLoading()
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeEdit()
+    }
+  }
+</script>
+
+<style scoped lang="scss">
+  .sort-input {
+    width: 4.6875rem;
+    margin: 0 auto;
+
+    :deep(.q-field__native) {
+      .q-field__input {
+        text-align: center;
+      }
+    }
+  }
+
+  .custom-image-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    .custom-image-content {
+      .title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        padding-left: 0.625rem;
+        margin-top: 1.25rem;
+        margin-bottom: 0.625rem;
+      }
+      .custom-image-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.5rem;
+        .custom-image-col {
+          width: 45%;
+        }
+      }
+    }
+  }
+</style>

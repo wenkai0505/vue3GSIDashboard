@@ -1484,6 +1484,33 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   }
                 ]
+              },
+              {
+                path: "GameTypeManagement",
+                name: "CmsGameTypeManagement",
+                component: () => import("pages/WebsiteSettings/Cms/GameTypeManagement/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/GameTypeManagement/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/GameTypeManagement/List.vue"),
+                    name: "CmsGameTypeList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/GameTypeManagement/AddEdit.vue"),
+                    name: "CmsGameTypeAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/GameTypeManagement/AddEdit.vue"),
+                    name: "CmsGameTypeEdit",
+                    meta: {}
+                  }
+                ]
               }
             ]
           },
@@ -1638,32 +1665,30 @@ export const routes: RouteRecordRaw[] = [
           ]
         },
         children: [
-          // {
-          //   path: "/Product/ProductSwitch",
-          //   component: () => import("pages/Product/ProductSwitch.vue"),
-          //   meta: {
-          //     breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
-          //     icon: "toggle_on",
-          //     menuShow: ["generalAgent"], // 總控隱藏
-          //     permission: [
-          //       PERMISSION.Enums.S_F_PRODUCT_SWITCH,
-          //       PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-          //       PERMISSION.Enums.A_F_PRODUCT_SWITCH
-          //     ]
-          //   }
-          // },
-          // {
-          //   path: "/Product/GameEntranceSettings",
-          //   component: () => import("pages/Product/GameEntranceSettings.vue"),
-          //   meta: {
-          //     breadcrumb: [
-          //       { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
-          //     ],
-          //     icon: "construction",
-          //     menuShow: ["agent", "anibetAgent", "amusevip"], // 總控隱藏
-          //     permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
-          //   }
-          // },
+          /*{
+            path: "/Product",
+            component: () => import("pages/Product/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "產品管理", i18nKey: "menu.product", link: "/" }],
+              icon: "toggle_on",
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.A_F_PRODUCT_SWITCH
+              ],
+              name: "ProductControl"
+            },
+            children: [
+              {
+                path: "",
+                name: "ProductControl",
+                component: () => import("pages/Product/Index.vue"),
+                meta: {}
+              }
+            ]
+          },*/
+
           {
             path: "/Product/Manage",
             component: () => import("pages/Product/Manage/Index.vue"),
@@ -1676,7 +1701,7 @@ export const routes: RouteRecordRaw[] = [
                 PERMISSION.Enums.M_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.A_F_PRODUCT_SWITCH
               ],
-              name: "ProductManage"
+              name: "ProductManageList"
             },
             children: [
               {
@@ -1704,6 +1729,72 @@ export const routes: RouteRecordRaw[] = [
                 meta: {
                   permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
                 }
+              }
+            ]
+          },
+          {
+            path: "/Product/Manage_v2",
+            component: () => import("pages/Product/Manage_v2/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "產品管理_v2", i18nKey: "menu.product", link: "/" }],
+              icon: "toggle_on",
+              menuShow: ["agent"],
+              permission: [
+                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.A_F_PRODUCT_SWITCH
+              ],
+              name: "ProductManageList_v2"
+            },
+            children: [
+              {
+                path: "",
+                name: "ProductManageList_v2",
+                component: () => import("pages/Product/Manage_v2/List.vue"),
+                meta: {}
+              },
+              {
+                path: "/Product/Manage/Setting_v2",
+                name: "ProductManageSetting_v2",
+                component: () => import("pages/Product/Manage_v2/Setting.vue"),
+                meta: {
+                  permission: [
+                    PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.A_F_PRODUCT_SWITCH
+                  ]
+                }
+              },
+              {
+                path: "/Product/Manage/GameSetting_v2",
+                name: "ProductManageGameSetting_v2",
+                component: () => import("pages/Product/Manage_v2/GameSetting.vue"),
+                meta: {
+                  permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
+                }
+              }
+            ]
+          },
+          {
+            path: "/Product/EntranceMap",
+            component: () => import("pages/Product/EntranceMap/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "產品管理入口圖", i18nKey: "menu.product_management_image", link: "/" }],
+              icon: "toggle_on",
+              menuShow: ["agent"],
+              permission: [
+                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.A_F_PRODUCT_SWITCH
+              ],
+              name: "ProductEntranceMap"
+            },
+            children: [
+              {
+                path: "",
+                name: "ProductEntranceMap",
+                component: () => import("pages/Product/EntranceMap/List.vue"),
+                meta: {}
               }
             ]
           },
@@ -2040,9 +2131,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/InvitationRoulette" }],
           icon: "website_settings",
           menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
-          permission: [
-            PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT
-          ]
+          permission: [PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]
         },
         children: [
           {

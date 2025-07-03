@@ -30,6 +30,7 @@ import {
   editCmsItem,
   delCmsItem
 } from "src/api/cms"
+import { getEntranceTypeList, getIntegrationList, getAgentGameTypeList, getProductList } from "@/api/productV2"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { useEnv } from "src/hook/useEnv"
@@ -245,7 +246,11 @@ export function useCms() {
       reject_button_lang: clone(titleLangObj.value),
       pop_up_content: "",
       arrangement_row_pc: 0,
-      arrangement_row_mob: 0
+      arrangement_row_mob: 0,
+      product_entrance_type: 0,
+      product_integration_id: 0,
+      product_type: 0,
+      product_name: 0
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -285,7 +290,11 @@ export function useCms() {
         reject_button_lang: clone(titleLangObj.value),
         pop_up_content: "",
         arrangement_row_pc: 0,
-        arrangement_row_mob: 0
+        arrangement_row_mob: 0,
+        product_entrance_type: 0,
+        product_integration_id: 0,
+        product_type: 0,
+        product_name: 0
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -404,6 +413,9 @@ export function useCms() {
 
     cmsForm.value.setting.arrangement_row_pc = item.setting.payload.arrangement_row_pc ?? 0
     cmsForm.value.setting.arrangement_row_mob = item.setting.payload.arrangement_row_mob ?? 0
+
+    cmsForm.value.setting.product_entrance_type = item.setting.payload.product_entrance_type ?? 0
+    cmsForm.value.setting.product_integration_id = item.setting.payload.product_integration_id ?? 0
 
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {
@@ -567,6 +579,94 @@ export function useCms() {
     }
   }
 
+  type DropdownType = {
+    label: string
+    value: string | number
+  }
+  const productEntranceTypeList = ref<DropdownType[]>([])
+  const productIntegrationList = ref<DropdownType[]>([])
+  const productGameTypeList = ref<DropdownType[]>([])
+  const productGameList = ref<DropdownType[]>([])
+
+  async function handleEntranceTypeList() {
+    isLoading.value = true
+    const { data } = await getEntranceTypeList()
+    isLoading.value = false
+
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    /*
+    cryptoDropdownList.value = data.map((e: { id: number; code: string | number }) => {
+      const label = e.code
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })*/
+    /* productEntranceTypeList.value = tableData.value.map((e) => {
+        const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })*/
+  }
+  async function handleIntegrationList() {
+    isLoading.value = true
+    const { data } = await getIntegrationList()
+    isLoading.value = false
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    /* productIntegrationList.value = tableData.value.map((e) => {
+        const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })*/
+  }
+  async function handleAgentGameTypeList() {
+    isLoading.value = true
+
+    const { data } = await getAgentGameTypeList(cmsForm.value.setting.product_integration_id)
+    isLoading.value = false
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    /* productGameTypeList.value = tableData.value.map((e) => {
+        const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })*/
+  }
+  async function handleProductList() {
+    isLoading.value = true
+    const { data } = await getProductList(
+      cmsForm.value.setting.product_integration_id,
+      cmsForm.value.setting.product_type,
+      cmsForm.value.setting.product_entrance_type
+    )
+    isLoading.value = false
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    /* productGameList.value = tableData.value.map((e) => {
+        const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })*/
+  }
   async function handleEntranceType(item: Request.CmsEntranceItem) {
     // TODO: 內部頁面
     switch (item.type) {
@@ -694,6 +794,23 @@ export function useCms() {
     formatImg,
 
     /** 刪除CMS */
-    handleDelCmsList
+    handleDelCmsList,
+
+    /** 入口設定 */
+    handleEntranceTypeList,
+
+    handleIntegrationList,
+
+    handleAgentGameTypeList,
+
+    handleProductList,
+
+    productEntranceTypeList,
+
+    productIntegrationList,
+
+    productGameTypeList,
+
+    productGameList
   }
 }

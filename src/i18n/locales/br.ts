@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Adicionar/editar Alertas de Monitoramento",
     "warning_amount": "Valor do Aviso",
     "game_list": "Lista dos Jogos",
+    "single_entry": "Entrada única",
     "please_enter_title": "Por favor, insira o título",
     "export": "Exportar",
     "virtualSport": "Esporte virtual",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "O sistema ainda não recebeu uma resposta. Após a confirmação, o pagamento será considerado bem-sucedido e não poderá ser cancelado. Certifique-se de que o pagamento foi feito.",
     "confirm_reject_payment": "Confirmar rejeição do pagamento?",
     "once_confirmed_not": "Após a confirmação, a transação será considerada como falha e não poderá ser revertida. Certifique-se de que o pagamento ainda não foi feito.",
+    "opening_method": "Configuração do método de abertura",
     "changePassword": {
       "original_password": "senha original",
       "new_password": "Nova Senha",
@@ -578,7 +580,9 @@ export default {
     "agent_quota": "Ajuste de cota de agente",
     "personal_profit_loss": "Lucros e Prejuízos Pessoais",
     "risk_control_settings": "Configurações de controle de risco",
-    "chat_room": "Sala de bate-papo"
+    "chat_room": "Sala de bate-papo",
+    "product_management_image": "Imagem de entrada de gerenciamento de produtos",
+    "category_management": "Gerenciamento de Categorias"
   },
   "btn": {
     "query": "parâmetros",
@@ -671,7 +675,8 @@ export default {
     "download_images": "Baixar imagens",
     "add_quota": "Adicionar cota",
     "remove_quota": "Remover cota",
-    "risk_control_lock": "Pedido bloqueado por controle de risco"
+    "risk_control_lock": "Pedido bloqueado por controle de risco",
+    "apply_all_languages": "Aplicar a todos os idiomas"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -836,7 +841,14 @@ export default {
     "no_reload": "Sem Recarregar",
     "is_betting": "É permitido apostar",
     "aurora_admin_agent_account": "ID do Agente",
-    "code": "Código"
+    "code": "Código",
+    "gsc_name": "Nome da Integração",
+    "gsc_switch_status": "Estado da Alternância de Integração",
+    "product_status": "Estado da Alternância do Produto",
+    "product_code": "Código do Produto",
+    "product_names": "Produto",
+    "product_game_code": "Código do Jogo",
+    "product_game_name": "Nome do Jogo"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1305,7 +1317,8 @@ export default {
     "cumulative_valid_new_members": "Número acumulado de novos membros válidos",
     "created_by_account": "Operador",
     "updated_time": "Hora Atualizada",
-    "total_bet": "Total de Apostas"
+    "total_bet": "Total de Apostas",
+    "risk_control_reason": "Motivo do controle de risco"
   },
   "message": {
     "success": "Sucesso",
@@ -1426,7 +1439,12 @@ export default {
     "popImgUpload": "Upload de Imagem do Pop-up",
     "popWindowTitle": "Título da Janela Pop-up",
     "view_all": "Mostrar Ver Tudo",
-    "column_3": "Rolagem de 3 colunas"
+    "column_3": "Rolagem de 3 colunas",
+    "category_name": "Nome da categoria",
+    "entry_settings": "Configurações de entrada",
+    "add_platform": "Adicionar plataforma",
+    "add_category": "Adicionar categoria",
+    "add_product": "Adicionar produto"
   },
   "action_type": {
     "deposit": "depositar",
@@ -2184,7 +2202,9 @@ export default {
     "postal_code": "Código Postal",
     "job_type_details": "Detalhes do Tipo de Trabalho",
     "income_source_details": "Detalhes da Fonte de Renda",
-    "member_as_agents": "Membros são automaticamente registrados como agentes"
+    "member_as_agents": "Membros são automaticamente registrados como agentes",
+    "cpf": "CPF",
+    "registered_ip": "IP Registrado"
   },
   "member_customize_column": {
     "male": "Masculino",
@@ -2350,6 +2370,7 @@ export default {
     "first_withdrawal": "Saque inicial",
     "bonus_claimed": "Bônus recebido antes do saque",
     "total_withdrawal": "O saque total > O depósito total",
-    "withdrawal_amount_than": "O valor do saque é maior que"
+    "withdrawal_amount_than": "O valor do saque é maior que",
+    "withdrawal_amount_than_set": "O valor do saque excede o limite definido"
   }
 };

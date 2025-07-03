@@ -422,6 +422,8 @@
       })
 
       const childRoutes = computed(() => {
+        const allowedAgents = ["test"]
+        const agent_code = siteStore.agent_code.toLocaleLowerCase()
         const parentRoute = routes[0].children?.find((r) => r.path === currentParentPath.value)
         const filteredChildren = parentRoute?.children?.filter((child: any) => {
           if (child.meta?.menuShow) {
@@ -460,6 +462,16 @@
               }
 
               menushow = foundViewPermission
+
+              const isAllowed = allowedAgents.includes(agent_code)
+
+              if (child.meta.name === "ProductManageList") {
+                menushow = isAllowed
+              }
+
+              if (child.meta.name === "ProductManageList_v2") {
+                menushow = !isAllowed
+              }
 
               //現金版隱藏會員層級
               /* if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {

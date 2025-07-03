@@ -629,6 +629,38 @@ export type GetGameList = BaseRequest & {
   code?: number
 }
 
+export type GetGameListV2 = BaseRequest & {
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  game_type?: number
+  currency_id?: number
+  currency?: number
+  integration_status?: number
+  status?: boolean
+}
+
+export type GetProductGameList = BaseRequest & {
+  code?: string
+  name?: string
+  game_type?: number
+  status?: boolean
+}
+
+export type ProductCustomImageFormV2 = {
+  is_custom_image: any
+  custom_image: string
+}
+
+export type SetGameTypeFormV2 = {
+  enable_tab_image: boolean
+  enable_square_image: boolean
+  enable_wide_image: boolean
+  tab_image_code?: string
+  square_image_code?: string
+  wide_image_code?: string
+}
+
 export type SetGameStatus = {
   ids: number[]
   status: boolean
@@ -1661,6 +1693,10 @@ export type CmsSettingItem = {
   pop_up_content: string
   arrangement_row_pc: number
   arrangement_row_mob: number
+  product_entrance_type: number
+  product_integration_id: number
+  product_type: number
+  product_name: number
 }
 
 export type CmsEntranceItem = {

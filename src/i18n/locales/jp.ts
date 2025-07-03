@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "新規作成/編集監視アラート",
     "warning_amount": "アラートの制限額",
     "game_list": "ゲームリスト",
+    "single_entry": "単一エントリ",
     "please_enter_title": "タイトルを入力してください",
     "export": "エクスポート",
     "virtualSport": "バーチャルスポーツ",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "システムからの応答がまだありません。確認後は支払い成功と見なされ、キャンセルできません。支払いが完了していることを確認してください。",
     "confirm_reject_payment": "支払いを拒否しますか？",
     "once_confirmed_not": "確認後、取引は失敗と見なされ、元に戻すことはできません。支払いが完了していないことを確認してください。",
+    "opening_method": "起動方法の設定",
     "changePassword": {
       "original_password": "元のパスワード",
       "new_password": "新しいパスワード",
@@ -578,7 +580,9 @@ export default {
     "agent_quota": "エージェントクォータ調整",
     "personal_profit_loss": "個人の利益と損失",
     "risk_control_settings": "リスク管理設定",
-    "chat_room": "チャットルーム"
+    "chat_room": "チャットルーム",
+    "product_management_image": "製品管理エントリー画像",
+    "category_management": "カテゴリ管理"
   },
   "btn": {
     "query": "フィルター",
@@ -671,7 +675,8 @@ export default {
     "download_images": "画像をダウンロード",
     "add_quota": "クォータを追加",
     "remove_quota": "クォータを削除",
-    "risk_control_lock": "リスクによるロック中"
+    "risk_control_lock": "リスクによるロック中",
+    "apply_all_languages": "すべての言語に適用"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -836,7 +841,14 @@ export default {
     "no_reload": "リロードしない",
     "is_betting": "ベット可能か",
     "aurora_admin_agent_account": "代理ID",
-    "code": "コード"
+    "code": "コード",
+    "gsc_name": "統合名",
+    "gsc_switch_status": "統合スイッチ状態",
+    "product_status": "製品スイッチ状態",
+    "product_code": "製品コード ",
+    "product_names": "製品",
+    "product_game_code": "ゲームコード",
+    "product_game_name": "ゲーム名"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1305,7 +1317,8 @@ export default {
     "cumulative_valid_new_members": "有効な新規会員数の累計",
     "created_by_account": "操作人",
     "updated_time": "更新時刻",
-    "total_bet": "総賭金額"
+    "total_bet": "総賭金額",
+    "risk_control_reason": "リスク管理の理由"
   },
   "message": {
     "success": "成功",
@@ -1426,7 +1439,12 @@ export default {
     "popImgUpload": "ポップアップ画像のアップロード",
     "popWindowTitle": "ポップアップウィンドウのタイトル",
     "view_all": "すべて表示する",
-    "column_3": "3列スクロール"
+    "column_3": "3列スクロール",
+    "category_name": "カテゴリ名",
+    "entry_settings": "エントリー設定",
+    "add_platform": "プラットフォームを追加する",
+    "add_category": "カテゴリを追加する",
+    "add_product": "製品を追加する"
   },
   "action_type": {
     "deposit": "入金",
@@ -2184,7 +2202,9 @@ export default {
     "postal_code": "郵便番号",
     "job_type_details": "職種の詳細",
     "income_source_details": "収入源の詳細",
-    "member_as_agents": "会員登録で自動的に代理になります"
+    "member_as_agents": "会員登録で自動的に代理になります",
+    "cpf": "CPF",
+    "registered_ip": "登録IP"
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -2350,6 +2370,7 @@ export default {
     "first_withdrawal": "初回出金",
     "bonus_claimed": "出金前のボーナス受領",
     "total_withdrawal": "総出金額 > 総入金額",
-    "withdrawal_amount_than": "出金額が〜より多い"
+    "withdrawal_amount_than": "出金額が〜より多い",
+    "withdrawal_amount_than_set": "出金額が設定金額を超えています"
   }
 };

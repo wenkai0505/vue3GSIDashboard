@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
     "warning_amount": "Warning Amount",
     "game_list": "Game list",
+    "single_entry": "Single Entry",
     "please_enter_title": "Please Enter Title",
     "export": "Export",
     "virtualSport": "Virtual sport",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "No response from system yet. Once confirmed, payment will be considered successful and cannot be canceled. Please ensure you have paid.",
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
+    "opening_method": "Opening Method Setting",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -578,7 +580,9 @@ export default {
     "agent_quota": "Agent Quota Adjustment",
     "personal_profit_loss": "Personal Profit and Loss",
     "risk_control_settings": "Risk Control Settings",
-    "chat_room": "Chat Room"
+    "chat_room": "Chat Room",
+    "product_management_image": "Product Management Entry Image",
+    "category_management": "Category Management"
   },
   "btn": {
     "query": "params",
@@ -671,7 +675,8 @@ export default {
     "download_images": "Download Images",
     "add_quota": "Add Quota",
     "remove_quota": "Remove Quota",
-    "risk_control_lock": "Risk Control Order Lock"
+    "risk_control_lock": "Risk Control Order Lock",
+    "apply_all_languages": "Apply to all languages"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -836,7 +841,14 @@ export default {
     "no_reload": "No Reload",
     "is_betting": "Betting",
     "aurora_admin_agent_account": "Agent ID",
-    "code": "Code"
+    "code": "Code",
+    "gsc_name": "Integration Name",
+    "gsc_switch_status": "Integration Toggle Status",
+    "product_status": "Product Toggle Status",
+    "product_code": "Product Code",
+    "product_names": "Product",
+    "product_game_code": "Game Code",
+    "product_game_name": "Game Name"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1305,7 +1317,8 @@ export default {
     "cumulative_valid_new_members": "Cumulative Valid New Members",
     "created_by_account": "Operator",
     "updated_time": "Updated Time",
-    "total_bet": "Total Bet Amount"
+    "total_bet": "Total Bet Amount",
+    "risk_control_reason": "Risk Control Reason"
   },
   "message": {
     "success": "Success",
@@ -1426,7 +1439,12 @@ export default {
     "popImgUpload": "Pop-up image upload",
     "popWindowTitle": "Pop-up window title",
     "view_all": "Show View All",
-    "column_3": "3-Column Scroll"
+    "column_3": "3-Column Scroll",
+    "category_name": "Category Name",
+    "entry_settings": "Entry Settings",
+    "add_platform": "Add Platform",
+    "add_category": "Add Category",
+    "add_product": "Add Product"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2184,7 +2202,9 @@ export default {
     "postal_code": "Postal Code",
     "job_type_details": "Job Type Details",
     "income_source_details": "Income Source Details",
-    "member_as_agents": "Members are automatically registered as agents"
+    "member_as_agents": "Members are automatically registered as agents",
+    "cpf": "CPF",
+    "registered_ip": "Registered IP"
   },
   "member_customize_column": {
     "male": "Male",
@@ -2350,6 +2370,7 @@ export default {
     "first_withdrawal": "First Withdrawal",
     "bonus_claimed": "Bonus Claimed Before Withdrawal",
     "total_withdrawal": "Total Withdrawal > Total Deposit",
-    "withdrawal_amount_than": "Withdrawal Amount Greater Than"
+    "withdrawal_amount_than": "Withdrawal Amount Greater Than",
+    "withdrawal_amount_than_set": "Withdrawal amount exceeds the set limit"
   }
 };

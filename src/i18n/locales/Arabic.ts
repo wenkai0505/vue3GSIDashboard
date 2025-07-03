@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "إضافة / تعديل تنبيهات المراقبة",
     "warning_amount": "قيمة التحذير",
     "game_list": "قائمة الألعاب",
+    "single_entry": "مدخل واحد",
     "please_enter_title": "يرجى إدخال العنوان",
     "export": "تصدير",
     "virtualSport": "رياضات افتراضية",
@@ -408,6 +409,7 @@ export default {
     "username": "اسم المستخدم",
     "remark": "ملاحظة",
     "file_download": "تحميل الملف",
+    "opening_method": "إعداد طريقة الفتح",
     "changePassword": {
       "original_password": "كلمة المرور الأصلية",
       "new_password": "كلمة المرور الجديدة",
@@ -566,7 +568,9 @@ export default {
     "ai_kol_post_schedule": "جدولة منشورات AI KOL",
     "invitation_bonus": "مكافأة الدعوة",
     "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
-    "risk_control_settings": "إعدادات التحكم في المخاطر"
+    "risk_control_settings": "إعدادات التحكم في المخاطر",
+    "product_management_image": "صورة مدخل إدارة المنتج",
+    "category_management": "إدارة الفئات"
   },
   "btn": {
     "query": "المعلمات",
@@ -657,7 +661,8 @@ export default {
     "purchase_point_credits": "شراء نقاط AI",
     "submit_order": "إرسال الطلب",
     "download_images": "تحميل الصور",
-    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر"
+    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر",
+    "apply_all_languages": "تطبيق على جميع اللغات"
   },
   "game": {
     "bingoKitty": "كيتي بينغو",
@@ -821,7 +826,14 @@ export default {
     "x_second": "{num} ثانية",
     "no_reload": "عدم التحديث",
     "is_betting": "المراهنة",
-    "aurora_admin_agent_account": "معرف الوكيل"
+    "aurora_admin_agent_account": "معرف الوكيل",
+    "gsc_name": "اسم التكامل",
+    "gsc_switch_status": "حالة زر التبديل للتكامل",
+    "product_status": "حالة زر التبديل للمنتج",
+    "product_code": "رمز المنتج",
+    "product_names": "المنتج",
+    "product_game_code": "رمز اللعبة",
+    "product_game_name": "اسم اللعبة"
   },
   "table_header": {
     "payment_gateway": "بوابة الدفع",
@@ -1280,7 +1292,8 @@ export default {
     "repeat_schedule": "جدول التكرار",
     "publish_date": "تاريخ ووقت النشر",
     "created_by": "تم الإنشاء بواسطة",
-    "language": "اللغة"
+    "language": "اللغة",
+    "risk_control_reason": "سبب الرقابة على المخاطر"
   },
   "message": {
     "success": "تمت العملية بنجاح",
@@ -1399,7 +1412,12 @@ export default {
     "popImgUpload": "تحميل صورة النافذة المنبثقة",
     "popWindowTitle": "عنوان النافذة المنبثقة",
     "view_all": "عرض زر \"عرض الكل\"",
-    "column_3": "تمرير 3 أعمدة"
+    "column_3": "تمرير 3 أعمدة",
+    "category_name": "اسم الفئة",
+    "entry_settings": "إعدادات الدخول",
+    "add_platform": "إضافة منصة",
+    "add_category": "إضافة فئة",
+    "add_product": "إضافة منتج"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -2152,7 +2170,8 @@ export default {
     "postal_code": "الرمز البريدي",
     "job_type_details": "تفاصيل نوع الوظيفة",
     "income_source_details": "تفاصيل مصدر الدخل",
-    "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا"
+    "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
+    "cpf": "CPF"
   },
   "member_customize_column": {
     "male": "ذكر",
@@ -2314,6 +2333,7 @@ export default {
     "first_withdrawal": "السحب الأول",
     "bonus_claimed": "المطالبة بالمكافأة قبل السحب",
     "total_withdrawal": "إجمالي السحب أكبر من إجمالي الإيداع",
-    "withdrawal_amount_than": "مبلغ السحب أكبر من"
+    "withdrawal_amount_than": "مبلغ السحب أكبر من",
+    "withdrawal_amount_than_set": "مبلغ السحب يتجاوز الحد المحدد"
   }
 };

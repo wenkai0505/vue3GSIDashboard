@@ -2314,6 +2314,10 @@ export type CmsSettingItem = {
     row_show_mob: number
     arrangement_pc_row: number
     arrangement_mob_row: number
+    product_entrance_type: number
+    product_integration_id: number
+    product_type: number
+    product_name: number
   }
   logo_sort: string[]
   updated_time: number

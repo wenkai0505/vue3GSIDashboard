@@ -478,7 +478,10 @@
     "agentQuotaAdjustType",
     "intent",
     "taskName",
-    "taskStatus"
+    "taskStatus",
+    "integration",
+    "gscSwitchStatus",
+    "productStatus"
   ]
 
   // 映射配置和相應的name值
@@ -577,7 +580,14 @@
     useTaskName: "taskName",
     useTaskStatus: "taskStatus",
     useShareholderAccount: "account",
-    useShareholderLevel: "tier"
+    useShareholderLevel: "tier",
+    useIntegration: "integration_id",
+    useProductCode: "product_code",
+    useProductNames: "product_name",
+    useProductGameName: "name",
+    useProductGameCode: "code",
+    useGscSwitchStatus: "integration_status",
+    useProductStatus: "status"
   }
 
   const resetFields = Object.keys(configToNameMap)

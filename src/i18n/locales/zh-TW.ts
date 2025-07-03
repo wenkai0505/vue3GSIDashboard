@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "新增/編輯監控警示",
     "warning_amount": "警示額度",
     "game_list": "遊戲清單",
+    "single_entry": "單一入口",
     "please_enter_title": "請輸入標題",
     "export": "匯出",
     "virtualSport": "虛擬體育",
@@ -412,10 +413,11 @@ export default {
     "username": "名稱",
     "remark": "備註",
     "file_download": "檔案下載",
-    "confirm_proceed_payment": "确定同意付款？",
-    "no_response_paid": "系统尚未收到回应，确认后将视为付款成功，无法取消。请确保已付款。",
-    "confirm_reject_payment": "确定拒绝付款？",
-    "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
+    "confirm_proceed_payment": "確定同意付款？",
+    "no_response_paid": "系統尚未收到回應，確認後將視為付款成功，無法取消。請確保已付款。",
+    "confirm_reject_payment": "確定拒絕付款？",
+    "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
+    "opening_method": "開啟方式設定",
     "changePassword": {
       "original_password": "原始密碼",
       "new_password": "新密碼",
@@ -578,7 +580,9 @@ export default {
     "agent_quota": "代理額度調整",
     "personal_profit_loss": "個人盈虧",
     "risk_control_settings": "風控設定",
-    "chat_room": "聊天室"
+    "chat_room": "聊天室",
+    "product_management_image": "產品管理入口圖",
+    "category_management": "類別管理"
   },
   "btn": {
     "query": "篩選",
@@ -671,7 +675,8 @@ export default {
     "download_images": "下載圖片",
     "add_quota": "增加額度",
     "remove_quota": "扣除額度",
-    "risk_control_lock": "風控鎖單"
+    "risk_control_lock": "風控鎖單",
+    "apply_all_languages": "全語系套用"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -836,7 +841,14 @@ export default {
     "no_reload": "不自動刷新",
     "is_betting": "可否投注",
     "aurora_admin_agent_account": "代理ID",
-    "code": "單號"
+    "code": "單號",
+    "gsc_name": "集成名稱",
+    "gsc_switch_status": "集成開關狀態",
+    "product_status": "產品開關狀態",
+    "product_code": "產品代碼",
+    "product_names": "產品",
+    "product_game_code": "遊戲代碼",
+    "product_game_name": "遊戲名稱"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1305,7 +1317,8 @@ export default {
     "cumulative_valid_new_members": "累計有效新會員人數",
     "created_by_account": "操作人",
     "updated_time": "更新時間",
-    "total_bet": "總投注金額"
+    "total_bet": "總投注金額",
+    "risk_control_reason": "風控原因"
   },
   "message": {
     "success": "成功",
@@ -1426,7 +1439,12 @@ export default {
     "popImgUpload": "彈窗圖片上傳",
     "popWindowTitle": "彈窗標題",
     "view_all": "顯示查看全部",
-    "column_3": "3列滑動"
+    "column_3": "3列滑動",
+    "category_name": "類別名稱",
+    "entry_settings": "入口設定",
+    "add_platform": "新增平台",
+    "add_category": "新增類別",
+    "add_product": "新增產品"
   },
   "action_type": {
     "deposit": "存款",
@@ -2184,7 +2202,9 @@ export default {
     "postal_code": "郵遞區號",
     "job_type_details": "工作性質詳情",
     "income_source_details": "收入來源詳情",
-    "member_as_agents": "会员注册自动成为代理"
+    "member_as_agents": "会员注册自动成为代理",
+    "cpf": "CPF",
+    "registered_ip": "註冊 IP"
   },
   "member_customize_column": {
     "male": "男",
@@ -2350,6 +2370,7 @@ export default {
     "first_withdrawal": "首次提現",
     "bonus_claimed": "提現前領取彩金",
     "total_withdrawal": "總提現大於總充值",
-    "withdrawal_amount_than": "提現金額大於"
+    "withdrawal_amount_than": "提現金額大於",
+    "withdrawal_amount_than_set": "提現金額大於設定金額"
   }
 };

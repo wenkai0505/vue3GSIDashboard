@@ -30,7 +30,10 @@ export enum Enums {
   POPMANAGEMENT = 10,
 
   /** GCASH */
-  GCASHHOME = 11
+  GCASHHOME = 11,
+
+  /** 類別管理 */
+  CATEGORYMANAGEMENT = 12
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -44,7 +47,8 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.CONTACT_US]: "menu.contactUs",
   [Enums.INDEXPAGEIMAGE]: "menu.indexPageImage",
   [Enums.POPMANAGEMENT]: "menu.popManagement",
-  [Enums.GCASHHOME]: "menu.gcashHome"
+  [Enums.GCASHHOME]: "menu.gcashHome",
+  [Enums.CATEGORYMANAGEMENT]: "menu.category_management"
 }
 
 export const RouterName: Record<Enums, string> = {
@@ -58,5 +62,6 @@ export const RouterName: Record<Enums, string> = {
   [Enums.CONTACT_US]: "CmsContactUs",
   [Enums.INDEXPAGEIMAGE]: "CmsIndexPageImage",
   [Enums.POPMANAGEMENT]: "CmsPpopManagement",
-  [Enums.GCASHHOME]: "CmsGcashHome"
+  [Enums.GCASHHOME]: "CmsGcashHome",
+  [Enums.CATEGORYMANAGEMENT]: "CmsGameTypeManagement"
 }

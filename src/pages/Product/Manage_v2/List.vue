@@ -1,0 +1,419 @@
+<template>
+  <div class="q-pa-md">
+    <query :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-select
+            v-model="selectedLanguage"
+            :options="availableLanguages"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            style="min-width: 4.6875rem"
+            :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
+            @update:model-value="updateLanguage"
+          />
+        </div>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="showTableList"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <!--集成名稱-->
+              <q-td key="integration_id" :props="props">
+                {{ props.row.integration_id }}
+              </q-td>
+              <!--產品代碼-->
+              <q-td key="code" :props="props">
+                {{ props.row.code }}
+              </q-td>
+              <!--產品-->
+              <q-td key="name" :props="props"> {{ props.row.name }} </q-td>
+              <!--產品類別-->
+              <q-td key="game_type" :props="props">
+                {{ getGameLabel(props.row.game_type) }}
+              </q-td>
+              <!--幣別-->
+              <q-td key="currency_id" :props="props">
+                <!--{{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}-->
+              </q-td>
+              <!--集成開關-->
+              <q-td key="integration_status" :props="props"> </q-td>
+              <!--產品開關-->
+              <q-td key="status" :props="props"
+                ><q-toggle
+                  v-model="props.row.status"
+                  color="green"
+                  :false-value="false"
+                  :true-value="true"
+                  keep-color
+                  :disable="!permission.edit"
+                  @update:model-value="updateStatus(props.row)"
+                />
+              </q-td>
+              <!--開啟方式-->
+              <q-td key="entrance_type" :props="props" v-if="isAgentMode">
+                <q-btn
+                  flat
+                  fab-mini
+                  icon="settings"
+                  color="secondary"
+                  @click="onEdit(props.row)"
+                  :disable="!permission.edit"
+                >
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+              </q-td>
+              <!-- 功能 -->
+              <q-td key="actions" :props="props" v-if="isAgentMode">
+                <q-btn
+                  flat
+                  fab-mini
+                  color="blue"
+                  :to="{
+                    name: 'ProductManageSetting_v2',
+                    query: {
+                      integration_id: props.row.integration_id,
+                      product_code: props.row.product_code,
+                      game_type: props.row.game_type
+                    }
+                  }"
+                >
+                  {{ $t("btn.settings") }}
+                </q-btn>
+              </q-td>
+            </q-tr>
+          </template>
+
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
+    <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="20rem">
+      <template #mainContent>
+        <div class="custom-image-form">
+          <div class="custom-image-content">
+            <div class="custom-image-row">
+              <div class="custom-image-col">
+                <q-radio
+                  v-model="dialogData.customImageForm.entrance_type"
+                  :val="1"
+                  :label="$t('common.single_entry')"
+                />
+              </div>
+              <div class="custom-image-col">
+                <q-radio v-model="dialogData.customImageForm.entrance_type" :val="2" :label="$t('common.game_list')" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </dialog-comp>
+  </div>
+</template>
+
+<script lang="ts" setup>
+  import { ref, reactive, computed, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps, useQuasar } from "quasar"
+  import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "src/stores/queryStore"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useSearch } from "@/hook/useSearch"
+  import { useEnv } from "src/hook/useEnv"
+  import { useSiteStore } from "src/stores/siteStore"
+  import { getGameTypes, updateGameType } from "@/api/gameType"
+  import { getGameList, updateProductState } from "@/api/productV2"
+  import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
+  import { usePermission } from "@/hook/usePermission"
+  import { GAME_TYPE, CURRENCY_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import { useDialog } from "src/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useLanguage } from "src/composables/useLanguage"
+  import { useLanguageStore } from "src/stores/languageStore"
+
+  const siteStore = useSiteStore()
+
+  const { permission } = usePermission()
+  const { t } = useI18n()
+  const router = useRouter()
+  const route = useRoute()
+  const queryStore = useQueryStore()
+  const { envData, isAgentMode } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
+  const $q = useQuasar()
+  const languageStore = useLanguageStore()
+
+  const { availableLanguages } = useLanguage()
+  const selectedLanguage = ref(languageStore.currentLanguage)
+
+  const updateLanguage = (newLanguage: any) => {
+    selectedLanguage.value = newLanguage
+    languageStore.setLanguage(newLanguage)
+  }
+  const queryConfigs = reactive<IQueryConfig>({
+    allowSameSubmit: true,
+    useIntegration: true,
+    useProductCode: true,
+    useProductNames: true,
+    useGameType: true,
+    useCurrency: true,
+    useGscSwitchStatus: true,
+    useProductStatus: true
+  })
+
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const baseColumn: QTableProps["columns"] = [
+      {
+        name: "integration_id",
+        label: t("query_params.gsc_name"),
+        field: "integration_id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "code",
+        label: t("table_header.product_code"),
+        field: "code",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "name",
+        label: t("table_header.product"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "game_type",
+        label: t("table_header.product_type"),
+        field: "game_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency_id",
+        label: t("table_header.currency"),
+        field: "currency_id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "integration_status",
+        label: t("table_header.route_switch"),
+        field: "integration_status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status",
+        label: t("menu.product_switch"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    if (isAgentMode) {
+      baseColumn.push({
+        name: "entrance_type",
+        label: t("common.redirect_method"),
+        field: "entrance_type",
+        sortable: false,
+        align: "center"
+      })
+      baseColumn.push({
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      })
+    }
+
+    return baseColumn
+  })
+
+  const tableList = ref<Response.GameTypes>([])
+
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getGameTypes)
+
+  const showTableList = computed(() => {
+    const resultTableList = isAgentMode
+      ? tableList.value
+      : queryStore.gameTypeList.map((e) => {
+          return { game_type: e.value }
+        })
+    if (route.query.game_type) {
+      const gameType = parseInt(route.query.game_type as string)
+      return resultTableList.filter((e) => e.game_type === gameType)
+    }
+    return resultTableList
+  })
+
+  const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
+    const agent_code = siteStore.agent_code.toLocaleLowerCase()
+    if (agent_code === "anip") {
+      if (gameType === GAME_TYPE.Enums.SLOT) {
+        return t("common.ecasino")
+      } else if (gameType === GAME_TYPE.Enums.SPORTBOOK) {
+        return t("common.sports_betting")
+      }
+    }
+    return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+  })
+
+  async function getGameTypeList() {
+    if (!isAgentMode) return
+
+    await search()
+    const searchResult = tableData.value as Response.GameTypes
+    tableList.value = searchResult.map((e) => {
+      e.origin_position = e.position
+      return e
+    })
+  }
+
+  const dialogConfigs = reactive<{
+    edit: IDialogConfig
+  }>({
+    edit: {
+      dialogLabelI18nKey: "dialog.opening_method",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit,
+      showLabelCloseBtn: true
+    }
+  })
+
+  const dialogData = reactive<{
+    customImageForm: { id: number; entrance_type: number }
+  }>({
+    customImageForm: {
+      id: 0,
+      entrance_type: 1
+    }
+  })
+
+  const {
+    dialog: editDialog,
+    openDialog: openEditDialog,
+    loading: editLoading,
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading,
+    closeDialog: closeEdit
+  } = useDialog()
+
+  function onEdit(row: { id: number; entrance_type: number }) {
+    dialogData.customImageForm.entrance_type = row.entrance_type
+    dialogData.customImageForm.id = row.id
+    openEditDialog()
+  }
+
+  async function handleEdit() {
+    openEditLoading()
+    const payload: { id: number; entrance_type: number } = {
+      id: dialogData.customImageForm.id,
+      entrance_type: dialogData.customImageForm.entrance_type
+    }
+
+    const { search, status } = useSearch(updateGameType)
+    await search(payload)
+    closeEditLoading()
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      getGameTypeList()
+      closeEdit()
+    }
+  }
+  let catchQueryForm: Request.ProductManage
+  async function onSubmit(queryForm: Request.ProductManage) {
+    catchQueryForm = queryForm
+    await search(queryForm)
+  }
+  /*async function onSubmit(queryForm: Request.ProductManage) {
+     const { game_type, product_code, keyword } = queryForm
+    if (queryForm.keyword) {
+      router.push({
+        name: "ProductManageGameSetting",
+        query: {
+          game_type,
+          product_code,
+          keyword
+        }
+      })
+      return
+    }
+
+    if (queryForm.product_code) {
+      router.push({
+        name: "ProductManageSetting",
+        query: {
+          game_type,
+          code: product_code
+        }
+      })
+      return
+    }
+  }*/
+  const updateStatus = async (row: { id: number; enabled: boolean }) => {
+    let sendData = {
+      ids: [row.id],
+      status: row.status
+    }
+
+    const res = await updateProductState(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      onSubmit(catchQueryForm)
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+  onMounted(async () => {
+    getGameTypeList()
+  })
+</script>
+
+<style lang="scss" scoped>
+  @import "../../../css/_variable.sass";
+  @import "../../../css/custom.scss";
+
+  .language-select > div {
+    box-shadow: none;
+  }
+  .custom-q-select {
+    background: #edefff !important;
+    color: #553b85 !important;
+  }
+</style>

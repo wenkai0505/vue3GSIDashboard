@@ -1,0 +1,455 @@
+<template>
+  <div class="q-pl-md q-pt-md q-pr-md">
+    <SubPageOnlyTitle :backLabelI18nKey="isEditMode ? 'btn.edit' : 'btn.add'" />
+    <div class="q-pa-md">
+      <div class="q-pa-xl bg-white">
+        <q-form @submit="handleSubmit">
+          <q-card flat>
+            <!-- 會員端標題 -->
+            <q-card-section>
+              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.display_title") }}</h3>
+              <div class="row items-center q-gutter-md">
+                <div v-for="item in Object.keys(cmsForm.setting.lang).sort()" :key="item">
+                  <span>{{ item }}</span>
+                  <q-input
+                    v-model="cmsForm.setting.lang[item as LANGUAGE_TYPE.Enums]"
+                    dense
+                    outlined
+                    class="cms-form-input"
+                    :placeholder="$t('common.please_enter_content')"
+                  ></q-input>
+                </div>
+              </div>
+            </q-card-section>
+
+            <q-card-section class="row items-center q-gutter-md">
+              <!-- 入口設定 -->
+              <div>
+                <span>{{ $t("cms.entry_settings") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.product_entrance_type"
+                  :options="entranceSortList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
+            </q-card-section>
+            <q-card-section class="row items-center q-gutter-md">
+              <!-- 新增平台 -->
+              <div>
+                <span>{{ $t("cms.add_platform") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.product_integration_id"
+                  :options="entranceSortList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select></div
+            ></q-card-section>
+            <q-card-section class="row items-center q-gutter-md">
+              <!-- 新增類別 -->
+              <div>
+                <span>{{ $t("cms.add_category") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.product_type"
+                  :options="entranceSortList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
+            </q-card-section>
+            <q-card-section class="row items-center q-gutter-md">
+              <!-- 新增產品 -->
+              <div>
+                <span>{{ $t("cms.add_product") }}</span>
+                <div class="q-flex">
+                  <q-select
+                    v-model="cmsForm.setting.product_name"
+                    :options="entranceSortList"
+                    dense
+                    options-dense
+                    outlined
+                    map-options
+                    emit-value
+                    class="cms-form-input"
+                  >
+                  </q-select>
+                  <q-btn outline color="main-color" @click="addEntrance()" class="q-ml-md">
+                    {{ $t("btn.add") }}
+                    <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+                  </q-btn>
+                </div>
+
+                <q-select
+                  v-model="selectedLanguage"
+                  :options="availableLanguages"
+                  outlined
+                  dense
+                  emit-value
+                  map-options
+                  color="primary"
+                  style="max-width: 200px"
+                  class="q-mt-md"
+                  :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
+                  @update:model-value="updateLanguage"
+                />
+              </div>
+            </q-card-section>
+
+            <q-card-section class="q-pa-none">
+              <div class="q-mt-xs">
+                <div class="row items-center q-gutter-md">
+                  <q-table
+                    square
+                    hide-pagination
+                    :rows-per-page-options="[0]"
+                    :rows="cmsForm.entrance"
+                    :columns="tableColumnList"
+                    row-key="id"
+                    table-header-class="bg-success"
+                    style="width: 100%"
+                  >
+                    <template #body="props">
+                      <q-tr>
+                        <!-- 排序 -->
+                        <q-td key="sort" :props="props" width="100px">
+                          <q-number
+                            v-model="props.row.sort"
+                            :options="optionsSort"
+                            dense
+                            outlined
+                            class="sort-input"
+                            placeholder=""
+                            @blur="handleSortInput(props.row)"
+                          />
+                        </q-td>
+                        <!-- 標題 -->
+                        <q-td key="title" :props="props"> </q-td>
+
+                        <!-- 功能 -->
+                        <q-td key="actions" :props="props">
+                          <q-btn
+                            flat
+                            fab-mini
+                            color="blue"
+                            :to="{
+                              name: 'CmsPopEdit',
+                              params: { mode: 'entrance', id: cmsForm.id },
+                              query: {
+                                index: props.rowIndex
+                              }
+                            }"
+                          >
+                            {{ $t("btn.edit") }}
+                          </q-btn>
+                          <q-btn
+                            flat
+                            fab-mini
+                            color="red"
+                            @click="onRemove(props.rowIndex)"
+                            v-if="props.rowIndex !== 0"
+                          >
+                            {{ $t("btn.remove") }}
+                          </q-btn>
+                        </q-td>
+                      </q-tr>
+                    </template>
+
+                    <!-- 查無資料 -->
+                    <template #no-data>
+                      <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+                    </template>
+                  </q-table>
+                </div>
+              </div>
+            </q-card-section>
+            <!-- btns -->
+            <q-card-actions class="btns q-mt-xl q-py-md" align="center">
+              <q-btn
+                outline
+                color="main-color"
+                class="q-mr-sm col-2"
+                size="md"
+                :to="{ name: backRouteName }"
+                :loading="isLoading"
+              >
+                {{ $t("btn.cancel") }}
+              </q-btn>
+              <q-btn color="main-color" class="col-2" size="md" type="submit" :loading="isLoading">{{
+                $t("btn.save")
+              }}</q-btn>
+            </q-card-actions>
+          </q-card>
+        </q-form>
+      </div>
+    </div>
+  </div>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_delete_information") }}</div>
+    </template>
+  </dialog-comp>
+</template>
+
+<script lang="ts" setup>
+  import { computed, onMounted, ref, watch, reactive } from "vue"
+  import { useRoute } from "vue-router"
+  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
+  import { useImage } from "src/hook/useImage"
+  import { useCms } from "src/composables/useCms"
+  import { useRule } from "src/hook/useRule"
+  import { useSiteStore } from "@/stores/siteStore"
+  import { CMS_TYPE, LANGUAGE_TYPE, CMS_ARRANGEMENT } from "src/utils/constants"
+  import type * as Request from "src/api/request.type"
+  import { VueDraggableNext } from "vue-draggable-next"
+  import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
+  import { useLanguage } from "src/composables/useLanguage"
+  import { useLanguageStore } from "src/stores/languageStore"
+  import { QTableProps } from "quasar"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useDialog } from "src/hook/useDialog"
+  import type * as Response from "src/api/response.type"
+
+  const siteStore = useSiteStore()
+  const { t } = useI18n()
+  const $q = useQuasar()
+  const route = useRoute()
+  const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
+  const Rules = useRule()
+  const languageStore = useLanguageStore()
+
+  const { availableLanguages } = useLanguage()
+  const selectedLanguage = ref(languageStore.currentLanguage)
+  const updateLanguage = (newLanguage: any) => {
+    selectedLanguage.value = newLanguage
+  }
+  const generalOptions = {
+    min: 1,
+    minimumFractionDigits: "0",
+    nullValue: 0
+  }
+
+  const tableColumnList = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "sort",
+        label: t("table_header.order"),
+        field: "sort",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("cms.product_category"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("table_header.product_name"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    return columns
+  })
+
+  async function handleSortInput(row: Response.CmsItem) {
+    cmsForm.value.entrance.sort((a: any, b: any) => Number(a.sort) - Number(b.sort))
+    cmsForm.value.entrance.forEach((item: any, index) => {
+      item.sort = index
+    })
+    /* const { search, status } = useSearch(editCmsItem)
+    await search(cmsForm.value)
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }*/
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+
+  const dialogData = reactive<{
+    remove: {
+      id: number
+    }
+  }>({
+    remove: { id: 0 }
+  })
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
+  } = useDialog()
+
+  function onRemove(index: number) {
+    dialogData.remove.id = index
+    openRemoveDialog(index)
+  }
+  async function handleRemove() {
+    openRemoveLoading()
+
+    cmsForm.value.entrance.splice(dialogData.remove.id, 1)
+    /*const { search, status } = useSearch(editCmsItem)
+    await search(cmsForm.value)
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      setTimeout(() => {
+        location.reload()
+      }, 1000)
+    }*/
+    closeRemoveLoading()
+    closeRemove()
+  }
+  const {
+    isLoading,
+    cmsForm,
+    entranceSortList,
+    arrangementList,
+    displayDeviceList,
+    viewAllList,
+    initCmsForm,
+    addCmsFormEntrance,
+    handleGetCmsDetail,
+    handleAddCmsItem,
+    handleEditCmsItem,
+    handleEntranceTypeList,
+    handleIntegrationList,
+    handleAgentGameTypeList,
+    handleProductList,
+    optionsSort
+  } = useCms()
+  const cmsId = computed(() => Number(route.params.id) || 0)
+  const backRouteName = "CmsHomeList"
+  const isEditMode = computed(() => {
+    const routeName = route.name as string
+    return routeName.toLowerCase().includes("edit")
+  })
+
+  const handleSubmit = () => {
+    if (!cmsForm.value.entrance.length) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.entrance_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    if (
+      !cmsForm.value.setting.row_show_pc ||
+      !cmsForm.value.setting.row_show_mob ||
+      Number(cmsForm.value.setting.row_show_pc) === 0 ||
+      Number(cmsForm.value.setting.row_show_mob) === 0
+    ) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_enter_column"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
+    if (isEditMode.value) {
+      handleEditCmsItem(backRouteName)
+      return
+    }
+    handleAddCmsItem(backRouteName)
+  }
+
+  onMounted(async () => {
+    await handleEntranceTypeList
+    await handleIntegrationList
+
+    if (isEditMode.value && cmsId.value) {
+      await handleGetCmsDetail(cmsId.value)
+    } else {
+      initCmsForm(CMS_TYPE.Enums.HOME)
+      addCmsFormEntrance()
+    }
+  })
+
+  function addEntrance() {}
+  watch(
+    () => cmsForm.value.setting.product_entrance_type,
+    (value) => {}
+  )
+  watch(
+    () => cmsForm.value.setting.product_integration_id,
+    (value) => {}
+  )
+  watch(
+    () => cmsForm.value.setting.product_type,
+    (value) => {
+      if (cmsForm.value.setting.product_integration_id !== 0) {
+      }
+    }
+  )
+  watch(
+    () => cmsForm.value.setting.product_name,
+    (value) => {
+      if (
+        cmsForm.value.setting.product_entrance_type !== 0 &&
+        cmsForm.value.setting.product_integration_id !== 0 &&
+        cmsForm.value.setting.product_type !== 0
+      ) {
+      }
+    }
+  )
+</script>
+
+<style lang="scss" scoped>
+  @import "../../../../css/_variable.sass";
+  @import "../../../../css/cms.scss";
+  @import "../../../../css/dragTable.scss";
+</style>

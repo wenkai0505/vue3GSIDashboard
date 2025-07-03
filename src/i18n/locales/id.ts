@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Tambah/Edit Peringatan Pemantauan",
     "warning_amount": "Jumlah Peringatan",
     "game_list": "Daftar Permainan",
+    "single_entry": "Entri Tunggal",
     "please_enter_title": "Harap masukkan judul",
     "export": "Ekspor",
     "virtualSport": "Olahraga Virtual",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "",
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
+    "opening_method": "Pengaturan Metode Pembukaan",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -578,7 +580,9 @@ export default {
     "agent_quota": "Penyesuaian Kuota Agen",
     "personal_profit_loss": "Laba dan Rugi Pribadi",
     "risk_control_settings": "Pengaturan Kontrol Risiko",
-    "chat_room": "Ruang obrolan"
+    "chat_room": "Ruang obrolan",
+    "product_management_image": "Gambar Entri Manajemen Produk",
+    "category_management": "Manajemen Kategori"
   },
   "btn": {
     "query": "parameter",
@@ -671,7 +675,8 @@ export default {
     "download_images": "Unduh Gambar",
     "add_quota": "Tambah Kuota",
     "remove_quota": "Hapus Kuota",
-    "risk_control_lock": "Pesanan Dikunci oleh Pengawasan Risiko"
+    "risk_control_lock": "Pesanan Dikunci oleh Pengawasan Risiko",
+    "apply_all_languages": "Terapkan ke semua bahasa"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -836,7 +841,14 @@ export default {
     "no_reload": "No recargar",
     "is_betting": "Apakah bisa bertaruh",
     "aurora_admin_agent_account": "ID Agen",
-    "code": "Kode"
+    "code": "Kode",
+    "gsc_name": "Nama Integrasi",
+    "gsc_switch_status": "Status Saklar Integrasi",
+    "product_status": "Status Saklar Produk",
+    "product_code": "Kode Produk",
+    "product_names": "Produk",
+    "product_game_code": "Kode Permainan",
+    "product_game_name": "Nama Permainan"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1305,7 +1317,8 @@ export default {
     "cumulative_valid_new_members": "Jumlah Akumulasi Member Baru Valid",
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
-    "total_bet": "Jumlah Taruhan"
+    "total_bet": "Jumlah Taruhan",
+    "risk_control_reason": "Alasan kontrol risiko"
   },
   "message": {
     "success": "Sukses",
@@ -1426,7 +1439,12 @@ export default {
     "popImgUpload": "Unggah gambar pop-up",
     "popWindowTitle": "Judul jendela pop-up",
     "view_all": "Tampilkan Lihat Semua",
-    "column_3": "Gulir 3 Kolom"
+    "column_3": "Gulir 3 Kolom",
+    "category_name": "Nama Kategori",
+    "entry_settings": "Pengaturan Masuk",
+    "add_platform": "Tambah Platform",
+    "add_category": "Tambah Kategori",
+    "add_product": "Tambah Produk"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2184,7 +2202,9 @@ export default {
     "postal_code": "Kode Pos",
     "job_type_details": "Rincian Jenis Pekerjaan",
     "income_source_details": "Rincian Sumber Penghasilan",
-    "member_as_agents": "Anggota yang mendaftar akan otomatis menjadi agen"
+    "member_as_agents": "Anggota yang mendaftar akan otomatis menjadi agen",
+    "cpf": "CPF",
+    "registered_ip": "IP Terdaftar"
   },
   "member_customize_column": {
     "male": "Laki-laki",
@@ -2350,6 +2370,7 @@ export default {
     "first_withdrawal": "Penarikan pertama",
     "bonus_claimed": "Mengklaim bonus sebelum penarikan",
     "total_withdrawal": "Total penarikan > Total deposit",
-    "withdrawal_amount_than": "Penarikan lebih besar dari"
+    "withdrawal_amount_than": "Penarikan lebih besar dari",
+    "withdrawal_amount_than_set": "Jumlah penarikan melebihi batas yang ditetapkan"
   }
 };

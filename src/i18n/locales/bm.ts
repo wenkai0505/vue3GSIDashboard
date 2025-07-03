@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Tambah/edit Amaran Pemantauan",
     "warning_amount": "Amaun Amaran",
     "game_list": "Senarai Permainan",
+    "single_entry": "Kemasukan Tunggal",
     "please_enter_title": "Sila Masukkan Tajuk",
     "export": "Eksport",
     "virtualSport": "Sukan Maya",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "Sistem masih belum menerima maklum balas. Setelah disahkan, pembayaran akan dianggap berjaya dan tidak boleh dibatalkan. Sila pastikan anda telah membayar.",
     "confirm_reject_payment": "Sahkan penolakan pembayaran?",
     "once_confirmed_not": "Setelah disahkan, transaksi akan dianggap gagal dan tidak boleh dipulihkan. Sila pastikan anda belum membuat pembayaran.",
+    "opening_method": "Tetapan Kaedah Pembukaan",
     "changePassword": {
       "original_password": "Kata Laluan Asal",
       "new_password": "Kata Laluan Baharu",
@@ -578,7 +580,9 @@ export default {
     "agent_quota": "Penyesuaian Kuota Ejen",
     "personal_profit_loss": "Keuntungan dan Kerugian Peribadi",
     "risk_control_settings": "Tetapan Kawalan Risiko",
-    "chat_room": "Bilik sembang"
+    "chat_room": "Bilik sembang",
+    "product_management_image": "Imej Akses Pengurusan Produk",
+    "category_management": "Pengurusan Kategori"
   },
   "btn": {
     "query": "Parameter",
@@ -671,7 +675,8 @@ export default {
     "download_images": "Muat Turun Gambar",
     "add_quota": "Tambah Kuota",
     "remove_quota": "Buang Kuota",
-    "risk_control_lock": "Pesanan Dikunci oleh Kawalan Risiko"
+    "risk_control_lock": "Pesanan Dikunci oleh Kawalan Risiko",
+    "apply_all_languages": "Terapkan kepada semua bahasa"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -836,7 +841,14 @@ export default {
     "no_reload": "Tiada Muat Semula",
     "is_betting": "Pertaruhan",
     "aurora_admin_agent_account": "ID Ejen",
-    "code": "Kod"
+    "code": "Kod",
+    "gsc_name": "Nama Integrasi",
+    "gsc_switch_status": "Status Suis Integrasi",
+    "product_status": "Status Suis Produk",
+    "product_code": "Kod Produk",
+    "product_names": "Produk",
+    "product_game_code": "Kod Permainan",
+    "product_game_name": "Nama Permainan"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1305,7 +1317,8 @@ export default {
     "cumulative_valid_new_members": "Jumlah Terkumpul Ahli Baharu yang Sah",
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
-    "total_bet": "Jumlah Taruhan"
+    "total_bet": "Jumlah Taruhan",
+    "risk_control_reason": "Sebab kawalan risiko"
   },
   "message": {
     "success": "Berjaya",
@@ -1426,7 +1439,12 @@ export default {
     "popImgUpload": "Muat Naik Imej Pop-up",
     "popWindowTitle": "Tajuk Tetingkap Pop-up",
     "view_all": "Tunjuk Lihat Semua",
-    "column_3": "Tatal 3 Lajur"
+    "column_3": "Tatal 3 Lajur",
+    "category_name": "Nama Kategori",
+    "entry_settings": "Tetapan Masuk",
+    "add_platform": "Tambah Platform",
+    "add_category": "Tambah Kategori",
+    "add_product": "Tambah Produk"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -2184,7 +2202,9 @@ export default {
     "postal_code": "Kod Pos",
     "job_type_details": "Butiran Jenis Pekerjaan",
     "income_source_details": "Butiran Sumber Pendapatan",
-    "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik"
+    "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik",
+    "cpf": "CPF",
+    "registered_ip": "IP Didaftarkan"
   },
   "member_customize_column": {
     "male": "Lelaki",
@@ -2350,6 +2370,7 @@ export default {
     "first_withdrawal": "Pengeluaran Pertama",
     "bonus_claimed": "Tuntutan Bonus Sebelum Pengeluaran",
     "total_withdrawal": "Pengeluaran Jumlah Besar Daripada Jumlah Deposit",
-    "withdrawal_amount_than": "Pengeluaran Melebihi"
+    "withdrawal_amount_than": "Pengeluaran Melebihi",
+    "withdrawal_amount_than_set": "Jumlah pengeluaran melebihi had yang ditetapkan"
   }
 };

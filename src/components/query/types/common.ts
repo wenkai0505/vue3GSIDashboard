@@ -303,6 +303,27 @@ export type IQueryConfig = {
   /** 是否啟用股東級數 */
   useShareholderLevel?: boolean
 
+  /** 是否啟用集成名稱 */
+  useIntegration?: boolean
+
+  /** 是否啟用產品代碼 */
+  useProductCode?: boolean
+
+  /** 是否啟用遊戲名稱 */
+  useProductGameName?: boolean
+
+  /** 是否啟用遊戲代碼 */
+  useProductGameCode?: boolean
+
+  /** 是否啟用產品名稱 */
+  useProductNames?: boolean
+
+  /** 是否啟用集成開關狀態 */
+  useGscSwitchStatus?: boolean
+
+  /** 是否啟用產品開關狀態 */
+  useProductStatus?: boolean
+
   [key: string]:
     | boolean
     | string
@@ -397,6 +418,11 @@ export type IQueryParams = {
   bettingStatus?: CONSTANTS.STATUS.Enums
   shareholderAccount?: string
   shareholderLevel?: number
+  integration?: number
+  productCode?: string
+  productGameName?: string
+  productGameCode?: string
+
   [key: string]:
     | string
     | string[]
