@@ -123,6 +123,14 @@ export const getPendingTransactions = () =>
     name: "getPendingTransactions"
   })
 
+export const getWhiteIpAuthWithAgent = () =>
+  get("/white_ip/auth_with_agent", undefined, {
+    name: "getWhiteIpAuthWithAgent",
+    headers: {
+      Origin: window.location.origin
+    }
+  })
+
 // 代理端 dashboard 假資料
 // export const getDashboard = (params: Request.GetDashboard) => ({
 //   code: 0,
