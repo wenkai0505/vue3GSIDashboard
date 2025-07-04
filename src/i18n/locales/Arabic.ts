@@ -569,7 +569,8 @@ export default {
     "invitation_bonus": "مكافأة الدعوة",
     "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
     "risk_control_settings": "إعدادات التحكم في المخاطر",
-    "product_management_image": "صورة مدخل إدارة المنتج"
+    "product_management_image": "صورة مدخل إدارة المنتج",
+    "category_management": "إدارة الفئات"
   },
   "btn": {
     "query": "المعلمات",
@@ -660,7 +661,8 @@ export default {
     "purchase_point_credits": "شراء نقاط AI",
     "submit_order": "إرسال الطلب",
     "download_images": "تحميل الصور",
-    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر"
+    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر",
+    "apply_all_languages": "تطبيق على جميع اللغات"
   },
   "game": {
     "bingoKitty": "كيتي بينغو",
@@ -1410,7 +1412,13 @@ export default {
     "popImgUpload": "تحميل صورة النافذة المنبثقة",
     "popWindowTitle": "عنوان النافذة المنبثقة",
     "view_all": "عرض زر \"عرض الكل\"",
-    "column_3": "تمرير 3 أعمدة"
+    "column_3": "تمرير 3 أعمدة",
+    "category_name": "اسم الفئة",
+    "entry_settings": "إعدادات الدخول",
+    "add_platform": "إضافة منصة",
+    "add_category": "إضافة فئة",
+    "add_product": "إضافة منتج",
+    "product_category": "فئة المنتج"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1859,7 +1867,13 @@ export default {
     "agent_language": "لغة الوكيل",
     "Field name": "اسم الحقل",
     "kyc_withdrawal_verification_settings": "يتطلب التحقق من KYC للسحب",
-    "enable_kyc_verification": "تفعيل التحقق من KYC"
+    "enable_kyc_verification": "تفعيل التحقق من KYC",
+    "character_length": "طول الحروف",
+    "include_upper_letters": "تتضمن أحرفًا كبيرة وصغيرة",
+    "include_numbers": "تتضمن أرقامًا",
+    "include_special_characters": "تتضمن أحرفًا خاصة",
+    "password_composition_settings": "إعدادات تكوين كلمة المرور",
+    "account_composition_settings": "إعدادات تكوين الحساب"
   },
   "site_operation_type": {
     "in_operation": "قيد التشغيل",
@@ -2163,7 +2177,8 @@ export default {
     "postal_code": "الرمز البريدي",
     "job_type_details": "تفاصيل نوع الوظيفة",
     "income_source_details": "تفاصيل مصدر الدخل",
-    "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا"
+    "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
+    "cpf": "CPF"
   },
   "member_customize_column": {
     "male": "ذكر",

@@ -581,7 +581,8 @@ export default {
     "personal_profit_loss": "個人の利益と損失",
     "risk_control_settings": "リスク管理設定",
     "chat_room": "チャットルーム",
-    "product_management_image": "製品管理エントリー画像"
+    "product_management_image": "製品管理エントリー画像",
+    "category_management": "カテゴリ管理"
   },
   "btn": {
     "query": "フィルター",
@@ -674,7 +675,8 @@ export default {
     "download_images": "画像をダウンロード",
     "add_quota": "クォータを追加",
     "remove_quota": "クォータを削除",
-    "risk_control_lock": "リスクによるロック中"
+    "risk_control_lock": "リスクによるロック中",
+    "apply_all_languages": "すべての言語に適用"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1437,7 +1439,13 @@ export default {
     "popImgUpload": "ポップアップ画像のアップロード",
     "popWindowTitle": "ポップアップウィンドウのタイトル",
     "view_all": "すべて表示する",
-    "column_3": "3列スクロール"
+    "column_3": "3列スクロール",
+    "category_name": "カテゴリ名",
+    "entry_settings": "エントリー設定",
+    "add_platform": "プラットフォームを追加する",
+    "add_category": "カテゴリを追加する",
+    "add_product": "製品を追加する",
+    "product_category": "製品カテゴリ"
   },
   "action_type": {
     "deposit": "入金",
@@ -1891,7 +1899,13 @@ export default {
     "agent_language": "エージェント言語",
     "Field name": "フィールド名 (デフォルト)",
     "kyc_withdrawal_verification_settings": "KYC出金認証スイッチ",
-    "enable_kyc_verification": "KYC認証を有効にする"
+    "enable_kyc_verification": "KYC認証を有効にする",
+    "character_length": "文字の長さ",
+    "include_upper_letters": "大文字と小文字を含む",
+    "include_numbers": "数字を含む",
+    "include_special_characters": "特殊文字を含む",
+    "password_composition_settings": "パスワードの構成設定",
+    "account_composition_settings": "アカウントの構成設定"
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -2195,7 +2209,9 @@ export default {
     "postal_code": "郵便番号",
     "job_type_details": "職種の詳細",
     "income_source_details": "収入源の詳細",
-    "member_as_agents": "会員登録で自動的に代理になります"
+    "member_as_agents": "会員登録で自動的に代理になります",
+    "cpf": "CPF",
+    "registered_ip": "登録IP"
   },
   "member_customize_column": {
     "male": "だんせい",

@@ -581,7 +581,8 @@ export default {
     "personal_profit_loss": "個人盈虧",
     "risk_control_settings": "風控設定",
     "chat_room": "聊天室",
-    "product_management_image": "產品管理入口圖"
+    "product_management_image": "產品管理入口圖",
+    "category_management": "類別管理"
   },
   "btn": {
     "query": "篩選",
@@ -674,7 +675,8 @@ export default {
     "download_images": "下載圖片",
     "add_quota": "增加額度",
     "remove_quota": "扣除額度",
-    "risk_control_lock": "風控鎖單"
+    "risk_control_lock": "風控鎖單",
+    "apply_all_languages": "全語系套用"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1437,7 +1439,13 @@ export default {
     "popImgUpload": "彈窗圖片上傳",
     "popWindowTitle": "彈窗標題",
     "view_all": "顯示查看全部",
-    "column_3": "3列滑動"
+    "column_3": "3列滑動",
+    "category_name": "類別名稱",
+    "entry_settings": "入口設定",
+    "add_platform": "新增平台",
+    "add_category": "新增類別",
+    "add_product": "新增產品",
+    "product_category": "產品類別"
   },
   "action_type": {
     "deposit": "存款",
@@ -1891,7 +1899,13 @@ export default {
     "agent_language": "代理端語系",
     "Field name": "欄位名稱(預設)",
     "kyc_withdrawal_verification_settings": "KYC 提款驗證開關",
-    "enable_kyc_verification": "啟用KYC驗證"
+    "enable_kyc_verification": "啟用KYC驗證",
+    "character_length": "字符長度",
+    "include_upper_letters": "包含大小寫字母",
+    "include_numbers": "包含數字",
+    "include_special_characters": "包含特殊字符",
+    "password_composition_settings": "密碼組成設定",
+    "account_composition_settings": "帳號組成設定"
   },
   "site_operation_type": {
     "in_operation": "營運中",
@@ -2195,7 +2209,9 @@ export default {
     "postal_code": "郵遞區號",
     "job_type_details": "工作性質詳情",
     "income_source_details": "收入來源詳情",
-    "member_as_agents": "会员注册自动成为代理"
+    "member_as_agents": "会员注册自动成为代理",
+    "cpf": "CPF",
+    "registered_ip": "註冊 IP"
   },
   "member_customize_column": {
     "male": "男",

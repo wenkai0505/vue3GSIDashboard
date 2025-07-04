@@ -427,7 +427,7 @@ export default {
     }
   },
   "menu": {
-    "home": "บ้าน",
+    "home": "หน้าหลัก",
     "account_management": "การจัดการบัญชี",
     "backoffice_account": "บัญชีแบ็คออฟฟิศ",
     "permission_setting": "การตั้งค่าการอนุญาต",
@@ -581,7 +581,8 @@ export default {
     "personal_profit_loss": "ขาดทุนและกำไรส่วนบุคคล",
     "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
     "chat_room": "ห้องแชท",
-    "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า"
+    "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า",
+    "category_management": "การจัดการหมวดหมู่"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -674,7 +675,8 @@ export default {
     "download_images": "ดาวน์โหลดภาพ",
     "add_quota": "เพิ่มโควต้า",
     "remove_quota": "ลดโควต้า",
-    "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง"
+    "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง",
+    "apply_all_languages": "นำไปใช้กับทุกภาษา"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1359,7 +1361,7 @@ export default {
     "today_bet_ranking": "อันดับเดิมพันวันนี้",
     "today_hot_product": "สินค้ามาแรงวันนี้",
     "today_hot_supplier": "ซัพพลายเออร์ยอดนิยมวันนี้",
-    "today_traffic": "การจราจรวันนี้",
+    "today_traffic": "ปริมาณการเข้าชมเว็บไซต์",
     "today_deposit_withdraw": "การฝากและถอนเงินวันนี้"
   },
   "reward_status": {
@@ -1437,7 +1439,13 @@ export default {
     "popImgUpload": "การอัพโหลดภาพป๊อปอัป",
     "popWindowTitle": "ชื่อหน้าต่างป๊อปอัป",
     "view_all": "แสดง ดูทั้งหมด",
-    "column_3": "เลื่อนแบบ 3 คอลัมน์"
+    "column_3": "เลื่อนแบบ 3 คอลัมน์",
+    "category_name": "ชื่อหมวดหมู่",
+    "entry_settings": "การตั้งค่าทางเข้า",
+    "add_platform": "เพิ่มแพลตฟอร์ม",
+    "add_category": "เพิ่มหมวดหมู่",
+    "add_product": "เพิ่มสินค้า",
+    "product_category": "หมวดหมู่สินค้า"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1855,7 +1863,7 @@ export default {
     "international": "ธนาคารระหว่างประเทศ"
   },
   "announcement_tag": {
-    "home": "บ้าน",
+    "home": "หน้าหลัก",
     "member_centre": "ศูนย์สมาชิก",
     "slots_game": "ห้องเกมสล็อต",
     "live_game": "ห้องเกมถ่ายทอดสด",
@@ -1891,7 +1899,13 @@ export default {
     "agent_language": "ภาษาตัวแทน",
     "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)",
     "kyc_withdrawal_verification_settings": "สวิตช์ยืนยันการถอน KYC",
-    "enable_kyc_verification": "เปิดใช้งานการยืนยันตัวตน KYC"
+    "enable_kyc_verification": "เปิดใช้งานการยืนยันตัวตน KYC",
+    "character_length": "ความยาวของอักขระ",
+    "include_upper_letters": "รวมตัวอักษรตัวพิมพ์ใหญ่และเล็ก",
+    "include_numbers": "รวมตัวเลข",
+    "include_special_characters": "รวมอักขระพิเศษ",
+    "password_composition_settings": "การตั้งค่ารูปแบบรหัสผ่าน",
+    "account_composition_settings": "การตั้งค่ารูปแบบบัญชีผู้ใช้"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -2195,7 +2209,9 @@ export default {
     "postal_code": "รหัสไปรษณีย์",
     "job_type_details": "รายละเอียดประเภทงาน",
     "income_source_details": "รายละเอียดแหล่งรายได้",
-    "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ"
+    "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ",
+    "cpf": "CPF",
+    "registered_ip": "IP ที่ลงทะเบียน"
   },
   "member_customize_column": {
     "male": "ชาย",

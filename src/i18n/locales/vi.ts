@@ -581,7 +581,8 @@ export default {
     "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
     "risk_control_settings": "Cài đặt kiểm soát rủi ro",
     "chat_room": "Phòng trò chuyện",
-    "product_management_image": "Hình ảnh truy cập quản lý sản phẩm"
+    "product_management_image": "Hình ảnh truy cập quản lý sản phẩm",
+    "category_management": "Quản lý danh mục"
   },
   "btn": {
     "query": "thông số",
@@ -674,7 +675,8 @@ export default {
     "download_images": "Tải hình ảnh",
     "add_quota": "Thêm hạn ngạch",
     "remove_quota": "Xóa hạn ngạch",
-    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro"
+    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro",
+    "apply_all_languages": "Áp dụng cho tất cả ngôn ngữ"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1437,7 +1439,13 @@ export default {
     "popImgUpload": "Tải lên hình ảnh bật lên",
     "popWindowTitle": "Tiêu đề cửa sổ bật lên",
     "view_all": "hiển thị xem tất cả",
-    "column_3": "Cuộn 3 cột"
+    "column_3": "Cuộn 3 cột",
+    "category_name": "Tên danh mục",
+    "entry_settings": "Cài đặt lối vào",
+    "add_platform": "Thêm nền tảng",
+    "add_category": "Thêm danh mục",
+    "add_product": "Thêm sản phẩm",
+    "product_category": "Danh mục sản phẩm"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1891,7 +1899,13 @@ export default {
     "agent_language": "Ngôn ngữ đại lý",
     "Field name": "Tên trường",
     "kyc_withdrawal_verification_settings": "Công tắc xác minh rút tiền KYC",
-    "enable_kyc_verification": "Bật xác minh KYC"
+    "enable_kyc_verification": "Bật xác minh KYC",
+    "character_length": "Độ dài ký tự",
+    "include_upper_letters": "Bao gồm chữ hoa và chữ thường",
+    "include_numbers": "Bao gồm số",
+    "include_special_characters": "Bao gồm ký tự đặc biệt",
+    "password_composition_settings": "Cài đặt cấu trúc mật khẩu",
+    "account_composition_settings": "Cài đặt cấu trúc tài khoản"
   },
   "site_operation_type": {
     "in_operation": "Đang hoạt động",
@@ -2195,7 +2209,9 @@ export default {
     "postal_code": "Mã bưu điện",
     "job_type_details": "Chi tiết loại công việc",
     "income_source_details": "Chi tiết nguồn thu nhập",
-    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý"
+    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý",
+    "cpf": "CPF",
+    "registered_ip": "Địa chỉ IP đã đăng ký"
   },
   "member_customize_column": {
     "male": "giới",

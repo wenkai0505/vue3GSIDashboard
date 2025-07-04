@@ -92,6 +92,16 @@
                           </div>
                           <div class="lines title" style="width: 150px">
                             {{ $t(`website_settings_reg.${item.column_name}`) }}
+                            <q-btn
+                              v-if="item.column_name === 'account' || item.column_name === 'password'"
+                              flat
+                              fab-mini
+                              icon="settings"
+                              color="secondary"
+                              @click="onSetetingRule(item.column_name)"
+                            >
+                              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                            </q-btn>
                           </div>
                           <div class="lines title" v-for="(value, key) in item.lang" :key="key" style="width: 120px">
                             <span>
@@ -363,6 +373,87 @@
       </q-form>
     </template>
   </q-splitter>
+  <!-- 設定彈窗 -->
+  <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="24.5rem">
+    <template #label>
+      <div v-if="dialogData.edit.colum === 'account'">{{ $t("website_settings.account_composition_settings") }}</div>
+      <div v-else>{{ $t("website_settings.password_composition_settings") }}</div>
+    </template>
+    <template #mainContent>
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-2">{{ $t("btn.settings") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-toggle
+            v-model="dialogData.edit.setting"
+            :color="dialogData.edit.setting ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-item-center">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.character_length") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-input
+            v-model="dialogData.edit.lenmin"
+            outlined
+            type="text"
+            @keypress="onlyAllowNumbers"
+            class="custom-rate-input"
+          />
+          <span class="q-mr-md q-ml-md">~</span>
+          <q-input
+            v-model="dialogData.edit.lenmax"
+            outlined
+            type="text"
+            @keypress="onlyAllowNumbers"
+            class="custom-rate-input"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-flex q-item-center">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.include_upper_letters") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-toggle
+            v-model="dialogData.edit.rule1"
+            :color="dialogData.edit.rule1 ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-flex q-item-center">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.include_numbers") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-toggle
+            v-model="dialogData.edit.rule2"
+            :color="dialogData.edit.rule2 ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-flex q-item-center" v-if="dialogData.edit.colum === 'password'">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.include_special_characters") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-toggle
+            v-model="dialogData.edit.rule1"
+            :color="dialogData.edit.rule1 ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -380,6 +471,9 @@
   import { usePermission } from "@/hook/usePermission"
   import { storeToRefs } from "pinia"
   import { VueDraggableNext } from "vue-draggable-next"
+  import { useDialog } from "@/hook/useDialog"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import DialogComp from "@/components/dialogs/index.vue"
 
   type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
@@ -392,6 +486,70 @@
   const isLoading = ref(false)
   const splitterModel = ref(100)
   const disabledDrag = ref(false)
+
+  const dialogData = reactive({
+    edit: {
+      colum: "",
+      setting: true,
+      lenmax: 0,
+      lenmin: 0,
+      rule1: true,
+      rule2: true,
+      rule3: true
+    }
+  })
+  function onlyAllowNumbers(e: KeyboardEvent) {
+    const char = String.fromCharCode(e.keyCode)
+    if (!/[0-9]/.test(char)) {
+      e.preventDefault()
+    }
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    edit: {
+      dialogLabelI18nKey: "btn.tag_settings",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit
+    }
+  })
+  const {
+    dialog: editDialog,
+    openDialog: openEditDialog,
+    loading: editLoading,
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading,
+    closeDialog: closeEditDialog
+  } = useDialog()
+
+  async function handleEdit() {
+    openEditLoading()
+
+    /* const res = await updateCheckTag({ labels: tagLabel })
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeEditDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+*/
+    closeEditLoading()
+  }
+  async function onSetetingRule(colum: string) {
+    dialogData.edit.colum = colum
+    openEditDialog()
+  }
 
   // 註冊類型
   const { numberEnumToArray } = useCommon()
@@ -820,5 +978,22 @@
   .drag-container {
     // display: flex;
     flex-wrap: wrap;
+  }
+
+  .rate {
+    display: flex;
+    align-items: center;
+    span {
+      font-size: 18px;
+    }
+  }
+  .custom-rate-input {
+    width: 30%;
+    ::v-deep(.q-field__control) {
+      height: 2.5rem;
+    }
+  }
+  .q-item-center {
+    align-items: center;
   }
 </style>
