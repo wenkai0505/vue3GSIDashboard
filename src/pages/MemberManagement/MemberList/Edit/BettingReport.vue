@@ -281,7 +281,20 @@
     })
     if (response?.code === 0) {
       console.log("Agent wager game history:", response)
-      window.open((response.data as any).content, "_blank")
+      const content = (response.data as any).content
+
+      // 檢查是否為 HTTP 或 HTTPS URL
+      if (content && (content.startsWith("http://") || content.startsWith("https://"))) {
+        // 如果是 URL，直接在新分頁開啟
+        window.open(content, "_blank")
+      } else {
+        // 如果不是 URL，視為 HTML 內容，在新分頁渲染
+        const newWindow = window.open("", "_blank")
+        if (newWindow) {
+          newWindow.document.write(content)
+          newWindow.document.close()
+        }
+      }
     } else {
       Notify.create({
         type: "negative",
