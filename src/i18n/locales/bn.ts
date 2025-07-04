@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "আরবি",
     "promotion_settings": "প্রমোশন সেটিংস",
     "template_selection": "টেমপ্লেট নির্বাচন",
     "deposit_method_settings": "জমা পদ্ধতির সেটিংস",
@@ -581,7 +582,8 @@ export default {
     "personal_profit_loss": "ব্যক্তিগত লাভ এবং ক্ষতি",
     "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
     "chat_room": "চ্যাটরুম",
-    "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ"
+    "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ",
+    "category_management": "বিভাগ ব্যবস্থাপনা"
   },
   "btn": {
     "query": "প্যারাম",
@@ -674,7 +676,8 @@ export default {
     "download_images": "ছবি ডাউনলোড",
     "add_quota": "কোটা বাড়ান",
     "remove_quota": "কোটা কমান",
-    "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে"
+    "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে",
+    "apply_all_languages": "সব ভাষায় প্রয়োগ করুন"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1437,7 +1440,13 @@ export default {
     "popImgUpload": "পপ-আপ চিত্র আপলোড",
     "popWindowTitle": "পপ-আপ উইন্ডোর শিরোনাম",
     "view_all": "সব দেখুন বোতাম দেখান",
-    "column_3": "৩-কলাম স্ক্রোল"
+    "column_3": "৩-কলাম স্ক্রোল",
+    "category_name": "বিভাগের নাম",
+    "entry_settings": "প্রবেশ সেটিংস",
+    "add_platform": "নতুন প্ল্যাটফর্ম",
+    "add_category": "নতুন বিভাগ",
+    "add_product": "নতুন পণ্য",
+    "product_category": "পণ্যের বিভাগ"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1600,7 +1609,8 @@ export default {
     "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন",
     "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না",
     "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না",
-    "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে"
+    "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
+    "error_code_332001": ""
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -1891,7 +1901,13 @@ export default {
     "agent_language": "এজেন্টের ভাষা",
     "Field name": "ফিল্ডের নাম",
     "kyc_withdrawal_verification_settings": "উত্তোলনের জন্য KYC যাচাইকরণ আবশ্যক",
-    "enable_kyc_verification": "KYC যাচাইকরণ সক্রিয় করুন"
+    "enable_kyc_verification": "KYC যাচাইকরণ সক্রিয় করুন",
+    "character_length": "অক্ষরের দৈর্ঘ্য",
+    "include_upper_letters": "বড় এবং ছোট হাতের অক্ষর অন্তর্ভুক্ত করুন",
+    "include_numbers": "সংখ্যা অন্তর্ভুক্ত করুন",
+    "include_special_characters": "বিশেষ অক্ষর অন্তর্ভুক্ত করুন",
+    "password_composition_settings": "পাসওয়ার্ড গঠনের সেটিংস",
+    "account_composition_settings": "অ্যাকাউন্ট গঠনের সেটিংস"
   },
   "site_operation_type": {
     "in_operation": "চালু রয়েছে",
@@ -2195,7 +2211,9 @@ export default {
     "postal_code": "পোস্টাল কোড",
     "job_type_details": "কাজের ধরণের বিস্তারিত",
     "income_source_details": "আয়ের উৎসের বিস্তারিত",
-    "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়"
+    "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়",
+    "cpf": "CPF",
+    "registered_ip": "নিবন্ধিত আইপি"
   },
   "member_customize_column": {
     "male": "পুরুষ",

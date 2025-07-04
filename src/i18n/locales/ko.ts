@@ -142,6 +142,7 @@ export default {
     "br": "",
     "sp": "",
     "ko": "",
+    "ar": "",
     "promotion_settings": "",
     "template_selection": "",
     "deposit_method_settings": "",
@@ -581,7 +582,8 @@ export default {
     "personal_profit_loss": "개인 손익",
     "risk_control_settings": "",
     "chat_room": "채팅방",
-    "product_management_image": ""
+    "product_management_image": "",
+    "category_management": ""
   },
   "btn": {
     "query": "",
@@ -674,7 +676,8 @@ export default {
     "download_images": "이미지 다운로드",
     "add_quota": "쿼터 추가",
     "remove_quota": "쿼터 제거",
-    "risk_control_lock": ""
+    "risk_control_lock": "",
+    "apply_all_languages": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1437,7 +1440,13 @@ export default {
     "popImgUpload": "",
     "popWindowTitle": "",
     "view_all": "",
-    "column_3": ""
+    "column_3": "",
+    "category_name": "",
+    "entry_settings": "",
+    "add_platform": "",
+    "add_category": "",
+    "add_product": "",
+    "product_category": ""
   },
   "action_type": {
     "deposit": "",
@@ -1600,7 +1609,8 @@ export default {
     "please_select_preview_copy": "",
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
-    "the_event_period_overlaps": ""
+    "the_event_period_overlaps": "",
+    "error_code_332001": "게임 제공자가 이 기능을 아직 지원하지 않습니다. 추가 지원이 필요하시면 고객 서비스에 문의하십시오."
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1891,7 +1901,13 @@ export default {
     "agent_language": "",
     "Field name": "",
     "kyc_withdrawal_verification_settings": "",
-    "enable_kyc_verification": ""
+    "enable_kyc_verification": "",
+    "character_length": "",
+    "include_upper_letters": "",
+    "include_numbers": "",
+    "include_special_characters": "",
+    "password_composition_settings": "",
+    "account_composition_settings": ""
   },
   "site_operation_type": {
     "in_operation": "",
@@ -2195,7 +2211,9 @@ export default {
     "postal_code": "우편번호",
     "job_type_details": "직업 유형 세부사항",
     "income_source_details": "소득원 세부사항",
-    "member_as_agents": ""
+    "member_as_agents": "",
+    "cpf": "CPF",
+    "registered_ip": "등록된 IP"
   },
   "member_customize_column": {
     "male": "남성",

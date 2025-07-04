@@ -142,6 +142,7 @@ export default {
     "br": "البرتغالية",
     "sp": "الإسبانية",
     "ko": "الكورية",
+    "ar": "العربية",
     "promotion_settings": "إعدادات الترويج",
     "template_selection": "اختيار القالب",
     "deposit_method_settings": "إعدادات طرق الإيداع",
@@ -368,7 +369,11 @@ export default {
     "bm": "اللغة الماليزية",
     "numbers_only": "أرقام فقط",
     "choose_publish_platform": "اختر منصة النشر",
-    "this_offer_blocked_tip1_2": "هذا العرض محظور من التوزيع بسبب",
+    "agent_quota_adjustment": "تعديل حصة الوكيل",
+    "agent_quota": "حصة الوكيل",
+    "agent_adjustment": "تعديل الوكيل",
+    "this_offer_blocked_tip1_2": "هذا الإدخال محظور من التوزيع. هل لا تزال تريد المتابعة؟",
+    "summary_tip": "يوفر ملخصًا لجميع البيانات المتراكمة للعضو منذ تاريخ التسجيل.",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -569,7 +574,8 @@ export default {
     "invitation_bonus": "مكافأة الدعوة",
     "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
     "risk_control_settings": "إعدادات التحكم في المخاطر",
-    "product_management_image": "صورة مدخل إدارة المنتج"
+    "product_management_image": "صورة مدخل إدارة المنتج",
+    "category_management": "إدارة الفئات"
   },
   "btn": {
     "query": "المعلمات",
@@ -660,7 +666,10 @@ export default {
     "purchase_point_credits": "شراء نقاط AI",
     "submit_order": "إرسال الطلب",
     "download_images": "تحميل الصور",
-    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر"
+    "add_quota": "إضافة الحصة",
+    "remove_quota": "إزالة الحصة",
+    "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر",
+    "apply_all_languages": "تطبيق على جميع اللغات"
   },
   "game": {
     "bingoKitty": "كيتي بينغو",
@@ -1311,6 +1320,8 @@ export default {
     "cancellation_successful": "تم الإلغاء بنجاح",
     "cancellation_failed": "فشل الإلغاء",
     "published_successfully": "تم النشر بنجاح",
+    "agent_quota_error": "الحساب المحدد ليس وكيلاً ولا يمكنه تعديل الحصة.",
+    "agent_quota_no_balance": "رصيد الوكيل غير كافٍ. لا يمكن إتمام عملية الإضافة.",
     "order_locked_successfully": "تم قفل الطلب بنجاح"
   },
   "member_level": {
@@ -1410,7 +1421,13 @@ export default {
     "popImgUpload": "تحميل صورة النافذة المنبثقة",
     "popWindowTitle": "عنوان النافذة المنبثقة",
     "view_all": "عرض زر \"عرض الكل\"",
-    "column_3": "تمرير 3 أعمدة"
+    "column_3": "تمرير 3 أعمدة",
+    "category_name": "اسم الفئة",
+    "entry_settings": "إعدادات الدخول",
+    "add_platform": "إضافة منصة",
+    "add_category": "إضافة فئة",
+    "add_product": "إضافة منتج",
+    "product_category": "فئة المنتج"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1785,7 +1802,9 @@ export default {
     "add_invitation_bonus": "إضافة مكافأة دعوة",
     "edit_invitation_bonus": "تعديل مكافأة الدعوة",
     "active_criteria": "معايير النشاط",
-    "membership_level": "مستوى العضوية"
+    "membership_level": "مستوى العضوية",
+    "please_enter_reward_amount": "يرجى إدخال مبلغ المكافأة",
+    "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -1859,7 +1878,13 @@ export default {
     "agent_language": "لغة الوكيل",
     "Field name": "اسم الحقل",
     "kyc_withdrawal_verification_settings": "يتطلب التحقق من KYC للسحب",
-    "enable_kyc_verification": "تفعيل التحقق من KYC"
+    "enable_kyc_verification": "تفعيل التحقق من KYC",
+    "character_length": "طول الحروف",
+    "include_upper_letters": "تتضمن أحرفًا كبيرة وصغيرة",
+    "include_numbers": "تتضمن أرقامًا",
+    "include_special_characters": "تتضمن أحرفًا خاصة",
+    "password_composition_settings": "إعدادات تكوين كلمة المرور",
+    "account_composition_settings": "إعدادات تكوين الحساب"
   },
   "site_operation_type": {
     "in_operation": "قيد التشغيل",
@@ -2163,7 +2188,8 @@ export default {
     "postal_code": "الرمز البريدي",
     "job_type_details": "تفاصيل نوع الوظيفة",
     "income_source_details": "تفاصيل مصدر الدخل",
-    "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا"
+    "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
+    "cpf": "CPF"
   },
   "member_customize_column": {
     "male": "ذكر",
