@@ -2546,3 +2546,19 @@ export type GetReferralWheel = {
 export type ExportReferralWheel = {
   export_uuid: string
 }
+
+export type GetReferralWheelSpinCountLogItem = {
+  member_account: string
+  action: number
+  referral_wheel_id: number
+  start_time: string
+  end_time: string
+  spin_count_before: number
+  spin_count: number
+  spin_count_after: number
+  remark: string
+  created_at: string
+  created_by: string
+}
+
+export type GetReferralWheelSpinCountLog = GetReferralWheelSpinCountLogItem[]
