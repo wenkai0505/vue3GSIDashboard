@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -412,6 +413,7 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -573,7 +575,9 @@ export default {
     "invitation_roulette": "",
     "agent_quota": "",
     "personal_profit_loss": "",
-    "risk_control_settings": ""
+    "risk_control_settings": "",
+    "product_management_image": "",
+    "category_management": ""
   },
   "btn": {
     "query": "",
@@ -666,7 +670,8 @@ export default {
     "download_images": "",
     "add_quota": "",
     "remove_quota": "",
-    "risk_control_lock": ""
+    "risk_control_lock": "",
+    "apply_all_languages": ""
   },
   "game": {
     "bingoKitty": "",
@@ -831,7 +836,14 @@ export default {
     "no_reload": "",
     "is_betting": "",
     "aurora_admin_agent_account": "",
-    "code": ""
+    "code": "",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": "",
+    "product_names": "",
+    "product_game_code": "",
+    "product_game_name": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1297,7 +1309,8 @@ export default {
     "first_deposit_at": "",
     "created_by_account": "",
     "updated_time": "",
-    "total_bet": ""
+    "total_bet": "",
+    "risk_control_reason": ""
   },
   "message": {
     "success": "",
@@ -1418,7 +1431,13 @@ export default {
     "popImgUpload": "",
     "popWindowTitle": "",
     "view_all": "",
-    "column_3": ""
+    "column_3": "",
+    "category_name": "",
+    "entry_settings": "",
+    "add_platform": "",
+    "add_category": "",
+    "add_product": "",
+    "product_category": ""
   },
   "action_type": {
     "deposit": "",
@@ -1578,7 +1597,8 @@ export default {
     "please_generate_image": "",
     "please_select_KOL_account": "",
     "download_failed": "",
-    "please_select_preview_copy": ""
+    "please_select_preview_copy": "",
+    "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong."
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1867,7 +1887,13 @@ export default {
     "agent_language": "",
     "Field name": "",
     "kyc_withdrawal_verification_settings": "",
-    "enable_kyc_verification": ""
+    "enable_kyc_verification": "",
+    "character_length": "",
+    "include_upper_letters": "",
+    "include_numbers": "",
+    "include_special_characters": "",
+    "password_composition_settings": "",
+    "account_composition_settings": ""
   },
   "site_operation_type": {
     "in_operation": "",
@@ -2171,7 +2197,9 @@ export default {
     "postal_code": "",
     "job_type_details": "",
     "income_source_details": "",
-    "member_as_agents": ""
+    "member_as_agents": "",
+    "cpf": "",
+    "registered_ip": ""
   },
   "member_customize_column": {
     "male": "",
@@ -2333,6 +2361,7 @@ export default {
     "first_withdrawal": "",
     "bonus_claimed": "",
     "total_withdrawal": "",
-    "withdrawal_amount_than": ""
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

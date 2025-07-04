@@ -258,6 +258,7 @@ export default {
     "edit_monitoring_alerts": "Thêm/chỉnh sửa Cảnh báo Giám sát",
     "warning_amount": "Số tiền cảnh báo",
     "game_list": "Danh sách trò chơi",
+    "single_entry": "Đầu vào duy nhất",
     "please_enter_title": "Vui lòng nhập tiêu đề nội dung",
     "export": "Xuất ",
     "virtualSport": "Thể thao ảo",
@@ -416,6 +417,7 @@ export default {
     "no_response_paid": "Hệ thống chưa nhận được phản hồi. Sau khi xác nhận, sẽ được xem là thanh toán thành công và không thể hủy bỏ. Vui lòng đảm bảo bạn đã thanh toán.",
     "confirm_reject_payment": "Xác nhận từ chối thanh toán?",
     "once_confirmed_not": "Sau khi xác nhận, giao dịch sẽ được coi là thất bại và không thể khôi phục. Vui lòng xác nhận bạn chưa thanh toán.",
+    "opening_method": "Cài đặt phương thức mở",
     "changePassword": {
       "original_password": "mật khẩu gốc",
       "new_password": "Mật khẩu mới",
@@ -578,7 +580,9 @@ export default {
     "agent_quota": "Điều chỉnh hạn ngạch đại lý",
     "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
     "risk_control_settings": "Cài đặt kiểm soát rủi ro",
-    "chat_room": "Phòng trò chuyện"
+    "chat_room": "Phòng trò chuyện",
+    "product_management_image": "Hình ảnh truy cập quản lý sản phẩm",
+    "category_management": "Quản lý danh mục"
   },
   "btn": {
     "query": "thông số",
@@ -671,7 +675,8 @@ export default {
     "download_images": "Tải hình ảnh",
     "add_quota": "Thêm hạn ngạch",
     "remove_quota": "Xóa hạn ngạch",
-    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro"
+    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro",
+    "apply_all_languages": "Áp dụng cho tất cả ngôn ngữ"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -836,7 +841,14 @@ export default {
     "no_reload": "Không tải lại",
     "is_betting": "Có thể đặt cược không",
     "aurora_admin_agent_account": "ID đại lý",
-    "code": "Mã"
+    "code": "Mã",
+    "gsc_name": "Tên tích hợp",
+    "gsc_switch_status": "Trạng thái công tắc tích hợp",
+    "product_status": "Trạng thái công tắc sản phẩm",
+    "product_code": "Mã sản phẩm",
+    "product_names": "Sản phẩm",
+    "product_game_code": "Mã trò chơi",
+    "product_game_name": "Tên trò chơi"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1305,7 +1317,8 @@ export default {
     "cumulative_valid_new_members": "Tổng số thành viên mới hợp lệ",
     "created_by_account": "Người thực hiện",
     "updated_time": "Thời gian cập nhật",
-    "total_bet": "Tổng số tiền đặt cược"
+    "total_bet": "Tổng số tiền đặt cược",
+    "risk_control_reason": "Lý do kiểm soát rủi ro"
   },
   "message": {
     "success": "Thành công",
@@ -1426,7 +1439,13 @@ export default {
     "popImgUpload": "Tải lên hình ảnh bật lên",
     "popWindowTitle": "Tiêu đề cửa sổ bật lên",
     "view_all": "hiển thị xem tất cả",
-    "column_3": "Cuộn 3 cột"
+    "column_3": "Cuộn 3 cột",
+    "category_name": "Tên danh mục",
+    "entry_settings": "Cài đặt lối vào",
+    "add_platform": "Thêm nền tảng",
+    "add_category": "Thêm danh mục",
+    "add_product": "Thêm sản phẩm",
+    "product_category": "Danh mục sản phẩm"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1589,7 +1608,8 @@ export default {
     "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
     "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
     "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
-    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có"
+    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
+    "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1880,7 +1900,13 @@ export default {
     "agent_language": "Ngôn ngữ đại lý",
     "Field name": "Tên trường",
     "kyc_withdrawal_verification_settings": "Công tắc xác minh rút tiền KYC",
-    "enable_kyc_verification": "Bật xác minh KYC"
+    "enable_kyc_verification": "Bật xác minh KYC",
+    "character_length": "Độ dài ký tự",
+    "include_upper_letters": "Bao gồm chữ hoa và chữ thường",
+    "include_numbers": "Bao gồm số",
+    "include_special_characters": "Bao gồm ký tự đặc biệt",
+    "password_composition_settings": "Cài đặt cấu trúc mật khẩu",
+    "account_composition_settings": "Cài đặt cấu trúc tài khoản"
   },
   "site_operation_type": {
     "in_operation": "Đang hoạt động",
@@ -2184,7 +2210,9 @@ export default {
     "postal_code": "Mã bưu điện",
     "job_type_details": "Chi tiết loại công việc",
     "income_source_details": "Chi tiết nguồn thu nhập",
-    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý"
+    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý",
+    "cpf": "CPF",
+    "registered_ip": "Địa chỉ IP đã đăng ký"
   },
   "member_customize_column": {
     "male": "giới",
@@ -2350,6 +2378,7 @@ export default {
     "first_withdrawal": "Rút tiền lần đầu",
     "bonus_claimed": "Nhận thưởng trước khi rút tiền",
     "total_withdrawal": "Tổng rút > Tổng nạp",
-    "withdrawal_amount_than": "Khối lượng rút tiền lớn hơn"
+    "withdrawal_amount_than": "Khối lượng rút tiền lớn hơn",
+    "withdrawal_amount_than_set": "Số tiền rút vượt quá giới hạn đặt trước"
   }
 };
