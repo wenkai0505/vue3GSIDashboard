@@ -1833,6 +1833,17 @@ export type webSiteRegSetting = BaseRequest & {
   sort: number
   disable: boolean
 }
+export type webSiteRegSettingRule = BaseRequest & {
+  id: number
+  column_rule: {
+    enabled: boolean
+    maxLength: number
+    minLength: number
+    requireNumber: boolean
+    requireUpperLowerCase: boolean
+    requireSpecialChar: boolean
+  }
+}
 
 export type GetCollaborationDomain = BaseRequest & {
   member_id: number

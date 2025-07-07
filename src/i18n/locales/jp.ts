@@ -142,6 +142,7 @@ export default {
     "br": "ポルトガル語（ブラジル）",
     "sp": "スペイン語",
     "ko": "韓国語",
+    "ar": "アラビア語",
     "promotion_settings": "晋級设置",
     "template_selection": "版型选择",
     "deposit_method_settings": "存款方式设置",
@@ -1608,7 +1609,8 @@ export default {
     "please_select_preview_copy": "プレビュー文案を選択してください",
     "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません",
     "active_member_cannot_empty": "「アクティブ会員数」は空にできません",
-    "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています"
+    "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
+    "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1905,7 +1907,9 @@ export default {
     "include_numbers": "数字を含む",
     "include_special_characters": "特殊文字を含む",
     "password_composition_settings": "パスワードの構成設定",
-    "account_composition_settings": "アカウントの構成設定"
+    "account_composition_settings": "アカウントの構成設定",
+    "account_rule": "範囲は8～25である必要があります。再確認してください",
+    "password_rule": "範囲は8～20である必要があります。再確認してください"
   },
   "site_operation_type": {
     "in_operation": "運営中",

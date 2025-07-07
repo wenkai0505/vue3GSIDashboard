@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Árabe",
     "promotion_settings": "Configurações da Promoção",
     "template_selection": "Seleção de Modelo",
     "deposit_method_settings": "Configurações do Metodo de Depósitos",
@@ -1608,7 +1609,8 @@ export default {
     "please_select_preview_copy": "Por favor selecione o texto de visualização",
     "the_number_active_members_cannot_less": "O número de membros ativos não pode ser menor ou igual a",
     "active_member_cannot_empty": "O número de membros ativos não pode estar vazio",
-    "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente"
+    "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
+    "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut."
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1905,7 +1907,9 @@ export default {
     "include_numbers": "Incluir números",
     "include_special_characters": "Incluir caracteres especiais",
     "password_composition_settings": "Configurações de composição de senha",
-    "account_composition_settings": "Configurações de composição da conta"
+    "account_composition_settings": "Configurações de composição da conta",
+    "account_rule": "O intervalo deve ser entre 8 e 25, verifique novamente",
+    "password_rule": "O intervalo deve ser entre 8 e 20, verifique novamente"
   },
   "site_operation_type": {
     "in_operation": "Em operação",

@@ -142,6 +142,7 @@ export default {
     "br": "巴",
     "sp": "西",
     "ko": "韓",
+    "ar": "阿拉伯語",
     "promotion_settings": "晉級設置",
     "template_selection": "版型選擇",
     "deposit_method_settings": "存款方式設置",
@@ -1608,7 +1609,8 @@ export default {
     "please_select_preview_copy": "請選擇預覽文案",
     "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
     "active_member_cannot_empty": "「活躍會員數」不可為空",
-    "the_event_period_overlaps": "活動期間與現有活動重疊"
+    "the_event_period_overlaps": "活動期間與現有活動重疊",
+    "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1905,7 +1907,9 @@ export default {
     "include_numbers": "包含數字",
     "include_special_characters": "包含特殊字符",
     "password_composition_settings": "密碼組成設定",
-    "account_composition_settings": "帳號組成設定"
+    "account_composition_settings": "帳號組成設定",
+    "account_rule": "設置範圍限制8-25，請再確認",
+    "password_rule": "設置範圍限制8-20，請再確認"
   },
   "site_operation_type": {
     "in_operation": "營運中",

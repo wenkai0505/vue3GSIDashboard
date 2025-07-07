@@ -102,3 +102,18 @@ export const updateWebSiteRegSetting = async (params: Request.webSiteRegSetting[
     name: "updateWebSiteRegSetting"
   })
 }
+
+export const getWebSiteRegSettingRule = async (id: number) => {
+  return get<Request.webSiteRegSettingRule>(
+    `/member_customize_column/column_rule/${id}`,
+    {},
+    {
+      name: "getWebSiteRegSettingRule"
+    }
+  )
+}
+export const updateWebSiteRegSettingRule = async (params: Request.webSiteRegSettingRule) => {
+  return put<Request.webSiteRegSettingRule[]>(`/member_customize_column/column_rule`, params, {
+    name: "updateWebSiteRegSettingRule"
+  })
+}

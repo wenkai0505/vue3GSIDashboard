@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Tiếng Ả Rập",
     "promotion_settings": "cài đặt lên cấp",
     "template_selection": "Lựa chọn mẫu",
     "deposit_method_settings": "cài đặt phương thức nạp tiền",
@@ -1608,7 +1609,8 @@ export default {
     "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
     "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
     "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
-    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có"
+    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
+    "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1905,7 +1907,9 @@ export default {
     "include_numbers": "Bao gồm số",
     "include_special_characters": "Bao gồm ký tự đặc biệt",
     "password_composition_settings": "Cài đặt cấu trúc mật khẩu",
-    "account_composition_settings": "Cài đặt cấu trúc tài khoản"
+    "account_composition_settings": "Cài đặt cấu trúc tài khoản",
+    "account_rule": "Vui lòng đặt trong khoảng 8–25 và kiểm tra lại",
+    "password_rule": "Vui lòng đặt trong khoảng 8–20 và kiểm tra lại"
   },
   "site_operation_type": {
     "in_operation": "Đang hoạt động",

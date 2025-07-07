@@ -142,6 +142,7 @@ export default {
     "br": "巴",
     "sp": "西",
     "ko": "韓",
+    "ar": "阿拉伯語",
     "promotion_settings": "晉級設置",
     "template_selection": "版型选择",
     "deposit_method_settings": "存款方式设置",
@@ -1608,7 +1609,8 @@ export default {
     "please_select_preview_copy": "请选择预览文案",
     "the_number_active_members_cannot_less": "活跃会员人数不可小于或等于",
     "active_member_cannot_empty": "「活跃会员数」不可为空",
-    "the_event_period_overlaps": "活動期間與現有活動重疊"
+    "the_event_period_overlaps": "活動期間與現有活動重疊",
+    "error_code_332001": "游戏商尚未支援此功能，请联繫客服查询"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1905,7 +1907,9 @@ export default {
     "include_numbers": "包含数字",
     "include_special_characters": "包含特殊字符",
     "password_composition_settings": "密碼组成設定",
-    "account_composition_settings": "帳號组成設定"
+    "account_composition_settings": "帳號组成設定",
+    "account_rule": "设置范围限制8-25，请再确认",
+    "password_rule": "设置范围限制8-20，请再确认"
   },
   "site_operation_type": {
     "in_operation": "营运中",

@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "আরবি",
     "promotion_settings": "প্রমোশন সেটিংস",
     "template_selection": "টেমপ্লেট নির্বাচন",
     "deposit_method_settings": "জমা পদ্ধতির সেটিংস",
@@ -1608,7 +1609,8 @@ export default {
     "please_select_preview_copy": "অনুগ্রহ করে প্রাকদর্শনের কপি নির্বাচন করুন",
     "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না",
     "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না",
-    "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে"
+    "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
+    "error_code_332001": ""
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -1905,7 +1907,9 @@ export default {
     "include_numbers": "সংখ্যা অন্তর্ভুক্ত করুন",
     "include_special_characters": "বিশেষ অক্ষর অন্তর্ভুক্ত করুন",
     "password_composition_settings": "পাসওয়ার্ড গঠনের সেটিংস",
-    "account_composition_settings": "অ্যাকাউন্ট গঠনের সেটিংস"
+    "account_composition_settings": "অ্যাকাউন্ট গঠনের সেটিংস",
+    "account_rule": "৮ থেকে ২৫ এর মধ্যে সীমা নির্ধারণ করুন, দয়া করে আবার যাচাই করুন",
+    "password_rule": "৮ থেকে ২০ এর মধ্যে সীমা নির্ধারণ করুন, দয়া করে আবার যাচাই করুন"
   },
   "site_operation_type": {
     "in_operation": "চালু রয়েছে",

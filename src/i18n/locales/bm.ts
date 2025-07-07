@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Arab",
     "promotion_settings": "Tetapan Promosi",
     "template_selection": "Pemilihan Templat",
     "deposit_method_settings": "Tetapan Kaedah Deposit",
@@ -1608,7 +1609,8 @@ export default {
     "please_select_preview_copy": "Sila pilih salinan pratonton",
     "the_number_active_members_cannot_less": "Jumlah ahli aktif tidak boleh kurang atau sama",
     "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong",
-    "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada"
+    "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
+    "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -1905,7 +1907,9 @@ export default {
     "include_numbers": "Mengandungi Nombor",
     "include_special_characters": "Mengandungi Aksara Khas",
     "password_composition_settings": "Tetapan Komposisi Kata Laluan",
-    "account_composition_settings": "Tetapan Komposisi Akaun"
+    "account_composition_settings": "Tetapan Komposisi Akaun",
+    "account_rule": "Tetapan mesti antara 8 hingga 25, sila semak semula",
+    "password_rule": "Tetapan mesti antara 8 hingga 20, sila semak semula"
   },
   "site_operation_type": {
     "in_operation": "Dalam Operasi",

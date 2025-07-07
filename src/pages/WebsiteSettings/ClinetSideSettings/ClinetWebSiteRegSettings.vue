@@ -98,7 +98,7 @@
                               fab-mini
                               icon="settings"
                               color="secondary"
-                              @click="onSetetingRule(item.column_name)"
+                              @click="onSetetingRule(item.column_name, item.id)"
                             >
                               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                             </q-btn>
@@ -384,8 +384,8 @@
         <div class="col-12 col-sm-2">{{ $t("btn.settings") }}</div>
         <div class="col-12 col-sm-9">
           <q-toggle
-            v-model="dialogData.edit.setting"
-            :color="dialogData.edit.setting ? 'positive' : 'negative'"
+            v-model="dialogData.edit.column_rule.enabled"
+            :color="dialogData.edit.column_rule.enabled ? 'positive' : 'negative'"
             :false-value="false"
             :true-value="true"
             stack-label
@@ -397,7 +397,7 @@
         <div class="col-12 col-sm-4">{{ $t("website_settings.character_length") }}</div>
         <div class="col-12 col-sm-6 rate">
           <q-input
-            v-model="dialogData.edit.lenmin"
+            v-model="dialogData.edit.column_rule.minLength"
             outlined
             type="text"
             @keypress="onlyAllowNumbers"
@@ -405,7 +405,7 @@
           />
           <span class="q-mr-md q-ml-md">~</span>
           <q-input
-            v-model="dialogData.edit.lenmax"
+            v-model="dialogData.edit.column_rule.maxLength"
             outlined
             type="text"
             @keypress="onlyAllowNumbers"
@@ -417,8 +417,8 @@
         <div class="col-12 col-sm-4">{{ $t("website_settings.include_upper_letters") }}</div>
         <div class="col-12 col-sm-6 rate">
           <q-toggle
-            v-model="dialogData.edit.rule1"
-            :color="dialogData.edit.rule1 ? 'positive' : 'negative'"
+            v-model="dialogData.edit.column_rule.requireNumber"
+            :color="dialogData.edit.column_rule.requireNumber ? 'positive' : 'negative'"
             :false-value="false"
             :true-value="true"
             stack-label
@@ -430,8 +430,8 @@
         <div class="col-12 col-sm-4">{{ $t("website_settings.include_numbers") }}</div>
         <div class="col-12 col-sm-6 rate">
           <q-toggle
-            v-model="dialogData.edit.rule2"
-            :color="dialogData.edit.rule2 ? 'positive' : 'negative'"
+            v-model="dialogData.edit.column_rule.requireUpperLowerCase"
+            :color="dialogData.edit.column_rule.requireUpperLowerCase ? 'positive' : 'negative'"
             :false-value="false"
             :true-value="true"
             stack-label
@@ -443,8 +443,8 @@
         <div class="col-12 col-sm-4">{{ $t("website_settings.include_special_characters") }}</div>
         <div class="col-12 col-sm-6 rate">
           <q-toggle
-            v-model="dialogData.edit.rule1"
-            :color="dialogData.edit.rule1 ? 'positive' : 'negative'"
+            v-model="dialogData.edit.column_rule.requireSpecialChar"
+            :color="dialogData.edit.column_rule.requireSpecialChar ? 'positive' : 'negative'"
             :false-value="false"
             :true-value="true"
             stack-label
@@ -464,7 +464,12 @@
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "src/stores/siteStore"
   import { getSettings, putSettings } from "src/api/common"
-  import { getWebSiteRegSetting, updateWebSiteRegSetting } from "src/api/webSiteSetting"
+  import {
+    getWebSiteRegSetting,
+    updateWebSiteRegSetting,
+    getWebSiteRegSettingRule,
+    updateWebSiteRegSettingRule
+  } from "src/api/webSiteSetting"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import { REGMETHOD, MEMBER_COLUMN_NAME, LANGUAGE_TYPE, REGISTER_METHOD } from "src/utils/constants"
@@ -490,12 +495,15 @@
   const dialogData = reactive({
     edit: {
       colum: "",
-      setting: true,
-      lenmax: 0,
-      lenmin: 0,
-      rule1: true,
-      rule2: true,
-      rule3: true
+      id: 0,
+      column_rule: {
+        enabled: false,
+        maxLength: 10,
+        minLength: 8,
+        requireNumber: false,
+        requireUpperLowerCase: false,
+        requireSpecialChar: false
+      }
     }
   })
   function onlyAllowNumbers(e: KeyboardEvent) {
@@ -525,8 +533,33 @@
 
   async function handleEdit() {
     openEditLoading()
+    if (dialogData.edit.colum === "account") {
+      if (dialogData.edit.column_rule.minLength < 8 || dialogData.edit.column_rule.maxLength > 25) {
+        $q.notify({
+          type: "negative",
+          message: t("website_settings.account_rule"),
+          position: "top",
+          timeout: 300
+        })
 
-    /* const res = await updateCheckTag({ labels: tagLabel })
+        closeEditLoading()
+        return
+      }
+    } else if (dialogData.edit.colum === "password") {
+      if (dialogData.edit.column_rule.minLength < 8 || dialogData.edit.column_rule.maxLength > 20) {
+        $q.notify({
+          type: "negative",
+          message: t("website_settings.password_rule"),
+          position: "top",
+          timeout: 300
+        })
+
+        closeEditLoading()
+        return
+      }
+    }
+    console.log(dialogData.edit)
+    const res = await updateWebSiteRegSettingRule(dialogData.edit)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -543,12 +576,38 @@
         timeout: 300
       })
     }
-*/
+
     closeEditLoading()
   }
-  async function onSetetingRule(colum: string) {
+  async function onSetetingRule(colum: string, id: number) {
     dialogData.edit.colum = colum
+    dialogData.edit.id = id
     openEditDialog()
+    const res = await getWebSiteRegSettingRule(id)
+
+    if (res.code === 0) {
+      dialogData.edit.column_rule.enabled = res.data.column_rule.enabled ? res.data.column_rule.enabled : false
+      dialogData.edit.column_rule.maxLength = res.data.column_rule.maxLength ? res.data.column_rule.maxLength : 10
+      dialogData.edit.column_rule.minLength = res.data.column_rule.minLength ? res.data.column_rule.minLength : 8
+      dialogData.edit.column_rule.requireNumber = res.data.column_rule.requireNumber
+        ? res.data.column_rule.requireNumber
+        : false
+      dialogData.edit.column_rule.requireUpperLowerCase = res.data.column_rule.requireUpperLowerCase
+        ? res.data.column_rule.requireUpperLowerCase
+        : false
+      dialogData.edit.column_rule.requireSpecialChar = res.data.column_rule.requireSpecialChar
+        ? res.data.column_rule.requireSpecialChar
+        : false
+
+      openEditDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
   }
 
   // 註冊類型
@@ -583,17 +642,17 @@
     if (tempForm.length === 2) {
       /*const hasTrueInFirst = Object.values(tempForm[0]).some((value) => typeof value === "boolean" && value === true)
 
-      if (hasTrueInFirst) {
-        const secondObj = tempForm[1]
-        for (const key in secondObj) {
-          const k = key as keyof Response.GetRegSettings
-          console.log(k)
+        if (hasTrueInFirst) {
+          const secondObj = tempForm[1]
+          for (const key in secondObj) {
+            const k = key as keyof Response.GetRegSettings
+            console.log(k)
 
-          if (typeof secondObj[k] === "boolean") {
-            ;(secondObj[k] as boolean) = false
+            if (typeof secondObj[k] === "boolean") {
+              ;(secondObj[k] as boolean) = false
+            }
           }
-        }
-      }*/
+        }*/
       const refAccount = tempForm.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT)
       const inviteCode = tempForm.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE)
       if (refAccount && inviteCode) {
