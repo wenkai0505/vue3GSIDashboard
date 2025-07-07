@@ -142,6 +142,7 @@ export default {
     "br": "Português (Brasil)",
     "sp": "Español",
     "ko": "Bahasa Korea",
+    "ar": "Bahasa Arab",
     "promotion_settings": "Pengaturan Promosi",
     "template_selection": "Pemilihan Template",
     "deposit_method_settings": "Pengaturan Metode Setoran",
@@ -1609,7 +1610,8 @@ export default {
     "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan",
     "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
-    "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut."
+    "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
+    "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai."
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1906,7 +1908,9 @@ export default {
     "include_numbers": "Mencakup Angka",
     "include_special_characters": "Mencakup Karakter Khusus",
     "password_composition_settings": "Pengaturan Komposisi Kata Sandi",
-    "account_composition_settings": "Pengaturan Komposisi Akun"
+    "account_composition_settings": "Pengaturan Komposisi Akun",
+    "account_rule": "Harus di antara 8–25, harap periksa kembali",
+    "password_rule": "Harus di antara 8–20, harap periksa kembali"
   },
   "site_operation_type": {
     "in_operation": "Dalam Operasi",

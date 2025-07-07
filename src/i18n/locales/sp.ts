@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Árabe",
     "promotion_settings": "Configuración de promoción",
     "template_selection": "Selección de plantilla",
     "deposit_method_settings": "Configuración del método de depósito",
@@ -1609,7 +1610,8 @@ export default {
     "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
     "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'",
     "the_event_period_overlaps": "El período del evento se superpone con un evento existente",
-    "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência."
+    "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência.",
+    "error_code_332002": "Por favor, verifique novamente após a conclusão do pagamento."
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1906,7 +1908,9 @@ export default {
     "include_numbers": "Incluir números",
     "include_special_characters": "Incluir caracteres especiales",
     "password_composition_settings": "Configuración de composición de contraseña",
-    "account_composition_settings": "Configuración de composición de cuenta"
+    "account_composition_settings": "Configuración de composición de cuenta",
+    "account_rule": "El rango debe ser de 8 a 25, verifique nuevamente",
+    "password_rule": "El rango debe ser de 8 a 20, verifique nuevamente"
   },
   "site_operation_type": {
     "in_operation": "En funcionamiento",

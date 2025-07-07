@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Arabic",
     "promotion_settings": "Promotion Settings",
     "template_selection": "Template Selection",
     "deposit_method_settings": "Deposit Method Settings",
@@ -1609,7 +1610,8 @@ export default {
     "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to",
     "active_member_cannot_empty": "Active member count cannot be empty",
     "the_event_period_overlaps": "The event period overlaps with an existing event",
-    "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance."
+    "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance.",
+    "error_code_332002": "Please check again after the settlement is completed."
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1906,7 +1908,9 @@ export default {
     "include_numbers": "Include Numbers",
     "include_special_characters": "Include Special Characters",
     "password_composition_settings": "Password Composition Settings",
-    "account_composition_settings": "Account Composition Settings"
+    "account_composition_settings": "Account Composition Settings",
+    "account_rule": "Range must be between 8-25, please check again",
+    "password_rule": "Range must be between 8-20, please check again"
   },
   "site_operation_type": {
     "in_operation": "In Operation",

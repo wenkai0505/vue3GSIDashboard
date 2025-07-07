@@ -142,6 +142,7 @@ export default {
     "br": "",
     "sp": "",
     "ko": "",
+    "ar": "",
     "promotion_settings": "",
     "template_selection": "",
     "deposit_method_settings": "",
@@ -1609,7 +1610,8 @@ export default {
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": "",
-    "error_code_332001": "게임 제공자가 이 기능을 아직 지원하지 않습니다. 추가 지원이 필요하시면 고객 서비스에 문의하십시오."
+    "error_code_332001": "게임 제공자가 이 기능을 아직 지원하지 않습니다. 추가 지원이 필요하시면 고객 서비스에 문의하십시오.",
+    "error_code_332002": "결제가 완료된 후 다시 확인해 주세요."
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1906,7 +1908,9 @@ export default {
     "include_numbers": "",
     "include_special_characters": "",
     "password_composition_settings": "",
-    "account_composition_settings": ""
+    "account_composition_settings": "",
+    "account_rule": "",
+    "password_rule": ""
   },
   "site_operation_type": {
     "in_operation": "",

@@ -142,6 +142,7 @@ export default {
     "br": "البرتغالية",
     "sp": "الإسبانية",
     "ko": "الكورية",
+    "ar": "العربية",
     "promotion_settings": "إعدادات الترويج",
     "template_selection": "اختيار القالب",
     "deposit_method_settings": "إعدادات طرق الإيداع",
@@ -368,7 +369,11 @@ export default {
     "bm": "اللغة الماليزية",
     "numbers_only": "أرقام فقط",
     "choose_publish_platform": "اختر منصة النشر",
-    "this_offer_blocked_tip1_2": "هذا العرض محظور من التوزيع بسبب",
+    "agent_quota_adjustment": "تعديل حصة الوكيل",
+    "agent_quota": "حصة الوكيل",
+    "agent_adjustment": "تعديل الوكيل",
+    "this_offer_blocked_tip1_2": "هذا الإدخال محظور من التوزيع. هل لا تزال تريد المتابعة؟",
+    "summary_tip": "يوفر ملخصًا لجميع البيانات المتراكمة للعضو منذ تاريخ التسجيل.",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -409,6 +414,8 @@ export default {
     "username": "اسم المستخدم",
     "remark": "ملاحظة",
     "file_download": "تحميل الملف",
+    "confirm_proceed_payment": "تأكيد المتابعة لإتمام الدفع؟",
+    "confirm_reject_payment": "تأكيد رفض الدفع؟",
     "opening_method": "إعداد طريقة الفتح",
     "changePassword": {
       "original_password": "كلمة المرور الأصلية",
@@ -568,7 +575,11 @@ export default {
     "ai_kol_post_schedule": "جدولة منشورات AI KOL",
     "invitation_bonus": "مكافأة الدعوة",
     "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
+    "invitation_roulette": "روليت الدعوة",
+    "agent_quota": "تعديل حصة الوكيل",
+    "personal_profit_loss": "الأرباح والخسائر الشخصية",
     "risk_control_settings": "إعدادات التحكم في المخاطر",
+    "chat_room": "غرفة الدردشة",
     "product_management_image": "صورة مدخل إدارة المنتج",
     "category_management": "إدارة الفئات"
   },
@@ -661,6 +672,8 @@ export default {
     "purchase_point_credits": "شراء نقاط AI",
     "submit_order": "إرسال الطلب",
     "download_images": "تحميل الصور",
+    "add_quota": "إضافة الحصة",
+    "remove_quota": "إزالة الحصة",
     "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر",
     "apply_all_languages": "تطبيق على جميع اللغات"
   },
@@ -1093,6 +1106,7 @@ export default {
     "deposit_and_withdrawal_number": "معرف الإيداع / السحب",
     "motion": "الإجراء",
     "total_deposit": "إجمالي الإيداعات",
+    "total_withdraw": "إجمالي السحب",
     "auditors": "المدققون",
     "agent_ID": "معرف الوكيل",
     "site_operation": "تشغيل الموقع",
@@ -1141,6 +1155,7 @@ export default {
     "total_bet_amount": "إجمالي مبلغ الرهان",
     "total_effective_bet_amount": "إجمالي الرهانات الفعّالة",
     "total_profit_and_loss_amount": "GGR (إجمالي الأرباح)",
+    "total_profit": "إجمالي الأرباح والخسائر",
     "total_activity_amount": "قيمة المكافآت",
     "no_distribute_reason": "سبب عدم التوزيع",
     "bank_card_name": "اسم البطاقة البنكية",
@@ -1191,6 +1206,7 @@ export default {
     "failure_message": "رسالة الفشل",
     "new_users": "مستخدمون جدد",
     "first_depositors_count": "عدد أول المودعين",
+    "first_deposit_amount": "مبلغ أول إيداع",
     "avg_first_deposit_amount": "متوسط قيمة أول إيداع لكل لاعب",
     "retained_deposit_users": "المستخدمون المحتفظون بإيداع",
     "depositors_count": "عدد المودعين",
@@ -1293,6 +1309,13 @@ export default {
     "publish_date": "تاريخ ووقت النشر",
     "created_by": "تم الإنشاء بواسطة",
     "language": "اللغة",
+    "issue_no": "رقم الإصدار",
+    "last_updated": "آخر من قام بالتحديث",
+    "first_deposit_at": "وقت أول إيداع",
+    "cumulative_valid_new_members": "إجمالي الأعضاء الجدد الصالحين",
+    "created_by_account": "المشغّل",
+    "updated_time": "وقت التحديث",
+    "total_bet": "إجمالي مبلغ الرهان",
     "risk_control_reason": "سبب الرقابة على المخاطر"
   },
   "message": {
@@ -1313,6 +1336,8 @@ export default {
     "cancellation_successful": "تم الإلغاء بنجاح",
     "cancellation_failed": "فشل الإلغاء",
     "published_successfully": "تم النشر بنجاح",
+    "agent_quota_error": "الحساب المحدد ليس وكيلاً ولا يمكنه تعديل الحصة.",
+    "agent_quota_no_balance": "رصيد الوكيل غير كافٍ. لا يمكن إتمام عملية الإضافة.",
     "order_locked_successfully": "تم قفل الطلب بنجاح"
   },
   "member_level": {
@@ -1578,7 +1603,11 @@ export default {
     "please_generate_image": "يرجى توليد الصورة والمحتوى أولاً",
     "please_select_KOL_account": "يرجى اختيار حساب KOL",
     "download_failed": "فشل التنزيل",
-    "please_select_preview_copy": "يرجى اختيار نسخة المعاينة"
+    "please_select_preview_copy": "يرجى اختيار نسخة المعاينة",
+    "the_number_active_members_cannot_less": "لا يمكن أن يكون عدد الأعضاء النشطين أقل من أو يساوي",
+    "active_member_cannot_empty": "عدد الأعضاء النشطين لا يمكن أن يكون فارغًا",
+    "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
+    "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة."
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -1793,7 +1822,9 @@ export default {
     "add_invitation_bonus": "إضافة مكافأة دعوة",
     "edit_invitation_bonus": "تعديل مكافأة الدعوة",
     "active_criteria": "معايير النشاط",
-    "membership_level": "مستوى العضوية"
+    "membership_level": "مستوى العضوية",
+    "please_enter_reward_amount": "يرجى إدخال مبلغ المكافأة",
+    "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -1873,7 +1904,9 @@ export default {
     "include_numbers": "تتضمن أرقامًا",
     "include_special_characters": "تتضمن أحرفًا خاصة",
     "password_composition_settings": "إعدادات تكوين كلمة المرور",
-    "account_composition_settings": "إعدادات تكوين الحساب"
+    "account_composition_settings": "إعدادات تكوين الحساب",
+    "account_rule": "يجب أن تكون القيم بين 8 و25، يرجى التحقق مرة أخرى",
+    "password_rule": "يجب أن تكون القيم بين 8 و20، يرجى التحقق مرة أخرى"
   },
   "site_operation_type": {
     "in_operation": "قيد التشغيل",

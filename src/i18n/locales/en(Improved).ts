@@ -142,6 +142,7 @@ export default {
     "br": "",
     "sp": "",
     "ko": "",
+    "ar": "",
     "promotion_settings": "",
     "template_selection": "",
     "deposit_method_settings": "",
@@ -1609,7 +1610,8 @@ export default {
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": "",
-    "error_code_332001": ""
+    "error_code_332001": "",
+    "error_code_332002": "Please check again after the settlement is completed."
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1906,7 +1908,9 @@ export default {
     "include_numbers": "",
     "include_special_characters": "",
     "password_composition_settings": "",
-    "account_composition_settings": ""
+    "account_composition_settings": "",
+    "account_rule": "",
+    "password_rule": ""
   },
   "site_operation_type": {
     "in_operation": "",

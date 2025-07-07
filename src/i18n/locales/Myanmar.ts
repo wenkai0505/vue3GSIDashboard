@@ -142,6 +142,7 @@ export default {
     "br": "",
     "sp": "",
     "ko": "",
+    "ar": "",
     "promotion_settings": "",
     "template_selection": "",
     "deposit_method_settings": "",
@@ -413,6 +414,8 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "confirm_proceed_payment": "",
+    "confirm_reject_payment": "",
     "opening_method": "",
     "changePassword": {
       "original_password": "",
@@ -576,6 +579,7 @@ export default {
     "agent_quota": "",
     "personal_profit_loss": "",
     "risk_control_settings": "",
+    "chat_room": "",
     "product_management_image": "",
     "category_management": ""
   },
@@ -1306,7 +1310,10 @@ export default {
     "publish_date": "",
     "created_by": "",
     "language": "",
+    "issue_no": "",
+    "last_updated": "",
     "first_deposit_at": "",
+    "cumulative_valid_new_members": "",
     "created_by_account": "",
     "updated_time": "",
     "total_bet": "",
@@ -1598,7 +1605,11 @@ export default {
     "please_select_KOL_account": "",
     "download_failed": "",
     "please_select_preview_copy": "",
-    "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong."
+    "the_number_active_members_cannot_less": "",
+    "active_member_cannot_empty": "",
+    "the_event_period_overlaps": "",
+    "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong.",
+    "error_code_332002": "Mangyaring suriin muli pagkatapos makumpleto ang pag-aayos."
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1813,7 +1824,9 @@ export default {
     "add_invitation_bonus": "",
     "edit_invitation_bonus": "",
     "active_criteria": "",
-    "membership_level": ""
+    "membership_level": "",
+    "please_enter_reward_amount": "",
+    "please_enter_active_members": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -1893,7 +1906,9 @@ export default {
     "include_numbers": "",
     "include_special_characters": "",
     "password_composition_settings": "",
-    "account_composition_settings": ""
+    "account_composition_settings": "",
+    "account_rule": "",
+    "password_rule": ""
   },
   "site_operation_type": {
     "in_operation": "",
