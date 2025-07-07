@@ -301,8 +301,8 @@
       console.log("Agent wager game history:", response)
       const content = (response.data as any).content
 
-      // 檢查是否為 HTTP 或 HTTPS URL
-      if (content && (content.startsWith("http://") || content.startsWith("https://"))) {
+      // 檢查是否為 HTTP、HTTPS 或協議相對 URL
+      if (content && (content.startsWith("http://") || content.startsWith("https://") || content.startsWith("//"))) {
         // 如果是 URL，直接在新分頁開啟
         window.open(content, "_blank")
       } else {
