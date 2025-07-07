@@ -519,7 +519,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
           icon: "gift",
-          menuShow: ["agent", "credit"],
+          menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_GIFT]
         },
         children: [
