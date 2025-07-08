@@ -479,7 +479,9 @@
     "agentQuotaAdjustType",
     "intent",
     "taskName",
-    "taskStatus"
+    "taskStatus",
+    "spinCountType",
+    "referralWheelList"
   ]
 
   // 映射配置和相應的name值
@@ -579,7 +581,9 @@
     useTaskName: "taskName",
     useTaskStatus: "taskStatus",
     useShareholderAccount: "account",
-    useShareholderLevel: "tier"
+    useShareholderLevel: "tier",
+    useSpinCountType: "spinCountType",
+    useReferralWheelList: "referralWheelList"
   }
 
   const resetFields = Object.keys(configToNameMap)

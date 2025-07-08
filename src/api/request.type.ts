@@ -1970,3 +1970,10 @@ export type GetReferralWheelSpinCountLog = {
   start_time?: string
   end_time?: string
 }
+
+export type PutReferralWheelMemberSpinCount = {
+  spin_count: number
+  referral_wheel_id: number
+  remark: string
+}
+

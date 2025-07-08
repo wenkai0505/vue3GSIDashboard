@@ -2562,3 +2562,11 @@ export type GetReferralWheelSpinCountLogItem = {
 }
 
 export type GetReferralWheelSpinCountLog = GetReferralWheelSpinCountLogItem[]
+
+export type GetReferralWheelListItem = {
+  referral_wheel_id: number
+  start_time: string
+  end_time: string
+}
+
+export type GetReferralWheelList = GetReferralWheelListItem[]

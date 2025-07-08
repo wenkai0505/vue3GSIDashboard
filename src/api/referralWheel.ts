@@ -26,8 +26,14 @@ export const getReferralWheelSpinCountLog = (params: Request.GetReferralWheelSpi
   })
 }
 
-export const getReferralWheelMemberSpinCount = (member_id: number) => {
-  return put(`referral_wheel/member/${member_id}/spin_count`, {}, {
-    name: "getReferralWheelMemberSpinCount"
+export const putReferralWheelMemberSpinCount = (member_id: number, params: Request.PutReferralWheelMemberSpinCount) => {
+  return put(`referral_wheel/member/${member_id}/spin_count`, params, {
+    name: "putReferralWheelMemberSpinCount"
+  })
+}
+
+export const getReferralWheelList = () => {
+  return get<Response.GetReferralWheelList>("/referral_wheel/list", { size: '10' }, {
+    name: "getReferralWheelList"
   })
 }
