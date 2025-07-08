@@ -175,7 +175,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_center_display', value)
@@ -196,7 +197,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'player_center_required', value, item.column_name)
