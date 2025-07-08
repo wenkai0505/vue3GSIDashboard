@@ -219,7 +219,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                           />
                           <span v-else>-</span>
@@ -342,7 +343,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                           />
                           <span v-else>-</span>
@@ -487,6 +489,9 @@
       .then(([regData, settingData]) => {
         console.log(regData.data)
         form.value = regData.data
+
+        // 過濾掉 column_name 為 "registered_ip" 的項目
+        form.value = form.value.filter((item) => item.column_name !== "registered_ip")
 
         const validLanguagesSet = new Set(langList.value.map((item) => item.label))
 
