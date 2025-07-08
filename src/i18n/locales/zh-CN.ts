@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "代理調整",
     "this_offer_blocked_tip1_2": "此笔因阻挡派发，请问是否仍要派发",
     "summary_tip": "提供会员自注册日起至今的各项累计数据统计",
+    "add": "增加",
+    "subtract": "扣除",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "风控设置",
     "chat_room": "聊天室",
     "product_management_image": "产品管理入口图",
-    "category_management": "类别管理"
+    "category_management": "类别管理",
+    "invitation_roulette_adjustment": "旋轉次數調整"
   },
   "btn": {
     "query": "筛选",
@@ -849,7 +852,8 @@ export default {
     "product_code": "产品代码",
     "product_names": "产品",
     "product_game_code": "游戏代码",
-    "product_game_name": "游戏名称"
+    "product_game_name": "游戏名称",
+    "issue": "期號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "操作人",
     "updated_time": "更新时间",
     "total_bet": "总投注金额",
-    "risk_control_reason": "風控原因"
+    "risk_control_reason": "風控原因",
+    "spin_count_type": "调整类型"
   },
   "message": {
     "success": "成功",

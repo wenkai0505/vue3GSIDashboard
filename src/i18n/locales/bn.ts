@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "এজেন্ট সমন্বয়",
     "this_offer_blocked_tip1_2": "এই এন্ট্রিটি বিতরণে বাধা পেয়েছে। আপনি কি তাও বিতরণ করতে চান?",
     "summary_tip": "নিবন্ধনের তারিখ থেকে সদস্যের জন্য সমস্ত জমা দেওয়া ডেটার একটি সারসংক্ষেপ প্রদান করে।",
+    "add": "যোগ করা",
+    "subtract": "বিয়োগ করা",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
     "chat_room": "চ্যাটরুম",
     "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ",
-    "category_management": "বিভাগ ব্যবস্থাপনা"
+    "category_management": "বিভাগ ব্যবস্থাপনা",
+    "invitation_roulette_adjustment": "রুলেট স্পিন সমন্বয়"
   },
   "btn": {
     "query": "প্যারাম",
@@ -849,7 +852,8 @@ export default {
     "product_code": "পণ্যের কোড",
     "product_names": "পণ্য",
     "product_game_code": "গেম কোড",
-    "product_game_name": "গেমের নাম"
+    "product_game_name": "গেমের নাম",
+    "issue": "ইস্যু"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "অপারেটর",
     "updated_time": "আপডেট সময়",
     "total_bet": "মোট বাজির পরিমাণ",
-    "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ"
+    "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ",
+    "spin_count_type": "সমন্বয় প্রকার"
   },
   "message": {
     "success": "সফল হয়েছে",

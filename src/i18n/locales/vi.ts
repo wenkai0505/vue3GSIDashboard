@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Điều chỉnh đại lý",
     "this_offer_blocked_tip1_2": "Khoản này bị chặn phân phối. Bạn vẫn muốn tiếp tục không?",
     "summary_tip": "Cung cấp tóm tắt về tất cả dữ liệu tích lũy cho thành viên kể từ ngày đăng ký.",
+    "add": "Thêm",
+    "subtract": "Trừ",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Cài đặt kiểm soát rủi ro",
     "chat_room": "Phòng trò chuyện",
     "product_management_image": "Hình ảnh truy cập quản lý sản phẩm",
-    "category_management": "Quản lý danh mục"
+    "category_management": "Quản lý danh mục",
+    "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette"
   },
   "btn": {
     "query": "thông số",
@@ -849,7 +852,8 @@ export default {
     "product_code": "Mã sản phẩm",
     "product_names": "Sản phẩm",
     "product_game_code": "Mã trò chơi",
-    "product_game_name": "Tên trò chơi"
+    "product_game_name": "Tên trò chơi",
+    "issue": "Số phát hành"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "Người thực hiện",
     "updated_time": "Thời gian cập nhật",
     "total_bet": "Tổng số tiền đặt cược",
-    "risk_control_reason": "Lý do kiểm soát rủi ro"
+    "risk_control_reason": "Lý do kiểm soát rủi ro",
+    "spin_count_type": "Loại điều chỉnh"
   },
   "message": {
     "success": "Thành công",

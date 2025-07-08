@@ -15,9 +15,11 @@
   import zhAudio from "src/assets/audio/zh.mp3"
   import enAudio from "src/assets/audio/en.mp3"
   import { useNotifyStore } from "@/stores/notifyStore"
+  import { useAIHelperEvent } from "@/hook/useAIHelperEvent"
+  import { AI_HELPER_EVENT } from "@/utils/constants"
 
   const { updateNewPendingTransactions } = useNotifyStore()
-
+  const { postAIHelperIframeEvent } = useAIHelperEvent()
 
   const audioRef = ref()
   const notificationStatus = ref(true)
@@ -54,6 +56,7 @@
     const { data } = await getPendingTransactions()
 
     if (data.pending_deposit_count > 0 || data.pending_withdraw_count > 0) {
+      postAIHelperIframeEvent({ event: AI_HELPER_EVENT.Enums.DW_REVIEW })
       audioRef.value.play()
       updateNewPendingTransactions(true) // 更新狀態
     }

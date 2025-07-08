@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Ajuste de agente",
     "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para la distribución. ¿Desea continuar?",
     "summary_tip": "Proporciona un resumen de todos los datos acumulados para el miembro desde la fecha de registro.",
+    "add": "Agregar",
+    "subtract": "Restar",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Configurar control de riesgos",
     "chat_room": "Sala de chat",
     "product_management_image": "Imagen de acceso a gestión de productos",
-    "category_management": "Gestión de categorías"
+    "category_management": "Gestión de categorías",
+    "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta"
   },
   "btn": {
     "query": "parámetros",
@@ -849,7 +852,8 @@ export default {
     "product_code": "Código de producto",
     "product_names": "Producto",
     "product_game_code": "Código de juego",
-    "product_game_name": "Nombre del juego"
+    "product_game_name": "Nombre del juego",
+    "issue": "Problema"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "Operador",
     "updated_time": "Tiempo Actualizado",
     "total_bet": "Total de Apuestas",
-    "risk_control_reason": "Razón del control de riesgos"
+    "risk_control_reason": "Razón del control de riesgos",
+    "spin_count_type": "Tipo de Ajuste"
   },
   "message": {
     "success": "Éxito",

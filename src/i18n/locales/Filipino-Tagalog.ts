@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Pag-aayos ng Ahente",
     "this_offer_blocked_tip1_2": "",
     "summary_tip": "Nagbibigay ng buod ng lahat ng naipon na data para sa miyembro mula sa petsa ng pagpaparehistro.",
+    "add": "Magdagdag",
+    "subtract": "Bawasan",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -581,7 +583,8 @@ export default {
     "risk_control_settings": "",
     "chat_room": "",
     "product_management_image": "",
-    "category_management": ""
+    "category_management": "",
+    "invitation_roulette_adjustment": "Pagsasaayos ng Pag-ikot ng Roulette"
   },
   "btn": {
     "query": "",
@@ -847,7 +850,8 @@ export default {
     "product_code": "",
     "product_names": "",
     "product_game_code": "",
-    "product_game_name": ""
+    "product_game_name": "",
+    "issue": "Isyu"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1317,7 +1321,8 @@ export default {
     "created_by_account": "Operator",
     "updated_time": "Oras ng Pag-update",
     "total_bet": "Kabuuang Halaga ng Taya",
-    "risk_control_reason": ""
+    "risk_control_reason": "",
+    "spin_count_type": "Uri ng Pagsasaayos"
   },
   "message": {
     "success": "",

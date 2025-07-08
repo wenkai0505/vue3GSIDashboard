@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "",
     "this_offer_blocked_tip1_2": "",
     "summary_tip": "",
+    "add": "",
+    "subtract": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -581,7 +583,8 @@ export default {
     "risk_control_settings": "",
     "chat_room": "",
     "product_management_image": "",
-    "category_management": ""
+    "category_management": "",
+    "invitation_roulette_adjustment": ""
   },
   "btn": {
     "query": "",
@@ -847,7 +850,8 @@ export default {
     "product_code": "",
     "product_names": "",
     "product_game_code": "",
-    "product_game_name": ""
+    "product_game_name": "",
+    "issue": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1317,7 +1321,8 @@ export default {
     "created_by_account": "",
     "updated_time": "",
     "total_bet": "",
-    "risk_control_reason": ""
+    "risk_control_reason": "",
+    "spin_count_type": ""
   },
   "message": {
     "success": "",

@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "การปรับตัวแทน",
     "this_offer_blocked_tip1_2": "รายการนี้ถูกบล็อกการแจกจ่าย ต้องการดำเนินการต่อหรือไม่？",
     "summary_tip": "登録日からの累積データの概要を提供",
+    "add": "เพิ่ม",
+    "subtract": "หักออก",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
     "chat_room": "ห้องแชท",
     "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า",
-    "category_management": "การจัดการหมวดหมู่"
+    "category_management": "การจัดการหมวดหมู่",
+    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -849,7 +852,8 @@ export default {
     "product_code": "รหัสสินค้า",
     "product_names": "ผลิตภัณฑ์",
     "product_game_code": "รหัสเกม",
-    "product_game_name": "ชื่อเกม"
+    "product_game_name": "ชื่อเกม",
+    "issue": "หมายเลขงวด"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "ผู้ดำเนินการ",
     "updated_time": "เวลาที่อัปเดต",
     "total_bet": "จำนวนเงินเดิมพันรวม",
-    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง"
+    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง",
+    "spin_count_type": "ประเภทการปรับ"
   },
   "message": {
     "success": "ความสำเร็จ",

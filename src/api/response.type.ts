@@ -37,7 +37,8 @@ import {
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
-  INPUT_TYPE
+  INPUT_TYPE,
+  AI_HELPER_EVENT
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -87,6 +88,7 @@ export type GetSettings = {
   withdraw_kyc_verify: number
   is_bulk_data: number
   agent_code: string
+  bo_ai_helper: number
   auto_be_shareholder: number
 }
 
@@ -1605,6 +1607,37 @@ export type GetPromotionReviewItem = {
 
 export type GetPromotionReviewList = GetPromotionReviewItem[]
 
+export type GetInvitationBonus = {
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  payout_method: number
+  turnover_rate: number
+  i18n: I18nTab<EventInfo>
+  labels: number[]
+  levels: {
+    level_name: string
+    level: number
+    active_member_count: number | string
+    rewards: {
+      currency_id: number
+      reward_amount: number | string
+    }[]
+  }[]
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type GetInvitationBonusDetail = {
+  campaign_id: number
+  event_id: number
+  id: number
+  blocked_count: number
+}
+
 export type monitoringSettingItem = {
   id: number
   monitoring_type: MONITORING_TYPE.Enums
@@ -2403,6 +2436,18 @@ export type GiftQuota = {
   }
 }
 
+export interface AIHelperEvent {
+  [key: string]: any
+  event: AI_HELPER_EVENT.Enums
+}
+
+export interface AICompleteGiftDetail {
+  account: string
+  name: string
+  amount: string
+  rate: string
+}
+
 export type ShareholderProxyLevelItem = {
   level: number
   required_members: number
@@ -2465,6 +2510,14 @@ export type GetAuroraOverviewReportItem = {
 
 export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
 
+export type GetMemberStatisticsItem = {
+  currency_id: CURRENCY_TYPE.Enums
+  total_deposit: string
+  total_profit: string
+  total_withdraw: string
+}
+
+export type GetMemberStatistics = GetMemberStatisticsItem[]
 export type GetMemberAgentQuotaItem = {
   code: string
   member_id: number

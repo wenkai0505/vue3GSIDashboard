@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Penyesuaian Ejen",
     "this_offer_blocked_tip1_2": "Entri ini disekat daripada diedarkan. Masih mahu teruskan?",
     "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
+    "add": "Tambah",
+    "subtract": "Mengurangi",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Tetapan Kawalan Risiko",
     "chat_room": "Bilik sembang",
     "product_management_image": "Imej Akses Pengurusan Produk",
-    "category_management": "Pengurusan Kategori"
+    "category_management": "Pengurusan Kategori",
+    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette"
   },
   "btn": {
     "query": "Parameter",
@@ -849,7 +852,8 @@ export default {
     "product_code": "Kod Produk",
     "product_names": "Produk",
     "product_game_code": "Kod Permainan",
-    "product_game_name": "Nama Permainan"
+    "product_game_name": "Nama Permainan",
+    "issue": "Masalah"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
     "total_bet": "Jumlah Taruhan",
-    "risk_control_reason": "Sebab kawalan risiko"
+    "risk_control_reason": "Sebab kawalan risiko",
+    "spin_count_type": "Jenis Penyesuaian"
   },
   "message": {
     "success": "Berjaya",
