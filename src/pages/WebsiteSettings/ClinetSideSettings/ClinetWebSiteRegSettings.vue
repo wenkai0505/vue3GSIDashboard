@@ -558,7 +558,6 @@
         return
       }
     }
-    console.log(dialogData.edit)
     const res = await updateWebSiteRegSettingRule(dialogData.edit)
     if (res.code === 0) {
       $q.notify({
