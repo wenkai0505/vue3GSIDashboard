@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Ajuste de agente",
     "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para la distribución. ¿Desea continuar?",
     "summary_tip": "Proporciona un resumen de todos los datos acumulados para el miembro desde la fecha de registro.",
+    "add": "Agregar",
+    "subtract": "Restar",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Configurar control de riesgos",
     "chat_room": "Sala de chat",
     "product_management_image": "Imagen de acceso a gestión de productos",
-    "category_management": "Gestión de categorías"
+    "category_management": "Gestión de categorías",
+    "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta"
   },
   "btn": {
     "query": "parámetros",
@@ -849,7 +852,8 @@ export default {
     "product_code": "Código de producto",
     "product_names": "Producto",
     "product_game_code": "Código de juego",
-    "product_game_name": "Nombre del juego"
+    "product_game_name": "Nombre del juego",
+    "issue": "Problema"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "Operador",
     "updated_time": "Tiempo Actualizado",
     "total_bet": "Total de Apuestas",
-    "risk_control_reason": "Razón del control de riesgos"
+    "risk_control_reason": "Razón del control de riesgos",
+    "spin_count_type": "Tipo de Ajuste"
   },
   "message": {
     "success": "Éxito",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
     "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'",
     "the_event_period_overlaps": "El período del evento se superpone con un evento existente",
-    "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência."
+    "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência.",
+    "error_code_332002": "Por favor, verifique novamente após a conclusão do pagamento."
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "Incluir números",
     "include_special_characters": "Incluir caracteres especiales",
     "password_composition_settings": "Configuración de composición de contraseña",
-    "account_composition_settings": "Configuración de composición de cuenta"
+    "account_composition_settings": "Configuración de composición de cuenta",
+    "account_rule": "El rango debe ser de 8 a 25, verifique nuevamente",
+    "password_rule": "El rango debe ser de 8 a 20, verifique nuevamente"
   },
   "site_operation_type": {
     "in_operation": "En funcionamiento",

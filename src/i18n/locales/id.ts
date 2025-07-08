@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Penyesuaian Agen",
     "this_offer_blocked_tip1_2": "Entri ini diblokir untuk distribusi. Apakah Anda masih ingin melanjutkan?",
     "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
+    "add": "Tambah",
+    "subtract": "Mengurangi",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Pengaturan Kontrol Risiko",
     "chat_room": "Ruang obrolan",
     "product_management_image": "Gambar Entri Manajemen Produk",
-    "category_management": "Manajemen Kategori"
+    "category_management": "Manajemen Kategori",
+    "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette"
   },
   "btn": {
     "query": "parameter",
@@ -849,7 +852,8 @@ export default {
     "product_code": "Kode Produk",
     "product_names": "Produk",
     "product_game_code": "Kode Permainan",
-    "product_game_name": "Nama Permainan"
+    "product_game_name": "Nama Permainan",
+    "issue": "Masalah"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
     "total_bet": "Jumlah Taruhan",
-    "risk_control_reason": "Alasan kontrol risiko"
+    "risk_control_reason": "Alasan kontrol risiko",
+    "spin_count_type": "Jenis Penyesuaian"
   },
   "message": {
     "success": "Sukses",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan",
     "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
-    "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut."
+    "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
+    "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai."
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "Mencakup Angka",
     "include_special_characters": "Mencakup Karakter Khusus",
     "password_composition_settings": "Pengaturan Komposisi Kata Sandi",
-    "account_composition_settings": "Pengaturan Komposisi Akun"
+    "account_composition_settings": "Pengaturan Komposisi Akun",
+    "account_rule": "Harus di antara 8–25, harap periksa kembali",
+    "password_rule": "Harus di antara 8–20, harap periksa kembali"
   },
   "site_operation_type": {
     "in_operation": "Dalam Operasi",

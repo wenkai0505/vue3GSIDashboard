@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Agent Adjustment",
     "this_offer_blocked_tip1_2": "This entry is blocked from distribution. Do you still want to proceed?",
     "summary_tip": "Provides a summary of all accumulated data for the member since the date of registration.",
+    "add": "Add",
+    "subtract": "Subtract",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Risk Control Settings",
     "chat_room": "Chat Room",
     "product_management_image": "Product Management Entry Image",
-    "category_management": "Category Management"
+    "category_management": "Category Management",
+    "invitation_roulette_adjustment": "Roulette Spin Adjustment"
   },
   "btn": {
     "query": "params",
@@ -849,7 +852,8 @@ export default {
     "product_code": "Product Code",
     "product_names": "Product",
     "product_game_code": "Game Code",
-    "product_game_name": "Game Name"
+    "product_game_name": "Game Name",
+    "issue": "Issue"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "Operator",
     "updated_time": "Updated Time",
     "total_bet": "Total Bet Amount",
-    "risk_control_reason": "Risk Control Reason"
+    "risk_control_reason": "Risk Control Reason",
+    "spin_count_type": "Adjustment Type"
   },
   "message": {
     "success": "Success",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to",
     "active_member_cannot_empty": "Active member count cannot be empty",
     "the_event_period_overlaps": "The event period overlaps with an existing event",
-    "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance."
+    "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance.",
+    "error_code_332002": "Please check again after the settlement is completed."
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "Include Numbers",
     "include_special_characters": "Include Special Characters",
     "password_composition_settings": "Password Composition Settings",
-    "account_composition_settings": "Account Composition Settings"
+    "account_composition_settings": "Account Composition Settings",
+    "account_rule": "Range must be between 8-25, please check again",
+    "password_rule": "Range must be between 8-20, please check again"
   },
   "site_operation_type": {
     "in_operation": "In Operation",

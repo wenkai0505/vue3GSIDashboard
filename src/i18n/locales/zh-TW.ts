@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "代理調整",
     "this_offer_blocked_tip1_2": "此筆因阻擋派發，請問是否仍要派發",
     "summary_tip": "提供會員自註冊日起至今的各項累計數據統計",
+    "add": "增加",
+    "subtract": "扣除",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "風控設定",
     "chat_room": "聊天室",
     "product_management_image": "產品管理入口圖",
-    "category_management": "類別管理"
+    "category_management": "類別管理",
+    "invitation_roulette_adjustment": "旋轉次數調整"
   },
   "btn": {
     "query": "篩選",
@@ -849,7 +852,8 @@ export default {
     "product_code": "產品代碼",
     "product_names": "產品",
     "product_game_code": "遊戲代碼",
-    "product_game_name": "遊戲名稱"
+    "product_game_name": "遊戲名稱",
+    "issue": "期號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "操作人",
     "updated_time": "更新時間",
     "total_bet": "總投注金額",
-    "risk_control_reason": "風控原因"
+    "risk_control_reason": "風控原因",
+    "spin_count_type": "調整類型"
   },
   "message": {
     "success": "成功",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
     "active_member_cannot_empty": "「活躍會員數」不可為空",
     "the_event_period_overlaps": "活動期間與現有活動重疊",
-    "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢"
+    "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢",
+    "error_code_332002": "請待結算完成後查看"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "包含數字",
     "include_special_characters": "包含特殊字符",
     "password_composition_settings": "密碼組成設定",
-    "account_composition_settings": "帳號組成設定"
+    "account_composition_settings": "帳號組成設定",
+    "account_rule": "設置範圍限制8-25，請再確認",
+    "password_rule": "設置範圍限制8-20，請再確認"
   },
   "site_operation_type": {
     "in_operation": "營運中",

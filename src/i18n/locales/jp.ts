@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "エージェント調整",
     "this_offer_blocked_tip1_2": "このエントリーは配布がブロックされています。配布を続けますか？",
     "summary_tip": "登録日からの累積データの概要を提供",
+    "add": "追加する",
+    "subtract": "差し引く",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "リスク管理設定",
     "chat_room": "チャットルーム",
     "product_management_image": "製品管理エントリー画像",
-    "category_management": "カテゴリ管理"
+    "category_management": "カテゴリ管理",
+    "invitation_roulette_adjustment": "ルーレット回転調整"
   },
   "btn": {
     "query": "フィルター",
@@ -849,7 +852,8 @@ export default {
     "product_code": "製品コード ",
     "product_names": "製品",
     "product_game_code": "ゲームコード",
-    "product_game_name": "ゲーム名"
+    "product_game_name": "ゲーム名",
+    "issue": "発行"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "操作人",
     "updated_time": "更新時刻",
     "total_bet": "総賭金額",
-    "risk_control_reason": "リスク管理の理由"
+    "risk_control_reason": "リスク管理の理由",
+    "spin_count_type": "調整タイプ"
   },
   "message": {
     "success": "成功",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません",
     "active_member_cannot_empty": "「アクティブ会員数」は空にできません",
     "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
-    "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。"
+    "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。",
+    "error_code_332002": "決済が完了したら再度ご確認ください。"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "数字を含む",
     "include_special_characters": "特殊文字を含む",
     "password_composition_settings": "パスワードの構成設定",
-    "account_composition_settings": "アカウントの構成設定"
+    "account_composition_settings": "アカウントの構成設定",
+    "account_rule": "範囲は8～25である必要があります。再確認してください",
+    "password_rule": "範囲は8～20である必要があります。再確認してください"
   },
   "site_operation_type": {
     "in_operation": "運営中",

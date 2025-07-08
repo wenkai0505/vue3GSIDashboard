@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "การปรับตัวแทน",
     "this_offer_blocked_tip1_2": "รายการนี้ถูกบล็อกการแจกจ่าย ต้องการดำเนินการต่อหรือไม่？",
     "summary_tip": "登録日からの累積データの概要を提供",
+    "add": "เพิ่ม",
+    "subtract": "หักออก",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
     "chat_room": "ห้องแชท",
     "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า",
-    "category_management": "การจัดการหมวดหมู่"
+    "category_management": "การจัดการหมวดหมู่",
+    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -849,7 +852,8 @@ export default {
     "product_code": "รหัสสินค้า",
     "product_names": "ผลิตภัณฑ์",
     "product_game_code": "รหัสเกม",
-    "product_game_name": "ชื่อเกม"
+    "product_game_name": "ชื่อเกม",
+    "issue": "หมายเลขงวด"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "ผู้ดำเนินการ",
     "updated_time": "เวลาที่อัปเดต",
     "total_bet": "จำนวนเงินเดิมพันรวม",
-    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง"
+    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง",
+    "spin_count_type": "ประเภทการปรับ"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
     "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
-    "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า"
+    "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
+    "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "รวมตัวเลข",
     "include_special_characters": "รวมอักขระพิเศษ",
     "password_composition_settings": "การตั้งค่ารูปแบบรหัสผ่าน",
-    "account_composition_settings": "การตั้งค่ารูปแบบบัญชีผู้ใช้"
+    "account_composition_settings": "การตั้งค่ารูปแบบบัญชีผู้ใช้",
+    "account_rule": "ต้องกำหนดช่วงระหว่าง 8-25 กรุณาตรวจสอบอีกครั้ง",
+    "password_rule": "ต้องกำหนดช่วงระหว่าง 8-20 กรุณาตรวจสอบอีกครั้ง"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",

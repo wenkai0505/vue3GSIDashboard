@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Điều chỉnh đại lý",
     "this_offer_blocked_tip1_2": "Khoản này bị chặn phân phối. Bạn vẫn muốn tiếp tục không?",
     "summary_tip": "Cung cấp tóm tắt về tất cả dữ liệu tích lũy cho thành viên kể từ ngày đăng ký.",
+    "add": "Thêm",
+    "subtract": "Trừ",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Cài đặt kiểm soát rủi ro",
     "chat_room": "Phòng trò chuyện",
     "product_management_image": "Hình ảnh truy cập quản lý sản phẩm",
-    "category_management": "Quản lý danh mục"
+    "category_management": "Quản lý danh mục",
+    "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette"
   },
   "btn": {
     "query": "thông số",
@@ -849,7 +852,8 @@ export default {
     "product_code": "Mã sản phẩm",
     "product_names": "Sản phẩm",
     "product_game_code": "Mã trò chơi",
-    "product_game_name": "Tên trò chơi"
+    "product_game_name": "Tên trò chơi",
+    "issue": "Số phát hành"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "Người thực hiện",
     "updated_time": "Thời gian cập nhật",
     "total_bet": "Tổng số tiền đặt cược",
-    "risk_control_reason": "Lý do kiểm soát rủi ro"
+    "risk_control_reason": "Lý do kiểm soát rủi ro",
+    "spin_count_type": "Loại điều chỉnh"
   },
   "message": {
     "success": "Thành công",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
     "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
     "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
-    "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm."
+    "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm.",
+    "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "Bao gồm số",
     "include_special_characters": "Bao gồm ký tự đặc biệt",
     "password_composition_settings": "Cài đặt cấu trúc mật khẩu",
-    "account_composition_settings": "Cài đặt cấu trúc tài khoản"
+    "account_composition_settings": "Cài đặt cấu trúc tài khoản",
+    "account_rule": "Vui lòng đặt trong khoảng 8–25 và kiểm tra lại",
+    "password_rule": "Vui lòng đặt trong khoảng 8–20 và kiểm tra lại"
   },
   "site_operation_type": {
     "in_operation": "Đang hoạt động",

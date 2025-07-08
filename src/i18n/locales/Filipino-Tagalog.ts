@@ -142,6 +142,7 @@ export default {
     "br": "",
     "sp": "",
     "ko": "",
+    "ar": "",
     "promotion_settings": "",
     "template_selection": "",
     "deposit_method_settings": "",
@@ -373,6 +374,8 @@ export default {
     "agent_adjustment": "Pag-aayos ng Ahente",
     "this_offer_blocked_tip1_2": "",
     "summary_tip": "Nagbibigay ng buod ng lahat ng naipon na data para sa miyembro mula sa petsa ng pagpaparehistro.",
+    "add": "Magdagdag",
+    "subtract": "Bawasan",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -413,6 +416,8 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "confirm_proceed_payment": "",
+    "confirm_reject_payment": "",
     "opening_method": "",
     "changePassword": {
       "original_password": "",
@@ -576,7 +581,10 @@ export default {
     "agent_quota": "Pag-aayos ng Quota ng Ahente",
     "personal_profit_loss": "Personal na Kita at Pagkalugi",
     "risk_control_settings": "",
-    "product_management_image": ""
+    "chat_room": "",
+    "product_management_image": "",
+    "category_management": "",
+    "invitation_roulette_adjustment": "Pagsasaayos ng Pag-ikot ng Roulette"
   },
   "btn": {
     "query": "",
@@ -669,7 +677,8 @@ export default {
     "download_images": "I-download ang mga larawan",
     "add_quota": "Magdagdag ng Quota",
     "remove_quota": "Alisin ang Quota",
-    "risk_control_lock": ""
+    "risk_control_lock": "",
+    "apply_all_languages": ""
   },
   "game": {
     "bingoKitty": "",
@@ -841,7 +850,8 @@ export default {
     "product_code": "",
     "product_names": "",
     "product_game_code": "",
-    "product_game_name": ""
+    "product_game_name": "",
+    "issue": "Isyu"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1304,11 +1314,15 @@ export default {
     "publish_date": "",
     "created_by": "",
     "language": "",
+    "issue_no": "",
+    "last_updated": "",
     "first_deposit_at": "Unang Oras ng Deposito",
+    "cumulative_valid_new_members": "",
     "created_by_account": "Operator",
     "updated_time": "Oras ng Pag-update",
     "total_bet": "Kabuuang Halaga ng Taya",
-    "risk_control_reason": ""
+    "risk_control_reason": "",
+    "spin_count_type": "Uri ng Pagsasaayos"
   },
   "message": {
     "success": "",
@@ -1429,7 +1443,13 @@ export default {
     "popImgUpload": "",
     "popWindowTitle": "",
     "view_all": "",
-    "column_3": ""
+    "column_3": "",
+    "category_name": "",
+    "entry_settings": "",
+    "add_platform": "",
+    "add_category": "",
+    "add_product": "",
+    "product_category": ""
   },
   "action_type": {
     "deposit": "",
@@ -1589,7 +1609,11 @@ export default {
     "please_generate_image": "",
     "please_select_KOL_account": "",
     "download_failed": "Nabigo ang pag-download",
-    "please_select_preview_copy": ""
+    "please_select_preview_copy": "",
+    "the_number_active_members_cannot_less": "",
+    "active_member_cannot_empty": "",
+    "the_event_period_overlaps": "",
+    "error_code_332001": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1804,7 +1828,9 @@ export default {
     "add_invitation_bonus": "",
     "edit_invitation_bonus": "",
     "active_criteria": "",
-    "membership_level": ""
+    "membership_level": "",
+    "please_enter_reward_amount": "",
+    "please_enter_active_members": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -1878,7 +1904,15 @@ export default {
     "agent_language": "",
     "Field name": "",
     "kyc_withdrawal_verification_settings": "",
-    "enable_kyc_verification": ""
+    "enable_kyc_verification": "",
+    "character_length": "",
+    "include_upper_letters": "",
+    "include_numbers": "",
+    "include_special_characters": "",
+    "password_composition_settings": "",
+    "account_composition_settings": "",
+    "account_rule": "",
+    "password_rule": ""
   },
   "site_operation_type": {
     "in_operation": "",
@@ -2182,7 +2216,9 @@ export default {
     "postal_code": "",
     "job_type_details": "",
     "income_source_details": "",
-    "member_as_agents": ""
+    "member_as_agents": "",
+    "cpf": "",
+    "registered_ip": "Nakarehistrong IP"
   },
   "member_customize_column": {
     "male": "",

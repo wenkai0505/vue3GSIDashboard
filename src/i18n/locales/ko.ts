@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "에이전트 조정",
     "this_offer_blocked_tip1_2": "",
     "summary_tip": "회원 가입일 이후 누적된 모든 데이터의 요약을 제공합니다.",
+    "add": "추가",
+    "subtract": "빼다",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "",
     "chat_room": "채팅방",
     "product_management_image": "",
-    "category_management": ""
+    "category_management": "",
+    "invitation_roulette_adjustment": "룰렛 회전 조정"
   },
   "btn": {
     "query": "",
@@ -849,7 +852,8 @@ export default {
     "product_code": "",
     "product_names": "",
     "product_game_code": "",
-    "product_game_name": ""
+    "product_game_name": "",
+    "issue": "발행"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1319,7 +1323,8 @@ export default {
     "created_by_account": "운영자",
     "updated_time": "업데이트 시간",
     "total_bet": "총 베팅 금액",
-    "risk_control_reason": ""
+    "risk_control_reason": "",
+    "spin_count_type": "조정 유형"
   },
   "message": {
     "success": "",
@@ -1610,7 +1615,8 @@ export default {
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": "",
-    "error_code_332001": "게임 제공자가 이 기능을 아직 지원하지 않습니다. 추가 지원이 필요하시면 고객 서비스에 문의하십시오."
+    "error_code_332001": "게임 제공자가 이 기능을 아직 지원하지 않습니다. 추가 지원이 필요하시면 고객 서비스에 문의하십시오.",
+    "error_code_332002": "결제가 완료된 후 다시 확인해 주세요."
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1907,7 +1913,9 @@ export default {
     "include_numbers": "",
     "include_special_characters": "",
     "password_composition_settings": "",
-    "account_composition_settings": ""
+    "account_composition_settings": "",
+    "account_rule": "",
+    "password_rule": ""
   },
   "site_operation_type": {
     "in_operation": "",
