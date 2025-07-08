@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Arabic",
     "promotion_settings": "Promotion Settings",
     "template_selection": "Template Selection",
     "deposit_method_settings": "Deposit Method Settings",
@@ -581,7 +582,8 @@ export default {
     "personal_profit_loss": "Personal Profit and Loss",
     "risk_control_settings": "Risk Control Settings",
     "chat_room": "Chat Room",
-    "product_management_image": "Product Management Entry Image"
+    "product_management_image": "Product Management Entry Image",
+    "category_management": "Category Management"
   },
   "btn": {
     "query": "params",
@@ -674,7 +676,8 @@ export default {
     "download_images": "Download Images",
     "add_quota": "Add Quota",
     "remove_quota": "Remove Quota",
-    "risk_control_lock": "Risk Control Order Lock"
+    "risk_control_lock": "Risk Control Order Lock",
+    "apply_all_languages": "Apply to all languages"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1437,7 +1440,13 @@ export default {
     "popImgUpload": "Pop-up image upload",
     "popWindowTitle": "Pop-up window title",
     "view_all": "Show View All",
-    "column_3": "3-Column Scroll"
+    "column_3": "3-Column Scroll",
+    "category_name": "Category Name",
+    "entry_settings": "Entry Settings",
+    "add_platform": "Add Platform",
+    "add_category": "Add Category",
+    "add_product": "Add Product",
+    "product_category": "Product Category"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1600,7 +1609,8 @@ export default {
     "please_select_preview_copy": "Please select preview copy",
     "the_number_active_members_cannot_less": "The number of active members cannot be less than or equal to",
     "active_member_cannot_empty": "Active member count cannot be empty",
-    "the_event_period_overlaps": "The event period overlaps with an existing event"
+    "the_event_period_overlaps": "The event period overlaps with an existing event",
+    "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance."
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1891,7 +1901,13 @@ export default {
     "agent_language": "Agent Language",
     "Field name": "Field name",
     "kyc_withdrawal_verification_settings": "Require KYC Verification for Withdrawals",
-    "enable_kyc_verification": "Enable KYC Verification"
+    "enable_kyc_verification": "Enable KYC Verification",
+    "character_length": "Character Length",
+    "include_upper_letters": "Include Upper and Lowercase Letters",
+    "include_numbers": "Include Numbers",
+    "include_special_characters": "Include Special Characters",
+    "password_composition_settings": "Password Composition Settings",
+    "account_composition_settings": "Account Composition Settings"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -2195,7 +2211,9 @@ export default {
     "postal_code": "Postal Code",
     "job_type_details": "Job Type Details",
     "income_source_details": "Income Source Details",
-    "member_as_agents": "Members are automatically registered as agents"
+    "member_as_agents": "Members are automatically registered as agents",
+    "cpf": "CPF",
+    "registered_ip": "Registered IP"
   },
   "member_customize_column": {
     "male": "Male",

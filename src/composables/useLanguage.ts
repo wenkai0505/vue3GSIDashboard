@@ -17,6 +17,7 @@ import { LANGUAGE_TYPE } from "src/utils/constants"
   巴西：br
   孟加拉：bn
   馬來西亞：bm
+  阿拉伯:ar
  */
 
 export function useLanguage() {

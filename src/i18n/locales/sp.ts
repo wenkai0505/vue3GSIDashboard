@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Árabe",
     "promotion_settings": "Configuración de promoción",
     "template_selection": "Selección de plantilla",
     "deposit_method_settings": "Configuración del método de depósito",
@@ -581,7 +582,8 @@ export default {
     "personal_profit_loss": "Ganancias y Pérdidas Personales",
     "risk_control_settings": "Configurar control de riesgos",
     "chat_room": "Sala de chat",
-    "product_management_image": "Imagen de acceso a gestión de productos"
+    "product_management_image": "Imagen de acceso a gestión de productos",
+    "category_management": "Gestión de categorías"
   },
   "btn": {
     "query": "parámetros",
@@ -674,7 +676,8 @@ export default {
     "download_images": "Descargar imágenes",
     "add_quota": "Agregar cuota",
     "remove_quota": "Eliminar cuota",
-    "risk_control_lock": "Pedido bloqueado por control de riesgo"
+    "risk_control_lock": "Pedido bloqueado por control de riesgo",
+    "apply_all_languages": "Aplicar a todos los idiomas"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1437,7 +1440,13 @@ export default {
     "popImgUpload": "Subida de Imagen Emergente",
     "popWindowTitle": "Título de la Ventana Emergente",
     "view_all": "Mostrar Ver Todo",
-    "column_3": "Desplazamiento de 3 columnas"
+    "column_3": "Desplazamiento de 3 columnas",
+    "category_name": "Nombre de categoría",
+    "entry_settings": "Configuración de entrada",
+    "add_platform": "Agregar plataforma",
+    "add_category": "Agregar categoría",
+    "add_product": "Agregar producto",
+    "product_category": "Categoría de producto"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -1600,7 +1609,8 @@ export default {
     "please_select_preview_copy": "Por favor selecciona el texto de vista previa",
     "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
     "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'",
-    "the_event_period_overlaps": "El período del evento se superpone con un evento existente"
+    "the_event_period_overlaps": "El período del evento se superpone con un evento existente",
+    "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência."
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1891,7 +1901,13 @@ export default {
     "agent_language": "Idioma del agente",
     "Field name": "Nombre del campo",
     "kyc_withdrawal_verification_settings": "Requiere Verificación KYC para Retiros",
-    "enable_kyc_verification": "Habilitar Verificación KYC"
+    "enable_kyc_verification": "Habilitar Verificación KYC",
+    "character_length": "Longitud del carácter",
+    "include_upper_letters": "Incluir letras mayúsculas y minúsculas",
+    "include_numbers": "Incluir números",
+    "include_special_characters": "Incluir caracteres especiales",
+    "password_composition_settings": "Configuración de composición de contraseña",
+    "account_composition_settings": "Configuración de composición de cuenta"
   },
   "site_operation_type": {
     "in_operation": "En funcionamiento",
@@ -2195,7 +2211,9 @@ export default {
     "postal_code": "Código Postal",
     "job_type_details": "Detalles del Tipo de Trabajo",
     "income_source_details": "Detalles de la Fuente de Ingresos",
-    "member_as_agents": "Los miembros se registran automáticamente como agentes"
+    "member_as_agents": "Los miembros se registran automáticamente como agentes",
+    "cpf": "CPF",
+    "registered_ip": "IP Registrado"
   },
   "member_customize_column": {
     "male": "Masculino",
