@@ -299,7 +299,7 @@
       Notify.create({
         type: "negative",
         position: "top",
-        message: t(`error_msg.error_code_${response.code}`),
+        message: response.code !== 999 ? t(`error_msg.error_code_${response.code}`) : `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
         icon: "warning",
         timeout: 3000
       })
