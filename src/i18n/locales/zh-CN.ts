@@ -1324,7 +1324,9 @@ export default {
     "updated_time": "更新时间",
     "total_bet": "总投注金额",
     "risk_control_reason": "風控原因",
-    "spin_count_type": "调整类型"
+    "spin_count_type": "调整类型",
+    "subordinate_bet_all": "下級分配投注額",
+    "total_platform_bets": "平台總投注"
   },
   "message": {
     "success": "成功",

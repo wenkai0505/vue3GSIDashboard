@@ -1324,7 +1324,9 @@ export default {
     "updated_time": "Updated Time",
     "total_bet": "Total Bet Amount",
     "risk_control_reason": "Risk Control Reason",
-    "spin_count_type": "Adjustment Type"
+    "spin_count_type": "Adjustment Type",
+    "subordinate_bet_all": "Subordinate Bet Allocation",
+    "total_platform_bets": "Total Platform Bets"
   },
   "message": {
     "success": "Success",

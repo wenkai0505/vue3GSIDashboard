@@ -1316,7 +1316,9 @@ export default {
     "created_by_account": "المشغّل",
     "updated_time": "وقت التحديث",
     "total_bet": "إجمالي مبلغ الرهان",
-    "risk_control_reason": "سبب الرقابة على المخاطر"
+    "risk_control_reason": "سبب الرقابة على المخاطر",
+    "subordinate_bet_all": "توزيع رهانات المستوى الأدنى",
+    "total_platform_bets": "إجمالي رهانات المنصة"
   },
   "message": {
     "success": "تمت العملية بنجاح",

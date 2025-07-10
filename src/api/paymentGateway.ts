@@ -107,3 +107,11 @@ export const getGatewayRemark = async (params: { trans_code: string; lang: strin
 export const getThirdGatewayList = async (params: Request.SetGatewayMasterIds) => {
   return get(`payment/gateway/${params.id}/bank`, {}, { name: "getThirdGatewayList" })
 }
+
+export const getRisk = async () => {
+  return get<Response.GetRiskControl>(`withdraw/risk`, null, { name: "getRisk" })
+}
+
+export const setRisk = async (params: Request.GetRiskControl) => {
+  return put(`withdraw/risk`, params, { name: "setRisk" })
+}
