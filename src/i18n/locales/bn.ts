@@ -1324,7 +1324,9 @@ export default {
     "updated_time": "আপডেট সময়",
     "total_bet": "মোট বাজির পরিমাণ",
     "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ",
-    "spin_count_type": "সমন্বয় প্রকার"
+    "spin_count_type": "সমন্বয় প্রকার",
+    "subordinate_bet_all": "নিম্নতর বাজির বরাদ্দ",
+    "total_platform_bets": "মোট প্ল্যাটফর্ম বাজি"
   },
   "message": {
     "success": "সফল হয়েছে",

@@ -404,14 +404,14 @@
       },
       {
         name: "downline_valid_bet",
-        label: t("table_header.subordinate_valid_bet"),
+        label: t("table_header.subordinate_bet_all"),
         field: "downline_valid_bet",
         sortable: false,
         align: "center"
       },
       {
         name: "total_valid_bet",
-        label: t("table_header.total_betting"),
+        label: t("table_header.total_platform_bets"),
         field: "total_valid_bet",
         sortable: false,
         align: "center"

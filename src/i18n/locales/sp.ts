@@ -1324,7 +1324,9 @@ export default {
     "updated_time": "Tiempo Actualizado",
     "total_bet": "Total de Apuestas",
     "risk_control_reason": "Razón del control de riesgos",
-    "spin_count_type": "Tipo de Ajuste"
+    "spin_count_type": "Tipo de Ajuste",
+    "subordinate_bet_all": "Distribución de apuestas subordinadas",
+    "total_platform_bets": "Total de apuestas de la plataforma"
   },
   "message": {
     "success": "Éxito",

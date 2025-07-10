@@ -1324,7 +1324,9 @@ export default {
     "updated_time": "Thời gian cập nhật",
     "total_bet": "Tổng số tiền đặt cược",
     "risk_control_reason": "Lý do kiểm soát rủi ro",
-    "spin_count_type": "Loại điều chỉnh"
+    "spin_count_type": "Loại điều chỉnh",
+    "subordinate_bet_all": "Phân bổ cược cấp dưới",
+    "total_platform_bets": "Tổng cược của nền tảng"
   },
   "message": {
     "success": "Thành công",

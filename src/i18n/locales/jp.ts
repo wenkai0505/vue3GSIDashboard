@@ -1324,7 +1324,9 @@ export default {
     "updated_time": "更新時刻",
     "total_bet": "総賭金額",
     "risk_control_reason": "リスク管理の理由",
-    "spin_count_type": "調整タイプ"
+    "spin_count_type": "調整タイプ",
+    "subordinate_bet_all": "下位ベット配分",
+    "total_platform_bets": "プラットフォーム総ベット"
   },
   "message": {
     "success": "成功",

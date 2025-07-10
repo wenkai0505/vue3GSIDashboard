@@ -1324,7 +1324,9 @@ export default {
     "updated_time": "Waktu Diperbarui",
     "total_bet": "Jumlah Taruhan",
     "risk_control_reason": "Alasan kontrol risiko",
-    "spin_count_type": "Jenis Penyesuaian"
+    "spin_count_type": "Jenis Penyesuaian",
+    "subordinate_bet_all": "Pembagian Taruhan Bawahan",
+    "total_platform_bets": "Total Taruhan Platform"
   },
   "message": {
     "success": "Sukses",
