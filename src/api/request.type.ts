@@ -586,6 +586,7 @@ export type GetProductList = BaseRequest & {
   code?: string
   title?: string
   keyword?: string
+  lan: string
 }
 
 export type SetProductStatus = {
@@ -638,6 +639,7 @@ export type GetGameListV2 = BaseRequest & {
   currency?: number
   integration_status?: number
   status?: boolean
+  lan: string
 }
 
 export type GetProductGameList = BaseRequest & {
@@ -645,6 +647,7 @@ export type GetProductGameList = BaseRequest & {
   name?: string
   game_type?: number
   status?: boolean
+  lan: string
 }
 
 export type ProductCustomImageFormV2 = {
@@ -659,6 +662,14 @@ export type SetGameTypeFormV2 = {
   tab_image_code?: string
   square_image_code?: string
   wide_image_code?: string
+}
+
+export type GetEntranceMapList = BaseRequest & {
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  game_type?: number
+  lan: string
 }
 
 export type SetGameStatus = {
@@ -1693,10 +1704,10 @@ export type CmsSettingItem = {
   pop_up_content: string
   arrangement_row_pc: number
   arrangement_row_mob: number
-  product_entrance_type: number
-  product_integration_id: number
-  product_type: number
-  product_name: number
+  product_entrance_type: number | string
+  product_integration_id: number | string
+  product_type: number | string
+  product_name: number | string
 }
 
 export type CmsEntranceItem = {
@@ -1773,6 +1784,7 @@ export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums
   product_code: number
   keyword: string
+  lan: string
 }
 
 export type webSiteLanguageSetting = BaseRequest & {

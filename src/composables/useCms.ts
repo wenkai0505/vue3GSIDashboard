@@ -19,7 +19,8 @@ import {
   CMS_OPENING_METHOD,
   CMS_VIEW_SHOW,
   LANGUAGE_TYPE,
-  GAME_TYPE
+  GAME_TYPE,
+  ENTRANCE_TYPE
 } from "src/utils/constants"
 import {
   getCmsList,
@@ -247,10 +248,10 @@ export function useCms() {
       pop_up_content: "",
       arrangement_row_pc: 0,
       arrangement_row_mob: 0,
-      product_entrance_type: 0,
-      product_integration_id: 0,
-      product_type: 0,
-      product_name: 0
+      product_entrance_type: "",
+      product_integration_id: "",
+      product_type: "",
+      product_name: ""
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -291,10 +292,10 @@ export function useCms() {
         pop_up_content: "",
         arrangement_row_pc: 0,
         arrangement_row_mob: 0,
-        product_entrance_type: 0,
-        product_integration_id: 0,
-        product_type: 0,
-        product_name: 0
+        product_entrance_type: "",
+        product_integration_id: "",
+        product_type: "",
+        product_name: ""
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -414,8 +415,8 @@ export function useCms() {
     cmsForm.value.setting.arrangement_row_pc = item.setting.payload.arrangement_row_pc ?? 0
     cmsForm.value.setting.arrangement_row_mob = item.setting.payload.arrangement_row_mob ?? 0
 
-    cmsForm.value.setting.product_entrance_type = item.setting.payload.product_entrance_type ?? 0
-    cmsForm.value.setting.product_integration_id = item.setting.payload.product_integration_id ?? 0
+    cmsForm.value.setting.product_entrance_type = item.setting.payload.product_entrance_type ?? ""
+    cmsForm.value.setting.product_integration_id = item.setting.payload.product_integration_id ?? ""
 
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {
@@ -596,23 +597,15 @@ export function useCms() {
     if (!data || !Object.keys(data).length) {
       return
     }
-    /*
-    cryptoDropdownList.value = data.map((e: { id: number; code: string | number }) => {
-      const label = e.code
-      const value = e.id
+
+    productEntranceTypeList.value = data.map((e) => {
+      const label = t(ENTRANCE_TYPE.I18nKeys[e.type as keyof typeof ENTRANCE_TYPE.I18nKeys] || "common.unknow")
+      const value = e.type
       return {
         label,
         value
       }
-    })*/
-    /* productEntranceTypeList.value = tableData.value.map((e) => {
-        const label = e.game_type
-        const value = e.id
-        return {
-          label,
-          value
-        }
-      })*/
+    })
   }
   async function handleIntegrationList() {
     isLoading.value = true
@@ -621,14 +614,14 @@ export function useCms() {
     if (!data || !Object.keys(data).length) {
       return
     }
-    /* productIntegrationList.value = tableData.value.map((e) => {
-        const label = e.game_type
-        const value = e.id
-        return {
-          label,
-          value
-        }
-      })*/
+    productIntegrationList.value = data.map((e) => {
+      const label = e.name
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })
   }
   async function handleAgentGameTypeList() {
     isLoading.value = true
@@ -638,17 +631,18 @@ export function useCms() {
     if (!data || !Object.keys(data).length) {
       return
     }
-    /* productGameTypeList.value = tableData.value.map((e) => {
-        const label = e.game_type
-        const value = e.id
-        return {
-          label,
-          value
-        }
-      })*/
+    productGameTypeList.value = data.map((e) => {
+      const label = t(GAME_TYPE.I18nKeys[e.game_type as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+      const value = e.game_type
+      return {
+        label,
+        value
+      }
+    })
   }
   async function handleProductList() {
     isLoading.value = true
+    productGameList.value.length = 0
     const { data } = await getProductList(
       cmsForm.value.setting.product_integration_id,
       cmsForm.value.setting.product_type,
@@ -658,14 +652,14 @@ export function useCms() {
     if (!data || !Object.keys(data).length) {
       return
     }
-    /* productGameList.value = tableData.value.map((e) => {
-        const label = e.game_type
-        const value = e.id
-        return {
-          label,
-          value
-        }
-      })*/
+    productGameList.value = data.map((e) => {
+      const label = e.product_name
+      const value = e.product_code
+      return {
+        label,
+        value
+      }
+    })
   }
   async function handleEntranceType(item: Request.CmsEntranceItem) {
     // TODO: 內部頁面

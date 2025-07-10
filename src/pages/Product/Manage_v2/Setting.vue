@@ -21,7 +21,7 @@
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="tableList"
+          :rows="tableData"
           :columns="tableColumn"
           row-key="id"
           table-header-class="bg-success"
@@ -47,8 +47,8 @@
                 />
               </q-td>
               <!--  產品代碼 -->
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
+              <q-td key="product_code" :props="props">
+                {{ props.row.product_code }}
               </q-td>
               <!--  產品名稱 -->
               <q-td key="name" :props="props">
@@ -56,8 +56,8 @@
               </q-td>
 
               <!--  產品類型 -->
-              <q-td v-if="showProductType" key="product_type" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
+              <q-td key="game_type" :props="props">
+                {{ getGameLabel(props.row.game_type) }}
               </q-td>
               <!--熱門 -->
               <q-td key="hot" :props="props">
@@ -65,20 +65,20 @@
                   v-model="props.row.hot"
                   :disable="!permission.edit"
                   color="green"
-                  :false-value="0"
-                  :true-value="1"
-                  @update:model-value="updateProductStatus($event, props.row)"
+                  :false-value="false"
+                  :true-value="true"
+                  @update:model-value="updateProductHots(props.row)"
                 />
               </q-td>
               <!--新 -->
-              <q-td key="new" :props="props">
+              <q-td key="newly" :props="props">
                 <q-toggle
-                  v-model="props.row.new"
+                  v-model="props.row.newly"
                   :disable="!permission.edit"
                   color="green"
-                  :false-value="0"
-                  :true-value="1"
-                  @update:model-value="updateProductStatus($event, props.row)"
+                  :false-value="false"
+                  :true-value="true"
+                  @update:model-value="updateProductNewlys(props.row)"
                 />
               </q-td>
               <!--入口開關 -->
@@ -89,7 +89,7 @@
                   color="green"
                   :false-value="0"
                   :true-value="1"
-                  @update:model-value="updateProductStatus($event, props.row)"
+                  @update:model-value="updateProductStatus(props.row)"
                 />
               </q-td>
               <!-- 功能 -->
@@ -178,7 +178,7 @@
   import { useEnv } from "src/hook/useEnv"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getProductList, setProductStstus, setProductCustomImage, setProductPosition } from "@/api/product"
-  import { getProductGameList } from "@/api/productV2"
+  import { getProductGameList, updateProductHot, updateProductNewly, updateProductGameState } from "@/api/productV2"
 
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
@@ -208,7 +208,7 @@
   const selectedImgLanguage = ref("")
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
-    languageStore.setLanguage(newLanguage)
+    onSubmit(catchQueryForm)
   }
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -228,9 +228,9 @@
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     let result: CustomQTableProps["columns"] = [
       {
-        name: "code",
+        name: "product_code",
         label: t("query_params.product_game_code"),
-        field: "code",
+        field: "product_code",
         sortable: false,
         align: "center"
       },
@@ -242,9 +242,9 @@
         align: "center"
       },
       {
-        name: "product_type",
+        name: "game_type",
         label: t("table_header.product_type"),
-        field: "product_type",
+        field: "game_type",
         sortable: false,
         align: "center"
       },
@@ -256,9 +256,9 @@
         align: "center"
       },
       {
-        name: "new",
+        name: "newly",
         label: t("table_header.new"),
-        field: "new",
+        field: "newly",
         sortable: false,
         align: "center"
       },
@@ -313,11 +313,12 @@
 
   const tableList = ref<Response.GetProductList>([])
 
-  const { search, tableData, totalSize } = useSearch(getProductList)
+  const { search, tableData, totalSize } = useSearch(getProductGameList)
 
   let catchQueryForm: Request.GetProductList
   async function onSubmit(queryForm: Request.GetProductList) {
     catchQueryForm = queryForm
+    catchQueryForm.lan = selectedLanguage.value
     await search(queryForm)
     const searchResult = tableData.value as Response.GetProductList
     tableList.value = searchResult.map((e) => {
@@ -325,32 +326,78 @@
       return e
     })
   }
-
-  const updateProductStatus = async (value: number, item: Response.ProductItem) => {
-    const payload: Request.SetProductStatus = {
-      product_code: item.code,
-      game_type: item.game_type,
-      status: value === 1 ? true : false
+  const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
+    return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+  })
+  const updateProductStatus = async (row: { id: number; status: boolean }) => {
+    let sendData = {
+      ids: [row.id],
+      status: row.status
     }
-    $q.loading.show()
-    try {
-      const { search, status } = useSearch(setProductStstus)
-      await search(payload)
-      if (status.value) {
-        $q.notify({
-          color: "green",
-          message: t("message.edit_success"),
-          position: "top",
-          timeout: 1000
-        })
-      } else {
-        onSubmit(catchQueryForm)
-      }
-    } catch (error) {
-      $q.loading.hide()
+    const res = await updateProductGameState(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
     }
+  }
 
-    $q.loading.hide()
+  const updateProductHots = async (row: { id: number; hot: boolean }) => {
+    let sendData = {
+      ids: [row.id],
+      status: row.hot
+    }
+    const res = await updateProductHot(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+  const updateProductNewlys = async (row: { id: number; newly: boolean }) => {
+    let sendData = {
+      ids: [row.id],
+      status: row.newly
+    }
+    const res = await updateProductNewly(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 
   const handlePositionInput = async (row: Response.ProductItem) => {
@@ -401,7 +448,7 @@
       dialogData.customImageForm.is_custom_image = false
       dialogData.customImageForm.custom_image = ""
     } else {
-      const target = dialogData.customize.find((item) => item.lang === lang)
+      const target = dialogData.customize.find((item) => item.language_code === lang)
 
       if (target) {
         dialogData.customImageForm.is_custom_image = target.is_custom_image
@@ -414,7 +461,7 @@
   }
 
   interface CustomizeItem {
-    lang: string
+    language_code: string
     is_custom_image: boolean
     custom_image: string
   }
@@ -430,12 +477,12 @@
     },
     customize: [
       {
-        lang: "zh-tw",
+        language_code: "zh-tw",
         is_custom_image: true,
         custom_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472"
       },
       {
-        lang: "en",
+        language_code: "en",
         is_custom_image: true,
         custom_image: ""
       }
@@ -465,13 +512,13 @@
         })*/
       } else {
         // 🔥 單一語系
-        const target = dialogData.customize.find((item) => item.lang === selectedImgLanguage.value)
+        const target = dialogData.customize.find((item) => item.language_code === selectedImgLanguage.value)
         if (target) {
           target.is_custom_image = dialogData.customImageForm.is_custom_image
           target.custom_image = dialogData.customImageForm.custom_image
         } else {
           dialogData.customize.push({
-            lang: selectedImgLanguage.value,
+            language_code: selectedImgLanguage.value,
             is_custom_image: dialogData.customImageForm.is_custom_image,
             custom_image: dialogData.customImageForm.custom_image
           })
@@ -491,7 +538,8 @@
   } = useDialog()
 
   function onEdit(row: Response.ProductItem) {
-    dialogData.productId = row.agent_product_id
+    dialogData.productId = row.id
+    dialogData.customize = row.customize
     selectedImgLanguage.value = ""
     /* dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
     dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")

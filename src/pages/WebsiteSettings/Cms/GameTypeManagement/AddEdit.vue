@@ -28,7 +28,7 @@
                 <span>{{ $t("cms.entry_settings") }}</span>
                 <q-select
                   v-model="cmsForm.setting.product_entrance_type"
-                  :options="entranceSortList"
+                  :options="productEntranceTypeList"
                   dense
                   options-dense
                   outlined
@@ -45,7 +45,7 @@
                 <span>{{ $t("cms.add_platform") }}</span>
                 <q-select
                   v-model="cmsForm.setting.product_integration_id"
-                  :options="entranceSortList"
+                  :options="productIntegrationList"
                   dense
                   options-dense
                   outlined
@@ -61,7 +61,7 @@
                 <span>{{ $t("cms.add_category") }}</span>
                 <q-select
                   v-model="cmsForm.setting.product_type"
-                  :options="entranceSortList"
+                  :options="productGameTypeList"
                   dense
                   options-dense
                   outlined
@@ -79,7 +79,7 @@
                 <div class="q-flex">
                   <q-select
                     v-model="cmsForm.setting.product_name"
-                    :options="entranceSortList"
+                    :options="productGameList"
                     dense
                     options-dense
                     outlined
@@ -366,6 +366,10 @@
     handleIntegrationList,
     handleAgentGameTypeList,
     handleProductList,
+    productEntranceTypeList,
+    productIntegrationList,
+    productGameTypeList,
+    productGameList,
     optionsSort
   } = useCms()
   const cmsId = computed(() => Number(route.params.id) || 0)
@@ -408,9 +412,9 @@
   }
 
   onMounted(async () => {
-    await handleEntranceTypeList
-    await handleIntegrationList
-
+    await handleEntranceTypeList()
+    await handleIntegrationList()
+    await handleAgentGameTypeList()
     if (isEditMode.value && cmsId.value) {
       await handleGetCmsDetail(cmsId.value)
     } else {
@@ -421,29 +425,27 @@
 
   function addEntrance() {}
   watch(
-    () => cmsForm.value.setting.product_entrance_type,
-    (value) => {}
-  )
-  watch(
-    () => cmsForm.value.setting.product_integration_id,
-    (value) => {}
-  )
-  watch(
-    () => cmsForm.value.setting.product_type,
-    (value) => {
-      if (cmsForm.value.setting.product_integration_id !== 0) {
+    [
+      () => cmsForm.value.setting.product_entrance_type,
+      () => cmsForm.value.setting.product_integration_id,
+      () => cmsForm.value.setting.product_type
+    ],
+    ([entranceType, integrationId, productType]) => {
+      if (entranceType !== "" && integrationId !== "" && productType !== "") {
+        cmsForm.value.setting.product_name = ""
+        handleProductList()
       }
     }
   )
   watch(
     () => cmsForm.value.setting.product_name,
     (value) => {
-      if (
+      /*if (
         cmsForm.value.setting.product_entrance_type !== 0 &&
         cmsForm.value.setting.product_integration_id !== 0 &&
         cmsForm.value.setting.product_type !== 0
       ) {
-      }
+      }*/
     }
   )
 </script>

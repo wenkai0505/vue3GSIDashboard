@@ -20,7 +20,7 @@
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="showTableList"
+          :rows="tableData"
           :columns="tableColumn"
           row-key="id"
           table-header-class="bg-success"
@@ -28,32 +28,40 @@
           <template #body="props">
             <q-tr>
               <!--集成名稱-->
-              <q-td key="integration_id" :props="props">
-                {{ props.row.integration_id }}
+              <q-td key="integration_name" :props="props">
+                {{ props.row.integration_name }}
               </q-td>
               <!--產品代碼-->
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
+              <q-td key="product_code" :props="props">
+                {{ props.row.product_code }}
               </q-td>
               <!--產品-->
-              <q-td key="name" :props="props"> {{ props.row.name }} </q-td>
+              <q-td key="product_name" :props="props"> {{ props.row.product_name }} </q-td>
               <!--產品類別-->
               <q-td key="game_type" :props="props">
                 {{ getGameLabel(props.row.game_type) }}
               </q-td>
               <!--幣別-->
               <q-td key="currency_id" :props="props">
-                <!--{{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}-->
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
               </q-td>
               <!--集成開關-->
-              <q-td key="integration_status" :props="props"> </q-td>
+              <q-td key="integration_status" :props="props">
+                <template v-if="props.row.integration_status">
+                  {{ $t("common.is_open") }}
+                </template>
+
+                <template v-else>
+                  {{ $t("common.is_close") }}
+                </template>
+              </q-td>
               <!--產品開關-->
               <q-td key="status" :props="props"
                 ><q-toggle
                   v-model="props.row.status"
                   color="green"
-                  :false-value="false"
-                  :true-value="true"
+                  :false-value="0"
+                  :true-value="1"
                   keep-color
                   :disable="!permission.edit"
                   @update:model-value="updateStatus(props.row)"
@@ -163,39 +171,41 @@
 
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
-    languageStore.setLanguage(newLanguage)
+    onSubmit(catchQueryForm)
   }
   const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
     allowSameSubmit: true,
+    usePagination: true,
     useIntegration: true,
     useProductCode: true,
     useProductNames: true,
-    useGameType: true,
+    useGameTypeV2: true,
     useCurrency: true,
-    useGscSwitchStatus: true,
+    useIntegrationStatus: true,
     useProductStatus: true
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const baseColumn: QTableProps["columns"] = [
       {
-        name: "integration_id",
+        name: "integration_name",
         label: t("query_params.gsc_name"),
-        field: "integration_id",
+        field: "integration_name",
         sortable: false,
         align: "center"
       },
       {
-        name: "code",
+        name: "product_code",
         label: t("table_header.product_code"),
-        field: "code",
+        field: "product_code",
         sortable: false,
         align: "center"
       },
       {
-        name: "name",
+        name: "product_name",
         label: t("table_header.product"),
-        field: "name",
+        field: "product_name",
         sortable: false,
         align: "center"
       },
@@ -251,30 +261,9 @@
 
   const tableList = ref<Response.GameTypes>([])
 
-  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getGameTypes)
-
-  const showTableList = computed(() => {
-    const resultTableList = isAgentMode
-      ? tableList.value
-      : queryStore.gameTypeList.map((e) => {
-          return { game_type: e.value }
-        })
-    if (route.query.game_type) {
-      const gameType = parseInt(route.query.game_type as string)
-      return resultTableList.filter((e) => e.game_type === gameType)
-    }
-    return resultTableList
-  })
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getGameList)
 
   const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
-    const agent_code = siteStore.agent_code.toLocaleLowerCase()
-    if (agent_code === "anip") {
-      if (gameType === GAME_TYPE.Enums.SLOT) {
-        return t("common.ecasino")
-      } else if (gameType === GAME_TYPE.Enums.SPORTBOOK) {
-        return t("common.sports_betting")
-      }
-    }
     return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
   })
 
@@ -319,9 +308,9 @@
     closeDialog: closeEdit
   } = useDialog()
 
-  function onEdit(row: { id: number; entrance_type: number }) {
+  function onEdit(row: { agent_product_id: number; entrance_type: number }) {
     dialogData.customImageForm.entrance_type = row.entrance_type
-    dialogData.customImageForm.id = row.id
+    dialogData.customImageForm.id = row.agent_product_id
     openEditDialog()
   }
 
@@ -346,9 +335,10 @@
       closeEdit()
     }
   }
-  let catchQueryForm: Request.ProductManage
-  async function onSubmit(queryForm: Request.ProductManage) {
+  let catchQueryForm: Request.GetGameListV2
+  async function onSubmit(queryForm: Request.GetGameListV2) {
     catchQueryForm = queryForm
+    catchQueryForm.lan = selectedLanguage.value
     await search(queryForm)
   }
   /*async function onSubmit(queryForm: Request.ProductManage) {
@@ -376,9 +366,9 @@
       return
     }
   }*/
-  const updateStatus = async (row: { id: number; enabled: boolean }) => {
+  const updateStatus = async (row: { agent_product_id: number; status: boolean }) => {
     let sendData = {
-      ids: [row.id],
+      ids: [row.agent_product_id],
       status: row.status
     }
 
@@ -390,8 +380,8 @@
         position: "top",
         timeout: 300
       })
-    } else {
       onSubmit(catchQueryForm)
+    } else {
       $q.notify({
         type: "negative",
         message: res.msg,
@@ -400,9 +390,6 @@
       })
     }
   }
-  onMounted(async () => {
-    getGameTypeList()
-  })
 </script>
 
 <style lang="scss" scoped>

@@ -53,7 +53,7 @@ instance.interceptors.request.use(
       config.baseURL += `${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     }
 
-    const { usePlatform = false } = config
+    const { usePlatform = false, useLanguage = "" } = config
     if (usePlatform) {
       config.baseURL = config.baseURL?.replace(/(https:\/\/[^\/]+)(\/v1\/.*)/, "$1/platform$2")
     }
@@ -63,6 +63,12 @@ instance.interceptors.request.use(
       config.headers["Content-Type"] = "multipart/form-data"
     }
 
+    // 加入 Accept-Language header
+    if (typeof useLanguage === "string" && useLanguage.trim() !== "") {
+      const lang = useLanguage.trim()
+      config.headers["Accept-Language"] = lang
+      console.log("Set Accept-Language:", lang)
+    }
     const { needToken = true } = config
     if (needToken) {
       const auth = `Bearer ${sessionStorage.getItem("publicToken")}`

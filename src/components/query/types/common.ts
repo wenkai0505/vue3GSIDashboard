@@ -319,10 +319,13 @@ export type IQueryConfig = {
   useProductNames?: boolean
 
   /** 是否啟用集成開關狀態 */
-  useGscSwitchStatus?: boolean
+  useIntegrationStatus?: boolean
 
   /** 是否啟用產品開關狀態 */
   useProductStatus?: boolean
+
+  /** 是否啟用產品類別 */
+  useGameTypeV2?: boolean
 
   [key: string]:
     | boolean
@@ -422,6 +425,7 @@ export type IQueryParams = {
   productCode?: string
   productGameName?: string
   productGameCode?: string
+  gameTypeV2?: string
 
   [key: string]:
     | string

@@ -16,8 +16,8 @@
             @update:model-value="updateLanguage"
           />
           <q-select
-            v-model="selectedLanguage"
-            :options="availableLanguages"
+            v-model="selectedGameType"
+            :options="dropdownData.list"
             outlined
             dense
             emit-value
@@ -25,15 +25,15 @@
             color="primary"
             class="q-ml-md"
             style="min-width: 4.6875rem"
-            :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
-            @update:model-value="updateLanguage"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+            @update:model-value="updateGameType"
           />
         </div>
         <q-table
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="showTableList"
+          :rows="tableData"
           :columns="tableColumn"
           row-key="id"
           table-header-class="bg-success"
@@ -58,8 +58,18 @@
                   placeholder=""
                 />
               </q-td>
+              <!--集成名稱-->
+              <q-td key="integration_name" :props="props">
+                {{ props.row.integration_name }}
+              </q-td>
+              <!--產品代碼-->
+              <q-td key="product_code" :props="props">
+                {{ props.row.product_code }}
+              </q-td>
               <!--產品-->
-              <q-td key="name" :props="props">
+              <q-td key="product_name" :props="props"> {{ props.row.product_name }} </q-td>
+              <!--產品類別-->
+              <q-td key="game_type" :props="props">
                 {{ getGameLabel(props.row.game_type) }}
               </q-td>
               <!-- 功能 -->
@@ -247,6 +257,7 @@
   import { useLanguage } from "src/composables/useLanguage"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useImage } from "@/hook/useImage"
+  import { getEntranceMapList } from "@/api/productV2"
 
   const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
 
@@ -265,24 +276,61 @@
 
   const { availableLanguages } = useLanguage()
   const selectedLanguage = ref(languageStore.currentLanguage)
+  const selectedGameType = ref(0)
   const selectedImgLanguage = ref("")
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
-    languageStore.setLanguage(newLanguage)
+    onSubmit(catchQueryForm)
   }
+  const updateGameType = (newType: any) => {
+    selectedGameType.value = newType
+    onSubmit(catchQueryForm)
+  }
+
   const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
     allowSameSubmit: true,
-    useGscName: true,
+    useIntegration: true,
     useProductCode: true,
-    useGameProductAll: true
+    useProductNames: true
+  })
+
+  const dropdownData = reactive<{
+    list: {
+      label: string
+      value: number
+    }[]
+  }>({
+    list: []
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const baseColumn: QTableProps["columns"] = [
       {
-        name: "name",
-        label: t("table_header.name"),
-        field: "name",
+        name: "integration_name",
+        label: t("query_params.gsc_name"),
+        field: "integration_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "product_code",
+        label: t("query_params.product_game_code"),
+        field: "product_code",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "product_name",
+        label: t("table_header.product"),
+        field: "product_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "game_type",
+        label: t("table_header.product_type"),
+        field: "game_type",
         sortable: false,
         align: "center"
       },
@@ -308,45 +356,27 @@
     return baseColumn
   })
 
-  const tableList = ref<Response.GameTypes>([])
+  const tableList = ref<Response.GetProductList>([])
 
-  const { search, tableData } = useSearch(getGameTypes)
+  const { search, tableData, totalSize } = useSearch(getEntranceMapList)
 
-  const showTableList = computed(() => {
-    const resultTableList = isAgentMode
-      ? tableList.value
-      : queryStore.gameTypeList.map((e) => {
-          return { game_type: e.value }
-        })
-    if (route.query.game_type) {
-      const gameType = parseInt(route.query.game_type as string)
-      return resultTableList.filter((e) => e.game_type === gameType)
-    }
-    return resultTableList
-  })
+  let catchQueryForm: Request.GetEntranceMapList
+  async function onSubmit(queryForm: Request.GetEntranceMapList) {
+    catchQueryForm = queryForm
+    catchQueryForm.lan = selectedLanguage.value
+    catchQueryForm.game_type = selectedGameType.value
 
-  const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
-    const agent_code = siteStore.agent_code.toLocaleLowerCase()
-    if (agent_code === "anip") {
-      if (gameType === GAME_TYPE.Enums.SLOT) {
-        return t("common.ecasino")
-      } else if (gameType === GAME_TYPE.Enums.SPORTBOOK) {
-        return t("common.sports_betting")
-      }
-    }
-    return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
-  })
-
-  async function getGameTypeList() {
-    if (!isAgentMode) return
-
-    await search()
-    const searchResult = tableData.value as Response.GameTypes
+    await search(queryForm)
+    const searchResult = tableData.value as Response.GetProductList
     tableList.value = searchResult.map((e) => {
       e.origin_position = e.position
       return e
     })
   }
+
+  const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
+    return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+  })
 
   const handlePositionInput = async (row: Response.GameTypeItem) => {
     const position = row.position * 1
@@ -388,7 +418,7 @@
     }
   })
   interface CustomizeItem {
-    lang: string
+    language_code: string
     enable_tab_image: boolean
     enable_square_image: boolean
     enable_wide_image: boolean
@@ -412,7 +442,7 @@
     },
     customize: [
       {
-        lang: "zh-tw",
+        language_code: "zh-tw",
         enable_tab_image: false,
         enable_square_image: false,
         enable_wide_image: false,
@@ -421,7 +451,7 @@
         wide_image_code: ""
       },
       {
-        lang: "en",
+        language_code: "en",
         enable_tab_image: false,
         enable_square_image: false,
         enable_wide_image: false,
@@ -444,7 +474,7 @@
       dialogData.customImageForm.square_image_code = ""
       dialogData.customImageForm.wide_image_code = ""
     } else {
-      const target = dialogData.customize.find((item) => item.lang === lang)
+      const target = dialogData.customize.find((item) => item.language_code === lang)
 
       if (target) {
         dialogData.customImageForm.enable_tab_image = target.enable_tab_image
@@ -499,7 +529,7 @@
         })*/
       } else {
         // 🔥 單一語系
-        const target = dialogData.customize.find((item) => item.lang === selectedImgLanguage.value)
+        const target = dialogData.customize.find((item) => item.language_code === selectedImgLanguage.value)
         if (target) {
           target.enable_tab_image = dialogData.customImageForm.enable_tab_image
           target.enable_square_image = dialogData.customImageForm.enable_square_image
@@ -509,7 +539,7 @@
           target.wide_image_code = dialogData.customImageForm.wide_image_code
         } else {
           dialogData.customize.push({
-            lang: selectedImgLanguage.value,
+            language_code: selectedImgLanguage.value,
             enable_tab_image: dialogData.customImageForm.enable_tab_image,
             enable_square_image: dialogData.customImageForm.enable_square_image,
             enable_wide_image: dialogData.customImageForm.enable_wide_image,
@@ -573,39 +603,23 @@
         position: "top",
         timeout: 300
       })
-      getGameTypeList()
+      onSubmit(catchQueryForm)
       closeEdit()
     }
   }
 
-  async function onSubmit(queryForm: Request.ProductManage) {
-    const { game_type, product_code, keyword } = queryForm
-    if (queryForm.keyword) {
-      router.push({
-        name: "ProductManageGameSetting",
-        query: {
-          game_type,
-          product_code,
-          keyword
-        }
-      })
-      return
-    }
-
-    if (queryForm.product_code) {
-      router.push({
-        name: "ProductManageSetting",
-        query: {
-          game_type,
-          code: product_code
-        }
-      })
-      return
-    }
-  }
-
   onMounted(async () => {
-    getGameTypeList()
+    await queryStore.getGameTypeListV2()
+    dropdownData.list = queryStore.gameTypeListV2.map((e) => {
+      const label = t(GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+      const value = e.value as number
+      return {
+        label,
+        value
+      }
+    })
+    selectedGameType.value = dropdownData.list[0].value
+    onSubmit(catchQueryForm)
   })
 </script>
 

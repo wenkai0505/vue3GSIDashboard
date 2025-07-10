@@ -480,8 +480,9 @@
     "taskName",
     "taskStatus",
     "integration",
-    "gscSwitchStatus",
-    "productStatus"
+    "integrationStatus",
+    "productStatus",
+    "gameTypeV2"
   ]
 
   // 映射配置和相應的name值
@@ -586,8 +587,9 @@
     useProductNames: "product_name",
     useProductGameName: "name",
     useProductGameCode: "code",
-    useGscSwitchStatus: "integration_status",
-    useProductStatus: "status"
+    useIntegrationStatus: "integration_status",
+    useProductStatus: "status",
+    useGameTypeV2: "game_type"
   }
 
   const resetFields = Object.keys(configToNameMap)

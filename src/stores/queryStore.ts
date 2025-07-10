@@ -12,6 +12,7 @@ import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
 import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
+import { getIntegrationList, getProductGameTypeV2 } from "@/api/productV2"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -123,18 +124,20 @@ export const useQueryStore = defineStore("queryStore", {
       memberTags: [] as Response.MemberTags[],
       reloadIntervalDropdown: [
         {
-          label: 'no_reload',
+          label: "no_reload",
           value: 0
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 15
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 30
         }
-      ] as DropdownType[]
+      ] as DropdownType[],
+      integration: [] as DropdownType[],
+      gameTypeListV2: [] as DropdownType[]
     }
   },
   actions: {
@@ -548,6 +551,45 @@ export const useQueryStore = defineStore("queryStore", {
       this.gameSiteDropdown = data.map((e) => {
         const label = e.title
         const value = e.value
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getIntegration() {
+      if (this.integration.length) {
+        return
+      }
+      const { data } = await getIntegrationList()
+      if (!data || !data.length) {
+        this.integration.length = 0
+        return
+      }
+
+      this.integration = data.map((e) => {
+        const label = e.name
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getGameTypeListV2() {
+      if (this.gameTypeListV2.length) {
+        return
+      }
+      const { data } = await getProductGameTypeV2()
+      if (!data || !data.length) {
+        this.gameTypeListV2.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.gameTypeListV2 = sortedData.map((e) => {
+        const label = e.game_type
+        const value = e.game_type
         return {
           label,
           value

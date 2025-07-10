@@ -41,5 +41,12 @@ declare module "axios" {
      * 預設為 false
      */
     usePlatform?: boolean
+
+    /**
+     * api語系
+     *
+     * 預設為 en
+     */
+    useLanguage?: string
   }
 }

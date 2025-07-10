@@ -21,7 +21,9 @@
           <q-td key="title" :props="props">
             {{ props.row.title }}
           </q-td>
-          <q-td key="icon" :props="props"> </q-td>
+          <q-td key="product_entrance_type" :props="props">
+            {{ $t(ENTRANCE_TYPE.I18nKeys[props.row.product_entrance_type as ENTRANCE_TYPE.Enums]) || "" }}
+          </q-td>
           <!-- 功能 -->
           <q-td key="actions" :props="props">
             <q-btn flat fab-mini color="blue" :to="{ name: 'CmsGameTypeEdit', params: { id: props.row.id } }">
@@ -54,7 +56,7 @@
   import { QTableProps } from "quasar"
   import { useCms } from "src/composables/useCms"
   import { useImage } from "src/hook/useImage"
-  import { CMS_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, ENTRANCE_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -86,9 +88,9 @@
         align: "center"
       },
       {
-        name: "icon",
+        name: "product_entrance_type",
         label: t("cms.entry_settings"),
-        field: "icon",
+        field: "product_entrance_type",
         sortable: false,
         align: "center"
       },
@@ -139,15 +141,15 @@
     openRemoveLoading()
 
     await handleDelCmsList({
-      type: CMS_TYPE.Enums.HOME,
+      type: CMS_TYPE.Enums.CATEGORYMANAGEMENT,
       id: dialogData.remove.id
     })
     closeRemoveLoading()
     closeRemove()
   }
 
-  onMounted(() => {
-    handleGetCmsList(CMS_TYPE.Enums.HOME)
+  onMounted(async () => {
+    handleGetCmsList(CMS_TYPE.Enums.CATEGORYMANAGEMENT)
   })
 </script>
 

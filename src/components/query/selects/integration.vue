@@ -1,5 +1,5 @@
 <template>
-  <!-- 產品類型 -->
+  <!-- 集成名稱 -->
   <querySelect
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
@@ -49,29 +49,15 @@
   })
 
   onMounted(async () => {
-    await queryStore.getGameTypeList()
-    if (!queryStore.gameTypeList.length) {
+    await queryStore.getIntegration()
+    if (!queryStore.integration.length) {
       dropdownData.list.length = 0
       return
     }
-    // const { data } = await getProductGameType({ only_actived: true })
-    // if (!data || !data.length) {
-    //   dropdownData.list.length = 0
-    //   return
-    // }
-    const agent_code = siteStore.agent_code.toLocaleLowerCase()
 
-    dropdownData.list = queryStore.gameTypeList.map((e) => {
-      let label = GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
-
-      if (agent_code === "anip") {
-        if (e.value === GAME_TYPE.Enums.SLOT) {
-          label = "common.ecasino"
-        } else if (e.value === GAME_TYPE.Enums.SPORTBOOK) {
-          label = "common.sports_betting"
-        }
-      }
-      const value = e.value as number
+    dropdownData.list = queryStore.integration.map((e) => {
+      const label = e.label
+      const value = e.value
       return {
         label,
         value
