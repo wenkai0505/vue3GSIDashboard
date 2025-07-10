@@ -142,6 +142,7 @@ export default {
     "br": "巴",
     "sp": "西",
     "ko": "韓",
+    "ar": "阿拉伯語",
     "promotion_settings": "晉級設置",
     "template_selection": "版型選擇",
     "deposit_method_settings": "存款方式設置",
@@ -373,6 +374,8 @@ export default {
     "agent_adjustment": "代理調整",
     "this_offer_blocked_tip1_2": "此筆因阻擋派發，請問是否仍要派發",
     "summary_tip": "提供會員自註冊日起至今的各項累計數據統計",
+    "add": "增加",
+    "subtract": "扣除",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -580,7 +583,10 @@ export default {
     "agent_quota": "代理額度調整",
     "personal_profit_loss": "個人盈虧",
     "risk_control_settings": "風控設定",
-    "chat_room": "聊天室"
+    "chat_room": "聊天室",
+    "product_management_image": "產品管理入口圖",
+    "category_management": "類別管理",
+    "invitation_roulette_adjustment": "旋轉次數調整"
   },
   "btn": {
     "query": "篩選",
@@ -673,7 +679,8 @@ export default {
     "download_images": "下載圖片",
     "add_quota": "增加額度",
     "remove_quota": "扣除額度",
-    "risk_control_lock": "風控鎖單"
+    "risk_control_lock": "風控鎖單",
+    "apply_all_languages": "全語系套用"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -842,7 +849,11 @@ export default {
     "gsc_name": "集成名稱",
     "gsc_switch_status": "集成開關狀態",
     "product_status": "產品開關狀態",
-    "product_code": "產品代碼"
+    "product_code": "產品代碼",
+    "product_names": "產品",
+    "product_game_code": "遊戲代碼",
+    "product_game_name": "遊戲名稱",
+    "issue": "期號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1312,7 +1323,10 @@ export default {
     "created_by_account": "操作人",
     "updated_time": "更新時間",
     "total_bet": "總投注金額",
-    "risk_control_reason": "風控原因"
+    "risk_control_reason": "風控原因",
+    "spin_count_type": "調整類型",
+    "subordinate_bet_all": "下級分配投注額",
+    "total_platform_bets": "平台總投注"
   },
   "message": {
     "success": "成功",
@@ -1433,7 +1447,13 @@ export default {
     "popImgUpload": "彈窗圖片上傳",
     "popWindowTitle": "彈窗標題",
     "view_all": "顯示查看全部",
-    "column_3": "3列滑動"
+    "column_3": "3列滑動",
+    "category_name": "類別名稱",
+    "entry_settings": "入口設定",
+    "add_platform": "新增平台",
+    "add_category": "新增類別",
+    "add_product": "新增產品",
+    "product_category": "產品類別"
   },
   "action_type": {
     "deposit": "存款",
@@ -1596,7 +1616,9 @@ export default {
     "please_select_preview_copy": "請選擇預覽文案",
     "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
     "active_member_cannot_empty": "「活躍會員數」不可為空",
-    "the_event_period_overlaps": "活動期間與現有活動重疊"
+    "the_event_period_overlaps": "活動期間與現有活動重疊",
+    "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢",
+    "error_code_332002": "請待結算完成後查看"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1887,7 +1909,15 @@ export default {
     "agent_language": "代理端語系",
     "Field name": "欄位名稱(預設)",
     "kyc_withdrawal_verification_settings": "KYC 提款驗證開關",
-    "enable_kyc_verification": "啟用KYC驗證"
+    "enable_kyc_verification": "啟用KYC驗證",
+    "character_length": "字符長度",
+    "include_upper_letters": "包含大小寫字母",
+    "include_numbers": "包含數字",
+    "include_special_characters": "包含特殊字符",
+    "password_composition_settings": "密碼組成設定",
+    "account_composition_settings": "帳號組成設定",
+    "account_rule": "設置範圍限制8-25，請再確認",
+    "password_rule": "設置範圍限制8-20，請再確認"
   },
   "site_operation_type": {
     "in_operation": "營運中",
@@ -2191,7 +2221,9 @@ export default {
     "postal_code": "郵遞區號",
     "job_type_details": "工作性質詳情",
     "income_source_details": "收入來源詳情",
-    "member_as_agents": "会员注册自动成为代理"
+    "member_as_agents": "会员注册自动成为代理",
+    "cpf": "CPF",
+    "registered_ip": "註冊 IP"
   },
   "member_customize_column": {
     "male": "男",

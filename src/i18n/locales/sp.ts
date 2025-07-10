@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Árabe",
     "promotion_settings": "Configuración de promoción",
     "template_selection": "Selección de plantilla",
     "deposit_method_settings": "Configuración del método de depósito",
@@ -373,6 +374,8 @@ export default {
     "agent_adjustment": "Ajuste de agente",
     "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para la distribución. ¿Desea continuar?",
     "summary_tip": "Proporciona un resumen de todos los datos acumulados para el miembro desde la fecha de registro.",
+    "add": "Agregar",
+    "subtract": "Restar",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -580,7 +583,10 @@ export default {
     "agent_quota": "Ajuste de cuota de agente",
     "personal_profit_loss": "Ganancias y Pérdidas Personales",
     "risk_control_settings": "Configurar control de riesgos",
-    "chat_room": "Sala de chat"
+    "chat_room": "Sala de chat",
+    "product_management_image": "Imagen de acceso a gestión de productos",
+    "category_management": "Gestión de categorías",
+    "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta"
   },
   "btn": {
     "query": "parámetros",
@@ -673,7 +679,8 @@ export default {
     "download_images": "Descargar imágenes",
     "add_quota": "Agregar cuota",
     "remove_quota": "Eliminar cuota",
-    "risk_control_lock": "Pedido bloqueado por control de riesgo"
+    "risk_control_lock": "Pedido bloqueado por control de riesgo",
+    "apply_all_languages": "Aplicar a todos los idiomas"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -842,7 +849,11 @@ export default {
     "gsc_name": "Nombre de integración",
     "gsc_switch_status": "Estado del interruptor de integración",
     "product_status": "Estado del interruptor del producto",
-    "product_code": "Código de producto"
+    "product_code": "Código de producto",
+    "product_names": "Producto",
+    "product_game_code": "Código de juego",
+    "product_game_name": "Nombre del juego",
+    "issue": "Problema"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1312,7 +1323,10 @@ export default {
     "created_by_account": "Operador",
     "updated_time": "Tiempo Actualizado",
     "total_bet": "Total de Apuestas",
-    "risk_control_reason": "Razón del control de riesgos"
+    "risk_control_reason": "Razón del control de riesgos",
+    "spin_count_type": "Tipo de Ajuste",
+    "subordinate_bet_all": "Distribución de apuestas subordinadas",
+    "total_platform_bets": "Total de apuestas de la plataforma"
   },
   "message": {
     "success": "Éxito",
@@ -1433,7 +1447,13 @@ export default {
     "popImgUpload": "Subida de Imagen Emergente",
     "popWindowTitle": "Título de la Ventana Emergente",
     "view_all": "Mostrar Ver Todo",
-    "column_3": "Desplazamiento de 3 columnas"
+    "column_3": "Desplazamiento de 3 columnas",
+    "category_name": "Nombre de categoría",
+    "entry_settings": "Configuración de entrada",
+    "add_platform": "Agregar plataforma",
+    "add_category": "Agregar categoría",
+    "add_product": "Agregar producto",
+    "product_category": "Categoría de producto"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -1596,7 +1616,9 @@ export default {
     "please_select_preview_copy": "Por favor selecciona el texto de vista previa",
     "the_number_active_members_cannot_less": "El número de miembros activos no puede ser menor o igual a",
     "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'",
-    "the_event_period_overlaps": "El período del evento se superpone con un evento existente"
+    "the_event_period_overlaps": "El período del evento se superpone con un evento existente",
+    "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência.",
+    "error_code_332002": "Por favor, verifique novamente após a conclusão do pagamento."
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -1887,7 +1909,15 @@ export default {
     "agent_language": "Idioma del agente",
     "Field name": "Nombre del campo",
     "kyc_withdrawal_verification_settings": "Requiere Verificación KYC para Retiros",
-    "enable_kyc_verification": "Habilitar Verificación KYC"
+    "enable_kyc_verification": "Habilitar Verificación KYC",
+    "character_length": "Longitud del carácter",
+    "include_upper_letters": "Incluir letras mayúsculas y minúsculas",
+    "include_numbers": "Incluir números",
+    "include_special_characters": "Incluir caracteres especiales",
+    "password_composition_settings": "Configuración de composición de contraseña",
+    "account_composition_settings": "Configuración de composición de cuenta",
+    "account_rule": "El rango debe ser de 8 a 25, verifique nuevamente",
+    "password_rule": "El rango debe ser de 8 a 20, verifique nuevamente"
   },
   "site_operation_type": {
     "in_operation": "En funcionamiento",
@@ -2191,7 +2221,9 @@ export default {
     "postal_code": "Código Postal",
     "job_type_details": "Detalles del Tipo de Trabajo",
     "income_source_details": "Detalles de la Fuente de Ingresos",
-    "member_as_agents": "Los miembros se registran automáticamente como agentes"
+    "member_as_agents": "Los miembros se registran automáticamente como agentes",
+    "cpf": "CPF",
+    "registered_ip": "IP Registrado"
   },
   "member_customize_column": {
     "male": "Masculino",
