@@ -537,9 +537,9 @@
           <div class="q-my-md">
             {{ $t("table_header.withdrawal_info") }}
           </div>
-          <div v-for="(item, index) in dialogData.detail.images" :key="index" class="column items-center q-mb-lg">
+          <div v-for="(item, index) in dialogData.detail.images" :key="`${item.upload_at}-${index}`" class="column items-center q-mb-lg">
             <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
-            <q-img :src="item.path" alt="withdrawal_info" width="300px" />
+            <q-img :src="`${item.path}?t=${Date.now()}`" alt="withdrawal_info" width="300px" />
           </div>
           <div class="q-my-md">
             {{ $t("table_header.private_remark") }}

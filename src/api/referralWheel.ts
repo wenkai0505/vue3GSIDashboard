@@ -1,0 +1,21 @@
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+
+import { get, post, put, deleteData } from "@/utils/request"
+import { format } from "date-fns"
+
+export const getReferralWheel = (params: any) => {
+  const payload = {
+    date: params.start ? format(new Date(parseInt(params.start)), "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") : ""
+  }
+
+  return get<Response.GetReferralWheel>("/referral_wheel/", payload, {
+    name: "getReferralWheel"
+  })
+}
+
+export const exportReferralWheel = (id: number) => {
+  return get<Response.ExportReferralWheel>(`referral_wheel/report/${id}`, {}, {
+    name: "exportReferralWheel"
+  })
+}

@@ -228,7 +228,7 @@ export function useCms() {
       contact_lang: clone(titleLangObj.value),
       icon: "",
       selected_icon: "",
-      arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
+      arrangement: CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL,
       entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
       display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
       display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
@@ -243,7 +243,9 @@ export function useCms() {
       pop_up_img: [],
       comfirm_button_lang: clone(titleLangObj.value),
       reject_button_lang: clone(titleLangObj.value),
-      pop_up_content: ""
+      pop_up_content: "",
+      arrangement_row_pc: 0,
+      arrangement_row_mob: 0
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -266,7 +268,7 @@ export function useCms() {
         contact_lang: clone(titleLangObj.value),
         icon: "",
         selected_icon: "",
-        arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
+        arrangement: CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL,
         entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
         display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
         display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
@@ -281,7 +283,9 @@ export function useCms() {
         pop_up_img: [],
         comfirm_button_lang: clone(titleLangObj.value),
         reject_button_lang: clone(titleLangObj.value),
-        pop_up_content: ""
+        pop_up_content: "",
+        arrangement_row_pc: 0,
+        arrangement_row_mob: 0
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -397,6 +401,9 @@ export function useCms() {
     cmsForm.value.setting.comfirm_button_lang = item.setting.comfirm_button_lang
     cmsForm.value.setting.reject_button_lang = item.setting.reject_button_lang
     cmsForm.value.setting.pop_up_content = item.setting.pop_up_content ?? ""
+
+    cmsForm.value.setting.arrangement_row_pc = item.setting.payload.arrangement_row_pc ?? 0
+    cmsForm.value.setting.arrangement_row_mob = item.setting.payload.arrangement_row_mob ?? 0
 
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {

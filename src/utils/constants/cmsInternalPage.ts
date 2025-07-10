@@ -81,7 +81,16 @@ export enum Enums {
   MEMBER_LEVEL = 27,
 
   /** 內部彈窗 */
-  INTERNAL_POP = 28
+  INTERNAL_POP = 28,
+
+  /** 股東盤 */
+  SHAREHOLDER_STRATEGY = 29,
+
+  /** ai */
+  AI_AGENT = 30,
+
+  /** 聊天室 */
+  CHAT_ROOM = 31
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -112,5 +121,8 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.STRATEGY_DETAIL]: "menu.agentDetails",
   [Enums.REFERRAL_REBATE]: "menu.referral_commission_management",
   [Enums.MEMBER_LEVEL]: "menu.member_level",
-  [Enums.INTERNAL_POP]: "menu.internal_popup"
+  [Enums.INTERNAL_POP]: "menu.internal_popup",
+  [Enums.SHAREHOLDER_STRATEGY]: "menu.shareholder_proxy",
+  [Enums.AI_AGENT]: "menu.ai_agent",
+  [Enums.CHAT_ROOM]: "menu.chat_room"
 }

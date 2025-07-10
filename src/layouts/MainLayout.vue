@@ -199,8 +199,10 @@
         <router-view v-if="isLoading" />
       </q-page>
     </q-page-container>
+    <AIHelper />
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
+  <AddGiftDdetails />
 </template>
 
 <script lang="ts">
@@ -235,6 +237,8 @@
   import { useLanguage } from "src/composables/useLanguage"
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
+  import AIHelper from "@/components/ai/Helper.vue"
+  import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
 
   export default defineComponent({
     name: "MainLayout",
@@ -243,7 +247,9 @@
       BreadcrumbBar,
       Clock,
       ChangePassword,
-      SoundNotify
+      SoundNotify,
+      AIHelper,
+      AddGiftDdetails
       // EssentialLink,
       // Messages
     },
@@ -358,6 +364,11 @@
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           let menuShows = route.meta.menuShow.includes(appMode)
+
+          //信用版強制隱藏
+          if (route.meta.menuShow.includes("credit") && siteStore.isCredit) {
+            menuShows = false
+          }
 
           //權限管理-主選單,總控暫時不判斷
           if (route.meta.permission && menuShows && route.path !== "/Home") {

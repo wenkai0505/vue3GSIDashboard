@@ -297,6 +297,15 @@ export type IQueryConfig = {
   /*啟用可否投注 */
   useBettingStatus?: boolean
 
+  /*啟用活動結算狀態 */
+  useProgressStatus?: boolean
+
+  /** 是否啟用股東帳號 */
+  useShareholderAccount?: boolean
+
+  /** 是否啟用股東級數 */
+  useShareholderLevel?: boolean
+
   [key: string]:
     | boolean
     | string
@@ -389,6 +398,9 @@ export type IQueryParams = {
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
   bettingStatus?: CONSTANTS.STATUS.Enums
+  progressStatus?: number
+  shareholderAccount?: string
+  shareholderLevel?: number
   [key: string]:
     | string
     | string[]

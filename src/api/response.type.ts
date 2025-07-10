@@ -37,7 +37,8 @@ import {
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
-  INPUT_TYPE
+  INPUT_TYPE,
+  AI_HELPER_EVENT
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -87,6 +88,8 @@ export type GetSettings = {
   withdraw_kyc_verify: number
   is_bulk_data: number
   agent_code: string
+  bo_ai_helper: number
+  auto_be_shareholder: number
 }
 
 export type GetLanSettings = {
@@ -1604,6 +1607,37 @@ export type GetPromotionReviewItem = {
 
 export type GetPromotionReviewList = GetPromotionReviewItem[]
 
+export type GetInvitationBonus = {
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  payout_method: number
+  turnover_rate: number
+  i18n: I18nTab<EventInfo>
+  labels: number[]
+  levels: {
+    level_name: string
+    level: number
+    active_member_count: number | string
+    rewards: {
+      currency_id: number
+      reward_amount: number | string
+    }[]
+  }[]
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type GetInvitationBonusDetail = {
+  campaign_id: number
+  event_id: number
+  id: number
+  blocked_count: number
+}
+
 export type monitoringSettingItem = {
   id: number
   monitoring_type: MONITORING_TYPE.Enums
@@ -2311,6 +2345,8 @@ export type CmsSettingItem = {
     opening_method: CMS_OPENING_METHOD.Enums
     row_show_pc: number
     row_show_mob: number
+    arrangement_pc_row: number
+    arrangement_mob_row: number
   }
   logo_sort: string[]
   updated_time: number
@@ -2400,6 +2436,57 @@ export type GiftQuota = {
   }
 }
 
+export interface AIHelperEvent {
+  [key: string]: any
+  event: AI_HELPER_EVENT.Enums
+}
+
+export interface AICompleteGiftDetail {
+  account: string
+  name: string
+  amount: string
+  rate: string
+}
+
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  total_deposit: number
+  total_valid_bet: number
+  commission_cap: number
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+}
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}
+
 export type GetAuroraOverviewReportItem = {
   date: string
   agent_code: string
@@ -2422,6 +2509,43 @@ export type GetAuroraOverviewReportItem = {
 }
 
 export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
+
+export type GetMemberStatisticsItem = {
+  currency_id: CURRENCY_TYPE.Enums
+  total_deposit: string
+  total_profit: string
+  total_withdraw: string
+}
+
+export type GetMemberStatistics = GetMemberStatisticsItem[]
+export type GetMemberAgentQuotaItem = {
+  code: string
+  member_id: number
+  member_account: string
+  currency_id: number
+  currency_code: string
+  amount: string
+  type: number
+  created_at: string
+  created_by: number
+  created_by_account: string
+}
+
+export type GetMemberAgentQuotaList = GetMemberAgentQuotaItem[]
+export type GetReferralWheel = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type ExportReferralWheel = {
+  export_uuid: string
+}
 
 export type GetRiskControl = {
   settings: {

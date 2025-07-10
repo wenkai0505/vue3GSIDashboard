@@ -142,6 +142,7 @@ export default {
     "br": "",
     "sp": "",
     "ko": "",
+    "ar": "",
     "promotion_settings": "",
     "template_selection": "",
     "deposit_method_settings": "",
@@ -258,6 +259,7 @@ export default {
     "edit_monitoring_alerts": "",
     "warning_amount": "",
     "game_list": "",
+    "single_entry": "",
     "please_enter_title": "",
     "export": "",
     "virtualSport": "",
@@ -367,6 +369,13 @@ export default {
     "bm": "",
     "numbers_only": "",
     "choose_publish_platform": "",
+    "agent_quota_adjustment": "Pag-aayos ng Quota ng Ahente",
+    "agent_quota": "Quota ng Ahente",
+    "agent_adjustment": "Pag-aayos ng Ahente",
+    "this_offer_blocked_tip1_2": "",
+    "summary_tip": "Nagbibigay ng buod ng lahat ng naipon na data para sa miyembro mula sa petsa ng pagpaparehistro.",
+    "add": "Magdagdag",
+    "subtract": "Bawasan",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -407,6 +416,9 @@ export default {
     "username": "",
     "remark": "",
     "file_download": "",
+    "confirm_proceed_payment": "",
+    "confirm_reject_payment": "",
+    "opening_method": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -565,7 +577,14 @@ export default {
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
-    "invitation_roulette": "Imbitasyon Rulito"
+    "invitation_roulette": "Imbitasyon Rulito",
+    "agent_quota": "Pag-aayos ng Quota ng Ahente",
+    "personal_profit_loss": "Personal na Kita at Pagkalugi",
+    "risk_control_settings": "",
+    "chat_room": "",
+    "product_management_image": "",
+    "category_management": "",
+    "invitation_roulette_adjustment": "Pagsasaayos ng Pag-ikot ng Roulette"
   },
   "btn": {
     "query": "",
@@ -655,7 +674,11 @@ export default {
     "add_schedule": "",
     "purchase_point_credits": "",
     "submit_order": "",
-    "download_images": "I-download ang mga larawan"
+    "download_images": "I-download ang mga larawan",
+    "add_quota": "Magdagdag ng Quota",
+    "remove_quota": "Alisin ang Quota",
+    "risk_control_lock": "",
+    "apply_all_languages": ""
   },
   "game": {
     "bingoKitty": "",
@@ -819,7 +842,16 @@ export default {
     "x_second": "",
     "no_reload": "",
     "is_betting": "",
-    "aurora_admin_agent_account": ""
+    "aurora_admin_agent_account": "",
+    "code": "Kodigo",
+    "gsc_name": "",
+    "gsc_switch_status": "",
+    "product_status": "",
+    "product_code": "",
+    "product_names": "",
+    "product_game_code": "",
+    "product_game_name": "",
+    "issue": "Isyu"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1079,6 +1111,7 @@ export default {
     "deposit_and_withdrawal_number": "",
     "motion": "",
     "total_deposit": "",
+    "total_withdraw": "Kabuuang Pag-withdraw",
     "auditors": "",
     "agent_ID": "",
     "site_operation": "",
@@ -1127,6 +1160,7 @@ export default {
     "total_bet_amount": "",
     "total_effective_bet_amount": "",
     "total_profit_and_loss_amount": "",
+    "total_profit": "Kabuuang Kita at Pagkalugi",
     "total_activity_amount": "",
     "no_distribute_reason": "",
     "bank_card_name": "",
@@ -1177,7 +1211,7 @@ export default {
     "failure_message": "",
     "new_users": "",
     "first_depositors_count": "",
-    "first_deposit_amount": "",
+    "first_deposit_amount": "Unang Halaga ng Deposito",
     "avg_first_deposit_amount": "",
     "retained_deposit_users": "",
     "depositors_count": "",
@@ -1279,7 +1313,16 @@ export default {
     "repeat_schedule": "",
     "publish_date": "",
     "created_by": "",
-    "language": ""
+    "language": "",
+    "issue_no": "",
+    "last_updated": "",
+    "first_deposit_at": "Unang Oras ng Deposito",
+    "cumulative_valid_new_members": "",
+    "created_by_account": "Operator",
+    "updated_time": "Oras ng Pag-update",
+    "total_bet": "Kabuuang Halaga ng Taya",
+    "risk_control_reason": "",
+    "spin_count_type": "Uri ng Pagsasaayos"
   },
   "message": {
     "success": "",
@@ -1298,7 +1341,10 @@ export default {
     "level_id_cannot_be_empty": "",
     "cancellation_successful": "",
     "cancellation_failed": "",
-    "published_successfully": ""
+    "published_successfully": "",
+    "agent_quota_error": "Ang tinukoy na account ay hindi isang ahente at hindi maiaayos ang quota.",
+    "agent_quota_no_balance": "Ahente ay walang sapat na balanse. Hindi makumpleto ang operasyon ng kredito.",
+    "order_locked_successfully": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1357,6 +1403,7 @@ export default {
   },
   "cms": {
     "single_column_slide": "",
+    "multiple_rows_scroll": "",
     "multiple_columns": "",
     "custom_sorting": "",
     "random_sorting": "",
@@ -1380,6 +1427,7 @@ export default {
     "supplier_sorting": "",
     "click_add_entrance": "",
     "display_quantity_per_colum": "",
+    "how_many_rows": "",
     "page_address": "",
     "page_url": "",
     "about_us": "",
@@ -1394,7 +1442,14 @@ export default {
     "playerRejectButton": "",
     "popImgUpload": "",
     "popWindowTitle": "",
-    "view_all": ""
+    "view_all": "",
+    "column_3": "",
+    "category_name": "",
+    "entry_settings": "",
+    "add_platform": "",
+    "add_category": "",
+    "add_product": "",
+    "product_category": ""
   },
   "action_type": {
     "deposit": "",
@@ -1554,7 +1609,11 @@ export default {
     "please_generate_image": "",
     "please_select_KOL_account": "",
     "download_failed": "Nabigo ang pag-download",
-    "please_select_preview_copy": ""
+    "please_select_preview_copy": "",
+    "the_number_active_members_cannot_less": "",
+    "active_member_cannot_empty": "",
+    "the_event_period_overlaps": "",
+    "error_code_332001": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1769,7 +1828,9 @@ export default {
     "add_invitation_bonus": "",
     "edit_invitation_bonus": "",
     "active_criteria": "",
-    "membership_level": ""
+    "membership_level": "",
+    "please_enter_reward_amount": "",
+    "please_enter_active_members": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -1843,7 +1904,15 @@ export default {
     "agent_language": "",
     "Field name": "",
     "kyc_withdrawal_verification_settings": "",
-    "enable_kyc_verification": ""
+    "enable_kyc_verification": "",
+    "character_length": "",
+    "include_upper_letters": "",
+    "include_numbers": "",
+    "include_special_characters": "",
+    "password_composition_settings": "",
+    "account_composition_settings": "",
+    "account_rule": "",
+    "password_rule": ""
   },
   "site_operation_type": {
     "in_operation": "",
@@ -1908,7 +1977,10 @@ export default {
     "fail": "",
     "failed_tag_blocking": "",
     "order_locked": "",
-    "membership_cancelled": ""
+    "membership_cancelled": "",
+    "risk_control_progress": "",
+    "risk_control_locked": "",
+    "waiting_for_callback": ""
   },
   "first_deposit_type": {
     "yes": "",
@@ -2144,7 +2216,9 @@ export default {
     "postal_code": "",
     "job_type_details": "",
     "income_source_details": "",
-    "member_as_agents": ""
+    "member_as_agents": "",
+    "cpf": "",
+    "registered_ip": "Nakarehistrong IP"
   },
   "member_customize_column": {
     "male": "",
@@ -2298,5 +2372,15 @@ export default {
     "processing": "",
     "success": "",
     "failed": ""
+  },
+  "progress_status": {},
+  "risk_control_settings": {
+    "withdrawal_risk_control_toggle": "",
+    "withdrawal_risk_control_conditions": "",
+    "first_withdrawal": "",
+    "bonus_claimed": "",
+    "total_withdrawal": "",
+    "withdrawal_amount_than": "",
+    "withdrawal_amount_than_set": ""
   }
 };

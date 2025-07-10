@@ -363,8 +363,11 @@ export default {
     "published": "Telah diterbitkan",
     "current_version": "Versi Semasa",
     "calculating": "Sedang mengira",
+<<<<<<< HEAD
+=======
     "scheduling": "Menjadualkan",
     "bm": "Bahasa Melayu",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -559,8 +562,12 @@ export default {
     "ai_settings": "Tetapan AI",
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
+<<<<<<< HEAD
+    "sales_assistant": "Pembantu Jualan"
+=======
     "sales_assistant": "Pembantu Jualan",
     "ai_kol_post_schedule": "Jadual Siaran AI KOL"
+>>>>>>> main
   },
   "btn": {
     "query": "Parameter",
@@ -646,8 +653,12 @@ export default {
     "check_the_details": "Semak butiran",
     "add_call_tasks": "Tambah tugas panggilan",
     "translate": "Butang Terjemahan",
+<<<<<<< HEAD
+    "recalculate": "Kira semula"
+=======
     "recalculate": "Kira semula",
     "add_schedule": "Tambah Jadual"
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1262,6 +1273,9 @@ export default {
     "task_name": "Panggil Nama Tugas",
     "import_number": "Jumlah Import Berjaya",
     "answer_number": "Bilangan Jawaban",
+<<<<<<< HEAD
+    "other_fees": "Caj lain"
+=======
     "other_fees": "Caj lain",
     "post_type": "Jenis Siaran",
     "post_schedule": "Jadual Siaran",
@@ -1270,6 +1284,7 @@ export default {
     "publish_date": "Tarikh & Masa Siaran",
     "created_by": "Dicipta oleh",
     "language": "Bahasa"
+>>>>>>> main
   },
   "message": {
     "success": "Berjaya",

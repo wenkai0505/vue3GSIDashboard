@@ -1095,6 +1095,71 @@ export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
 }
 
+export type InvitationBonusInfo = {
+  language: LANGUAGE_TYPE.Enums
+  title: string
+  description_page: string
+  images: string
+}
+export type InvitationBonusLevel = {
+  level_name: string
+  level: number
+  active_member_count: number | string
+  rewards: {
+    currency_id: number
+    reward_amount: number | string
+  }[]
+}[]
+export type AddInvitationBonusItem = {
+  content_setting: PromotionInfo[]
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  period_start_at: string
+  period_end_at: string
+  payout_method: number
+  turnover_rate: number
+  i18n: InvitationBonusInfo[]
+  labels: number[]
+  levelData: InvitationBonusLevel
+  levels: InvitationBonusLevel
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type UpdateInvitationBonusItem = AddInvitationBonusItem & {
+  id?: number
+}
+
+export type GetInvitationBonusList = BaseRequest & {
+  settlement_enabled?: boolean | number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+
+export type GetInvitationBonusEventList = BaseRequest & {
+  payout_method?: number
+  rewardType?: number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+export type GetInvitationBonusDetail = BaseRequest & {
+  campaign_id: number
+  event_id: number
+  entry_id: number
+  parent_id: number
+  active_member_count: number
+}
+
 export type CollaborationContent = {
   lang: LANGUAGE_TYPE.Enums
   title: string
@@ -1659,6 +1724,8 @@ export type CmsSettingItem = {
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
   pop_up_content: string
+  arrangement_row_pc: number
+  arrangement_row_mob: number
 }
 
 export type CmsEntranceItem = {
@@ -1774,10 +1841,130 @@ export type GetCollaborationDomain = BaseRequest & {
   size: number
 }
 
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number | string
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  currency_code: string
+  total_deposit: number | string
+  total_valid_bet: number | string
+  commission_cap: number | string
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+  rate_base: number
+}
+
+export type UpdateShareholderProxyItem = AddShareholderProxyItem & {
+  id?: number
+}
+
+export type getShareholdersAccountSettings = BaseRequest & {
+  account?: string
+  member_id?: number
+  tier?: number
+  start_time?: string
+  end_time?: string
+  start?: number
+  end?: number
+  status?: string
+}
+
+export type GetShareholdersDetailList = BaseRequest & {
+  memberAccount?: string
+  currency?: string
+  start: number
+  end: number
+}
+
+export type GetShareholdersDetails = BaseRequest & {
+  id?: number | string
+  group_name?: string
+  currency?: string
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
+export type ShareholdersCancell = BaseRequest & {
+  id?: string
+  currency_id?: string
+  dispatch_type?: string
+}
+
+export type ShareholdersDistribution = BaseRequest & {
+  id?: number
+  event_id?: number | string
+  entry_id?: number | string
+  force?: boolean
+}
+export type GetShareholderNested = BaseRequest & {
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}
+
 export type GetAuroraOverviewReportList = BaseRequest & {
   auroraAdminAgentAccount: string
   start: number
   end: number
+}
+
+export type GetMemberAgentQuotaList = BaseRequest & {
+  code: string
+  account: string
+  currency_id: number
+  type: number
+  start: number
+  end: number
+}
+
+export type GetMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+}
+
+export type EditMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+  type: number
+  amount: number
+}
+export type GetReferralWheel = {
+  date?: string
+}
+
+export type GetAgentWagerGameHistory = BaseRequest & {
+  code: string
+  productCode: number
 }
 
 export type GetRiskControl = {
