@@ -537,7 +537,11 @@
           <div class="q-my-md">
             {{ $t("table_header.withdrawal_info") }}
           </div>
-          <div v-for="(item, index) in dialogData.detail.images" :key="`${item.upload_at}-${index}`" class="column items-center q-mb-lg">
+          <div
+            v-for="(item, index) in dialogData.detail.images"
+            :key="`${item.upload_at}-${index}`"
+            class="column items-center q-mb-lg"
+          >
             <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
             <q-img :src="`${item.path}?t=${Date.now()}`" alt="withdrawal_info" width="300px" />
           </div>
@@ -1410,9 +1414,9 @@
   //風控
   const riskReasonMap: Record<number, string> = {
     1: "risk_control_settings.first_withdrawal",
-    2: "risk_control_settings.total_withdrawal",
+    2: "risk_control_settings.withdrawal_amount_than_set",
     3: "risk_control_settings.bonus_claimed",
-    4: "risk_control_settings.withdrawal_amount_than_set"
+    4: "risk_control_settings.total_withdrawal"
   }
   const {
     dialog: riskAgreeDialog,
