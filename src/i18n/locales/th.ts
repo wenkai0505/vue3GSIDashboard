@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "การปรับตัวแทน",
     "this_offer_blocked_tip1_2": "รายการนี้ถูกบล็อกการแจกจ่าย ต้องการดำเนินการต่อหรือไม่？",
     "summary_tip": "登録日からの累積データの概要を提供",
+    "add": "เพิ่ม",
+    "subtract": "หักออก",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
     "chat_room": "ห้องแชท",
     "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า",
-    "category_management": "การจัดการหมวดหมู่"
+    "category_management": "การจัดการหมวดหมู่",
+    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -677,7 +680,9 @@ export default {
     "add_quota": "เพิ่มโควต้า",
     "remove_quota": "ลดโควต้า",
     "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง",
-    "apply_all_languages": "นำไปใช้กับทุกภาษา"
+    "apply_all_languages": "นำไปใช้กับทุกภาษา",
+    "add_times": "เพิ่มจำนวนครั้ง",
+    "remove_times": "ลบจำนวนครั้ง"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -849,7 +854,8 @@ export default {
     "product_code": "รหัสสินค้า",
     "product_names": "ผลิตภัณฑ์",
     "product_game_code": "รหัสเกม",
-    "product_game_name": "ชื่อเกม"
+    "product_game_name": "ชื่อเกม",
+    "issue": "หมายเลขงวด"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1319,7 +1325,14 @@ export default {
     "created_by_account": "ผู้ดำเนินการ",
     "updated_time": "เวลาที่อัปเดต",
     "total_bet": "จำนวนเงินเดิมพันรวม",
-    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง"
+    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง",
+    "spin_count_type": "ประเภทการปรับ",
+    "subordinate_bet_all": "การจัดสรรการเดิมพันของสายงาน",
+    "total_platform_bets": "ยอดเดิมพันรวมของแพลตฟอร์ม",
+    "spin_count_before": "การหมุนก่อนการเปลี่ยนแปลง",
+    "spin_count": "จำนวนการหมุน",
+    "spin_count_after": "การหมุนหลังการเปลี่ยนแปลง",
+    "change_at": "เวลาเปลี่ยนแปลง"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1610,7 +1623,8 @@ export default {
     "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
     "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
-    "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า"
+    "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
+    "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1827,7 +1841,8 @@ export default {
     "active_criteria": "เงื่อนไขความเคลื่อนไหว",
     "membership_level": "ระดับสมาชิก",
     "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
-    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่"
+    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่",
+    "adjustment_times": "จำนวนการเปลี่ยนแปลง"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

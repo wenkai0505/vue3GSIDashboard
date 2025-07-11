@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "এজেন্ট সমন্বয়",
     "this_offer_blocked_tip1_2": "এই এন্ট্রিটি বিতরণে বাধা পেয়েছে। আপনি কি তাও বিতরণ করতে চান?",
     "summary_tip": "নিবন্ধনের তারিখ থেকে সদস্যের জন্য সমস্ত জমা দেওয়া ডেটার একটি সারসংক্ষেপ প্রদান করে।",
+    "add": "যোগ করা",
+    "subtract": "বিয়োগ করা",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "ঝুঁকি নিয়ন্ত্রণ সেটিংস",
     "chat_room": "চ্যাটরুম",
     "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ",
-    "category_management": "বিভাগ ব্যবস্থাপনা"
+    "category_management": "বিভাগ ব্যবস্থাপনা",
+    "invitation_roulette_adjustment": "রুলেট স্পিন সমন্বয়"
   },
   "btn": {
     "query": "প্যারাম",
@@ -677,7 +680,9 @@ export default {
     "add_quota": "কোটা বাড়ান",
     "remove_quota": "কোটা কমান",
     "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে",
-    "apply_all_languages": "সব ভাষায় প্রয়োগ করুন"
+    "apply_all_languages": "সব ভাষায় প্রয়োগ করুন",
+    "add_times": "সংখ্যা বাড়ানো",
+    "remove_times": "সংখ্যা কমানো"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -849,7 +854,8 @@ export default {
     "product_code": "পণ্যের কোড",
     "product_names": "পণ্য",
     "product_game_code": "গেম কোড",
-    "product_game_name": "গেমের নাম"
+    "product_game_name": "গেমের নাম",
+    "issue": "ইস্যু"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1319,7 +1325,14 @@ export default {
     "created_by_account": "অপারেটর",
     "updated_time": "আপডেট সময়",
     "total_bet": "মোট বাজির পরিমাণ",
-    "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ"
+    "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ",
+    "spin_count_type": "সমন্বয় প্রকার",
+    "subordinate_bet_all": "নিম্নতর বাজির বরাদ্দ",
+    "total_platform_bets": "মোট প্ল্যাটফর্ম বাজি",
+    "spin_count_before": "পরিবর্তনের আগে ঘূর্ণন সংখ্যা",
+    "spin_count": "ঘূর্ণন সংখ্যা",
+    "spin_count_after": "পরিবর্তনের পর ঘূর্ণন সংখ্যা",
+    "change_at": "পরিবর্তনের সময়"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1610,7 +1623,8 @@ export default {
     "the_number_active_members_cannot_less": "সক্রিয় সদস্য সংখ্যা কম বা সমান হওয়া যাবে না",
     "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না",
     "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
-    "error_code_332001": ""
+    "error_code_332001": "",
+    "error_code_332002": ""
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -1827,7 +1841,8 @@ export default {
     "active_criteria": "সক্রিয় শর্ত",
     "membership_level": "সদস্য স্তর",
     "please_enter_reward_amount": "অনুগ্রহ করে পুরস্কারের পরিমাণ লিখুন",
-    "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন"
+    "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন",
+    "adjustment_times": "পরিবর্তনের সংখ্যা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

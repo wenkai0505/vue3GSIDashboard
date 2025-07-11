@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "代理調整",
     "this_offer_blocked_tip1_2": "此筆因阻擋派發，請問是否仍要派發",
     "summary_tip": "提供會員自註冊日起至今的各項累計數據統計",
+    "add": "增加",
+    "subtract": "扣除",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "風控設定",
     "chat_room": "聊天室",
     "product_management_image": "產品管理入口圖",
-    "category_management": "類別管理"
+    "category_management": "類別管理",
+    "invitation_roulette_adjustment": "旋轉次數調整"
   },
   "btn": {
     "query": "篩選",
@@ -677,7 +680,9 @@ export default {
     "add_quota": "增加額度",
     "remove_quota": "扣除額度",
     "risk_control_lock": "風控鎖單",
-    "apply_all_languages": "全語系套用"
+    "apply_all_languages": "全語系套用",
+    "add_times": "增加次數",
+    "remove_times": "扣除次數"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -849,7 +854,8 @@ export default {
     "product_code": "產品代碼",
     "product_names": "產品",
     "product_game_code": "遊戲代碼",
-    "product_game_name": "遊戲名稱"
+    "product_game_name": "遊戲名稱",
+    "issue": "期號"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1319,7 +1325,14 @@ export default {
     "created_by_account": "操作人",
     "updated_time": "更新時間",
     "total_bet": "總投注金額",
-    "risk_control_reason": "風控原因"
+    "risk_control_reason": "風控原因",
+    "spin_count_type": "調整類型",
+    "subordinate_bet_all": "下級分配投注額",
+    "total_platform_bets": "平台總投注",
+    "spin_count_before": "異動前次數",
+    "spin_count": "異動次數",
+    "spin_count_after": "異動後次數",
+    "change_at": "異動時間"
   },
   "message": {
     "success": "成功",
@@ -1610,7 +1623,8 @@ export default {
     "the_number_active_members_cannot_less": "活躍會員人數不可小於或等於",
     "active_member_cannot_empty": "「活躍會員數」不可為空",
     "the_event_period_overlaps": "活動期間與現有活動重疊",
-    "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢"
+    "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢",
+    "error_code_332002": "請待結算完成後查看"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1827,7 +1841,8 @@ export default {
     "active_criteria": "活躍條件",
     "membership_level": "會員等級",
     "please_enter_reward_amount": "請輸入獎勵金額",
-    "please_enter_active_members": "請輸入活躍會員人數"
+    "please_enter_active_members": "請輸入活躍會員人數",
+    "adjustment_times": "異動次數"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

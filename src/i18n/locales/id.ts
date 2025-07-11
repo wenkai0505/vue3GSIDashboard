@@ -374,6 +374,8 @@ export default {
     "agent_adjustment": "Penyesuaian Agen",
     "this_offer_blocked_tip1_2": "Entri ini diblokir untuk distribusi. Apakah Anda masih ingin melanjutkan?",
     "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
+    "add": "Tambah",
+    "subtract": "Mengurangi",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -583,7 +585,8 @@ export default {
     "risk_control_settings": "Pengaturan Kontrol Risiko",
     "chat_room": "Ruang obrolan",
     "product_management_image": "Gambar Entri Manajemen Produk",
-    "category_management": "Manajemen Kategori"
+    "category_management": "Manajemen Kategori",
+    "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette"
   },
   "btn": {
     "query": "parameter",
@@ -677,7 +680,9 @@ export default {
     "add_quota": "Tambah Kuota",
     "remove_quota": "Hapus Kuota",
     "risk_control_lock": "Pesanan Dikunci oleh Pengawasan Risiko",
-    "apply_all_languages": "Terapkan ke semua bahasa"
+    "apply_all_languages": "Terapkan ke semua bahasa",
+    "add_times": "Tambah Jumlah",
+    "remove_times": "Hapus Jumlah"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -849,7 +854,8 @@ export default {
     "product_code": "Kode Produk",
     "product_names": "Produk",
     "product_game_code": "Kode Permainan",
-    "product_game_name": "Nama Permainan"
+    "product_game_name": "Nama Permainan",
+    "issue": "Masalah"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1319,7 +1325,14 @@ export default {
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
     "total_bet": "Jumlah Taruhan",
-    "risk_control_reason": "Alasan kontrol risiko"
+    "risk_control_reason": "Alasan kontrol risiko",
+    "spin_count_type": "Jenis Penyesuaian",
+    "subordinate_bet_all": "Pembagian Taruhan Bawahan",
+    "total_platform_bets": "Total Taruhan Platform",
+    "spin_count_before": "Putaran Sebelum Perubahan",
+    "spin_count": "Jumlah Putaran",
+    "spin_count_after": "Putaran Setelah Perubahan",
+    "change_at": "Waktu Perubahan"
   },
   "message": {
     "success": "Sukses",
@@ -1610,7 +1623,8 @@ export default {
     "the_number_active_members_cannot_less": "Jumlah anggota aktif tidak boleh kurang atau sama dengan",
     "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
-    "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut."
+    "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
+    "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai."
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -1827,7 +1841,8 @@ export default {
     "active_criteria": "Kriteria Aktif",
     "membership_level": "Tingkat Keanggotaan",
     "please_enter_reward_amount": "Silakan masukkan jumlah hadiah",
-    "please_enter_active_members": "Silakan masukkan jumlah anggota aktif"
+    "please_enter_active_members": "Silakan masukkan jumlah anggota aktif",
+    "adjustment_times": "Jumlah Penyesuaian"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
