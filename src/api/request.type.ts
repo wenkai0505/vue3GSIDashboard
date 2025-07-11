@@ -1972,3 +1972,20 @@ export type EditMemberAgentQuota = BaseRequest & {
 export type GetReferralWheel = {
   date?: string
 }
+
+export type GetAgentWagerGameHistory = BaseRequest & {
+  code: string
+  productCode: number
+}
+
+export type GetRiskControl = {
+  settings: {
+    currency_id: number
+    is_enabled: boolean
+    is_first_withdrawal?: boolean
+    is_bonus_before?: boolean
+    is_withdrawal_gt_deposit?: boolean
+    is_amount_threshold?: boolean
+    withdrawal_amount_threshold?: number
+  }[]
+}

@@ -12,6 +12,7 @@ import sp from "src/i18n/locales/sp"
 import br from "src/i18n/locales/br"
 import bn from "src/i18n/locales/bn"
 import bm from "src/i18n/locales/bm"
+import ar from "src/i18n/locales/Arabic"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
 
@@ -27,6 +28,7 @@ const messages: any = {
   br,
   bn,
   bm,
+  ar
   // other locales...
 }
 

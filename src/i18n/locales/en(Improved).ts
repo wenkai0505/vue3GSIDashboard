@@ -142,6 +142,7 @@ export default {
     "br": "",
     "sp": "",
     "ko": "",
+    "ar": "",
     "promotion_settings": "",
     "template_selection": "",
     "deposit_method_settings": "",
@@ -373,6 +374,8 @@ export default {
     "agent_adjustment": "",
     "this_offer_blocked_tip1_2": "",
     "summary_tip": "",
+    "add": "",
+    "subtract": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -581,7 +584,9 @@ export default {
     "personal_profit_loss": "",
     "risk_control_settings": "",
     "chat_room": "",
-    "product_management_image": ""
+    "product_management_image": "",
+    "category_management": "",
+    "invitation_roulette_adjustment": ""
   },
   "btn": {
     "query": "",
@@ -674,7 +679,8 @@ export default {
     "download_images": "",
     "add_quota": "",
     "remove_quota": "",
-    "risk_control_lock": ""
+    "risk_control_lock": "",
+    "apply_all_languages": ""
   },
   "game": {
     "bingoKitty": "",
@@ -846,7 +852,8 @@ export default {
     "product_code": "",
     "product_names": "",
     "product_game_code": "",
-    "product_game_name": ""
+    "product_game_name": "",
+    "issue": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1316,7 +1323,8 @@ export default {
     "created_by_account": "",
     "updated_time": "",
     "total_bet": "",
-    "risk_control_reason": ""
+    "risk_control_reason": "",
+    "spin_count_type": ""
   },
   "message": {
     "success": "",
@@ -1437,7 +1445,13 @@ export default {
     "popImgUpload": "",
     "popWindowTitle": "",
     "view_all": "",
-    "column_3": ""
+    "column_3": "",
+    "category_name": "",
+    "entry_settings": "",
+    "add_platform": "",
+    "add_category": "",
+    "add_product": "",
+    "product_category": ""
   },
   "action_type": {
     "deposit": "",
@@ -1600,7 +1614,9 @@ export default {
     "please_select_preview_copy": "",
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
-    "the_event_period_overlaps": ""
+    "the_event_period_overlaps": "",
+    "error_code_332001": "",
+    "error_code_332002": "Please check again after the settlement is completed."
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -1891,7 +1907,15 @@ export default {
     "agent_language": "",
     "Field name": "",
     "kyc_withdrawal_verification_settings": "",
-    "enable_kyc_verification": ""
+    "enable_kyc_verification": "",
+    "character_length": "",
+    "include_upper_letters": "",
+    "include_numbers": "",
+    "include_special_characters": "",
+    "password_composition_settings": "",
+    "account_composition_settings": "",
+    "account_rule": "",
+    "password_rule": ""
   },
   "site_operation_type": {
     "in_operation": "",
@@ -2195,7 +2219,9 @@ export default {
     "postal_code": "",
     "job_type_details": "",
     "income_source_details": "",
-    "member_as_agents": ""
+    "member_as_agents": "",
+    "cpf": "",
+    "registered_ip": ""
   },
   "member_customize_column": {
     "male": "",
