@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
     "add": "Tambah",
     "subtract": "Mengurangi",
+    "current_times": "Jumlah Saat Ini",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "Tambah Kuota",
     "remove_quota": "Hapus Kuota",
     "risk_control_lock": "Pesanan Dikunci oleh Pengawasan Risiko",
-    "apply_all_languages": "Terapkan ke semua bahasa"
+    "apply_all_languages": "Terapkan ke semua bahasa",
+    "add_times": "Tambah Jumlah",
+    "remove_times": "Hapus Jumlah"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1326,7 +1329,11 @@ export default {
     "risk_control_reason": "Alasan kontrol risiko",
     "spin_count_type": "Jenis Penyesuaian",
     "subordinate_bet_all": "Pembagian Taruhan Bawahan",
-    "total_platform_bets": "Total Taruhan Platform"
+    "total_platform_bets": "Total Taruhan Platform",
+    "spin_count_before": "Putaran Sebelum Perubahan",
+    "spin_count": "Jumlah Putaran",
+    "spin_count_after": "Putaran Setelah Perubahan",
+    "change_at": "Waktu Perubahan"
   },
   "message": {
     "success": "Sukses",
@@ -1835,7 +1842,9 @@ export default {
     "active_criteria": "Kriteria Aktif",
     "membership_level": "Tingkat Keanggotaan",
     "please_enter_reward_amount": "Silakan masukkan jumlah hadiah",
-    "please_enter_active_members": "Silakan masukkan jumlah anggota aktif"
+    "please_enter_active_members": "Silakan masukkan jumlah anggota aktif",
+    "adjustment_times": "Jumlah Penyesuaian",
+    "bonus_type": "Jenis Bonus"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

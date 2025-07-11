@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Fornece um resumo de todos os dados acumulados para o membro desde a data de registro.",
     "add": "Adicionar",
     "subtract": "Subtrair",
+    "current_times": "Tempos Atuais",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "Adicionar cota",
     "remove_quota": "Remover cota",
     "risk_control_lock": "Pedido bloqueado por controle de risco",
-    "apply_all_languages": "Aplicar a todos os idiomas"
+    "apply_all_languages": "Aplicar a todos os idiomas",
+    "add_times": "Adicionar Tempos",
+    "remove_times": "Remover Tempos"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1326,7 +1329,11 @@ export default {
     "risk_control_reason": "Motivo do controle de risco",
     "spin_count_type": "Tipo de Ajuste",
     "subordinate_bet_all": "Distribuição de apostas subordinadas",
-    "total_platform_bets": "Total de apostas da plataforma"
+    "total_platform_bets": "Total de apostas da plataforma",
+    "spin_count_before": "Giros Antes da Mudança",
+    "spin_count": "Número de Giros",
+    "spin_count_after": "Giros Depois da Mudança",
+    "change_at": "Hora de Mudança"
   },
   "message": {
     "success": "Sucesso",
@@ -1835,7 +1842,9 @@ export default {
     "active_criteria": "Critérios de atividade",
     "membership_level": "Nível de associação",
     "please_enter_reward_amount": "Por favor, insira o valor da recompensa",
-    "please_enter_active_members": "Por favor, insira o número de membros ativos"
+    "please_enter_active_members": "Por favor, insira o número de membros ativos",
+    "adjustment_times": "Número de Ajustes",
+    "bonus_type": "Tipo de bônus"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

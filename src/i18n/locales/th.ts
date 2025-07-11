@@ -376,6 +376,7 @@ export default {
     "summary_tip": "登録日からの累積データの概要を提供",
     "add": "เพิ่ม",
     "subtract": "หักออก",
+    "current_times": "จำนวนครั้งปัจจุบัน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "เพิ่มโควต้า",
     "remove_quota": "ลดโควต้า",
     "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง",
-    "apply_all_languages": "นำไปใช้กับทุกภาษา"
+    "apply_all_languages": "นำไปใช้กับทุกภาษา",
+    "add_times": "เพิ่มจำนวนครั้ง",
+    "remove_times": "ลบจำนวนครั้ง"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1326,7 +1329,11 @@ export default {
     "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง",
     "spin_count_type": "ประเภทการปรับ",
     "subordinate_bet_all": "การจัดสรรการเดิมพันของสายงาน",
-    "total_platform_bets": "ยอดเดิมพันรวมของแพลตฟอร์ม"
+    "total_platform_bets": "ยอดเดิมพันรวมของแพลตฟอร์ม",
+    "spin_count_before": "การหมุนก่อนการเปลี่ยนแปลง",
+    "spin_count": "จำนวนการหมุน",
+    "spin_count_after": "การหมุนหลังการเปลี่ยนแปลง",
+    "change_at": "เวลาเปลี่ยนแปลง"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1835,7 +1842,9 @@ export default {
     "active_criteria": "เงื่อนไขความเคลื่อนไหว",
     "membership_level": "ระดับสมาชิก",
     "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
-    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่"
+    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่",
+    "adjustment_times": "จำนวนการเปลี่ยนแปลง",
+    "bonus_type": "ประเภทโบนัส"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

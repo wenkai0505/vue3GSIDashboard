@@ -376,6 +376,7 @@ export default {
     "summary_tip": "提供会员自注册日起至今的各项累计数据统计",
     "add": "增加",
     "subtract": "扣除",
+    "current_times": "當前次數",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "增加額度",
     "remove_quota": "扣除額度",
     "risk_control_lock": "风控锁单",
-    "apply_all_languages": "全語系套用"
+    "apply_all_languages": "全語系套用",
+    "add_times": "增加次數",
+    "remove_times": "扣除次數"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1326,7 +1329,11 @@ export default {
     "risk_control_reason": "風控原因",
     "spin_count_type": "调整类型",
     "subordinate_bet_all": "下級分配投注額",
-    "total_platform_bets": "平台總投注"
+    "total_platform_bets": "平台總投注",
+    "spin_count_before": "異動前次數",
+    "spin_count": "異動次數",
+    "spin_count_after": "異動後次數",
+    "change_at": "異動時間"
   },
   "message": {
     "success": "成功",
@@ -1835,7 +1842,9 @@ export default {
     "active_criteria": "活跃条件",
     "membership_level": "会员等级",
     "please_enter_reward_amount": "请输入奖励金额",
-    "please_enter_active_members": "请输入活跃会员人数"
+    "please_enter_active_members": "请输入活跃会员人数",
+    "adjustment_times": "異動次數",
+    "bonus_type": "獎金類型"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

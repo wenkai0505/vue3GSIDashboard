@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Cung cấp tóm tắt về tất cả dữ liệu tích lũy cho thành viên kể từ ngày đăng ký.",
     "add": "Thêm",
     "subtract": "Trừ",
+    "current_times": "Số lần hiện tại",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "Thêm hạn ngạch",
     "remove_quota": "Xóa hạn ngạch",
     "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro",
-    "apply_all_languages": "Áp dụng cho tất cả ngôn ngữ"
+    "apply_all_languages": "Áp dụng cho tất cả ngôn ngữ",
+    "add_times": "Thêm số lần",
+    "remove_times": "Xóa số lần"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1326,7 +1329,11 @@ export default {
     "risk_control_reason": "Lý do kiểm soát rủi ro",
     "spin_count_type": "Loại điều chỉnh",
     "subordinate_bet_all": "Phân bổ cược cấp dưới",
-    "total_platform_bets": "Tổng cược của nền tảng"
+    "total_platform_bets": "Tổng cược của nền tảng",
+    "spin_count_before": "Số lần quay trước khi thay đổi",
+    "spin_count": "Số lần quay",
+    "spin_count_after": "Số lần quay sau khi thay đổi",
+    "change_at": "Thời gian thay đổi"
   },
   "message": {
     "success": "Thành công",
@@ -1835,7 +1842,9 @@ export default {
     "active_criteria": "Điều kiện hoạt động",
     "membership_level": "Cấp độ thành viên",
     "please_enter_reward_amount": "Vui lòng nhập số tiền thưởng",
-    "please_enter_active_members": "Vui lòng nhập số lượng thành viên hoạt động"
+    "please_enter_active_members": "Vui lòng nhập số lượng thành viên hoạt động",
+    "adjustment_times": "Số lần điều chỉnh",
+    "bonus_type": "Loại tiền thưởng"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

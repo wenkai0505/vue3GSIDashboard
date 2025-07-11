@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Provides a summary of all accumulated data for the member since the date of registration.",
     "add": "Add",
     "subtract": "Subtract",
+    "current_times": "Current Times",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "Add Quota",
     "remove_quota": "Remove Quota",
     "risk_control_lock": "Risk Control Order Lock",
-    "apply_all_languages": "Apply to all languages"
+    "apply_all_languages": "Apply to all languages",
+    "add_times": "Add Times",
+    "remove_times": "Remove Times"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1326,7 +1329,11 @@ export default {
     "risk_control_reason": "Risk Control Reason",
     "spin_count_type": "Adjustment Type",
     "subordinate_bet_all": "Subordinate Bet Allocation",
-    "total_platform_bets": "Total Platform Bets"
+    "total_platform_bets": "Total Platform Bets",
+    "spin_count_before": "Spin Count Before",
+    "spin_count": "Spin Count",
+    "spin_count_after": "Spin Count After",
+    "change_at": "Change Time"
   },
   "message": {
     "success": "Success",
@@ -1835,7 +1842,9 @@ export default {
     "active_criteria": "Active Criteria",
     "membership_level": "Membership Level",
     "please_enter_reward_amount": "Please enter the reward amount",
-    "please_enter_active_members": "Please enter the number of active members"
+    "please_enter_active_members": "Please enter the number of active members",
+    "adjustment_times": "Adjustment Times",
+    "bonus_type": "Bonus Type"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

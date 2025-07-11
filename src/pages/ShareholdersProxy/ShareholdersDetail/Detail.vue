@@ -48,9 +48,9 @@
                 {{ moneyFormat(props.row.total_profit) }}
               </q-td>
 
-              <!-- 下級有效投注 -->
-              <q-td key="downline_valid_bet" :props="props">
-                {{ moneyFormat(props.row.downline_valid_bet) }}
+              <!-- 下級分配投注額 -->
+              <q-td key="downlone_calculated_bet" :props="props">
+                {{ moneyFormat(props.row.downlone_calculated_bet) }}
               </q-td>
 
               <!-- 總投注 -->
@@ -403,9 +403,9 @@
         align: "center"
       },
       {
-        name: "downline_valid_bet",
+        name: "downlone_calculated_bet",
         label: t("table_header.subordinate_bet_all"),
-        field: "downline_valid_bet",
+        field: "downlone_calculated_bet",
         sortable: false,
         align: "center"
       },

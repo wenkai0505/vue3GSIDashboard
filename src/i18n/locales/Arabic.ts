@@ -1826,7 +1826,8 @@ export default {
     "active_criteria": "معايير النشاط",
     "membership_level": "مستوى العضوية",
     "please_enter_reward_amount": "يرجى إدخال مبلغ المكافأة",
-    "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين"
+    "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين",
+    "bonus_type": "نوع المكافأة"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

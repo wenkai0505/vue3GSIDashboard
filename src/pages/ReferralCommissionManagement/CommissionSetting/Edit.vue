@@ -220,7 +220,7 @@
         </q-card-section>
         <q-card-section class="q-pa-none">
           <div class="row items-center q-pt-lg q-pl-md" v-if="walletSwitch">
-            <div class="q-mr-md text-bold">{{ $t("table_header.wallet_type") }}</div>
+            <div class="q-mr-md text-bold">{{ $t("edit_form.bonus_type") }}</div>
             <div class="text-bold row items-center">
               <q-select
                 v-model="formData.wallet_type"
