@@ -37,3 +37,9 @@ export const getReferralWheelList = () => {
     name: "getReferralWheelList"
   })
 }
+
+export const getReferralWheelMember = (params: Request.GetReferralWheelMember) => {
+  return get<Response.GetReferralWheelMember>("/referral_wheel/member", params, {
+    name: "getReferralWheelMember"
+  })
+}

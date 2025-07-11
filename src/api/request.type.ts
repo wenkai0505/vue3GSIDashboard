@@ -1977,3 +1977,8 @@ export type PutReferralWheelMemberSpinCount = {
   remark: string
 }
 
+export type GetReferralWheelMember = {
+  member_account?: string
+  size?: string
+  page?: string
+}

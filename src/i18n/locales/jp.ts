@@ -376,6 +376,7 @@ export default {
     "summary_tip": "登録日からの累積データの概要を提供",
     "add": "追加する",
     "subtract": "差し引く",
+    "current_times": "現在の回数",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "クォータを追加",
     "remove_quota": "クォータを削除",
     "risk_control_lock": "リスクによるロック中",
-    "apply_all_languages": "すべての言語に適用"
+    "apply_all_languages": "すべての言語に適用",
+    "add_times": "回数を追加",
+    "remove_times": "回数を削除"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1324,7 +1327,13 @@ export default {
     "updated_time": "更新時刻",
     "total_bet": "総賭金額",
     "risk_control_reason": "リスク管理の理由",
-    "spin_count_type": "調整タイプ"
+    "spin_count_type": "調整タイプ",
+    "subordinate_bet_all": "下位ベット配分",
+    "total_platform_bets": "プラットフォーム総ベット",
+    "spin_count_before": "変更前の回転数",
+    "spin_count": "変更回数",
+    "spin_count_after": "変更後の回転数",
+    "change_at": "変更時間"
   },
   "message": {
     "success": "成功",
@@ -1833,7 +1842,8 @@ export default {
     "active_criteria": "アクティブ条件",
     "membership_level": "会員レベル",
     "please_enter_reward_amount": "報酬額を入力してください",
-    "please_enter_active_members": "アクティブ会員数を入力してください"
+    "please_enter_active_members": "アクティブ会員数を入力してください",
+    "adjustment_times": "変更回数"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

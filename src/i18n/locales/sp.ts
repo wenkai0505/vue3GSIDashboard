@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Proporciona un resumen de todos los datos acumulados para el miembro desde la fecha de registro.",
     "add": "Agregar",
     "subtract": "Restar",
+    "current_times": "Tiempos Actuales",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "Agregar cuota",
     "remove_quota": "Eliminar cuota",
     "risk_control_lock": "Pedido bloqueado por control de riesgo",
-    "apply_all_languages": "Aplicar a todos los idiomas"
+    "apply_all_languages": "Aplicar a todos los idiomas",
+    "add_times": "Aumentar Tiempos",
+    "remove_times": "Eliminar Tiempos"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1324,7 +1327,13 @@ export default {
     "updated_time": "Tiempo Actualizado",
     "total_bet": "Total de Apuestas",
     "risk_control_reason": "Razón del control de riesgos",
-    "spin_count_type": "Tipo de Ajuste"
+    "spin_count_type": "Tipo de Ajuste",
+    "subordinate_bet_all": "Distribución de apuestas subordinadas",
+    "total_platform_bets": "Total de apuestas de la plataforma",
+    "spin_count_before": "Giros Antes del Cambio",
+    "spin_count": "Número de Giros",
+    "spin_count_after": "Giros Después del Cambio",
+    "change_at": "Hora de Cambio"
   },
   "message": {
     "success": "Éxito",
@@ -1833,7 +1842,8 @@ export default {
     "active_criteria": "Criterios de actividad",
     "membership_level": "Nivel de membresía",
     "please_enter_reward_amount": "Por favor ingresa la cantidad del premio",
-    "please_enter_active_members": "Por favor ingresa el número de miembros activos"
+    "please_enter_active_members": "Por favor ingresa el número de miembros activos",
+    "adjustment_times": "Número de Ajustes"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",

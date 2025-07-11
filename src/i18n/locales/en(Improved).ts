@@ -376,6 +376,7 @@ export default {
     "summary_tip": "",
     "add": "",
     "subtract": "",
+    "current_times": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "",
     "remove_quota": "",
     "risk_control_lock": "",
-    "apply_all_languages": ""
+    "apply_all_languages": "",
+    "add_times": "",
+    "remove_times": ""
   },
   "game": {
     "bingoKitty": "",
@@ -1324,7 +1327,13 @@ export default {
     "updated_time": "",
     "total_bet": "",
     "risk_control_reason": "",
-    "spin_count_type": ""
+    "spin_count_type": "",
+    "subordinate_bet_all": "",
+    "total_platform_bets": "",
+    "spin_count_before": "",
+    "spin_count": "",
+    "spin_count_after": "",
+    "change_at": ""
   },
   "message": {
     "success": "",
@@ -1833,7 +1842,8 @@ export default {
     "active_criteria": "",
     "membership_level": "",
     "please_enter_reward_amount": "",
-    "please_enter_active_members": ""
+    "please_enter_active_members": "",
+    "adjustment_times": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

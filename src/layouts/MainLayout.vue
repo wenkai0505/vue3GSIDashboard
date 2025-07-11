@@ -203,6 +203,7 @@
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
   <AddGiftDdetails />
+  <EditInvitationRouletteTimes />
 </template>
 
 <script lang="ts">
@@ -239,6 +240,7 @@
   import { useFavicon } from "@vueuse/core"
   import AIHelper from "@/components/ai/Helper.vue"
   import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
+  import EditInvitationRouletteTimes from "@/components/dialogs/EditInvitationRouletteTimes.vue"
 
   export default defineComponent({
     name: "MainLayout",
@@ -249,7 +251,8 @@
       ChangePassword,
       SoundNotify,
       AIHelper,
-      AddGiftDdetails
+      AddGiftDdetails,
+      EditInvitationRouletteTimes
       // EssentialLink,
       // Messages
     },

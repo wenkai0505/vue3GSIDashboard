@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Nagbibigay ng buod ng lahat ng naipon na data para sa miyembro mula sa petsa ng pagpaparehistro.",
     "add": "Magdagdag",
     "subtract": "Bawasan",
+    "current_times": "Kasalukuyang Oras",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -678,7 +679,9 @@ export default {
     "add_quota": "Magdagdag ng Quota",
     "remove_quota": "Alisin ang Quota",
     "risk_control_lock": "",
-    "apply_all_languages": ""
+    "apply_all_languages": "",
+    "add_times": "Dagdag na mga Oras",
+    "remove_times": "Alisin ang mga Oras"
   },
   "game": {
     "bingoKitty": "",
@@ -1322,7 +1325,13 @@ export default {
     "updated_time": "Oras ng Pag-update",
     "total_bet": "Kabuuang Halaga ng Taya",
     "risk_control_reason": "",
-    "spin_count_type": "Uri ng Pagsasaayos"
+    "spin_count_type": "Uri ng Pagsasaayos",
+    "subordinate_bet_all": "",
+    "total_platform_bets": "",
+    "spin_count_before": "Bilang ng Pag-ikot Bago ang Pagbabago",
+    "spin_count": "Bilang ng Pag-ikot",
+    "spin_count_after": "Bilang ng Pag-ikot Pagkatapos ng Pagbabago",
+    "change_at": "Oras ng Pagbabago"
   },
   "message": {
     "success": "",
@@ -1830,7 +1839,8 @@ export default {
     "active_criteria": "",
     "membership_level": "",
     "please_enter_reward_amount": "",
-    "please_enter_active_members": ""
+    "please_enter_active_members": "",
+    "adjustment_times": "Bilang ng Pagsasaayos"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

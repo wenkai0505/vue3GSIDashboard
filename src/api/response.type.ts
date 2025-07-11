@@ -2561,7 +2561,14 @@ export type GetReferralWheelSpinCountLogItem = {
   created_by: string
 }
 
-export type GetReferralWheelSpinCountLog = GetReferralWheelSpinCountLogItem[]
+export type GetReferralWheelSpinCountLog = {
+  list: GetReferralWheelSpinCountLogItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
 
 export type GetReferralWheelListItem = {
   referral_wheel_id: number
@@ -2570,3 +2577,26 @@ export type GetReferralWheelListItem = {
 }
 
 export type GetReferralWheelList = GetReferralWheelListItem[]
+
+export type current_wheelItem = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type referralWheelMemberData = {
+  member_account: string
+  member_id: number
+  max_spin_count: number
+  used_spin_count: number
+}
+
+export type GetReferralWheelMember = {
+  current_wheel: current_wheelItem
+  data: referralWheelMemberData[]
+}
