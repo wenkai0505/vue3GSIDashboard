@@ -47,10 +47,12 @@
 
   onMounted(() => {
     numberEnumToArray(QUOTA_MODIFY_REASON.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: QUOTA_MODIFY_REASON.I18nKeys[item as keyof typeof QUOTA_MODIFY_REASON.I18nKeys] || "common.unknow",
-        value: item as number
-      })
+      if (item !== QUOTA_MODIFY_REASON.Enums.AgentQuotaAdjustment) {
+        dropdownData.list.push({
+          label: QUOTA_MODIFY_REASON.I18nKeys[item as keyof typeof QUOTA_MODIFY_REASON.I18nKeys] || "common.unknow",
+          value: item as number
+        })
+      }
     })
   })
 </script>
