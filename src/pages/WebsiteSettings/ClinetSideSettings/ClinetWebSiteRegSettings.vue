@@ -421,8 +421,8 @@
         <div class="col-12 col-sm-4">{{ $t("website_settings.include_upper_letters") }}</div>
         <div class="col-12 col-sm-6 rate">
           <q-toggle
-            v-model="dialogData.edit.column_rule.requireNumber"
-            :color="dialogData.edit.column_rule.requireNumber ? 'positive' : 'negative'"
+            v-model="dialogData.edit.column_rule.requireUpperLowerCase"
+            :color="dialogData.edit.column_rule.requireUpperLowerCase ? 'positive' : 'negative'"
             :false-value="false"
             :true-value="true"
             stack-label
@@ -434,8 +434,8 @@
         <div class="col-12 col-sm-4">{{ $t("website_settings.include_numbers") }}</div>
         <div class="col-12 col-sm-6 rate">
           <q-toggle
-            v-model="dialogData.edit.column_rule.requireUpperLowerCase"
-            :color="dialogData.edit.column_rule.requireUpperLowerCase ? 'positive' : 'negative'"
+            v-model="dialogData.edit.column_rule.requireNumber"
+            :color="dialogData.edit.column_rule.requireNumber ? 'positive' : 'negative'"
             :false-value="false"
             :true-value="true"
             stack-label
