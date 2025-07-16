@@ -238,7 +238,7 @@
     router.push({
       name: "AgentMemberCommissioReportNestedDetail",
       params: {
-        commission_id: commission_id,
+        commission_id: row.commission_id,
         member_id: row.member_id
         //grand_parent_account: row.parent_account
       },
