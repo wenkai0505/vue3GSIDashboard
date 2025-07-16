@@ -49,6 +49,13 @@ export function useCms() {
   const { VITE_APP_BASE_API } = envData()
   const { permission } = usePermission()
 
+  const isOld = siteStore.product_v2_agent
+
+  type productType = {
+    product_code: number
+    product_name: string
+  }
+  const productData = ref<productType[]>([])
   const optionsSort = {
     min: 1,
     minimumFractionDigits: "0",
@@ -138,6 +145,15 @@ export function useCms() {
       return {
         ...item,
         label
+      }
+    })
+  )
+  //cms 類別管理
+  const cateGoryList = computed(() =>
+    queryStore.cmsCategoryList.map((item) => {
+      return {
+        label: item.label,
+        value: item.value
       }
     })
   )
@@ -251,7 +267,7 @@ export function useCms() {
       product_entrance_type: "",
       product_integration_id: "",
       product_type: "",
-      product_name: ""
+      product_code: ""
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -295,7 +311,7 @@ export function useCms() {
         product_entrance_type: "",
         product_integration_id: "",
         product_type: "",
-        product_name: ""
+        product_code: ""
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -313,12 +329,28 @@ export function useCms() {
     const deepCloneEntrance = clone(emptyCmsEntrance.value)
     await handleEntranceType(deepCloneEntrance)
     cmsForm.value.entrance.push(deepCloneEntrance)
+
+    if (cmsForm.value.type === CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
+      const entrance = cmsForm.value.entrance.length - 1
+      const validSorts = cmsForm.value.entrance
+        .map((item: any) => item.sort)
+        .filter((s) => typeof s === "number" && !isNaN(s))
+
+      const maxSort = validSorts.length > 0 ? Math.max(...validSorts) : 0
+      const result = productData.value.find((p) => p.product_code === cmsForm.value.setting.product_code)
+      cmsForm.value.entrance[entrance].lang = result.product_name_i18n
+      cmsForm.value.entrance[entrance].sort = maxSort + 1
+      cmsForm.value.entrance[entrance].type = cmsForm.value.setting.product_entrance_type
+      cmsForm.value.entrance[entrance].payload.game_type = cmsForm.value.setting.product_type as number
+      cmsForm.value.entrance[entrance].payload.product_code = cmsForm.value.setting.product_code as number
+      console.log(cmsForm.value.entrance)
+    }
   }
 
-  async function handleGetCmsList(type: CMS_TYPE.Enums) {
+  async function handleGetCmsList(type: CMS_TYPE.Enums, lan: string = "") {
     const { search, status, tableData } = useSearch(getCmsList)
     isLoading.value = true
-    await search({ type })
+    await search({ type, lan })
     isLoading.value = false
 
     if (status.value) {
@@ -343,7 +375,7 @@ export function useCms() {
     }
   }
 
-  async function handleGetCmsDetail(id: number) {
+  async function handleGetCmsDetail(id: number, type: number = 1) {
     const { search, status, tableData } = useSearch(getCmsDetail)
     isLoading.value = true
     await search(id)
@@ -356,6 +388,7 @@ export function useCms() {
       await queryStore.getCmsInternaslList()
 
       // TODO: 內部頁面
+      cmsForm.value.type = type
       cmsDetailToForm(tableData.value, id)
       checkLangList()
     }
@@ -414,24 +447,37 @@ export function useCms() {
 
     cmsForm.value.setting.arrangement_row_pc = item.setting.payload.arrangement_row_pc ?? 0
     cmsForm.value.setting.arrangement_row_mob = item.setting.payload.arrangement_row_mob ?? 0
-
-    cmsForm.value.setting.product_entrance_type = item.setting.payload.product_entrance_type ?? ""
-    cmsForm.value.setting.product_integration_id = item.setting.payload.product_integration_id ?? ""
-
+    if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
+      cmsForm.value.setting.product_entrance_type = 0
+      cmsForm.value.setting.product_integration_id = 0
+    } else {
+      cmsForm.value.setting.product_entrance_type = item.setting.payload.product_entrance_type ?? ""
+      cmsForm.value.setting.product_integration_id = item.setting.payload.product_integration_id ?? ""
+    }
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {
         e.payload = {}
         handleEntranceType(e as any as Request.CmsEntranceItem)
       }
-      const sortedLang: { [key: string]: string } = {}
-      Object.keys(titleLangObj.value).forEach((key: string) => {
-        sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
-      })
-      return {
-        type: e.type,
-        payload: e.payload,
-        lang: sortedLang,
-        img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+
+      if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
+        const sortedLang: { [key: string]: string } = {}
+        Object.keys(titleLangObj.value).forEach((key: string) => {
+          sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
+        })
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: sortedLang,
+          img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+        }
+      } else {
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: e.lang,
+          sort: e.sort
+        }
       }
     })
 
@@ -643,6 +689,7 @@ export function useCms() {
   async function handleProductList() {
     isLoading.value = true
     productGameList.value.length = 0
+    productData.value.length = 0
     const { data } = await getProductList(
       cmsForm.value.setting.product_integration_id,
       cmsForm.value.setting.product_type,
@@ -652,6 +699,7 @@ export function useCms() {
     if (!data || !Object.keys(data).length) {
       return
     }
+    productData.value = data
     productGameList.value = data.map((e) => {
       const label = e.product_name
       const value = e.product_code
@@ -673,10 +721,23 @@ export function useCms() {
         }
         break
       case CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY:
-        await queryStore.getGameTypeList()
-        item.payload = {
-          game_type: queryStore.gameTypeList.length ? (queryStore.gameTypeList[0].value as number) : 0
+        if (isOld.includes(agent_code)) {
+          //舊版
+          await queryStore.getGameTypeList()
+          item.payload = {
+            game_type: queryStore.gameTypeList.length ? (queryStore.gameTypeList[0].value as number) : 0,
+            cms_product_category_id: 0
+          }
+        } else {
+          await queryStore.getCmsCategory(siteStore.boDefaultLang)
+          item.payload = {
+            game_type: 0,
+            cms_product_category_id: queryStore.cmsCategoryList.length
+              ? (queryStore.cmsCategoryList[0].value as number)
+              : 0
+          }
         }
+
         break
       case CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK:
         item.payload = {
@@ -707,6 +768,7 @@ export function useCms() {
           did: queryStore.customerServiceLinkList.length ? queryStore.customerServiceLinkList[0].label : ""
         }
         break
+
       default:
         break
     }
@@ -805,6 +867,8 @@ export function useCms() {
 
     productGameTypeList,
 
-    productGameList
+    productGameList,
+
+    cateGoryList
   }
 }

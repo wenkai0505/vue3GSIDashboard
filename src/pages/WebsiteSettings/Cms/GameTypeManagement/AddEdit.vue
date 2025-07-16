@@ -7,9 +7,27 @@
           <q-card flat>
             <!-- 會員端標題 -->
             <q-card-section>
-              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.display_title") }}</h3>
+              <h3 class="text-subtitle1 text-weight-bold q-mb-md">{{ $t("cms.display_title") }}</h3>
+              <div class="row items-center q-gutter-md q-mb-md">
+                <span>{{ $t("cms.apply_language") }}</span>
+
+                <q-select
+                  v-model="selectedTitleLanguage"
+                  :options="langOption"
+                  outlined
+                  dense
+                  emit-value
+                  map-options
+                  color="primary"
+                  style="max-width: 200px"
+                  class="cms-form-input"
+                  :option-label="(item) => LANGUAGE_TYPE.Labels[item.label as LANGUAGE_TYPE.Enums]"
+                  @update:model-value="updateTitleLanguage"
+                />
+                <q-btn color="primary" size="16px" @click="copyTitleLanguage">{{ $t("btn.apply") }}</q-btn>
+              </div>
               <div class="row items-center q-gutter-md">
-                <div v-for="item in Object.keys(cmsForm.setting.lang).sort()" :key="item">
+                <div v-for="item in Object.keys(cmsForm.setting.lang)" :key="item">
                   <span>{{ item }}</span>
                   <q-input
                     v-model="cmsForm.setting.lang[item as LANGUAGE_TYPE.Enums]"
@@ -35,6 +53,7 @@
                   map-options
                   emit-value
                   class="cms-form-input"
+                  @update:model-value="updateIntegrationAndType"
                 >
                 </q-select>
               </div>
@@ -52,6 +71,7 @@
                   map-options
                   emit-value
                   class="cms-form-input"
+                  @update:model-value="updateIntegrationAndType"
                 >
                 </q-select></div
             ></q-card-section>
@@ -78,7 +98,7 @@
                 <span>{{ $t("cms.add_product") }}</span>
                 <div class="q-flex">
                   <q-select
-                    v-model="cmsForm.setting.product_name"
+                    v-model="cmsForm.setting.product_code"
                     :options="productGameList"
                     dense
                     options-dense
@@ -96,7 +116,7 @@
 
                 <q-select
                   v-model="selectedLanguage"
-                  :options="availableLanguages"
+                  :options="langOption"
                   outlined
                   dense
                   emit-value
@@ -104,7 +124,7 @@
                   color="primary"
                   style="max-width: 200px"
                   class="q-mt-md"
-                  :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
+                  :option-label="(item) => LANGUAGE_TYPE.Labels[item.label as LANGUAGE_TYPE.Enums]"
                   @update:model-value="updateLanguage"
                 />
               </div>
@@ -138,31 +158,13 @@
                           />
                         </q-td>
                         <!-- 標題 -->
-                        <q-td key="title" :props="props"> </q-td>
+                        <q-td key="lang" :props="props">
+                          {{ getDynamicLangValue(props.row.lang) }}
+                        </q-td>
 
                         <!-- 功能 -->
                         <q-td key="actions" :props="props">
-                          <q-btn
-                            flat
-                            fab-mini
-                            color="blue"
-                            :to="{
-                              name: 'CmsPopEdit',
-                              params: { mode: 'entrance', id: cmsForm.id },
-                              query: {
-                                index: props.rowIndex
-                              }
-                            }"
-                          >
-                            {{ $t("btn.edit") }}
-                          </q-btn>
-                          <q-btn
-                            flat
-                            fab-mini
-                            color="red"
-                            @click="onRemove(props.rowIndex)"
-                            v-if="props.rowIndex !== 0"
-                          >
+                          <q-btn flat fab-mini color="red" @click="onRemove(props.rowIndex)">
                             {{ $t("btn.remove") }}
                           </q-btn>
                         </q-td>
@@ -228,20 +230,48 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import type * as Response from "src/api/response.type"
+  import { storeToRefs } from "pinia"
 
   const siteStore = useSiteStore()
   const { t } = useI18n()
   const $q = useQuasar()
   const route = useRoute()
   const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
-  const Rules = useRule()
-  const languageStore = useLanguageStore()
 
-  const { availableLanguages } = useLanguage()
-  const selectedLanguage = ref(languageStore.currentLanguage)
-  const updateLanguage = (newLanguage: any) => {
+  const langOption = computed(() =>
+    langList.value.map((item) => ({
+      label: item.label,
+      value: item.label
+    }))
+  )
+
+  const { langList } = storeToRefs(siteStore)
+  const selectedLanguage = ref("")
+  const selectedTitleLanguage = ref("")
+  const loading = ref(false)
+  const updateLanguage = (newLanguage: string) => {
     selectedLanguage.value = newLanguage
   }
+
+  const updateTitleLanguage = (newLanguage: string) => {
+    selectedTitleLanguage.value = newLanguage
+  }
+
+  const copyTitleLanguage = () => {
+    const langObj = cmsForm.value.setting.lang
+    const newValue = langObj[selectedTitleLanguage.value as keyof typeof langObj]
+
+    Object.keys(langObj).forEach((key) => {
+      if (key !== selectedTitleLanguage.value) {
+        langObj[key as keyof typeof langObj] = newValue
+      }
+    })
+  }
+
+  const updateIntegrationAndType = () => {
+    cmsForm.value.entrance.length = 0
+  }
+
   const generalOptions = {
     min: 1,
     minimumFractionDigits: "0",
@@ -258,16 +288,9 @@
         align: "center"
       },
       {
-        name: "title",
-        label: t("cms.product_category"),
-        field: "title",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "title",
+        name: "lang",
         label: t("table_header.product_name"),
-        field: "title",
+        field: "lang",
         sortable: false,
         align: "center"
       },
@@ -288,16 +311,6 @@
     cmsForm.value.entrance.forEach((item: any, index) => {
       item.sort = index
     })
-    /* const { search, status } = useSearch(editCmsItem)
-    await search(cmsForm.value)
-    if (status.value) {
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
-    }*/
   }
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -334,29 +347,13 @@
     openRemoveLoading()
 
     cmsForm.value.entrance.splice(dialogData.remove.id, 1)
-    /*const { search, status } = useSearch(editCmsItem)
-    await search(cmsForm.value)
-    if (status.value) {
-      $q.notify({
-        type: "positive",
-        message: t("message.delete_success"),
-        position: "top",
-        timeout: 300
-      })
-      setTimeout(() => {
-        location.reload()
-      }, 1000)
-    }*/
+
     closeRemoveLoading()
     closeRemove()
   }
   const {
     isLoading,
     cmsForm,
-    entranceSortList,
-    arrangementList,
-    displayDeviceList,
-    viewAllList,
     initCmsForm,
     addCmsFormEntrance,
     handleGetCmsDetail,
@@ -373,7 +370,7 @@
     optionsSort
   } = useCms()
   const cmsId = computed(() => Number(route.params.id) || 0)
-  const backRouteName = "CmsHomeList"
+  const backRouteName = "CmsGameTypeList"
   const isEditMode = computed(() => {
     const routeName = route.name as string
     return routeName.toLowerCase().includes("edit")
@@ -389,20 +386,7 @@
       })
       return
     }
-    if (
-      !cmsForm.value.setting.row_show_pc ||
-      !cmsForm.value.setting.row_show_mob ||
-      Number(cmsForm.value.setting.row_show_pc) === 0 ||
-      Number(cmsForm.value.setting.row_show_mob) === 0
-    ) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.please_enter_column"),
-        position: "top",
-        timeout: 1000
-      })
-      return
-    }
+    cmsForm.value.title = cmsForm.value.setting.lang["en"] ?? Object.values(cmsForm.value.setting.lang)[0]
 
     if (isEditMode.value) {
       handleEditCmsItem(backRouteName)
@@ -416,29 +400,56 @@
     await handleIntegrationList()
     await handleAgentGameTypeList()
     if (isEditMode.value && cmsId.value) {
-      await handleGetCmsDetail(cmsId.value)
+      await handleGetCmsDetail(cmsId.value, CMS_TYPE.Enums.CATEGORYMANAGEMENT)
     } else {
-      initCmsForm(CMS_TYPE.Enums.HOME)
-      addCmsFormEntrance()
+      initCmsForm(CMS_TYPE.Enums.CATEGORYMANAGEMENT)
     }
+
+    selectedLanguage.value = langOption.value[0].value
+    selectedTitleLanguage.value = langOption.value[0].value
   })
 
-  function addEntrance() {}
+  function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
+    if (!data || typeof data !== "object") {
+      console.error("Invalid data format:", data) // Log error
+      return ""
+    }
+    const nowLang = selectedLanguage.value as LANGUAGE_TYPE.Enums
+    if (nowLang in data && data[nowLang] !== "") {
+      return String(data[nowLang])
+    } else {
+      for (const key in data) {
+        return String(data[key as LANGUAGE_TYPE.Enums])
+      }
+    }
+    return ""
+  }
+
+  function addEntrance() {
+    if (
+      cmsForm.value.setting.product_entrance_type !== "" &&
+      cmsForm.value.setting.product_integration_id !== "" &&
+      cmsForm.value.setting.product_type !== "" &&
+      cmsForm.value.setting.product_code !== ""
+    ) {
+      addCmsFormEntrance()
+    }
+  }
   watch(
     [
       () => cmsForm.value.setting.product_entrance_type,
       () => cmsForm.value.setting.product_integration_id,
       () => cmsForm.value.setting.product_type
     ],
-    ([entranceType, integrationId, productType]) => {
+    ([entranceType, integrationId, productType], [oldEntranceType, oldIntegrationId, oldProductType]) => {
       if (entranceType !== "" && integrationId !== "" && productType !== "") {
-        cmsForm.value.setting.product_name = ""
+        cmsForm.value.setting.product_code = ""
         handleProductList()
       }
     }
   )
   watch(
-    () => cmsForm.value.setting.product_name,
+    () => cmsForm.value.setting.product_code,
     (value) => {
       /*if (
         cmsForm.value.setting.product_entrance_type !== 0 &&

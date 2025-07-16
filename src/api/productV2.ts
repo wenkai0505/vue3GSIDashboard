@@ -1,6 +1,6 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, put, patch } from "@/utils/request"
+import { get, put, patch, post } from "@/utils/request"
 import { useLanguage } from "src/composables/useLanguage"
 import { useLanguageStore } from "src/stores/languageStore"
 // 產品列表
@@ -38,14 +38,21 @@ export const updateProductState = (params: { ids: number[]; status: boolean }) =
     usePlatform: true
   })
 
-// 遊戲設定列表
+//修改打開方式
+export const uploadEntranceType = (params: { id: number; entrance_type: number }) => {
+  return patch<Response.GetMemberList>(`product/${params.id}/entrance_type`, params, {
+    usePlatform: true
+  })
+}
+// 產品設定列表第2層
 export const getProductGameList = async (params?: Request.GetProductGameList) => {
-  console.log(params)
   const payload: Request.GetProductGameList = {
     code: params?.code,
     name: params?.name,
     status: params?.status,
     game_type: params?.game_type,
+    integration_id: params?.integration_id,
+    product_code: params?.product_code,
     offset: params?.offset,
     size: params?.size
   }
@@ -138,4 +145,47 @@ export const getProductList = async (
       usePlatform: true
     }
   )
+}
+
+//產品管理上傳入口圖
+export const uploadProductImage = async (params: Request.UploadPaymentImage) => {
+  return post<Response.ProductImage>("product/game/customize/upload", params, {
+    useFormData: true,
+    usePlatform: true,
+    name: "uploadProductImage"
+  })
+}
+//更新產品入口圖
+export const updateProductCustomize = (params: Request.ProductCustomFormV2) => {
+  const payload = {
+    integration_id: params.integration_id,
+    product_code: params.product_code,
+    game_type: Number(params.game_type),
+    game_code: params.game_code,
+    customize: params.customize
+  }
+  return patch<Response.ProductImage>(`/product/game/customize`, payload, {
+    usePlatform: true
+  })
+}
+
+//產品管理入口圖上傳圖
+export const uploadEntranceMapImage = async (params: Request.UploadPaymentImage) => {
+  return post<Response.ProductImage>("product/customize/upload", params, {
+    useFormData: true,
+    usePlatform: true,
+    name: "uploadProductImage"
+  })
+}
+//更新產品入口圖
+export const updateEntranceMapCustomize = (params: Request.ProductCustomFormV2) => {
+  const payload = {
+    integration_id: params.integration_id,
+    product_code: params.product_code,
+    game_type: Number(params.game_type),
+    customize: params.customize
+  }
+  return patch<Response.ProductImage>(`/product/customize`, payload, {
+    usePlatform: true
+  })
 }

@@ -5,14 +5,14 @@
         <div class="row q-mb-md justify-start">
           <q-select
             v-model="selectedLanguage"
-            :options="availableLanguages"
+            :options="langOption"
             outlined
             dense
             emit-value
             map-options
             color="primary"
             style="min-width: 4.6875rem"
-            :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
+            :option-label="(item) => LANGUAGE_TYPE.Labels[item.label as LANGUAGE_TYPE.Enums]"
             @update:model-value="updateLanguage"
           />
         </div>
@@ -76,6 +76,7 @@
                   color="secondary"
                   @click="onEdit(props.row)"
                   :disable="!permission.edit"
+                  v-if="props.row.allow_entrance_type !== 0"
                 >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
@@ -113,14 +114,26 @@
         <div class="custom-image-form">
           <div class="custom-image-content">
             <div class="custom-image-row">
-              <div class="custom-image-col">
+              <div
+                class="custom-image-col"
+                v-if="
+                  dialogData.customImageForm.allow_entrance_type === 1 ||
+                  dialogData.customImageForm.allow_entrance_type === 3
+                "
+              >
                 <q-radio
                   v-model="dialogData.customImageForm.entrance_type"
                   :val="1"
                   :label="$t('common.single_entry')"
                 />
               </div>
-              <div class="custom-image-col">
+              <div
+                class="custom-image-col"
+                v-if="
+                  dialogData.customImageForm.allow_entrance_type === 2 ||
+                  dialogData.customImageForm.allow_entrance_type === 3
+                "
+              >
                 <q-radio v-model="dialogData.customImageForm.entrance_type" :val="2" :label="$t('common.game_list')" />
               </div>
             </div>
@@ -142,7 +155,7 @@
   import { useEnv } from "src/hook/useEnv"
   import { useSiteStore } from "src/stores/siteStore"
   import { getGameTypes, updateGameType } from "@/api/gameType"
-  import { getGameList, updateProductState } from "@/api/productV2"
+  import { getGameList, updateProductState, uploadEntranceType } from "@/api/productV2"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { usePermission } from "@/hook/usePermission"
@@ -153,8 +166,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useLanguage } from "src/composables/useLanguage"
   import { useLanguageStore } from "src/stores/languageStore"
-
-  const siteStore = useSiteStore()
+  import { storeToRefs } from "pinia"
 
   const { permission } = usePermission()
   const { t } = useI18n()
@@ -165,9 +177,17 @@
   const { VITE_APP_BASE_API } = envData()
   const $q = useQuasar()
   const languageStore = useLanguageStore()
-
   const { availableLanguages } = useLanguage()
-  const selectedLanguage = ref(languageStore.currentLanguage)
+  const siteStore = useSiteStore()
+  const { langList } = storeToRefs(siteStore)
+  const langOption = computed(() =>
+    langList.value.map((item) => ({
+      label: item.label,
+      value: item.label
+    }))
+  )
+
+  const selectedLanguage = ref("")
 
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
@@ -291,11 +311,12 @@
   })
 
   const dialogData = reactive<{
-    customImageForm: { id: number; entrance_type: number }
+    customImageForm: { id: number; entrance_type: number; allow_entrance_type: number }
   }>({
     customImageForm: {
       id: 0,
-      entrance_type: 1
+      entrance_type: 1,
+      allow_entrance_type: 1
     }
   })
 
@@ -308,8 +329,9 @@
     closeDialog: closeEdit
   } = useDialog()
 
-  function onEdit(row: { agent_product_id: number; entrance_type: number }) {
+  function onEdit(row: { agent_product_id: number; entrance_type: number; allow_entrance_type: number }) {
     dialogData.customImageForm.entrance_type = row.entrance_type
+    dialogData.customImageForm.allow_entrance_type = row.allow_entrance_type
     dialogData.customImageForm.id = row.agent_product_id
     openEditDialog()
   }
@@ -321,19 +343,26 @@
       entrance_type: dialogData.customImageForm.entrance_type
     }
 
-    const { search, status } = useSearch(updateGameType)
-    await search(payload)
-    closeEditLoading()
-    if (status.value) {
+    const { code, data, msg } = await uploadEntranceType(payload)
+
+    if (code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
-      getGameTypeList()
-      closeEdit()
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
     }
+    closeEdit()
+    closeEditLoading()
   }
   let catchQueryForm: Request.GetGameListV2
   async function onSubmit(queryForm: Request.GetGameListV2) {
@@ -390,6 +419,9 @@
       })
     }
   }
+  onMounted(async () => {
+    selectedLanguage.value = langOption.value[0].value
+  })
 </script>
 
 <style lang="scss" scoped>

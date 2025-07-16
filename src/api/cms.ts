@@ -14,7 +14,7 @@ const languageStore = useLanguageStore()
 const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
 
 export const getCmsList = async (params: Request.GetCmsList) => {
-  return get<Response.CmsList>("cms/list", params, { name: "getCmsList" })
+  return get<Response.CmsList>("cms/list", params, { name: "getCmsList", useLanguage: params?.lan })
 }
 
 export const getCmsDetail = async (id: number) => {

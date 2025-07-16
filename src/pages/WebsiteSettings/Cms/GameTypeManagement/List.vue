@@ -3,8 +3,21 @@
     <div class="row q-mb-md justify-start">
       <q-btn outline color="main-color" :to="{ name: 'CmsGameTypeAdd' }" v-if="permission.edit">
         {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+        <q-icon class="q-mr-xs" size="xs" name="add_circle_outline" />
       </q-btn>
+      <q-select
+        color="main-color"
+        v-model="selectedLanguage"
+        :options="langOption"
+        outlined
+        dense
+        emit-value
+        map-options
+        class="q-ml-md"
+        style="max-width: 200px"
+        :option-label="(item) => LANGUAGE_TYPE.Labels[item.label as LANGUAGE_TYPE.Enums]"
+        @update:model-value="updateLanguage"
+      />
     </div>
     <q-table
       square
@@ -22,7 +35,7 @@
             {{ props.row.title }}
           </q-td>
           <q-td key="product_entrance_type" :props="props">
-            {{ $t(ENTRANCE_TYPE.I18nKeys[props.row.product_entrance_type as ENTRANCE_TYPE.Enums]) || "" }}
+            {{ $t(ENTRANCE_TYPE.I18nKeys[props.row.product_entrance_type as ENTRANCE_TYPE.Enums] || "") }}
           </q-td>
           <!-- 功能 -->
           <q-td key="actions" :props="props">
@@ -51,18 +64,20 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, reactive } from "vue"
+  import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useCms } from "src/composables/useCms"
   import { useImage } from "src/hook/useImage"
-  import { CMS_TYPE, ENTRANCE_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, ENTRANCE_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import { usePermission } from "@/hook/usePermission"
+  import { storeToRefs } from "pinia"
+  import { useSiteStore } from "@/stores/siteStore"
 
   const { t } = useI18n()
   const {
@@ -77,7 +92,20 @@
   } = useCms()
   const { cmsIconDefault } = useImage()
   const { permission } = usePermission()
+  const selectedLanguage = ref("")
+  const siteStore = useSiteStore()
 
+  const { langList } = storeToRefs(siteStore)
+  const langOption = computed(() =>
+    langList.value.map((item) => ({
+      label: item.label,
+      value: item.label
+    }))
+  )
+  const updateLanguage = (newLanguage: string) => {
+    selectedLanguage.value = newLanguage
+    handleGetCmsList(CMS_TYPE.Enums.CATEGORYMANAGEMENT, selectedLanguage.value)
+  }
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
       {
@@ -149,7 +177,8 @@
   }
 
   onMounted(async () => {
-    handleGetCmsList(CMS_TYPE.Enums.CATEGORYMANAGEMENT)
+    selectedLanguage.value = langOption.value[0].value
+    handleGetCmsList(CMS_TYPE.Enums.CATEGORYMANAGEMENT, selectedLanguage.value)
   })
 </script>
 

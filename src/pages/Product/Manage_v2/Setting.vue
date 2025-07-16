@@ -6,14 +6,14 @@
         <div class="row q-mb-md justify-start">
           <q-select
             v-model="selectedLanguage"
-            :options="availableLanguages"
+            :options="langOption"
             outlined
             dense
             emit-value
             map-options
             color="primary"
             style="min-width: 4.6875rem"
-            :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
+            :option-label="(item) => LANGUAGE_TYPE.Labels[item.label as LANGUAGE_TYPE.Enums]"
             @update:model-value="updateLanguage"
           />
         </div>
@@ -87,8 +87,8 @@
                   v-model="props.row.status"
                   :disable="!permission.edit"
                   color="green"
-                  :false-value="0"
-                  :true-value="1"
+                  :false-value="false"
+                  :true-value="true"
                   @update:model-value="updateProductStatus(props.row)"
                 />
               </q-td>
@@ -126,15 +126,15 @@
                   @click="onSelectLanguage('')"
                 />
                 <q-btn
-                  v-for="lang in availableLanguages"
-                  :key="lang"
-                  :label="LANGUAGE_TYPE.Labels[lang]"
+                  v-for="lang in langOption"
+                  :key="lang.label"
+                  :label="LANGUAGE_TYPE.Labels[lang.label]"
                   class="q-mb-sm lang-btn"
-                  :class="{ 'bg-main-color text-white': selectedImgLanguage === lang }"
+                  :class="{ 'bg-main-color text-white': selectedImgLanguage === lang.label }"
                   flat
                   unelevated
                   no-caps
-                  @click="onSelectLanguage(lang)"
+                  @click="onSelectLanguage(lang.label)"
                 />
               </div>
               <div class="custom-image-col">
@@ -155,6 +155,7 @@
                   :defaultImage="addProductCustomTabDefault()"
                   @update:modelValue="($event) => (dialogData.customImageForm.custom_image = $event)"
                   imageToBase64
+                  @update:imgFile="updateImgFile"
                 />
                 <div class="q-mt-xs">
                   {{ $t("edit_form.recommended_square") }}
@@ -170,15 +171,22 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, watch } from "vue"
+  import { ref, reactive, computed, watch, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getProductList, setProductStstus, setProductCustomImage, setProductPosition } from "@/api/product"
-  import { getProductGameList, updateProductHot, updateProductNewly, updateProductGameState } from "@/api/productV2"
+  import { setProductCustomImage, setProductPosition } from "@/api/product"
+  import {
+    updateProductCustomize,
+    uploadProductImage,
+    getProductGameList,
+    updateProductHot,
+    updateProductNewly,
+    updateProductGameState
+  } from "@/api/productV2"
 
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
@@ -192,6 +200,8 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useLanguage } from "src/composables/useLanguage"
   import { useLanguageStore } from "src/stores/languageStore"
+  import { useSiteStore } from "@/stores/siteStore"
+  import { storeToRefs } from "pinia"
 
   const { permission } = usePermission()
   const { t } = useI18n()
@@ -201,10 +211,18 @@
   const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
   const { envData, isAgentMode } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-  const languageStore = useLanguageStore()
+  const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
 
-  const { availableLanguages } = useLanguage()
-  const selectedLanguage = ref(languageStore.currentLanguage)
+  const siteStore = useSiteStore()
+  const { langList } = storeToRefs(siteStore)
+  const langOption = computed(() =>
+    langList.value.map((item) => ({
+      label: item.label,
+      value: item.label
+    }))
+  )
+
+  const selectedLanguage = ref("")
   const selectedImgLanguage = ref("")
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
@@ -315,10 +333,13 @@
 
   const { search, tableData, totalSize } = useSearch(getProductGameList)
 
-  let catchQueryForm: Request.GetProductList
-  async function onSubmit(queryForm: Request.GetProductList) {
+  let catchQueryForm: Request.GetProductListV2
+  async function onSubmit(queryForm: Request.GetProductListV2) {
     catchQueryForm = queryForm
     catchQueryForm.lan = selectedLanguage.value
+    catchQueryForm.integration_id = route.query.integration_id as string
+    catchQueryForm.product_code = route.query.product_code as string
+
     await search(queryForm)
     const searchResult = tableData.value as Response.GetProductList
     tableList.value = searchResult.map((e) => {
@@ -329,6 +350,20 @@
   const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
     return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
   })
+
+  const updateImgFile = async (value: File) => {
+    if (value) {
+      dialogData.customImageForm.path = value
+      if (selectedImgLanguage.value !== "") {
+        dialogData.customize.forEach((item) => {
+          if (item.language_code === selectedImgLanguage.value) {
+            item.path = value
+          }
+        })
+      }
+    }
+  }
+
   const updateProductStatus = async (row: { id: number; status: boolean }) => {
     let sendData = {
       ids: [row.id],
@@ -440,43 +475,29 @@
     }
   })
 
-  function onSelectLanguage(lang: string) {
-    selectedImgLanguage.value = lang
-
-    if (lang === "") {
-      // 全語系
-      dialogData.customImageForm.is_custom_image = false
-      dialogData.customImageForm.custom_image = ""
-    } else {
-      const target = dialogData.customize.find((item) => item.language_code === lang)
-
-      if (target) {
-        dialogData.customImageForm.is_custom_image = target.is_custom_image
-        dialogData.customImageForm.custom_image = target.custom_image
-      } else {
-        dialogData.customImageForm.is_custom_image = false
-        dialogData.customImageForm.custom_image = ""
-      }
-    }
-  }
-
   interface CustomizeItem {
     language_code: string
     is_custom_image: boolean
     custom_image: string
+    path?: File | string
   }
   const dialogData = reactive<{
-    productId: number
+    integration_id: number
+    product_code: number
+    code: number
     customImageForm: Request.ProductCustomImageFormV2
     customize: CustomizeItem[]
   }>({
-    productId: 0,
+    integration_id: 0,
+    product_code: 0,
+    code: 0,
     customImageForm: {
       is_custom_image: false,
-      custom_image: ""
+      custom_image: "",
+      path: undefined
     },
     customize: [
-      {
+      /*{
         language_code: "zh-tw",
         is_custom_image: true,
         custom_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472"
@@ -485,9 +506,31 @@
         language_code: "en",
         is_custom_image: true,
         custom_image: ""
-      }
+      }*/
     ]
   })
+
+  function onSelectLanguage(lang: string) {
+    selectedImgLanguage.value = lang
+    if (lang === "") {
+      // 全語系
+      dialogData.customImageForm.is_custom_image = false
+      dialogData.customImageForm.custom_image = ""
+      dialogData.customImageForm.path = undefined
+    } else {
+      const target = dialogData.customize.find((item) => item.language_code === lang)
+
+      if (target) {
+        dialogData.customImageForm.is_custom_image = target.is_custom_image
+        dialogData.customImageForm.custom_image = target.custom_image
+        dialogData.customImageForm.path = target.path
+      } else {
+        dialogData.customImageForm.is_custom_image = false
+        dialogData.customImageForm.custom_image = ""
+        dialogData.customImageForm.path = undefined
+      }
+    }
+  }
   watch(
     () => [
       dialogData.customImageForm.is_custom_image,
@@ -516,11 +559,13 @@
         if (target) {
           target.is_custom_image = dialogData.customImageForm.is_custom_image
           target.custom_image = dialogData.customImageForm.custom_image
+          target.path = dialogData.customImageForm.path
         } else {
           dialogData.customize.push({
             language_code: selectedImgLanguage.value,
             is_custom_image: dialogData.customImageForm.is_custom_image,
-            custom_image: dialogData.customImageForm.custom_image
+            custom_image: dialogData.customImageForm.custom_image,
+            path: dialogData.customImageForm.path
           })
         }
       }
@@ -537,8 +582,10 @@
     closeDialog: closeEdit
   } = useDialog()
 
-  function onEdit(row: Response.ProductItem) {
-    dialogData.productId = row.id
+  function onEdit(row: { product_code: number; integration_id: number; code: number; customize: CustomizeItem[] }) {
+    dialogData.product_code = row.product_code
+    dialogData.integration_id = row.integration_id
+    dialogData.code = row.code
     dialogData.customize = row.customize
     selectedImgLanguage.value = ""
     /* dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
@@ -558,20 +605,49 @@
   }
 
   async function handleEdit() {
-    openEditLoading()
-    const payload: Request.SetProductCustomImage = {
-      product_id: dialogData.productId,
-      enable_tab_image: dialogData.customImageForm.enable_tab_image ? true : false,
-      enable_square_image: dialogData.customImageForm.enable_square_image ? true : false,
-      enable_wide_image: dialogData.customImageForm.enable_wide_image ? true : false,
-      tab_image_code: dialogData.customImageForm.tab_image_code,
-      square_image_code: dialogData.customImageForm.square_image_code,
-      wide_image_code: dialogData.customImageForm.wide_image_code
+    console.log(dialogData.customize)
+    console.log(dialogData.customImageForm)
+    if (selectedImgLanguage.value === "") {
+      langOption.value.forEach((lang) => {
+        const code = lang.value
+        const existing: any = dialogData.customize.find((item) => item.language_code === code)
+        console.log(existing)
+        if (existing) {
+          // 若語系已存在，更新欄位
+          existing.is_custom_image = dialogData.customImageForm.is_custom_image
+          existing.path = dialogData.customImageForm.path
+        } else {
+          // 若語系不存在，新增一筆
+          dialogData.customize.push({
+            language_code: code,
+            is_custom_image: dialogData.customImageForm.is_custom_image,
+            custom_image: "",
+            path: dialogData.customImageForm.path
+          })
+        }
+      })
     }
-    const { search, status } = useSearch(setProductCustomImage)
-    await search(payload)
-    closeEditLoading()
-    if (status.value) {
+    openEditLoading()
+
+    await uploadAllImages()
+    const customize = dialogData.customize
+      .map((item) => ({
+        ...item,
+        custom_image: item.path
+      }))
+      .filter((item) => item.language_code && item.language_code.trim() !== "")
+    console.log(customize)
+    const payload: Request.ProductCustomFormV2 = {
+      integration_id: dialogData.integration_id,
+      product_code: dialogData.product_code,
+      game_type: catchQueryForm.game_type,
+      game_code: dialogData.code,
+      customize: customize
+    }
+
+    const { code, data, msg } = await updateProductCustomize(payload)
+
+    if (code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -579,9 +655,46 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-      closeEdit()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+    closeEdit()
+    closeEditLoading()
+  }
+  async function uploadAllImages() {
+    for (const item of dialogData.customize) {
+      try {
+        if (!item.language_code || !item.path) continue
+
+        const payload: Request.UploadProductImages = {
+          integration_id: dialogData.integration_id,
+          product_code: dialogData.product_code,
+          game_type: catchQueryForm.game_type,
+          game_code: dialogData.code,
+          language_code: item.language_code,
+          image: item.path
+        }
+
+        const { code, data, msg } = await uploadProductImage(payload)
+
+        // 只更新對應語系那筆資料的 path
+        const target = dialogData.customize.find((innerItem) => innerItem.language_code === item.language_code)
+        if (target) {
+          target.path = data.path
+        }
+      } catch (error) {
+        console.error(`API error for ${item.language_code}`, error)
+      }
     }
   }
+  onMounted(async () => {
+    selectedLanguage.value = langOption.value[0].value
+  })
 </script>
 
 <style scoped lang="scss">

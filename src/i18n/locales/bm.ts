@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Arab",
     "promotion_settings": "Tetapan Promosi",
     "template_selection": "Pemilihan Templat",
     "deposit_method_settings": "Tetapan Kaedah Deposit",
@@ -373,6 +374,9 @@ export default {
     "agent_adjustment": "Penyesuaian Ejen",
     "this_offer_blocked_tip1_2": "Entri ini disekat daripada diedarkan. Masih mahu teruskan?",
     "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
+    "add": "Tambah",
+    "subtract": "Mengurangi",
+    "current_times": "Bilangan Semasa",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -582,7 +586,8 @@ export default {
     "risk_control_settings": "Tetapan Kawalan Risiko",
     "chat_room": "Bilik sembang",
     "product_management_image": "Imej Akses Pengurusan Produk",
-    "category_management": "Pengurusan Kategori"
+    "category_management": "Pengurusan Kategori",
+    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette"
   },
   "btn": {
     "query": "Parameter",
@@ -676,7 +681,9 @@ export default {
     "add_quota": "Tambah Kuota",
     "remove_quota": "Buang Kuota",
     "risk_control_lock": "Pesanan Dikunci oleh Kawalan Risiko",
-    "apply_all_languages": "Terapkan kepada semua bahasa"
+    "apply_all_languages": "Terapkan kepada semua bahasa",
+    "add_times": "Menambah Bilangan",
+    "remove_times": "Menghapus Bilangan"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -848,7 +855,8 @@ export default {
     "product_code": "Kod Produk",
     "product_names": "Produk",
     "product_game_code": "Kod Permainan",
-    "product_game_name": "Nama Permainan"
+    "product_game_name": "Nama Permainan",
+    "issue": "Masalah"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1318,7 +1326,14 @@ export default {
     "created_by_account": "Pengendali",
     "updated_time": "Waktu Diperbarui",
     "total_bet": "Jumlah Taruhan",
-    "risk_control_reason": "Sebab kawalan risiko"
+    "risk_control_reason": "Sebab kawalan risiko",
+    "spin_count_type": "Jenis Penyesuaian",
+    "subordinate_bet_all": "Peruntukan Pertaruhan Bawahan",
+    "total_platform_bets": "Jumlah Pertaruhan Keseluruhan",
+    "spin_count_before": "Putaran Sebelum Perubahan",
+    "spin_count": "Jumlah Putaran",
+    "spin_count_after": "Putaran Setelah Perubahan",
+    "change_at": "Waktu Perubahan"
   },
   "message": {
     "success": "Berjaya",
@@ -1444,7 +1459,9 @@ export default {
     "entry_settings": "Tetapan Masuk",
     "add_platform": "Tambah Platform",
     "add_category": "Tambah Kategori",
-    "add_product": "Tambah Produk"
+    "add_product": "Tambah Produk",
+    "product_category": "Kategori Produk",
+    "apply_language": "Gunakan Bahasa"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -1607,7 +1624,9 @@ export default {
     "please_select_preview_copy": "Sila pilih salinan pratonton",
     "the_number_active_members_cannot_less": "Jumlah ahli aktif tidak boleh kurang atau sama",
     "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong",
-    "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada"
+    "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
+    "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
+    "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -1824,7 +1843,9 @@ export default {
     "active_criteria": "Kriteria Aktif",
     "membership_level": "Tahap Keahlian",
     "please_enter_reward_amount": "Sila masukkan jumlah ganjaran",
-    "please_enter_active_members": "Sila masukkan bilangan ahli aktif"
+    "please_enter_active_members": "Sila masukkan bilangan ahli aktif",
+    "adjustment_times": "Jumlah Penyesuaian",
+    "bonus_type": "Jenis Bonus"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -1898,7 +1919,15 @@ export default {
     "agent_language": "Bahasa Ejen",
     "Field name": "Nama Medan",
     "kyc_withdrawal_verification_settings": "Perlu Pengesahan KYC untuk Pengeluaran",
-    "enable_kyc_verification": "Aktifkan Pengesahan KYC"
+    "enable_kyc_verification": "Aktifkan Pengesahan KYC",
+    "character_length": "Panjang Aksara",
+    "include_upper_letters": "Mengandungi Huruf Besar dan Kecil",
+    "include_numbers": "Mengandungi Nombor",
+    "include_special_characters": "Mengandungi Aksara Khas",
+    "password_composition_settings": "Tetapan Komposisi Kata Laluan",
+    "account_composition_settings": "Tetapan Komposisi Akaun",
+    "account_rule": "Tetapan mesti antara 8 hingga 25, sila semak semula",
+    "password_rule": "Tetapan mesti antara 8 hingga 20, sila semak semula"
   },
   "site_operation_type": {
     "in_operation": "Dalam Operasi",

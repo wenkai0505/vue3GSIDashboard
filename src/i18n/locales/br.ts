@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Árabe",
     "promotion_settings": "Configurações da Promoção",
     "template_selection": "Seleção de Modelo",
     "deposit_method_settings": "Configurações do Metodo de Depósitos",
@@ -373,6 +374,9 @@ export default {
     "agent_adjustment": "Ajuste de agente",
     "this_offer_blocked_tip1_2": "Esta entrada está bloqueada para distribuição. Deseja continuar?",
     "summary_tip": "Fornece um resumo de todos os dados acumulados para o membro desde a data de registro.",
+    "add": "Adicionar",
+    "subtract": "Subtrair",
+    "current_times": "Tempos Atuais",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -582,7 +586,8 @@ export default {
     "risk_control_settings": "Configurações de controle de risco",
     "chat_room": "Sala de bate-papo",
     "product_management_image": "Imagem de entrada de gerenciamento de produtos",
-    "category_management": "Gerenciamento de Categorias"
+    "category_management": "Gerenciamento de Categorias",
+    "invitation_roulette_adjustment": "Ajuste de Giro de Roleta"
   },
   "btn": {
     "query": "parâmetros",
@@ -676,7 +681,9 @@ export default {
     "add_quota": "Adicionar cota",
     "remove_quota": "Remover cota",
     "risk_control_lock": "Pedido bloqueado por controle de risco",
-    "apply_all_languages": "Aplicar a todos os idiomas"
+    "apply_all_languages": "Aplicar a todos os idiomas",
+    "add_times": "Adicionar Tempos",
+    "remove_times": "Remover Tempos"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -848,7 +855,8 @@ export default {
     "product_code": "Código do Produto",
     "product_names": "Produto",
     "product_game_code": "Código do Jogo",
-    "product_game_name": "Nome do Jogo"
+    "product_game_name": "Nome do Jogo",
+    "issue": "Edição"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1318,7 +1326,14 @@ export default {
     "created_by_account": "Operador",
     "updated_time": "Hora Atualizada",
     "total_bet": "Total de Apostas",
-    "risk_control_reason": "Motivo do controle de risco"
+    "risk_control_reason": "Motivo do controle de risco",
+    "spin_count_type": "Tipo de Ajuste",
+    "subordinate_bet_all": "Distribuição de apostas subordinadas",
+    "total_platform_bets": "Total de apostas da plataforma",
+    "spin_count_before": "Giros Antes da Mudança",
+    "spin_count": "Número de Giros",
+    "spin_count_after": "Giros Depois da Mudança",
+    "change_at": "Hora de Mudança"
   },
   "message": {
     "success": "Sucesso",
@@ -1444,7 +1459,9 @@ export default {
     "entry_settings": "Configurações de entrada",
     "add_platform": "Adicionar plataforma",
     "add_category": "Adicionar categoria",
-    "add_product": "Adicionar produto"
+    "add_product": "Adicionar produto",
+    "product_category": "Categoria de produto",
+    "apply_language": "Aplicar idioma"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1607,7 +1624,9 @@ export default {
     "please_select_preview_copy": "Por favor selecione o texto de visualização",
     "the_number_active_members_cannot_less": "O número de membros ativos não pode ser menor ou igual a",
     "active_member_cannot_empty": "O número de membros ativos não pode estar vazio",
-    "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente"
+    "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
+    "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut.",
+    "error_code_332002": "Sila semak semula selepas penyelesaian selesai."
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -1824,7 +1843,9 @@ export default {
     "active_criteria": "Critérios de atividade",
     "membership_level": "Nível de associação",
     "please_enter_reward_amount": "Por favor, insira o valor da recompensa",
-    "please_enter_active_members": "Por favor, insira o número de membros ativos"
+    "please_enter_active_members": "Por favor, insira o número de membros ativos",
+    "adjustment_times": "Número de Ajustes",
+    "bonus_type": "Tipo de bônus"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -1898,7 +1919,15 @@ export default {
     "agent_language": "Idioma do agente",
     "Field name": "Nome do Campo",
     "kyc_withdrawal_verification_settings": "Exigir Verificação KYC para Saques",
-    "enable_kyc_verification": "Ativar Verificação KYC"
+    "enable_kyc_verification": "Ativar Verificação KYC",
+    "character_length": "Comprimento do caractere",
+    "include_upper_letters": "Incluir letras maiúsculas e minúsculas",
+    "include_numbers": "Incluir números",
+    "include_special_characters": "Incluir caracteres especiais",
+    "password_composition_settings": "Configurações de composição de senha",
+    "account_composition_settings": "Configurações de composição da conta",
+    "account_rule": "O intervalo deve ser entre 8 e 25, verifique novamente",
+    "password_rule": "O intervalo deve ser entre 8 e 20, verifique novamente"
   },
   "site_operation_type": {
     "in_operation": "Em operação",

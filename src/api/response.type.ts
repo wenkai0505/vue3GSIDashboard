@@ -1418,6 +1418,9 @@ export type GatewatItemDetail = GatewayItem & {
 export type PaymentImage = {
   image_id: number
 }
+export type ProductImage = {
+  path: string
+}
 
 export type cashFlowItem = {
   id: number
@@ -2317,7 +2320,7 @@ export type CmsSettingItem = {
     product_entrance_type: number
     product_integration_id: number
     product_type: number
-    product_name: number
+    product_code: number
   }
   logo_sort: string[]
   updated_time: number
@@ -2336,10 +2339,11 @@ export type CmsEntranceItem = {
   payload: {
     product_code?: number
     game_code?: string
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_ENTRANCE_TYPE.Enums
+    cms_product_category_id?: number
   }
 }
 

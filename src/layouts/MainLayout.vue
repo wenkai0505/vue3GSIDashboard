@@ -422,7 +422,7 @@
       })
 
       const childRoutes = computed(() => {
-        const allowedAgents = ["test"]
+        const allowedAgents = siteStore.product_v2_agent
         const agent_code = siteStore.agent_code.toLocaleLowerCase()
         const parentRoute = routes[0].children?.find((r) => r.path === currentParentPath.value)
         const filteredChildren = parentRoute?.children?.filter((child: any) => {
@@ -463,14 +463,20 @@
 
               menushow = foundViewPermission
 
-              const isAllowed = allowedAgents.includes(agent_code)
+              const isOld = allowedAgents.includes(agent_code)
 
-              if (child.meta.name === "ProductManageList") {
-                menushow = isAllowed
-              }
-
-              if (child.meta.name === "ProductManageList_v2") {
-                menushow = !isAllowed
+              if (isOld && (child.meta.name === "ProductManageList" || child.meta.name === "ProductManageList_v2")) {
+                if (child.meta.name === "ProductManageList") {
+                  menushow = true
+                } else if (child.meta.name === "ProductManageList_v2") {
+                  menushow = false
+                }
+              } else {
+                if (child.meta.name === "ProductManageList") {
+                  menushow = false
+                } else if (child.meta.name === "ProductManageList_v2") {
+                  menushow = true
+                }
               }
 
               //現金版隱藏會員層級

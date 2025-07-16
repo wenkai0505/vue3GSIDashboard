@@ -641,27 +641,62 @@ export type GetGameListV2 = BaseRequest & {
   status?: boolean
   lan: string
 }
-
+export type GetProductListV2 = BaseRequest & {
+  game_type?: number
+  code?: string
+  title?: string
+  keyword?: string
+  lan: string
+  integration_id: number | string
+  product_code: number | string
+}
 export type GetProductGameList = BaseRequest & {
   code?: string
   name?: string
   game_type?: number
   status?: boolean
   lan: string
+  integration_id?: number
+  product_code?: string
 }
 
 export type ProductCustomImageFormV2 = {
   is_custom_image: any
   custom_image: string
+  path?: File | string
+}
+
+export type ProductCustomFormV2 = {
+  integration_id: string | number
+  product_code: string | number
+  game_type?: string | number
+  game_code: string | number
+  customize: {
+    language_code: string
+    is_custom_image: boolean
+    custom_image: string
+    path?: File | string
+  }[]
+}
+
+export type UploadProductImages = {
+  integration_id: string | number
+  product_code: string | number
+  game_type?: string | number
+  language_code: string
+  image: File
 }
 
 export type SetGameTypeFormV2 = {
-  enable_tab_image: boolean
-  enable_square_image: boolean
-  enable_wide_image: boolean
-  tab_image_code?: string
-  square_image_code?: string
-  wide_image_code?: string
+  use_tab_image: boolean
+  use_square_image: boolean
+  use_wide_image: boolean
+  tab_image?: string
+  square_image?: string
+  wide_image?: string
+  tab_path?: File | string
+  square_path?: File | string
+  wide_path?: File | string
 }
 
 export type GetEntranceMapList = BaseRequest & {
@@ -1707,23 +1742,25 @@ export type CmsSettingItem = {
   product_entrance_type: number | string
   product_integration_id: number | string
   product_type: number | string
-  product_name: number | string
+  product_code: number | string
 }
 
 export type CmsEntranceItem = {
   type: CMS_ENTRANCE_TYPE.Enums
   payload: {
     product_code?: number
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     game_code?: string
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_INTERNALPAGE.Enums
     did?: string
+    cms_product_category_id?: number
   }
   lang: CmsLangTitle
   img: string
   is_editable: boolean
+  sort: number
 }
 
 export type CmsPageItem = {

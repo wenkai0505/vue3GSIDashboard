@@ -137,7 +137,8 @@ export const useQueryStore = defineStore("queryStore", {
         }
       ] as DropdownType[],
       integration: [] as DropdownType[],
-      gameTypeListV2: [] as DropdownType[]
+      gameTypeListV2: [] as DropdownType[],
+      cmsCategoryList: [] as DropdownType[]
     }
   },
   actions: {
@@ -590,6 +591,26 @@ export const useQueryStore = defineStore("queryStore", {
       this.gameTypeListV2 = sortedData.map((e) => {
         const label = e.game_type
         const value = e.game_type
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsCategory(lan: string) {
+      if (this.cmsCategoryList.length) {
+        return
+      }
+      const { data } = await getCmsList({ type: Constants.CMS_TYPE.Enums.CATEGORYMANAGEMENT })
+      if (!data || !data.length) {
+        this.cmsCategoryList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.cmsCategoryList = sortedData.map((e) => {
+        const label = e.title
+        const value = e.id
         return {
           label,
           value

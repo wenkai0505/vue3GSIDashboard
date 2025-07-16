@@ -5,14 +5,14 @@
         <div class="row q-mb-md justify-start">
           <q-select
             v-model="selectedLanguage"
-            :options="availableLanguages"
+            :options="langOption"
             outlined
             dense
             emit-value
             map-options
             color="primary"
             style="min-width: 4.6875rem"
-            :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
+            :option-label="(item) => LANGUAGE_TYPE.Labels[item.label as LANGUAGE_TYPE.Enums]"
             @update:model-value="updateLanguage"
           />
           <q-select
@@ -110,15 +110,15 @@
               @click="onSelectLanguage('')"
             />
             <q-btn
-              v-for="lang in availableLanguages"
-              :key="lang"
-              :label="LANGUAGE_TYPE.Labels[lang]"
+              v-for="lang in langOption"
+              :key="lang.label"
+              :label="LANGUAGE_TYPE.Labels[lang.label]"
               class="q-mb-sm lang-btn full-width"
-              :class="{ 'bg-main-color text-white': selectedImgLanguage === lang }"
+              :class="{ 'bg-main-color text-white': selectedImgLanguage === lang.label }"
               flat
               unelevated
               no-caps
-              @click="onSelectLanguage(lang)"
+              @click="onSelectLanguage(lang.label)"
             />
           </div>
 
@@ -132,7 +132,7 @@
               <div class="row q-col-gutter-md">
                 <div class="q-mr-lg">
                   <q-radio
-                    v-model="dialogData.customImageForm.enable_tab_image"
+                    v-model="dialogData.customImageForm.use_tab_image"
                     :val="false"
                     :label="$t('common.default')"
                     class="items-center"
@@ -140,17 +140,18 @@
                 </div>
                 <div>
                   <q-radio
-                    v-model="dialogData.customImageForm.enable_tab_image"
+                    v-model="dialogData.customImageForm.use_tab_image"
                     :val="true"
                     :label="$t('common.custom')"
                     class="items-center"
                   />
                   <PreviewImage
-                    :parentImage="dialogData.customImageForm.tab_image_code"
+                    :parentImage="dialogData.customImageForm.tab_image"
                     :defaultImage="addProductCustomTabDefault()"
                     :aspectRatio="'162/54'"
-                    @update:modelValue="($event) => (dialogData.customImageForm.tab_image_code = $event)"
+                    @update:modelValue="($event) => (dialogData.customImageForm.tab_image = $event)"
                     imageToBase64
+                    @update:imgFile="(file) => updateImgFile(file, 'tab')"
                     max-width="162px"
                   />
                   <div class="q-mt-xs">
@@ -166,7 +167,7 @@
               <div class="row q-col-gutter-md">
                 <div class="q-mr-lg">
                   <q-radio
-                    v-model="dialogData.customImageForm.enable_square_image"
+                    v-model="dialogData.customImageForm.use_square_image"
                     :val="false"
                     :label="$t('common.default')"
                     class="items-center"
@@ -174,17 +175,18 @@
                 </div>
                 <div>
                   <q-radio
-                    v-model="dialogData.customImageForm.enable_square_image"
+                    v-model="dialogData.customImageForm.use_square_image"
                     :val="true"
                     :label="$t('common.custom')"
                     class="items-center"
                   />
                   <PreviewImage
-                    :parentImage="dialogData.customImageForm.square_image_code"
+                    :parentImage="dialogData.customImageForm.square_image"
                     :defaultImage="addProductCustomSquareDefault()"
                     :aspectRatio="'165/139'"
-                    @update:modelValue="($event) => (dialogData.customImageForm.square_image_code = $event)"
+                    @update:modelValue="($event) => (dialogData.customImageForm.square_image = $event)"
                     imageToBase64
+                    @update:imgFile="(file) => updateImgFile(file, 'square')"
                     max-width="165px"
                   />
                   <div class="q-mt-xs">
@@ -200,7 +202,7 @@
               <div class="row q-col-gutter-md">
                 <div class="q-mr-lg">
                   <q-radio
-                    v-model="dialogData.customImageForm.enable_wide_image"
+                    v-model="dialogData.customImageForm.use_wide_image"
                     :val="false"
                     :label="$t('common.default')"
                     class="items-center"
@@ -208,17 +210,18 @@
                 </div>
                 <div>
                   <q-radio
-                    v-model="dialogData.customImageForm.enable_wide_image"
+                    v-model="dialogData.customImageForm.use_wide_image"
                     :val="true"
                     :label="$t('common.custom')"
                     class="items-center"
                   />
                   <PreviewImage
-                    :parentImage="dialogData.customImageForm.wide_image_code"
+                    :parentImage="dialogData.customImageForm.wide_image"
                     :defaultImage="addProductCustomWideDefault()"
                     :aspectRatio="'222/95'"
-                    @update:modelValue="($event) => (dialogData.customImageForm.wide_image_code = $event)"
+                    @update:modelValue="($event) => (dialogData.customImageForm.wide_image = $event)"
                     imageToBase64
+                    @update:imgFile="(file) => updateImgFile(file, 'wide')"
                     max-width="165px"
                   />
                   <div class="q-mt-xs">
@@ -254,14 +257,12 @@
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { useLanguage } from "src/composables/useLanguage"
-  import { useLanguageStore } from "src/stores/languageStore"
+
   import { useImage } from "@/hook/useImage"
-  import { getEntranceMapList } from "@/api/productV2"
+  import { getEntranceMapList, uploadEntranceMapImage, updateEntranceMapCustomize } from "@/api/productV2"
+  import { storeToRefs } from "pinia"
 
   const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
-
-  const siteStore = useSiteStore()
 
   const { permission } = usePermission()
   const { t } = useI18n()
@@ -269,13 +270,19 @@
   const route = useRoute()
   const queryStore = useQueryStore()
   const { envData, isAgentMode } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
+  const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const $q = useQuasar()
 
-  const languageStore = useLanguageStore()
+  const siteStore = useSiteStore()
+  const { langList } = storeToRefs(siteStore)
+  const langOption = computed(() =>
+    langList.value.map((item) => ({
+      label: item.label,
+      value: item.label
+    }))
+  )
 
-  const { availableLanguages } = useLanguage()
-  const selectedLanguage = ref(languageStore.currentLanguage)
+  const selectedLanguage = ref("")
   const selectedGameType = ref(0)
   const selectedImgLanguage = ref("")
   const updateLanguage = (newLanguage: any) => {
@@ -419,46 +426,56 @@
   })
   interface CustomizeItem {
     language_code: string
-    enable_tab_image: boolean
-    enable_square_image: boolean
-    enable_wide_image: boolean
-    tab_image_code?: string
-    square_image_code?: string
-    wide_image_code?: string
+    use_tab_image: boolean
+    use_square_image: boolean
+    use_wide_image: boolean
+    tab_image?: string
+    square_image?: string
+    wide_image?: string
+    tab_path?: File | string
+    square_path?: File | string
+    wide_path?: File | string
   }
   const dialogData = reactive<{
-    productId: number
+    integration_id: number
+    product_code: number
+    game_type: number
     customImageForm: Request.SetGameTypeFormV2
     customize: CustomizeItem[]
   }>({
-    productId: 0,
+    integration_id: 0,
+    product_code: 0,
+    game_type: 0,
     customImageForm: {
-      enable_tab_image: false,
-      enable_square_image: false,
-      enable_wide_image: false,
-      tab_image_code: "",
-      square_image_code: "",
-      wide_image_code: ""
+      use_tab_image: false,
+      use_square_image: false,
+      use_wide_image: false,
+      tab_image: "",
+      square_image: "",
+      wide_image: "",
+      tab_path: undefined,
+      square_path: undefined,
+      wide_path: undefined
     },
     customize: [
-      {
+      /*{
         language_code: "zh-tw",
-        enable_tab_image: false,
-        enable_square_image: false,
-        enable_wide_image: false,
-        tab_image_code: "",
-        square_image_code: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
-        wide_image_code: ""
+        use_tab_image: false,
+        use_square_image: false,
+        use_wide_image: false,
+        tab_image: "",
+        square_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
+        wide_image: ""
       },
       {
         language_code: "en",
-        enable_tab_image: false,
-        enable_square_image: false,
-        enable_wide_image: false,
-        tab_image_code: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
-        square_image_code: "",
-        wide_image_code: ""
-      }
+        use_tab_image: false,
+        use_square_image: false,
+        use_wide_image: false,
+        tab_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
+        square_image: "",
+        wide_image: ""
+      }*/
     ]
   })
 
@@ -467,40 +484,49 @@
 
     if (lang === "") {
       // 全語系
-      dialogData.customImageForm.enable_tab_image = false
-      dialogData.customImageForm.enable_square_image = false
-      dialogData.customImageForm.enable_wide_image = false
-      dialogData.customImageForm.tab_image_code = ""
-      dialogData.customImageForm.square_image_code = ""
-      dialogData.customImageForm.wide_image_code = ""
+      dialogData.customImageForm.use_tab_image = false
+      dialogData.customImageForm.use_square_image = false
+      dialogData.customImageForm.use_wide_image = false
+      dialogData.customImageForm.tab_image = ""
+      dialogData.customImageForm.square_image = ""
+      dialogData.customImageForm.wide_image = ""
+      dialogData.customImageForm.tab_path = undefined
+      dialogData.customImageForm.square_path = undefined
+      dialogData.customImageForm.wide_path = undefined
     } else {
       const target = dialogData.customize.find((item) => item.language_code === lang)
 
       if (target) {
-        dialogData.customImageForm.enable_tab_image = target.enable_tab_image
-        dialogData.customImageForm.enable_square_image = target.enable_square_image
-        dialogData.customImageForm.enable_wide_image = target.enable_wide_image
-        dialogData.customImageForm.tab_image_code = target.tab_image_code
-        dialogData.customImageForm.square_image_code = target.square_image_code
-        dialogData.customImageForm.wide_image_code = target.wide_image_code
+        dialogData.customImageForm.use_tab_image = target.use_tab_image
+        dialogData.customImageForm.use_square_image = target.use_square_image
+        dialogData.customImageForm.use_wide_image = target.use_wide_image
+        dialogData.customImageForm.tab_image = target.tab_image
+        dialogData.customImageForm.square_image = target.square_image
+        dialogData.customImageForm.wide_image = target.wide_image
+        dialogData.customImageForm.tab_path = target.tab_path
+        dialogData.customImageForm.square_path = target.square_path
+        dialogData.customImageForm.wide_path = target.wide_path
       } else {
-        dialogData.customImageForm.enable_tab_image = false
-        dialogData.customImageForm.enable_square_image = false
-        dialogData.customImageForm.enable_wide_image = false
-        dialogData.customImageForm.tab_image_code = ""
-        dialogData.customImageForm.square_image_code = ""
-        dialogData.customImageForm.wide_image_code = ""
+        dialogData.customImageForm.use_tab_image = false
+        dialogData.customImageForm.use_square_image = false
+        dialogData.customImageForm.use_wide_image = false
+        dialogData.customImageForm.tab_image = ""
+        dialogData.customImageForm.square_image = ""
+        dialogData.customImageForm.wide_image = ""
+        dialogData.customImageForm.tab_path = undefined
+        dialogData.customImageForm.square_path = undefined
+        dialogData.customImageForm.wide_path = undefined
       }
     }
   }
   watch(
     () => [
-      dialogData.customImageForm.enable_tab_image,
-      dialogData.customImageForm.enable_square_image,
-      dialogData.customImageForm.enable_wide_image,
-      dialogData.customImageForm.tab_image_code,
-      dialogData.customImageForm.square_image_code,
-      dialogData.customImageForm.wide_image_code,
+      dialogData.customImageForm.use_tab_image,
+      dialogData.customImageForm.use_square_image,
+      dialogData.customImageForm.use_wide_image,
+      dialogData.customImageForm.tab_image,
+      dialogData.customImageForm.square_image,
+      dialogData.customImageForm.wide_image,
       selectedImgLanguage.value
     ],
     () => {
@@ -509,21 +535,21 @@
         availableLanguages.value.forEach((lang) => {
           const target = dialogData.customize.find((item) => item.lang === lang)
           if (target) {
-            target.enable_tab_image = dialogData.customImageForm.enable_tab_image
-            target.enable_square_image = dialogData.customImageForm.enable_square_image
-            target.enable_wide_image = dialogData.customImageForm.enable_wide_image
-            target.tab_image_code = dialogData.customImageForm.tab_image_code
-            target.square_image_code = dialogData.customImageForm.square_image_code
-            target.wide_image_code = dialogData.customImageForm.wide_image_code
+            target.use_tab_image = dialogData.customImageForm.use_tab_image
+            target.use_square_image = dialogData.customImageForm.use_square_image
+            target.use_wide_image = dialogData.customImageForm.use_wide_image
+            target.tab_image = dialogData.customImageForm.tab_image
+            target.square_image = dialogData.customImageForm.square_image
+            target.wide_image = dialogData.customImageForm.wide_image
           } else {
             dialogData.customize.push({
               lang,
-              enable_tab_image: dialogData.customImageForm.enable_tab_image,
-              enable_square_image: dialogData.customImageForm.enable_square_image,
-              enable_wide_image: dialogData.customImageForm.enable_wide_image,
-              tab_image_code: dialogData.customImageForm.tab_image_code,
-              square_image_code: dialogData.customImageForm.square_image_code,
-              wide_image_code: dialogData.customImageForm.wide_image_code
+              use_tab_image: dialogData.customImageForm.use_tab_image,
+              use_square_image: dialogData.customImageForm.use_square_image,
+              use_wide_image: dialogData.customImageForm.use_wide_image,
+              tab_image: dialogData.customImageForm.tab_image,
+              square_image: dialogData.customImageForm.square_image,
+              wide_image: dialogData.customImageForm.wide_image
             })
           }
         })*/
@@ -531,21 +557,27 @@
         // 🔥 單一語系
         const target = dialogData.customize.find((item) => item.language_code === selectedImgLanguage.value)
         if (target) {
-          target.enable_tab_image = dialogData.customImageForm.enable_tab_image
-          target.enable_square_image = dialogData.customImageForm.enable_square_image
-          target.enable_wide_image = dialogData.customImageForm.enable_wide_image
-          target.tab_image_code = dialogData.customImageForm.tab_image_code
-          target.square_image_code = dialogData.customImageForm.square_image_code
-          target.wide_image_code = dialogData.customImageForm.wide_image_code
+          target.use_tab_image = dialogData.customImageForm.use_tab_image
+          target.use_square_image = dialogData.customImageForm.use_square_image
+          target.use_wide_image = dialogData.customImageForm.use_wide_image
+          target.tab_image = dialogData.customImageForm.tab_image
+          target.square_image = dialogData.customImageForm.square_image
+          target.wide_image = dialogData.customImageForm.wide_image
+          target.tab_path = dialogData.customImageForm.tab_path
+          target.square_path = dialogData.customImageForm.square_path
+          target.wide_path = dialogData.customImageForm.wide_path
         } else {
           dialogData.customize.push({
             language_code: selectedImgLanguage.value,
-            enable_tab_image: dialogData.customImageForm.enable_tab_image,
-            enable_square_image: dialogData.customImageForm.enable_square_image,
-            enable_wide_image: dialogData.customImageForm.enable_wide_image,
-            tab_image_code: dialogData.customImageForm.tab_image_code,
-            square_image_code: dialogData.customImageForm.square_image_code,
-            wide_image_code: dialogData.customImageForm.wide_image_code
+            use_tab_image: dialogData.customImageForm.use_tab_image,
+            use_square_image: dialogData.customImageForm.use_square_image,
+            use_wide_image: dialogData.customImageForm.use_wide_image,
+            tab_image: dialogData.customImageForm.tab_image,
+            square_image: dialogData.customImageForm.square_image,
+            wide_image: dialogData.customImageForm.wide_image,
+            tab_path: dialogData.customImageForm.tab_path,
+            square_path: dialogData.customImageForm.square_path,
+            wide_path: dialogData.customImageForm.wide_path
           })
         }
       }
@@ -561,42 +593,118 @@
     closeDialog: closeEdit
   } = useDialog()
 
-  function onEdit(row: Response.GameTypeItem) {
-    dialogData.productId = row.agent_product_id
+  function onEdit(row: {
+    product_code: number
+    integration_id: number
+    game_type: number
+    customize: CustomizeItem[]
+  }) {
+    dialogData.product_code = row.product_code
+    dialogData.integration_id = row.integration_id
+    dialogData.game_type = row.game_type
+    dialogData.customize = row.customize
+    for (const item of dialogData.customize) {
+      // tab_image
+      if (item.tab_image && item.tab_image.trim() !== "") {
+        item.tab_image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.tab_image}`
+      }
+
+      // square_image
+      if (item.square_image && item.square_image.trim() !== "") {
+        item.square_image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.square_image}`
+      }
+
+      // wide_image
+      if (item.wide_image && item.wide_image.trim() !== "") {
+        item.wide_image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.wide_image}`
+      }
+    }
+
+    console.log(dialogData.customize)
     selectedImgLanguage.value = ""
-    /* dialogData.customImageForm.game_type = `${row.game_type}`
-    dialogData.customImageForm.use_pc_image = row.use_pc_image ? 1 : 0
-    dialogData.customImageForm.use_h5_image = row.use_h5_image ? 1 : 0
-    dialogData.customImageForm.pc_image = row.pc_image.includes("uploads")
-      ? `${VITE_APP_BASE_API}/${row.pc_image}?v=${row.updated_at}`
-      : row.pc_image
-    dialogData.customImageForm.h5_image = row.h5_image.includes("uploads")
-      ? `${VITE_APP_BASE_API}/${row.h5_image}?v=${row.updated_at}`
-      : row.h5_image
-    dialogData.customImageForm.position = row.position*/
 
     openEditDialog()
   }
 
+  const updateImgFile = async (value: File, type: string) => {
+    if (value) {
+      if (type === "tab") {
+        dialogData.customImageForm.tab_path = value
+      } else if (type === "square") {
+        dialogData.customImageForm.square_path = value
+      } else if (type === "wide") {
+        dialogData.customImageForm.wide_path = value
+      }
+
+      if (selectedImgLanguage.value !== "") {
+        dialogData.customize.forEach((item) => {
+          if (item.language_code === selectedImgLanguage.value) {
+            if (type === "tab") {
+              item.tab_path = value
+            } else if (type === "square") {
+              item.square_path = value
+            } else if (type === "wide") {
+              item.wide_path = value
+            }
+          }
+        })
+      }
+    }
+  }
+
   async function handleEdit() {
+    if (selectedImgLanguage.value === "") {
+      langOption.value.forEach((lang) => {
+        const code = lang.value
+        const existing: any = dialogData.customize.find((item) => item.language_code === code)
+
+        if (existing) {
+          // 若語系已存在，更新欄位
+          existing.use_tab_image = dialogData.customImageForm.use_tab_image
+          existing.use_square_image = dialogData.customImageForm.use_square_image
+          existing.use_wide_image = dialogData.customImageForm.use_wide_image
+          existing.tab_path = dialogData.customImageForm.tab_path
+          existing.square_path = dialogData.customImageForm.square_path
+          existing.wide_path = dialogData.customImageForm.wide_path
+        } else {
+          // 若語系不存在，新增一筆
+          dialogData.customize.push({
+            language_code: code,
+            use_tab_image: dialogData.customImageForm.use_tab_image,
+            use_square_image: dialogData.customImageForm.use_square_image,
+            use_wide_image: dialogData.customImageForm.use_wide_image,
+            tab_image: "",
+            square_image: "",
+            wide_image: "",
+            tab_path: dialogData.customImageForm.tab_path,
+            square_path: dialogData.customImageForm.square_path,
+            wide_path: dialogData.customImageForm.wide_path
+          })
+        }
+      })
+    }
+
     openEditLoading()
-    const payload: Request.SetGameType = {
-      game_type: dialogData.customImageForm.game_type,
-      use_pc_image: dialogData.customImageForm.use_pc_image ? true : false,
-      use_h5_image: dialogData.customImageForm.use_h5_image ? true : false
+
+    await uploadAllImages()
+    const customize = dialogData.customize.map((item) => ({
+      ...item,
+      tab_image: item.tab_path,
+      square_image: item.square_path,
+      wide_image: item.wide_path
+    }))
+    console.log(dialogData.customize)
+    console.log(customize)
+    const payload: Request.ProductCustomFormV2 = {
+      integration_id: dialogData.integration_id,
+      product_code: dialogData.product_code,
+      game_type: dialogData.game_type,
+      customize: customize
     }
 
-    if (dialogData.customImageForm.pc_image.includes("data:image")) {
-      payload.pc_image = dialogData.customImageForm.pc_image
-    }
-    if (dialogData.customImageForm.h5_image.includes("data:image")) {
-      payload.h5_image = dialogData.customImageForm.h5_image
-    }
+    const { code, data, msg } = await updateEntranceMapCustomize(payload)
 
-    const { search, status } = useSearch(updateGameType)
-    await search(payload)
-    closeEditLoading()
-    if (status.value) {
+    if (code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -604,7 +712,45 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-      closeEdit()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+    closeEdit()
+    closeEditLoading()
+  }
+  async function uploadAllImages() {
+    const imageTypes = [{ key: "tab_path" }, { key: "square_path" }, { key: "wide_path" }]
+
+    for (const item of dialogData.customize) {
+      if (!item.language_code) continue
+
+      try {
+        for (const { key } of imageTypes) {
+          const imagePath = item[key]
+          if (!imagePath) continue
+
+          const payload: Request.UploadProductImages = {
+            integration_id: 1,
+            product_code: dialogData.product_code,
+            game_type: catchQueryForm.game_type,
+            language_code: item.language_code,
+            image: imagePath
+          }
+          const { data } = await uploadEntranceMapImage(payload)
+
+          const target = dialogData.customize.find((inner) => inner.language_code === item.language_code)
+          if (target) {
+            target[key] = data.path
+          }
+        }
+      } catch (error) {
+        console.error(`API error for ${item.language_code}`, error)
+      }
     }
   }
 
@@ -619,6 +765,7 @@
       }
     })
     selectedGameType.value = dropdownData.list[0].value
+    selectedLanguage.value = langOption.value[0].value
     onSubmit(catchQueryForm)
   })
 </script>
