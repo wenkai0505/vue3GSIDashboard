@@ -198,11 +198,12 @@
                         />
                         <span class="text-weight-bold">{{ $t("table_header.order") }}{{ entranceIndex + 1 }}</span>
                       </div>
-                      <img :src="btnTrash()" alt="delete-button" @click="cmsForm.entrance.splice(entranceIndex, 1)" />
+                      <img :src="btnTrash()" alt="delete-button" @click="removeEntrance(entranceIndex)" />
                     </div>
                     <!-- img -->
                     <div class="row justify-center items-center">
                       <PreviewImage
+                        v-if="!isCardDisabled(entranceIndex)"
                         :parentImage="entrance.img"
                         :defaultImage="cmsIconUploadDefault()"
                         :aspectRatio="'1/1'"
@@ -210,8 +211,18 @@
                         @update:modelValue="updateEntranceImgUrl($event, entrance)"
                         imageToBase64
                       />
+                      <img
+                        v-else
+                        :src="entrance.img || cmsIconUploadDefault()"
+                        :style="{ maxWidth: '10rem', aspectRatio: '1/1', objectFit: 'contain' }"
+                        alt="locked-image"
+                      />
                     </div>
-                    <EntranceLink v-model="entrance.type" :entrance="entrance" />
+                    <EntranceLink
+                      v-model="entrance.type"
+                      :entrance="entrance"
+                      :cardDisabled="isCardDisabled(entranceIndex)"
+                    />
                     <div v-for="lang in Object.keys(entrance.lang).sort()" :key="lang" class="entrance-title-row">
                       <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
                       <q-input
@@ -220,6 +231,7 @@
                         outlined
                         class="cms-form-input"
                         :placeholder="$t('common.please_enter_content')"
+                        :disable="isCardDisabled(entranceIndex)"
                       ></q-input>
                     </div>
                   </div>
@@ -459,6 +471,15 @@
       }
     }
     return true*/
+  }
+  const isCardDisabled = (index: number) => {
+    return !cmsForm.value.is_editable && isEditMode.value && cmsForm.value.entrance.length > 3 && index <= 2
+  }
+  const removeEntrance = (index: number) => {
+    if (isCardDisabled(index)) {
+      return
+    }
+    cmsForm.value.entrance.splice(index, 1)
   }
 </script>
 
