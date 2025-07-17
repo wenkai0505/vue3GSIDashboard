@@ -2317,6 +2317,8 @@ export type CmsSettingItem = {
     row_show_mob: number
     arrangement_pc_row: number
     arrangement_mob_row: number
+    arrangement_row_pc: number
+    arrangement_row_mob: number
     product_entrance_type: number
     product_integration_id: number
     product_type: number

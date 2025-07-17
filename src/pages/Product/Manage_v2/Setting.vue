@@ -151,7 +151,7 @@
                   :label="$t('common.custom')"
                 />
                 <PreviewImage
-                  :parentImage="dialogData.customImageForm.custom_image"
+                  :parentImage="imageFullPath"
                   :defaultImage="addProductCustomTabDefault()"
                   @update:modelValue="($event) => (dialogData.customImageForm.custom_image = $event)"
                   imageToBase64
@@ -604,6 +604,15 @@
     openEditDialog()
   }
 
+  const getImageFullPath = (img?: string) => {
+    if (!img) return ""
+    const isFullUrl = img.startsWith("http")
+    const isBase64 = img.startsWith("data:image/")
+    return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}`
+  }
+
+  const imageFullPath = computed(() => getImageFullPath(dialogData.customImageForm.custom_image))
+
   async function handleEdit() {
     console.log(dialogData.customize)
     console.log(dialogData.customImageForm)
@@ -633,7 +642,7 @@
     const customize = dialogData.customize
       .map((item) => ({
         ...item,
-        custom_image: item.path
+        custom_image: item.path ?? item.custom_image
       }))
       .filter((item) => item.language_code && item.language_code.trim() !== "")
     console.log(customize)

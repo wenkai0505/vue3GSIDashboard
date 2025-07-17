@@ -146,7 +146,7 @@
                     class="items-center"
                   />
                   <PreviewImage
-                    :parentImage="dialogData.customImageForm.tab_image"
+                    :parentImage="tabImageFullPath"
                     :defaultImage="addProductCustomTabDefault()"
                     :aspectRatio="'162/54'"
                     @update:modelValue="($event) => (dialogData.customImageForm.tab_image = $event)"
@@ -181,7 +181,7 @@
                     class="items-center"
                   />
                   <PreviewImage
-                    :parentImage="dialogData.customImageForm.square_image"
+                    :parentImage="squareImageFullPath"
                     :defaultImage="addProductCustomSquareDefault()"
                     :aspectRatio="'165/139'"
                     @update:modelValue="($event) => (dialogData.customImageForm.square_image = $event)"
@@ -216,7 +216,7 @@
                     class="items-center"
                   />
                   <PreviewImage
-                    :parentImage="dialogData.customImageForm.wide_image"
+                    :parentImage="wideImageFullPath"
                     :defaultImage="addProductCustomWideDefault()"
                     :aspectRatio="'222/95'"
                     @update:modelValue="($event) => (dialogData.customImageForm.wide_image = $event)"
@@ -248,7 +248,6 @@
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import { useSiteStore } from "src/stores/siteStore"
-  import { getGameTypes, updateGameType } from "@/api/gameType"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { usePermission } from "@/hook/usePermission"
@@ -259,7 +258,12 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   import { useImage } from "@/hook/useImage"
-  import { getEntranceMapList, uploadEntranceMapImage, updateEntranceMapCustomize } from "@/api/productV2"
+  import {
+    getEntranceMapList,
+    uploadEntranceMapImage,
+    updateEntranceMapCustomize,
+    updateProductSort
+  } from "@/api/productV2"
   import { storeToRefs } from "pinia"
 
   const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
@@ -385,20 +389,28 @@
     return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
   })
 
-  const handlePositionInput = async (row: Response.GameTypeItem) => {
+  const handlePositionInput = async (row: {
+    position: number
+    origin_position: number
+    integration_id: number
+    product_code: number
+    game_type: number
+  }) => {
     const position = row.position * 1
     if (position === row.origin_position) return
 
     $q.loading.show()
     try {
-      const { search, status } = useSearch(updateGameType)
-      const payload: Request.SetGameType = {
-        game_type: `${row.game_type}`,
-        position
+      const { search, status } = useSearch(updateProductSort)
+      const payload: Request.SetGameTypeV2 = {
+        game_type: row.game_type,
+        integration_id: row.integration_id,
+        product_code: row.product_code,
+        position: row.position
       }
       await search(payload)
       if (status.value) {
-        getGameTypeList()
+        onSubmit(catchQueryForm)
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
@@ -603,29 +615,22 @@
     dialogData.integration_id = row.integration_id
     dialogData.game_type = row.game_type
     dialogData.customize = row.customize
-    for (const item of dialogData.customize) {
-      // tab_image
-      if (item.tab_image && item.tab_image.trim() !== "") {
-        item.tab_image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.tab_image}`
-      }
-
-      // square_image
-      if (item.square_image && item.square_image.trim() !== "") {
-        item.square_image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.square_image}`
-      }
-
-      // wide_image
-      if (item.wide_image && item.wide_image.trim() !== "") {
-        item.wide_image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.wide_image}`
-      }
-    }
 
     console.log(dialogData.customize)
     selectedImgLanguage.value = ""
 
     openEditDialog()
   }
+  const getImageFullPath = (img?: string) => {
+    if (!img) return ""
+    const isFullUrl = img.startsWith("http")
+    const isBase64 = img.startsWith("data:image/")
+    return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}?updateTime=11`
+  }
 
+  const tabImageFullPath = computed(() => getImageFullPath(dialogData.customImageForm.tab_image))
+  const squareImageFullPath = computed(() => getImageFullPath(dialogData.customImageForm.square_image))
+  const wideImageFullPath = computed(() => getImageFullPath(dialogData.customImageForm.wide_image))
   const updateImgFile = async (value: File, type: string) => {
     if (value) {
       if (type === "tab") {
@@ -657,7 +662,6 @@
       langOption.value.forEach((lang) => {
         const code = lang.value
         const existing: any = dialogData.customize.find((item) => item.language_code === code)
-
         if (existing) {
           // 若語系已存在，更新欄位
           existing.use_tab_image = dialogData.customImageForm.use_tab_image
@@ -689,12 +693,13 @@
     await uploadAllImages()
     const customize = dialogData.customize.map((item) => ({
       ...item,
-      tab_image: item.tab_path,
-      square_image: item.square_path,
-      wide_image: item.wide_path
+      tab_image: item.tab_path ?? item.tab_image,
+      square_image: item.square_path ?? item.square_image,
+      wide_image: item.wide_path ?? item.wide_image
     }))
     console.log(dialogData.customize)
     console.log(customize)
+
     const payload: Request.ProductCustomFormV2 = {
       integration_id: dialogData.integration_id,
       product_code: dialogData.product_code,
@@ -731,7 +736,7 @@
 
       try {
         for (const { key } of imageTypes) {
-          const imagePath = item[key]
+          const imagePath = (item as any)[key]
           if (!imagePath) continue
 
           const payload: Request.UploadProductImages = {
@@ -745,7 +750,7 @@
 
           const target = dialogData.customize.find((inner) => inner.language_code === item.language_code)
           if (target) {
-            target[key] = data.path
+            ;(target as any)[key] = data.path
           }
         }
       } catch (error) {

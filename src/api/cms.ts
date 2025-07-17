@@ -7,6 +7,7 @@ import { usePromotionStore } from "@/stores/promotionStore"
 import { useLanguageStore } from "src/stores/languageStore"
 import type { I18nTab } from "@/api/response.type"
 import { format } from "date-fns"
+import { clone } from "ramda"
 
 type i18nKeys = keyof I18nTab<undefined>
 const store = usePromotionStore()
@@ -30,7 +31,26 @@ export const updateCmsItemStatus = async (params: Request.UpdateCmsItemStatus) =
 }
 
 export const editCmsItem = async (params: Request.CmsForm) => {
-  return put(`cms/detail/${params.id}`, params, { name: "editCmsItem" })
+  const payload = clone(params)
+
+  const replaceUrls = (obj: any): any => {
+    if (typeof obj === "string") {
+      return obj
+        .replace(/https?:\/\/[^"]*?(?=uploads\/)/g, "") // 移除 uploads 前網址
+        .replace(/\?updateTime=\d+/g, "") // 移除 ?updateTime=xxx
+    } else if (Array.isArray(obj)) {
+      return obj.map(replaceUrls)
+    } else if (typeof obj === "object" && obj !== null) {
+      Object.keys(obj).forEach((key) => {
+        obj[key] = replaceUrls(obj[key])
+      })
+      return obj
+    }
+    return obj
+  }
+
+  replaceUrls(payload)
+  return put(`cms/detail/${params.id}`, payload, { name: "editCmsItem" })
 }
 
 export const addCmsItem = async (params: Request.CmsForm) => {

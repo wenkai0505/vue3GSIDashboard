@@ -39,8 +39,13 @@ export const updateProductState = (params: { ids: number[]; status: boolean }) =
   })
 
 //修改打開方式
-export const uploadEntranceType = (params: { id: number; entrance_type: number }) => {
-  return patch<Response.GetMemberList>(`product/${params.id}/entrance_type`, params, {
+export const uploadEntranceType = (params: {
+  entrance_type: number
+  integration_id: number
+  product_code: number
+  game_type: number
+}) => {
+  return patch<Response.GetMemberList>(`product/entrance_type`, params, {
     usePlatform: true
   })
 }
@@ -147,7 +152,7 @@ export const getProductList = async (
   )
 }
 
-//產品管理上傳入口圖
+//遊戲上傳入口圖
 export const uploadProductImage = async (params: Request.UploadPaymentImage) => {
   return post<Response.ProductImage>("product/game/customize/upload", params, {
     useFormData: true,
@@ -155,7 +160,7 @@ export const uploadProductImage = async (params: Request.UploadPaymentImage) => 
     name: "uploadProductImage"
   })
 }
-//更新產品入口圖
+//更新遊戲入口圖
 export const updateProductCustomize = (params: Request.ProductCustomFormV2) => {
   const payload = {
     integration_id: params.integration_id,
@@ -187,5 +192,14 @@ export const updateEntranceMapCustomize = (params: Request.ProductCustomFormV2) 
   }
   return patch<Response.ProductImage>(`/product/customize`, payload, {
     usePlatform: true
+  })
+}
+//更新產品排序
+export const updateProductSort = async (params: Request.SetGameSort) => {
+  /*return put(`/game/sort/${params.id}`, params, {
+    name: "updateGameSort"
+  })*/
+  return put(`/product/customize/position`, params, {
+    name: "updateProductSort"
   })
 }

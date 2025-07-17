@@ -737,7 +737,6 @@ export function useCms() {
               : 0
           }
         }
-
         break
       case CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK:
         item.payload = {

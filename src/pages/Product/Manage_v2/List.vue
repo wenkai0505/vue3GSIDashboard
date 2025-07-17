@@ -311,12 +311,20 @@
   })
 
   const dialogData = reactive<{
-    customImageForm: { id: number; entrance_type: number; allow_entrance_type: number }
+    customImageForm: {
+      entrance_type: number
+      allow_entrance_type: number
+      integration_id: number
+      product_code: number
+      game_type: number
+    }
   }>({
     customImageForm: {
-      id: 0,
       entrance_type: 1,
-      allow_entrance_type: 1
+      allow_entrance_type: 1,
+      integration_id: 0,
+      product_code: 0,
+      game_type: 0
     }
   })
 
@@ -329,18 +337,30 @@
     closeDialog: closeEdit
   } = useDialog()
 
-  function onEdit(row: { agent_product_id: number; entrance_type: number; allow_entrance_type: number }) {
+  function onEdit(row: {
+    agent_product_id: number
+    entrance_type: number
+    allow_entrance_type: number
+    integration_id: number
+    product_code: number
+    game_type: number
+  }) {
     dialogData.customImageForm.entrance_type = row.entrance_type
     dialogData.customImageForm.allow_entrance_type = row.allow_entrance_type
-    dialogData.customImageForm.id = row.agent_product_id
+    dialogData.customImageForm.integration_id = row.integration_id
+    dialogData.customImageForm.product_code = row.product_code
+    dialogData.customImageForm.game_type = row.game_type
+
     openEditDialog()
   }
 
   async function handleEdit() {
     openEditLoading()
-    const payload: { id: number; entrance_type: number } = {
-      id: dialogData.customImageForm.id,
-      entrance_type: dialogData.customImageForm.entrance_type
+    const payload: { entrance_type: number; integration_id: number; product_code: number; game_type: number } = {
+      entrance_type: dialogData.customImageForm.entrance_type,
+      integration_id: dialogData.customImageForm.integration_id,
+      product_code: dialogData.customImageForm.product_code,
+      game_type: dialogData.customImageForm.game_type
     }
 
     const { code, data, msg } = await uploadEntranceType(payload)

@@ -707,6 +707,13 @@ export type GetEntranceMapList = BaseRequest & {
   lan: string
 }
 
+export type SetGameTypeV2 = {
+  game_type: number
+  integration_id: number
+  product_code: number
+  position: number
+}
+
 export type SetGameStatus = {
   ids: number[]
   status: boolean
