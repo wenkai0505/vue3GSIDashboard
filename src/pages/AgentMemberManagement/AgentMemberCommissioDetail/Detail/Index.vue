@@ -138,7 +138,7 @@
     }
   ])
   let tableColumn = computed(() => originalColumns.value)
-  const { start, end } = route.query
+  const { start, end, commission_name } = route.query
 
   onMounted(async () => {
     await store.getCurrencyList()
@@ -152,7 +152,10 @@
       }
     } else {
       payload = {
-        member_account: route.query.account
+        member_account: route.query.account,
+        start: start,
+        end: end,
+        name: commission_name
       }
     }
     console.log(payload)

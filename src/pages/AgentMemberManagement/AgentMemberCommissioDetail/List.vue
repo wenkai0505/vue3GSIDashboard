@@ -88,7 +88,7 @@
   let { search, tableData, totalSize } = useSearch(GetAgentMemberCommissionDetailList)
 
   async function onSubmit(queryForm: GetAgentMemberCommissionDetailDetail) {
-    const { start, end } = route.query
+    const { start, end, commissionName } = route.query
     if (queryForm.memberAccount) {
       router.push({
         name: "AgentMemberCommissioDetailDetail",
@@ -97,7 +97,7 @@
           commission_id: queryForm.memberAccount
         },
         query: {
-          commission_name: "",
+          commission_name: commissionName,
           account: queryForm.memberAccount,
           start,
           end
