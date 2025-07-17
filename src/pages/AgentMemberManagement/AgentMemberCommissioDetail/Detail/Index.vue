@@ -13,6 +13,11 @@
         >
           <template #header="props">
             <q-tr :props="props">
+              <template v-if="isNaN(Number(route.params.commission_id))">
+                <q-th rowspan="2">{{ $t("table_header.commission_name") }}</q-th>
+                <q-th rowspan="2">{{ $t("table_header.settlement_date") }}</q-th>
+              </template>
+
               <q-th rowspan="2">{{ $t("table_header.member_account") }}</q-th>
               <q-th rowspan="2">{{ $t("table_header.subordinate_members") }}</q-th>
               <q-th colspan="2" v-for="(item, index) in store.currencyList" :key="index">
@@ -28,6 +33,14 @@
           </template>
           <template #body="props">
             <q-tr>
+              <template v-if="isNaN(Number(route.params.commission_id))">
+                <q-td key="name" :props="props">
+                  {{ props.row.name }}
+                </q-td>
+                <q-td key="billing_date" :props="props">
+                  {{ props.row.billing_date }}
+                </q-td>
+              </template>
               <q-td key="account" :props="props">
                 <span
                   v-if="props.row.next_level_count > 0"
