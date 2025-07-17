@@ -680,7 +680,9 @@ export default {
     "add_quota": "增加額度",
     "remove_quota": "扣除額度",
     "risk_control_lock": "風控鎖單",
-    "apply_all_languages": "全語系套用"
+    "apply_all_languages": "全語系套用",
+    "add_times": "增加次數",
+    "remove_times": "扣除次數"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1326,7 +1328,11 @@ export default {
     "risk_control_reason": "風控原因",
     "spin_count_type": "調整類型",
     "subordinate_bet_all": "下級分配投注額",
-    "total_platform_bets": "平台總投注"
+    "total_platform_bets": "平台總投注",
+    "spin_count_before": "異動前次數",
+    "spin_count": "異動次數",
+    "spin_count_after": "異動後次數",
+    "change_at": "異動時間"
   },
   "message": {
     "success": "成功",
@@ -1835,7 +1841,8 @@ export default {
     "active_criteria": "活躍條件",
     "membership_level": "會員等級",
     "please_enter_reward_amount": "請輸入獎勵金額",
-    "please_enter_active_members": "請輸入活躍會員人數"
+    "please_enter_active_members": "請輸入活躍會員人數",
+    "adjustment_times": "異動次數"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

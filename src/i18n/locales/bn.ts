@@ -680,7 +680,9 @@ export default {
     "add_quota": "কোটা বাড়ান",
     "remove_quota": "কোটা কমান",
     "risk_control_lock": "অর্ডার ঝুঁকি নিয়ন্ত্রণ দ্বারা লক করা হয়েছে",
-    "apply_all_languages": "সব ভাষায় প্রয়োগ করুন"
+    "apply_all_languages": "সব ভাষায় প্রয়োগ করুন",
+    "add_times": "সংখ্যা বাড়ানো",
+    "remove_times": "সংখ্যা কমানো"
   },
   "game": {
     "bingoKitty": "কিটি বিঙ্গো",
@@ -1326,7 +1328,11 @@ export default {
     "risk_control_reason": "ঝুঁকি নিয়ন্ত্রণের কারণ",
     "spin_count_type": "সমন্বয় প্রকার",
     "subordinate_bet_all": "নিম্নতর বাজির বরাদ্দ",
-    "total_platform_bets": "মোট প্ল্যাটফর্ম বাজি"
+    "total_platform_bets": "মোট প্ল্যাটফর্ম বাজি",
+    "spin_count_before": "পরিবর্তনের আগে ঘূর্ণন সংখ্যা",
+    "spin_count": "ঘূর্ণন সংখ্যা",
+    "spin_count_after": "পরিবর্তনের পর ঘূর্ণন সংখ্যা",
+    "change_at": "পরিবর্তনের সময়"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1835,7 +1841,8 @@ export default {
     "active_criteria": "সক্রিয় শর্ত",
     "membership_level": "সদস্য স্তর",
     "please_enter_reward_amount": "অনুগ্রহ করে পুরস্কারের পরিমাণ লিখুন",
-    "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন"
+    "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন",
+    "adjustment_times": "পরিবর্তনের সংখ্যা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
