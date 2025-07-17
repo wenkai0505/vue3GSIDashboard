@@ -85,7 +85,7 @@
 
   let detailApi
   const commission_id = route.params.commission_id
-
+  let account_commission_id = ""
   if (!isNaN(Number(commission_id))) {
     detailApi = getAgentMemberCommissionSettingListDetail
   } else {
@@ -137,6 +137,7 @@
         tableDatas.value[0].member_id = tableData.value.member_info.member_id
         tableDatas.value[0].account = tableData.value.member_info.account
         tableDatas.value[0].next_level_count = tableData.value.member_info.next_level_count
+        account_commission_id = tableData.value.commission_id
       }
       tableDatas.value.forEach((data: any) => {
         const limitMap = Object.fromEntries(
@@ -165,10 +166,17 @@
   })
 
   function onAction(row: any) {
+    let cid = ""
+    if (!isNaN(Number(commission_id))) {
+      cid = commission_id
+    } else {
+      cid = account_commission_id
+    }
+
     router.push({
       name: "AgentMemberCommissionSettingNestedDetail",
       params: {
-        commission_id: commission_id,
+        commission_id: cid,
         account: row.account
       },
       query: {

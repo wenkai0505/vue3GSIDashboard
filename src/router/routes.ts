@@ -169,7 +169,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "股東代理", i18nKey: "menu.shareholder_proxy", link: "/" }],
           icon: "shareholders",
-          menuShow: ["agent"],
+          menuShow: ["agent", "credit"],
           permission: [PERMISSION.Enums.A_M_SHAREHOLDER_MANAGEMENT]
         },
         children: [
@@ -612,7 +612,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
           icon: "rebate_manage",
-          menuShow: ["agent"],
+          menuShow: ["agent", "credit"],
           permission: [PERMISSION.Enums.A_M_REBATE_MANAGEMENT]
         },
         children: [
@@ -686,7 +686,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "上級返佣", i18nKey: "menu.referral_commission_management", link: "/" }],
           icon: "referral_rebate_manage",
-          menuShow: ["agent"],
+          menuShow: ["agent", "credit"],
           permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
         },
         children: [
@@ -813,7 +813,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "invitation_bonus", i18nKey: "menu.invitation_bonus", link: "/" }],
           icon: "invitationBonus",
-          menuShow: ["agent"],
+          menuShow: ["agent", "credit"],
           permission: [PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT]
         },
         children: [
@@ -910,7 +910,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
           icon: "agent_member_manage",
-          menuShow: ["agent"],
+          menuShow: ["agent", "credit"],
           permission: [PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT]
         },
         children: [
@@ -1090,7 +1090,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "合營代理", i18nKey: "menu.collaboration_management", link: "/" }],
           icon: "collaboration",
-          menuShow: ["agent"],
+          menuShow: ["agent", "credit"],
           permission: [PERMISSION.Enums.A_M_COLLABORATION]
         },
         children: [
@@ -2085,7 +2085,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
           icon: "money",
-          menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
+          menuShow: ["admin", "agent", "anibetAgent", "credit"], // 總帶隱藏
           permission: [
             PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
             PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
@@ -2131,6 +2131,24 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/CashFlow/riskControl/",
+            component: () => import("pages/CashFlow/riskControl/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "风控设置", i18nKey: "menu.risk_control_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_WITHDRAWAL_RISK]
+            },
+            children: [
+              {
+                path: "riskControl",
+                name: "riskControl",
+                component: () => import("pages/CashFlow/riskControl/Index.vue"),
+                meta: {}
+              }
+            ]
           }
         ]
       },
@@ -2142,9 +2160,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/InvitationRoulette" }],
           icon: "website_settings",
           menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
-          permission: [
-            PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT
-          ]
+          permission: [PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]
         },
         children: [
           {

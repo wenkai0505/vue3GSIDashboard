@@ -1460,7 +1460,8 @@ export default {
     "add_platform": "Agregar plataforma",
     "add_category": "Agregar categoría",
     "add_product": "Agregar producto",
-    "product_category": "Categoría de producto"
+    "product_category": "Categoría de producto",
+    "apply_language": "Aplicar idioma"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -1843,7 +1844,11 @@ export default {
     "membership_level": "Nivel de membresía",
     "please_enter_reward_amount": "Por favor ingresa la cantidad del premio",
     "please_enter_active_members": "Por favor ingresa el número de miembros activos",
-    "adjustment_times": "Número de Ajustes"
+    "adjustment_times": "Número de Ajustes",
+    "bonus_type": "Tipo de bono",
+    "ad_options": "Opciones de anuncio",
+    "accept": "Aceptar",
+    "do_not_accept": "No aceptar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",

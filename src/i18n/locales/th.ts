@@ -1460,7 +1460,8 @@ export default {
     "add_platform": "เพิ่มแพลตฟอร์ม",
     "add_category": "เพิ่มหมวดหมู่",
     "add_product": "เพิ่มสินค้า",
-    "product_category": "หมวดหมู่สินค้า"
+    "product_category": "หมวดหมู่สินค้า",
+    "apply_language": "ใช้ภาษา"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1843,7 +1844,11 @@ export default {
     "membership_level": "ระดับสมาชิก",
     "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
     "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่",
-    "adjustment_times": "จำนวนการเปลี่ยนแปลง"
+    "adjustment_times": "จำนวนการเปลี่ยนแปลง",
+    "bonus_type": "ประเภทโบนัส",
+    "ad_options": "ตัวเลือกโฆษณา",
+    "accept": "รับ",
+    "do_not_accept": "ไม่รับ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

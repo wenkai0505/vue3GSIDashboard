@@ -48,7 +48,9 @@
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
               <q-td key="prize_amount" :props="props">
-                {{ moneyFormat(props.row.prize_amount, 2) }}
+                <span class="text-blue-7 cursor-pointer" @click="handleDetails(props.row)">
+                  {{ moneyFormat(props.row.prize_amount, 2) }}
+                </span>
               </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
@@ -92,7 +94,7 @@
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getMemberBetReportDetail } from "@/api/report"
+  import { getMemberBetReportDetail, getAgentWagerGameHistory } from "@/api/report"
   import type { GetMemberBettingReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -103,6 +105,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQueryStore } from "@/stores/queryStore"
   import { useUserInfo } from "@/hook/useUserInfo"
+  import { Notify } from "quasar"
 
   const { t } = useI18n()
   const isLoading = ref(false)
@@ -268,6 +271,39 @@
 
   function onAction() {
     window.open("https://i.imgur.com/PEEY4jc.png", "_blank")
+  }
+
+  async function handleDetails(data: any) {
+    console.log("details", data)
+    const response = await getAgentWagerGameHistory({
+      code: data.code,
+      productCode: data.product_code
+    })
+    if (response?.code === 0) {
+      console.log("Agent wager game history:", response)
+      const content = (response.data as any).content
+
+      // 檢查是否為 HTTP 或 HTTPS URL
+      if (content && (content.startsWith("http://") || content.startsWith("https://")) || content.startsWith("//")) {
+        // 如果是 URL，直接在新分頁開啟
+        window.open(content, "_blank")
+      } else {
+        // 如果不是 URL，視為 HTML 內容，在新分頁渲染
+        const newWindow = window.open("", "_blank")
+        if (newWindow) {
+          newWindow.document.write(content)
+          newWindow.document.close()
+        }
+      }
+    } else {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: response.code !== 999 ? t(`error_msg.error_code_${response.code}`) : `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 3000
+      })
+    }
   }
 </script>
 

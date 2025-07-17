@@ -40,8 +40,8 @@
               <q-toggle
                 v-model="settingForm.member_bank_edit"
                 color="green"
-                :false-value="0"
-                :true-value="1"
+                :false-value="1"
+                :true-value="0"
                 keep-color
               />
             </div>
@@ -175,7 +175,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_center_display', value)
@@ -196,7 +197,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'player_center_required', value, item.column_name)
@@ -219,7 +221,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                           />
                           <span v-else>-</span>
@@ -342,7 +345,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                           />
                           <span v-else>-</span>
@@ -487,6 +491,9 @@
       .then(([regData, settingData]) => {
         console.log(regData.data)
         form.value = regData.data
+
+        // 過濾掉 column_name 為 "registered_ip" 的項目
+        form.value = form.value.filter((item) => item.column_name !== "registered_ip")
 
         const validLanguagesSet = new Set(langList.value.map((item) => item.label))
 

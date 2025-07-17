@@ -1458,7 +1458,8 @@ export default {
     "add_platform": "",
     "add_category": "",
     "add_product": "",
-    "product_category": ""
+    "product_category": "",
+    "apply_language": ""
   },
   "action_type": {
     "deposit": "",
@@ -1841,7 +1842,11 @@ export default {
     "membership_level": "",
     "please_enter_reward_amount": "",
     "please_enter_active_members": "",
-    "adjustment_times": ""
+    "adjustment_times": "",
+    "bonus_type": "",
+    "ad_options": "",
+    "accept": "",
+    "do_not_accept": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

@@ -1460,7 +1460,8 @@ export default {
     "add_platform": "Tambah Platform",
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
-    "product_category": "Kategori Produk"
+    "product_category": "Kategori Produk",
+    "apply_language": "Gunakan Bahasa"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -1843,7 +1844,11 @@ export default {
     "membership_level": "Tahap Keahlian",
     "please_enter_reward_amount": "Sila masukkan jumlah ganjaran",
     "please_enter_active_members": "Sila masukkan bilangan ahli aktif",
-    "adjustment_times": "Jumlah Penyesuaian"
+    "adjustment_times": "Jumlah Penyesuaian",
+    "bonus_type": "Jenis Bonus",
+    "ad_options": "Pilihan Iklan",
+    "accept": "Terima",
+    "do_not_accept": "Jangan terima"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

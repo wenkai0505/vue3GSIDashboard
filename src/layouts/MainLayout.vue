@@ -368,6 +368,11 @@
           }
           let menuShows = route.meta.menuShow.includes(appMode)
 
+          //信用版強制隱藏
+          if (route.meta.menuShow.includes("credit") && siteStore.isCredit) {
+            menuShows = false
+          }
+
           //權限管理-主選單,總控暫時不判斷
           if (route.meta.permission && menuShows && route.path !== "/Home") {
             const permission = route.meta.permission
