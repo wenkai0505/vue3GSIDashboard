@@ -110,8 +110,8 @@
         },
         query: {
           commission_name: "",
-          start,
-          end
+          start: catchQueryForm.start,
+          end: catchQueryForm.end
         }
       })
     } else {
@@ -129,7 +129,7 @@
     },
     {
       name: "next_level_member_count",
-      label: t("table_header.number_of_members_lower_level"),
+      label: t("table_header.number_of_members"),
       field: "next_level_member_count",
       sortable: false,
       align: "center"
@@ -150,21 +150,21 @@
     },
     {
       name: "next_level_total_bet",
-      label: t("table_header.bet_amount_lower_level"),
+      label: t("table_header.bet_amount"),
       field: "next_level_total_bet",
       sortable: false,
       align: "center"
     },
     {
       name: "next_level_total_valid_bet",
-      label: t("table_header.valid_bets_lower_level"),
+      label: t("table_header.valid_bet"),
       field: "next_level_total_valid_bet",
       sortable: false,
       align: "center"
     },
     {
       name: "next_level_total_profit",
-      label: t("table_header.profit_and_loss_lower_level"),
+      label: t("table_header.winlose_amount"),
       field: "next_level_total_profit",
       sortable: false,
       align: "center"
