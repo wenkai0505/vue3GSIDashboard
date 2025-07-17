@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Menyediakan ringkasan semua data terkumpul untuk anggota sejak tanggal pendaftaran.",
     "add": "Tambah",
     "subtract": "Mengurangi",
+    "current_times": "Jumlah Saat Ini",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -1459,7 +1460,8 @@ export default {
     "add_platform": "Tambah Platform",
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
-    "product_category": "Kategori Produk"
+    "product_category": "Kategori Produk",
+    "apply_language": "Terapkan Bahasa"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1842,7 +1844,11 @@ export default {
     "membership_level": "Tingkat Keanggotaan",
     "please_enter_reward_amount": "Silakan masukkan jumlah hadiah",
     "please_enter_active_members": "Silakan masukkan jumlah anggota aktif",
-    "adjustment_times": "Jumlah Penyesuaian"
+    "adjustment_times": "Jumlah Penyesuaian",
+    "bonus_type": "Jenis Bonus",
+    "ad_options": "Opsi Iklan",
+    "accept": "Terima",
+    "do_not_accept": "Tidak terima"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

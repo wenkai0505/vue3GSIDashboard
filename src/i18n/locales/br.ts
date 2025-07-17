@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Fornece um resumo de todos os dados acumulados para o membro desde a data de registro.",
     "add": "Adicionar",
     "subtract": "Subtrair",
+    "current_times": "Tempos Atuais",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -1459,7 +1460,8 @@ export default {
     "add_platform": "Adicionar plataforma",
     "add_category": "Adicionar categoria",
     "add_product": "Adicionar produto",
-    "product_category": "Categoria de produto"
+    "product_category": "Categoria de produto",
+    "apply_language": "Aplicar idioma"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1842,7 +1844,11 @@ export default {
     "membership_level": "Nível de associação",
     "please_enter_reward_amount": "Por favor, insira o valor da recompensa",
     "please_enter_active_members": "Por favor, insira o número de membros ativos",
-    "adjustment_times": "Número de Ajustes"
+    "adjustment_times": "Número de Ajustes",
+    "bonus_type": "Tipo de bônus",
+    "ad_options": "Opções de Anúncio",
+    "accept": "Aceitar",
+    "do_not_accept": "Não aceitar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

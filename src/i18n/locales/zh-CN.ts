@@ -376,6 +376,7 @@ export default {
     "summary_tip": "提供会员自注册日起至今的各项累计数据统计",
     "add": "增加",
     "subtract": "扣除",
+    "current_times": "當前次數",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -1459,7 +1460,8 @@ export default {
     "add_platform": "新增平台",
     "add_category": "新增類別",
     "add_product": "新增產品",
-    "product_category": "產品類別"
+    "product_category": "產品類別",
+    "apply_language": "套用語系"
   },
   "action_type": {
     "deposit": "存款",
@@ -1842,7 +1844,11 @@ export default {
     "membership_level": "会员等级",
     "please_enter_reward_amount": "请输入奖励金额",
     "please_enter_active_members": "请输入活跃会员人数",
-    "adjustment_times": "異動次數"
+    "adjustment_times": "異動次數",
+    "bonus_type": "獎金類型",
+    "ad_options": "廣告選項",
+    "accept": "收",
+    "do_not_accept": "不收"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

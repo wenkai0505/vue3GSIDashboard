@@ -376,6 +376,7 @@ export default {
     "summary_tip": "登録日からの累積データの概要を提供",
     "add": "追加する",
     "subtract": "差し引く",
+    "current_times": "現在の回数",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -1459,7 +1460,8 @@ export default {
     "add_platform": "プラットフォームを追加する",
     "add_category": "カテゴリを追加する",
     "add_product": "製品を追加する",
-    "product_category": "製品カテゴリ"
+    "product_category": "製品カテゴリ",
+    "apply_language": "言語を適用する"
   },
   "action_type": {
     "deposit": "入金",
@@ -1842,7 +1844,11 @@ export default {
     "membership_level": "会員レベル",
     "please_enter_reward_amount": "報酬額を入力してください",
     "please_enter_active_members": "アクティブ会員数を入力してください",
-    "adjustment_times": "変更回数"
+    "adjustment_times": "変更回数",
+    "bonus_type": "ボーナスタイプ",
+    "ad_options": "広告オプション",
+    "accept": "受け取る",
+    "do_not_accept": "受け取らない"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

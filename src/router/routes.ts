@@ -2183,6 +2183,27 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/InvitationRoulette/List.vue")
               }
             ]
+          },
+          {
+            path: "/InvitationRoulette/Adjustment/",
+            component: () => import("pages/InvitationRoulette/Adjustment.vue"),
+            meta: {
+              breadcrumb: [{ name: "旋轉次數調整", i18nKey: "menu.invitation_roulette_adjustment", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+              permission: [
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW,
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT,
+                PERMISSION.Enums.A_F_REFERRAL_WHEEL_SETTINGS
+              ]
+            },
+            children: [
+              {
+                path: "",
+                name: "InvitationRouletteAdjustmentList",
+                component: () => import("pages/InvitationRoulette/Adjustment.vue")
+              }
+            ]
           }
         ]
       },

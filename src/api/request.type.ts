@@ -31,6 +31,7 @@ import {
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE
 } from "@/utils/constants"
+import { subDays } from "date-fns"
 
 export type BaseRequest = {
   sort?: string
@@ -1973,6 +1974,25 @@ export type GetReferralWheel = {
   date?: string
 }
 
+export type GetReferralWheelSpinCountLog = {
+  member_account?: string
+  action?: string
+  referral_wheel_id?: string
+  start_time?: string
+  end_time?: string
+}
+
+export type PutReferralWheelMemberSpinCount = {
+  spin_count: number
+  referral_wheel_id: number
+  remark: string
+}
+
+export type GetReferralWheelMember = {
+  member_account?: string
+  size?: string
+  page?: string
+}
 export type GetAgentWagerGameHistory = BaseRequest & {
   code: string
   productCode: number

@@ -1445,7 +1445,8 @@ export default {
     "add_platform": "إضافة منصة",
     "add_category": "إضافة فئة",
     "add_product": "إضافة منتج",
-    "product_category": "فئة المنتج"
+    "product_category": "فئة المنتج",
+    "apply_language": "تطبيق اللغة"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1826,7 +1827,11 @@ export default {
     "active_criteria": "معايير النشاط",
     "membership_level": "مستوى العضوية",
     "please_enter_reward_amount": "يرجى إدخال مبلغ المكافأة",
-    "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين"
+    "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين",
+    "bonus_type": "نوع المكافأة",
+    "ad_options": "خيارات الإعلان",
+    "accept": "قبول",
+    "do_not_accept": "لا تقبل"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

@@ -376,6 +376,7 @@ export default {
     "summary_tip": "Provides a summary of all accumulated data for the member since the date of registration.",
     "add": "Add",
     "subtract": "Subtract",
+    "current_times": "Current Times",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -1459,7 +1460,8 @@ export default {
     "add_platform": "Add Platform",
     "add_category": "Add Category",
     "add_product": "Add Product",
-    "product_category": "Product Category"
+    "product_category": "Product Category",
+    "apply_language": "Apply Language"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1842,7 +1844,11 @@ export default {
     "membership_level": "Membership Level",
     "please_enter_reward_amount": "Please enter the reward amount",
     "please_enter_active_members": "Please enter the number of active members",
-    "adjustment_times": "Adjustment Times"
+    "adjustment_times": "Adjustment Times",
+    "bonus_type": "Bonus Type",
+    "ad_options": "Ad Options",
+    "accept": "Accept",
+    "do_not_accept": "Do not accept"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

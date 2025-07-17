@@ -376,6 +376,7 @@ export default {
     "summary_tip": "নিবন্ধনের তারিখ থেকে সদস্যের জন্য সমস্ত জমা দেওয়া ডেটার একটি সারসংক্ষেপ প্রদান করে।",
     "add": "যোগ করা",
     "subtract": "বিয়োগ করা",
+    "current_times": "বর্তমান সংখ্যা",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -1459,7 +1460,8 @@ export default {
     "add_platform": "নতুন প্ল্যাটফর্ম",
     "add_category": "নতুন বিভাগ",
     "add_product": "নতুন পণ্য",
-    "product_category": "পণ্যের বিভাগ"
+    "product_category": "পণ্যের বিভাগ",
+    "apply_language": "ভাষা প্রয়োগ করুন"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1842,7 +1844,11 @@ export default {
     "membership_level": "সদস্য স্তর",
     "please_enter_reward_amount": "অনুগ্রহ করে পুরস্কারের পরিমাণ লিখুন",
     "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন",
-    "adjustment_times": "পরিবর্তনের সংখ্যা"
+    "adjustment_times": "পরিবর্তনের সংখ্যা",
+    "bonus_type": "বোনাসের ধরন",
+    "ad_options": "বিজ্ঞাপনের বিকল্প",
+    "accept": "গ্রহণ করুন",
+    "do_not_accept": "গ্রহণ করবেন না"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
