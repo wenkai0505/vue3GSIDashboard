@@ -856,7 +856,8 @@ export default {
     "product_names": "Produto",
     "product_game_code": "Código do Jogo",
     "product_game_name": "Nome do Jogo",
-    "issue": "Edição"
+    "issue": "Edição",
+    "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "Giros Antes da Mudança",
     "spin_count": "Número de Giros",
     "spin_count_after": "Giros Depois da Mudança",
-    "change_at": "Hora de Mudança"
+    "change_at": "Hora de Mudança",
+    "platform_currency": "Moeda da Plataforma"
   },
   "message": {
     "success": "Sucesso",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "Adicionar plataforma",
     "add_category": "Adicionar categoria",
     "add_product": "Adicionar produto",
-    "product_category": "Categoria de produto"
+    "product_category": "Categoria de produto",
+    "apply_language": "Aplicar idioma"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "Por favor, insira o valor da recompensa",
     "please_enter_active_members": "Por favor, insira o número de membros ativos",
     "adjustment_times": "Número de Ajustes",
-    "bonus_type": "Tipo de bônus"
+    "bonus_type": "Tipo de bônus",
+    "ad_options": "Opções de Anúncio",
+    "accept": "Aceitar",
+    "do_not_accept": "Não aceitar",
+    "open_currency": "Moeda Aberta"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

@@ -856,7 +856,8 @@ export default {
     "product_names": "Product",
     "product_game_code": "Game Code",
     "product_game_name": "Game Name",
-    "issue": "Issue"
+    "issue": "Issue",
+    "player_betting_status": "Player Self-Betting Limit Status"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "Spin Count Before",
     "spin_count": "Spin Count",
     "spin_count_after": "Spin Count After",
-    "change_at": "Change Time"
+    "change_at": "Change Time",
+    "platform_currency": "Platform Currency"
   },
   "message": {
     "success": "Success",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "Add Platform",
     "add_category": "Add Category",
     "add_product": "Add Product",
-    "product_category": "Product Category"
+    "product_category": "Product Category",
+    "apply_language": "Apply Language"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "Please enter the reward amount",
     "please_enter_active_members": "Please enter the number of active members",
     "adjustment_times": "Adjustment Times",
-    "bonus_type": "Bonus Type"
+    "bonus_type": "Bonus Type",
+    "ad_options": "Ad Options",
+    "accept": "Accept",
+    "do_not_accept": "Do not accept",
+    "open_currency": "Open Currency"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

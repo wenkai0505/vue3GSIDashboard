@@ -856,7 +856,8 @@ export default {
     "product_names": "Produk",
     "product_game_code": "Kod Permainan",
     "product_game_name": "Nama Permainan",
-    "issue": "Masalah"
+    "issue": "Masalah",
+    "player_betting_status": "Status Had Pertaruhan Kendiri Pemain"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "Putaran Sebelum Perubahan",
     "spin_count": "Jumlah Putaran",
     "spin_count_after": "Putaran Setelah Perubahan",
-    "change_at": "Waktu Perubahan"
+    "change_at": "Waktu Perubahan",
+    "platform_currency": "Mata Wang Platform"
   },
   "message": {
     "success": "Berjaya",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "Tambah Platform",
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
-    "product_category": "Kategori Produk"
+    "product_category": "Kategori Produk",
+    "apply_language": "Gunakan Bahasa"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "Sila masukkan jumlah ganjaran",
     "please_enter_active_members": "Sila masukkan bilangan ahli aktif",
     "adjustment_times": "Jumlah Penyesuaian",
-    "bonus_type": "Jenis Bonus"
+    "bonus_type": "Jenis Bonus",
+    "ad_options": "Pilihan Iklan",
+    "accept": "Terima",
+    "do_not_accept": "Jangan terima",
+    "open_currency": "Mata Wang Terbuka"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

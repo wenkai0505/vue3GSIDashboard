@@ -856,7 +856,8 @@ export default {
     "product_names": "Sản phẩm",
     "product_game_code": "Mã trò chơi",
     "product_game_name": "Tên trò chơi",
-    "issue": "Số phát hành"
+    "issue": "Số phát hành",
+    "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "Số lần quay trước khi thay đổi",
     "spin_count": "Số lần quay",
     "spin_count_after": "Số lần quay sau khi thay đổi",
-    "change_at": "Thời gian thay đổi"
+    "change_at": "Thời gian thay đổi",
+    "platform_currency": "Loại tiền tệ của nền tảng"
   },
   "message": {
     "success": "Thành công",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "Thêm nền tảng",
     "add_category": "Thêm danh mục",
     "add_product": "Thêm sản phẩm",
-    "product_category": "Danh mục sản phẩm"
+    "product_category": "Danh mục sản phẩm",
+    "apply_language": "Áp dụng ngôn ngữ"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1646,10 +1649,10 @@ export default {
     "announcement_target_frontend": "giao diện mục tiêu thông báo"
   },
   "event_type": {
-    "deposit_bonus": "Tiền thưởng gửi tiền",
-    "register_bonus": "Đăng ký tiền thưởng",
-    "bet_bonus": "Tiền thưởng cá cược",
-    "customize_bonus": "Tùy chỉnh tiền thưởng",
+    "deposit_bonus": "Thưởng nạp",
+    "register_bonus": "Thành viên mới",
+    "bet_bonus": "Thưởng cược",
+    "customize_bonus": "Khuyến mãi khác",
     "rescue_bonus": "Tiền thưởng giải cứu"
   },
   "category_type": {
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "Vui lòng nhập số tiền thưởng",
     "please_enter_active_members": "Vui lòng nhập số lượng thành viên hoạt động",
     "adjustment_times": "Số lần điều chỉnh",
-    "bonus_type": "Loại tiền thưởng"
+    "bonus_type": "Loại tiền thưởng",
+    "ad_options": "Tùy chọn quảng cáo",
+    "accept": "Chấp nhận",
+    "do_not_accept": "Không chấp nhận",
+    "open_currency": "Loại tiền tệ được mở"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

@@ -856,7 +856,8 @@ export default {
     "product_names": "ผลิตภัณฑ์",
     "product_game_code": "รหัสเกม",
     "product_game_name": "ชื่อเกม",
-    "issue": "หมายเลขงวด"
+    "issue": "หมายเลขงวด",
+    "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "การหมุนก่อนการเปลี่ยนแปลง",
     "spin_count": "จำนวนการหมุน",
     "spin_count_after": "การหมุนหลังการเปลี่ยนแปลง",
-    "change_at": "เวลาเปลี่ยนแปลง"
+    "change_at": "เวลาเปลี่ยนแปลง",
+    "platform_currency": "สกุลเงินของแพลตฟอร์ม"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "เพิ่มแพลตฟอร์ม",
     "add_category": "เพิ่มหมวดหมู่",
     "add_product": "เพิ่มสินค้า",
-    "product_category": "หมวดหมู่สินค้า"
+    "product_category": "หมวดหมู่สินค้า",
+    "apply_language": "ใช้ภาษา"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
     "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่",
     "adjustment_times": "จำนวนการเปลี่ยนแปลง",
-    "bonus_type": "ประเภทโบนัส"
+    "bonus_type": "ประเภทโบนัส",
+    "ad_options": "ตัวเลือกโฆษณา",
+    "accept": "รับ",
+    "do_not_accept": "ไม่รับ",
+    "open_currency": "สกุลเงินที่เปิดใช้งานได้"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

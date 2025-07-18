@@ -856,7 +856,8 @@ export default {
     "product_names": "পণ্য",
     "product_game_code": "গেম কোড",
     "product_game_name": "গেমের নাম",
-    "issue": "ইস্যু"
+    "issue": "ইস্যু",
+    "player_betting_status": "খেলোয়াড়ের স্ব-শর্ত বাজি সীমা অবস্থা"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "পরিবর্তনের আগে ঘূর্ণন সংখ্যা",
     "spin_count": "ঘূর্ণন সংখ্যা",
     "spin_count_after": "পরিবর্তনের পর ঘূর্ণন সংখ্যা",
-    "change_at": "পরিবর্তনের সময়"
+    "change_at": "পরিবর্তনের সময়",
+    "platform_currency": "প্ল্যাটফর্মের মুদ্রা"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "নতুন প্ল্যাটফর্ম",
     "add_category": "নতুন বিভাগ",
     "add_product": "নতুন পণ্য",
-    "product_category": "পণ্যের বিভাগ"
+    "product_category": "পণ্যের বিভাগ",
+    "apply_language": "ভাষা প্রয়োগ করুন"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "অনুগ্রহ করে পুরস্কারের পরিমাণ লিখুন",
     "please_enter_active_members": "অনুগ্রহ করে সক্রিয় সদস্য সংখ্যা লিখুন",
     "adjustment_times": "পরিবর্তনের সংখ্যা",
-    "bonus_type": "বোনাসের ধরন"
+    "bonus_type": "বোনাসের ধরন",
+    "ad_options": "বিজ্ঞাপনের বিকল্প",
+    "accept": "গ্রহণ করুন",
+    "do_not_accept": "গ্রহণ করবেন না",
+    "open_currency": "খোলা মুদ্রা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

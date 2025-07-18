@@ -846,7 +846,8 @@ export default {
     "product_code": "رمز المنتج",
     "product_names": "المنتج",
     "product_game_code": "رمز اللعبة",
-    "product_game_name": "اسم اللعبة"
+    "product_game_name": "اسم اللعبة",
+    "player_betting_status": "حالة حد المراهنة الذاتي للاعب"
   },
   "table_header": {
     "payment_gateway": "بوابة الدفع",
@@ -1318,7 +1319,8 @@ export default {
     "total_bet": "إجمالي مبلغ الرهان",
     "risk_control_reason": "سبب الرقابة على المخاطر",
     "subordinate_bet_all": "توزيع رهانات المستوى الأدنى",
-    "total_platform_bets": "إجمالي رهانات المنصة"
+    "total_platform_bets": "إجمالي رهانات المنصة",
+    "platform_currency": "عملة المنصة"
   },
   "message": {
     "success": "تمت العملية بنجاح",
@@ -1445,7 +1447,8 @@ export default {
     "add_platform": "إضافة منصة",
     "add_category": "إضافة فئة",
     "add_product": "إضافة منتج",
-    "product_category": "فئة المنتج"
+    "product_category": "فئة المنتج",
+    "apply_language": "تطبيق اللغة"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1827,7 +1830,11 @@ export default {
     "membership_level": "مستوى العضوية",
     "please_enter_reward_amount": "يرجى إدخال مبلغ المكافأة",
     "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين",
-    "bonus_type": "نوع المكافأة"
+    "bonus_type": "نوع المكافأة",
+    "ad_options": "خيارات الإعلان",
+    "accept": "قبول",
+    "do_not_accept": "لا تقبل",
+    "open_currency": "العملة المفتوحة"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

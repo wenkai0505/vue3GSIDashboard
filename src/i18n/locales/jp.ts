@@ -856,7 +856,8 @@ export default {
     "product_names": "製品",
     "product_game_code": "ゲームコード",
     "product_game_name": "ゲーム名",
-    "issue": "発行"
+    "issue": "発行",
+    "player_betting_status": "プレイヤー自己ベッティング制限状況"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "変更前の回転数",
     "spin_count": "変更回数",
     "spin_count_after": "変更後の回転数",
-    "change_at": "変更時間"
+    "change_at": "変更時間",
+    "platform_currency": "プラットフォーム通貨"
   },
   "message": {
     "success": "成功",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "プラットフォームを追加する",
     "add_category": "カテゴリを追加する",
     "add_product": "製品を追加する",
-    "product_category": "製品カテゴリ"
+    "product_category": "製品カテゴリ",
+    "apply_language": "言語を適用する"
   },
   "action_type": {
     "deposit": "入金",
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "報酬額を入力してください",
     "please_enter_active_members": "アクティブ会員数を入力してください",
     "adjustment_times": "変更回数",
-    "bonus_type": "ボーナスタイプ"
+    "bonus_type": "ボーナスタイプ",
+    "ad_options": "広告オプション",
+    "accept": "受け取る",
+    "do_not_accept": "受け取らない",
+    "open_currency": "オープン通貨"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

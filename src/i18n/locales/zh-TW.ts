@@ -856,7 +856,8 @@ export default {
     "product_names": "產品",
     "product_game_code": "遊戲代碼",
     "product_game_name": "遊戲名稱",
-    "issue": "期號"
+    "issue": "期號",
+    "player_betting_status": "玩家自我投注限制狀態"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "異動前次數",
     "spin_count": "異動次數",
     "spin_count_after": "異動後次數",
-    "change_at": "異動時間"
+    "change_at": "異動時間",
+    "platform_currency": "站台幣別"
   },
   "message": {
     "success": "成功",
@@ -1460,7 +1462,8 @@ export default {
     "add_platform": "新增平台",
     "add_category": "新增類別",
     "add_product": "新增產品",
-    "product_category": "產品類別"
+    "product_category": "產品類別",
+    "apply_language": "套用語系"
   },
   "action_type": {
     "deposit": "存款",
@@ -1844,7 +1847,11 @@ export default {
     "please_enter_reward_amount": "請輸入獎勵金額",
     "please_enter_active_members": "請輸入活躍會員人數",
     "adjustment_times": "異動次數",
-    "bonus_type": "獎金類型"
+    "bonus_type": "獎金類型",
+    "ad_options": "广告选项",
+    "accept": "收",
+    "do_not_accept": "不收",
+    "open_currency": "開放幣別"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
