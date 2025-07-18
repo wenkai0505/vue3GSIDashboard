@@ -22,4 +22,10 @@ export type Events = {
 
   /** AI事件 - 完成禮金明細 */
   handleAIAddGiftDetail: (data: Response.AICompleteGiftDetail) => void
+
+  /** 邀請輪盤次數編輯彈窗 */
+  handleEditInvitationRouletteTimesShow: (data: { show: boolean; type: "add" | "remove" }) => void
+
+  /** 邀請輪盤次數編輯彈窗關閉 */
+  handleEditInvitationRouletteTimesClose: (data: { closed: boolean }) => void
 }

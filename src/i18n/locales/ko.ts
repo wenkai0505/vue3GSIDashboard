@@ -376,6 +376,7 @@ export default {
     "summary_tip": "회원 가입일 이후 누적된 모든 데이터의 요약을 제공합니다.",
     "add": "추가",
     "subtract": "빼다",
+    "current_times": "현재 횟수",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -680,7 +681,9 @@ export default {
     "add_quota": "쿼터 추가",
     "remove_quota": "쿼터 제거",
     "risk_control_lock": "",
-    "apply_all_languages": ""
+    "apply_all_languages": "",
+    "add_times": "추가 횟수",
+    "remove_times": "제거 횟수"
   },
   "game": {
     "bingoKitty": "",
@@ -1324,7 +1327,13 @@ export default {
     "updated_time": "업데이트 시간",
     "total_bet": "총 베팅 금액",
     "risk_control_reason": "",
-    "spin_count_type": "조정 유형"
+    "spin_count_type": "조정 유형",
+    "subordinate_bet_all": "",
+    "total_platform_bets": "",
+    "spin_count_before": "변경 전 회전 수",
+    "spin_count": "회전 수",
+    "spin_count_after": "변경 후 회전 수",
+    "change_at": "변경 시간"
   },
   "message": {
     "success": "",
@@ -1451,7 +1460,8 @@ export default {
     "add_platform": "",
     "add_category": "",
     "add_product": "",
-    "product_category": ""
+    "product_category": "",
+    "apply_language": ""
   },
   "action_type": {
     "deposit": "",
@@ -1833,7 +1843,12 @@ export default {
     "active_criteria": "",
     "membership_level": "",
     "please_enter_reward_amount": "",
-    "please_enter_active_members": ""
+    "please_enter_active_members": "",
+    "adjustment_times": "조정 횟수",
+    "bonus_type": "",
+    "ad_options": "",
+    "accept": "",
+    "do_not_accept": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

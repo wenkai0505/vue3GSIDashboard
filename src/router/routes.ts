@@ -2131,6 +2131,24 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/CashFlow/riskControl/",
+            component: () => import("pages/CashFlow/riskControl/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "风控设置", i18nKey: "menu.risk_control_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_WITHDRAWAL_RISK]
+            },
+            children: [
+              {
+                path: "riskControl",
+                name: "riskControl",
+                component: () => import("pages/CashFlow/riskControl/Index.vue"),
+                meta: {}
+              }
+            ]
           }
         ]
       },
@@ -2163,6 +2181,27 @@ export const routes: RouteRecordRaw[] = [
                 path: "",
                 name: "InvitationRouletteList",
                 component: () => import("pages/InvitationRoulette/List.vue")
+              }
+            ]
+          },
+          {
+            path: "/InvitationRoulette/Adjustment/",
+            component: () => import("pages/InvitationRoulette/Adjustment.vue"),
+            meta: {
+              breadcrumb: [{ name: "旋轉次數調整", i18nKey: "menu.invitation_roulette_adjustment", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+              permission: [
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW,
+                PERMISSION.Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT,
+                PERMISSION.Enums.A_F_REFERRAL_WHEEL_SETTINGS
+              ]
+            },
+            children: [
+              {
+                path: "",
+                name: "InvitationRouletteAdjustmentList",
+                component: () => import("pages/InvitationRoulette/Adjustment.vue")
               }
             ]
           }

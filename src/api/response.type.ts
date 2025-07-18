@@ -2546,3 +2546,68 @@ export type GetReferralWheel = {
 export type ExportReferralWheel = {
   export_uuid: string
 }
+
+export type GetReferralWheelSpinCountLogItem = {
+  member_account: string
+  action: number
+  referral_wheel_id: number
+  start_time: string
+  end_time: string
+  spin_count_before: number
+  spin_count: number
+  spin_count_after: number
+  remark: string
+  created_at: string
+  created_by: string
+}
+
+export type GetReferralWheelSpinCountLog = {
+  list: GetReferralWheelSpinCountLogItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type GetReferralWheelListItem = {
+  referral_wheel_id: number
+  start_time: string
+  end_time: string
+}
+
+export type GetReferralWheelList = GetReferralWheelListItem[]
+
+export type current_wheelItem = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type referralWheelMemberData = {
+  member_account: string
+  member_id: number
+  max_spin_count: number
+  used_spin_count: number
+}
+
+export type GetReferralWheelMember = {
+  current_wheel: current_wheelItem
+  data: referralWheelMemberData[]
+}
+export type GetRiskControl = {
+  settings: {
+    currency_id: number
+    is_enabled: boolean
+    is_first_withdrawal?: boolean
+    is_bonus_before?: boolean
+    is_withdrawal_gt_deposit?: boolean
+    is_amount_threshold?: boolean
+    withdrawal_amount_threshold?: number
+  }[]
+}

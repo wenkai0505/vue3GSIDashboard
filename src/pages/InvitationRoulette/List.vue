@@ -90,7 +90,7 @@
   const totalSize = ref(1)
 
   const onSubmit = async (queryForm: any) => {
-    console.log(queryForm.start)
+    console.log(queryForm)
     tableData.value.length = 0
     totalSize.value = 0
     const res = await getReferralWheel(queryForm)
