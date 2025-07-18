@@ -856,7 +856,8 @@ export default {
     "product_names": "Producto",
     "product_game_code": "Código de juego",
     "product_game_name": "Nombre del juego",
-    "issue": "Problema"
+    "issue": "Problema",
+    "player_betting_status": "Estado del límite de apuestas autoimpuesto del jugador"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "Giros Antes del Cambio",
     "spin_count": "Número de Giros",
     "spin_count_after": "Giros Después del Cambio",
-    "change_at": "Hora de Cambio"
+    "change_at": "Hora de Cambio",
+    "platform_currency": "Moneda de la plataforma"
   },
   "message": {
     "success": "Éxito",
@@ -1848,7 +1850,8 @@ export default {
     "bonus_type": "Tipo de bono",
     "ad_options": "Opciones de anuncio",
     "accept": "Aceptar",
-    "do_not_accept": "No aceptar"
+    "do_not_accept": "No aceptar",
+    "open_currency": "Moneda Abierta"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",

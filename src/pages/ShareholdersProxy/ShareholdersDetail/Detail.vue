@@ -48,9 +48,9 @@
                 {{ moneyFormat(props.row.total_profit) }}
               </q-td>
 
-              <!-- 下級有效投注 -->
-              <q-td key="downline_valid_bet" :props="props">
-                {{ moneyFormat(props.row.downline_valid_bet) }}
+              <!-- 下級分配投注額 -->
+              <q-td key="downlone_calculated_bet" :props="props">
+                {{ moneyFormat(props.row.downlone_calculated_bet) }}
               </q-td>
 
               <!-- 總投注 -->
@@ -58,10 +58,6 @@
                 {{ moneyFormat(props.row.total_valid_bet) }}
               </q-td>
 
-              <!-- 股東佔成 -->
-              <q-td key="base_rate" :props="props"> {{ props.row.base_rate }} / {{ rate_base }} </q-td>
-              <!-- 活耀佔成 -->
-              <q-td key="active_rate" :props="props"> {{ props.row.active_rate }} / {{ rate_base }} </q-td>
               <!-- 結算佔成 -->
               <q-td key="settlement_rate" :props="props"> {{ props.row.settlement_rate }} / {{ rate_base }} </q-td>
               <!-- 佣金金額 -->
@@ -407,30 +403,16 @@
         align: "center"
       },
       {
-        name: "downline_valid_bet",
-        label: t("table_header.subordinate_valid_bet"),
-        field: "downline_valid_bet",
+        name: "downlone_calculated_bet",
+        label: t("table_header.subordinate_bet_all"),
+        field: "downlone_calculated_bet",
         sortable: false,
         align: "center"
       },
       {
         name: "total_valid_bet",
-        label: t("table_header.total_betting"),
+        label: t("table_header.total_platform_bets"),
         field: "total_valid_bet",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "base_rate",
-        label: t("table_header.shareholder_commission"),
-        field: "base_rate",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "active_rate",
-        label: t("table_header.active_commission"),
-        field: "active_rate",
         sortable: false,
         align: "center"
       },

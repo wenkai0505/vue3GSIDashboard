@@ -856,7 +856,8 @@ export default {
     "product_names": "Sản phẩm",
     "product_game_code": "Mã trò chơi",
     "product_game_name": "Tên trò chơi",
-    "issue": "Số phát hành"
+    "issue": "Số phát hành",
+    "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "Số lần quay trước khi thay đổi",
     "spin_count": "Số lần quay",
     "spin_count_after": "Số lần quay sau khi thay đổi",
-    "change_at": "Thời gian thay đổi"
+    "change_at": "Thời gian thay đổi",
+    "platform_currency": "Loại tiền tệ của nền tảng"
   },
   "message": {
     "success": "Thành công",
@@ -1848,7 +1850,8 @@ export default {
     "bonus_type": "Loại tiền thưởng",
     "ad_options": "Tùy chọn quảng cáo",
     "accept": "Chấp nhận",
-    "do_not_accept": "Không chấp nhận"
+    "do_not_accept": "Không chấp nhận",
+    "open_currency": "Loại tiền tệ được mở"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

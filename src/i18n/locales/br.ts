@@ -856,7 +856,8 @@ export default {
     "product_names": "Produto",
     "product_game_code": "Código do Jogo",
     "product_game_name": "Nome do Jogo",
-    "issue": "Edição"
+    "issue": "Edição",
+    "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1333,7 +1334,8 @@ export default {
     "spin_count_before": "Giros Antes da Mudança",
     "spin_count": "Número de Giros",
     "spin_count_after": "Giros Depois da Mudança",
-    "change_at": "Hora de Mudança"
+    "change_at": "Hora de Mudança",
+    "platform_currency": "Moeda da Plataforma"
   },
   "message": {
     "success": "Sucesso",
@@ -1848,7 +1850,8 @@ export default {
     "bonus_type": "Tipo de bônus",
     "ad_options": "Opções de Anúncio",
     "accept": "Aceitar",
-    "do_not_accept": "Não aceitar"
+    "do_not_accept": "Não aceitar",
+    "open_currency": "Moeda Aberta"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

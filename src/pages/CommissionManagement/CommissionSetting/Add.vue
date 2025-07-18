@@ -163,7 +163,7 @@
                   </div>
                   <div class="col-12" v-if="walletSwitch">
                     <div class="row items-center q-mb-md">
-                      <div class="q-mr-md">{{ $t("table_header.wallet_type") }}</div>
+                      <div class="q-mr-md">{{ $t("edit_form.bonus_type") }}</div>
                       <div class="text-bold">
                         <q-select
                           v-model="formData.wallet_type"
