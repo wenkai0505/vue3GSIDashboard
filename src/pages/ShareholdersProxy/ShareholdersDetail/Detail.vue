@@ -49,8 +49,8 @@
               </q-td>
 
               <!-- 下級分配投注額 -->
-              <q-td key="downlone_calculated_bet" :props="props">
-                {{ moneyFormat(props.row.downlone_calculated_bet) }}
+              <q-td key="downline_calculated_bet" :props="props">
+                {{ moneyFormat(props.row.downline_calculated_bet) }}
               </q-td>
 
               <!-- 總投注 -->
@@ -403,9 +403,9 @@
         align: "center"
       },
       {
-        name: "downlone_calculated_bet",
+        name: "downline_calculated_bet",
         label: t("table_header.subordinate_bet_all"),
-        field: "downlone_calculated_bet",
+        field: "downline_calculated_bet",
         sortable: false,
         align: "center"
       },
