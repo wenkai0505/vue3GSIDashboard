@@ -518,15 +518,6 @@
   const isCardDisabled = (index: number) => {
     return !cmsForm.value.is_editable && isEditMode.value && index === 1
   }
-  const isCardDisabled = (index: number) => {
-    return !cmsForm.value.is_editable && isEditMode.value && cmsForm.value.entrance.length > 3 && index <= 2
-  }
-  const removeEntrance = (index: number) => {
-    if (isCardDisabled(index)) {
-      return
-    }
-    cmsForm.value.entrance.splice(index, 1)
-  }
 </script>
 
 <style lang="scss" scoped>
