@@ -10,6 +10,7 @@
       emit-value
       class="cms-form-input"
       @update:modelValue="updateEntranceType(props.entrance)"
+      :disable="props.cardDisabled"
     >
     </q-select>
   </div>
@@ -26,6 +27,7 @@
         emit-value
         class="cms-form-input"
         @update:model-value="handleGameType"
+        :disable="props.cardDisabled"
       >
       </q-select>
     </div>
@@ -40,6 +42,7 @@
         emit-value
         class="cms-form-input"
         @update:model-value="handleProductCode"
+        :disable="props.cardDisabled"
       >
         <template #before-options>
           <q-input
@@ -59,6 +62,7 @@
             outlined
             class="search-input q-mt-sm q-mx-sm"
             :placeholder="$t('common.search')"
+            :disable="props.cardDisabled"
           >
             <template v-slot:prepend> <q-icon name="search" /> </template
           ></q-input>
@@ -78,6 +82,7 @@
         map-options
         emit-value
         class="cms-form-input"
+        :disable="props.cardDisabled"
       >
         <template #before-options>
           <q-input
@@ -119,6 +124,7 @@
         map-options
         emit-value
         class="cms-form-input"
+        :disable="props.cardDisabled"
       >
       </q-select>
     </div>
@@ -135,6 +141,7 @@
         map-options
         emit-value
         class="cms-form-input"
+        :disable="props.cardDisabled"
       >
       </q-select>
     </div>
@@ -155,6 +162,7 @@
         emit-value
         class="cms-form-input"
         @update:model-value="changeHomeList()"
+        :disable="props.cardDisabled"
       >
       </q-select>
     </div>
@@ -172,6 +180,7 @@
         emit-value
         class="cms-form-input"
         @update:model-value="changeInternalList()"
+        :disable="props.cardDisabled"
       >
       </q-select>
     </div>
@@ -189,6 +198,7 @@
         emit-value
         class="cms-form-input"
         @update:model-value="changeCustomerServiceLink"
+        :disable="props.cardDisabled"
       >
       </q-select>
     </div>
@@ -223,6 +233,11 @@
       type: [Number],
       required: false,
       default: () => 0
+    },
+    cardDisabled: {
+      type: Boolean,
+      required: false,
+      default: () => false
     }
   })
   const { t } = useI18n()
