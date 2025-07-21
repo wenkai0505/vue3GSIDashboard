@@ -240,6 +240,8 @@
   import { useFavicon } from "@vueuse/core"
   import AIHelper from "@/components/ai/Helper.vue"
   import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
+  import { getWhiteIpAuthWithAgent } from "@/api/common"
+
   import EditInvitationRouletteTimes from "@/components/dialogs/EditInvitationRouletteTimes.vue"
 
   export default defineComponent({
@@ -499,6 +501,16 @@
       const tabModel = ref("")
 
       onMounted(async () => {
+
+        try {
+          const response = await getWhiteIpAuthWithAgent()
+          if (!response.data) {
+            window.location.href = "https://www.agoda.com/"
+          }
+        } catch (error) {
+          console.error(error)
+        }
+
         await authWhiteIp()
         await getMetaData()
         tabModel.value = route.path
