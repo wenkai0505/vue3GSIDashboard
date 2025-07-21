@@ -509,14 +509,14 @@
     cmsForm.value.entrance = newList
   }
 
-  const isCardDisabled = (index: number) => {
-    return !cmsForm.value.is_editable && isEditMode.value && index === 1
-  }
   const removeEntrance = (index: number) => {
     if (isCardDisabled(index)) {
       return
     }
     cmsForm.value.entrance.splice(index, 1)
+  }
+  const isCardDisabled = (index: number) => {
+    return !cmsForm.value.is_editable && isEditMode.value && index === 1
   }
 </script>
 
