@@ -142,6 +142,7 @@ export default {
     "br": "BR",
     "sp": "SP",
     "ko": "KO",
+    "ar": "Tiếng Ả Rập",
     "promotion_settings": "cài đặt lên cấp",
     "template_selection": "Lựa chọn mẫu",
     "deposit_method_settings": "cài đặt phương thức nạp tiền",
@@ -373,6 +374,9 @@ export default {
     "agent_adjustment": "Điều chỉnh đại lý",
     "this_offer_blocked_tip1_2": "Khoản này bị chặn phân phối. Bạn vẫn muốn tiếp tục không?",
     "summary_tip": "Cung cấp tóm tắt về tất cả dữ liệu tích lũy cho thành viên kể từ ngày đăng ký.",
+    "add": "Thêm",
+    "subtract": "Trừ",
+    "current_times": "Số lần hiện tại",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -581,7 +585,9 @@ export default {
     "personal_profit_loss": "Lợi nhuận và lỗ cá nhân",
     "risk_control_settings": "Cài đặt kiểm soát rủi ro",
     "chat_room": "Phòng trò chuyện",
-    "product_management_image": "Hình ảnh truy cập quản lý sản phẩm"
+    "product_management_image": "Hình ảnh truy cập quản lý sản phẩm",
+    "category_management": "Quản lý danh mục",
+    "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette"
   },
   "btn": {
     "query": "thông số",
@@ -674,7 +680,10 @@ export default {
     "download_images": "Tải hình ảnh",
     "add_quota": "Thêm hạn ngạch",
     "remove_quota": "Xóa hạn ngạch",
-    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro"
+    "risk_control_lock": "Đơn hàng bị khóa do kiểm soát rủi ro",
+    "apply_all_languages": "Áp dụng cho tất cả ngôn ngữ",
+    "add_times": "Thêm số lần",
+    "remove_times": "Xóa số lần"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -846,7 +855,9 @@ export default {
     "product_code": "Mã sản phẩm",
     "product_names": "Sản phẩm",
     "product_game_code": "Mã trò chơi",
-    "product_game_name": "Tên trò chơi"
+    "product_game_name": "Tên trò chơi",
+    "issue": "Số phát hành",
+    "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1316,7 +1327,15 @@ export default {
     "created_by_account": "Người thực hiện",
     "updated_time": "Thời gian cập nhật",
     "total_bet": "Tổng số tiền đặt cược",
-    "risk_control_reason": "Lý do kiểm soát rủi ro"
+    "risk_control_reason": "Lý do kiểm soát rủi ro",
+    "spin_count_type": "Loại điều chỉnh",
+    "subordinate_bet_all": "Phân bổ cược cấp dưới",
+    "total_platform_bets": "Tổng cược của nền tảng",
+    "spin_count_before": "Số lần quay trước khi thay đổi",
+    "spin_count": "Số lần quay",
+    "spin_count_after": "Số lần quay sau khi thay đổi",
+    "change_at": "Thời gian thay đổi",
+    "platform_currency": "Loại tiền tệ của nền tảng"
   },
   "message": {
     "success": "Thành công",
@@ -1437,7 +1456,14 @@ export default {
     "popImgUpload": "Tải lên hình ảnh bật lên",
     "popWindowTitle": "Tiêu đề cửa sổ bật lên",
     "view_all": "hiển thị xem tất cả",
-    "column_3": "Cuộn 3 cột"
+    "column_3": "Cuộn 3 cột",
+    "category_name": "Tên danh mục",
+    "entry_settings": "Cài đặt lối vào",
+    "add_platform": "Thêm nền tảng",
+    "add_category": "Thêm danh mục",
+    "add_product": "Thêm sản phẩm",
+    "product_category": "Danh mục sản phẩm",
+    "apply_language": "Áp dụng ngôn ngữ"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1600,7 +1626,9 @@ export default {
     "please_select_preview_copy": "Vui lòng chọn nội dung xem trước",
     "the_number_active_members_cannot_less": "Số lượng thành viên hoạt động không được nhỏ hơn hoặc bằng",
     "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
-    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có"
+    "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
+    "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm.",
+    "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1621,10 +1649,10 @@ export default {
     "announcement_target_frontend": "giao diện mục tiêu thông báo"
   },
   "event_type": {
-    "deposit_bonus": "Tiền thưởng gửi tiền",
-    "register_bonus": "Đăng ký tiền thưởng",
-    "bet_bonus": "Tiền thưởng cá cược",
-    "customize_bonus": "Tùy chỉnh tiền thưởng",
+    "deposit_bonus": "Thưởng nạp",
+    "register_bonus": "Thành viên mới",
+    "bet_bonus": "Thưởng cược",
+    "customize_bonus": "Khuyến mãi khác",
     "rescue_bonus": "Tiền thưởng giải cứu"
   },
   "category_type": {
@@ -1817,7 +1845,13 @@ export default {
     "active_criteria": "Điều kiện hoạt động",
     "membership_level": "Cấp độ thành viên",
     "please_enter_reward_amount": "Vui lòng nhập số tiền thưởng",
-    "please_enter_active_members": "Vui lòng nhập số lượng thành viên hoạt động"
+    "please_enter_active_members": "Vui lòng nhập số lượng thành viên hoạt động",
+    "adjustment_times": "Số lần điều chỉnh",
+    "bonus_type": "Loại tiền thưởng",
+    "ad_options": "Tùy chọn quảng cáo",
+    "accept": "Chấp nhận",
+    "do_not_accept": "Không chấp nhận",
+    "open_currency": "Loại tiền tệ được mở"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1891,7 +1925,15 @@ export default {
     "agent_language": "Ngôn ngữ đại lý",
     "Field name": "Tên trường",
     "kyc_withdrawal_verification_settings": "Công tắc xác minh rút tiền KYC",
-    "enable_kyc_verification": "Bật xác minh KYC"
+    "enable_kyc_verification": "Bật xác minh KYC",
+    "character_length": "Độ dài ký tự",
+    "include_upper_letters": "Bao gồm chữ hoa và chữ thường",
+    "include_numbers": "Bao gồm số",
+    "include_special_characters": "Bao gồm ký tự đặc biệt",
+    "password_composition_settings": "Cài đặt cấu trúc mật khẩu",
+    "account_composition_settings": "Cài đặt cấu trúc tài khoản",
+    "account_rule": "Vui lòng đặt trong khoảng 8–25 và kiểm tra lại",
+    "password_rule": "Vui lòng đặt trong khoảng 8–20 và kiểm tra lại"
   },
   "site_operation_type": {
     "in_operation": "Đang hoạt động",
@@ -2195,7 +2237,9 @@ export default {
     "postal_code": "Mã bưu điện",
     "job_type_details": "Chi tiết loại công việc",
     "income_source_details": "Chi tiết nguồn thu nhập",
-    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý"
+    "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý",
+    "cpf": "CPF",
+    "registered_ip": "Địa chỉ IP đã đăng ký"
   },
   "member_customize_column": {
     "male": "giới",

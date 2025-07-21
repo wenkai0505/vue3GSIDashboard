@@ -142,6 +142,7 @@ export default {
     "br": "โปรตุเกส (บราซิล)",
     "sp": "สเปน",
     "ko": "ภาษาเกาหลี",
+    "ar": "ภาษาอาหรับ",
     "promotion_settings": "การตั้งค่าโปรโมชัน",
     "template_selection": "การเลือกเทมเพลต",
     "deposit_method_settings": "การตั้งค่าวิธีการฝากเงิน",
@@ -373,6 +374,9 @@ export default {
     "agent_adjustment": "การปรับตัวแทน",
     "this_offer_blocked_tip1_2": "รายการนี้ถูกบล็อกการแจกจ่าย ต้องการดำเนินการต่อหรือไม่？",
     "summary_tip": "登録日からの累積データの概要を提供",
+    "add": "เพิ่ม",
+    "subtract": "หักออก",
+    "current_times": "จำนวนครั้งปัจจุบัน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -427,7 +431,7 @@ export default {
     }
   },
   "menu": {
-    "home": "บ้าน",
+    "home": "หน้าหลัก",
     "account_management": "การจัดการบัญชี",
     "backoffice_account": "บัญชีแบ็คออฟฟิศ",
     "permission_setting": "การตั้งค่าการอนุญาต",
@@ -581,7 +585,9 @@ export default {
     "personal_profit_loss": "ขาดทุนและกำไรส่วนบุคคล",
     "risk_control_settings": "การตั้งค่าควบคุมความเสี่ยง",
     "chat_room": "ห้องแชท",
-    "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า"
+    "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า",
+    "category_management": "การจัดการหมวดหมู่",
+    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -674,7 +680,10 @@ export default {
     "download_images": "ดาวน์โหลดภาพ",
     "add_quota": "เพิ่มโควต้า",
     "remove_quota": "ลดโควต้า",
-    "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง"
+    "risk_control_lock": "คำสั่งถูกล็อกโดยการควบคุมความเสี่ยง",
+    "apply_all_languages": "นำไปใช้กับทุกภาษา",
+    "add_times": "เพิ่มจำนวนครั้ง",
+    "remove_times": "ลบจำนวนครั้ง"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -846,7 +855,9 @@ export default {
     "product_code": "รหัสสินค้า",
     "product_names": "ผลิตภัณฑ์",
     "product_game_code": "รหัสเกม",
-    "product_game_name": "ชื่อเกม"
+    "product_game_name": "ชื่อเกม",
+    "issue": "หมายเลขงวด",
+    "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1316,7 +1327,15 @@ export default {
     "created_by_account": "ผู้ดำเนินการ",
     "updated_time": "เวลาที่อัปเดต",
     "total_bet": "จำนวนเงินเดิมพันรวม",
-    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง"
+    "risk_control_reason": "สาเหตุของการควบคุมความเสี่ยง",
+    "spin_count_type": "ประเภทการปรับ",
+    "subordinate_bet_all": "การจัดสรรการเดิมพันของสายงาน",
+    "total_platform_bets": "ยอดเดิมพันรวมของแพลตฟอร์ม",
+    "spin_count_before": "การหมุนก่อนการเปลี่ยนแปลง",
+    "spin_count": "จำนวนการหมุน",
+    "spin_count_after": "การหมุนหลังการเปลี่ยนแปลง",
+    "change_at": "เวลาเปลี่ยนแปลง",
+    "platform_currency": "สกุลเงินของแพลตฟอร์ม"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1359,7 +1378,7 @@ export default {
     "today_bet_ranking": "อันดับเดิมพันวันนี้",
     "today_hot_product": "สินค้ามาแรงวันนี้",
     "today_hot_supplier": "ซัพพลายเออร์ยอดนิยมวันนี้",
-    "today_traffic": "การจราจรวันนี้",
+    "today_traffic": "ปริมาณการเข้าชมเว็บไซต์",
     "today_deposit_withdraw": "การฝากและถอนเงินวันนี้"
   },
   "reward_status": {
@@ -1437,7 +1456,14 @@ export default {
     "popImgUpload": "การอัพโหลดภาพป๊อปอัป",
     "popWindowTitle": "ชื่อหน้าต่างป๊อปอัป",
     "view_all": "แสดง ดูทั้งหมด",
-    "column_3": "เลื่อนแบบ 3 คอลัมน์"
+    "column_3": "เลื่อนแบบ 3 คอลัมน์",
+    "category_name": "ชื่อหมวดหมู่",
+    "entry_settings": "การตั้งค่าทางเข้า",
+    "add_platform": "เพิ่มแพลตฟอร์ม",
+    "add_category": "เพิ่มหมวดหมู่",
+    "add_product": "เพิ่มสินค้า",
+    "product_category": "หมวดหมู่สินค้า",
+    "apply_language": "ใช้ภาษา"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1600,7 +1626,9 @@ export default {
     "please_select_preview_copy": "กรุณาเลือกข้อความตัวอย่าง",
     "the_number_active_members_cannot_less": "จำนวนสมาชิกที่ใช้งานอยู่ต้องไม่ต่ำกว่าหรือเท่ากับ",
     "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
-    "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่"
+    "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
+    "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
+    "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1817,7 +1845,13 @@ export default {
     "active_criteria": "เงื่อนไขความเคลื่อนไหว",
     "membership_level": "ระดับสมาชิก",
     "please_enter_reward_amount": "กรุณากรอกจำนวนรางวัล",
-    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่"
+    "please_enter_active_members": "กรุณากรอกจำนวนสมาชิกที่ใช้งานอยู่",
+    "adjustment_times": "จำนวนการเปลี่ยนแปลง",
+    "bonus_type": "ประเภทโบนัส",
+    "ad_options": "ตัวเลือกโฆษณา",
+    "accept": "รับ",
+    "do_not_accept": "ไม่รับ",
+    "open_currency": "สกุลเงินที่เปิดใช้งานได้"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1855,7 +1889,7 @@ export default {
     "international": "ธนาคารระหว่างประเทศ"
   },
   "announcement_tag": {
-    "home": "บ้าน",
+    "home": "หน้าหลัก",
     "member_centre": "ศูนย์สมาชิก",
     "slots_game": "ห้องเกมสล็อต",
     "live_game": "ห้องเกมถ่ายทอดสด",
@@ -1891,7 +1925,15 @@ export default {
     "agent_language": "ภาษาตัวแทน",
     "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)",
     "kyc_withdrawal_verification_settings": "สวิตช์ยืนยันการถอน KYC",
-    "enable_kyc_verification": "เปิดใช้งานการยืนยันตัวตน KYC"
+    "enable_kyc_verification": "เปิดใช้งานการยืนยันตัวตน KYC",
+    "character_length": "ความยาวของอักขระ",
+    "include_upper_letters": "รวมตัวอักษรตัวพิมพ์ใหญ่และเล็ก",
+    "include_numbers": "รวมตัวเลข",
+    "include_special_characters": "รวมอักขระพิเศษ",
+    "password_composition_settings": "การตั้งค่ารูปแบบรหัสผ่าน",
+    "account_composition_settings": "การตั้งค่ารูปแบบบัญชีผู้ใช้",
+    "account_rule": "ต้องกำหนดช่วงระหว่าง 8-25 กรุณาตรวจสอบอีกครั้ง",
+    "password_rule": "ต้องกำหนดช่วงระหว่าง 8-20 กรุณาตรวจสอบอีกครั้ง"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -2195,7 +2237,9 @@ export default {
     "postal_code": "รหัสไปรษณีย์",
     "job_type_details": "รายละเอียดประเภทงาน",
     "income_source_details": "รายละเอียดแหล่งรายได้",
-    "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ"
+    "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ",
+    "cpf": "CPF",
+    "registered_ip": "IP ที่ลงทะเบียน"
   },
   "member_customize_column": {
     "male": "ชาย",

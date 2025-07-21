@@ -218,6 +218,23 @@
             v-if="!spinShow"
           />
         </q-card-section>
+        <q-card-section class="q-pa-none">
+          <div class="row items-center q-pt-lg q-pl-md" v-if="walletSwitch">
+            <div class="q-mr-md text-bold">{{ $t("edit_form.bonus_type") }}</div>
+            <div class="text-bold row items-center">
+              <q-select
+                v-model="formData.wallet_type"
+                :options="bounsDropdownList"
+                class="edit-input"
+                outlined
+                dense
+                emit-value
+                map-options
+                standout="bg-white text-black"
+              />
+            </div>
+          </div>
+        </q-card-section>
 
         <q-card-section>
           <!-- 派發门槛（有效投注） -->
@@ -424,7 +441,14 @@
   import { getReferralCommssionSetting, updateReferralCommssionSetting } from "@/api/commissionManagement"
 
   import { getProductGameType } from "@/api/product"
-  import { CURRENCY_TYPE, GAME_TYPE, CALCULATE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
+  import {
+    CURRENCY_TYPE,
+    GAME_TYPE,
+    CALCULATE_TYPE,
+    SETTLEMENT_CYCLE,
+    SEND_TYPE,
+    BONUS_WALLET_TYPE
+  } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
   import BlockTags from "./component/BlockTags.vue"
@@ -435,6 +459,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import type { GetReferralCommissionSettingList } from "@/api/request.type"
   import { usePermission } from "@/hook/usePermission"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
 
   const { permission } = usePermission()
   const queryStore = useQueryStore()
@@ -459,6 +484,18 @@
     min: 0,
     minimumFractionDigits: "0"
   }
+
+  const { walletSwitch } = useWalletBouns()
+  const bounsDropdownList = computed(() => {
+    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
+      }
+    })
+  })
+
   const form = reactive<GetReferralCommissionSettingList[]>([
     {
       period_type: 0,
@@ -471,7 +508,8 @@
       label_ids: [],
       rebate_rate_config: [],
       level: 1,
-      calculate_type: 1
+      calculate_type: 1,
+      wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
     }
   ])
 
@@ -694,6 +732,8 @@
           cycleSettings.month = dropdownData.months[0].value
           cycleSettings.season = dropdownData.months[0].value
           cycleSettings.halfYear = dropdownData.months[0].value
+
+          formData.wallet_type = walletSwitch.value ? tableData.value.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
         }
       })
       .catch((e: any) => {

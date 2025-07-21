@@ -1175,7 +1175,10 @@
         label: QUOTA_MODIFY_REASON.I18nKeys[value.id as keyof typeof QUOTA_MODIFY_REASON.value.id] ?? value.desc,
         value: value.id
       }
-      dropdownData.modifyReason.push(newItem as never)
+
+      if (value.id !== QUOTA_MODIFY_REASON.Enums.AgentQuotaAdjustment) {
+        dropdownData.modifyReason.push(newItem as never)
+      }
     }
   }
 

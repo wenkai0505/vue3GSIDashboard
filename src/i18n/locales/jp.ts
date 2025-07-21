@@ -142,6 +142,7 @@ export default {
     "br": "ポルトガル語（ブラジル）",
     "sp": "スペイン語",
     "ko": "韓国語",
+    "ar": "アラビア語",
     "promotion_settings": "晋級设置",
     "template_selection": "版型选择",
     "deposit_method_settings": "存款方式设置",
@@ -373,6 +374,9 @@ export default {
     "agent_adjustment": "エージェント調整",
     "this_offer_blocked_tip1_2": "このエントリーは配布がブロックされています。配布を続けますか？",
     "summary_tip": "登録日からの累積データの概要を提供",
+    "add": "追加する",
+    "subtract": "差し引く",
+    "current_times": "現在の回数",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -581,7 +585,9 @@ export default {
     "personal_profit_loss": "個人の利益と損失",
     "risk_control_settings": "リスク管理設定",
     "chat_room": "チャットルーム",
-    "product_management_image": "製品管理エントリー画像"
+    "product_management_image": "製品管理エントリー画像",
+    "category_management": "カテゴリ管理",
+    "invitation_roulette_adjustment": "ルーレット回転調整"
   },
   "btn": {
     "query": "フィルター",
@@ -674,7 +680,10 @@ export default {
     "download_images": "画像をダウンロード",
     "add_quota": "クォータを追加",
     "remove_quota": "クォータを削除",
-    "risk_control_lock": "リスクによるロック中"
+    "risk_control_lock": "リスクによるロック中",
+    "apply_all_languages": "すべての言語に適用",
+    "add_times": "回数を追加",
+    "remove_times": "回数を削除"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -846,7 +855,9 @@ export default {
     "product_code": "製品コード ",
     "product_names": "製品",
     "product_game_code": "ゲームコード",
-    "product_game_name": "ゲーム名"
+    "product_game_name": "ゲーム名",
+    "issue": "発行",
+    "player_betting_status": "プレイヤー自己ベッティング制限状況"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1316,7 +1327,15 @@ export default {
     "created_by_account": "操作人",
     "updated_time": "更新時刻",
     "total_bet": "総賭金額",
-    "risk_control_reason": "リスク管理の理由"
+    "risk_control_reason": "リスク管理の理由",
+    "spin_count_type": "調整タイプ",
+    "subordinate_bet_all": "下位ベット配分",
+    "total_platform_bets": "プラットフォーム総ベット",
+    "spin_count_before": "変更前の回転数",
+    "spin_count": "変更回数",
+    "spin_count_after": "変更後の回転数",
+    "change_at": "変更時間",
+    "platform_currency": "プラットフォーム通貨"
   },
   "message": {
     "success": "成功",
@@ -1437,7 +1456,14 @@ export default {
     "popImgUpload": "ポップアップ画像のアップロード",
     "popWindowTitle": "ポップアップウィンドウのタイトル",
     "view_all": "すべて表示する",
-    "column_3": "3列スクロール"
+    "column_3": "3列スクロール",
+    "category_name": "カテゴリ名",
+    "entry_settings": "エントリー設定",
+    "add_platform": "プラットフォームを追加する",
+    "add_category": "カテゴリを追加する",
+    "add_product": "製品を追加する",
+    "product_category": "製品カテゴリ",
+    "apply_language": "言語を適用する"
   },
   "action_type": {
     "deposit": "入金",
@@ -1600,7 +1626,9 @@ export default {
     "please_select_preview_copy": "プレビュー文案を選択してください",
     "the_number_active_members_cannot_less": "アクティブ会員数は以下または等しくできません",
     "active_member_cannot_empty": "「アクティブ会員数」は空にできません",
-    "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています"
+    "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
+    "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。",
+    "error_code_332002": "決済が完了したら再度ご確認ください。"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1817,7 +1845,13 @@ export default {
     "active_criteria": "アクティブ条件",
     "membership_level": "会員レベル",
     "please_enter_reward_amount": "報酬額を入力してください",
-    "please_enter_active_members": "アクティブ会員数を入力してください"
+    "please_enter_active_members": "アクティブ会員数を入力してください",
+    "adjustment_times": "変更回数",
+    "bonus_type": "ボーナスタイプ",
+    "ad_options": "広告オプション",
+    "accept": "受け取る",
+    "do_not_accept": "受け取らない",
+    "open_currency": "オープン通貨"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1891,7 +1925,15 @@ export default {
     "agent_language": "エージェント言語",
     "Field name": "フィールド名 (デフォルト)",
     "kyc_withdrawal_verification_settings": "KYC出金認証スイッチ",
-    "enable_kyc_verification": "KYC認証を有効にする"
+    "enable_kyc_verification": "KYC認証を有効にする",
+    "character_length": "文字の長さ",
+    "include_upper_letters": "大文字と小文字を含む",
+    "include_numbers": "数字を含む",
+    "include_special_characters": "特殊文字を含む",
+    "password_composition_settings": "パスワードの構成設定",
+    "account_composition_settings": "アカウントの構成設定",
+    "account_rule": "範囲は8～25である必要があります。再確認してください",
+    "password_rule": "範囲は8～20である必要があります。再確認してください"
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -2195,7 +2237,9 @@ export default {
     "postal_code": "郵便番号",
     "job_type_details": "職種の詳細",
     "income_source_details": "収入源の詳細",
-    "member_as_agents": "会員登録で自動的に代理になります"
+    "member_as_agents": "会員登録で自動的に代理になります",
+    "cpf": "CPF",
+    "registered_ip": "登録IP"
   },
   "member_customize_column": {
     "male": "だんせい",

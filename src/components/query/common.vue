@@ -93,7 +93,8 @@
               </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
-                  v-model.trim="queryForm[configToNameMap[config]]"
+                  v-model="queryForm[configToNameMap[config]]"
+                  @update:modelValue="(val) => onInputChange(config, val)"
                   :name="configToNameMap[config]"
                   type="text"
                   class="queryInput"
@@ -479,7 +480,9 @@
     "agentQuotaAdjustType",
     "intent",
     "taskName",
-    "taskStatus"
+    "taskStatus",
+    "spinCountType",
+    "referralWheelList"
   ]
 
   // 映射配置和相應的name值
@@ -579,7 +582,9 @@
     useTaskName: "taskName",
     useTaskStatus: "taskStatus",
     useShareholderAccount: "account",
-    useShareholderLevel: "tier"
+    useShareholderLevel: "tier",
+    useSpinCountType: "spinCountType",
+    useReferralWheelList: "referralWheelList"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -860,6 +865,11 @@
 
     emit("queryCatchForm", filterQueryForm)
   }*/
+
+  const onInputChange = (configKey: string, val: string) => {
+    const key = configToNameMap[configKey]
+    queryForm[key] = configKey === "useMemberAccount" ? val : val.trim()
+  }
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")

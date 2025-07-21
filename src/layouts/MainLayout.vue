@@ -203,6 +203,7 @@
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
   <AddGiftDdetails />
+  <EditInvitationRouletteTimes />
 </template>
 
 <script lang="ts">
@@ -241,6 +242,7 @@
   import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
   import { getWhiteIpAuthWithAgent } from "@/api/common"
 
+  import EditInvitationRouletteTimes from "@/components/dialogs/EditInvitationRouletteTimes.vue"
 
   export default defineComponent({
     name: "MainLayout",
@@ -251,7 +253,8 @@
       ChangePassword,
       SoundNotify,
       AIHelper,
-      AddGiftDdetails
+      AddGiftDdetails,
+      EditInvitationRouletteTimes
       // EssentialLink,
       // Messages
     },
@@ -366,6 +369,11 @@
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           let menuShows = route.meta.menuShow.includes(appMode)
+
+          //信用版強制隱藏
+          if (route.meta.menuShow.includes("credit") && siteStore.isCredit) {
+            menuShows = false
+          }
 
           //權限管理-主選單,總控暫時不判斷
           if (route.meta.permission && menuShows && route.path !== "/Home") {
