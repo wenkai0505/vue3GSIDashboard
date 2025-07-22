@@ -276,6 +276,8 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { useSearch } from "@/hook/useSearch"
+
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
@@ -372,12 +374,12 @@
   const getPermissionDetail = async () => {
     // console.log(form.role_id)
     const sendData = { id: form.role_id }
-    const { data } = await getAdminAccountPermissionDetail(sendData)
-    if (!data || !Object.keys(data).length) {
-      return
+    const { search, status, tableData } = useSearch(getAdminAccountPermissionDetail)
+    await search(sendData)
+    if (status.value) {
+      parent_permission.list = tableData.value.parent_permission
+      parent_permission.list?.sort((a, b) => a.id - b.id)
     }
-    parent_permission.list = data.parent_permission
-    parent_permission.list?.sort((a, b) => a.id - b.id)
   }
   function onCancel() {
     router.push({ name: "BackofficeAccountList" })
@@ -423,9 +425,10 @@
       remark: form.remark
     }
 
-    const res = await updateAccountAdminDetail(sendData)
-    console.log(res)
-    if (res.code === 0) {
+    const { search, status, tableData } = useSearch(updateAccountAdminDetail)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -437,12 +440,6 @@
         history.go(0)
       }, 2000)
     } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
       isLoading.value = false
     }
   }

@@ -355,7 +355,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -378,7 +378,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -400,7 +400,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -679,7 +679,13 @@
 
         const addedCurrencies = new Set<string>()
         data.wallets.forEach(
-          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string, remaining_agent_quota: string }) => {
+          (wallet: {
+            wallet_type: number
+            currency: string
+            balance: string
+            remaining_turnover: string
+            remaining_agent_quota: string
+          }) => {
             if (!addedCurrencies.has(wallet.currency)) {
               // 如果沒有，則添加到 balanceTableColumn
               balanceTableColumn.value?.push({
@@ -931,8 +937,10 @@
         delete sendData.dob
       }*/
 
-    const res = await updateMemberInfo(sendData)
-    if (res.code === 0) {
+    const { search, status, tableData } = useSearch(updateMemberInfo)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -942,12 +950,6 @@
       router.push({ name: "MemberList" })
       isLoading.value = false
     } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
       isLoading.value = false
     }
   }

@@ -78,5 +78,6 @@ export default {
   "ads_marketing_service": {},
   "process_status": {},
   "progress_status": {},
-  "risk_control_settings": {}
+  "risk_control_settings": {},
+  "error_message": {}
 };

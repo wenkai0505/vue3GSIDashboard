@@ -3,6 +3,7 @@ import { ERROR_CODE } from "@/utils/constants"
 import { Notify } from "quasar"
 import { useRouterStore } from "src/stores/routerStore"
 import { useQueryStore } from "@/stores/queryStore"
+import { useI18n } from "vue-i18n"
 
 export function useSearch(searchFunction?: any) {
   // const router = useRouter()
@@ -19,6 +20,7 @@ export function useSearch(searchFunction?: any) {
   const isSuccess = ref<boolean>()
   const message = ref("")
   const status = ref(false)
+  const resCode = ref(0)
   const { go } = useRouterStore()
   const store = useQueryStore()
   // const params = ref(condition)
@@ -41,7 +43,7 @@ export function useSearch(searchFunction?: any) {
       tableSubTotal.value = response.data?.summary?.page || undefined
       message.value = response.msg
       status.value = response.code === ERROR_CODE.Enums.SUCCESS
-
+      resCode.value = response.code
       if (!isSuccess.value) {
         switch (response.code) {
           case ERROR_CODE.Enums.WHITELIST_FOUND:
@@ -52,19 +54,22 @@ export function useSearch(searchFunction?: any) {
             break
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_PARSE_FAILED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_EXPIRED:
-          case ERROR_CODE.Enums.CORE_JWT_TOKEN_PARSE_FAILED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_USER_NOT_FOUND:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_COMPARISON_ACCESS_TOKEN_FAILED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_GET_ENTRANCE_LAYER_FAILED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_ENTRANCE_LAYER_NOT_FOUND:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_INVALID_TOKEN:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_UNAUTHORIZED_IP:
           case ERROR_CODE.Enums.A_USER_IS_DISABLE:
           case ERROR_CODE.Enums.A_USER_IS_BAN:
+          case ERROR_CODE.Enums.CORE_INVALID_AUTHORIZATION:
+          case ERROR_CODE.Enums.CORE_AGENT_ID_NO_MATCH:
             tableData.value = []
+
             Notify.create({
               type: "negative",
               position: "top",
-              message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+              message: $t(ERROR_CODE.I18nKeys[response.code as ERROR_CODE.Enums] as string),
               icon: "warning",
               timeout: 1000
             })
@@ -75,14 +80,28 @@ export function useSearch(searchFunction?: any) {
             go("Login")
             break
           default:
-            // 統一顯示錯誤訊息
-            Notify.create({
-              type: "negative",
-              position: "top",
-              message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-              icon: "warning",
-              timeout: 1000
-            })
+            const key = ERROR_CODE.I18nKeys[response.code as ERROR_CODE.Enums] as string
+            if (resCode.value === ERROR_CODE.Enums.A_INSUFFICIENT_BALANCE) {
+              return
+            }
+            if (globalThis.$te(key)) {
+              Notify.create({
+                type: "negative",
+                position: "top",
+                message: $t(key),
+                icon: "warning",
+                timeout: 1000
+              })
+            } else {
+              // 統一顯示錯誤訊息
+              Notify.create({
+                type: "negative",
+                position: "top",
+                message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+                icon: "warning",
+                timeout: 1000
+              })
+            }
         }
       }
     } catch (err) {
@@ -109,6 +128,7 @@ export function useSearch(searchFunction?: any) {
     tableTotal,
     tableSubTotal,
     message,
-    status
+    status,
+    resCode
   }
 }

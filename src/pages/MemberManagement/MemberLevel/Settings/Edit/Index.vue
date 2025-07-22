@@ -551,8 +551,10 @@
     }
 
     loading.value = true
-    const { code, msg } = await updateMemberLevelSettings(payload)
-    if (code === 0) {
+
+    const { search, status } = useSearch(updateMemberLevelSettings)
+    await search(payload)
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -564,14 +566,8 @@
         router.push({ name: "MemberLevelSetting" })
       }, 500)
     } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 300
-      })
+      loading.value = false
     }
-    loading.value = false
   }
 
   function onCancel() {
