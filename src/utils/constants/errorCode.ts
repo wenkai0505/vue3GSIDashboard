@@ -38,6 +38,7 @@ export enum Enums {
   M_NO_PASSWORD_SPECIFIED = 202001,
   M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT = 202002,
   M_OLD_PASSWORD_IS_NOT_CORRECT = 202003,
+
   /*代理登入相關*/
   A_MEMBER_EXIST = 301001,
   A_MEMBER_NOT_EXIST = 301002,
@@ -57,53 +58,172 @@ export enum Enums {
   A_PASSWORD_FORMAT_ERROR = 303004,
 
   /*其他*/
+  /** 原因不存在 */
   A_REASON_NOT_EXIST = 304001,
+  /** 會員錢包不存在 */
   A_MEMBER_WALLET_NOT_EXIST = 304002,
+  /** 餘額不足 */
   A_INSUFFICIENT_BALANCE = 304003,
+  /** 未找到白名單 */
   A_WHITELIST_NOT_FOUND = 305001,
+  /** 此審核已被拒絕或透過 */
   A_PROMOTION_REVIEW_CANNOT_REJECT = 306001,
+  /** 該等級仍有會員 */
   A_MEMBER_LEVEL_IS_NOT_EMPTY = 307001,
+  /** 預設等級無法修改晉升條件 */
   A_DEFAULT_LEVEL_CANNOT_MODIFY_PROMOTON_CONDITION = 307002,
+  /** 等級審核已成功 */
   A_LEVEL_REVIEW_IS_ALREADY_SUCCESS = 307003,
+  /** 禮品等級已領取 */
   A_LEVEL_GIFT_OF_LEVEL_ALREADY_TAKEN = 307004,
+  /** 未搜尋到代理設定 */
   AgentSettingNotFoundErrorCode = 30000001,
+  /** 未搜尋到代理網域 */
   AgentDomainNotFoundErrorCode = 30000002,
+  /** 未搜尋到代理 */
   AgentNotFoundErrorCode = 30000003,
+  /** 未搜尋到人工智慧語音機器人 */
   AiVoiceBotNotFoundErrorCode = 30001001,
+  /** 人工智慧語音機器人電話號碼解析錯誤 */
   AiVoiceBotPhoneNumberParseErrorCode = 30001002,
 
   /*核心*/
+  /** 令牌無效 */
   CORE_INVALID_AUTHORIZATION = 901001,
-  /** JWT Token 過期 */
+  /** JWT 令牌已過期 */
   CORE_JWT_TOKEN_EXPIRED = 901002,
+  /** JWT 令牌解析失敗 */
   CORE_JWT_TOKEN_PARSE_FAILED = 901003,
+  /** 未找到 JWT 令牌用戶 */
   CORE_JWT_TOKEN_USER_NOT_FOUND = 901004,
+  /** JWT 令牌比較存取令牌失敗 */
   CORE_JWT_TOKEN_COMPARISON_ACCESS_TOKEN_FAILED = 901005,
-
+  /** JWT 令牌取得入口失敗 */
   CORE_JWT_TOKEN_GET_ENTRANCE_LAYER_FAILED = 901006,
+  /** 未找到 JWT 令牌入口層 */
   CORE_JWT_TOKEN_ENTRANCE_LAYER_NOT_FOUND = 901007,
+  /** 令牌無效 */
   CORE_JWT_TOKEN_INVALID_TOKEN = 901008,
+  /** IP 未授權 */
   CORE_JWT_TOKEN_UNAUTHORIZED_IP = 901009,
+  /** 代理 ID 不匹配 */
   CORE_AGENT_ID_NO_MATCH = 902001,
+  /** 子權限不存在 */
   CORE_SUB_PERMISSION_NOT_EXISTS = 902002,
+  /** 子權限操作不匹配 */
   CORE_SUB_PERMISSION_ACTION_NO_MATCH = 902003,
+  /** 權限不允許 */
   CORE_PERMISSION_IS_NOT_ALLOW = 902004,
+  /** 幣別不存在 */
   CORE_CURRENCY_IS_NOT_EXIST = 903001,
+  /** 標籤不存在 */
   CORE_LABEL_ID_IS_NOT_EXIST = 904001,
+  /** 系統正在維護 */
   CORE_SYSTEM_UNDER_MAINTENANCE = 905001,
+  /** 匯出中 */
   CORE_EXPORT_PROCESSING = 906001,
+  /** 匯出失敗 */
   CORE_EXPORT_FAILED = 906002,
+  /** 解組錯誤 */
   UnmarshalErrorCode = 1000,
+  /** 編組錯誤 */
   MarshalErrorCode = 1001,
+  /** Http 響應為空錯誤 */
   HttpResponseNilErrorCode = 1002,
+  /** 貨幣匯率無效 */
   CurrencyChangeRateInvalidCode = 1003,
+  /** 未搜尋到幣別 */
   CurrencyNoFoundCode = 1004,
+  /** S3 影像儲存錯誤 */
   S3ImageSaveErrorCode = 1005,
+  /** 本機快取資料類型無效 */
   LocalCacheInvalidDataTypeErrorCode = 1006,
+  /** 本機快取操作類型無效 */
   LocalCacheInvalidActionTypeErrorCode = 1007,
+  /** 本機快取快取鍵無效 */
   LocalCacheInvalidKeyErrorCode = 1008,
+  /** 本機快取設定快取失敗 */
   LocalCacheSetCacheFailedErrorCode = 1009,
-  LocalCacheInitKeyTypeErrorCode = 1010
+  /** 本機快取初始化鍵類型錯誤 */
+  LocalCacheInitKeyTypeErrorCode = 1010,
+
+  /*會員端*/
+  /** 用戶已停用 */
+  P_USER_IS_DISABLE = 401001,
+  /** 用戶被封鎖 */
+  P_USER_IS_BAN = 401002,
+  /** 使用者名稱或密碼錯誤 */
+  P_USER_PASSWORD_WRONG = 401003,
+  /** 用戶已自我排除 */
+  P_USER_IS_SELF_EXCLUSION = 401004,
+  /** 年齡未達要求，必須至少年滿指定歲 */
+  P_USER_AGE_REQUIREMENT_NOT_MET = 401005,
+  /** 用戶已自我排除 */
+  P_USER_PREFERENCES_EXCLUSION = 401006,
+  /** 帳戶或郵件地址錯誤 */
+  P_ACCOUNT_OR_EMAIL_INCORRECT = 402001,
+  /** 電子郵件發送失敗 */
+  P_EMAIL_FAILED_TO_SEND = 402002,
+  /** 令牌無效 */
+  P_EMAIL_TOKEN_NOT_MATCH = 402003,
+  /** 密碼和確認密碼不同 */
+  P_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT = 403001,
+  /** 參考帳戶不存在 */
+  P_REF_ACCOUNT_NOT_EXIST = 403002,
+  /** 當帳號長度低於站點預設的位數會出現此則錯誤訊息 */
+  P_ACCOUNT_TOO_SHORT = 403003,
+  /** 當帳號長度超出站點預設的位數會出現此則錯誤訊息 */
+  P_ACCOUNT_TOO_LONG = 403004,
+  /** 帳號僅能輸入英文字母與數字 */
+  P_ACCOUNT_FORMAT_ERROR = 403005,
+  /** 當密碼長度低於站點預設的位數會出現此則錯誤訊息 */
+  P_PASSWORD_TOO_SHORT = 403006,
+  /** 當密碼長度超出站點預設的位數會出現此則錯誤訊息 */
+  P_PASSWORD_TOO_LONG = 403007,
+  /** 密碼僅能輸入英文字母與數字 */
+  P_PASSWORD_FORMAT_ERROR = 403008,
+  /** 不支援幣種 */
+  P_LAUNCH_GAME_CURRENCY_NOT_SUPPORT = 404001,
+  /** 系統維護中 */
+  P_LAUNCH_GAME_GSMD_OFFLINE = 404002,
+  /** OTP 已過期 */
+  P_OTP_EXPIRED = 405001,
+  /** OTP 無效 */
+  P_INVALID_OTP = 405002,
+  /** 銀行卡已存在 */
+  P_BANK_CARD_EXIST = 407001,
+  /** 出款密碼不匹配 */
+  P_WITHDRAWAL_PASSWORD_NOT_MATCH = 407002,
+  /** 有待審理的申請 */
+  P_HAS_PENDING_APPLICATION = 407003,
+  /** 需要KYC驗證 */
+  P_WITHDRAW_KYC_REQUIRED = 407004,
+  /** 手機號碼已存在 */
+  P_PHONE_EXIST = 408001,
+  /** 可用額度不足，無法完成儲值操作。 */
+  P_CENTER_MEMBER_AGENT_QUOTA_INSUFFICIENT_AVAILABLE_QUOTA = 409001,
+  /** 下級帳戶餘額不足，扣款失敗。 */
+  P_CENTER_MEMBER_INSUFFICIENT_BALANCE = 409002,
+  /** 用戶不存在 */
+  P_CENTER_MEMBER_MEMBER_NOT_EXIST = 409003,
+  /** 此會員不屬於您的下線 */
+  P_CENTER_MEMBER_DOWNLINE_MEMBER_NOT_QUALIFIED = 409004,
+  /** 出款狀態為風險控制 */
+  P_WITHDRAW_STATUS_RISK_CONTROL = 410001,
+  /** 未搜尋到用戶身份 */
+  MemberIdentityNotFoundErrorCode = 40000001,
+  /** 未搜尋到用戶 */
+  MemberNotFoundErrorCode = 40000002,
+  /** 關係覆蓋範圍上限 */
+  ChatRelationReachMaxErrorCode = 40000003,
+  /** 創建關係繁忙 */
+  ChatCreateRelationBusyErrorCode = 40000004,
+  /** 無此用戶 */
+  ChatNoSuchMemberErrorCode = 40000005,
+  /** 給自己發訊息 */
+  ChatMessageToSelfErrorCode = 40000006,
+  /** 無此聊天室 */
+  ChatNoSuchChatRoomErrorCode = 40000007
 }
 
 export const I18nKeys: Partial<Record<Enums, string>> = {
@@ -185,5 +305,45 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.LocalCacheInvalidActionTypeErrorCode]: "error_message.LocalCacheInvalidActionTypeErrorCode",
   [Enums.LocalCacheInvalidKeyErrorCode]: "error_message.LocalCacheInvalidKeyErrorCode",
   [Enums.LocalCacheSetCacheFailedErrorCode]: "error_message.LocalCacheSetCacheFailedErrorCode",
-  [Enums.LocalCacheInitKeyTypeErrorCode]: "error_message.LocalCacheInitKeyTypeErrorCode"
+  [Enums.LocalCacheInitKeyTypeErrorCode]: "error_message.LocalCacheInitKeyTypeErrorCode",
+
+  [Enums.P_USER_IS_DISABLE]: "error_message.P_USER_IS_DISABLE",
+  [Enums.P_USER_IS_BAN]: "error_message.P_USER_IS_BAN",
+  [Enums.P_USER_PASSWORD_WRONG]: "error_message.P_USER_PASSWORD_WRONG",
+  [Enums.P_USER_IS_SELF_EXCLUSION]: "error_message.P_USER_IS_SELF_EXCLUSION",
+  [Enums.P_USER_AGE_REQUIREMENT_NOT_MET]: "error_message.P_USER_AGE_REQUIREMENT_NOT_MET",
+  [Enums.P_USER_PREFERENCES_EXCLUSION]: "error_message.P_USER_PREFERENCES_EXCLUSION",
+  [Enums.P_ACCOUNT_OR_EMAIL_INCORRECT]: "error_message.P_ACCOUNT_OR_EMAIL_INCORRECT",
+  [Enums.P_EMAIL_FAILED_TO_SEND]: "error_message.P_EMAIL_FAILED_TO_SEND",
+  [Enums.P_EMAIL_TOKEN_NOT_MATCH]: "error_message.P_EMAIL_TOKEN_NOT_MATCH",
+  [Enums.P_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT]: "error_message.P_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT",
+  [Enums.P_REF_ACCOUNT_NOT_EXIST]: "error_message.P_REF_ACCOUNT_NOT_EXIST",
+  [Enums.P_ACCOUNT_TOO_SHORT]: "error_message.P_ACCOUNT_TOO_SHORT",
+  [Enums.P_ACCOUNT_TOO_LONG]: "error_message.P_ACCOUNT_TOO_LONG",
+  [Enums.P_ACCOUNT_FORMAT_ERROR]: "error_message.P_ACCOUNT_FORMAT_ERROR",
+  [Enums.P_PASSWORD_TOO_SHORT]: "error_message.P_PASSWORD_TOO_SHORT",
+  [Enums.P_PASSWORD_TOO_LONG]: "error_message.P_PASSWORD_TOO_LONG",
+  [Enums.P_PASSWORD_FORMAT_ERROR]: "error_message.P_PASSWORD_FORMAT_ERROR",
+  [Enums.P_LAUNCH_GAME_CURRENCY_NOT_SUPPORT]: "error_message.P_LAUNCH_GAME_CURRENCY_NOT_SUPPORT",
+  [Enums.P_LAUNCH_GAME_GSMD_OFFLINE]: "error_message.P_LAUNCH_GAME_GSMD_OFFLINE",
+  [Enums.P_OTP_EXPIRED]: "error_message.P_OTP_EXPIRED",
+  [Enums.P_INVALID_OTP]: "error_message.P_INVALID_OTP",
+  [Enums.P_BANK_CARD_EXIST]: "error_message.P_BANK_CARD_EXIST",
+  [Enums.P_WITHDRAWAL_PASSWORD_NOT_MATCH]: "error_message.P_WITHDRAWAL_PASSWORD_NOT_MATCH",
+  [Enums.P_HAS_PENDING_APPLICATION]: "error_message.P_HAS_PENDING_APPLICATION",
+  [Enums.P_WITHDRAW_KYC_REQUIRED]: "error_message.P_WITHDRAW_KYC_REQUIRED",
+  [Enums.P_PHONE_EXIST]: "error_message.P_PHONE_EXIST",
+  [Enums.P_CENTER_MEMBER_AGENT_QUOTA_INSUFFICIENT_AVAILABLE_QUOTA]:
+    "error_message.P_CENTER_MEMBER_AGENT_QUOTA_INSUFFICIENT_AVAILABLE_QUOTA",
+  [Enums.P_CENTER_MEMBER_INSUFFICIENT_BALANCE]: "error_message.P_CENTER_MEMBER_INSUFFICIENT_BALANCE",
+  [Enums.P_CENTER_MEMBER_MEMBER_NOT_EXIST]: "error_message.P_CENTER_MEMBER_MEMBER_NOT_EXIST",
+  [Enums.P_CENTER_MEMBER_DOWNLINE_MEMBER_NOT_QUALIFIED]: "error_message.P_CENTER_MEMBER_DOWNLINE_MEMBER_NOT_QUALIFIED",
+  [Enums.P_WITHDRAW_STATUS_RISK_CONTROL]: "error_message.P_WITHDRAW_STATUS_RISK_CONTROL",
+  [Enums.MemberIdentityNotFoundErrorCode]: "error_message.MemberIdentityNotFoundErrorCode",
+  [Enums.MemberNotFoundErrorCode]: "error_message.MemberNotFoundErrorCode",
+  [Enums.ChatRelationReachMaxErrorCode]: "error_message.ChatRelationReachMaxErrorCode",
+  [Enums.ChatCreateRelationBusyErrorCode]: "error_message.ChatCreateRelationBusyErrorCode",
+  [Enums.ChatNoSuchMemberErrorCode]: "error_message.ChatNoSuchMemberErrorCode",
+  [Enums.ChatMessageToSelfErrorCode]: "error_message.ChatMessageToSelfErrorCode",
+  [Enums.ChatNoSuchChatRoomErrorCode]: "error_message.ChatNoSuchChatRoomErrorCode"
 }
