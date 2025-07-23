@@ -52,6 +52,16 @@ export function useSearch(searchFunction?: any) {
             localStorage.removeItem("userData")
             go("Login")
             break
+          case ERROR_CODE.Enums.CORE_PERMISSION_IS_NOT_ALLOW:
+            Notify.create({
+              type: "negative",
+              position: "top",
+              message: $t(ERROR_CODE.I18nKeys[response.code as ERROR_CODE.Enums] as string),
+              icon: "warning",
+              timeout: 1000
+            })
+            go("Dashboard")
+            break
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_PARSE_FAILED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_EXPIRED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_USER_NOT_FOUND:
@@ -65,7 +75,6 @@ export function useSearch(searchFunction?: any) {
           case ERROR_CODE.Enums.CORE_INVALID_AUTHORIZATION:
           case ERROR_CODE.Enums.CORE_AGENT_ID_NO_MATCH:
             tableData.value = []
-
             Notify.create({
               type: "negative",
               position: "top",
@@ -73,7 +82,6 @@ export function useSearch(searchFunction?: any) {
               icon: "warning",
               timeout: 1000
             })
-
             sessionStorage.removeItem("publicToken")
             sessionStorage.removeItem("tabData")
             sessionStorage.removeItem("userData")
@@ -84,6 +92,7 @@ export function useSearch(searchFunction?: any) {
             if (resCode.value === ERROR_CODE.Enums.A_INSUFFICIENT_BALANCE) {
               return
             }
+
             if (globalThis.$te(key)) {
               Notify.create({
                 type: "negative",
