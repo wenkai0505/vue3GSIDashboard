@@ -317,7 +317,10 @@
       Notify.create({
         type: "negative",
         position: "top",
-        message: response.code !== 999 ? t(`error_msg.error_code_${response.code}`) : `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        message:
+          response.code !== 999
+            ? t(`error_msg.error_code_${response.code}`)
+            : `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
         icon: "warning",
         timeout: 3000
       })
@@ -326,17 +329,10 @@
 
   const { getExportPath } = useExport()
   const onExport = async (params: GetBetRecordList) => {
-    const response: any = await getBetRecordListExport(params)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 3000
-      })
+    const { search, status, tableData } = useSearch(getBetRecordListExport)
+    await search(params)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
   const tableHeight = computed(() => {

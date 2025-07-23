@@ -237,22 +237,11 @@
   // 匯出
   const { getExportPath } = useExport()
   const onExport = async () => {
-    const response = (await getMemberAgentQuotaListExport(catchQueryForm)) as {
-      code: number
-      data: { export_uuid: string }
-      msg: string
-    }
-    console.log(response)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(getMemberAgentQuotaListExport)
+    await search(catchQueryForm)
+
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 
@@ -351,7 +340,8 @@
           response.code === 301004
             ? t("message.agent_quota_error")
             : response.code === 331001
-            ? t("message.agent_quota_no_balance") : response.msg + (response.code ? " (" + response.code + ")" : "")
+            ? t("message.agent_quota_no_balance")
+            : response.msg + (response.code ? " (" + response.code + ")" : "")
         }`,
         icon: "warning",
         timeout: 1000

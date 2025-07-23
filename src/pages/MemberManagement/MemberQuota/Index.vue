@@ -1356,16 +1356,8 @@
 
   // 匯出
   const onExport = async (params: MemberQuotaList) => {
-    const response: any = await getQuotaExport(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(getQuotaExport)
+    await search(params)
   }
   function getLevel(memberLevel: number) {
     for (const item of store.memberLevel) {

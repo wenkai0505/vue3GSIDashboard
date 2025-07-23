@@ -117,6 +117,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import { useEnv } from "src/hook/useEnv"
+  import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
   const $q = useQuasar()
@@ -345,7 +346,7 @@
       })
     }
   }*/
-
+  const { getExportPath } = useExport()
   const onExport = async () => {
     const sendData = {
       memberAccount: memberAccount,
@@ -354,50 +355,14 @@
       receiveStatus: receiveStatus,
       start: start,
       end: end,
-      dateType: dateType
+      dateType: dateType,
+      event_id: event_id
     }
-    const res = await giftDetailExport(event_id, sendData)
+    const { search, status, tableData } = useSearch(giftDetailExport)
+    await search(sendData)
 
-    if (res?.code === 0) {
-      getExport(res.data.export_uuid)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
-  const getExport = async (uuid: string) => {
-    const sendData = {
-      uuid: uuid
-    }
-    const res = await getExportExcel(sendData)
-    if (res?.code === 0) {
-      const fileUrl =
-        res.data.path.startsWith("http://") || res.data.path.startsWith("https://")
-          ? res.data.path
-          : `${VITE_APP_BASE_API}/${res.data.path}`
-      // const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
-      // 生成一個隱藏的 <a> 標籤
-      const a = document.createElement("a")
-      a.href = fileUrl
-      a.style.display = "none"
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-    } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
-      setTimeout(() => {
-        getExport(uuid)
-      }, 3000)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 </script>
