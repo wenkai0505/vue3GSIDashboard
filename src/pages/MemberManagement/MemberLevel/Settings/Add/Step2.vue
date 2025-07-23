@@ -206,6 +206,7 @@
   import type * as Request from "@/api/request.type"
   import { useSiteStore } from "@/stores/siteStore"
   import { CURRENCY_TYPE } from "@/utils/constants"
+  import { useSearch } from "@/hook/useSearch"
 
   const { nextPrevStep } = useStepper()
   const queryStore = useQueryStore()
@@ -331,16 +332,11 @@
     console.log(payload)
 
     // 輸出結果
-    const { code, msg } = await addMemberLevelSettings(payload)
-    if (code === 0) {
+    const { search, status } = useSearch(addMemberLevelSettings)
+    await search(payload)
+
+    if (status.value) {
       nextPrevStep(true)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
     }
   }
 </script>

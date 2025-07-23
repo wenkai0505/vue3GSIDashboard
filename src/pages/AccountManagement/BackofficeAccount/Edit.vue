@@ -263,7 +263,7 @@
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores/queryStore"
   import { PERMISSION } from "@/utils/constants"
-
+  import { useSearch } from "@/hook/useSearch"
   import {
     getAccountAdminDetail,
     getAdminAccountPermission,
@@ -276,8 +276,6 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
-  import { useSearch } from "@/hook/useSearch"
-
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
@@ -425,9 +423,8 @@
       remark: form.remark
     }
 
-    const { search, status, tableData } = useSearch(updateAccountAdminDetail)
+    const { search, status } = useSearch(updateAccountAdminDetail)
     await search(sendData)
-
     if (status.value) {
       $q.notify({
         type: "positive",

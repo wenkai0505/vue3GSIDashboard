@@ -937,7 +937,7 @@
         delete sendData.dob
       }*/
 
-    const { search, status, tableData } = useSearch(updateMemberInfo)
+    const { search, status } = useSearch(updateMemberInfo)
     await search(sendData)
 
     if (status.value) {
@@ -978,20 +978,14 @@
 
   //移除取款密碼
   const removeWithdrawalPw = async () => {
-    const res = await updateMemberRestWithdrawalPw(parseInt(route.params.id as string))
+    const { search, status } = useSearch(updateMemberRestWithdrawalPw)
+    await search(parseInt(route.params.id as string))
 
-    if (res?.code === 0) {
+    if (status.value) {
       formData.has_withdrawal_pass = false
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
         position: "top",
         timeout: 300
       })
