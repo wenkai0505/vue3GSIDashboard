@@ -146,6 +146,32 @@ export enum Enums {
   LocalCacheSetCacheFailedErrorCode = 1009,
   /** 本機快取初始化鍵類型錯誤 */
   LocalCacheInitKeyTypeErrorCode = 1010,
+  /** 請求錯誤 */
+  BAD_REQUEST = 100,
+  /** 載荷無效 */
+  INVALID_PAYLOAD = 101,
+  /** 紀錄不存在 */
+  RECORD_NOT_EXISTS = 400,
+  /** 令牌無效 */
+  INVALID_TOKEN = 401,
+  /** 資源被鎖定 */
+  RESOURCE_LOCKED = 423,
+  /** 伺服器內部錯誤 */
+  INTERNAL_SERVER_ERROR = 999,
+  /** 小數點第二位檢查 */
+  P_CHECK_DECIMAL_PLACES = 407007,
+  /** 最多可上傳圖片 */
+  P_MAX_IMAGE_QUANTITY = 407008,
+  /** 無效的存款金額：超出允許範圍 */
+  P_INVALID_DEPOSIT_AMOUNT = 407009,
+  /** 會員審核打碼量不足 */
+  P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT = 407010,
+  /** 原始密碼錯誤 */
+  P_ORIGINAL_PASSWORD_IS_WRONG = 401005,
+  /** 資料異常 */
+  CODE_DATABASE_ABNORMAL = 14001,
+  /** 資料不存在 */
+  CODE_DATABASE_NOT_FIND_DATA = 14002,
 
   /*會員端*/
   /** 用戶已停用 */
@@ -306,6 +332,19 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.LocalCacheInvalidKeyErrorCode]: "error_message.LocalCacheInvalidKeyErrorCode",
   [Enums.LocalCacheSetCacheFailedErrorCode]: "error_message.LocalCacheSetCacheFailedErrorCode",
   [Enums.LocalCacheInitKeyTypeErrorCode]: "error_message.LocalCacheInitKeyTypeErrorCode",
+  [Enums.BAD_REQUEST]: "error_message.BAD_REQUEST",
+  [Enums.INVALID_PAYLOAD]: "error_message.INVALID_PAYLOAD",
+  [Enums.RECORD_NOT_EXISTS]: "error_message.RECORD_NOT_EXISTS",
+  [Enums.INVALID_TOKEN]: "error_message.INVALID_TOKEN",
+  [Enums.RESOURCE_LOCKED]: "error_message.RESOURCE_LOCKED",
+  [Enums.INTERNAL_SERVER_ERROR]: "error_message.INTERNAL_SERVER_ERROR",
+  [Enums.P_CHECK_DECIMAL_PLACES]: "error_message.P_CHECK_DECIMAL_PLACES",
+  [Enums.P_MAX_IMAGE_QUANTITY]: "error_message.P_MAX_IMAGE_QUANTITY",
+  [Enums.P_INVALID_DEPOSIT_AMOUNT]: "error_message.P_INVALID_DEPOSIT_AMOUNT",
+  [Enums.P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT]: "error_message.P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT",
+  [Enums.P_ORIGINAL_PASSWORD_IS_WRONG]: "error_message.P_ORIGINAL_PASSWORD_IS_WRONG",
+  [Enums.CODE_DATABASE_ABNORMAL]: "error_message.CODE_DATABASE_ABNORMAL",
+  [Enums.CODE_DATABASE_NOT_FIND_DATA]: "error_message.CODE_DATABASE_NOT_FIND_DATA",
 
   [Enums.P_USER_IS_DISABLE]: "error_message.P_USER_IS_DISABLE",
   [Enums.P_USER_IS_BAN]: "error_message.P_USER_IS_BAN",

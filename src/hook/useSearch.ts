@@ -74,6 +74,7 @@ export function useSearch(searchFunction?: any) {
           case ERROR_CODE.Enums.A_USER_IS_BAN:
           case ERROR_CODE.Enums.CORE_INVALID_AUTHORIZATION:
           case ERROR_CODE.Enums.CORE_AGENT_ID_NO_MATCH:
+          case ERROR_CODE.Enums.INVALID_TOKEN:
             tableData.value = []
             Notify.create({
               type: "negative",
