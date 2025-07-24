@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "給自己發訊息",
     "ChatNoSuchChatRoomErrorCode": "無此聊天室",
     "GS1NoSuchConfigErrorCode": "未搜尋到GS1設定檔",
-    "GS1APIErrorCode": "呼叫外部GS1 API失敗"
+    "GS1APIErrorCode": "呼叫外部GS1 API失敗",
+    "BAD_REQUEST": "請求錯誤",
+    "INVALID_PAYLOAD": "載荷無效",
+    "RECORD_NOT_EXISTS": "紀錄不存在",
+    "INVALID_TOKEN": "令牌無效",
+    "RESOURCE_LOCKED": "資源被鎖定",
+    "INTERNAL_SERVER_ERROR": "伺服器內部錯誤",
+    "P_CHECK_DECIMAL_PLACES": "小數點第二位檢查",
+    "P_MAX_IMAGE_QUANTITY": "最多上傳圖片",
+    "P_INVALID_DEPOSIT_AMOUNT": "無效的存款金額：超出允許範圍",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "會員審核打碼量不足",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "原始密碼錯誤",
+    "CODE_DATABASE_ABNORMAL": "資料異常",
+    "CODE_DATABASE_NOT_FIND_DATA": "資料不存在"
   }
 };

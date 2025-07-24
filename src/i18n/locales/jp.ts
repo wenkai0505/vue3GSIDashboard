@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "自分にメッセージを送信してください",
     "ChatNoSuchChatRoomErrorCode": "そのようなチャットルームはありません",
     "GS1NoSuchConfigErrorCode": "GS1設定ファイルが見つかりません",
-    "GS1APIErrorCode": "外部GS1 APIの呼び出しに失敗しました"
+    "GS1APIErrorCode": "外部GS1 APIの呼び出しに失敗しました",
+    "BAD_REQUEST": "リクエストエラー",
+    "INVALID_PAYLOAD": "無効なペイロード",
+    "RECORD_NOT_EXISTS": "レコードが存在しません",
+    "INVALID_TOKEN": "無効なトークン",
+    "RESOURCE_LOCKED": "リソースがロックされています",
+    "INTERNAL_SERVER_ERROR": "内部サーバーエラー",
+    "P_CHECK_DECIMAL_PLACES": "小数点第2位チェック",
+    "P_MAX_IMAGE_QUANTITY": "最大で写真をアップロード",
+    "P_INVALID_DEPOSIT_AMOUNT": "無効な入金額: 許容範囲を超えています",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "メンバーレビューコードが不足しています",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "元のパスワードが間違っています。",
+    "CODE_DATABASE_ABNORMAL": "異常なデータ",
+    "CODE_DATABASE_NOT_FIND_DATA": "データが存在しません"
   }
 };

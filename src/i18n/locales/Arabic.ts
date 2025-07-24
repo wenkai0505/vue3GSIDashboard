@@ -2498,6 +2498,19 @@ export default {
     "ChatMessageToSelfErrorCode": "أرسل رسالة إلى نفسك",
     "ChatNoSuchChatRoomErrorCode": "لا توجد غرفة دردشة من هذا النوع",
     "GS1NoSuchConfigErrorCode": "لم يتم العثور على ملف تكوين GS1",
-    "GS1APIErrorCode": "فشل استدعاء واجهة برمجة تطبيقات GS1 الخارجية"
+    "GS1APIErrorCode": "فشل استدعاء واجهة برمجة تطبيقات GS1 الخارجية",
+    "BAD_REQUEST": "خطأ في الطلب",
+    "INVALID_PAYLOAD": "حمولة غير صالحة",
+    "RECORD_NOT_EXISTS": "السجل غير موجود",
+    "INVALID_TOKEN": "رمز غير صالح",
+    "RESOURCE_LOCKED": "الموارد مقفلة",
+    "INTERNAL_SERVER_ERROR": "خطأ في الخادم الداخلي",
+    "P_CHECK_DECIMAL_PLACES": "التحقق من المكان العشري الثاني",
+    "P_MAX_IMAGE_QUANTITY": "قم بتحميل الصور على الأكثر",
+    "P_INVALID_DEPOSIT_AMOUNT": "مبلغ الإيداع غير صالح: يتجاوز النطاق المسموح به",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "مراجعة الأعضاء والترميز غير كافية",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "كلمة المرور الأصلية غير صحيحة.",
+    "CODE_DATABASE_ABNORMAL": "بيانات غير طبيعية",
+    "CODE_DATABASE_NOT_FIND_DATA": "البيانات غير موجودة"
   }
 };

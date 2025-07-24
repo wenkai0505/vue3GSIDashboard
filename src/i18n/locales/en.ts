@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "Message To Self",
     "ChatNoSuchChatRoomErrorCode": "No Such Chat Room",
     "GS1NoSuchConfigErrorCode": "No Such GS1 Config ErrorCode",
-    "GS1APIErrorCode": "GS1 API Error Code"
+    "GS1APIErrorCode": "GS1 API Error Code",
+    "BAD_REQUEST": "Request Error",
+    "INVALID_PAYLOAD": "Invalid payload",
+    "RECORD_NOT_EXISTS": "Record does not exist",
+    "INVALID_TOKEN": "Invalid token",
+    "RESOURCE_LOCKED": "Resources are locked",
+    "INTERNAL_SERVER_ERROR": "Internal server error",
+    "P_CHECK_DECIMAL_PLACES": "Second decimal place check",
+    "P_MAX_IMAGE_QUANTITY": "Upload pictures at most",
+    "P_INVALID_DEPOSIT_AMOUNT": "Invalid deposit amount: exceeds the allowed range",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Insufficient member review code",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "The original password is incorrect.",
+    "CODE_DATABASE_ABNORMAL": "Abnormal data",
+    "CODE_DATABASE_NOT_FIND_DATA": "Data does not exist"
   }
 };

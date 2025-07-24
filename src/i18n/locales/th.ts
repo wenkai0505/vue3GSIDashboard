@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "ส่งข้อความถึงตัวคุณเอง",
     "ChatNoSuchChatRoomErrorCode": "ไม่มีห้องแชทดังกล่าว",
     "GS1NoSuchConfigErrorCode": "ไม่พบไฟล์กำหนดค่า GS1",
-    "GS1APIErrorCode": "การเรียกใช้ API GS1 ภายนอกล้มเหลว"
+    "GS1APIErrorCode": "การเรียกใช้ API GS1 ภายนอกล้มเหลว",
+    "BAD_REQUEST": "ข้อผิดพลาดในการร้องขอ",
+    "INVALID_PAYLOAD": "เพย์โหลดไม่ถูกต้อง",
+    "RECORD_NOT_EXISTS": "บันทึกไม่ได้มีอยู่",
+    "INVALID_TOKEN": "โทเค็นไม่ถูกต้อง",
+    "RESOURCE_LOCKED": "ทรัพยากรถูกล็อค",
+    "INTERNAL_SERVER_ERROR": "ข้อผิดพลาดเซิร์ฟเวอร์ภายใน",
+    "P_CHECK_DECIMAL_PLACES": "การตรวจสอบตำแหน่งทศนิยมที่สอง",
+    "P_MAX_IMAGE_QUANTITY": "อัพโหลดรูปภาพได้มากที่สุด",
+    "P_INVALID_DEPOSIT_AMOUNT": "จำนวนเงินฝากไม่ถูกต้อง: เกินช่วงที่อนุญาต",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "การตรวจสอบและการเข้ารหัสสมาชิกไม่เพียงพอ",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "รหัสผ่านเดิมไม่ถูกต้อง",
+    "CODE_DATABASE_ABNORMAL": "ข้อมูลที่ผิดปกติ",
+    "CODE_DATABASE_NOT_FIND_DATA": "ข้อมูลไม่มีอยู่"
   }
 };

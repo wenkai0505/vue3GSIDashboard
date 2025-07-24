@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "Gửi tin nhắn cho chính bạn",
     "ChatNoSuchChatRoomErrorCode": "Không có phòng chat nào như vậy",
     "GS1NoSuchConfigErrorCode": "Không tìm thấy tệp cấu hình GS1",
-    "GS1APIErrorCode": "Gọi API GS1 bên ngoài không thành công"
+    "GS1APIErrorCode": "Gọi API GS1 bên ngoài không thành công",
+    "BAD_REQUEST": "Lỗi yêu cầu",
+    "INVALID_PAYLOAD": "Tải trọng không hợp lệ",
+    "RECORD_NOT_EXISTS": "Bản ghi không tồn tại",
+    "INVALID_TOKEN": "Mã thông báo không hợp lệ",
+    "RESOURCE_LOCKED": "Tài nguyên bị khóa",
+    "INTERNAL_SERVER_ERROR": "Lỗi máy chủ nội bộ",
+    "P_CHECK_DECIMAL_PLACES": "Kiểm tra chữ số thập phân thứ hai",
+    "P_MAX_IMAGE_QUANTITY": "Tải lên hình ảnh nhiều nhất",
+    "P_INVALID_DEPOSIT_AMOUNT": "Số tiền gửi không hợp lệ: vượt quá phạm vi cho phép",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Mã đánh giá thành viên không đủ",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "Mật khẩu ban đầu không đúng.",
+    "CODE_DATABASE_ABNORMAL": "Dữ liệu bất thường",
+    "CODE_DATABASE_NOT_FIND_DATA": "Dữ liệu không tồn tại"
   }
 };

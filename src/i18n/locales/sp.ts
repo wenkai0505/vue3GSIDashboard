@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "Envíate un mensaje",
     "ChatNoSuchChatRoomErrorCode": "No existe esta sala de chat",
     "GS1NoSuchConfigErrorCode": "No se encontró el archivo de configuración de GS1.",
-    "GS1APIErrorCode": "Error al llamar a la API externa de GS1."
+    "GS1APIErrorCode": "Error al llamar a la API externa de GS1.",
+    "BAD_REQUEST": "Error de solicitud",
+    "INVALID_PAYLOAD": "Carga útil no válida",
+    "RECORD_NOT_EXISTS": "El registro no existe",
+    "INVALID_TOKEN": "Token inválido",
+    "RESOURCE_LOCKED": "Los recursos están bloqueados",
+    "INTERNAL_SERVER_ERROR": "Error Interno del Servidor",
+    "P_CHECK_DECIMAL_PLACES": "Comprobación del segundo decimal",
+    "P_MAX_IMAGE_QUANTITY": "Sube fotos como máximo",
+    "P_INVALID_DEPOSIT_AMOUNT": "Monto de depósito no válido: excede el rango permitido",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Revisión y codificación insuficiente de miembros",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "La contraseña original es incorrecta.",
+    "CODE_DATABASE_ABNORMAL": "Datos anormales",
+    "CODE_DATABASE_NOT_FIND_DATA": "Los datos no existen"
   }
 };

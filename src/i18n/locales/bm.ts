@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "Hantar mesej kepada diri sendiri",
     "ChatNoSuchChatRoomErrorCode": "Tiada ruang sembang seperti itu",
     "GS1NoSuchConfigErrorCode": "Fail konfigurasi GS1 tidak ditemui",
-    "GS1APIErrorCode": "Memanggil API GS1 luaran gagal"
+    "GS1APIErrorCode": "Memanggil API GS1 luaran gagal",
+    "BAD_REQUEST": "Ralat Permintaan",
+    "INVALID_PAYLOAD": "Muatan tidak sah",
+    "RECORD_NOT_EXISTS": "Rekod tidak wujud",
+    "INVALID_TOKEN": "Token tidak sah",
+    "RESOURCE_LOCKED": "Sumber dikunci",
+    "INTERNAL_SERVER_ERROR": "Ralat pelayan dalaman",
+    "P_CHECK_DECIMAL_PLACES": "Semakan tempat perpuluhan kedua",
+    "P_MAX_IMAGE_QUANTITY": "Muat naik gambar paling banyak",
+    "P_INVALID_DEPOSIT_AMOUNT": "Amaun deposit tidak sah: melebihi julat yang dibenarkan",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Kod semakan ahli tidak mencukupi",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata laluan asal tidak betul.",
+    "CODE_DATABASE_ABNORMAL": "Data tidak normal",
+    "CODE_DATABASE_NOT_FIND_DATA": "Data tidak wujud"
   }
 };

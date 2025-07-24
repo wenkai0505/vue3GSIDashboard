@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "",
     "ChatNoSuchChatRoomErrorCode": "",
     "GS1NoSuchConfigErrorCode": "",
-    "GS1APIErrorCode": ""
+    "GS1APIErrorCode": "",
+    "BAD_REQUEST": "",
+    "INVALID_PAYLOAD": "",
+    "RECORD_NOT_EXISTS": "",
+    "INVALID_TOKEN": "",
+    "RESOURCE_LOCKED": "",
+    "INTERNAL_SERVER_ERROR": "",
+    "P_CHECK_DECIMAL_PLACES": "",
+    "P_MAX_IMAGE_QUANTITY": "",
+    "P_INVALID_DEPOSIT_AMOUNT": "",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "",
+    "CODE_DATABASE_ABNORMAL": "",
+    "CODE_DATABASE_NOT_FIND_DATA": ""
   }
 };

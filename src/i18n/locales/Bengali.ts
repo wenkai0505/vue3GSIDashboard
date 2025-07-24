@@ -2520,6 +2520,19 @@ export default {
     "ChatMessageToSelfErrorCode": "নিজেকে একটি বার্তা পাঠান",
     "ChatNoSuchChatRoomErrorCode": "এমন কোনও চ্যাট রুম নেই",
     "GS1NoSuchConfigErrorCode": "GS1 কনফিগারেশন ফাইল পাওয়া যায়নি",
-    "GS1APIErrorCode": "বাহ্যিক GS1 API কল করা ব্যর্থ হয়েছে"
+    "GS1APIErrorCode": "বাহ্যিক GS1 API কল করা ব্যর্থ হয়েছে",
+    "BAD_REQUEST": "অনুরোধ ত্রুটি",
+    "INVALID_PAYLOAD": "অবৈধ পেলোড",
+    "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
+    "INVALID_TOKEN": "অবৈধ টোকেন",
+    "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
+    "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা কোড",
+    "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
+    "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
+    "CODE_DATABASE_NOT_FIND_DATA": "ডেটা বিদ্যমান নেই"
   }
 };
