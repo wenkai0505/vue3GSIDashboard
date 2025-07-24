@@ -229,8 +229,8 @@ export const GetAgentMemberCommissionDetailDetailAccount = (params: {
 }) => {
   const payload = {
     account: params.member_account,
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    start_time: format(Number(params.start), "yyyy-MM-dd"),
+    end_time: format(Number(params.end), "yyyy-MM-dd"),
     name: params.name
   }
   //如果列表搜尋帳號有輸入
