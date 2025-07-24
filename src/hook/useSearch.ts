@@ -89,7 +89,10 @@ export function useSearch(searchFunction?: any) {
             break
           default:
             const key = ERROR_CODE.I18nKeys[response.code as ERROR_CODE.Enums] as string
-            if (resCode.value === ERROR_CODE.Enums.A_INSUFFICIENT_BALANCE) {
+            if (
+              resCode.value === ERROR_CODE.Enums.A_INSUFFICIENT_BALANCE ||
+              resCode.value === ERROR_CODE.Enums.PROCESSING
+            ) {
               return
             }
 
