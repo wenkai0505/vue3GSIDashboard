@@ -303,14 +303,17 @@
 
   const handleSubmit = async () => {
     console.log("Submit form data:", editData.value)
-    const response = await editMemberAgentQuota({
+
+    const sendData = {
       member_account: editData.value.member_account,
       currency_id: editData.value.currency_id as number,
       type: editData.value.type,
       amount: editData.value.amount as number
-    })
-    console.log(response)
-    if (response.code === 0) {
+    }
+    const { search, status } = useSearch(editMemberAgentQuota)
+    await search(sendData)
+
+    if (status.value) {
       Notify.create({
         type: "positive",
         position: "top",
@@ -332,20 +335,6 @@
         member_account: ""
       }
       memberAgentQuota.value = null
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${
-          response.code === 301004
-            ? t("message.agent_quota_error")
-            : response.code === 331001
-            ? t("message.agent_quota_no_balance")
-            : response.msg + (response.code ? " (" + response.code + ")" : "")
-        }`,
-        icon: "warning",
-        timeout: 1000
-      })
     }
   }
 
