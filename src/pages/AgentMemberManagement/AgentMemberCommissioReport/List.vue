@@ -105,13 +105,13 @@
       router.push({
         name: "AgentMemberCommissioReportDetail",
         params: {
-          commission_id: queryForm.memberAccount,
-          currency_id: -1
+          commission_id: queryForm.memberAccount
         },
         query: {
           commission_name: "",
           start: catchQueryForm.start,
-          end: catchQueryForm.end
+          end: catchQueryForm.end,
+          currency: catchQueryForm.currency
         }
       })
     } else {
@@ -207,7 +207,8 @@
       query: {
         commission_name: row.commission_name,
         start: catchQueryForm.start,
-        end: catchQueryForm.end
+        end: catchQueryForm.end,
+        currency: catchQueryForm.currency_id
       }
     })
   }

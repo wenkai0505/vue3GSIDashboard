@@ -103,7 +103,7 @@
   const commission = ref("")
   let detailApi
 
-  const { start, end } = route.query
+  const { start, end, currency } = route.query
   const { commission_id } = route.params
 
   if (!isNaN(Number(commission_id))) {
@@ -217,7 +217,8 @@
       payload = {
         account: commission_id,
         start: start,
-        end: end
+        end: end,
+        currency: currency
       }
     }
     Promise.all([search(payload)]).then(() => {
