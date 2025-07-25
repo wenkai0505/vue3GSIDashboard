@@ -203,7 +203,8 @@
               map-options
               :options="[
                 { label: `${t('kyc_common.unverified')}`, value: 0 },
-                { label: `${t('kyc_common.verified')}`, value: 1 }
+                { label: `${t('kyc_common.verified')}`, value: 1 },
+                { label: `${t('kyc_common.not_passed')}`, value: 2 }
               ]"
             />
           </div>
@@ -355,7 +356,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -378,7 +379,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -400,7 +401,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== 'wallet_type' ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -679,7 +680,13 @@
 
         const addedCurrencies = new Set<string>()
         data.wallets.forEach(
-          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string, remaining_agent_quota: string }) => {
+          (wallet: {
+            wallet_type: number
+            currency: string
+            balance: string
+            remaining_turnover: string
+            remaining_agent_quota: string
+          }) => {
             if (!addedCurrencies.has(wallet.currency)) {
               // 如果沒有，則添加到 balanceTableColumn
               balanceTableColumn.value?.push({
