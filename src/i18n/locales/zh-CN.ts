@@ -2188,7 +2188,8 @@ export default {
     "frontend_display": "将在前台显示",
     "frontend_hidden": "在前台隐藏",
     "member_kyc_review": "会员KYC审核",
-    "backend_kyc_upload": "后台KYC上传"
+    "backend_kyc_upload": "后台KYC上传",
+    "not_passed": "未通过"
   },
   "website_settings_reg": {
     "account": "帐号",
@@ -2533,6 +2534,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "会员审核打码量不足",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "原始密码错误",
     "CODE_DATABASE_ABNORMAL": "资料异常",
-    "CODE_DATABASE_NOT_FIND_DATA": "资料不存在"
+    "CODE_DATABASE_NOT_FIND_DATA": "资料不存在",
+    "P_EMAIL_NOT_EXIST": "会员电子邮件不存在",
+    "P_PHONE_NOT_EXIST": "会员手机号码不存在",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "会员银行卡号必须为10位数字",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "会员银行卡号必须为16位数字",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "会员CPF号码必须为11位数字",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "会员CPF号码必须为数字",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "会员PIX帐号必须为11位数字",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "会员PIX帐号必须为数字",
+    "P_AMOUNT_MUST_FIVE": "金额必须大于等于5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金额必须大于100且小于10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "金额必须为整数",
+    "P_PAYMENT_ERROR": "支付错误"
   }
 };

@@ -2188,7 +2188,8 @@ export default {
     "frontend_display": "Exibir no frontend",
     "frontend_hidden": "Ocultar no frontend",
     "member_kyc_review": "Revisão de KYC do Membro",
-    "backend_kyc_upload": "Upload de KYC no Painel Administrativo"
+    "backend_kyc_upload": "Upload de KYC no Painel Administrativo",
+    "not_passed": "Não aprovado"
   },
   "website_settings_reg": {
     "account": "Conta",
@@ -2533,6 +2534,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Revisão e codificação de membros insuficientes",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "A senha original está incorreta.",
     "CODE_DATABASE_ABNORMAL": "Dados anormais",
-    "CODE_DATABASE_NOT_FIND_DATA": "Dados não existem"
+    "CODE_DATABASE_NOT_FIND_DATA": "Dados não existem",
+    "P_EMAIL_NOT_EXIST": "O e-mail do membro não existe",
+    "P_PHONE_NOT_EXIST": "O número de celular do membro não existe",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "O número do cartão bancário do membro deve ter 10 dígitos",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "O número do cartão bancário do membro deve ter 16 dígitos",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "O número do CPF do associado deve ter 11 dígitos",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "O número do CPF do associado deve ser um número",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "O número da conta PIX do membro deve ter 11 dígitos",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "O número da conta PIX do membro deve ser um número",
+    "P_AMOUNT_MUST_FIVE": "O valor deve ser maior ou igual a 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "O valor deve ser maior que 100 e menor que 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "O valor deve ser um número inteiro",
+    "P_PAYMENT_ERROR": "Erro de pagamento"
   }
 };

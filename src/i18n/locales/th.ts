@@ -2188,7 +2188,8 @@ export default {
     "frontend_display": "แสดงในหน้าเว็บ",
     "frontend_hidden": "ซ่อนในหน้าเว็บ",
     "member_kyc_review": "การตรวจสอบ KYC ของสมาชิก",
-    "backend_kyc_upload": "การอัปโหลด KYC ในระบบหลังบ้าน"
+    "backend_kyc_upload": "การอัปโหลด KYC ในระบบหลังบ้าน",
+    "not_passed": "ไม่ผ่าน"
   },
   "website_settings_reg": {
     "account": "บัญชี",
@@ -2533,6 +2534,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "การตรวจสอบและการเข้ารหัสสมาชิกไม่เพียงพอ",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "รหัสผ่านเดิมไม่ถูกต้อง",
     "CODE_DATABASE_ABNORMAL": "ข้อมูลที่ผิดปกติ",
-    "CODE_DATABASE_NOT_FIND_DATA": "ข้อมูลไม่มีอยู่"
+    "CODE_DATABASE_NOT_FIND_DATA": "ข้อมูลไม่มีอยู่",
+    "P_EMAIL_NOT_EXIST": "ไม่พบอีเมลสมาชิก",
+    "P_PHONE_NOT_EXIST": "หมายเลขโทรศัพท์มือถือของสมาชิกไม่มีอยู่",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "หมายเลขบัตรสมาชิกธนาคารต้องเป็น 10 หลัก",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "หมายเลขบัตรสมาชิกธนาคารต้องมี 16 หลัก",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "หมายเลข CPF ของสมาชิกต้องมี 11 หลัก",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "หมายเลข CPF ของสมาชิกต้องเป็นตัวเลข",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "หมายเลขบัญชีสมาชิก PIX ต้องมี 11 หลัก",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "หมายเลขบัญชีสมาชิก PIX จะต้องเป็นตัวเลข",
+    "P_AMOUNT_MUST_FIVE": "จำนวนจะต้องมากกว่าหรือเท่ากับ 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "จำนวนเงินต้องมากกว่า 100 และน้อยกว่า 10,000",
+    "P_AMOUNT_MUST_BE_INTEGER": "จำนวนเงินจะต้องเป็นจำนวนเต็ม",
+    "P_PAYMENT_ERROR": "ข้อผิดพลาดในการชำระเงิน"
   }
 };

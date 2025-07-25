@@ -2188,7 +2188,8 @@ export default {
     "frontend_display": "Tampilkan di frontend",
     "frontend_hidden": "Sembunyikan di frontend",
     "member_kyc_review": "Tinjauan KYC Anggota",
-    "backend_kyc_upload": "Unggah KYC Backend"
+    "backend_kyc_upload": "Unggah KYC Backend",
+    "not_passed": "Tidak Lulus"
   },
   "website_settings_reg": {
     "account": "Akun",
@@ -2533,6 +2534,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Kode ulasan anggota tidak mencukupi",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata sandi aslinya salah.",
     "CODE_DATABASE_ABNORMAL": "Data tidak normal",
-    "CODE_DATABASE_NOT_FIND_DATA": "Data tidak ada"
+    "CODE_DATABASE_NOT_FIND_DATA": "Data tidak ada",
+    "P_EMAIL_NOT_EXIST": "Email anggota tidak ada",
+    "P_PHONE_NOT_EXIST": "Nomor ponsel anggota tidak ada",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "Nomor kartu bank anggota harus 10 digit",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "Nomor kartu bank anggota harus 16 digit",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "Nomor CPF anggota harus 11 digit",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "Nomor CPF Anggota harus berupa angka",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "Nomor akun PIX anggota harus 11 digit",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "Nomor akun PIX anggota harus berupa angka",
+    "P_AMOUNT_MUST_FIVE": "Jumlahnya harus lebih besar atau sama dengan 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya harus lebih besar dari 100 dan kurang dari 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya harus berupa bilangan bulat",
+    "P_PAYMENT_ERROR": "Kesalahan Pembayaran"
   }
 };

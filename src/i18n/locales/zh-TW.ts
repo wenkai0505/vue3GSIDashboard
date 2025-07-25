@@ -2188,7 +2188,8 @@ export default {
     "frontend_display": "將在前台顯示",
     "frontend_hidden": "在前台隱藏",
     "member_kyc_review": "會員KYC審核",
-    "backend_kyc_upload": "後台KYC上傳"
+    "backend_kyc_upload": "後台KYC上傳",
+    "not_passed": "未通過"
   },
   "website_settings_reg": {
     "account": "帳號",
@@ -2533,6 +2534,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "會員審核打碼量不足",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "原始密碼錯誤",
     "CODE_DATABASE_ABNORMAL": "資料異常",
-    "CODE_DATABASE_NOT_FIND_DATA": "資料不存在"
+    "CODE_DATABASE_NOT_FIND_DATA": "資料不存在",
+    "P_EMAIL_NOT_EXIST": "會員電子郵件不存在",
+    "P_PHONE_NOT_EXIST": "會員手機號碼不存在",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "會員銀行卡號必須為10位數字",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "會員銀行卡號必須為16位數字",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "會員CPF號碼必須為11位數字",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "會員CPF號碼必須為數字",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "會員PIX帳號必須為11位數字",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "會員PIX帳號必須為數字",
+    "P_AMOUNT_MUST_FIVE": "金額必須大於等於5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額必須大於100且小於10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "金額必須為整數",
+    "P_PAYMENT_ERROR": "支付錯誤"
   }
 };

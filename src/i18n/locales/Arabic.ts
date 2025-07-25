@@ -2171,7 +2171,8 @@ export default {
     "frontend_display": "عرض في الواجهة الأمامية",
     "frontend_hidden": "إخفاء من الواجهة الأمامية",
     "member_kyc_review": "مراجعة KYC للعضو",
-    "backend_kyc_upload": "رفع مستندات KYC من الخلفية"
+    "backend_kyc_upload": "رفع مستندات KYC من الخلفية",
+    "not_passed": "غير ناجح"
   },
   "website_settings_reg": {
     "account": "الحساب",
@@ -2511,6 +2512,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "مراجعة الأعضاء والترميز غير كافية",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "كلمة المرور الأصلية غير صحيحة.",
     "CODE_DATABASE_ABNORMAL": "بيانات غير طبيعية",
-    "CODE_DATABASE_NOT_FIND_DATA": "البيانات غير موجودة"
+    "CODE_DATABASE_NOT_FIND_DATA": "البيانات غير موجودة",
+    "P_EMAIL_NOT_EXIST": "البريد الإلكتروني للعضو غير موجود",
+    "P_PHONE_NOT_EXIST": "رقم جوال العضو غير موجود",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "يجب أن يكون رقم بطاقة البنك الخاصة بالعضو مكونًا من 10 أرقام",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "يجب أن يتكون رقم بطاقة البنك الخاصة بالعضو من 16 رقمًا",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "يجب أن يتكون رقم CPF الخاص بالعضو من 11 رقمًا",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "يجب أن يكون رقم صندوق التقاعد الخاص بالعضو رقمًا",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "يجب أن يتكون رقم حساب عضو PIX من 11 رقمًا",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "يجب أن يكون رقم حساب عضو PIX رقمًا",
+    "P_AMOUNT_MUST_FIVE": "يجب أن يكون المبلغ أكبر من أو يساوي 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "يجب أن يكون المبلغ أكبر من 100 وأقل من 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "يجب أن يكون المبلغ عددًا صحيحًا",
+    "P_PAYMENT_ERROR": "خطأ في الدفع"
   }
 };

@@ -2188,7 +2188,8 @@ export default {
     "frontend_display": "Paparkan di Hadapan",
     "frontend_hidden": "Sembunyi di Hadapan",
     "member_kyc_review": "Semakan KYC Ahli",
-    "backend_kyc_upload": "Muat Naik KYC Backend"
+    "backend_kyc_upload": "Muat Naik KYC Backend",
+    "not_passed": "Tidak lulus"
   },
   "website_settings_reg": {
     "account": "Akaun",
@@ -2533,6 +2534,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Kod semakan ahli tidak mencukupi",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata laluan asal tidak betul.",
     "CODE_DATABASE_ABNORMAL": "Data tidak normal",
-    "CODE_DATABASE_NOT_FIND_DATA": "Data tidak wujud"
+    "CODE_DATABASE_NOT_FIND_DATA": "Data tidak wujud",
+    "P_EMAIL_NOT_EXIST": "E-mel ahli tidak wujud",
+    "P_PHONE_NOT_EXIST": "Nombor mudah alih ahli tidak wujud",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "Nombor kad bank ahli mestilah 10 digit",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "Nombor kad bank ahli mestilah 16 digit",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "Nombor CPF ahli mestilah 11 digit",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "Nombor CPF ahli mestilah nombor",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "Nombor akaun PIX ahli mestilah 11 digit",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "Nombor akaun PIX ahli mestilah nombor",
+    "P_AMOUNT_MUST_FIVE": "Jumlahnya mestilah lebih besar daripada atau sama dengan 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya mestilah lebih daripada 100 dan kurang daripada 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya mestilah integer",
+    "P_PAYMENT_ERROR": "Ralat Pembayaran"
   }
 };

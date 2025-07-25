@@ -2188,7 +2188,8 @@ export default {
     "frontend_display": "ফ্রন্টএন্ডে প্রদর্শন করুন",
     "frontend_hidden": "ফ্রন্টএন্ডে লুকান",
     "member_kyc_review": "সদস্য KYC পর্যালোচনা",
-    "backend_kyc_upload": "ব্যাকএন্ডে KYC আপলোড"
+    "backend_kyc_upload": "ব্যাকএন্ডে KYC আপলোড",
+    "not_passed": "অবস্থান পাস হয়নি"
   },
   "website_settings_reg": {
     "account": "অ্যাকাউন্ট",
@@ -2533,6 +2534,18 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "",
     "CODE_DATABASE_ABNORMAL": "",
-    "CODE_DATABASE_NOT_FIND_DATA": ""
+    "CODE_DATABASE_NOT_FIND_DATA": "",
+    "P_EMAIL_NOT_EXIST": "",
+    "P_PHONE_NOT_EXIST": "",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "",
+    "P_AMOUNT_MUST_FIVE": "",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "",
+    "P_AMOUNT_MUST_BE_INTEGER": "",
+    "P_PAYMENT_ERROR": ""
   }
 };
