@@ -319,6 +319,7 @@
   import type * as Response from "@/api/response.type"
   import { clone } from "ramda"
   import { getCryptoList } from "@/api/paymentGateway"
+  import { useSearch } from "@/hook/useSearch"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
@@ -510,14 +511,11 @@
       delete payload.crypto
       delete payload.usdt_rate
     }
-
-    const { code, msg } = await addGatewayItem(payload)
-    if (code !== 0) {
-      showErrorMsg(msg)
-      return
+    const { search, status } = useSearch(addGatewayItem)
+    await search(payload)
+    if (status.value) {
+      nextPrevStep(true)
     }
-
-    nextPrevStep(true)
   }
 
   const limitDecimalPlaces = (value: string | number | null) => {

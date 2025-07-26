@@ -202,6 +202,8 @@ export enum Enums {
   A_ANNOUNCEMENT_DETAIL_HAS_DUPLICATE_LANG = 333002,
   /** 公告詳細語言不允許 */
   A_ANNOUNCEMENT_DETAIL_LANG_NOT_ALLOWED = 333003,
+  /** 公告詳細語言不允許 */
+  P_USER_AUTH_REQUIRED = 401008,
 
   /*會員端*/
   /** 用戶已停用 */
@@ -391,6 +393,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
     "error_message.A_ANNOUNCEMENT_TARGET_MEMBER_ID_HAS_WRONG_TARGET",
   [Enums.A_ANNOUNCEMENT_DETAIL_HAS_DUPLICATE_LANG]: "error_message.A_ANNOUNCEMENT_DETAIL_HAS_DUPLICATE_LANG",
   [Enums.A_ANNOUNCEMENT_DETAIL_LANG_NOT_ALLOWED]: "error_message.A_ANNOUNCEMENT_DETAIL_LANG_NOT_ALLOWED",
+  [Enums.P_USER_AUTH_REQUIRED]: "error_message.P_USER_AUTH_REQUIRED",
 
   [Enums.P_USER_IS_DISABLE]: "error_message.P_USER_IS_DISABLE",
   [Enums.P_USER_IS_BAN]: "error_message.P_USER_IS_BAN",
