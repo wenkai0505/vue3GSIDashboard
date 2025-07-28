@@ -4,6 +4,7 @@ import { useLanguageStore } from "src/stores/languageStore"
 import { computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { LANGUAGE_TYPE } from "src/utils/constants"
+import { useSearch } from "@/hook/useSearch"
 /* backend key
   英語：en
   泰語：th
@@ -46,11 +47,11 @@ export function useLanguage() {
   }
 
   async function getAgentSetting() {
-    const { data } = await getSettings()
+    const { search, status, tableData } = useSearch(getSettings)
+    await search()
 
-    if (!data) return
-
-    await siteStore.updateSiteSetting(data)
+    if (!status) return
+    await siteStore.updateSiteSetting(tableData.value)
 
     if (!siteStore.boDefaultLang || !siteStore.boLangLabels.length) return
 

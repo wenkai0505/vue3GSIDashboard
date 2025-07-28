@@ -191,16 +191,8 @@
     const payload: GetUserReportGeneralAgentExport = {
       date: route.params.date as string
     }
-    const response: any = await getUserReportGeneralAgentExport(payload)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(getUserReportGeneralAgentExport)
+    await search(payload)
   }
   function onBackTo() {
     const { start, end, export: isExport } = route.query

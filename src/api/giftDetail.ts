@@ -80,7 +80,7 @@ export const GiftDispatchBatch = (params: Response.GiftQuota) =>
   })
 
 //匯出
-export const giftDetailExport = async (event_id: number, params: Request.GetGiftDetailList) => {
+export const giftDetailExport = async (params: Request.GetGiftDetailList) => {
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
@@ -90,7 +90,7 @@ export const giftDetailExport = async (event_id: number, params: Request.GetGift
     end_time: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     time_type: params.dateType
   }
-  const response = await get<any>(`/gifts/events/${event_id}/details/list/export`, payload, {
+  const response = await get<any>(`/gifts/events/${params.event_id}/details/list/export`, payload, {
     name: "giftDetailExport",
     responseType: "blob"
   })

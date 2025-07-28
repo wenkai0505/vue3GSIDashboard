@@ -1040,7 +1040,7 @@
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
-    let res
+    /*let res
     if (quotaModes.value === "single") {
       res = dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
     } else {
@@ -1048,8 +1048,19 @@
         dialogData.add.type === "deposit"
           ? await MemberQuotaDepositBatch(sendData)
           : await MemberQuotaWithdrawBatch(sendData)
-    }
-    if (res?.code === 0) {
+    }*/
+    const { search, status, resCode, message } = useSearch(
+      quotaModes.value === "single"
+        ? dialogData.add.type === "deposit"
+          ? MemberQuotaDeposit
+          : MemberQuotaWithdraw
+        : dialogData.add.type === "deposit"
+        ? MemberQuotaDepositBatch
+        : MemberQuotaWithdrawBatch
+    )
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
@@ -1060,22 +1071,14 @@
       closeAddLoading()
       closeAddDialog()
     } else {
-      if (res?.code === ERROR_CODE.Enums.INSUFFICIENT_BALANCE) {
+      if (resCode.value === ERROR_CODE.Enums.A_INSUFFICIENT_BALANCE) {
         $q.notify({
           type: "negative",
-          message: `${t(res.msg.split(":")[0])}${t("error_msg.insufficient_balance")}`,
+          message: `${t(message.value.split(":")[0])}${t("error_msg.insufficient_balance")}`,
           position: "top",
-          timeout: 300
-        })
-      } else {
-        $q.notify({
-          type: "negative",
-          message: res.msg,
-          position: "top",
-          timeout: 300
+          timeout: 3000
         })
       }
-
       closeAddLoading()
     }
   }
@@ -1353,16 +1356,8 @@
 
   // 匯出
   const onExport = async (params: MemberQuotaList) => {
-    const response: any = await getQuotaExport(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(getQuotaExport)
+    await search(params)
   }
   function getLevel(memberLevel: number) {
     for (const item of store.memberLevel) {

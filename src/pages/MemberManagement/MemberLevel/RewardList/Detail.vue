@@ -228,9 +228,11 @@
 
   async function handleForceSend() {
     openForceSendLoading()
+    const { search, status } = useSearch(updateMemberRewardListDistribution)
+    await search(dialogData.forceSend.id)
 
-    const res = await updateMemberRewardListDistribution(dialogData.forceSend.id)
-    if (res.code === 0) {
+    if (status.value) {
+      console.log("handleForceSend")
       // call api
       $q.notify({
         type: "positive",
@@ -241,13 +243,6 @@
       closeForceSendLoading()
       closeForceSendDialog()
       search({ id: props.id })
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
     }
   }
   const {
@@ -266,6 +261,7 @@
   async function handleForceSendAll() {
     openForceSendAllLoading()
     const res = await updateMemberRewardListDistributionAll(props.id)
+
     if (res.code === 0) {
       // call api
       $q.notify({

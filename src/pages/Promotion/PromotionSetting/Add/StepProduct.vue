@@ -18,6 +18,7 @@
   import { useI18n } from "vue-i18n"
   import { AddPromotionItem } from "@/api/promotion"
   import Product from "@/pages/Promotion/PromotionSetting/component/Product.vue"
+  import { useSearch } from "@/hook/useSearch"
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
@@ -29,23 +30,19 @@
   const $q = useQuasar()
 
   async function onSubmit() {
-    const { code, msg } = await AddPromotionItem(form.value)
-    if (code !== 0) {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
-      return
-    } else {
+    const { search, status } = useSearch(AddPromotionItem)
+    await search(form.value)
+
+    if (status.value) {
       $q.notify({
         color: "green",
         message: t("message.add_success"),
         position: "top",
         timeout: 1000
       })
+      nextPrevStep(true)
+    } else {
+      return
     }
-    nextPrevStep(true)
   }
 </script>

@@ -439,9 +439,10 @@
 
   async function handleRemove() {
     openRemoveLoading()
+    const { search, status } = useSearch(deleteAdminAccount)
+    await search(dialogData.remove)
 
-    const res = await deleteAdminAccount(dialogData.remove)
-    if (res.code === 0) {
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.delete_success"),
@@ -451,13 +452,6 @@
       onSubmit(catchQueryForm)
       closeRemoveLoading()
       closeRemove()
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
     }
   }
 
@@ -466,10 +460,10 @@
       id: row.id,
       enabled: row.enabled
     }
+    const { search, status } = useSearch(updateAccountAdminDetail)
+    await search(sendData)
 
-    const res = await updateAccountAdminDetail(sendData)
-    console.log(res)
-    if (res.code === 0) {
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),

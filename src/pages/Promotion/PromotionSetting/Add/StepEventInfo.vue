@@ -17,6 +17,7 @@
   import type * as Request from "@/api/request.type"
   import { AddPromotionItem } from "@/api/promotion"
   import EventInfo from "@/pages/Promotion/PromotionSetting/component/EventInfo.vue"
+  import { useSearch } from "@/hook/useSearch"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -100,22 +101,17 @@
     }
 
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
-      const { code, msg } = await AddPromotionItem(form.value)
-      if (code !== 0) {
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
-        return
-      } else {
+      const { search, status } = useSearch(AddPromotionItem)
+      await search(form.value)
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.add_success"),
           position: "top",
           timeout: 1000
         })
+      } else {
+        return
       }
     }
     nextPrevStep(true)

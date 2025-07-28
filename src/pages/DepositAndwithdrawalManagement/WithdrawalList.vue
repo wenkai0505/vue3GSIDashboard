@@ -1326,17 +1326,8 @@
 
     // 匯出所有搜尋結果
     params.size = totalSize.value
-
-    const response: any = await exportWithdrawalList(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(exportWithdrawalList)
+    await search(params)
   }
 
   //取得目前有勾選哪些tag

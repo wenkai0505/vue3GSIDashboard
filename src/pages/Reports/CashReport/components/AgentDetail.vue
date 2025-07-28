@@ -149,17 +149,10 @@
   // 匯出
   const { getExportPath } = useExport()
   const onExport = async () => {
-    const response: any = await getAgentCashReportAgentExport(catchQueryForm)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(getAgentCashReportAgentExport)
+    await search(catchQueryForm)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
   const goMemberDetail = async (item: cashReportItemDetail) => {

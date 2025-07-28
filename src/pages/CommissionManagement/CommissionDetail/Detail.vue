@@ -141,7 +141,7 @@
     usePagination: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getCommssionDetailDetail)
+  const { search, tableData, totalSize } = useSearch(getCommssionDetailDetail)
   const { genTimeFormat, moneyFormat } = useCommon()
 
   let catchQueryForm: GetCommissionDetailDetail
@@ -322,17 +322,11 @@
   // 匯出
   const { getExportPath } = useExport()
   const onExport = async (params: GetCommissionDetailDetail) => {
-    const response: any = await commssionDetailExport(catchQueryForm.id as number)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(commssionDetailExport)
+    await search(catchQueryForm.id as number)
+
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 </script>
