@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "Tidak ada ruang obrolan tersebut",
     "GS1NoSuchConfigErrorCode": "Berkas konfigurasi GS1 tidak ditemukan",
     "GS1APIErrorCode": "Pemanggilan API GS1 eksternal gagal",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota agen anggota bawahan tidak mencukupi",
     "BAD_REQUEST": "Permintaan Kesalahan",
     "INVALID_PAYLOAD": "Muatan tidak valid",
     "RECORD_NOT_EXISTS": "Rekaman tidak ada",
@@ -2531,7 +2532,7 @@ export default {
     "P_CHECK_DECIMAL_PLACES": "Pemeriksaan tempat desimal kedua",
     "P_MAX_IMAGE_QUANTITY": "Unggah gambar maksimal",
     "P_INVALID_DEPOSIT_AMOUNT": "Jumlah setoran tidak valid: melebihi rentang yang diizinkan",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Kode ulasan anggota tidak mencukupi",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Tinjauan dan pengkodean anggota tidak memadai",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata sandi aslinya salah.",
     "CODE_DATABASE_ABNORMAL": "Data tidak normal",
     "CODE_DATABASE_NOT_FIND_DATA": "Data tidak ada",
@@ -2546,6 +2547,7 @@ export default {
     "P_AMOUNT_MUST_FIVE": "Jumlahnya harus lebih besar atau sama dengan 5",
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya harus lebih besar dari 100 dan kurang dari 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya harus berupa bilangan bulat",
-    "P_PAYMENT_ERROR": "Kesalahan Pembayaran"
+    "P_PAYMENT_ERROR": "Kesalahan Pembayaran",
+    "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan"
   }
 };

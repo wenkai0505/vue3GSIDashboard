@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "ไม่มีห้องแชทดังกล่าว",
     "GS1NoSuchConfigErrorCode": "ไม่พบไฟล์กำหนดค่า GS1",
     "GS1APIErrorCode": "การเรียกใช้ API GS1 ภายนอกล้มเหลว",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "โควตาตัวแทนของสมาชิกผู้ใต้บังคับบัญชาไม่เพียงพอ",
     "BAD_REQUEST": "ข้อผิดพลาดในการร้องขอ",
     "INVALID_PAYLOAD": "เพย์โหลดไม่ถูกต้อง",
     "RECORD_NOT_EXISTS": "บันทึกไม่ได้มีอยู่",
@@ -2546,6 +2547,7 @@ export default {
     "P_AMOUNT_MUST_FIVE": "จำนวนจะต้องมากกว่าหรือเท่ากับ 5",
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "จำนวนเงินต้องมากกว่า 100 และน้อยกว่า 10,000",
     "P_AMOUNT_MUST_BE_INTEGER": "จำนวนเงินจะต้องเป็นจำนวนเต็ม",
-    "P_PAYMENT_ERROR": "ข้อผิดพลาดในการชำระเงิน"
+    "P_PAYMENT_ERROR": "ข้อผิดพลาดในการชำระเงิน",
+    "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้"
   }
 };

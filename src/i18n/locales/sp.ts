@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "No existe esta sala de chat",
     "GS1NoSuchConfigErrorCode": "No se encontró el archivo de configuración de GS1.",
     "GS1APIErrorCode": "Error al llamar a la API externa de GS1.",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "La cuota de agente del miembro subordinado es insuficiente",
     "BAD_REQUEST": "Error de solicitud",
     "INVALID_PAYLOAD": "Carga útil no válida",
     "RECORD_NOT_EXISTS": "El registro no existe",
@@ -2546,6 +2547,7 @@ export default {
     "P_AMOUNT_MUST_FIVE": "El importe debe ser mayor o igual a 5",
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "El importe debe ser mayor a 100 y menor a 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "El importe debe ser un número entero",
-    "P_PAYMENT_ERROR": "Error de pago"
+    "P_PAYMENT_ERROR": "Error de pago",
+    "P_USER_AUTH_REQUIRED": "Se requiere verificación de identidad del usuario"
   }
 };

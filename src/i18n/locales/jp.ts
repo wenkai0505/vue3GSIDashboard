@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "そのようなチャットルームはありません",
     "GS1NoSuchConfigErrorCode": "GS1設定ファイルが見つかりません",
     "GS1APIErrorCode": "外部GS1 APIの呼び出しに失敗しました",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "下位メンバーのエージェント割当が不足しています",
     "BAD_REQUEST": "リクエストエラー",
     "INVALID_PAYLOAD": "無効なペイロード",
     "RECORD_NOT_EXISTS": "レコードが存在しません",
@@ -2531,7 +2532,7 @@ export default {
     "P_CHECK_DECIMAL_PLACES": "小数点第2位チェック",
     "P_MAX_IMAGE_QUANTITY": "最大で写真をアップロード",
     "P_INVALID_DEPOSIT_AMOUNT": "無効な入金額: 許容範囲を超えています",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "メンバーレビューコードが不足しています",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "メンバーによるレビューとコーディングが不十分",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "元のパスワードが間違っています。",
     "CODE_DATABASE_ABNORMAL": "異常なデータ",
     "CODE_DATABASE_NOT_FIND_DATA": "データが存在しません",
@@ -2546,6 +2547,7 @@ export default {
     "P_AMOUNT_MUST_FIVE": "金額は5以上である必要があります",
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額は100より大きく10000より小さくなければなりません",
     "P_AMOUNT_MUST_BE_INTEGER": "金額は整数でなければなりません",
-    "P_PAYMENT_ERROR": "支払いエラー"
+    "P_PAYMENT_ERROR": "支払いエラー",
+    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です"
   }
 };

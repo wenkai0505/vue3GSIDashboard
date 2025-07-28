@@ -202,7 +202,7 @@ export enum Enums {
   A_ANNOUNCEMENT_DETAIL_HAS_DUPLICATE_LANG = 333002,
   /** 公告詳細語言不允許 */
   A_ANNOUNCEMENT_DETAIL_LANG_NOT_ALLOWED = 333003,
-  /** 公告詳細語言不允許 */
+  /** 需要用户身份验证 */
   P_USER_AUTH_REQUIRED = 401008,
 
   /*會員端*/
@@ -281,7 +281,13 @@ export enum Enums {
   /** 給自己發訊息 */
   ChatMessageToSelfErrorCode = 40000006,
   /** 無此聊天室 */
-  ChatNoSuchChatRoomErrorCode = 40000007
+  ChatNoSuchChatRoomErrorCode = 40000007,
+  /** 未搜尋到GS1設定檔 */
+  GS1NoSuchConfigErrorCode = 400001001,
+  /** 呼叫外部GS1 API失敗 */
+  GS1APIErrorCode = 400001002,
+  /**下級會員代理額度不足 */
+  P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA = 409006
 }
 
 export const I18nKeys: Partial<Record<Enums, string>> = {
@@ -433,5 +439,9 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.ChatCreateRelationBusyErrorCode]: "error_message.ChatCreateRelationBusyErrorCode",
   [Enums.ChatNoSuchMemberErrorCode]: "error_message.ChatNoSuchMemberErrorCode",
   [Enums.ChatMessageToSelfErrorCode]: "error_message.ChatMessageToSelfErrorCode",
-  [Enums.ChatNoSuchChatRoomErrorCode]: "error_message.ChatNoSuchChatRoomErrorCode"
+  [Enums.ChatNoSuchChatRoomErrorCode]: "error_message.ChatNoSuchChatRoomErrorCode",
+  [Enums.GS1NoSuchConfigErrorCode]: "error_message.GS1NoSuchConfigErrorCode",
+  [Enums.GS1APIErrorCode]: "error_message.GS1APIErrorCode",
+  [Enums.P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA]:
+    "error_message.P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA"
 }

@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "",
     "GS1NoSuchConfigErrorCode": "",
     "GS1APIErrorCode": "",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "",
     "BAD_REQUEST": "",
     "INVALID_PAYLOAD": "",
     "RECORD_NOT_EXISTS": "",
@@ -2546,6 +2547,7 @@ export default {
     "P_AMOUNT_MUST_FIVE": "",
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "",
     "P_AMOUNT_MUST_BE_INTEGER": "",
-    "P_PAYMENT_ERROR": ""
+    "P_PAYMENT_ERROR": "",
+    "P_USER_AUTH_REQUIRED": ""
   }
 };

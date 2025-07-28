@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "Không có phòng chat nào như vậy",
     "GS1NoSuchConfigErrorCode": "Không tìm thấy tệp cấu hình GS1",
     "GS1APIErrorCode": "Gọi API GS1 bên ngoài không thành công",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
     "INVALID_PAYLOAD": "Tải trọng không hợp lệ",
     "RECORD_NOT_EXISTS": "Bản ghi không tồn tại",
@@ -2531,7 +2532,7 @@ export default {
     "P_CHECK_DECIMAL_PLACES": "Kiểm tra chữ số thập phân thứ hai",
     "P_MAX_IMAGE_QUANTITY": "Tải lên hình ảnh nhiều nhất",
     "P_INVALID_DEPOSIT_AMOUNT": "Số tiền gửi không hợp lệ: vượt quá phạm vi cho phép",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Mã đánh giá thành viên không đủ",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Đánh giá và mã hóa thành viên không đầy đủ",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Mật khẩu ban đầu không đúng.",
     "CODE_DATABASE_ABNORMAL": "Dữ liệu bất thường",
     "CODE_DATABASE_NOT_FIND_DATA": "Dữ liệu không tồn tại",
@@ -2546,6 +2547,7 @@ export default {
     "P_AMOUNT_MUST_FIVE": "Số tiền phải lớn hơn hoặc bằng 5",
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Số tiền phải lớn hơn 100 và nhỏ hơn 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Số tiền phải là số nguyên",
-    "P_PAYMENT_ERROR": "Lỗi thanh toán"
+    "P_PAYMENT_ERROR": "Lỗi thanh toán",
+    "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng"
   }
 };

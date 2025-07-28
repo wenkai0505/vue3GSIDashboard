@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "无此聊天室",
     "GS1NoSuchConfigErrorCode": "未搜寻到GS1设定档",
     "GS1APIErrorCode": "呼叫外部GS1 API失败",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "下级会员代理额度不足",
     "BAD_REQUEST": "请求错误",
     "INVALID_PAYLOAD": "载荷无效",
     "RECORD_NOT_EXISTS": "纪录不存在",
@@ -2546,6 +2547,7 @@ export default {
     "P_AMOUNT_MUST_FIVE": "金额必须大于等于5",
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金额必须大于100且小于10000",
     "P_AMOUNT_MUST_BE_INTEGER": "金额必须为整数",
-    "P_PAYMENT_ERROR": "支付错误"
+    "P_PAYMENT_ERROR": "支付错误",
+    "P_USER_AUTH_REQUIRED": "用户需做身分验证"
   }
 };
