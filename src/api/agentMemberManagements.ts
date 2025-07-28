@@ -221,15 +221,22 @@ export const GetAgentMemberCommissionDetailDetail = async (params: Request.GetAg
   )
 }
 // 會員代理明細-帳號搜尋
-export const GetAgentMemberCommissionDetailDetailAccount = (params: { member_account: string }) => {
+export const GetAgentMemberCommissionDetailDetailAccount = (params: {
+  member_account: string
+  start: number
+  end: number
+  name: string
+}) => {
+  const payload = {
+    account: params.member_account,
+    start_time: format(Number(params.start), "yyyy-MM-dd"),
+    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    name: params.name
+  }
   //如果列表搜尋帳號有輸入
-  return get<Response.GetAgentMemberCommissionSetting>(
-    `/commissions/statements/${params.member_account}`,
-    {},
-    {
-      name: "GetAgentMemberCommissionDetailDetailAccount"
-    }
-  )
+  return get<Response.GetAgentMemberCommissionSetting>(`/commissions/statements/${params.member_account}`, payload, {
+    name: "GetAgentMemberCommissionDetailDetailAccount"
+  })
 }
 
 // 會員代理明細 N級
