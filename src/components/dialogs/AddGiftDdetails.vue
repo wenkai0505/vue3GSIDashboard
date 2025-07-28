@@ -244,8 +244,6 @@
     store.getCurrencyList()
     await store.getMemberLevel()
 
-    //搜尋會員
-    getMember("")
     //取得會員標籤
     getMemberTag()
 
