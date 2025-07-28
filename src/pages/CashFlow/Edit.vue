@@ -505,7 +505,6 @@
   import type * as Response from "@/api/response.type"
   import type * as Request from "@/api/request.type"
   import { LANGUAGE_TYPE } from "src/utils/constants"
-  import { useSearch } from "@/hook/useSearch"
 
   const route = useRoute()
   const router = useRouter()
