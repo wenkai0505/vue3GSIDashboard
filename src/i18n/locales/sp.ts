@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "No existe esta sala de chat",
     "GS1NoSuchConfigErrorCode": "No se encontró el archivo de configuración de GS1.",
     "GS1APIErrorCode": "Error al llamar a la API externa de GS1.",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "La cuota de agente del miembro subordinado es insuficiente",
     "BAD_REQUEST": "Error de solicitud",
     "INVALID_PAYLOAD": "Carga útil no válida",
     "RECORD_NOT_EXISTS": "El registro no existe",
@@ -2534,6 +2535,19 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Revisión y codificación insuficiente de miembros",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "La contraseña original es incorrecta.",
     "CODE_DATABASE_ABNORMAL": "Datos anormales",
-    "CODE_DATABASE_NOT_FIND_DATA": "Los datos no existen"
+    "CODE_DATABASE_NOT_FIND_DATA": "Los datos no existen",
+    "P_EMAIL_NOT_EXIST": "El correo electrónico del miembro no existe",
+    "P_PHONE_NOT_EXIST": "El número de móvil del miembro no existe",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "El número de tarjeta bancaria del miembro debe tener 10 dígitos",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "El número de tarjeta bancaria del miembro debe tener 16 dígitos",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "El número CPF del miembro debe tener 11 dígitos",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "El número de CPF del miembro debe ser un número",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "El número de cuenta del miembro PIX debe tener 11 dígitos",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "El número de cuenta del miembro PIX debe ser un número",
+    "P_AMOUNT_MUST_FIVE": "El importe debe ser mayor o igual a 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "El importe debe ser mayor a 100 y menor a 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "El importe debe ser un número entero",
+    "P_PAYMENT_ERROR": "Error de pago",
+    "P_USER_AUTH_REQUIRED": "Se requiere verificación de identidad del usuario"
   }
 };

@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "No Such Chat Room",
     "GS1NoSuchConfigErrorCode": "No Such GS1 Config ErrorCode",
     "GS1APIErrorCode": "GS1 API Error Code",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "The agent quota of the subordinate member is insufficient",
     "BAD_REQUEST": "Request Error",
     "INVALID_PAYLOAD": "Invalid payload",
     "RECORD_NOT_EXISTS": "Record does not exist",
@@ -2534,6 +2535,19 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Insufficient member review and coding",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "The original password is incorrect.",
     "CODE_DATABASE_ABNORMAL": "Abnormal data",
-    "CODE_DATABASE_NOT_FIND_DATA": "Data does not exist"
+    "CODE_DATABASE_NOT_FIND_DATA": "Data does not exist",
+    "P_EMAIL_NOT_EXIST": "Member email does not exist",
+    "P_PHONE_NOT_EXIST": "Member mobile number does not exist",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "Member bank card number must be 10 digits",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "Member bank card number must be 16 digits",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "Member's CPF number must be 11 digits",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "Member's CPF number must be a number",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "Member PIX account number must be 11 digits",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "Member PIX account number must be a number",
+    "P_AMOUNT_MUST_FIVE": "The amount must be greater than or equal to 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "The amount must be greater than 100 and less than 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "The amount must be an integer",
+    "P_PAYMENT_ERROR": "Payment Error",
+    "P_USER_AUTH_REQUIRED": "User identity verification is required"
   }
 };

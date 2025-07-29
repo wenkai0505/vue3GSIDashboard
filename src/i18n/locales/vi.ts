@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "Không có phòng chat nào như vậy",
     "GS1NoSuchConfigErrorCode": "Không tìm thấy tệp cấu hình GS1",
     "GS1APIErrorCode": "Gọi API GS1 bên ngoài không thành công",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
     "INVALID_PAYLOAD": "Tải trọng không hợp lệ",
     "RECORD_NOT_EXISTS": "Bản ghi không tồn tại",
@@ -2534,6 +2535,19 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Đánh giá và mã hóa thành viên không đầy đủ",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Mật khẩu ban đầu không đúng.",
     "CODE_DATABASE_ABNORMAL": "Dữ liệu bất thường",
-    "CODE_DATABASE_NOT_FIND_DATA": "Dữ liệu không tồn tại"
+    "CODE_DATABASE_NOT_FIND_DATA": "Dữ liệu không tồn tại",
+    "P_EMAIL_NOT_EXIST": "Email thành viên không tồn tại",
+    "P_PHONE_NOT_EXIST": "Số điện thoại di động của thành viên không tồn tại",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "Số thẻ ngân hàng thành viên phải có 10 chữ số",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "Số thẻ ngân hàng thành viên phải có 16 chữ số",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "Số CPF của thành viên phải có 11 chữ số",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "Số CPF của thành viên phải là một con số",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "Số tài khoản PIX của thành viên phải có 11 chữ số",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "Số tài khoản PIX của thành viên phải là số",
+    "P_AMOUNT_MUST_FIVE": "Số tiền phải lớn hơn hoặc bằng 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Số tiền phải lớn hơn 100 và nhỏ hơn 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "Số tiền phải là số nguyên",
+    "P_PAYMENT_ERROR": "Lỗi thanh toán",
+    "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng"
   }
 };

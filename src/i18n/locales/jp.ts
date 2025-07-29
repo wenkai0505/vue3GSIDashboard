@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "そのようなチャットルームはありません",
     "GS1NoSuchConfigErrorCode": "GS1設定ファイルが見つかりません",
     "GS1APIErrorCode": "外部GS1 APIの呼び出しに失敗しました",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "下位メンバーのエージェント割当が不足しています",
     "BAD_REQUEST": "リクエストエラー",
     "INVALID_PAYLOAD": "無効なペイロード",
     "RECORD_NOT_EXISTS": "レコードが存在しません",
@@ -2534,6 +2535,19 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "メンバーによるレビューとコーディングが不十分",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "元のパスワードが間違っています。",
     "CODE_DATABASE_ABNORMAL": "異常なデータ",
-    "CODE_DATABASE_NOT_FIND_DATA": "データが存在しません"
+    "CODE_DATABASE_NOT_FIND_DATA": "データが存在しません",
+    "P_EMAIL_NOT_EXIST": "メンバーのメールアドレスが存在しません",
+    "P_PHONE_NOT_EXIST": "メンバーの携帯電話番号が存在しません",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "会員銀行カード番号は10桁である必要があります",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "会員銀行カード番号は16桁である必要があります",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "会員のCPF番号は11桁である必要があります",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "会員のCPF番号は数字である必要があります",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "会員PIXアカウント番号は11桁である必要があります",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "メンバーPIXアカウント番号は数字である必要があります",
+    "P_AMOUNT_MUST_FIVE": "金額は5以上である必要があります",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額は100より大きく10000より小さくなければなりません",
+    "P_AMOUNT_MUST_BE_INTEGER": "金額は整数でなければなりません",
+    "P_PAYMENT_ERROR": "支払いエラー",
+    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です"
   }
 };

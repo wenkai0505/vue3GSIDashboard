@@ -374,6 +374,9 @@ export default {
     "agent_adjustment": "تعديل الوكيل",
     "this_offer_blocked_tip1_2": "هذا الإدخال محظور من التوزيع. هل لا تزال تريد المتابعة؟",
     "summary_tip": "يوفر ملخصًا لجميع البيانات المتراكمة للعضو منذ تاريخ التسجيل.",
+    "add": "",
+    "subtract": "",
+    "current_times": "",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -415,7 +418,9 @@ export default {
     "remark": "ملاحظة",
     "file_download": "تحميل الملف",
     "confirm_proceed_payment": "تأكيد المتابعة لإتمام الدفع؟",
+    "no_response_paid": "",
     "confirm_reject_payment": "تأكيد رفض الدفع؟",
+    "once_confirmed_not": "",
     "opening_method": "إعداد طريقة الفتح",
     "changePassword": {
       "original_password": "كلمة المرور الأصلية",
@@ -581,7 +586,8 @@ export default {
     "risk_control_settings": "إعدادات التحكم في المخاطر",
     "chat_room": "غرفة الدردشة",
     "product_management_image": "صورة مدخل إدارة المنتج",
-    "category_management": "إدارة الفئات"
+    "category_management": "إدارة الفئات",
+    "invitation_roulette_adjustment": ""
   },
   "btn": {
     "query": "المعلمات",
@@ -675,7 +681,9 @@ export default {
     "add_quota": "إضافة الحصة",
     "remove_quota": "إزالة الحصة",
     "risk_control_lock": "تم قفل الطلب بسبب التحكم بالمخاطر",
-    "apply_all_languages": "تطبيق على جميع اللغات"
+    "apply_all_languages": "تطبيق على جميع اللغات",
+    "add_times": "",
+    "remove_times": ""
   },
   "game": {
     "bingoKitty": "كيتي بينغو",
@@ -840,6 +848,7 @@ export default {
     "no_reload": "عدم التحديث",
     "is_betting": "المراهنة",
     "aurora_admin_agent_account": "معرف الوكيل",
+    "code": "",
     "gsc_name": "اسم التكامل",
     "gsc_switch_status": "حالة زر التبديل للتكامل",
     "product_status": "حالة زر التبديل للمنتج",
@@ -847,6 +856,7 @@ export default {
     "product_names": "المنتج",
     "product_game_code": "رمز اللعبة",
     "product_game_name": "اسم اللعبة",
+    "issue": "",
     "player_betting_status": "حالة حد المراهنة الذاتي للاعب"
   },
   "table_header": {
@@ -1318,8 +1328,13 @@ export default {
     "updated_time": "وقت التحديث",
     "total_bet": "إجمالي مبلغ الرهان",
     "risk_control_reason": "سبب الرقابة على المخاطر",
+    "spin_count_type": "",
     "subordinate_bet_all": "توزيع رهانات المستوى الأدنى",
     "total_platform_bets": "إجمالي رهانات المنصة",
+    "spin_count_before": "",
+    "spin_count": "",
+    "spin_count_after": "",
+    "change_at": "",
     "platform_currency": "عملة المنصة"
   },
   "message": {
@@ -1612,7 +1627,8 @@ export default {
     "the_number_active_members_cannot_less": "لا يمكن أن يكون عدد الأعضاء النشطين أقل من أو يساوي",
     "active_member_cannot_empty": "عدد الأعضاء النشطين لا يمكن أن يكون فارغًا",
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
-    "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة."
+    "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
+    "error_code_332002": ""
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -1830,6 +1846,7 @@ export default {
     "membership_level": "مستوى العضوية",
     "please_enter_reward_amount": "يرجى إدخال مبلغ المكافأة",
     "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين",
+    "adjustment_times": "",
     "bonus_type": "نوع المكافأة",
     "ad_options": "خيارات الإعلان",
     "accept": "قبول",
@@ -2222,7 +2239,8 @@ export default {
     "job_type_details": "تفاصيل نوع الوظيفة",
     "income_source_details": "تفاصيل مصدر الدخل",
     "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
-    "cpf": "CPF"
+    "cpf": "CPF",
+    "registered_ip": ""
   },
   "member_customize_column": {
     "male": "ذكر",
@@ -2377,7 +2395,11 @@ export default {
     "success": "نجاح",
     "failed": "فشل"
   },
-  "progress_status": {},
+  "progress_status": {
+    "not_started": "",
+    "in_progress": "",
+    "ended": ""
+  },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "مفتاح التحكم في مخاطر السحب",
     "withdrawal_risk_control_conditions": "شروط التحكم في مخاطر السحب",
@@ -2500,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "لا توجد غرفة دردشة من هذا النوع",
     "GS1NoSuchConfigErrorCode": "لم يتم العثور على ملف تكوين GS1",
     "GS1APIErrorCode": "فشل استدعاء واجهة برمجة تطبيقات GS1 الخارجية",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "حصة الوكيل للعضو التابع غير كافية",
     "BAD_REQUEST": "خطأ في الطلب",
     "INVALID_PAYLOAD": "حمولة غير صالحة",
     "RECORD_NOT_EXISTS": "السجل غير موجود",
@@ -2512,6 +2535,19 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "مراجعة الأعضاء والترميز غير كافية",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "كلمة المرور الأصلية غير صحيحة.",
     "CODE_DATABASE_ABNORMAL": "بيانات غير طبيعية",
-    "CODE_DATABASE_NOT_FIND_DATA": "البيانات غير موجودة"
+    "CODE_DATABASE_NOT_FIND_DATA": "البيانات غير موجودة",
+    "P_EMAIL_NOT_EXIST": "البريد الإلكتروني للعضو غير موجود",
+    "P_PHONE_NOT_EXIST": "رقم جوال العضو غير موجود",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "يجب أن يكون رقم بطاقة البنك الخاصة بالعضو مكونًا من 10 أرقام",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "يجب أن يتكون رقم بطاقة البنك الخاصة بالعضو من 16 رقمًا",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "يجب أن يتكون رقم CPF الخاص بالعضو من 11 رقمًا",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "يجب أن يكون رقم صندوق التقاعد الخاص بالعضو رقمًا",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "يجب أن يتكون رقم حساب عضو PIX من 11 رقمًا",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "يجب أن يكون رقم حساب عضو PIX رقمًا",
+    "P_AMOUNT_MUST_FIVE": "يجب أن يكون المبلغ أكبر من أو يساوي 5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "يجب أن يكون المبلغ أكبر من 100 وأقل من 10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "يجب أن يكون المبلغ عددًا صحيحًا",
+    "P_PAYMENT_ERROR": "خطأ في الدفع",
+    "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم"
   }
 };

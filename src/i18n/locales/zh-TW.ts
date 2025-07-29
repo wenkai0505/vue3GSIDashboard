@@ -2522,6 +2522,7 @@ export default {
     "ChatNoSuchChatRoomErrorCode": "無此聊天室",
     "GS1NoSuchConfigErrorCode": "未搜尋到GS1設定檔",
     "GS1APIErrorCode": "呼叫外部GS1 API失敗",
+    "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "下級會員代理額度不足",
     "BAD_REQUEST": "請求錯誤",
     "INVALID_PAYLOAD": "載荷無效",
     "RECORD_NOT_EXISTS": "紀錄不存在",
@@ -2534,6 +2535,19 @@ export default {
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "會員審核打碼量不足",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "原始密碼錯誤",
     "CODE_DATABASE_ABNORMAL": "資料異常",
-    "CODE_DATABASE_NOT_FIND_DATA": "資料不存在"
+    "CODE_DATABASE_NOT_FIND_DATA": "資料不存在",
+    "P_EMAIL_NOT_EXIST": "會員電子郵件不存在",
+    "P_PHONE_NOT_EXIST": "會員手機號碼不存在",
+    "P_BANK_CARD_MUST_TEN_DIGITS": "會員銀行卡號必須為10位數字",
+    "P_BANK_CARD_MUST_SIXTEEN_DIGITS": "會員銀行卡號必須為16位數字",
+    "P_CPF_NO_MUST_BE_11_CHARACTERS": "會員CPF號碼必須為11位數字",
+    "P_CPF_NO_MUST_CONTAIN_ONLY_NUMBERS": "會員CPF號碼必須為數字",
+    "P_PIX_ACCOUNT_MUST_BE_11_CHARACTERS": "會員PIX帳號必須為11位數字",
+    "P_PIX_ACCOUNT_MUST_CONTAIN_ONLY_NUMBERS": "會員PIX帳號必須為數字",
+    "P_AMOUNT_MUST_FIVE": "金額必須大於等於5",
+    "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額必須大於100且小於10000",
+    "P_AMOUNT_MUST_BE_INTEGER": "金額必須為整數",
+    "P_PAYMENT_ERROR": "支付錯誤",
+    "P_USER_AUTH_REQUIRED": "用戶需做身分驗證"
   }
 };
