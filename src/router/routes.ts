@@ -910,7 +910,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
           icon: "agent_member_manage",
-          menuShow: ["agent", "credit"],
+          menuShow: ["agent"],
           permission: [PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT]
         },
         children: [
