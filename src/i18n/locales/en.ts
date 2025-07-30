@@ -1637,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "Active member count cannot be empty",
     "the_event_period_overlaps": "The event period overlaps with an existing event",
     "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance.",
-    "error_code_332002": "Please check again after the settlement is completed."
+    "error_code_332002": "Please check again after the settlement is completed.",
+    "please_select_the_bet_amount": "Please select the bet amount",
+    "please_select_product": "Please select product",
+    "please_enter_the_number_of_gifts": "Please enter the number of gifts",
+    "please_select_game": "Please select game",
+    "please_enter_the_start_time": "Please enter the start time",
+    "please_enter_the_end_time": "Please enter the end time"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2540,7 +2546,7 @@ export default {
     "RESOURCE_LOCKED": "Resources are locked",
     "INTERNAL_SERVER_ERROR": "Internal server error",
     "P_CHECK_DECIMAL_PLACES": "Second decimal place check",
-    "P_MAX_IMAGE_QUANTITY": "Upload pictures at most",
+    "P_MAX_IMAGE_QUANTITY": "Upload the most pictures",
     "P_INVALID_DEPOSIT_AMOUNT": "Invalid deposit amount: exceeds the allowed range",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Insufficient member review and coding",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "The original password is incorrect.",

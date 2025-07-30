@@ -1637,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
     "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
-    "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai."
+    "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai.",
+    "please_select_the_bet_amount": "Por favor seleccione el monto de la apuesta",
+    "please_select_product": "Por favor seleccione el producto",
+    "please_enter_the_number_of_gifts": "Por favor ingrese el número de regalos",
+    "please_select_game": "Por favor seleccione el juego",
+    "please_enter_the_start_time": "Por favor ingrese la hora de inicio",
+    "please_enter_the_end_time": "Por favor ingrese la hora de finalización"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2540,7 +2546,7 @@ export default {
     "RESOURCE_LOCKED": "Sumber daya terkunci",
     "INTERNAL_SERVER_ERROR": "Kesalahan server internal",
     "P_CHECK_DECIMAL_PLACES": "Pemeriksaan tempat desimal kedua",
-    "P_MAX_IMAGE_QUANTITY": "Unggah gambar maksimal",
+    "P_MAX_IMAGE_QUANTITY": "Unggah gambar sebanyak-banyaknya",
     "P_INVALID_DEPOSIT_AMOUNT": "Jumlah setoran tidak valid: melebihi rentang yang diizinkan",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Tinjauan dan pengkodean anggota tidak memadai",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata sandi aslinya salah.",

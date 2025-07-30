@@ -1637,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "「活跃会员数」不可为空",
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "游戏商尚未支援此功能，请联繫客服查询",
-    "error_code_332002": "请待结算完成后查看"
+    "error_code_332002": "请待结算完成后查看",
+    "please_select_the_bet_amount": "请选投注金额",
+    "please_select_product": "请选择产品",
+    "please_enter_the_number_of_gifts": "请输入赠送次数",
+    "please_select_game": "请选择游戏",
+    "please_enter_the_start_time": "请输入开始时间",
+    "please_enter_the_end_time": "请输入结束时间"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

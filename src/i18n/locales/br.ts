@@ -1637,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "O número de membros ativos não pode estar vazio",
     "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
     "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut.",
-    "error_code_332002": "Sila semak semula selepas penyelesaian selesai."
+    "error_code_332002": "Sila semak semula selepas penyelesaian selesai.",
+    "please_select_the_bet_amount": "Sila pilih jumlah pertaruhan",
+    "please_select_product": "Sila pilih produk",
+    "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",
+    "please_select_game": "Sila pilih permainan",
+    "please_enter_the_start_time": "Sila masukkan waktu mula",
+    "please_enter_the_end_time": "Sila masukkan waktu akhir"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",

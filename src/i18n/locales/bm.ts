@@ -2532,7 +2532,7 @@ export default {
     "RESOURCE_LOCKED": "Sumber dikunci",
     "INTERNAL_SERVER_ERROR": "Ralat pelayan dalaman",
     "P_CHECK_DECIMAL_PLACES": "Semakan tempat perpuluhan kedua",
-    "P_MAX_IMAGE_QUANTITY": "Muat naik gambar paling banyak",
+    "P_MAX_IMAGE_QUANTITY": "Muat naik gambar terbanyak",
     "P_INVALID_DEPOSIT_AMOUNT": "Amaun deposit tidak sah: melebihi julat yang dibenarkan",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Semakan dan pengekodan ahli tidak mencukupi",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata laluan asal tidak betul.",

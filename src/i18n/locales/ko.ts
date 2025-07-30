@@ -1637,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": "",
     "error_code_332001": "게임 제공자가 이 기능을 아직 지원하지 않습니다. 추가 지원이 필요하시면 고객 서비스에 문의하십시오.",
-    "error_code_332002": "결제가 완료된 후 다시 확인해 주세요."
+    "error_code_332002": "결제가 완료된 후 다시 확인해 주세요.",
+    "please_select_the_bet_amount": "베팅 금액을 선택하세요",
+    "please_select_product": "제품을 선택하세요",
+    "please_enter_the_number_of_gifts": "선물 수를 입력하세요",
+    "please_select_game": "게임을 선택하세요",
+    "please_enter_the_start_time": "시작 시간을 입력하세요",
+    "please_enter_the_end_time": "종료 시간을 입력하세요"
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2540,7 +2546,7 @@ export default {
     "RESOURCE_LOCKED": "리소스가 잠겼습니다",
     "INTERNAL_SERVER_ERROR": "내부 서버 오류",
     "P_CHECK_DECIMAL_PLACES": "소수점 둘째 자리 확인",
-    "P_MAX_IMAGE_QUANTITY": "최대 사진 업로드",
+    "P_MAX_IMAGE_QUANTITY": "가장 많은 사진을 업로드하세요",
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",

@@ -1637,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "「アクティブ会員数」は空にできません",
     "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
     "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。",
-    "error_code_332002": "決済が完了したら再度ご確認ください。"
+    "error_code_332002": "決済が完了したら再度ご確認ください。",
+    "please_select_the_bet_amount": "ベット金額を選択してください",
+    "please_select_product": "製品を選択してください",
+    "please_enter_the_number_of_gifts": "ギフトの数を入力してください",
+    "please_select_game": "ゲームを選択してください",
+    "please_enter_the_start_time": "開始時間を入力してください",
+    "please_enter_the_end_time": "終了時間を入力してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2540,7 +2546,7 @@ export default {
     "RESOURCE_LOCKED": "リソースがロックされています",
     "INTERNAL_SERVER_ERROR": "内部サーバーエラー",
     "P_CHECK_DECIMAL_PLACES": "小数点第2位チェック",
-    "P_MAX_IMAGE_QUANTITY": "最大で写真をアップロード",
+    "P_MAX_IMAGE_QUANTITY": "最も多くの写真をアップロードする",
     "P_INVALID_DEPOSIT_AMOUNT": "無効な入金額: 許容範囲を超えています",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "メンバーによるレビューとコーディングが不十分",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "元のパスワードが間違っています。",
