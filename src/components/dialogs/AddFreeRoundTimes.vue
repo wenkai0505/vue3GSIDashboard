@@ -169,6 +169,7 @@
             :min="1"
             :label="`* ${$t('table_header.given_time')}`"
             @blur="dialogData.add.rounds = Math.floor(dialogData.add.rounds)"
+            @keydown="onRoundsKeydown"
           />
         </div>
 
@@ -379,6 +380,41 @@
     openAddDialog()
   }
 
+  function onRoundsKeydown(event: KeyboardEvent) {
+    // 禁止输入负号和点号
+    if (event.key === "-" || event.key === ".") {
+      event.preventDefault()
+      return false
+    }
+
+    // 只允许数字和功能键
+    const allowedKeys = [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "Backspace",
+      "Delete",
+      "Tab",
+      "Enter",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown"
+    ]
+
+    if (!allowedKeys.includes(event.key)) {
+      event.preventDefault()
+      return false
+    }
+  }
+
   async function handleAdd() {
     const sendData = {
       member_id: dialogData.add.member_id || 0,
@@ -386,7 +422,7 @@
       product_code: dialogData.add.product_code || 0,
       game_code: dialogData.add.game_code,
       bet_per_line: `${dialogData.add.bet_per_line}`,
-      rounds: dialogData.add.rounds ? parseInt(dialogData.add.rounds) : 0,
+      rounds: dialogData.add.rounds ? Number(dialogData.add.rounds) : 0,
       remark: dialogData.add.remark,
       begin_date: Math.floor(new Date(dialogData.add.begin_date.dateTime).getTime() / 1000),
       end_date: Math.floor(new Date(dialogData.add.end_date.dateTime).getTime() / 1000)
