@@ -377,6 +377,8 @@ export default {
     "add": "เพิ่ม",
     "subtract": "หักออก",
     "current_times": "จำนวนครั้งปัจจุบัน",
+    "free_round_active": "Đang hoạt động",
+    "free_round_closed": "Đã đóng",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "ห้องแชท",
     "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า",
     "category_management": "การจัดการหมวดหมู่",
-    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต"
+    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต",
+    "free_round": "Vòng quay miễn phí",
+    "free_game": "เกมฟรี"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -2163,7 +2167,8 @@ export default {
     "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
     "referral_rebate": "ค่าคอมมิชชั่นแนะนำ",
     "bouns_gift": "เงินของขวัญ",
-    "profit_sharing_commission": "ส่วนลดคืนให้ผู้ถือหุ้น"
+    "profit_sharing_commission": "ส่วนลดคืนให้ผู้ถือหุ้น",
+    "free_round": "เดิมพันฟรีสปิน"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",

@@ -2557,6 +2557,24 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["admin"],
               permission: [PERMISSION.Enums.S_F_AURORA_OVERVIEW_REPORT]
             }
+          },
+          {
+            path: "/Report/FreeGameReport",
+            name: "FreeGameReport",
+            component: () => import("pages/Reports/FreeGameReport.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "免費遊戲報表",
+                  i18nKey: "menu.free_game",
+                  link: "/Report/FreeGameReport"
+                }
+              ],
+              icon: "account_balance_wallet",
+              // TODO: menuShow、permission
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_FREE_ROUND_REPORT]
+            }
           }
           /*{
             path: "/Report/DayReport/list",

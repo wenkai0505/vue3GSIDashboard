@@ -587,7 +587,8 @@ export default {
     "chat_room": "চ্যাটরুম",
     "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ",
     "category_management": "বিভাগ ব্যবস্থাপনা",
-    "invitation_roulette_adjustment": "রুলেট স্পিন সমন্বয়"
+    "invitation_roulette_adjustment": "রুলেট স্পিন সমন্বয়",
+    "free_game": "বিনামূল্যের গেম"
   },
   "btn": {
     "query": "প্যারাম",
@@ -2163,7 +2164,8 @@ export default {
     "affiliate_agent_rebate": "এজেন্ট সহযোগিতা কমিশন",
     "referral_rebate": "রেফারেল কমিশন",
     "bouns_gift": "বোনাস উপহার",
-    "profit_sharing_commission": "লাভ ভাগ করে শেয়ারহোল্ডারদের রিবেট"
+    "profit_sharing_commission": "লাভ ভাগ করে শেয়ারহোল্ডারদের রিবেট",
+    "free_round": "বিনামূল্যে স্পিন বাজি"
   },
   "kyc_type": {
     "id": "জাতীয় পরিচয়পত্র",

@@ -55,9 +55,10 @@
                     {{ promotionTitleFormat(props.row.promotion_id) }}
                   </div>
                   <div v-if="transactionTypes.includes(props.row.wallet_trans_type_id)">
-                    <div>
+                    <div v-if="props.row.wallet_trans_type_id !== ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS">
                       {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
                     </div>
+                    <div v-else>{{ props.row.game_code }}</div>
                     <div v-if="transCodeTypes.includes(props.row.wallet_trans_type_id)">
                       [
                       <span class="text-blue cursor-pointer" @click="onAction('member_trans_type', props.row)">{{
@@ -265,14 +266,16 @@
     ACCOUNT_FLOW_TYPE.Enums.COMMISSION,
     ACCOUNT_FLOW_TYPE.Enums.BONUS_WALLET_TRANSFER,
     ACCOUNT_FLOW_TYPE.Enums.VIP_BONUS,
-    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS
+    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS,
+    ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS
   ]
   const transCodeTypes = [
     ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,
     ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL,
     ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT,
     ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL,
-    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED
+    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED,
+    ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS
   ]
   //顯示trans_code
   const transCodeShow = [
@@ -353,6 +356,15 @@
             query: {
               orderNumber: row.trans_code,
               quotaType: QUOTA_TYPE.Enums.ManualWithdraw
+            }
+          })
+          break
+        }
+        if (row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS) {
+          router.push({
+            name: "FreeGameReport",
+            query: {
+              memberAccount: row.member_account
             }
           })
           break

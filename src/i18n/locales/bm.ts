@@ -587,7 +587,8 @@ export default {
     "chat_room": "Bilik sembang",
     "product_management_image": "Imej Akses Pengurusan Produk",
     "category_management": "Pengurusan Kategori",
-    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette"
+    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette",
+    "free_game": "Game Percuma"
   },
   "btn": {
     "query": "Parameter",
@@ -2163,7 +2164,8 @@ export default {
     "affiliate_agent_rebate": "Komisen Kerjasama Ejen",
     "referral_rebate": "Komisen Rujukan",
     "bouns_gift": "Hadiah Bonus",
-    "profit_sharing_commission": "Rebat Pembahagian Keuntungan kepada Pemegang Saham"
+    "profit_sharing_commission": "Rebat Pembahagian Keuntungan kepada Pemegang Saham",
+    "free_round": "Pertaruhan Putaran Percuma"
   },
   "kyc_type": {
     "id": "Kad Pengenalan",

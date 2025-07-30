@@ -377,6 +377,8 @@ export default {
     "add": "Tambah",
     "subtract": "Mengurangi",
     "current_times": "Jumlah Saat Ini",
+    "free_round_active": "Activo",
+    "free_round_closed": "Cerrado",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Ruang obrolan",
     "product_management_image": "Gambar Entri Manajemen Produk",
     "category_management": "Manajemen Kategori",
-    "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette"
+    "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette",
+    "free_round": "Ronda Gratis",
+    "free_game": "Game Gratis"
   },
   "btn": {
     "query": "parameter",
@@ -2163,7 +2167,8 @@ export default {
     "affiliate_agent_rebate": "Komisi Kolaborasi Agen",
     "referral_rebate": "Komisi Rujukan",
     "bouns_gift": "Hadiah Bonus",
-    "profit_sharing_commission": "Rebat bagi Pemegang Saham"
+    "profit_sharing_commission": "Rebat bagi Pemegang Saham",
+    "free_round": "Taruhan Putaran Gratis"
   },
   "kyc_type": {
     "id": "Kartu ID",

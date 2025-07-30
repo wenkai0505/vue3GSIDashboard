@@ -377,6 +377,8 @@ export default {
     "add": "Add",
     "subtract": "Subtract",
     "current_times": "Current Times",
+    "free_round_active": "Active",
+    "free_round_closed": "Closed",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Chat Room",
     "product_management_image": "Product Management Entry Image",
     "category_management": "Category Management",
-    "invitation_roulette_adjustment": "Roulette Spin Adjustment"
+    "invitation_roulette_adjustment": "Roulette Spin Adjustment",
+    "free_round": "Free Round",
+    "free_game": "Free Game"
   },
   "btn": {
     "query": "params",
@@ -2163,7 +2167,8 @@ export default {
     "affiliate_agent_rebate": "Agent Collaboration Commission",
     "referral_rebate": "Referral Commission",
     "bouns_gift": "Bouns Gift",
-    "profit_sharing_commission": "Profit-sharing commission"
+    "profit_sharing_commission": "Profit-sharing commission",
+    "free_round": "Free Spin Bet"
   },
   "kyc_type": {
     "id": "ID card",

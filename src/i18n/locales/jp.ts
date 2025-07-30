@@ -377,6 +377,8 @@ export default {
     "add": "追加する",
     "subtract": "差し引く",
     "current_times": "現在の回数",
+    "free_round_active": "有効",
+    "free_round_closed": "閉じられた",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "チャットルーム",
     "product_management_image": "製品管理エントリー画像",
     "category_management": "カテゴリ管理",
-    "invitation_roulette_adjustment": "ルーレット回転調整"
+    "invitation_roulette_adjustment": "ルーレット回転調整",
+    "free_round": "無料回転",
+    "free_game": "無料ゲーム"
   },
   "btn": {
     "query": "フィルター",
@@ -2163,7 +2167,8 @@ export default {
     "affiliate_agent_rebate": "エージェント協業コミッション",
     "referral_rebate": "紹介手数料",
     "bouns_gift": "贈与金",
-    "profit_sharing_commission": "株主への利益還元リベート"
+    "profit_sharing_commission": "株主への利益還元リベート",
+    "free_round": "無料スピンベット"
   },
   "kyc_type": {
     "id": "IDカード",

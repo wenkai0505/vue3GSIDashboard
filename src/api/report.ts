@@ -836,3 +836,30 @@ export const getAgentWagerGameHistory = async (params: Request.GetAgentWagerGame
     name: "getAgentWagerGameHistory"
   })
 }
+
+export const getFreeGameList = async (params: Request.GetBetRecordList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    member_account: params.memberAccount,
+    code: params.betNumber,
+    currency_id: params.currency,
+    product_code: params.code,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
+    IsFreeRound: true,
+    offset: params.offset,
+    size: params.size
+  }
+  if (params.multiDateType?.length === 2) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.All
+  }
+
+  if (params.multiDateType?.length === 1 && params.multiDateType?.includes(BET_REPORT_DATE_TYPE.Enums.Settle)) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.Settle
+  }
+  return await get<Response.GetBetRecordList>("/wager/list", payload, {
+    name: "getFreeGameList"
+  })
+}

@@ -377,6 +377,8 @@ export default {
     "add": "Agregar",
     "subtract": "Restar",
     "current_times": "Tiempos Actuales",
+    "free_round_active": "Ativo",
+    "free_round_closed": "Fechado",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Sala de chat",
     "product_management_image": "Imagen de acceso a gestión de productos",
     "category_management": "Gestión de categorías",
-    "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta"
+    "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta",
+    "free_round": "Roda Grátis",
+    "free_game": "Juego Gratis"
   },
   "btn": {
     "query": "parámetros",
@@ -2163,7 +2167,8 @@ export default {
     "affiliate_agent_rebate": "Comisión por Colaboración con Agentes",
     "referral_rebate": "Comisión por Referidos",
     "bouns_gift": "Regalo de Bono",
-    "profit_sharing_commission": "Hipoteca de reparto de beneficios a accionistas"
+    "profit_sharing_commission": "Hipoteca de reparto de beneficios a accionistas",
+    "free_round": "Apuesta de giros gratis"
   },
   "kyc_type": {
     "id": "Documento de identidad",

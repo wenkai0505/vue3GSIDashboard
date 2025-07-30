@@ -377,6 +377,8 @@ export default {
     "add": "Thêm",
     "subtract": "Trừ",
     "current_times": "Số lần hiện tại",
+    "free_round_active": "활성화됨",
+    "free_round_closed": "닫힘",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Phòng trò chuyện",
     "product_management_image": "Hình ảnh truy cập quản lý sản phẩm",
     "category_management": "Quản lý danh mục",
-    "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette"
+    "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette",
+    "free_round": "무료 회전",
+    "free_game": "Trò chơi miễn phí"
   },
   "btn": {
     "query": "thông số",
@@ -2163,7 +2167,8 @@ export default {
     "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý",
     "referral_rebate": "Hoa hồng giới thiệu",
     "bouns_gift": "Tiền mừng",
-    "profit_sharing_commission": "Hoàn tiền chia lợi nhuận cho cổ đông"
+    "profit_sharing_commission": "Hoàn tiền chia lợi nhuận cho cổ đông",
+    "free_round": "Cược quay miễn phí"
   },
   "kyc_type": {
     "id": "CMND",

@@ -48,7 +48,10 @@ export const enum Enums {
   BONUS_GIFT = 15,
 
   // 股東代理
-  SHAREHOLDERS_SETTING = 17
+  SHAREHOLDERS_SETTING = 17,
+
+  //免費遊戲
+  FREE_ROUND_BETTING_RECORDS = 19
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -69,5 +72,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.AFFILIATE_AGENT_REBATE]: "account_flow_type.affiliate_agent_rebate",
   [Enums.REFERRAL_REBATE]: "account_flow_type.referral_rebate",
   [Enums.BONUS_GIFT]: "account_flow_type.bouns_gift",
-  [Enums.SHAREHOLDERS_SETTING]: "account_flow_type.profit_sharing_commission"
+  [Enums.SHAREHOLDERS_SETTING]: "account_flow_type.profit_sharing_commission",
+  [Enums.FREE_ROUND_BETTING_RECORDS]: "account_flow_type.free_round"
 }

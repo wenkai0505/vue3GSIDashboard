@@ -377,6 +377,8 @@ export default {
     "add": "增加",
     "subtract": "扣除",
     "current_times": "當前次數",
+    "free_round_active": "已生效",
+    "free_round_closed": "已關閉",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "聊天室",
     "product_management_image": "產品管理入口圖",
     "category_management": "類別管理",
-    "invitation_roulette_adjustment": "旋轉次數調整"
+    "invitation_roulette_adjustment": "旋轉次數調整",
+    "free_round": "免費旋轉",
+    "free_game": "免費遊戲"
   },
   "btn": {
     "query": "篩選",
@@ -2163,7 +2167,8 @@ export default {
     "affiliate_agent_rebate": "合營代理返佣",
     "referral_rebate": "上級返佣",
     "bouns_gift": "禮金",
-    "profit_sharing_commission": "合盈股東返佣"
+    "profit_sharing_commission": "合盈股東返佣",
+    "free_round": "免費旋轉下注"
   },
   "kyc_type": {
     "id": "身分證",
