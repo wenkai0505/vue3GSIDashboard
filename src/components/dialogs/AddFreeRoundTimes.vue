@@ -405,16 +405,16 @@
       errorMsg("error_msg.please_select_game")
       return
     } else if (sendData.bet_per_line === "") {
-      errorMsg("error_msg.please_enter_amount_name")
+      errorMsg("error_msg.please_select_the_bet_amount")
       return
-    } else if (sendData.rounds <= 0) {
-      errorMsg("error_msg.the_amount_greater_than_0")
+    } else if (!sendData.rounds) {
+      errorMsg("error_msg.please_enter_the_number_of_gifts")
       return
     } else if (!dialogData.add.begin_date.dateTime) {
-      errorMsg("error_msg.please_enter_the_distribution_time")
+      errorMsg("error_msg.please_enter_the_start_time")
       return
     } else if (!dialogData.add.end_date.dateTime) {
-      errorMsg("error_msg.please_enter_the_distribution_time")
+      errorMsg("error_msg.please_enter_the_end_time")
       return
     }
 
