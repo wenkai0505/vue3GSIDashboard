@@ -58,7 +58,10 @@
                     <div v-if="props.row.wallet_trans_type_id !== ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS">
                       {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
                     </div>
-                    <div v-else>{{ gameNameFormat(props.row.product_code, props.row.game_code) }}</div>
+                    <div v-else>
+                      {{ store.productCodeMap[props.row.product_code]?.product_name
+                      }}{{ gameNameFormat(props.row.product_code, props.row.game_code) }}
+                    </div>
                     <div v-if="transCodeTypes.includes(props.row.wallet_trans_type_id)">
                       [
                       <span class="text-blue cursor-pointer" @click="onAction('member_trans_type', props.row)">{{
