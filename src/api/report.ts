@@ -848,7 +848,7 @@ export const getFreeGameList = async (params: Request.GetBetRecordList) => {
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
-    IsFreeRound: true,
+    is_free_round: true,
     offset: params.offset,
     size: params.size
   }
