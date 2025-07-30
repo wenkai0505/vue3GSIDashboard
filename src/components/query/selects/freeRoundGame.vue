@@ -56,7 +56,7 @@
     if (props.gameList && props.gameList.length > 0) {
       props.gameList.forEach((item: { game_code: string; game_name: string }) => {
         dropdownData.list.push({
-          label: item.game_code,
+          label: item.game_name,
           value: item.game_code
         })
       })
