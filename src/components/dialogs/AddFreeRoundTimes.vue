@@ -210,8 +210,18 @@
   const gameLoading = ref(false)
   const betPerLineLoading = ref(false)
 
-  const productList = ref<{ label: string; value: number }[]>([])
-  const gameList = ref<{ label: string; value: string }[]>([])
+  const productList = ref<{ label: string; value: number }[]>([
+    {
+      label: "",
+      value: 0
+    }
+  ])
+  const gameList = ref<{ label: string; value: string }[]>([
+    {
+      label: "",
+      value: ""
+    }
+  ])
   const betPerLineList = ref<{ label: string; value: number }[]>([])
   let productData: any = null
 
@@ -322,12 +332,12 @@
 
   const dialogData = reactive({
     add: {
-      member_id: null,
-      currency_id: null,
-      product_code: null,
+      member_id: 0,
+      currency_id: 0,
+      product_code: 0,
       game_code: "",
       bet_per_line: "",
-      rounds: null,
+      rounds: 0,
       remark: "",
       begin_date: { from: "", fromHms: "00:00:00", dateTime: "" },
       end_date: { from: "", fromHms: "00:00:00", dateTime: "" }
@@ -345,11 +355,11 @@
   } = useDialog()
 
   function onAdd() {
-    dialogData.add.member_id = null
-    dialogData.add.currency_id = null
-    dialogData.add.product_code = null
+    dialogData.add.member_id = 0
+    dialogData.add.currency_id = 0
+    dialogData.add.product_code = 0
     dialogData.add.game_code = ""
-    dialogData.add.rounds = null
+    dialogData.add.rounds = 0
     dialogData.add.bet_per_line = ""
     dialogData.add.remark = ""
     dialogData.add.begin_date.from = ""
@@ -452,6 +462,20 @@
         timeout: 300
       })
       closeAddLoading()
+    } finally {
+      closeAddLoading()
+      productList.value = [
+        {
+          label: "",
+          value: 0
+        }
+      ]
+      gameList.value = [
+        {
+          label: "",
+          value: ""
+        }
+      ]
     }
   }
 
@@ -517,11 +541,21 @@
 
   const onCurrencyChange = async (currencyId: number) => {
     // 重置产品和游戏选择
-    dialogData.add.product_code = null
+    dialogData.add.product_code = 0
     dialogData.add.game_code = ""
     dialogData.add.bet_per_line = ""
-    productList.value = []
-    gameList.value = []
+    productList.value = [
+      {
+        label: "",
+        value: 0
+      }
+    ]
+    gameList.value = [
+      {
+        label: "",
+        value: ""
+      }
+    ]
     betPerLineList.value = []
     productData = null
 
@@ -557,7 +591,7 @@
         const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
         if (selectedProduct?.game_list) {
           gameList.value = selectedProduct.game_list.map((item: any) => ({
-            label: item.game_code,
+            label: item.game_name,
             value: item.game_code
           }))
         }
