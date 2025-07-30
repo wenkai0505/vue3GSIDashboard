@@ -168,6 +168,7 @@
             outlined
             :min="1"
             :label="`* ${$t('table_header.given_time')}`"
+            @blur="dialogData.add.rounds = Math.floor(dialogData.add.rounds)"
           />
         </div>
 

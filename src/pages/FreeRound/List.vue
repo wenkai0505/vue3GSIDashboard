@@ -105,6 +105,7 @@
   const { genTimeFormat } = useCommon()
   const eventbus = injectStrict(EventBusKey)
 
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getFreeRound)
   const { permission } = usePermission()
 
   const router = useRouter()
@@ -114,7 +115,6 @@
 
   const queryStore = useQueryStore()
   const { spinShow } = storeToRefs(queryStore)
-  const { toggleSpinner } = queryStore
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -237,47 +237,27 @@
     ]
   })
 
-  const tableData = ref<Response.GetFreeRoundItem[]>([])
-  const totalSize = ref(1)
-
-  const onSubmit = async (queryForm: any) => {
-    console.log(queryForm)
-
-    // 設置 loading 狀態
-    toggleSpinner()
-
-    try {
-      tableData.value.length = 0
-      totalSize.value = 0
-
-      const params = {
-        begin_date: queryForm.start ? Math.floor(queryForm.start / 1000) : undefined,
-        currency_id: queryForm.currency,
-        end_date: queryForm.end ? Math.floor(queryForm.end / 1000) : undefined,
-        game_code: queryForm.freeRoundGame,
-        member_account: queryForm.memberAccount,
-        offset: queryForm.offset,
-        product_code: queryForm.freeRoundProduct,
-        size: queryForm.size,
-        status: queryForm.freeRoundStatus
-      }
-      const res = await getFreeRound(params)
-      console.log(res)
-      if (res.data) {
-        tableData.value.push(...res?.data?.list)
-        totalSize.value = res?.data?.pagination?.total || 0
-      }
-    } catch (error) {
-      console.error("查詢失敗:", error)
-    } finally {
-      // 結束 loading 狀態
-      toggleSpinner()
+  let catchQueryForm
+  async function onSubmit(queryForm: any) {
+    const params = {
+      begin_date: queryForm.start ? Math.floor(queryForm.start / 1000) : undefined,
+      currency_id: queryForm.currency,
+      end_date: queryForm.end ? Math.floor(queryForm.end / 1000) : undefined,
+      game_code: queryForm.freeRoundGame,
+      member_account: queryForm.memberAccount,
+      offset: queryForm.offset,
+      product_code: queryForm.freeRoundProduct,
+      size: queryForm.size,
+      status: queryForm.freeRoundStatus
     }
+
+    catchQueryForm = params
+    await search(params)
   }
 
   onMounted(() => {
     eventbus.on("handleAddFreeRoundTimesFinish", () => {
-      onSubmit({})
+      search(catchQueryForm)
     })
   })
 
@@ -290,7 +270,7 @@
         color: "positive"
       })
       // 重新加载数据
-      await onSubmit({})
+      await search(catchQueryForm)
     }
   }
 
