@@ -574,37 +574,55 @@
   >([])
   //const stringOptions = ref([])
 
-  const filterAccount = (val: string, update: Function, abort: Function) => {
-    update(() => {
-      const needle = val.toLowerCase()
-      getMember(needle)
-      //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
-    })
+  function debounce(fn: Function, delay: number) {
+    let timer: ReturnType<typeof setTimeout> | null = null
+    return (...args: any[]) => {
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(() => {
+        fn(...args)
+      }, delay)
+    }
   }
-  //搜尋會員
-  const getMember = async (name: string | "") => {
+
+  const getMember = async (name: string) => {
     const sendData = {
       type: 1,
       account: name + "%",
       offset: 0,
       size: 100
     }
+
     const { data } = await getMemberQuotaMemberSearch(sendData)
-    if (!data || !Object.keys(data).length || !data.list) {
+
+    accountOption.value.length = 0
+
+    if (!data || !Object.keys(data).length || !data.list) return
+
+    data.list.forEach((item: any) => {
+      accountOption.value.push({
+        label: item.account,
+        value: item.id
+      } as never)
+    })
+  }
+
+  const debouncedGetMember = debounce((val: string) => {
+    getMember(val)
+  }, 300)
+
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    const needle = val.trim().toLowerCase() // 避免空格誤觸
+
+    if (needle === "") {
       accountOption.value.length = 0
       return
     }
 
-    accountOption.value.length = 0
-    data.list.forEach((item: any) => {
-      const newItem = {
-        label: item.account,
-        value: item.id
-      }
-      // 将新对象添加到 accountOption 数组中
-      accountOption.value.push(newItem as never)
+    update(() => {
+      debouncedGetMember(needle)
     })
   }
+
   const turnover = ref(0)
   const audit_turnover = ref(0)
   const setAccount = async (value: string) => {

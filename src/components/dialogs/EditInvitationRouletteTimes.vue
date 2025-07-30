@@ -293,36 +293,54 @@
     }[]
   >([])
 
-  const filterAccount = (val: string, update: Function, abort: Function) => {
-    update(() => {
-      const needle = val.toLowerCase()
-      getMember(needle)
-    })
+  function debounce(fn: Function, delay: number) {
+    let timer: ReturnType<typeof setTimeout> | null = null
+    return (...args: any[]) => {
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(() => {
+        fn(...args)
+      }, delay)
+    }
   }
 
-  //搜尋會員
-  const getMember = async (name: string | "") => {
+  // 搜尋會員
+  const getMember = async (name: string) => {
     const sendData = {
       type: 1,
       account: name + "%",
       offset: 0,
       size: 100
     }
+
     const { data } = await getMemberQuotaMemberSearch(sendData)
-    if (!data || !Object.keys(data).length || !data.list) {
+
+    accountOption.value.length = 0
+
+    if (!data || !Object.keys(data).length || !data.list) return
+
+    data.list.forEach((item: any) => {
+      accountOption.value.push({
+        label: item.account,
+        value: item.id
+      } as never)
+    })
+  }
+
+  const debouncedGetMember = debounce(getMember, 300)
+
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    const needle = val.trim().toLowerCase()
+
+    if (needle === "") {
       accountOption.value.length = 0
       return
     }
 
-    accountOption.value.length = 0
-    data.list.forEach((item: any) => {
-      const newItem = {
-        label: item.account,
-        value: item.id
-      }
-      accountOption.value.push(newItem as never)
+    update(() => {
+      debouncedGetMember(needle)
     })
   }
+
   const selectedMember = ref<{ label: string; value: number } | undefined>(undefined)
   const setAccount = async (value: string) => {
     selectedMember.value = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
