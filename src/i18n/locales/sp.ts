@@ -861,7 +861,10 @@ export default {
     "product_game_code": "Código de juego",
     "product_game_name": "Nombre del juego",
     "issue": "Problema",
-    "player_betting_status": "Estado del límite de apuestas autoimpuesto del jugador"
+    "player_betting_status": "Estado del límite de apuestas autoimpuesto del jugador",
+    "betting_amount_per_line": "Valor da aposta por linha",
+    "end_time": "Hora de término",
+    "start_time": "Hora de início"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "Número de Giros",
     "spin_count_after": "Giros Después del Cambio",
     "change_at": "Hora de Cambio",
-    "platform_currency": "Moneda de la plataforma"
+    "platform_currency": "Moneda de la plataforma",
+    "given_time": "Vezes dadas",
+    "used": "Usado"
   },
   "message": {
     "success": "Éxito",

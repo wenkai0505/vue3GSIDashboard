@@ -861,7 +861,10 @@ export default {
     "product_game_code": "Kode Permainan",
     "product_game_name": "Nama Permainan",
     "issue": "Masalah",
-    "player_betting_status": "Status Batas Taruhan Mandiri Pemain"
+    "player_betting_status": "Status Batas Taruhan Mandiri Pemain",
+    "betting_amount_per_line": "Monto de apuesta por línea",
+    "end_time": "Hora de finalización",
+    "start_time": "Hora de inicio"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "Jumlah Putaran",
     "spin_count_after": "Putaran Setelah Perubahan",
     "change_at": "Waktu Perubahan",
-    "platform_currency": "Mata Uang Platform"
+    "platform_currency": "Mata Uang Platform",
+    "given_time": "Veces otorgadas",
+    "used": "Usado"
   },
   "message": {
     "success": "Sukses",

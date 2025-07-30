@@ -861,7 +861,10 @@ export default {
     "product_game_code": "Game Code",
     "product_game_name": "Game Name",
     "issue": "Issue",
-    "player_betting_status": "Player Self-Betting Limit Status"
+    "player_betting_status": "Player Self-Betting Limit Status",
+    "betting_amount_per_line": "Betting Amount Per Line",
+    "end_time": "End Time",
+    "start_time": "Start Time"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "Spin Count",
     "spin_count_after": "Spin Count After",
     "change_at": "Change Time",
-    "platform_currency": "Platform Currency"
+    "platform_currency": "Platform Currency",
+    "given_time": "Given Times",
+    "used": "Used"
   },
   "message": {
     "success": "Success",

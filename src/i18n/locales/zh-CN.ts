@@ -861,7 +861,10 @@ export default {
     "product_game_code": "游戏代码",
     "product_game_name": "游戏名称",
     "issue": "期號",
-    "player_betting_status": "玩家自我投注限制状态"
+    "player_betting_status": "玩家自我投注限制状态",
+    "betting_amount_per_line": "每线投注金额",
+    "end_time": "结束时间",
+    "start_time": "开始时间"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "異動次數",
     "spin_count_after": "異動後次數",
     "change_at": "異動時間",
-    "platform_currency": "站台幣別"
+    "platform_currency": "站台幣別",
+    "given_time": "贈送次數",
+    "used": "已使用"
   },
   "message": {
     "success": "成功",

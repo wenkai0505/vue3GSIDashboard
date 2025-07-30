@@ -861,7 +861,10 @@ export default {
     "product_game_code": "ゲームコード",
     "product_game_name": "ゲーム名",
     "issue": "発行",
-    "player_betting_status": "プレイヤー自己ベッティング制限状況"
+    "player_betting_status": "プレイヤー自己ベッティング制限状況",
+    "betting_amount_per_line": "1ラインあたりの賭け金額",
+    "end_time": "終了時間",
+    "start_time": "開始時間"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "変更回数",
     "spin_count_after": "変更後の回転数",
     "change_at": "変更時間",
-    "platform_currency": "プラットフォーム通貨"
+    "platform_currency": "プラットフォーム通貨",
+    "given_time": "จำนวนที่ให้",
+    "used": "ใช้แล้ว"
   },
   "message": {
     "success": "成功",

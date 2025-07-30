@@ -861,7 +861,10 @@ export default {
     "product_game_code": "Código do Jogo",
     "product_game_name": "Nome do Jogo",
     "issue": "Edição",
-    "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador"
+    "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador",
+    "betting_amount_per_line": "Jumlah pertaruhan setiap baris",
+    "end_time": "Waktu akhir",
+    "start_time": "Waktu mula"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "Número de Giros",
     "spin_count_after": "Giros Depois da Mudança",
     "change_at": "Hora de Mudança",
-    "platform_currency": "Moeda da Plataforma"
+    "platform_currency": "Moeda da Plataforma",
+    "given_time": "Bilangan yang diberikan",
+    "used": "Digunakan"
   },
   "message": {
     "success": "Sucesso",

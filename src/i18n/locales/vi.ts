@@ -861,7 +861,10 @@ export default {
     "product_game_code": "Mã trò chơi",
     "product_game_name": "Tên trò chơi",
     "issue": "Số phát hành",
-    "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi"
+    "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi",
+    "betting_amount_per_line": "라인당 베팅 금액",
+    "end_time": "종료 시간",
+    "start_time": "시작 시간"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "Số lần quay",
     "spin_count_after": "Số lần quay sau khi thay đổi",
     "change_at": "Thời gian thay đổi",
-    "platform_currency": "Loại tiền tệ của nền tảng"
+    "platform_currency": "Loại tiền tệ của nền tảng",
+    "given_time": "제공된 횟수",
+    "used": "사용됨"
   },
   "message": {
     "success": "Thành công",

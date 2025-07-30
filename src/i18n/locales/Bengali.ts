@@ -861,7 +861,10 @@ export default {
     "product_game_code": "পণ্যের গেম কোড",
     "product_game_name": "পণ্যের গেম নাম",
     "issue": "ইস্যু",
-    "player_betting_status": "খেলোয়াড়ের বাজি অবস্থা"
+    "player_betting_status": "খেলোয়াড়ের বাজি অবস্থা",
+    "betting_amount_per_line": "প্রতি লাইনে বাজির পরিমাণ",
+    "end_time": "শেষ সময়",
+    "start_time": "শুরু সময়"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "স্পিন গণনা",
     "spin_count_after": "স্পিন গণনা পরে",
     "change_at": "পরিবর্তনের সময়",
-    "platform_currency": "প্ল্যাটফর্ম মুদ্রা"
+    "platform_currency": "প্ল্যাটফর্ম মুদ্রা",
+    "given_time": "প্রদত্ত সংখ্যা",
+    "used": "ব্যবহৃত"
   },
   "message": {
     "success": "সাফল্য",
@@ -2533,14 +2538,14 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
-    "CODE_DATABASE_NOT_FIND_DATA": "ডেটার অস্তিত্ব নেই",
+    "CODE_DATABASE_NOT_FIND_DATA": "ডেটা বিদ্যমান নেই",
     "P_EMAIL_NOT_EXIST": "সদস্য ইমেল বিদ্যমান নেই",
     "P_PHONE_NOT_EXIST": "সদস্য মোবাইল নম্বর বিদ্যমান নেই",
     "P_BANK_CARD_MUST_TEN_DIGITS": "সদস্য ব্যাঙ্ক কার্ড নম্বর 10 সংখ্যা হতে হবে",

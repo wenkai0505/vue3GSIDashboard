@@ -861,7 +861,10 @@ export default {
     "product_game_code": "รหัสเกม",
     "product_game_name": "ชื่อเกม",
     "issue": "หมายเลขงวด",
-    "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น"
+    "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น",
+    "betting_amount_per_line": "Số tiền cược mỗi dòng",
+    "end_time": "Thời gian kết thúc",
+    "start_time": "Thời gian bắt đầu"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "จำนวนการหมุน",
     "spin_count_after": "การหมุนหลังการเปลี่ยนแปลง",
     "change_at": "เวลาเปลี่ยนแปลง",
-    "platform_currency": "สกุลเงินของแพลตฟอร์ม"
+    "platform_currency": "สกุลเงินของแพลตฟอร์ม",
+    "given_time": "Số lần đã cho",
+    "used": "Đã sử dụng"
   },
   "message": {
     "success": "ความสำเร็จ",

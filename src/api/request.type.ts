@@ -2010,3 +2010,33 @@ export type GetRiskControl = {
     withdrawal_amount_threshold?: number
   }[]
 }
+
+export type GetFreeRound = {
+  begin_date?: number
+  currency_id?: number
+  end_date?: number
+  game_code?: string
+  member_account?: string
+  offset?: number
+  product_code?: string
+  size?: number
+  status?: number
+}
+
+export type GetFreeRoundGamesBetScales = {
+  currency_id: number
+  game_code: string
+  product_code: number
+}
+
+export type AddFreeRound = {
+  begin_date: number
+  bet_per_line: string
+  currency_id: number
+  end_date: number
+  game_code: string
+  member_id: number
+  product_code: number
+  remark: string
+  rounds: number
+}

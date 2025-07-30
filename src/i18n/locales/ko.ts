@@ -861,7 +861,10 @@ export default {
     "product_game_code": "",
     "product_game_name": "",
     "issue": "발행",
-    "player_betting_status": ""
+    "player_betting_status": "",
+    "betting_amount_per_line": "Jumlah taruhan per garis",
+    "end_time": "Waktu berakhir",
+    "start_time": "Waktu mulai"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "회전 수",
     "spin_count_after": "변경 후 회전 수",
     "change_at": "변경 시간",
-    "platform_currency": ""
+    "platform_currency": "",
+    "given_time": "Jumlah yang diberikan",
+    "used": "Digunakan"
   },
   "message": {
     "success": "",
@@ -2539,7 +2544,7 @@ export default {
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
-    "CODE_DATABASE_ABNORMAL": "비정상 데이터",
+    "CODE_DATABASE_ABNORMAL": "비정상적인 데이터",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
     "P_EMAIL_NOT_EXIST": "회원 이메일이 존재하지 않습니다",
     "P_PHONE_NOT_EXIST": "회원 휴대폰 번호가 존재하지 않습니다.",

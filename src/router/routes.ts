@@ -2865,7 +2865,42 @@ export const routes: RouteRecordRaw[] = [
             ]
           }
         ]
-      }
+      },
+      {
+        path: "/FreeRound",
+        redirect: "/FreeRound/List/",
+        component: () => import("pages/FreeRound/Index.vue"),
+        meta: {
+          breadcrumb: [{ name: "免費旋轉", i18nKey: "menu.free_round", link: "/FreeRound" }],
+          icon: "website_settings",
+          menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
+          permission: [PERMISSION.Enums.A_M_FREE_ROUND_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/FreeRound/List/",
+            component: () => import("pages/FreeRound/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "免費旋轉", i18nKey: "menu.free_round", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+              permission: [
+                PERMISSION.Enums.A_M_FREE_ROUND_MANAGEMENT,
+                PERMISSION.Enums.A_F_FREE_ROUND_SETTING,
+                PERMISSION.Enums.A_A_FREE_ROUND_SETTING_EDIT,
+                PERMISSION.Enums.A_A_FREE_ROUND_SETTING_VIEW
+              ]
+            },
+            children: [
+              {
+                path: "",
+                name: "FreeRoundList",
+                component: () => import("pages/FreeRound/List.vue")
+              }
+            ]
+          },
+        ]
+      },
     ]
   },
 

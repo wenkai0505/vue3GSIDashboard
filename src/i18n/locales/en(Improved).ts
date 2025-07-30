@@ -861,7 +861,10 @@ export default {
     "product_game_code": "",
     "product_game_name": "",
     "issue": "",
-    "player_betting_status": ""
+    "player_betting_status": "",
+    "betting_amount_per_line": "",
+    "end_time": "",
+    "start_time": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1339,7 +1342,9 @@ export default {
     "spin_count": "",
     "spin_count_after": "",
     "change_at": "",
-    "platform_currency": ""
+    "platform_currency": "",
+    "given_time": "贈与回数",
+    "used": "使用済み"
   },
   "message": {
     "success": "",

@@ -91,6 +91,25 @@
               <div v-else-if="config === 'useWithdrawalMethod'" :class="initialEveryColumnClass">
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.withdrawal_method" />
               </div>
+              <div v-else-if="config === 'useFreeRoundProduct'" :class="initialEveryColumnClass">
+                <freeRoundProduct
+                  :hide-bottom-space="true"
+                  :name="configToNameMap[config]"
+                  :currencyId="queryForm.currency || 0"
+                  outlined
+                  v-model="queryForm[configToNameMap[config]] as string | number | undefined"
+                  @update:gameList="(newGameList) => (gameList = newGameList)"
+                />
+              </div>
+              <div v-else-if="config === 'useFreeRoundGame'" :class="initialEveryColumnClass">
+                <freeRoundGame
+                  :hide-bottom-space="true"
+                  :name="configToNameMap[config]"
+                  :gameList="gameList"
+                  outlined
+                  v-model="queryForm[configToNameMap[config]] as string | number | undefined"
+                />
+              </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
                   v-model="queryForm[configToNameMap[config]]"
@@ -195,6 +214,8 @@
   import GameProductType from "@/components/query/selects/gameProductType.vue"
   import GameProduct from "@/components/query/selects/gameProduct.vue"
   import FundMethod from "@/components/query/selects/fundMethod.vue"
+  import freeRoundProduct from "@/components/query/selects/freeRoundProduct.vue"
+  import freeRoundGame from "@/components/query/selects/freeRoundGame.vue"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
 
   const $q = useQuasar()
@@ -232,6 +253,7 @@
 
   const formRef = ref<QForm | null>(null)
   const queryForm = reactive<Partial<IQueryParams>>({})
+  const gameList = ref<Array<{ game_code: string; game_name: string }>>([])
 
   defineExpose({
     queryForm,
@@ -482,7 +504,8 @@
     "taskName",
     "taskStatus",
     "spinCountType",
-    "referralWheelList"
+    "referralWheelList",
+    "freeRoundStatus"
   ]
 
   // 映射配置和相應的name值
@@ -584,7 +607,10 @@
     useShareholderAccount: "account",
     useShareholderLevel: "tier",
     useSpinCountType: "spinCountType",
-    useReferralWheelList: "referralWheelList"
+    useReferralWheelList: "referralWheelList",
+    useFreeRoundStatus: "freeRoundStatus",
+    useFreeRoundProduct: "freeRoundProduct",
+    useFreeRoundGame: "freeRoundGame"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -870,6 +896,19 @@
     const key = configToNameMap[configKey]
     queryForm[key] = configKey === "useMemberAccount" ? val : val.trim()
   }
+
+  // 监听货币变化，重置产品和游戏选择
+  watch(
+    () => queryForm.currency,
+    () => {
+      // 重置产品选择
+      queryForm.freeRoundProduct = undefined
+      // 重置游戏选择
+      queryForm.freeRoundGame = undefined
+      // 清空游戏列表
+      gameList.value = []
+    }
+  )
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")
