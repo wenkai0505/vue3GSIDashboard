@@ -14,7 +14,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="date" :props="props">
-                {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
+                {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
               </q-td>
               <q-td key="view_count" :props="props">
                 {{ props.row.view_count }}
