@@ -47,9 +47,7 @@ export const deleteFreeRound = (bonus_code: string) => {
   return deleteData(
     `/free_round`,
     {
-      data: {
-        bonus_code: bonus_code
-      }
+      bonus_code: bonus_code
     },
     {
       name: "deleteFreeRound"
