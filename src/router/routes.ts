@@ -195,7 +195,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/ShareholdersProxy/ShareholdersAccountSetting",
             component: () => import("pages/ShareholdersProxy/ShareholdersAccountSetting/List.vue"),
             meta: {
-              breadcrumb: [{ name: "帳號設定", i18nKey: "menu.account _settings", link: "/" }],
+              breadcrumb: [{ name: "帳號設定", i18nKey: "menu.account_settings", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_SHAREHOLDER_PARTICIPANT]
