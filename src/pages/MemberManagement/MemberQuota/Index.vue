@@ -346,7 +346,7 @@
             map-options
             hide-selected
             fill-input
-            input-debounce="0"
+            input-debounce="600"
             @filter="filterAccount"
             @input-value="setAccount"
             @update:model-value="getMemberInfo('add')"
@@ -1130,15 +1130,6 @@
 
   const accountOption = ref([])
   //const stringOptions = ref([])
-  function debounce(fn: Function, delay: number) {
-    let timer: ReturnType<typeof setTimeout> | null = null
-    return (...args: any[]) => {
-      if (timer) clearTimeout(timer)
-      timer = setTimeout(() => {
-        fn(...args)
-      }, delay)
-    }
-  }
 
   const getMember = async (name: string) => {
     const sendData = {
@@ -1163,10 +1154,6 @@
     })
   }
 
-  const debouncedGetMember = debounce((val: string) => {
-    getMember(val)
-  }, 300)
-
   const filterAccount = (val: string, update: Function, abort: Function) => {
     const needle = val.trim().toLowerCase()
 
@@ -1176,7 +1163,7 @@
     }
 
     update(() => {
-      debouncedGetMember(needle)
+      getMember(needle)
     })
   }
 

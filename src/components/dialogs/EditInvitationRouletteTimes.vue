@@ -25,7 +25,7 @@
             map-options
             hide-selected
             fill-input
-            input-debounce="0"
+            input-debounce="600"
             @filter="filterAccount"
             @input-value="setAccount"
             @update:model-value="getMemberInfo('add')"
@@ -214,9 +214,6 @@
   }
 
   async function onEditInvitationRouletteTimes(type: "add" | "remove") {
-    //搜尋會員
-    await getMember("")
-
     // 根据类型设置不同的标题和配置
     dialogData.add.type = type
     dialogData.add.id = 0
@@ -293,16 +290,6 @@
     }[]
   >([])
 
-  function debounce(fn: Function, delay: number) {
-    let timer: ReturnType<typeof setTimeout> | null = null
-    return (...args: any[]) => {
-      if (timer) clearTimeout(timer)
-      timer = setTimeout(() => {
-        fn(...args)
-      }, delay)
-    }
-  }
-
   // 搜尋會員
   const getMember = async (name: string) => {
     const sendData = {
@@ -326,8 +313,6 @@
     })
   }
 
-  const debouncedGetMember = debounce(getMember, 300)
-
   const filterAccount = (val: string, update: Function, abort: Function) => {
     const needle = val.trim().toLowerCase()
 
@@ -337,7 +322,7 @@
     }
 
     update(() => {
-      debouncedGetMember(needle)
+      getMember(needle)
     })
   }
 

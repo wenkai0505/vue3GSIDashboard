@@ -71,7 +71,7 @@
             map-options
             hide-selected
             fill-input
-            input-debounce="0"
+            input-debounce="600"
             @filter="filterAccount"
             @input-value="setAccount"
             @update:model-value="getMemberInfo('add')"
@@ -241,12 +241,6 @@
   const store = useQueryStore()
 
   onMounted(async () => {
-    store.getCurrencyList()
-    await store.getMemberLevel()
-
-    //取得會員標籤
-    getMemberTag()
-
     //錢包類型
     numberEnumToArray(BONUS_WALLET_TYPE.Enums).forEach((item) => {
       dropdownData.walletList.push({
@@ -365,7 +359,12 @@
     closeDialog: closeAddDialog
   } = useDialog()
 
-  function onAdd() {
+  async function onAdd() {
+    store.getCurrencyList()
+    await store.getMemberLevel()
+
+    //取得會員標籤
+    getMemberTag()
     dialogData.add.id = 0
     //dialogData.add.currency_id = 0
     dialogData.add.amount = 0
@@ -574,16 +573,6 @@
   >([])
   //const stringOptions = ref([])
 
-  function debounce(fn: Function, delay: number) {
-    let timer: ReturnType<typeof setTimeout> | null = null
-    return (...args: any[]) => {
-      if (timer) clearTimeout(timer)
-      timer = setTimeout(() => {
-        fn(...args)
-      }, delay)
-    }
-  }
-
   const getMember = async (name: string) => {
     const sendData = {
       type: 1,
@@ -606,10 +595,6 @@
     })
   }
 
-  const debouncedGetMember = debounce((val: string) => {
-    getMember(val)
-  }, 300)
-
   const filterAccount = (val: string, update: Function, abort: Function) => {
     const needle = val.trim().toLowerCase() // 避免空格誤觸
 
@@ -619,7 +604,7 @@
     }
 
     update(() => {
-      debouncedGetMember(needle)
+      getMember(needle)
     })
   }
 
