@@ -377,6 +377,8 @@ export default {
     "add": "增加",
     "subtract": "扣除",
     "current_times": "當前次數",
+    "free_round_active": "已生效",
+    "free_round_closed": "已關閉",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -559,7 +561,7 @@ export default {
     "gcashHome": "Gcash首頁",
     "shareholder_proxy": "股東代理",
     "commission_rate_setting": "佔成設定",
-    "account _settings": "帳號設定",
+    "account_settings": "帳號設定",
     "commission_details": "佣金明細",
     "internal_popup": "內部彈窗",
     "ai_features": "AI功能",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "聊天室",
     "product_management_image": "產品管理入口圖",
     "category_management": "類別管理",
-    "invitation_roulette_adjustment": "旋轉次數調整"
+    "invitation_roulette_adjustment": "旋轉次數調整",
+    "free_round": "免費旋轉",
+    "free_game": "免費遊戲"
   },
   "btn": {
     "query": "篩選",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "遊戲代碼",
     "product_game_name": "遊戲名稱",
     "issue": "期號",
-    "player_betting_status": "玩家自我投注限制狀態"
+    "player_betting_status": "玩家自我投注限制狀態",
+    "betting_amount_per_line": "每線投注金額",
+    "end_time": "結束時間",
+    "start_time": "開始時間"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "異動次數",
     "spin_count_after": "異動後次數",
     "change_at": "異動時間",
-    "platform_currency": "站台幣別"
+    "platform_currency": "站台幣別",
+    "given_time": "贈送次數",
+    "used": "已使用"
   },
   "message": {
     "success": "成功",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "「活躍會員數」不可為空",
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢",
-    "error_code_332002": "請待結算完成後查看"
+    "error_code_332002": "請待結算完成後查看",
+    "please_select_the_bet_amount": "請選擇投注金額",
+    "please_select_product": "請選擇產品",
+    "please_enter_the_number_of_gifts": "請輸入贈送次數",
+    "please_select_game": "請選擇遊戲",
+    "please_enter_the_start_time": "請輸入開始時間",
+    "please_enter_the_end_time": "請輸入結束時間"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "合營代理返佣",
     "referral_rebate": "上級返佣",
     "bouns_gift": "禮金",
-    "profit_sharing_commission": "合盈股東返佣"
+    "profit_sharing_commission": "合盈股東返佣",
+    "free_round": "免費旋轉下注"
   },
   "kyc_type": {
     "id": "身分證",

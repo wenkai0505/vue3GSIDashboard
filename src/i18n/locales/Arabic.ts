@@ -559,7 +559,7 @@ export default {
     "gcashHome": "الصفحة الرئيسية - Gcash",
     "shareholder_proxy": "وكيل المساهمين",
     "commission_rate_setting": "إعداد نسبة العمولة",
-    "account _settings": "إعدادات الحساب",
+    "account_settings": "إعدادات الحساب",
     "commission_details": "تفاصيل العمولة",
     "internal_popup": "نافذة منبثقة داخلية",
     "ai_features": "ميزات الذكاء الاصطناعي",
@@ -587,7 +587,8 @@ export default {
     "chat_room": "غرفة الدردشة",
     "product_management_image": "صورة مدخل إدارة المنتج",
     "category_management": "إدارة الفئات",
-    "invitation_roulette_adjustment": ""
+    "invitation_roulette_adjustment": "",
+    "free_game": "لعبة مجانية"
   },
   "btn": {
     "query": "المعلمات",
@@ -1627,7 +1628,8 @@ export default {
     "the_number_active_members_cannot_less": "لا يمكن أن يكون عدد الأعضاء النشطين أقل من أو يساوي",
     "active_member_cannot_empty": "عدد الأعضاء النشطين لا يمكن أن يكون فارغًا",
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
-    "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة."
+    "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
+    "error_code_332002": ""
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -1845,6 +1847,7 @@ export default {
     "membership_level": "مستوى العضوية",
     "please_enter_reward_amount": "يرجى إدخال مبلغ المكافأة",
     "please_enter_active_members": "يرجى إدخال عدد الأعضاء النشطين",
+    "adjustment_times": "",
     "bonus_type": "نوع المكافأة",
     "ad_options": "خيارات الإعلان",
     "accept": "قبول",
@@ -2161,7 +2164,8 @@ export default {
     "affiliate_agent_rebate": "عمولة التعاون مع الوكلاء",
     "referral_rebate": "عمولة الإحالة",
     "bouns_gift": "هدية المكافأة",
-    "profit_sharing_commission": "عمولة تقاسم الأرباح"
+    "profit_sharing_commission": "عمولة تقاسم الأرباح",
+    "free_round": "رهان التدوير المجاني"
   },
   "kyc_type": {
     "id": "بطاقة الهوية",
@@ -2237,7 +2241,8 @@ export default {
     "job_type_details": "تفاصيل نوع الوظيفة",
     "income_source_details": "تفاصيل مصدر الدخل",
     "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
-    "cpf": "CPF"
+    "cpf": "CPF",
+    "registered_ip": ""
   },
   "member_customize_column": {
     "male": "ذكر",
@@ -2392,7 +2397,11 @@ export default {
     "success": "نجاح",
     "failed": "فشل"
   },
-  "progress_status": {},
+  "progress_status": {
+    "not_started": "",
+    "in_progress": "",
+    "ended": ""
+  },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "مفتاح التحكم في مخاطر السحب",
     "withdrawal_risk_control_conditions": "شروط التحكم في مخاطر السحب",
