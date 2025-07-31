@@ -377,6 +377,8 @@ export default {
     "add": "追加する",
     "subtract": "差し引く",
     "current_times": "現在の回数",
+    "free_round_active": "有効",
+    "free_round_closed": "閉じられた",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -559,7 +561,7 @@ export default {
     "gcashHome": "Gcash ホームページ",
     "shareholder_proxy": "株主代理人",
     "commission_rate_setting": "分配率設定",
-    "account _settings": "アカウント設定",
+    "account_settings": "アカウント設定",
     "commission_details": "手数料明細",
     "internal_popup": "内部ポップアップ",
     "ai_features": "AI機能",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "チャットルーム",
     "product_management_image": "製品管理エントリー画像",
     "category_management": "カテゴリ管理",
-    "invitation_roulette_adjustment": "ルーレット回転調整"
+    "invitation_roulette_adjustment": "ルーレット回転調整",
+    "free_round": "無料回転",
+    "free_game": "無料ゲーム"
   },
   "btn": {
     "query": "フィルター",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "ゲームコード",
     "product_game_name": "ゲーム名",
     "issue": "発行",
-    "player_betting_status": "プレイヤー自己ベッティング制限状況"
+    "player_betting_status": "プレイヤー自己ベッティング制限状況",
+    "betting_amount_per_line": "1ラインあたりの賭け金額",
+    "end_time": "終了時間",
+    "start_time": "開始時間"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "変更回数",
     "spin_count_after": "変更後の回転数",
     "change_at": "変更時間",
-    "platform_currency": "プラットフォーム通貨"
+    "platform_currency": "プラットフォーム通貨",
+    "given_time": "จำนวนที่ให้",
+    "used": "ใช้แล้ว"
   },
   "message": {
     "success": "成功",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "「アクティブ会員数」は空にできません",
     "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
     "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。",
-    "error_code_332002": "決済が完了したら再度ご確認ください。"
+    "error_code_332002": "決済が完了したら再度ご確認ください。",
+    "please_select_the_bet_amount": "ベット金額を選択してください",
+    "please_select_product": "製品を選択してください",
+    "please_enter_the_number_of_gifts": "ギフトの数を入力してください",
+    "please_select_game": "ゲームを選択してください",
+    "please_enter_the_start_time": "開始時間を入力してください",
+    "please_enter_the_end_time": "終了時間を入力してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "エージェント協業コミッション",
     "referral_rebate": "紹介手数料",
     "bouns_gift": "贈与金",
-    "profit_sharing_commission": "株主への利益還元リベート"
+    "profit_sharing_commission": "株主への利益還元リベート",
+    "free_round": "無料スピンベット"
   },
   "kyc_type": {
     "id": "IDカード",
@@ -2530,7 +2546,7 @@ export default {
     "RESOURCE_LOCKED": "リソースがロックされています",
     "INTERNAL_SERVER_ERROR": "内部サーバーエラー",
     "P_CHECK_DECIMAL_PLACES": "小数点第2位チェック",
-    "P_MAX_IMAGE_QUANTITY": "最大で写真をアップロード",
+    "P_MAX_IMAGE_QUANTITY": "最も多くの写真をアップロードする",
     "P_INVALID_DEPOSIT_AMOUNT": "無効な入金額: 許容範囲を超えています",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "メンバーによるレビューとコーディングが不十分",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "元のパスワードが間違っています。",
@@ -2548,6 +2564,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額は100より大きく10000より小さくなければなりません",
     "P_AMOUNT_MUST_BE_INTEGER": "金額は整数でなければなりません",
     "P_PAYMENT_ERROR": "支払いエラー",
-    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です"
+    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です",
+    "P_REFERRAL_CODE_NOT_EXIST": "紹介コードが存在しません",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません"
   }
 };

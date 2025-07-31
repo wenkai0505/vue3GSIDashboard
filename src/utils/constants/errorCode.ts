@@ -204,6 +204,8 @@ export enum Enums {
   A_ANNOUNCEMENT_DETAIL_LANG_NOT_ALLOWED = 333003,
   /** 需要用户身份验证 */
   P_USER_AUTH_REQUIRED = 401008,
+  /** 推薦碼不存在 */
+  P_REFERRAL_CODE_NOT_EXIST = 403009,
 
   /*會員端*/
   /** 用戶已停用 */
@@ -287,7 +289,9 @@ export enum Enums {
   /** 呼叫外部GS1 API失敗 */
   GS1APIErrorCode = 400001002,
   /**下級會員代理額度不足 */
-  P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA = 409006
+  P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA = 409006,
+  /**限制額度不可低於當前累積額度 */
+  P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION = 409007
 }
 
 export const I18nKeys: Partial<Record<Enums, string>> = {
@@ -400,6 +404,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_ANNOUNCEMENT_DETAIL_HAS_DUPLICATE_LANG]: "error_message.A_ANNOUNCEMENT_DETAIL_HAS_DUPLICATE_LANG",
   [Enums.A_ANNOUNCEMENT_DETAIL_LANG_NOT_ALLOWED]: "error_message.A_ANNOUNCEMENT_DETAIL_LANG_NOT_ALLOWED",
   [Enums.P_USER_AUTH_REQUIRED]: "error_message.P_USER_AUTH_REQUIRED",
+  [Enums.P_REFERRAL_CODE_NOT_EXIST]: "error_message.P_REFERRAL_CODE_NOT_EXIST",
 
   [Enums.P_USER_IS_DISABLE]: "error_message.P_USER_IS_DISABLE",
   [Enums.P_USER_IS_BAN]: "error_message.P_USER_IS_BAN",
@@ -443,5 +448,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.GS1NoSuchConfigErrorCode]: "error_message.GS1NoSuchConfigErrorCode",
   [Enums.GS1APIErrorCode]: "error_message.GS1APIErrorCode",
   [Enums.P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA]:
-    "error_message.P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA"
+    "error_message.P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA",
+  [Enums.P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION]:
+    "error_message.P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION"
 }
