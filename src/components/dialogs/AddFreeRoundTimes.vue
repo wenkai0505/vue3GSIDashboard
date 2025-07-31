@@ -241,12 +241,6 @@
   const store = useQueryStore()
 
   onMounted(async () => {
-    store.getCurrencyList()
-    await store.getMemberLevel()
-
-    //搜尋會員
-    getMember("")
-
     eventbus.on("handleAddFreeRoundTimesShow", (show) => {
       if (show) {
         onAdd()
@@ -356,7 +350,11 @@
     closeDialog: closeAddDialog
   } = useDialog()
 
-  function onAdd() {
+  async function onAdd() {
+    store.getCurrencyList()
+    await store.getMemberLevel()
+    //搜尋會員
+    getMember("")
     dialogData.add.member_id = 0
     dialogData.add.currency_id = 0
     dialogData.add.product_code = 0
