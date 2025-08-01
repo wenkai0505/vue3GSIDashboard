@@ -559,7 +559,7 @@ export default {
     "gcashHome": "Halaman Utama Gcash",
     "shareholder_proxy": "Proksi Pemegang Saham",
     "commission_rate_setting": "Tetapan Kadar Komisen",
-    "account _settings": "Tetapan Akaun",
+    "account_settings": "Tetapan Akaun",
     "commission_details": "Butiran Komisen",
     "internal_popup": "Popup Dalaman",
     "ai_features": "Ciri-ciri AI",
@@ -587,7 +587,8 @@ export default {
     "chat_room": "Bilik sembang",
     "product_management_image": "Imej Akses Pengurusan Produk",
     "category_management": "Pengurusan Kategori",
-    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette"
+    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette",
+    "free_game": "Game Percuma"
   },
   "btn": {
     "query": "Parameter",
@@ -2163,7 +2164,8 @@ export default {
     "affiliate_agent_rebate": "Komisen Kerjasama Ejen",
     "referral_rebate": "Komisen Rujukan",
     "bouns_gift": "Hadiah Bonus",
-    "profit_sharing_commission": "Rebat Pembahagian Keuntungan kepada Pemegang Saham"
+    "profit_sharing_commission": "Rebat Pembahagian Keuntungan kepada Pemegang Saham",
+    "free_round": "Pertaruhan Putaran Percuma"
   },
   "kyc_type": {
     "id": "Kad Pengenalan",
@@ -2530,7 +2532,7 @@ export default {
     "RESOURCE_LOCKED": "Sumber dikunci",
     "INTERNAL_SERVER_ERROR": "Ralat pelayan dalaman",
     "P_CHECK_DECIMAL_PLACES": "Semakan tempat perpuluhan kedua",
-    "P_MAX_IMAGE_QUANTITY": "Muat naik gambar paling banyak",
+    "P_MAX_IMAGE_QUANTITY": "Muat naik gambar terbanyak",
     "P_INVALID_DEPOSIT_AMOUNT": "Amaun deposit tidak sah: melebihi julat yang dibenarkan",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Semakan dan pengekodan ahli tidak mencukupi",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata laluan asal tidak betul.",
@@ -2548,6 +2550,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya mestilah lebih daripada 100 dan kurang daripada 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya mestilah integer",
     "P_PAYMENT_ERROR": "Ralat Pembayaran",
-    "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan"
+    "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan",
+    "P_REFERRAL_CODE_NOT_EXIST": "Kod rujukan tidak wujud",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Had tidak boleh lebih rendah daripada had terkumpul semasa"
   }
 };

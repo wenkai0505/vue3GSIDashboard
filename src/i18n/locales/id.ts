@@ -377,6 +377,8 @@ export default {
     "add": "Tambah",
     "subtract": "Mengurangi",
     "current_times": "Jumlah Saat Ini",
+    "free_round_active": "Activo",
+    "free_round_closed": "Cerrado",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -559,7 +561,7 @@ export default {
     "gcashHome": "Gcash Beranda",
     "shareholder_proxy": "Perwakilan Pemegang Saham",
     "commission_rate_setting": "Pengaturan Persentase Komisi",
-    "account _settings": "Pengaturan Akun",
+    "account_settings": "Pengaturan Akun",
     "commission_details": "Rincian Komisi",
     "internal_popup": "Popup Internal",
     "ai_features": "Fitur AI",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Ruang obrolan",
     "product_management_image": "Gambar Entri Manajemen Produk",
     "category_management": "Manajemen Kategori",
-    "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette"
+    "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette",
+    "free_round": "Ronda Gratis",
+    "free_game": "Game Gratis"
   },
   "btn": {
     "query": "parameter",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "Kode Permainan",
     "product_game_name": "Nama Permainan",
     "issue": "Masalah",
-    "player_betting_status": "Status Batas Taruhan Mandiri Pemain"
+    "player_betting_status": "Status Batas Taruhan Mandiri Pemain",
+    "betting_amount_per_line": "Monto de apuesta por línea",
+    "end_time": "Hora de finalización",
+    "start_time": "Hora de inicio"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "Jumlah Putaran",
     "spin_count_after": "Putaran Setelah Perubahan",
     "change_at": "Waktu Perubahan",
-    "platform_currency": "Mata Uang Platform"
+    "platform_currency": "Mata Uang Platform",
+    "given_time": "Veces otorgadas",
+    "used": "Usado"
   },
   "message": {
     "success": "Sukses",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "Jumlah anggota aktif tidak boleh kosong",
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
     "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
-    "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai."
+    "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai.",
+    "please_select_the_bet_amount": "Por favor seleccione el monto de la apuesta",
+    "please_select_product": "Por favor seleccione el producto",
+    "please_enter_the_number_of_gifts": "Por favor ingrese el número de regalos",
+    "please_select_game": "Por favor seleccione el juego",
+    "please_enter_the_start_time": "Por favor ingrese la hora de inicio",
+    "please_enter_the_end_time": "Por favor ingrese la hora de finalización"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "Komisi Kolaborasi Agen",
     "referral_rebate": "Komisi Rujukan",
     "bouns_gift": "Hadiah Bonus",
-    "profit_sharing_commission": "Rebat bagi Pemegang Saham"
+    "profit_sharing_commission": "Rebat bagi Pemegang Saham",
+    "free_round": "Taruhan Putaran Gratis"
   },
   "kyc_type": {
     "id": "Kartu ID",
@@ -2530,7 +2546,7 @@ export default {
     "RESOURCE_LOCKED": "Sumber daya terkunci",
     "INTERNAL_SERVER_ERROR": "Kesalahan server internal",
     "P_CHECK_DECIMAL_PLACES": "Pemeriksaan tempat desimal kedua",
-    "P_MAX_IMAGE_QUANTITY": "Unggah gambar maksimal",
+    "P_MAX_IMAGE_QUANTITY": "Unggah gambar sebanyak-banyaknya",
     "P_INVALID_DEPOSIT_AMOUNT": "Jumlah setoran tidak valid: melebihi rentang yang diizinkan",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Tinjauan dan pengkodean anggota tidak memadai",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata sandi aslinya salah.",
@@ -2548,6 +2564,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya harus lebih besar dari 100 dan kurang dari 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya harus berupa bilangan bulat",
     "P_PAYMENT_ERROR": "Kesalahan Pembayaran",
-    "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan"
+    "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan",
+    "P_REFERRAL_CODE_NOT_EXIST": "Kode rujukan tidak ada",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini"
   }
 };

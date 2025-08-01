@@ -559,7 +559,7 @@ export default {
     "gcashHome": "الصفحة الرئيسية - Gcash",
     "shareholder_proxy": "وكيل المساهمين",
     "commission_rate_setting": "إعداد نسبة العمولة",
-    "account _settings": "إعدادات الحساب",
+    "account_settings": "إعدادات الحساب",
     "commission_details": "تفاصيل العمولة",
     "internal_popup": "نافذة منبثقة داخلية",
     "ai_features": "ميزات الذكاء الاصطناعي",
@@ -587,7 +587,8 @@ export default {
     "chat_room": "غرفة الدردشة",
     "product_management_image": "صورة مدخل إدارة المنتج",
     "category_management": "إدارة الفئات",
-    "invitation_roulette_adjustment": ""
+    "invitation_roulette_adjustment": "",
+    "free_game": "لعبة مجانية"
   },
   "btn": {
     "query": "المعلمات",
@@ -2163,7 +2164,8 @@ export default {
     "affiliate_agent_rebate": "عمولة التعاون مع الوكلاء",
     "referral_rebate": "عمولة الإحالة",
     "bouns_gift": "هدية المكافأة",
-    "profit_sharing_commission": "عمولة تقاسم الأرباح"
+    "profit_sharing_commission": "عمولة تقاسم الأرباح",
+    "free_round": "رهان التدوير المجاني"
   },
   "kyc_type": {
     "id": "بطاقة الهوية",
@@ -2548,6 +2550,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "يجب أن يكون المبلغ أكبر من 100 وأقل من 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "يجب أن يكون المبلغ عددًا صحيحًا",
     "P_PAYMENT_ERROR": "خطأ في الدفع",
-    "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم"
+    "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم",
+    "P_REFERRAL_CODE_NOT_EXIST": "رمز الإحالة غير موجود",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "لا يمكن أن يكون الحد أقل من الحد المتراكم الحالي"
   }
 };

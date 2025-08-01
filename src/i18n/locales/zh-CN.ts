@@ -377,6 +377,8 @@ export default {
     "add": "增加",
     "subtract": "扣除",
     "current_times": "當前次數",
+    "free_round_active": "已生效",
+    "free_round_closed": "已關閉",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -559,7 +561,7 @@ export default {
     "gcashHome": "Gcash首页",
     "shareholder_proxy": "股东代理",
     "commission_rate_setting": "占成设定",
-    "account _settings": "账号设定",
+    "account_settings": "账号设定",
     "commission_details": "佣金明细",
     "internal_popup": "内部弹窗",
     "ai_features": "AI功能",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "聊天室",
     "product_management_image": "产品管理入口图",
     "category_management": "类别管理",
-    "invitation_roulette_adjustment": "旋轉次數調整"
+    "invitation_roulette_adjustment": "旋轉次數調整",
+    "free_round": "免費旋轉",
+    "free_game": "免费游戏"
   },
   "btn": {
     "query": "筛选",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "游戏代码",
     "product_game_name": "游戏名称",
     "issue": "期號",
-    "player_betting_status": "玩家自我投注限制状态"
+    "player_betting_status": "玩家自我投注限制状态",
+    "betting_amount_per_line": "每线投注金额",
+    "end_time": "结束时间",
+    "start_time": "开始时间"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "異動次數",
     "spin_count_after": "異動後次數",
     "change_at": "異動時間",
-    "platform_currency": "站台幣別"
+    "platform_currency": "站台幣別",
+    "given_time": "贈送次數",
+    "used": "已使用"
   },
   "message": {
     "success": "成功",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "「活跃会员数」不可为空",
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "游戏商尚未支援此功能，请联繫客服查询",
-    "error_code_332002": "请待结算完成后查看"
+    "error_code_332002": "请待结算完成后查看",
+    "please_select_the_bet_amount": "请选投注金额",
+    "please_select_product": "请选择产品",
+    "please_enter_the_number_of_gifts": "请输入赠送次数",
+    "please_select_game": "请选择游戏",
+    "please_enter_the_start_time": "请输入开始时间",
+    "please_enter_the_end_time": "请输入结束时间"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "合营代理返佣",
     "referral_rebate": "上级返佣",
     "bouns_gift": "礼金",
-    "profit_sharing_commission": "合盈股东返佣"
+    "profit_sharing_commission": "合盈股东返佣",
+    "free_round": "免費旋轉下注"
   },
   "kyc_type": {
     "id": "身分证",
@@ -2548,6 +2564,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金额必须大于100且小于10000",
     "P_AMOUNT_MUST_BE_INTEGER": "金额必须为整数",
     "P_PAYMENT_ERROR": "支付错误",
-    "P_USER_AUTH_REQUIRED": "用户需做身分验证"
+    "P_USER_AUTH_REQUIRED": "用户需做身分验证",
+    "P_REFERRAL_CODE_NOT_EXIST": "推荐码不存在",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制额度不可低于当前累积额度"
   }
 };
