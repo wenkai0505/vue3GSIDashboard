@@ -1344,7 +1344,8 @@ export default {
     "change_at": "Hora de Mudança",
     "platform_currency": "Moeda da Plataforma",
     "given_time": "Bilangan yang diberikan",
-    "used": "Digunakan"
+    "used": "Digunakan",
+    "bet_source": "Fonte da aposta"
   },
   "message": {
     "success": "Sucesso",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "O valor deve ser maior que 100 e menor que 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "O valor deve ser um número inteiro",
     "P_PAYMENT_ERROR": "Erro de pagamento",
-    "P_USER_AUTH_REQUIRED": "A verificação da identidade do usuário é necessária"
+    "P_USER_AUTH_REQUIRED": "A verificação da identidade do usuário é necessária",
+    "P_REFERRAL_CODE_NOT_EXIST": "O código de referência não existe",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "O limite não pode ser inferior ao limite acumulado atual"
   }
 };

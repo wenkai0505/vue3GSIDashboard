@@ -1336,7 +1336,8 @@ export default {
     "spin_count": "",
     "spin_count_after": "",
     "change_at": "",
-    "platform_currency": ""
+    "platform_currency": "",
+    "bet_source": ""
   },
   "message": {
     "success": "",

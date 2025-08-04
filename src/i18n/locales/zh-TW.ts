@@ -1344,7 +1344,8 @@ export default {
     "change_at": "異動時間",
     "platform_currency": "站台幣別",
     "given_time": "贈送次數",
-    "used": "已使用"
+    "used": "已使用",
+    "bet_source": "投注來源"
   },
   "message": {
     "success": "成功",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額必須大於100且小於10000",
     "P_AMOUNT_MUST_BE_INTEGER": "金額必須為整數",
     "P_PAYMENT_ERROR": "支付錯誤",
-    "P_USER_AUTH_REQUIRED": "用戶需做身分驗證"
+    "P_USER_AUTH_REQUIRED": "用戶需做身分驗證",
+    "P_REFERRAL_CODE_NOT_EXIST": "推薦碼不存在",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制額度不可低於當前累積額度"
   }
 };

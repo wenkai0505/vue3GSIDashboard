@@ -1336,7 +1336,8 @@ export default {
     "spin_count": "",
     "spin_count_after": "",
     "change_at": "",
-    "platform_currency": "عملة المنصة"
+    "platform_currency": "عملة المنصة",
+    "bet_source": "مصدر الرهان"
   },
   "message": {
     "success": "تمت العملية بنجاح",
@@ -2550,6 +2551,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "يجب أن يكون المبلغ أكبر من 100 وأقل من 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "يجب أن يكون المبلغ عددًا صحيحًا",
     "P_PAYMENT_ERROR": "خطأ في الدفع",
-    "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم"
+    "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم",
+    "P_REFERRAL_CODE_NOT_EXIST": "رمز الإحالة غير موجود",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "لا يمكن أن يكون الحد أقل من الحد المتراكم الحالي"
   }
 };

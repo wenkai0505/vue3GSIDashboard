@@ -1344,7 +1344,8 @@ export default {
     "change_at": "Waktu Perubahan",
     "platform_currency": "Mata Uang Platform",
     "given_time": "Veces otorgadas",
-    "used": "Usado"
+    "used": "Usado",
+    "bet_source": "Sumber Taruhan"
   },
   "message": {
     "success": "Sukses",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya harus lebih besar dari 100 dan kurang dari 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya harus berupa bilangan bulat",
     "P_PAYMENT_ERROR": "Kesalahan Pembayaran",
-    "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan"
+    "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan",
+    "P_REFERRAL_CODE_NOT_EXIST": "Kode rujukan tidak ada",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini"
   }
 };

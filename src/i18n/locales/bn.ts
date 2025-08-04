@@ -1336,7 +1336,8 @@ export default {
     "spin_count": "ঘূর্ণন সংখ্যা",
     "spin_count_after": "পরিবর্তনের পর ঘূর্ণন সংখ্যা",
     "change_at": "পরিবর্তনের সময়",
-    "platform_currency": "প্ল্যাটফর্মের মুদ্রা"
+    "platform_currency": "প্ল্যাটফর্মের মুদ্রা",
+    "bet_source": "বেট উৎস"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -2550,6 +2551,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "",
     "P_AMOUNT_MUST_BE_INTEGER": "",
     "P_PAYMENT_ERROR": "",
-    "P_USER_AUTH_REQUIRED": ""
+    "P_USER_AUTH_REQUIRED": "",
+    "P_REFERRAL_CODE_NOT_EXIST": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": ""
   }
 };

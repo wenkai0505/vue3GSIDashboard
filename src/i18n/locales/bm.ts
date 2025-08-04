@@ -1336,7 +1336,8 @@ export default {
     "spin_count": "Jumlah Putaran",
     "spin_count_after": "Putaran Setelah Perubahan",
     "change_at": "Waktu Perubahan",
-    "platform_currency": "Mata Wang Platform"
+    "platform_currency": "Mata Wang Platform",
+    "bet_source": "Sumber Pertaruhan"
   },
   "message": {
     "success": "Berjaya",
@@ -2550,6 +2551,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya mestilah lebih daripada 100 dan kurang daripada 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya mestilah integer",
     "P_PAYMENT_ERROR": "Ralat Pembayaran",
-    "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan"
+    "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan",
+    "P_REFERRAL_CODE_NOT_EXIST": "Kod rujukan tidak wujud",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Had tidak boleh lebih rendah daripada had terkumpul semasa"
   }
 };

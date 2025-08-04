@@ -1344,7 +1344,8 @@ export default {
     "change_at": "Thời gian thay đổi",
     "platform_currency": "Loại tiền tệ của nền tảng",
     "given_time": "제공된 횟수",
-    "used": "사용됨"
+    "used": "사용됨",
+    "bet_source": "Nguồn cược"
   },
   "message": {
     "success": "Thành công",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Số tiền phải lớn hơn 100 và nhỏ hơn 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Số tiền phải là số nguyên",
     "P_PAYMENT_ERROR": "Lỗi thanh toán",
-    "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng"
+    "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng",
+    "P_REFERRAL_CODE_NOT_EXIST": "Mã giới thiệu không tồn tại",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Giới hạn không thể thấp hơn giới hạn tích lũy hiện tại"
   }
 };

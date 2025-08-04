@@ -1344,7 +1344,8 @@ export default {
     "change_at": "เวลาเปลี่ยนแปลง",
     "platform_currency": "สกุลเงินของแพลตฟอร์ม",
     "given_time": "Số lần đã cho",
-    "used": "Đã sử dụng"
+    "used": "Đã sử dụng",
+    "bet_source": "แหล่งที่มาของการเดิมพัน"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "จำนวนเงินต้องมากกว่า 100 และน้อยกว่า 10,000",
     "P_AMOUNT_MUST_BE_INTEGER": "จำนวนเงินจะต้องเป็นจำนวนเต็ม",
     "P_PAYMENT_ERROR": "ข้อผิดพลาดในการชำระเงิน",
-    "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้"
+    "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้",
+    "P_REFERRAL_CODE_NOT_EXIST": "รหัสอ้างอิงไม่มีอยู่",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "วงเงินต้องไม่ต่ำกว่าวงเงินสะสมปัจจุบัน"
   }
 };

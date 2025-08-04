@@ -1344,7 +1344,8 @@ export default {
     "change_at": "Hora de Cambio",
     "platform_currency": "Moneda de la plataforma",
     "given_time": "Vezes dadas",
-    "used": "Usado"
+    "used": "Usado",
+    "bet_source": "Fuente de apuesta"
   },
   "message": {
     "success": "Éxito",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "El importe debe ser mayor a 100 y menor a 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "El importe debe ser un número entero",
     "P_PAYMENT_ERROR": "Error de pago",
-    "P_USER_AUTH_REQUIRED": "Se requiere verificación de identidad del usuario"
+    "P_USER_AUTH_REQUIRED": "Se requiere verificación de identidad del usuario",
+    "P_REFERRAL_CODE_NOT_EXIST": "El código de referencia no existe",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "El límite no puede ser inferior al límite acumulado actual"
   }
 };

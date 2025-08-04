@@ -1344,7 +1344,8 @@ export default {
     "change_at": "変更時間",
     "platform_currency": "プラットフォーム通貨",
     "given_time": "จำนวนที่ให้",
-    "used": "ใช้แล้ว"
+    "used": "ใช้แล้ว",
+    "bet_source": "ベット元"
   },
   "message": {
     "success": "成功",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額は100より大きく10000より小さくなければなりません",
     "P_AMOUNT_MUST_BE_INTEGER": "金額は整数でなければなりません",
     "P_PAYMENT_ERROR": "支払いエラー",
-    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です"
+    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です",
+    "P_REFERRAL_CODE_NOT_EXIST": "紹介コードが存在しません",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません"
   }
 };

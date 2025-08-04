@@ -1344,7 +1344,8 @@ export default {
     "change_at": "Change Time",
     "platform_currency": "Platform Currency",
     "given_time": "Given Times",
-    "used": "Used"
+    "used": "Used",
+    "bet_source": "Bet Source"
   },
   "message": {
     "success": "Success",
@@ -2564,6 +2565,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "The amount must be greater than 100 and less than 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "The amount must be an integer",
     "P_PAYMENT_ERROR": "Payment Error",
-    "P_USER_AUTH_REQUIRED": "User identity verification is required"
+    "P_USER_AUTH_REQUIRED": "User identity verification is required",
+    "P_REFERRAL_CODE_NOT_EXIST": "Referral code does not exist",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "The limit cannot be lower than the current accumulated limit"
   }
 };
