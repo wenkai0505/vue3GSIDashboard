@@ -587,7 +587,8 @@ export default {
     "chat_room": "",
     "product_management_image": "",
     "category_management": "",
-    "invitation_roulette_adjustment": "Pagsasaayos ng Pag-ikot ng Roulette"
+    "invitation_roulette_adjustment": "Pagsasaayos ng Pag-ikot ng Roulette",
+    "free_game": "Libreng Laro"
   },
   "btn": {
     "query": "",
@@ -1627,7 +1628,8 @@ export default {
     "the_number_active_members_cannot_less": "",
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": "",
-    "error_code_332001": ""
+    "error_code_332001": "",
+    "error_code_332002": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2162,7 +2164,8 @@ export default {
     "affiliate_agent_rebate": "",
     "referral_rebate": "",
     "bouns_gift": "",
-    "profit_sharing_commission": ""
+    "profit_sharing_commission": "",
+    "free_round": "Libreng Taya sa Paikot"
   },
   "kyc_type": {
     "id": "",
@@ -2394,7 +2397,11 @@ export default {
     "success": "",
     "failed": ""
   },
-  "progress_status": {},
+  "progress_status": {
+    "not_started": "",
+    "in_progress": "",
+    "ended": ""
+  },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "",
     "withdrawal_risk_control_conditions": "",
