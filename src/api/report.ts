@@ -754,8 +754,8 @@ export const getDailyOverviewtReportList = async (params: Request.GetDailyOvervi
   const { genTimeFormat } = useCommon()
   const payload = {
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     gaming_site: params.gaming_site,
     offset: params.offset,
     size: params.size
