@@ -377,6 +377,8 @@ export default {
     "add": "Adicionar",
     "subtract": "Subtrair",
     "current_times": "Tempos Atuais",
+    "free_round_active": "Aktif",
+    "free_round_closed": "Ditutup",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Sala de bate-papo",
     "product_management_image": "Imagem de entrada de gerenciamento de produtos",
     "category_management": "Gerenciamento de Categorias",
-    "invitation_roulette_adjustment": "Ajuste de Giro de Roleta"
+    "invitation_roulette_adjustment": "Ajuste de Giro de Roleta",
+    "free_round": "Pusing Percuma",
+    "free_game": "Jogo Grátis"
   },
   "btn": {
     "query": "parâmetros",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "Código do Jogo",
     "product_game_name": "Nome do Jogo",
     "issue": "Edição",
-    "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador"
+    "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador",
+    "betting_amount_per_line": "Jumlah pertaruhan setiap baris",
+    "end_time": "Waktu akhir",
+    "start_time": "Waktu mula"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "Número de Giros",
     "spin_count_after": "Giros Depois da Mudança",
     "change_at": "Hora de Mudança",
-    "platform_currency": "Moeda da Plataforma"
+    "platform_currency": "Moeda da Plataforma",
+    "given_time": "Bilangan yang diberikan",
+    "used": "Digunakan"
   },
   "message": {
     "success": "Sucesso",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "O número de membros ativos não pode estar vazio",
     "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
     "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut.",
-    "error_code_332002": "Sila semak semula selepas penyelesaian selesai."
+    "error_code_332002": "Sila semak semula selepas penyelesaian selesai.",
+    "please_select_the_bet_amount": "Sila pilih jumlah pertaruhan",
+    "please_select_product": "Sila pilih produk",
+    "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",
+    "please_select_game": "Sila pilih permainan",
+    "please_enter_the_start_time": "Sila masukkan waktu mula",
+    "please_enter_the_end_time": "Sila masukkan waktu akhir"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "Comissão de Colaboração com Agente",
     "referral_rebate": "Comissão de Indicação",
     "bouns_gift": "Presente de Bônus",
-    "profit_sharing_commission": "Reembolso de divisão de lucros aos acionistas"
+    "profit_sharing_commission": "Reembolso de divisão de lucros aos acionistas",
+    "free_round": "Aposta de giros grátis"
   },
   "kyc_type": {
     "id": "Carteira de identidade",

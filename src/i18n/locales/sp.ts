@@ -377,6 +377,8 @@ export default {
     "add": "Agregar",
     "subtract": "Restar",
     "current_times": "Tiempos Actuales",
+    "free_round_active": "Ativo",
+    "free_round_closed": "Fechado",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Sala de chat",
     "product_management_image": "Imagen de acceso a gestión de productos",
     "category_management": "Gestión de categorías",
-    "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta"
+    "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta",
+    "free_round": "Roda Grátis",
+    "free_game": "Juego Gratis"
   },
   "btn": {
     "query": "parámetros",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "Código de juego",
     "product_game_name": "Nombre del juego",
     "issue": "Problema",
-    "player_betting_status": "Estado del límite de apuestas autoimpuesto del jugador"
+    "player_betting_status": "Estado del límite de apuestas autoimpuesto del jugador",
+    "betting_amount_per_line": "Valor da aposta por linha",
+    "end_time": "Hora de término",
+    "start_time": "Hora de início"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "Número de Giros",
     "spin_count_after": "Giros Después del Cambio",
     "change_at": "Hora de Cambio",
-    "platform_currency": "Moneda de la plataforma"
+    "platform_currency": "Moneda de la plataforma",
+    "given_time": "Vezes dadas",
+    "used": "Usado"
   },
   "message": {
     "success": "Éxito",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "No se puede dejar vacío el campo 'número de miembros activos'",
     "the_event_period_overlaps": "El período del evento se superpone con un evento existente",
     "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência.",
-    "error_code_332002": "Por favor, verifique novamente após a conclusão do pagamento."
+    "error_code_332002": "Por favor, verifique novamente após a conclusão do pagamento.",
+    "please_select_the_bet_amount": "Por favor, selecione o valor da aposta",
+    "please_select_product": "Por favor, selecione o produto",
+    "please_enter_the_number_of_gifts": "Por favor, insira o número de presentes",
+    "please_select_game": "Por favor, selecione o jogo",
+    "please_enter_the_start_time": "Por favor, insira a hora de início",
+    "please_enter_the_end_time": "Por favor, insira a hora de término"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "Comisión por Colaboración con Agentes",
     "referral_rebate": "Comisión por Referidos",
     "bouns_gift": "Regalo de Bono",
-    "profit_sharing_commission": "Hipoteca de reparto de beneficios a accionistas"
+    "profit_sharing_commission": "Hipoteca de reparto de beneficios a accionistas",
+    "free_round": "Apuesta de giros gratis"
   },
   "kyc_type": {
     "id": "Documento de identidad",

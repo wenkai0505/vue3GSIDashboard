@@ -377,6 +377,8 @@ export default {
     "add": "เพิ่ม",
     "subtract": "หักออก",
     "current_times": "จำนวนครั้งปัจจุบัน",
+    "free_round_active": "Đang hoạt động",
+    "free_round_closed": "Đã đóng",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "ห้องแชท",
     "product_management_image": "ภาพทางเข้าเมนูจัดการสินค้า",
     "category_management": "การจัดการหมวดหมู่",
-    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต"
+    "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต",
+    "free_round": "Vòng quay miễn phí",
+    "free_game": "เกมฟรี"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "รหัสเกม",
     "product_game_name": "ชื่อเกม",
     "issue": "หมายเลขงวด",
-    "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น"
+    "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น",
+    "betting_amount_per_line": "Số tiền cược mỗi dòng",
+    "end_time": "Thời gian kết thúc",
+    "start_time": "Thời gian bắt đầu"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "จำนวนการหมุน",
     "spin_count_after": "การหมุนหลังการเปลี่ยนแปลง",
     "change_at": "เวลาเปลี่ยนแปลง",
-    "platform_currency": "สกุลเงินของแพลตฟอร์ม"
+    "platform_currency": "สกุลเงินของแพลตฟอร์ม",
+    "given_time": "Số lần đã cho",
+    "used": "Đã sử dụng"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "จำนวนสมาชิกที่ใช้งาน ต้องไม่เว้นว่าง",
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
     "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
-    "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น"
+    "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น",
+    "please_select_the_bet_amount": "",
+    "please_select_product": "",
+    "please_enter_the_number_of_gifts": "",
+    "please_select_game": "",
+    "please_enter_the_start_time": "",
+    "please_enter_the_end_time": ""
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
     "referral_rebate": "ค่าคอมมิชชั่นแนะนำ",
     "bouns_gift": "เงินของขวัญ",
-    "profit_sharing_commission": "ส่วนลดคืนให้ผู้ถือหุ้น"
+    "profit_sharing_commission": "ส่วนลดคืนให้ผู้ถือหุ้น",
+    "free_round": "เดิมพันฟรีสปิน"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",

@@ -377,6 +377,8 @@ export default {
     "add": "Thêm",
     "subtract": "Trừ",
     "current_times": "Số lần hiện tại",
+    "free_round_active": "활성화됨",
+    "free_round_closed": "닫힘",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -587,7 +589,9 @@ export default {
     "chat_room": "Phòng trò chuyện",
     "product_management_image": "Hình ảnh truy cập quản lý sản phẩm",
     "category_management": "Quản lý danh mục",
-    "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette"
+    "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette",
+    "free_round": "무료 회전",
+    "free_game": "Trò chơi miễn phí"
   },
   "btn": {
     "query": "thông số",
@@ -857,7 +861,10 @@ export default {
     "product_game_code": "Mã trò chơi",
     "product_game_name": "Tên trò chơi",
     "issue": "Số phát hành",
-    "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi"
+    "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi",
+    "betting_amount_per_line": "라인당 베팅 금액",
+    "end_time": "종료 시간",
+    "start_time": "시작 시간"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1335,7 +1342,9 @@ export default {
     "spin_count": "Số lần quay",
     "spin_count_after": "Số lần quay sau khi thay đổi",
     "change_at": "Thời gian thay đổi",
-    "platform_currency": "Loại tiền tệ của nền tảng"
+    "platform_currency": "Loại tiền tệ của nền tảng",
+    "given_time": "제공된 횟수",
+    "used": "사용됨"
   },
   "message": {
     "success": "Thành công",
@@ -1628,7 +1637,13 @@ export default {
     "active_member_cannot_empty": "Số lượng thành viên hoạt động không được để trống",
     "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
     "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm.",
-    "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán."
+    "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán.",
+    "please_select_the_bet_amount": "Vui lòng chọn số tiền đặt cược",
+    "please_select_product": "Vui lòng chọn sản phẩm",
+    "please_enter_the_number_of_gifts": "Vui lòng nhập số lượng quà tặng",
+    "please_select_game": "Vui lòng chọn trò chơi",
+    "please_enter_the_start_time": "Vui lòng nhập thời gian bắt đầu",
+    "please_enter_the_end_time": "Vui lòng nhập thời gian kết thúc"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2163,7 +2178,8 @@ export default {
     "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý",
     "referral_rebate": "Hoa hồng giới thiệu",
     "bouns_gift": "Tiền mừng",
-    "profit_sharing_commission": "Hoàn tiền chia lợi nhuận cho cổ đông"
+    "profit_sharing_commission": "Hoàn tiền chia lợi nhuận cho cổ đông",
+    "free_round": "Cược quay miễn phí"
   },
   "kyc_type": {
     "id": "CMND",
@@ -2530,7 +2546,7 @@ export default {
     "RESOURCE_LOCKED": "Tài nguyên bị khóa",
     "INTERNAL_SERVER_ERROR": "Lỗi máy chủ nội bộ",
     "P_CHECK_DECIMAL_PLACES": "Kiểm tra chữ số thập phân thứ hai",
-    "P_MAX_IMAGE_QUANTITY": "Tải lên hình ảnh nhiều nhất",
+    "P_MAX_IMAGE_QUANTITY": "Tải lên nhiều hình ảnh nhất",
     "P_INVALID_DEPOSIT_AMOUNT": "Số tiền gửi không hợp lệ: vượt quá phạm vi cho phép",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Đánh giá và mã hóa thành viên không đầy đủ",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Mật khẩu ban đầu không đúng.",
