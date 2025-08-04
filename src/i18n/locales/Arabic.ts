@@ -559,7 +559,7 @@ export default {
     "gcashHome": "الصفحة الرئيسية - Gcash",
     "shareholder_proxy": "وكيل المساهمين",
     "commission_rate_setting": "إعداد نسبة العمولة",
-    "account _settings": "إعدادات الحساب",
+    "account_settings": "إعدادات الحساب",
     "commission_details": "تفاصيل العمولة",
     "internal_popup": "نافذة منبثقة داخلية",
     "ai_features": "ميزات الذكاء الاصطناعي",

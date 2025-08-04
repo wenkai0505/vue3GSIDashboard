@@ -561,7 +561,7 @@ export default {
     "gcashHome": "Gcash Beranda",
     "shareholder_proxy": "Perwakilan Pemegang Saham",
     "commission_rate_setting": "Pengaturan Persentase Komisi",
-    "account _settings": "Pengaturan Akun",
+    "account_settings": "Pengaturan Akun",
     "commission_details": "Rincian Komisi",
     "internal_popup": "Popup Internal",
     "ai_features": "Fitur AI",

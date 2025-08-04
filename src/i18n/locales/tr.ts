@@ -559,7 +559,7 @@ export default {
     "gcashHome": "",
     "shareholder_proxy": "",
     "commission_rate_setting": "",
-    "account _settings": "",
+    "account_settings": "",
     "commission_details": "",
     "internal_popup": "",
     "ai_features": "",

@@ -561,7 +561,7 @@ export default {
     "gcashHome": "Início Gcash",
     "shareholder_proxy": "Representante do Acionista",
     "commission_rate_setting": "Configuração da Taxa de Comissão",
-    "account _settings": "Configurações da Conta",
+    "account_settings": "Configurações da Conta",
     "commission_details": "Detalhes da Comissão",
     "internal_popup": "Pop-up Interno",
     "ai_features": "Funcionalidades de IA",

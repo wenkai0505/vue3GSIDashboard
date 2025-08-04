@@ -561,7 +561,7 @@ export default {
     "gcashHome": "Gcash ホームページ",
     "shareholder_proxy": "株主代理人",
     "commission_rate_setting": "分配率設定",
-    "account _settings": "アカウント設定",
+    "account_settings": "アカウント設定",
     "commission_details": "手数料明細",
     "internal_popup": "内部ポップアップ",
     "ai_features": "AI機能",

@@ -561,7 +561,7 @@ export default {
     "gcashHome": "Gcas hบ้าน",
     "shareholder_proxy": "ตัวแทนผู้ถือหุ้น",
     "commission_rate_setting": "การตั้งค่าส่วนแบ่ง",
-    "account _settings": "การตั้งค่าบัญชี",
+    "account_settings": "การตั้งค่าบัญชี",
     "commission_details": "รายละเอียดคอมมิชชั่น",
     "internal_popup": "ป๊อปอัพภายใน",
     "ai_features": "ฟังก์ชัน AI",

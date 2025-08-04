@@ -559,7 +559,7 @@ export default {
     "gcashHome": "Halaman Utama Gcash",
     "shareholder_proxy": "Proksi Pemegang Saham",
     "commission_rate_setting": "Tetapan Kadar Komisen",
-    "account _settings": "Tetapan Akaun",
+    "account_settings": "Tetapan Akaun",
     "commission_details": "Butiran Komisen",
     "internal_popup": "Popup Dalaman",
     "ai_features": "Ciri-ciri AI",

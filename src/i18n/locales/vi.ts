@@ -561,7 +561,7 @@ export default {
     "gcashHome": "Gcash Trang chủ",
     "shareholder_proxy": "Đại lý cổ đông",
     "commission_rate_setting": "Cài đặt tỷ lệ hoa hồng",
-    "account _settings": "Cài đặt tài khoản",
+    "account_settings": "Cài đặt tài khoản",
     "commission_details": "Chi tiết hoa hồng",
     "internal_popup": "Cửa sổ bật lên nội bộ",
     "ai_features": "Chức năng AI",

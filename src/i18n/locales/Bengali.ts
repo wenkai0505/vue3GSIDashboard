@@ -561,7 +561,7 @@ export default {
     "gcashHome": "জিস্যাশ হোম",
     "shareholder_proxy": "শেয়ারহোল্ডার প্রক্সি",
     "commission_rate_setting": "কমিশন হার সেটিং",
-    "account _settings": "অ্যাকাউন্ট সেটিংস",
+    "account_settings": "অ্যাকাউন্ট সেটিংস",
     "commission_details": "কমিশন বিস্তারিত",
     "internal_popup": "অভ্যন্তরীণ পপআপ",
     "ai_features": "এআই ফিচারস",

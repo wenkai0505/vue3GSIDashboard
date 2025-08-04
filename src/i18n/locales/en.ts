@@ -561,7 +561,7 @@ export default {
     "gcashHome": "Gcash Home",
     "shareholder_proxy": "Shareholder Proxy",
     "commission_rate_setting": "Commission Rate Setting",
-    "account _settings": "Account Settings",
+    "account_settings": "Account Settings",
     "commission_details": "Commission Details",
     "internal_popup": "Internal Popup",
     "ai_features": "AI Features",
