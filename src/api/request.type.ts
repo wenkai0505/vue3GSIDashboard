@@ -31,6 +31,7 @@ import {
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE
 } from "@/utils/constants"
+import { subDays } from "date-fns"
 
 export type BaseRequest = {
   sort?: string
@@ -1196,6 +1197,71 @@ export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
 }
 
+export type InvitationBonusInfo = {
+  language: LANGUAGE_TYPE.Enums
+  title: string
+  description_page: string
+  images: string
+}
+export type InvitationBonusLevel = {
+  level_name: string
+  level: number
+  active_member_count: number | string
+  rewards: {
+    currency_id: number
+    reward_amount: number | string
+  }[]
+}[]
+export type AddInvitationBonusItem = {
+  content_setting: PromotionInfo[]
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  period_start_at: string
+  period_end_at: string
+  payout_method: number
+  turnover_rate: number
+  i18n: InvitationBonusInfo[]
+  labels: number[]
+  levelData: InvitationBonusLevel
+  levels: InvitationBonusLevel
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type UpdateInvitationBonusItem = AddInvitationBonusItem & {
+  id?: number
+}
+
+export type GetInvitationBonusList = BaseRequest & {
+  settlement_enabled?: boolean | number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+
+export type GetInvitationBonusEventList = BaseRequest & {
+  payout_method?: number
+  rewardType?: number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+export type GetInvitationBonusDetail = BaseRequest & {
+  campaign_id: number
+  event_id: number
+  entry_id: number
+  parent_id: number
+  active_member_count: number
+}
+
 export type CollaborationContent = {
   lang: LANGUAGE_TYPE.Enums
   title: string
@@ -1655,6 +1721,7 @@ export type GetReferralCommissionSettingList = BaseRequest & {
   rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
   level: number
   calculate_type: number
+  wallet_type: number
 }
 
 export type TypeNewBannerForm = {
@@ -1878,6 +1945,17 @@ export type webSiteRegSetting = BaseRequest & {
   sort: number
   disable: boolean
 }
+export type webSiteRegSettingRule = BaseRequest & {
+  id: number
+  column_rule: {
+    enabled: boolean
+    maxLength: number
+    minLength: number
+    requireNumber: boolean
+    requireUpperLowerCase: boolean
+    requireSpecialChar: boolean
+  }
+}
 
 export type GetCollaborationDomain = BaseRequest & {
   member_id: number
@@ -2005,4 +2083,40 @@ export type EditMemberAgentQuota = BaseRequest & {
 }
 export type GetReferralWheel = {
   date?: string
+}
+
+export type GetReferralWheelSpinCountLog = {
+  member_account?: string
+  action?: string
+  referral_wheel_id?: string
+  start_time?: string
+  end_time?: string
+}
+
+export type PutReferralWheelMemberSpinCount = {
+  spin_count: number
+  referral_wheel_id: number
+  remark: string
+}
+
+export type GetReferralWheelMember = {
+  member_account?: string
+  size?: string
+  page?: string
+}
+export type GetAgentWagerGameHistory = BaseRequest & {
+  code: string
+  productCode: number
+}
+
+export type GetRiskControl = {
+  settings: {
+    currency_id: number
+    is_enabled: boolean
+    is_first_withdrawal?: boolean
+    is_bonus_before?: boolean
+    is_withdrawal_gt_deposit?: boolean
+    is_amount_threshold?: boolean
+    withdrawal_amount_threshold?: number
+  }[]
 }

@@ -1,5 +1,5 @@
 import { boot } from "quasar/wrappers"
-import { createI18n } from "vue-i18n"
+import { createI18n, Composer } from "vue-i18n"
 
 import en from "src/i18n/locales/en"
 import zhCN from "src/i18n/locales/zh-CN"
@@ -12,8 +12,21 @@ import sp from "src/i18n/locales/sp"
 import br from "src/i18n/locales/br"
 import bn from "src/i18n/locales/bn"
 import bm from "src/i18n/locales/bm"
+import ar from "src/i18n/locales/Arabic"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
+
+// 擴展 globalThis 型別
+declare global {
+  // eslint-disable-next-line no-var
+  var $t: Composer["t"]
+  // eslint-disable-next-line no-var
+  var $te: Composer["te"]
+  // eslint-disable-next-line no-var
+  var $d: Composer["d"]
+  // eslint-disable-next-line no-var
+  var $n: Composer["n"]
+}
 
 const messages: any = {
   en,
@@ -27,6 +40,7 @@ const messages: any = {
   br,
   bn,
   bm,
+  ar
   // other locales...
 }
 
@@ -78,4 +92,10 @@ export default boot(({ app }) => {
   )
 
   app.use(i18n)
+
+  // 掛載全局 i18n functions
+  globalThis.$t = (i18n.global as Composer).t
+  globalThis.$te = (i18n.global as Composer).te
+  globalThis.$d = (i18n.global as Composer).d
+  globalThis.$n = (i18n.global as Composer).n
 })

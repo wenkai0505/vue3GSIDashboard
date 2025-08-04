@@ -93,7 +93,8 @@
               </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
-                  v-model.trim="queryForm[configToNameMap[config]]"
+                  v-model="queryForm[configToNameMap[config]]"
+                  @update:modelValue="(val) => onInputChange(config, val)"
                   :name="configToNameMap[config]"
                   type="text"
                   class="queryInput"
@@ -277,12 +278,12 @@
   })
 
   /*watch(
-    () => queryForm,
-    () => {
-      onQueryForm()
-    },
-    { deep: true }
-  )*/
+      () => queryForm,
+      () => {
+        onQueryForm()
+      },
+      { deep: true }
+    )*/
   let cacheQuery = {}
 
   function hardCodeQuery(query: any) {
@@ -475,10 +476,13 @@
     "calculateType",
     "receiveDateType",
     "bettingStatus",
+    "progressStatus",
     "agentQuotaAdjustType",
     "intent",
     "taskName",
     "taskStatus",
+    "spinCountType",
+    "referralWheelList",
     "integration",
     "integrationStatus",
     "productStatus",
@@ -576,12 +580,15 @@
     useGamingSiteAll: "gaming_site",
     useCalculateType: "calculate_type",
     useBettingStatus: "enable",
+    useProgressStatus: "status",
     useAgentQuotaAdjustType: "type",
     useIntent: "intent",
     useTaskName: "taskName",
     useTaskStatus: "taskStatus",
     useShareholderAccount: "account",
     useShareholderLevel: "tier",
+    useSpinCountType: "spinCountType",
+    useReferralWheelList: "referralWheelList",
     useIntegration: "integration_id",
     useProductCode: "product_code",
     useProductNames: "product_name",
@@ -840,36 +847,41 @@
   })
 
   /*function onQueryForm() {
-    // 過濾掉 undefined、空字串、null，或是空陣列 的參數
-    const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
-      (filteredQuery, [key, value]) => {
-        // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
-        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
-          filteredQuery[key] = value
+      // 過濾掉 undefined、空字串、null，或是空陣列 的參數
+      const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
+        (filteredQuery, [key, value]) => {
+          // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+          if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+            filteredQuery[key] = value
+          }
+          return filteredQuery
+        },
+        {}
+      )
+      if (dateTimeSelector.from) {
+        let fromHms = "00:00:00"
+        if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+          fromHms = dateTimeSelector.fromHms
         }
-        return filteredQuery
-      },
-      {}
-    )
-    if (dateTimeSelector.from) {
-      let fromHms = "00:00:00"
-      if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
-        fromHms = dateTimeSelector.fromHms
+        // 插入 start 参数
+        filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
       }
-      // 插入 start 参数
-      filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
-    }
-    if (dateTimeSelector.to) {
-      let toHms = "23:59:59"
-      if (props.configs.useTimePicker && dateTimeSelector.toHms) {
-        toHms = dateTimeSelector.toHms
+      if (dateTimeSelector.to) {
+        let toHms = "23:59:59"
+        if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+          toHms = dateTimeSelector.toHms
+        }
+        // 插入 end 参数
+        filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
       }
-      // 插入 end 参数
-      filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
-    }
 
-    emit("queryCatchForm", filterQueryForm)
-  }*/
+      emit("queryCatchForm", filterQueryForm)
+    }*/
+
+  const onInputChange = (configKey: string, val: string) => {
+    const key = configToNameMap[configKey]
+    queryForm[key] = configKey === "useMemberAccount" ? val : val.trim()
+  }
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")

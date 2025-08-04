@@ -199,8 +199,11 @@
         <router-view v-if="isLoading" />
       </q-page>
     </q-page-container>
+    <AIHelper />
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
+  <AddGiftDdetails />
+  <EditInvitationRouletteTimes />
 </template>
 
 <script lang="ts">
@@ -235,6 +238,11 @@
   import { useLanguage } from "src/composables/useLanguage"
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
+  import AIHelper from "@/components/ai/Helper.vue"
+  import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
+  import { getWhiteIpAuthWithAgent } from "@/api/common"
+
+  import EditInvitationRouletteTimes from "@/components/dialogs/EditInvitationRouletteTimes.vue"
 
   export default defineComponent({
     name: "MainLayout",
@@ -243,7 +251,10 @@
       BreadcrumbBar,
       Clock,
       ChangePassword,
-      SoundNotify
+      SoundNotify,
+      AIHelper,
+      AddGiftDdetails,
+      EditInvitationRouletteTimes
       // EssentialLink,
       // Messages
     },
@@ -358,6 +369,11 @@
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           let menuShows = route.meta.menuShow.includes(appMode)
+
+          //信用版強制隱藏
+          if (route.meta.menuShow.includes("credit") && siteStore.isCredit) {
+            menuShows = false
+          }
 
           //權限管理-主選單,總控暫時不判斷
           if (route.meta.permission && menuShows && route.path !== "/Home") {
@@ -487,6 +503,16 @@
       const tabModel = ref("")
 
       onMounted(async () => {
+
+        try {
+          const response = await getWhiteIpAuthWithAgent()
+          if (!response.data) {
+            window.location.href = "https://www.agoda.com/"
+          }
+        } catch (error) {
+          console.error(error)
+        }
+
         await authWhiteIp()
         await getMetaData()
         tabModel.value = route.path

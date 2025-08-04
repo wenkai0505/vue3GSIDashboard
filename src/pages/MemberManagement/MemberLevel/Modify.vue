@@ -523,8 +523,10 @@
       reason: dialogData.batchEdit.reason
     }
 
-    const res = await updateMemberLevelModify(sendData)
-    if (res.code === 0) {
+    const { search, status } = useSearch(updateMemberLevelModify)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -533,13 +535,6 @@
       })
       closeBatchEditDialog()
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
     }
     closeBatchEditLoading()
   }
@@ -645,8 +640,10 @@
       reason: dialogData.singleEdit.reason
     }
 
-    const res = await updateMemberLevelModify(sendData)
-    if (res.code === 0) {
+    const { search, status } = useSearch(updateMemberLevelModify)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -655,13 +652,6 @@
       })
       closeSingleEditDialog()
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
     }
 
     closeSingleEditLoading()

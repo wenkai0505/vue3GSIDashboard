@@ -25,19 +25,9 @@
                 {{ props.row.member_account }}
               </q-td>
 
-              <!-- 币别 -->
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) }}
-              </q-td>
-
               <!-- 有效投注 -->
               <q-td key="valid_bet" :props="props">
                 {{ moneyFormat(props.row.valid_bet) }}
-              </q-td>
-
-              <!-- 盈虧 -->
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit) }}
               </q-td>
 
               <!-- 佣金 -->
@@ -105,13 +95,7 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "currency_id",
-        label: t("query_params.currency"),
-        field: "currency_id",
-        sortable: false,
-        align: "center"
-      },
+
       {
         name: "valid_bet",
         label: t("table_header.validate_bet"),
@@ -119,13 +103,7 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "profit",
-        label: t("table_header.winlose_amount"),
-        field: "profit",
-        sortable: false,
-        align: "center"
-      },
+
       {
         name: "commission",
         label: t("table_header.commission_amount"),
@@ -160,17 +138,10 @@
   // 匯出
   const { getExportPath } = useExport()
   const onExport = async () => {
-    const response: any = await shareholdersNestedDetailExport(catchQueryForm)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(shareholdersNestedDetailExport)
+    await search(catchQueryForm)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 </script>

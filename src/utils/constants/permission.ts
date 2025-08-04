@@ -280,6 +280,11 @@ export const enum Enums {
   A_A_CASH_FLOW_VIEW = 3080101,
   A_A_CASH_FLOW_EDIT = 3080102,
 
+  /** 會員出款風控 */
+  A_F_WITHDRAWAL_RISK = 3080200,
+  A_A_WITHDRAWAL_RISK_VIEW = 3080201,
+  A_A_WITHDRAWAL_RISK_EDIT = 3080202,
+
   /** 公告管理 */
   S_M_ANNOUCEMENT_MANAGEMENT = 1030000,
   M_M_ANNOUCEMENT_MANAGEMENT = 2030000,
@@ -463,6 +468,14 @@ export const enum Enums {
   S_A_AURORA_AGENT_MANAGEMENT_VIEW = 1090101, // Action AURORA代理管理_VIEW
   S_A_AURORA_AGENT_MANAGEMENT_EDIT = 1090102, // Action AURORA代理管理_EDIT
 
+  A_M_REFERRAL_SIGNUP_MANAGEMENT = 3240000, // Menu 推薦註冊管理
+  A_F_REFERRAL_SIGNUP_SETTING = 3240100,
+  A_A_REFERRAL_SIGNUP_SETTING_VIEW = 3240101,
+  A_A_REFERRAL_SIGNUP_SETTING_EDIT = 3240102,
+  A_F_REFERRAL_SIGNUP_DETAIL = 3240200,
+  A_A_REFERRAL_SIGNUP_DETAIL_VIEW = 3240201,
+  A_A_REFERRAL_SIGNUP_DETAIL_EDIT = 3240202,
+
   A_F_MEMBER_AGENT_QUOTA = 3100600, // Function 會員代理額度調整
   A_A_MEMBER_AGENT_QUOTA_VIEW = 3100601, // Action 會員代理額度調整_VIEW
   A_A_MEMBER_AGENT_QUOTA_EDIT = 3100602, // Action 會員代理額度調整_EDIT
@@ -553,6 +566,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.S_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.M_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.A_F_CASH_FLOW]: "menu.cash_flow",
+  [Enums.A_F_WITHDRAWAL_RISK]: "menu.risk_control_settings",
 
   [Enums.S_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
   [Enums.M_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
@@ -605,6 +619,10 @@ export const I18nKeys: Record<Enums | 0, string> = {
 
   [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
   [Enums.A_F_HOME_SETTING]: "menu.dashboard",
+
+  [Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT]: "menu.invitation_bonus",
+  [Enums.A_F_REFERRAL_SIGNUP_SETTING]: "menu.invitation_bonus_settings",
+  [Enums.A_F_REFERRAL_SIGNUP_DETAIL]: "menu.send_rewards_list",
 
   [Enums.A_F_MEMBER_AGENT_QUOTA]: "menu.agent_quota",
   [Enums.A_A_MEMBER_AGENT_QUOTA_VIEW]: "menu.agent_quota",

@@ -174,6 +174,8 @@
                   class="drag-container row items-start q-gutter-md"
                   :move="checkMove"
                   item-key="id"
+                  @start="onDragStart"
+                  @end="onDragEnd"
                 >
                   <div
                     v-for="(entrance, entranceIndex) in cmsForm.entrance"
@@ -183,7 +185,7 @@
                     <!--前三筆不可編輯-->
                     <div
                       class="mk"
-                      v-if="!cmsForm.is_editable && isEditMode && cmsForm.entrance.length > 3 && entranceIndex <= 2"
+                      v-if="!cmsForm.is_editable && isEditMode && cmsForm.entrance.length > 3 && entranceIndex == 1"
                     ></div>
                     <!-- header -->
                     <div class="entrance-header">
@@ -198,11 +200,12 @@
                         />
                         <span class="text-weight-bold">{{ $t("table_header.order") }}{{ entranceIndex + 1 }}</span>
                       </div>
-                      <img :src="btnTrash()" alt="delete-button" @click="cmsForm.entrance.splice(entranceIndex, 1)" />
+                      <img :src="btnTrash()" alt="delete-button" @click="removeEntrance(entranceIndex)" />
                     </div>
                     <!-- img -->
                     <div class="row justify-center items-center">
                       <PreviewImage
+                        v-if="!isCardDisabled(entranceIndex)"
                         :parentImage="entrance.img"
                         :defaultImage="cmsIconUploadDefault()"
                         :aspectRatio="'1/1'"
@@ -210,8 +213,18 @@
                         @update:modelValue="updateEntranceImgUrl($event, entrance)"
                         imageToBase64
                       />
+                      <img
+                        v-else
+                        :src="entrance.img || cmsIconUploadDefault()"
+                        :style="{ maxWidth: '10rem', aspectRatio: '1/1', objectFit: 'contain' }"
+                        alt="locked-image"
+                      />
                     </div>
-                    <EntranceLink v-model="entrance.type" :entrance="entrance" />
+                    <EntranceLink
+                      v-model="entrance.type"
+                      :entrance="entrance"
+                      :cardDisabled="isCardDisabled(entranceIndex)"
+                    />
                     <div v-for="lang in Object.keys(entrance.lang).sort()" :key="lang" class="entrance-title-row">
                       <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
                       <q-input
@@ -220,6 +233,7 @@
                         outlined
                         class="cms-form-input"
                         :placeholder="$t('common.please_enter_content')"
+                        :disable="isCardDisabled(entranceIndex)"
                       ></q-input>
                     </div>
                   </div>
@@ -433,32 +447,76 @@
       const toIndex = event.relatedContext.index
       const fromIndex = event.draggedContext.index
 
-      if (fromIndex <= 2) {
+      if (fromIndex === 1) {
         return false
       }
 
-      if (toIndex <= 2) {
+      if (toIndex === 1) {
         return false
       }
     }
 
     return true
     /*const draggedItem = cmsForm.value.entrance[event.draggedContext.index]
-    console.log(draggedItem.is_editable)
-    return draggedItem.is_editable*/
+      console.log(draggedItem.is_editable)
+      return draggedItem.is_editable*/
 
     /*if (isEditMode.value && cmsId.value) {
-      const toIndex = cmsForm.value.entrance[event.relatedContext.index]
-      const fromIndex = cmsForm.value.entrance[event.draggedContext.index]
+        const toIndex = cmsForm.value.entrance[event.relatedContext.index]
+        const fromIndex = cmsForm.value.entrance[event.draggedContext.index]
 
-      if (!fromIndex.is_editable) {
-        return false
+        if (!fromIndex.is_editable) {
+          return false
+        }
+        if (!toIndex.is_editable) {
+          return false
+        }
       }
-      if (!toIndex.is_editable) {
-        return false
-      }
+      return true*/
+  }
+  let dragFromIndex: number | null = null
+  let dragToIndex: number | null = null
+  let backupList: any[] = []
+
+  function onDragStart(evt: any) {
+    dragFromIndex = evt.oldIndex
+    backupList = JSON.parse(JSON.stringify(cmsForm.value.entrance))
+  }
+
+  function onDragEnd(evt: any) {
+    if (cmsForm.value.is_editable) {
+      return true
     }
-    return true*/
+    dragToIndex = evt.newIndex
+    if (dragFromIndex === null || dragToIndex === null) return
+
+    const frozenIndex = 1 // 永遠固定排序2
+
+    if (dragFromIndex === frozenIndex || dragToIndex === frozenIndex) {
+      // 用原始備份強制還原整份資料
+      cmsForm.value.entrance = JSON.parse(JSON.stringify(backupList))
+      return
+    }
+
+    const newList = JSON.parse(JSON.stringify(backupList))
+
+    const temp = newList[dragFromIndex]
+    newList[dragFromIndex] = newList[dragToIndex]
+    newList[dragToIndex] = temp
+
+    newList[frozenIndex] = JSON.parse(JSON.stringify(backupList[frozenIndex]))
+
+    cmsForm.value.entrance = newList
+  }
+
+  const removeEntrance = (index: number) => {
+    if (isCardDisabled(index)) {
+      return
+    }
+    cmsForm.value.entrance.splice(index, 1)
+  }
+  const isCardDisabled = (index: number) => {
+    return !cmsForm.value.is_editable && isEditMode.value && index === 1
   }
 </script>
 

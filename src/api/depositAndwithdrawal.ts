@@ -210,3 +210,23 @@ export const updateCheckTag = (params: { labels: Tag[] }) =>
   put<Response.GetMemberTagList>(`/deposit_entry/labels`, params, {
     name: "updateCheckTag"
   })
+
+//風控鎖單
+export const riskLocked = (id: number) =>
+  put<Response.GetMemberTagList>(
+    `/withdraw_entry/risk/${id}/seize`,
+    {},
+    {
+      name: "riskLocked"
+    }
+  )
+
+//風控通過
+export const riskConfirm = (id: number) =>
+  put<Response.GetMemberTagList>(
+    `/withdraw_entry/risk/${id}/confirm`,
+    {},
+    {
+      name: "riskConfirm"
+    }
+  )

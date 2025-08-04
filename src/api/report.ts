@@ -824,3 +824,15 @@ export const getAuroraOverviewReportExport = async (params: Request.GetAuroraOve
   })
   return response
 }
+
+// v1/agent/wager/game_history
+export const getAgentWagerGameHistory = async (params: Request.GetAgentWagerGameHistory) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    code: params.code,
+    product_code: params.productCode
+  }
+  return await get("/wager/game_history", payload, {
+    name: "getAgentWagerGameHistory"
+  })
+}

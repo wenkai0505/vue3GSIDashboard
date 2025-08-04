@@ -53,7 +53,9 @@
                   {{ moneyFormat(props.row.valid_bet_amount, 2) }}
                 </q-td>
                 <q-td key="payout" :props="props">
-                  {{ moneyFormat(props.row.payout, 2) }}
+                  <span class="text-blue-7 cursor-pointer" @click="handleDetails(props.row)">{{
+                    moneyFormat(props.row.payout, 2)
+                  }}</span>
                 </q-td>
                 <q-td key="profit" :props="props">
                   {{ moneyFormat(props.row.profit, 2) }}
@@ -96,7 +98,7 @@
   import { computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getBetRecordList, getBetRecordListExport } from "@/api/report"
+  import { getBetRecordList, getBetRecordListExport, getAgentWagerGameHistory } from "@/api/report"
   import type { GetBetRecordList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -289,24 +291,48 @@
     }
     return "-"
   }
-  // TODO: 待確認如何實作點擊展示明細
-  function handleDetails() {
-    console.log("details")
-  }
-
-  const { getExportPath } = useExport()
-  const onExport = async (params: GetBetRecordList) => {
-    const response: any = await getBetRecordListExport(params)
+  async function handleDetails(data: any) {
+    console.log("details", data)
+    const response = await getAgentWagerGameHistory({
+      code: data.code,
+      productCode: data.product_code
+    })
     if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
+      console.log("Agent wager game history:", response)
+      const content = (response.data as any).content
+
+      // 檢查是否為 HTTP、HTTPS 或協議相對 URL
+      if (content && (content.startsWith("http://") || content.startsWith("https://") || content.startsWith("//"))) {
+        // 如果是 URL，直接在新分頁開啟
+        window.open(content, "_blank")
+      } else {
+        // 如果不是 URL，視為 HTML 內容，在新分頁渲染
+        const newWindow = window.open("", "_blank")
+        if (newWindow) {
+          newWindow.document.write(content)
+          newWindow.document.close()
+        }
+      }
     } else {
       Notify.create({
         type: "negative",
         position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        message:
+          response.code !== 999
+            ? t(`error_msg.error_code_${response.code}`)
+            : `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
         icon: "warning",
         timeout: 3000
       })
+    }
+  }
+
+  const { getExportPath } = useExport()
+  const onExport = async (params: GetBetRecordList) => {
+    const { search, status, tableData } = useSearch(getBetRecordListExport)
+    await search(params)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
   const tableHeight = computed(() => {

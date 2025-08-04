@@ -93,6 +93,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { table } from "console"
   import { usePermission } from "@/hook/usePermission"
+  import { useSearch } from "@/hook/useSearch"
 
   const { permission } = usePermission()
   const props = defineProps({
@@ -235,20 +236,13 @@
 
   async function handleDelete() {
     openDeleteLoading()
-
-    const { code, msg } = await deletePaymentGateway(dialogData.delete.id)
-    if (code === 0) {
+    const { search, status } = useSearch(deletePaymentGateway)
+    await search(dialogData.delete.id)
+    if (status.value) {
       emit("reSearch", props.catchQueryForm)
       $q.notify({
         type: "positive",
         message: t("message.delete_success"),
-        position: "top",
-        timeout: 300
-      })
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
         position: "top",
         timeout: 300
       })

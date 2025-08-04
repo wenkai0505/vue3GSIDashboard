@@ -1034,6 +1034,13 @@ export const getGameSiteList = (displayAllOption = false) => {
   })
 }
 
+export const getMemberStatistics = (id: number) => {
+  return get<Response.GetMemberStatistics>(`/member/${id}/statistics`, {
+    name: "getMemberStatistics",
+    needToken: true
+  })
+}
+
 // 代理額度調整
 
 export const getMemberAgentQuotaList = (params: Request.GetMemberAgentQuotaList) => {

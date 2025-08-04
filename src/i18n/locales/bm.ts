@@ -587,8 +587,7 @@ export default {
     "chat_room": "Bilik sembang",
     "product_management_image": "Imej Akses Pengurusan Produk",
     "category_management": "Pengurusan Kategori",
-    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette",
-    "free_game": "Game Percuma"
+    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette"
   },
   "btn": {
     "query": "Parameter",

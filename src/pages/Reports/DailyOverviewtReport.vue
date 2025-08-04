@@ -428,20 +428,12 @@
     const params: Request.GetDailyOverviewtReportExport = {
       ...queryForm
     }
-
     toggleSpinner()
-    const response: any = await getDailyOverviewtReportExport(params)
+    const { search, status, tableData } = useSearch(getDailyOverviewtReportExport)
+    await search(params)
     toggleSpinner()
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 

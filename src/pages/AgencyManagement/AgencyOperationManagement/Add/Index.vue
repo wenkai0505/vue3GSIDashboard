@@ -34,6 +34,7 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
+  import { useSearch } from "@/hook/useSearch"
 
   const router = useRouter()
   const $q = useQuasar()
@@ -58,8 +59,10 @@
   const { nextPrevStep } = useStepper()
 
   const step3Submit = async (data: any) => {
-    const res = await AddAgencyManagement(form.value)
-    if (res.code === 0) {
+    const { search, status } = useSearch(AddAgencyManagement)
+    await search(form.value)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
@@ -67,20 +70,6 @@
         timeout: 300
       })
       nextPrevStep(true)
-    } else if (res.code === 201001) {
-      $q.notify({
-        type: "negative",
-        message: t("message.agent_id_exists"),
-        position: "top",
-        timeout: 300
-      })
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
     }
   }
 

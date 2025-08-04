@@ -102,5 +102,14 @@ export const availableLanguages = [
     key: "Bahasa Melayu",
     i18nKey: "bm",
     backendKey: "bm"
+  },
+  {
+    label: "Arabic",
+    value: "ar",
+    path: "../assets/images/common/flag-ar.png",
+    imgFile: "flag-ar.png",
+    key: "Arabic",
+    i18nKey: "ar",
+    backendKey: "ar"
   }
 ]

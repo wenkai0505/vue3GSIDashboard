@@ -9,7 +9,7 @@
   印度：hi
   西班牙：es
   巴西：pt-br
-  阿拉伯文: ar
+  阿拉伯-ar
  */
 export enum Enums {
   EN = "en",

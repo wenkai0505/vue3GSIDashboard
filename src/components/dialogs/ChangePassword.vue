@@ -80,6 +80,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { changePassword, ChangePasswordReq, ChangePasswordReqKeys } from "@/api/changePassword"
   import { useValidate } from "@/hook/useValidate"
+  import { useSearch } from "@/hook/useSearch"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -150,8 +151,11 @@
       return
     }
     openChangePasswordLoading()
-    const res = await changePassword(form)
-    if (res.code === 0) {
+
+    const { search, status, tableData } = useSearch(changePassword)
+    await search(form)
+
+    if (status.value) {
       $q.notify({
         color: "green",
         message: t("message.edit_success"),
@@ -160,13 +164,6 @@
       })
       initFormData()
       closeChangePasswordDialog()
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
     }
     closeChangePasswordLoading()
   }
