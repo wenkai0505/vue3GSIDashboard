@@ -66,6 +66,13 @@ export const getProductGameList = async (params?: Request.GetProductGameList) =>
     useLanguage: params?.lan
   })
 }
+
+export const setProductPosition = async (params: { id: number; sort: number }) => {
+  return patch(`/product/game/customize/${params.id}/sort`, params, {
+    usePlatform: true
+  })
+}
+
 //遊戲開關
 export const updateProductGameState = (params: { ids: number[]; status: boolean }) =>
   patch<Response.GetMemberList>(`/product/game/status`, params, {
@@ -123,7 +130,7 @@ export const getIntegrationList = async () => {
   )
 }
 //取得代理所有遊戲類型
-export const getAgentGameTypeList = async (integration_id: number | string) => {
+export const getAgentGameTypeList = async (integration_id?: number | string) => {
   const payload = {
     integration_id: integration_id
   }
@@ -203,3 +210,28 @@ export const updateProductSort = async (params: Request.SetGameSort) => {
     name: "updateProductSort"
   })
 }
+
+//總代-產品
+export const GetAgencyManagementProduct = async (params?: Request.GetAgentProductListV2) => {
+  const payload: Request.GetAgentProductListV2 = {
+    agent_id: params?.agent_id,
+    integration_id: params?.integration_id,
+    product_code: params?.product_code,
+    product_name: params?.product_name,
+    game_type: params?.game_type,
+    currency_id: params?.currency,
+    integration_status: params?.integration_status,
+    is_active: params?.status,
+    offset: params?.offset,
+    size: params?.size
+  }
+  return get<Response.BaseList<Response.GameList>>("/product/agent_product", payload, {
+    usePlatform: true,
+    useLanguage: params?.lan
+  })
+}
+//總代-產品開關
+export const updateAgentProductState = (params: { ids: number[]; status: boolean }) =>
+  patch<Response.GetMemberList>(`/product/agent_product/status`, params, {
+    usePlatform: true
+  })

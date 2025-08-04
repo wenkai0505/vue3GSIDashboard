@@ -99,6 +99,14 @@ export function useImage() {
   function getGametImg(gameType: string, productCode: number, gameCode: string): string {
     return `${VITE_APP_STATIC_RESOURCE_URL}/images/games/${productCode}/${gameType}/${gameCode}.png`
   }
+  function getGamePublicImg(
+    integrationId: number,
+    gameType: string,
+    productCode: number,
+    gameCode: number | string
+  ): string {
+    return `/statics/staging/publics/images/games/${integrationId}/${productCode}/${gameType}/${gameCode}.png`
+  }
   const dashboardImg = () => new URL(`../assets/images/common/dashboard.png`, import.meta.url).href
 
   const adminLogo = () => new URL(`../assets/images/common/aurora_logo.png`, import.meta.url).href
@@ -135,6 +143,7 @@ export function useImage() {
     getGametImg,
     dashboardImg,
     adminLogo,
-    adminFav
+    adminFav,
+    getGamePublicImg
   }
 }

@@ -1120,6 +1120,7 @@ export type ProductItem = {
   is_custom_image: boolean
   custom_image_path: string
   position: number
+  sort: number
   origin_position?: number
   tab_image: string
   square_image: string

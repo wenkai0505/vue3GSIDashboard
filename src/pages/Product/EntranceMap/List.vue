@@ -40,24 +40,6 @@
         >
           <template #body="props">
             <q-tr>
-              <!-- NO. -->
-              <q-td key="position" :props="props" width="250px">
-                <q-number
-                  v-model="props.row.position"
-                  :options="{
-                    min: 1,
-                    minimumFractionDigits: '0',
-                    precision: '0',
-                    nullValue: '',
-                    separator: ''
-                  }"
-                  dense
-                  outlined
-                  class="sort-input"
-                  @blur="handlePositionInput(props.row)"
-                  placeholder=""
-                />
-              </q-td>
               <!--集成名稱-->
               <q-td key="integration_name" :props="props">
                 {{ props.row.integration_name }}
@@ -354,16 +336,6 @@
       }
     ]
 
-    if (isAgentMode) {
-      baseColumn.unshift({
-        name: "position",
-        label: t("table_header.id"),
-        field: "position",
-        sortable: false,
-        align: "center"
-      })
-    }
-
     return baseColumn
   })
 
@@ -378,11 +350,6 @@
     catchQueryForm.game_type = selectedGameType.value
 
     await search(queryForm)
-    const searchResult = tableData.value as Response.GetProductList
-    tableList.value = searchResult.map((e) => {
-      e.origin_position = e.position
-      return e
-    })
   }
 
   const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
@@ -447,6 +414,7 @@
     tab_path?: File | string
     square_path?: File | string
     wide_path?: File | string
+    product_name: string
   }
   const dialogData = reactive<{
     integration_id: number
@@ -458,6 +426,7 @@
     integration_id: 0,
     product_code: 0,
     game_type: 0,
+
     customImageForm: {
       use_tab_image: false,
       use_square_image: false,
@@ -467,7 +436,8 @@
       wide_image: "",
       tab_path: undefined,
       square_path: undefined,
-      wide_path: undefined
+      wide_path: undefined,
+      product_name: ""
     },
     customize: [
       /*{
@@ -518,6 +488,7 @@
         dialogData.customImageForm.tab_path = target.tab_path
         dialogData.customImageForm.square_path = target.square_path
         dialogData.customImageForm.wide_path = target.wide_path
+        dialogData.customImageForm.product_name = target.product_name
       } else {
         dialogData.customImageForm.use_tab_image = false
         dialogData.customImageForm.use_square_image = false
@@ -528,6 +499,7 @@
         dialogData.customImageForm.tab_path = undefined
         dialogData.customImageForm.square_path = undefined
         dialogData.customImageForm.wide_path = undefined
+        dialogData.customImageForm.product_name = ""
       }
     }
   }
@@ -578,6 +550,7 @@
           target.tab_path = dialogData.customImageForm.tab_path
           target.square_path = dialogData.customImageForm.square_path
           target.wide_path = dialogData.customImageForm.wide_path
+          target.product_name = dialogData.customImageForm.product_name
         } else {
           dialogData.customize.push({
             language_code: selectedImgLanguage.value,
@@ -589,7 +562,8 @@
             wide_image: dialogData.customImageForm.wide_image,
             tab_path: dialogData.customImageForm.tab_path,
             square_path: dialogData.customImageForm.square_path,
-            wide_path: dialogData.customImageForm.wide_path
+            wide_path: dialogData.customImageForm.wide_path,
+            product_name: dialogData.customImageForm.product_name
           })
         }
       }
@@ -615,6 +589,17 @@
     dialogData.integration_id = row.integration_id
     dialogData.game_type = row.game_type
     dialogData.customize = row.customize
+
+    dialogData.customImageForm.use_tab_image = false
+    dialogData.customImageForm.use_square_image = false
+    dialogData.customImageForm.use_wide_image = false
+    dialogData.customImageForm.tab_image = ""
+    dialogData.customImageForm.square_image = ""
+    dialogData.customImageForm.wide_image = ""
+    dialogData.customImageForm.tab_path = undefined
+    dialogData.customImageForm.square_path = undefined
+    dialogData.customImageForm.wide_path = undefined
+    dialogData.customImageForm.product_name = ""
 
     console.log(dialogData.customize)
     selectedImgLanguage.value = ""
@@ -682,7 +667,8 @@
             wide_image: "",
             tab_path: dialogData.customImageForm.tab_path,
             square_path: dialogData.customImageForm.square_path,
-            wide_path: dialogData.customImageForm.wide_path
+            wide_path: dialogData.customImageForm.wide_path,
+            product_name: ""
           })
         }
       })
@@ -707,9 +693,9 @@
       customize: customize
     }
 
-    const { code, data, msg } = await updateEntranceMapCustomize(payload)
-
-    if (code === 0) {
+    const { search, status } = useSearch(updateEntranceMapCustomize)
+    await search(payload)
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -717,13 +703,6 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
     }
     closeEdit()
     closeEditLoading()
@@ -746,11 +725,12 @@
             language_code: item.language_code,
             image: imagePath
           }
-          const { data } = await uploadEntranceMapImage(payload)
 
+          const { search, tableData } = useSearch(uploadEntranceMapImage)
+          await search(payload)
           const target = dialogData.customize.find((inner) => inner.language_code === item.language_code)
           if (target) {
-            ;(target as any)[key] = data.path
+            ;(target as any)[key] = tableData.value.path
           }
         }
       } catch (error) {

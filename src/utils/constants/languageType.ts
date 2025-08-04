@@ -9,6 +9,7 @@
   印度：hi
   西班牙：es
   巴西：pt-br
+  阿拉伯文: ar
  */
 export enum Enums {
   EN = "en",
@@ -21,7 +22,9 @@ export enum Enums {
   BN = "bn",
   SP = "sp",
   BR = "br",
-  BM = "bm"
+  BM = "bm",
+  AR = "ar",
+  KO = "ko"
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -37,7 +40,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.BN]: "common.bn",
   [Enums.SP]: "common.sp",
   [Enums.BR]: "common.br",
-  [Enums.BM]: "common.bm"
+  [Enums.BM]: "common.bm",
+  [Enums.AR]: "common.ar",
+  [Enums.KO]: "common.ko"
 }
 
 export const Labels: Record<Enums, string> = {
@@ -52,7 +57,9 @@ export const Labels: Record<Enums, string> = {
   [Enums.BN]: "Bengali",
   [Enums.SP]: "Español",
   [Enums.BR]: "Brazilian Portuguese",
-  [Enums.BM]: "Bahasa Melayu"
+  [Enums.BM]: "Bahasa Melayu",
+  [Enums.AR]: "العربية",
+  [Enums.KO]: "한국어"
 }
 
 export const Abbreviation: Record<Enums, string> = {
@@ -66,5 +73,7 @@ export const Abbreviation: Record<Enums, string> = {
   [Enums.BN]: "BN",
   [Enums.SP]: "SP",
   [Enums.BR]: "BR",
-  [Enums.BM]: "BM"
+  [Enums.BM]: "BM",
+  [Enums.AR]: "AR",
+  [Enums.KO]: "KO"
 }

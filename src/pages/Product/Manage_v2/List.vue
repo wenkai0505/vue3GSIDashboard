@@ -4,6 +4,7 @@
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-select
+            v-if="isAgentMode"
             v-model="selectedLanguage"
             :options="langOption"
             outlined
@@ -13,6 +14,20 @@
             color="primary"
             style="min-width: 4.6875rem"
             :option-label="(item) => LANGUAGE_TYPE.Labels[item.label as LANGUAGE_TYPE.Enums]"
+            @update:model-value="updateLanguage"
+          />
+
+          <q-select
+            v-else
+            v-model="selectedLanguage"
+            :options="availableLanguages"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            style="min-width: 4.6875rem"
+            :option-label="(item) => LANGUAGE_TYPE.Labels[item as LANGUAGE_TYPE.Enums]"
             @update:model-value="updateLanguage"
           />
         </div>
@@ -60,8 +75,8 @@
                 ><q-toggle
                   v-model="props.row.status"
                   color="green"
-                  :false-value="0"
-                  :true-value="1"
+                  :false-value="false"
+                  :true-value="true"
                   keep-color
                   :disable="!permission.edit"
                   @update:model-value="updateStatus(props.row)"
@@ -178,6 +193,7 @@
   const $q = useQuasar()
   const languageStore = useLanguageStore()
   const { availableLanguages } = useLanguage()
+
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
   const langOption = computed(() =>
@@ -362,10 +378,10 @@
       product_code: dialogData.customImageForm.product_code,
       game_type: dialogData.customImageForm.game_type
     }
+    const { search, status } = useSearch(uploadEntranceType)
+    await search(payload)
 
-    const { code, data, msg } = await uploadEntranceType(payload)
-
-    if (code === 0) {
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -373,14 +389,8 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
     }
+
     closeEdit()
     closeEditLoading()
   }
@@ -415,14 +425,18 @@
       return
     }
   }*/
-  const updateStatus = async (row: { agent_product_id: number; status: boolean }) => {
-    let sendData = {
-      ids: [row.agent_product_id],
+  const updateStatus = async (row: { agent_product_id: number; id: number; status: boolean }) => {
+    const id = isAgentMode ? row.agent_product_id : row.id
+
+    const sendData = {
+      ids: [id],
       status: row.status
     }
 
-    const res = await updateProductState(sendData)
-    if (res.code === 0) {
+    const { search, status } = useSearch(updateProductState)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -430,17 +444,10 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
     }
   }
   onMounted(async () => {
-    selectedLanguage.value = langOption.value[0].value
+    selectedLanguage.value = isAgentMode ? langOption.value[0].value : availableLanguages.value[0]
   })
 </script>
 

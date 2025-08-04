@@ -329,7 +329,7 @@ export function useCms() {
     const deepCloneEntrance = clone(emptyCmsEntrance.value)
     await handleEntranceType(deepCloneEntrance)
     cmsForm.value.entrance.push(deepCloneEntrance)
-
+    /*
     if (cmsForm.value.type === CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
       const entrance = cmsForm.value.entrance.length - 1
       const validSorts = cmsForm.value.entrance
@@ -344,7 +344,7 @@ export function useCms() {
       cmsForm.value.entrance[entrance].payload.game_type = cmsForm.value.setting.product_type as number
       cmsForm.value.entrance[entrance].payload.product_code = cmsForm.value.setting.product_code as number
       console.log(cmsForm.value.entrance)
-    }
+    }*/
   }
 
   async function handleGetCmsList(type: CMS_TYPE.Enums, lan: string = "") {
@@ -447,20 +447,33 @@ export function useCms() {
 
     cmsForm.value.setting.arrangement_row_pc = item.setting.payload.arrangement_row_pc ?? 0
     cmsForm.value.setting.arrangement_row_mob = item.setting.payload.arrangement_row_mob ?? 0
-    if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
+
+    /*if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
       cmsForm.value.setting.product_entrance_type = 0
       cmsForm.value.setting.product_integration_id = 0
     } else {
       cmsForm.value.setting.product_entrance_type = item.setting.payload.product_entrance_type ?? ""
       cmsForm.value.setting.product_integration_id = item.setting.payload.product_integration_id ?? ""
-    }
+    }*/
+    cmsForm.value.setting.product_entrance_type = 0
+    cmsForm.value.setting.product_integration_id = 0
+
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {
         e.payload = {}
         handleEntranceType(e as any as Request.CmsEntranceItem)
       }
-
-      if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
+      const sortedLang: { [key: string]: string } = {}
+      Object.keys(titleLangObj.value).forEach((key: string) => {
+        sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
+      })
+      return {
+        type: e.type,
+        payload: e.payload,
+        lang: sortedLang,
+        img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+      }
+      /*if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
         const sortedLang: { [key: string]: string } = {}
         Object.keys(titleLangObj.value).forEach((key: string) => {
           sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
@@ -478,7 +491,7 @@ export function useCms() {
           lang: e.lang,
           sort: e.sort
         }
-      }
+      }*/
     })
 
     //首頁形象圖
@@ -721,7 +734,7 @@ export function useCms() {
         }
         break
       case CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY:
-        if (isOld.includes(agent_code)) {
+        /*if (isOld.includes(agent_code)) {
           //舊版
           await queryStore.getGameTypeList()
           item.payload = {
@@ -736,6 +749,11 @@ export function useCms() {
               ? (queryStore.cmsCategoryList[0].value as number)
               : 0
           }
+        }*/
+        await queryStore.getGameTypeList()
+        item.payload = {
+          game_type: queryStore.gameTypeList.length ? (queryStore.gameTypeList[0].value as number) : 0,
+          cms_product_category_id: 0
         }
         break
       case CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK:

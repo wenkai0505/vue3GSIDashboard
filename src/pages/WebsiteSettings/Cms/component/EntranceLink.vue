@@ -18,7 +18,7 @@
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="gameTypeList"
+        :options="productGameTypeList"
         dense
         options-dense
         outlined
@@ -108,31 +108,11 @@
     </div>
   </template>
   <!-- 分類大廳 -->
-  <template
-    v-if="
-      entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY &&
-      (!('cms_product_category_id' in entrance.payload) || entrance.payload.cms_product_category_id === 0)
-    "
-  >
+  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY">
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
         :options="gameTypeList"
-        dense
-        options-dense
-        outlined
-        map-options
-        emit-value
-        class="cms-form-input"
-      >
-      </q-select>
-    </div>
-  </template>
-  <template v-else-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY">
-    <div class="entrance-link">
-      <q-select
-        v-model="entrance.payload.cms_product_category_id"
-        :options="cateGoryList"
         dense
         options-dense
         outlined
@@ -225,10 +205,20 @@
   import { getProductDropdown } from "src/api/product"
   import { GAME_TYPE } from "@/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
+  import { getEntranceTypeList, getIntegrationList, getAgentGameTypeList, getProductList } from "@/api/productV2"
 
   import type * as Request from "src/api/request.type"
 
-  const { entranceTypeList, openingMethodList, handleEntranceType, gameTypeList, cateGoryList } = useCms()
+  const {
+    entranceTypeList,
+    openingMethodList,
+    handleEntranceType,
+    gameTypeList,
+    cateGoryList,
+    productIntegrationList,
+    handleEntranceTypeList,
+    handleIntegrationList
+  } = useCms()
   const queryStore = useQueryStore()
   const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums>()
   const siteStore = useSiteStore()
@@ -373,8 +363,26 @@
     }
   }
 
-  onMounted(() => {
+  const productGameTypeList = ref<DropdownType[]>([])
+
+  async function handleAgentGameTypeList() {
+    const { data } = await getAgentGameTypeList(props.entrance.payload.product_integration_id)
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    productGameTypeList.value = data.map((e) => {
+      const label = t(GAME_TYPE.I18nKeys[e.game_type as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
+      const value = e.game_type
+      return {
+        label,
+        value
+      }
+    })
+  }
+  onMounted(async () => {
     initGameLinkPayload()
+    await handleEntranceTypeList()
+    await handleIntegrationList()
   })
 </script>
 <style scoped lang="scss">

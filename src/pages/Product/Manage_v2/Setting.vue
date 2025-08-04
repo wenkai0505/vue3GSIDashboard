@@ -31,7 +31,7 @@
               <!--  排序  -->
               <q-td key="sequence" :props="props">
                 <q-number
-                  v-model="props.row.position"
+                  v-model="props.row.sort"
                   :options="{
                     min: 1,
                     minimumFractionDigits: '0',
@@ -143,6 +143,7 @@
                   :val="false"
                   :label="$t('common.default')"
                 />
+                <img :src="getGameDefaultImg()" alt="" class="default-image" @error="setGameDefaultImg" />
               </div>
               <div class="custom-image-col">
                 <q-radio
@@ -152,10 +153,11 @@
                 />
                 <PreviewImage
                   :parentImage="imageFullPath"
-                  :defaultImage="addProductCustomTabDefault()"
+                  :defaultImage="addProductCustomSquareDefault()"
                   @update:modelValue="($event) => (dialogData.customImageForm.custom_image = $event)"
                   imageToBase64
                   @update:imgFile="updateImgFile"
+                  style="width: 200px"
                 />
                 <div class="q-mt-xs">
                   {{ $t("edit_form.recommended_square") }}
@@ -178,14 +180,15 @@
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { setProductCustomImage, setProductPosition } from "@/api/product"
+
   import {
     updateProductCustomize,
     uploadProductImage,
     getProductGameList,
     updateProductHot,
     updateProductNewly,
-    updateProductGameState
+    updateProductGameState,
+    setProductPosition
   } from "@/api/productV2"
 
   import type * as Request from "@/api/request.type"
@@ -202,19 +205,22 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { useSiteStore } from "@/stores/siteStore"
   import { storeToRefs } from "pinia"
+  import { useQueryStore } from "src/stores/queryStore"
 
   const { permission } = usePermission()
   const { t } = useI18n()
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
-  const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
+  const { addProductCustomSquareDefault, getGamePublicImg } = useImage()
   const { envData, isAgentMode } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
+  const queryStore = useQueryStore()
 
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
+  console.log(langList.value)
   const langOption = computed(() =>
     langList.value.map((item) => ({
       label: item.label,
@@ -228,6 +234,13 @@
     selectedLanguage.value = newLanguage
     onSubmit(catchQueryForm)
   }
+
+  const getGameDefaultImg = () => {
+    const gameTypeString = queryStore.gameTypeIdMap[dialogData.game_type]
+    return getGamePublicImg(dialogData.integration_id, gameTypeString, dialogData.product_code, dialogData.code)
+    //return `/statics/staging/publics/images/games/1/${dialogData.product_code}/${gameTypeString}/${dialogData.code}.png`
+  }
+
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -343,7 +356,7 @@
     await search(queryForm)
     const searchResult = tableData.value as Response.GetProductList
     tableList.value = searchResult.map((e) => {
-      e.origin_position = e.position
+      e.origin_position = e.sort
       return e
     })
   }
@@ -369,8 +382,11 @@
       ids: [row.id],
       status: row.status
     }
-    const res = await updateProductGameState(sendData)
-    if (res.code === 0) {
+
+    const { search, status } = useSearch(updateProductGameState)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -378,13 +394,6 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
     }
   }
 
@@ -393,8 +402,10 @@
       ids: [row.id],
       status: row.hot
     }
-    const res = await updateProductHot(sendData)
-    if (res.code === 0) {
+    const { search, status } = useSearch(updateProductHot)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -402,13 +413,6 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
     }
   }
   const updateProductNewlys = async (row: { id: number; newly: boolean }) => {
@@ -416,8 +420,10 @@
       ids: [row.id],
       status: row.newly
     }
-    const res = await updateProductNewly(sendData)
-    if (res.code === 0) {
+    const { search, status } = useSearch(updateProductNewly)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -425,26 +431,20 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
     }
   }
 
   const handlePositionInput = async (row: Response.ProductItem) => {
-    const position = row.position * 1
+    const position = row.sort * 1
+
     if (position === row.origin_position) return
 
     $q.loading.show()
     try {
       const { search, status } = useSearch(setProductPosition)
-      const payload: Request.setProductPosition = {
-        product_id: row.agent_product_id,
-        position
+      const payload: { id: number; sort: number } = {
+        id: row.id,
+        sort: Number(row.sort)
       }
       await search(payload)
       if (status.value) {
@@ -480,21 +480,25 @@
     is_custom_image: boolean
     custom_image: string
     path?: File | string
+    game_name: string
   }
   const dialogData = reactive<{
     integration_id: number
     product_code: number
-    code: number
+    code: number | string
+    game_type: number
     customImageForm: Request.ProductCustomImageFormV2
     customize: CustomizeItem[]
   }>({
     integration_id: 0,
     product_code: 0,
     code: 0,
+    game_type: 0,
     customImageForm: {
       is_custom_image: false,
       custom_image: "",
-      path: undefined
+      path: undefined,
+      game_name: ""
     },
     customize: [
       /*{
@@ -511,12 +515,14 @@
   })
 
   function onSelectLanguage(lang: string) {
+    console.log(lang)
     selectedImgLanguage.value = lang
     if (lang === "") {
       // 全語系
       dialogData.customImageForm.is_custom_image = false
       dialogData.customImageForm.custom_image = ""
       dialogData.customImageForm.path = undefined
+      dialogData.customImageForm.game_name = ""
     } else {
       const target = dialogData.customize.find((item) => item.language_code === lang)
 
@@ -524,10 +530,12 @@
         dialogData.customImageForm.is_custom_image = target.is_custom_image
         dialogData.customImageForm.custom_image = target.custom_image
         dialogData.customImageForm.path = target.path
+        dialogData.customImageForm.game_name = target.game_name
       } else {
         dialogData.customImageForm.is_custom_image = false
         dialogData.customImageForm.custom_image = ""
         dialogData.customImageForm.path = undefined
+        dialogData.customImageForm.game_name = ""
       }
     }
   }
@@ -560,12 +568,14 @@
           target.is_custom_image = dialogData.customImageForm.is_custom_image
           target.custom_image = dialogData.customImageForm.custom_image
           target.path = dialogData.customImageForm.path
+          target.game_name = dialogData.customImageForm.game_name
         } else {
           dialogData.customize.push({
             language_code: selectedImgLanguage.value,
             is_custom_image: dialogData.customImageForm.is_custom_image,
             custom_image: dialogData.customImageForm.custom_image,
-            path: dialogData.customImageForm.path
+            path: dialogData.customImageForm.path,
+            game_name: dialogData.customImageForm.game_name
           })
         }
       }
@@ -582,11 +592,22 @@
     closeDialog: closeEdit
   } = useDialog()
 
-  function onEdit(row: { product_code: number; integration_id: number; code: number; customize: CustomizeItem[] }) {
+  function onEdit(row: {
+    product_code: number
+    integration_id: number
+    code: number
+    game_type: number
+    customize: CustomizeItem[]
+  }) {
     dialogData.product_code = row.product_code
     dialogData.integration_id = row.integration_id
     dialogData.code = row.code
     dialogData.customize = row.customize
+    dialogData.customImageForm.is_custom_image = false
+    dialogData.customImageForm.custom_image = ""
+    dialogData.customImageForm.path = undefined
+    dialogData.customImageForm.game_name = ""
+    dialogData.game_type = row.game_type
     selectedImgLanguage.value = ""
     /* dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
     dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")
@@ -631,7 +652,8 @@
             language_code: code,
             is_custom_image: dialogData.customImageForm.is_custom_image,
             custom_image: "",
-            path: dialogData.customImageForm.path
+            path: dialogData.customImageForm.path,
+            game_name: ""
           })
         }
       })
@@ -654,9 +676,10 @@
       customize: customize
     }
 
-    const { code, data, msg } = await updateProductCustomize(payload)
+    const { search, status } = useSearch(updateProductCustomize)
+    await search(payload)
 
-    if (code === 0) {
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -664,13 +687,6 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
     }
     closeEdit()
     closeEditLoading()
@@ -689,12 +705,13 @@
           image: item.path
         }
 
-        const { code, data, msg } = await uploadProductImage(payload)
+        const { search, tableData } = useSearch(uploadProductImage)
+        await search(payload)
 
         // 只更新對應語系那筆資料的 path
         const target = dialogData.customize.find((innerItem) => innerItem.language_code === item.language_code)
         if (target) {
-          target.path = data.path
+          target.path = tableData.value.path
         }
       } catch (error) {
         console.error(`API error for ${item.language_code}`, error)

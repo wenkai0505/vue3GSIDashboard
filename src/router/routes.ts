@@ -1653,7 +1653,7 @@ export const routes: RouteRecordRaw[] = [
       },
       {
         path: "/Product",
-        redirect: "/Product/Manage",
+        redirect: "/Product/Manage_v2",
         meta: {
           breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
           icon: "product",
@@ -1689,6 +1689,7 @@ export const routes: RouteRecordRaw[] = [
             ]
           },*/
 
+          /*舊版
           {
             path: "/Product/Manage",
             component: () => import("pages/Product/Manage/Index.vue"),
@@ -1731,14 +1732,14 @@ export const routes: RouteRecordRaw[] = [
                 }
               }
             ]
-          },
+          },*/
           {
             path: "/Product/Manage_v2",
             component: () => import("pages/Product/Manage_v2/Index.vue"),
             meta: {
               breadcrumb: [{ name: "產品管理_v2", i18nKey: "menu.product", link: "/" }],
               icon: "toggle_on",
-              menuShow: ["agent"],
+              menuShow: ["agent", "generalAgent"],
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.M_F_PRODUCT_SWITCH,
@@ -1795,6 +1796,49 @@ export const routes: RouteRecordRaw[] = [
                 name: "ProductEntranceMap",
                 component: () => import("pages/Product/EntranceMap/List.vue"),
                 meta: {}
+              }
+            ]
+          },
+          {
+            path: "/Product/SortSetting",
+            component: () => import("pages/Product/SortSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "排序設定", i18nKey: "menu.productx", link: "/" }],
+              icon: "toggle_on",
+              menuShow: ["agent"],
+              permission: [
+                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.A_F_PRODUCT_SWITCH
+              ],
+              name: "SortSettingList"
+            },
+            children: [
+              {
+                path: "",
+                name: "SortSettingList",
+                component: () => import("pages/Product/SortSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "/Product/SortSetting/Setting",
+                name: "SortSetting",
+                component: () => import("pages/Product/SortSetting/Setting.vue"),
+                meta: {
+                  permission: [
+                    PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.A_F_PRODUCT_SWITCH
+                  ]
+                }
+              },
+              {
+                path: "/Product/SortSetting/GameSetting",
+                name: "SortGameSetting",
+                component: () => import("pages/Product/SortSetting/GameSetting.vue"),
+                meta: {
+                  permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
+                }
               }
             ]
           },
@@ -1964,7 +2008,7 @@ export const routes: RouteRecordRaw[] = [
       },
       {
         path: "/AgencyOperationsManagement",
-        redirect: "/AgencyOperationsManagement/List/",
+        redirect: "/AgencyOperationsManagementV2/List/",
         meta: {
           breadcrumb: [
             {
@@ -1978,15 +2022,16 @@ export const routes: RouteRecordRaw[] = [
           permission: [PERMISSION.Enums.M_M_AGENT_MANAGEMENT]
         },
         children: [
-          {
+          /*{
             path: "/AgencyOperationsManagement/List/",
-            name: "AgencyOperationsManagementList",
+
             component: () => import("pages/AgencyManagement/AgencyOperationManagement/Index.vue"),
             meta: {
               breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],
               icon: "insert_chart",
               menuShow: ["generalAgent"],
-              permission: [PERMISSION.Enums.M_F_AGENCY_MANAGEMENT]
+              permission: [PERMISSION.Enums.M_F_AGENCY_MANAGEMENT],
+              name: "AgencyOperationsManagementList"
             },
             children: [
               {
@@ -2010,6 +2055,61 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/AgencyManagement/AgencyOperationManagement/Add/Index.vue"),
                 meta: {
                   backRouteName: "AgencyOperationManagementList",
+                  disableTabs: true
+                }
+              }
+            ]
+          },*/
+          {
+            path: "/AgencyOperationsManagementV2/List/",
+            component: () => import("pages/AgencyManagement/AgencyOperationManagementV2/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["generalAgent"],
+              permission: [PERMISSION.Enums.M_F_AGENCY_MANAGEMENT],
+              name: "AgencyOperationManagementList_v2"
+            },
+            children: [
+              {
+                path: "",
+                name: "AgencyOperationManagementList_v2",
+                component: () => import("pages/AgencyManagement/AgencyOperationManagementV2/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AgencyOperationManagementListEdit_v2",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgencyManagement/AgencyOperationManagementV2/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "CurrencyEdit/:id",
+                name: "AgencyOperationManagementCurrencyEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgencyManagement/AgencyOperationManagementV2/CurrencyEdit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "ProductEdit/:id/:agent_code",
+                name: "AgencyOperationManagementProductEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgencyManagement/AgencyOperationManagementV2/ProductEdit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Add",
+                name: "AgencyOperationManagementListAdd_v2",
+                component: () => import("pages/AgencyManagement/AgencyOperationManagementV2/Add/Index.vue"),
+                meta: {
+                  backRouteName: "AgencyOperationManagementList_v2",
                   disableTabs: true
                 }
               }

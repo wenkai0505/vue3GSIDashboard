@@ -16,7 +16,7 @@
   const router = useRouter()
   const loading = ref(false)
   onMounted(() => {
-    if (isOld.includes(agent_code)) {
+    if (!isOld.includes(agent_code)) {
       router.push({
         name: "ProductManageList"
       })

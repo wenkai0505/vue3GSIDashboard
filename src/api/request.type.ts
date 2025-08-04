@@ -664,6 +664,7 @@ export type ProductCustomImageFormV2 = {
   is_custom_image: any
   custom_image: string
   path?: File | string
+  game_name: string
 }
 
 export type ProductCustomFormV2 = {
@@ -697,6 +698,21 @@ export type SetGameTypeFormV2 = {
   tab_path?: File | string
   square_path?: File | string
   wide_path?: File | string
+  product_name: string
+}
+
+export type GetAgentProductListV2 = BaseRequest & {
+  agent_id?: number
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  game_type?: number
+  currency_id?: number
+  currency?: number
+  integration_status?: number
+  status?: boolean
+  is_active?: boolean
+  lan: string
 }
 
 export type GetEntranceMapList = BaseRequest & {
@@ -1763,6 +1779,8 @@ export type CmsEntranceItem = {
     link_id?: CMS_INTERNALPAGE.Enums
     did?: string
     cms_product_category_id?: number
+    product_entrance_type?: number | string
+    product_integration_id?: number | string
   }
   lang: CmsLangTitle
   img: string

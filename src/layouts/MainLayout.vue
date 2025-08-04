@@ -463,22 +463,6 @@
 
               menushow = foundViewPermission
 
-              const isOld = allowedAgents.includes(agent_code)
-
-              if (isOld && (child.meta.name === "ProductManageList" || child.meta.name === "ProductManageList_v2")) {
-                if (child.meta.name === "ProductManageList") {
-                  menushow = true
-                } else if (child.meta.name === "ProductManageList_v2") {
-                  menushow = false
-                }
-              } else {
-                if (child.meta.name === "ProductManageList") {
-                  menushow = false
-                } else if (child.meta.name === "ProductManageList_v2") {
-                  menushow = true
-                }
-              }
-
               //現金版隱藏會員層級
               /* if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
                 menushow = false

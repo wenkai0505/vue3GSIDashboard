@@ -14,7 +14,7 @@ export const useSiteStore = defineStore("siteStore", {
       agentType: Constants.AGENT_TYPE.Enums.Cash,
       is_bulk_data: 0,
       agent_code: "",
-      product_v2_agent: ["test"]
+      product_v2_agent: ["dobt"]
     }
   },
   getters: {
