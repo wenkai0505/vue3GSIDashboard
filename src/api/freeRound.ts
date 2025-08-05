@@ -44,8 +44,8 @@ export const getFreeRoundProduct = (currency_id: number) => {
 
 export const deleteFreeRound = (bonus_code: string) => {
   console.log(bonus_code)
-  return deleteData(
-    `/free_round`,
+  return post(
+    `free_round/cancel`,
     {
       bonus_code: bonus_code
     },
