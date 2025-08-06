@@ -188,44 +188,19 @@
 
   function onAction(row: { id: number }) {
     router.push({
-      name: "InvitationBonusSettingEdit",
+      name: "AlertSettingsEdit",
       params: {
         id: row.id
       }
     })
   }
-  function convertRewardType(isAutoPayout: number): REWARD_TYPE.Enums {
-    if (isAutoPayout === 1) {
-      return REWARD_TYPE.Enums.Auto
-    } else {
-      return REWARD_TYPE.Enums.Manual
-    }
-  }
 
   async function onAdd() {
-    await invitationBonusStore.initItem()
-    invitationBonusStore.invitationBonusItem.i18n = siteStore.langList.map((lang) => {
-      return {
-        language: lang.label,
-        title: "",
-        description_page: "",
-        images: ""
-      }
-    })
-
     router.push({
-      name: "InvitationBonusSettingAdd"
+      name: "AlertSettingsAdd"
     })
   }
-  async function onDragEnd() {
-    // TODO: call api
-    // onSubmit(catchQueryForm)
-  }
 
-  function onDelete(item: Response.generalPromotionListItem) {
-    dialogDataId.value = item.id
-    openDeleteDialog(item)
-  }
   async function handleDelete() {
     openDeleteLoading()
     try {

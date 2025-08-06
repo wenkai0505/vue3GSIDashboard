@@ -559,7 +559,7 @@ export default {
     "gcashHome": "GCash होम",
     "shareholder_proxy": "शेयरहोल्डर प्रॉक्सी",
     "commission_rate_setting": "कमीशन दर सेटिंग्स",
-    "account _settings": "खाता सेटिंग्स",
+    "account_settings": "खाता सेटिंग्स",
     "commission_details": "कमीशन विवरण",
     "internal_popup": "आंतरिक पॉपअप",
     "ai_features": "एआई फीचर्स",
@@ -588,7 +588,8 @@ export default {
     "product_management_image": "उत्पाद प्रबंधन छवि",
     "category_management": "श्रेणी प्रबंधन",
     "invitation_roulette_adjustment": "निमंत्रण रूले समायोजन",
-    "free_game": "फ्री गेम"
+    "free_game": "फ्री गेम",
+    "alert_settings": "चेतावनी सेटिंग्स"
   },
   "btn": {
     "query": "क्वेरी",
@@ -1336,7 +1337,13 @@ export default {
     "spin_count": "स्पिन संख्या",
     "spin_count_after": "स्पिन के बाद गणना",
     "change_at": "परिवर्तन का समय",
-    "platform_currency": "प्लेटफॉर्म मुद्रा"
+    "platform_currency": "प्लेटफॉर्म मुद्रा",
+    "bet_source": "शर्त स्रोत",
+    "alert_interval": "चेतावनी अंतराल",
+    "alert_lower_limit": "चेतावनी न्यूनतम सीमा",
+    "alert_upper_limit": "चेतावनी उच्च सीमा",
+    "notification_content": "सूचना सामग्री",
+    "exclusion_list": "बहिष्करण सूची"
   },
   "message": {
     "success": "सफल",
@@ -1852,7 +1859,9 @@ export default {
     "ad_options": "विज्ञापन विकल्प",
     "accept": "स्वीकार करें",
     "do_not_accept": "स्वीकार न करें",
-    "open_currency": "मुद्रा खोलें"
+    "open_currency": "मुद्रा खोलें",
+    "daily": "दैनिक",
+    "realtime": "रीयल-टाइम"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",

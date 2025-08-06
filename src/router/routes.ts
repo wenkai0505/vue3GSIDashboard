@@ -2807,7 +2807,7 @@ export const routes: RouteRecordRaw[] = [
                 path: "Edit/:id",
                 name: "AlertSettingsEdit",
                 components: {
-                  default: () => import("pages/MessageCenter/AlertSettings/Edit.vue")
+                  default: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue")
                 },
                 meta: {
                   backRouteName: "AlertSettingsList",
@@ -2817,7 +2817,7 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "Add",
                 name: "AlertSettingsAdd",
-                component: () => import("pages/MessageCenter/AlertSettings/Add.vue"),
+                component: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue"),
                 meta: {
                   backRouteName: "AlertSettingsList",
                   disableTabs: true

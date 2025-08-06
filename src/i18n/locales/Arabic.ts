@@ -588,7 +588,8 @@ export default {
     "product_management_image": "صورة مدخل إدارة المنتج",
     "category_management": "إدارة الفئات",
     "invitation_roulette_adjustment": "",
-    "free_game": "لعبة مجانية"
+    "free_game": "لعبة مجانية",
+    "alert_settings": "إعدادات التنبيه"
   },
   "btn": {
     "query": "المعلمات",
@@ -1336,7 +1337,13 @@ export default {
     "spin_count": "",
     "spin_count_after": "",
     "change_at": "",
-    "platform_currency": "عملة المنصة"
+    "platform_currency": "عملة المنصة",
+    "bet_source": "مصدر الرهان",
+    "alert_interval": "الفترة الزمنية للتنبيه",
+    "alert_lower_limit": "الحد الأدنى للتنبيه",
+    "alert_upper_limit": "الحد الأقصى للتنبيه",
+    "notification_content": "محتوى الإشعار",
+    "exclusion_list": "قائمة الاستبعاد"
   },
   "message": {
     "success": "تمت العملية بنجاح",
@@ -1852,7 +1859,9 @@ export default {
     "ad_options": "خيارات الإعلان",
     "accept": "قبول",
     "do_not_accept": "لا تقبل",
-    "open_currency": "العملة المفتوحة"
+    "open_currency": "العملة المفتوحة",
+    "daily": "နေ့စဉ်",
+    "realtime": "ချက်ချင်း"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -2550,6 +2559,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "يجب أن يكون المبلغ أكبر من 100 وأقل من 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "يجب أن يكون المبلغ عددًا صحيحًا",
     "P_PAYMENT_ERROR": "خطأ في الدفع",
-    "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم"
+    "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم",
+    "P_REFERRAL_CODE_NOT_EXIST": "رمز الإحالة غير موجود",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "لا يمكن أن يكون الحد أقل من الحد المتراكم الحالي"
   }
 };

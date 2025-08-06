@@ -591,7 +591,8 @@ export default {
     "category_management": "বিভাগ ব্যবস্থাপনা",
     "invitation_roulette_adjustment": "আমন্ত্রণ রুলেট সমন্বয়",
     "free_round": "বিনামূল্যে ঘুরানো",
-    "free_game": "বিনামূল্যের গেম"
+    "free_game": "বিনামূল্যের গেম",
+    "alert_settings": "সতর্কতা সেটিংস"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1344,7 +1345,14 @@ export default {
     "change_at": "পরিবর্তনের সময়",
     "platform_currency": "প্ল্যাটফর্ম মুদ্রা",
     "given_time": "প্রদত্ত সংখ্যা",
-    "used": "ব্যবহৃত"
+    "used": "ব্যবহৃত",
+    "bet_source": "বেট উৎস",
+    "alert_interval": "সতর্কতা ব্যবধান",
+    "alert_lower_limit": "সতর্কতা নিম্ন সীমা",
+    "alert_upper_limit": "সতর্কতা ঊর্ধ্ব সীমা",
+    "notification_content": "বিজ্ঞপ্তির বিষয়বস্তু",
+    "exclusion_list": "বর্জন তালিকা",
+    "prize_distribution_type": "পুরস্কার বিতরণ প্রকার"
   },
   "message": {
     "success": "সাফল্য",
@@ -1866,7 +1874,9 @@ export default {
     "ad_options": "বিজ্ঞাপন বিকল্প",
     "accept": "গ্রহণ করুন",
     "do_not_accept": "গ্রহণ করবেন না",
-    "open_currency": "মুদ্রা চালু করুন"
+    "open_currency": "মুদ্রা চালু করুন",
+    "daily": "প্রতিদিন",
+    "realtime": "তাৎক্ষণিক"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2564,6 +2574,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "পরিমাণ অবশ্যই 100-এর বেশি এবং 10000-এর কম হতে হবে",
     "P_AMOUNT_MUST_BE_INTEGER": "পরিমাণ একটি পূর্ণসংখ্যা হতে হবে",
     "P_PAYMENT_ERROR": "পেমেন্ট ত্রুটি",
-    "P_USER_AUTH_REQUIRED": "ব্যবহারকারীর পরিচয় যাচাইকরণ প্রয়োজন"
+    "P_USER_AUTH_REQUIRED": "ব্যবহারকারীর পরিচয় যাচাইকরণ প্রয়োজন",
+    "P_REFERRAL_CODE_NOT_EXIST": "রেফারেল কোড বিদ্যমান নেই",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না"
   }
 };
