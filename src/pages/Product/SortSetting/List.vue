@@ -94,7 +94,7 @@
   const queryConfigs = reactive<IQueryConfig>({
     allowSameSubmit: true,
     useIntegration: true,
-    useGameType: true,
+    useGameTypeV2: true,
     useProductNames: true,
     useKeyword: true
   })

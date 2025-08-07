@@ -37,12 +37,32 @@ export function useEnv() {
     return url.endsWith("/") ? url.slice(0, -1) : url
   }
 
+  function removePrefixDeep(obj: any, prefix: string): any {
+    if (typeof obj === "string") {
+      let val = obj.startsWith(prefix) ? obj.slice(prefix.length) : obj
+      const qIdx = val.indexOf("?")
+      if (qIdx !== -1) {
+        val = val.slice(0, qIdx)
+      }
+      return val
+    } else if (Array.isArray(obj)) {
+      return obj.map((item) => removePrefixDeep(item, prefix))
+    } else if (typeof obj === "object" && obj !== null) {
+      const newObj: any = {}
+      for (const key in obj) {
+        newObj[key] = removePrefixDeep(obj[key], prefix)
+      }
+      return newObj
+    }
+    return obj
+  }
   return {
     envData,
     appMode,
     isAdminMode,
     isGeneralAgentMode,
-    isAgentMode
+    isAgentMode,
+    removePrefixDeep
     // isMode,
     // version
   }

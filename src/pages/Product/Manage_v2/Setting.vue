@@ -47,8 +47,8 @@
                 />
               </q-td>
               <!--  產品代碼 -->
-              <q-td key="product_code" :props="props">
-                {{ props.row.product_code }}
+              <q-td key="code" :props="props">
+                {{ props.row.code }}
               </q-td>
               <!--  產品名稱 -->
               <q-td key="name" :props="props">
@@ -257,9 +257,9 @@
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     let result: CustomQTableProps["columns"] = [
       {
-        name: "product_code",
+        name: "code",
         label: t("query_params.product_game_code"),
-        field: "product_code",
+        field: "code",
         sortable: false,
         align: "center"
       },

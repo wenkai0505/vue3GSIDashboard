@@ -16,6 +16,20 @@
   </div>
   <!-- 遊戲連結 -->
   <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK">
+    <!--集成-->
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.product_integration_id"
+        :options="productIntegrationList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+      >
+      </q-select>
+    </div>
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
@@ -83,6 +97,7 @@
         emit-value
         class="cms-form-input"
         :disable="props.cardDisabled"
+        @update:model-value="handleGameCode"
       >
         <template #before-options>
           <q-input
@@ -206,18 +221,24 @@
 </template>
 
 <script setup lang="ts">
-  import { PropType, defineProps, defineModel, ref, computed, onMounted, watchEffect } from "vue"
+  import { PropType, defineProps, defineModel, ref, computed, onMounted, watch } from "vue"
   import { useCms } from "src/composables/useCms"
   import { useI18n } from "vue-i18n"
   import { useQueryStore, DropdownType } from "src/stores/queryStore"
   import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE, CMS_TYPE } from "src/utils/constants"
-  import { getGameNameDropdown } from "src/api/game"
   import { getProductDropdown } from "src/api/product"
   import { GAME_TYPE } from "@/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
-  import { getEntranceTypeList, getIntegrationList, getAgentGameTypeList, getProductList } from "@/api/productV2"
+  import {
+    getEntranceTypeList,
+    getIntegrationList,
+    getAgentGameTypeList,
+    getProductV2Dropdown,
+    getCmsGameDropdown
+  } from "@/api/productV2"
 
   import type * as Request from "src/api/request.type"
+  import { useEnv } from "src/hook/useEnv"
 
   const {
     entranceTypeList,
@@ -235,6 +256,8 @@
 
   const isOld = siteStore.product_v2_agent
   const agent_code = siteStore.agent_code.toLocaleLowerCase()
+  const { envData } = useEnv()
+  const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
 
   const props = defineProps({
     entrance: {
@@ -294,19 +317,23 @@
 
   async function getProductList() {
     const game_type = props.entrance.payload.game_type
-    const { data } = await getProductDropdown({ game_type, only_actived: false })
+    const { data } = await getProductV2Dropdown()
     if (!data || !data.length) {
       productList.value.length = 0
       return
     }
-    productList.value = data.map((e) => {
+
+    const fliterDate = data.filter((item) => item.game_type_id === game_type)
+
+    productList.value = fliterDate.map((e) => {
       return {
         label: e.product_name,
         value: e.product_code
       }
     })
+
     if (!props.entrance.payload.product_code) {
-      props.entrance.payload.product_code = data[0].product_code
+      props.entrance.payload.product_code = fliterDate[0].product_code
     }
   }
 
@@ -318,28 +345,62 @@
       props.entrance.payload.game_code = ""
     }
   }
-
+  const cloneGameList = ref<any>([])
   async function getGameList() {
     const game_type = props.entrance.payload.game_type
     const product_code = props.entrance.payload.product_code
-    const { data } = await getGameNameDropdown({ game_type, product_code })
-    if (!data || !data.length) {
+    const integration_id = props.entrance.payload.product_integration_id
+    const { data } = await getCmsGameDropdown({ game_type, product_code, integration_id })
+
+    if (!data.list || !data.list.length) {
       gameList.value.length = 0
       return
     }
-
+    cloneGameList.value = data.list
     gameList.value = [
       {
         label: t("table_header.please_select"),
         value: ""
       },
-      ...data.map((e) => ({
-        label: e.game_name,
-        value: e.game_code
+      ...data.list.map((e) => ({
+        label: e.name,
+        value: e.code
       }))
     ]
   }
+  async function handleGameCode() {
+    const result = cloneGameList.value.find((item: { code: string }) => item.code === props.entrance.payload.game_code)
 
+    const langMap = props.entrance.lang
+    const customizeList = result.customize
+
+    const customizeMap = Object.fromEntries(
+      customizeList.map((item: { language_code: string; game_name: string }) => [item.language_code, item.game_name])
+    )
+
+    for (const lang in langMap) {
+      const gameName = customizeMap[lang]
+      langMap[lang] = gameName && gameName.trim() !== "" ? gameName : result.name
+    }
+    //抓圖片
+    const langKey = Object.keys(props.entrance.lang)[0] //抓第一個語系
+    const targetCustomize = result.customize.find(
+      (item: { language_code: string; game_name: string }) => item.language_code === langKey
+    )
+    if (targetCustomize) {
+      if (targetCustomize.custom_image) {
+        props.entrance.img = getImageFullPath(targetCustomize.custom_image)
+      }
+    }
+    console.log(targetCustomize)
+  }
+
+  const getImageFullPath = (img?: string) => {
+    if (!img) return ""
+    const isFullUrl = img.startsWith("http")
+    const isBase64 = img.startsWith("data:image/")
+    return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}`
+  }
   async function updateEntranceType(item: Request.CmsEntranceItem) {
     await handleEntranceType(item)
     initGameLinkPayload()
@@ -347,6 +408,10 @@
 
   async function initGameLinkPayload() {
     if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
+      console.log("initGameLinkPayload")
+      await handleEntranceTypeList()
+      await handleIntegrationList()
+      await handleAgentGameTypeList()
       if (props.entrance.payload.product_code) {
         await getProductList()
         if (props.entrance.payload.game_code) {
@@ -378,8 +443,11 @@
     }
   }
 
-  const productGameTypeList = ref<DropdownType[]>([])
+  onMounted(async () => {
+    initGameLinkPayload()
+  })
 
+  const productGameTypeList = ref<DropdownType[]>([])
   async function handleAgentGameTypeList() {
     const { data } = await getAgentGameTypeList(props.entrance.payload.product_integration_id)
     if (!data || !Object.keys(data).length) {
@@ -393,12 +461,24 @@
         value
       }
     })
+    props.entrance.payload.game_type = productGameTypeList.value[0].value as number
   }
-  onMounted(async () => {
-    initGameLinkPayload()
-    await handleEntranceTypeList()
-    await handleIntegrationList()
-  })
+  watch(
+    () => props.entrance.payload.product_integration_id,
+    (newVal: any) => {
+      if (newVal) {
+        handleAgentGameTypeList()
+      }
+    },
+    { immediate: true }
+  )
+  watch(
+    () => props.entrance.payload.product_code,
+    (newVal: any) => {
+      if (newVal) {
+      }
+    }
+  )
 </script>
 <style scoped lang="scss">
   @import "../../../../css/_variable.sass";

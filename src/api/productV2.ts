@@ -253,3 +253,21 @@ export const getProductV2Dropdown = async (params?: productGameCode) => {
     usePlatform: true
   })
 }
+// cms遊戲清單
+export const getCmsGameDropdown = async (params: {
+  game_type?: number
+  product_code?: number
+  integration_id?: number
+}) => {
+  const payload = {
+    //status: params?.status,
+    game_type: params?.game_type,
+    integration_id: params?.integration_id,
+    product_code: params?.product_code,
+    size: 500
+  }
+
+  return get<Response.BaseList<Response.GameList>>("/product/game", payload, {
+    usePlatform: true
+  })
+}

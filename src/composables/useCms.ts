@@ -45,8 +45,8 @@ export function useCms() {
   const queryStore = useQueryStore()
   const { langList } = storeToRefs(siteStore)
   const { numberEnumToArray } = useCommon()
-  const { envData } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
+  const { envData, removePrefixDeep } = useEnv()
+  const { VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const { permission } = usePermission()
 
   const isOld = siteStore.product_v2_agent
@@ -396,7 +396,7 @@ export function useCms() {
 
   function formatImg(item: { base64?: string; path: string; updatedTime: number }) {
     if (item.path) {
-      return `${VITE_APP_BASE_API}/${item.path}?updateTime=${item.updatedTime}`
+      return `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.path}?updateTime=${item.updatedTime}`
     }
     if (item.base64) {
       return item.base64
@@ -604,6 +604,12 @@ export function useCms() {
   async function handleAddCmsItem(routerName: string) {
     const { search, status } = useSearch(addCmsItem)
     isLoading.value = true
+
+    //暫時 待類別管理好了
+    if (cmsForm.value.type !== 12) {
+      cmsForm.value.setting.product_entrance_type = 0
+      cmsForm.value.setting.product_integration_id = 0
+    }
     await search(cmsForm.value)
     isLoading.value = false
     if (status.value) {
@@ -623,7 +629,8 @@ export function useCms() {
   async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
-    await search(cmsForm.value)
+    const payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    await search(payload)
     isLoading.value = false
     if (status.value) {
       $q.notify({
@@ -649,6 +656,9 @@ export function useCms() {
   const productGameList = ref<DropdownType[]>([])
 
   async function handleEntranceTypeList() {
+    if (productEntranceTypeList.value.length) {
+      return
+    }
     isLoading.value = true
     const { data } = await getEntranceTypeList()
     isLoading.value = false
@@ -667,6 +677,9 @@ export function useCms() {
     })
   }
   async function handleIntegrationList() {
+    if (productIntegrationList.value.length) {
+      return
+    }
     isLoading.value = true
     const { data } = await getIntegrationList()
     isLoading.value = false
@@ -682,7 +695,11 @@ export function useCms() {
       }
     })
   }
+  //用在CMS類別管理
   async function handleAgentGameTypeList() {
+    if (productGameTypeList.value.length) {
+      return
+    }
     isLoading.value = true
 
     const { data } = await getAgentGameTypeList(cmsForm.value.setting.product_integration_id)
@@ -726,9 +743,22 @@ export function useCms() {
     // TODO: 內部頁面
     switch (item.type) {
       case CMS_ENTRANCE_TYPE.Enums.GAME_LINK:
+        /*舊版
         await queryStore.getGameTypeList()
         item.payload = {
           game_type: queryStore.gameTypeList.length ? (queryStore.gameTypeList[0].value as number) : 0,
+          product_code: 0,
+          game_code: ""
+        }*/
+        console.log("handleEntranceType")
+        await handleEntranceTypeList()
+        await handleIntegrationList()
+        await handleAgentGameTypeList()
+        item.payload = {
+          product_integration_id: productIntegrationList.value.length
+            ? (productIntegrationList.value[0].value as number)
+            : "",
+          game_type: productGameTypeList.value.length ? (productGameTypeList.value[0].value as number) : "",
           product_code: 0,
           game_code: ""
         }
