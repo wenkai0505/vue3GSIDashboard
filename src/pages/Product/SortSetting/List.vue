@@ -93,9 +93,12 @@
 
   const queryConfigs = reactive<IQueryConfig>({
     allowSameSubmit: true,
+    /*
+    useProductNames: true,*/
     useIntegration: true,
     useGameTypeV2: true,
-    useProductNames: true,
+    useProductCodeV2: true,
+    //useProductCodeName: true,
     useKeyword: true
   })
 
@@ -199,8 +202,7 @@
   }
 
   async function onSubmit(queryForm: Request.ProductSort) {
-    console.log(queryForm)
-    const { integration_id, game_type, product_name, keyword } = queryForm
+    const { integration_id, game_type, product_name, keyword, product_code } = queryForm
     /* if (queryForm.keyword || queryForm.product_name) {
       router.push({
         name: "SortGameSetting",
@@ -226,13 +228,14 @@
       return
     }
 
-    if (queryForm.product_name) {
+    if (queryForm.product_code) {
       router.push({
         name: "SortSetting",
         query: {
           integration_id,
           game_type,
-          code: product_name
+          //code: product_name
+          product_code
         }
       })
       return

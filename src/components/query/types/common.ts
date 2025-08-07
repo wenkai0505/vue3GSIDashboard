@@ -330,6 +330,9 @@ export type IQueryConfig = {
   /** 是否啟用產品類別 */
   useGameTypeV2?: boolean
 
+  /** 是否啟用產品 */
+  useProductCodeV2?: boolean
+
   [key: string]:
     | boolean
     | string
@@ -430,6 +433,7 @@ export type IQueryParams = {
   productGameName?: string
   productGameCode?: string
   gameTypeV2?: string
+  productCodeV2?: number
 
   [key: string]:
     | string

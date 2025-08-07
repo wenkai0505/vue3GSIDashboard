@@ -14,6 +14,7 @@
                   v-model="queryForm[configToNameMap[config]]"
                 />
               </div>
+
               <div v-else-if="config === 'useGameCodeName'" class="col-12 col-sm-6 col-md-6 col-lg-4">
                 <div class="row col-12 q-col-gutter-md">
                   <GameCode v-model="queryForm.gameCode" class="col-12 col-sm-6" />
@@ -192,8 +193,12 @@
   import { useRoute, useRouter } from "vue-router"
   import GameCode from "@/components/query/selects/gameCode.vue"
   import GameName from "@/components/query/selects/gameName.vue"
+  import GameType from "@/components/query/selects/gameTypeV2.vue"
+  //import ProductCode from "@/components/query/selects/productCode.vue"
+  import Integration from "@/components/query/selects/integration.vue"
+
+  import GameProduct from "@/components/query/selects/gameTypeV2.vue"
   import GameProductType from "@/components/query/selects/gameProductType.vue"
-  import GameProduct from "@/components/query/selects/gameProduct.vue"
   import FundMethod from "@/components/query/selects/fundMethod.vue"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
 
@@ -486,7 +491,8 @@
     "integration",
     "integrationStatus",
     "productStatus",
-    "gameTypeV2"
+    "gameTypeV2",
+    "productCodeV2"
   ]
 
   // 映射配置和相應的name值
@@ -596,7 +602,8 @@
     useProductGameCode: "code",
     useIntegrationStatus: "integration_status",
     useProductStatus: "status",
-    useGameTypeV2: "game_type"
+    useGameTypeV2: "game_type",
+    useProductCodeV2: "product_code"
   }
 
   const resetFields = Object.keys(configToNameMap)

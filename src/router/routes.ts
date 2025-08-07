@@ -1905,7 +1905,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/Product/SortSetting",
             component: () => import("pages/Product/SortSetting/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "排序設定", i18nKey: "menu.productx", link: "/" }],
+              breadcrumb: [{ name: "排序設定", i18nKey: "menu.sort_settings", link: "/" }],
               icon: "toggle_on",
               menuShow: ["agent"],
               permission: [

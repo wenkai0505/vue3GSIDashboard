@@ -731,6 +731,8 @@ export type ProductSort = BaseRequest & {
   product_name?: string
   keyword?: string
   lan: string
+  product_code?: number
+  integration_id?: number
 }
 
 export type SetGameTypeV2 = {

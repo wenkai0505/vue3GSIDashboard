@@ -45,7 +45,7 @@
       default: () => ""
     },
     integration: {
-      type: Number,
+      type: [String, Number],
       required: false,
       default: 0
     }
@@ -68,23 +68,9 @@
     list: [],
     cloneList: []
   })
-
   watchEffect(() => {
     if (typeof model.value === "string") {
       model.value = parseInt(model.value)
-    }
-  })
-
-  watchEffect(() => {
-    if (props.integration) {
-      console.log(queryStore.productDropdownV2)
-
-      dropdownData.list.length = 0
-      dropdownData.cloneList = queryStore.productDropdownV2.filter((e) => e.integrationId === props.integration)
-
-      generateDropdown(dropdownData.cloneList)
-    } else {
-      model.value = undefined
     }
   })
 
