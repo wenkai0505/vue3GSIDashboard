@@ -591,7 +591,9 @@ export default {
     "category_management": "Manajemen Kategori",
     "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette",
     "free_round": "Ronda Gratis",
-    "free_game": "Game Gratis"
+    "free_game": "Game Gratis",
+    "alert_settings": "Pengaturan Peringatan",
+    "sort_settings": "Pengaturan urutan"
   },
   "btn": {
     "query": "parameter",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "Mata Uang Platform",
     "given_time": "Veces otorgadas",
     "used": "Usado",
-    "bet_source": "Sumber Taruhan"
+    "bet_source": "Sumber Taruhan",
+    "alert_interval": "Interval Peringatan",
+    "alert_lower_limit": "Batas Bawah Peringatan",
+    "alert_upper_limit": "Batas Atas Peringatan",
+    "notification_content": "Isi Notifikasi",
+    "exclusion_list": "Daftar Pengecualian",
+    "prize_distribution_type": "Tipo de distribución de premios"
   },
   "message": {
     "success": "Sukses",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "Opsi Iklan",
     "accept": "Terima",
     "do_not_accept": "Tidak terima",
-    "open_currency": "Mata Uang yang Dibuka"
+    "open_currency": "Mata Uang yang Dibuka",
+    "daily": "Harian",
+    "realtime": "Waktu nyata"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

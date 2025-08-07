@@ -591,7 +591,9 @@ export default {
     "category_management": "Category Management",
     "invitation_roulette_adjustment": "Roulette Spin Adjustment",
     "free_round": "Free Round",
-    "free_game": "Free Game"
+    "free_game": "Free Game",
+    "alert_settings": "Alert Settings",
+    "sort_settings": "Sort Settings"
   },
   "btn": {
     "query": "params",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "Platform Currency",
     "given_time": "Given Times",
     "used": "Used",
-    "bet_source": "Bet Source"
+    "bet_source": "Bet Source",
+    "alert_interval": "Alert Interval",
+    "alert_lower_limit": "Alert Lower Limit",
+    "alert_upper_limit": "Alert Upper Limit",
+    "notification_content": "Notification Content",
+    "exclusion_list": "Exclusion List",
+    "prize_distribution_type": "Prize Distribution Type"
   },
   "message": {
     "success": "Success",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "Ad Options",
     "accept": "Accept",
     "do_not_accept": "Do not accept",
-    "open_currency": "Open Currency"
+    "open_currency": "Open Currency",
+    "daily": "Daily",
+    "realtime": "Real-time"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

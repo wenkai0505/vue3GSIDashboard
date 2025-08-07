@@ -591,7 +591,9 @@ export default {
     "category_management": "Quản lý danh mục",
     "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette",
     "free_round": "무료 회전",
-    "free_game": "Trò chơi miễn phí"
+    "free_game": "Trò chơi miễn phí",
+    "alert_settings": "Cài đặt cảnh báo",
+    "sort_settings": "정렬 설정"
   },
   "btn": {
     "query": "thông số",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "Loại tiền tệ của nền tảng",
     "given_time": "제공된 횟수",
     "used": "사용됨",
-    "bet_source": "Nguồn cược"
+    "bet_source": "Nguồn cược",
+    "alert_interval": "Chu kỳ cảnh báo",
+    "alert_lower_limit": "Giới hạn dưới cảnh báo",
+    "alert_upper_limit": "Giới hạn trên cảnh báo",
+    "notification_content": "Nội dung thông báo",
+    "exclusion_list": "Danh sách loại trừ",
+    "prize_distribution_type": "상금 분배 유형"
   },
   "message": {
     "success": "Thành công",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "Tùy chọn quảng cáo",
     "accept": "Chấp nhận",
     "do_not_accept": "Không chấp nhận",
-    "open_currency": "Loại tiền tệ được mở"
+    "open_currency": "Loại tiền tệ được mở",
+    "daily": "Hàng ngày",
+    "realtime": "Thời gian thực"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

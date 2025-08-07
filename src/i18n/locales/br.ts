@@ -591,7 +591,9 @@ export default {
     "category_management": "Gerenciamento de Categorias",
     "invitation_roulette_adjustment": "Ajuste de Giro de Roleta",
     "free_round": "Pusing Percuma",
-    "free_game": "Jogo Grátis"
+    "free_game": "Jogo Grátis",
+    "alert_settings": "Configurações de alerta",
+    "sort_settings": "Configurações de ordenação"
   },
   "btn": {
     "query": "parâmetros",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "Moeda da Plataforma",
     "given_time": "Bilangan yang diberikan",
     "used": "Digunakan",
-    "bet_source": "Fonte da aposta"
+    "bet_source": "Fonte da aposta",
+    "alert_interval": "Intervalo de alerta",
+    "alert_lower_limit": "Limite inferior de alerta",
+    "alert_upper_limit": "Limite superior de alerta",
+    "notification_content": "Conteúdo da notificação",
+    "exclusion_list": "Lista de exclusão",
+    "prize_distribution_type": "Jenis pengagihan hadiah"
   },
   "message": {
     "success": "Sucesso",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "Opções de Anúncio",
     "accept": "Aceitar",
     "do_not_accept": "Não aceitar",
-    "open_currency": "Moeda Aberta"
+    "open_currency": "Moeda Aberta",
+    "daily": "Diário",
+    "realtime": "Tempo real"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

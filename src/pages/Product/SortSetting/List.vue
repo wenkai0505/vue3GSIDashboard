@@ -41,7 +41,7 @@
                   flat
                   fab-mini
                   color="blue"
-                  :to="{ name: 'ProductManageSetting', query: { game_type: props.row.game_type } }"
+                  :to="{ name: 'SortSetting', query: { game_type: props.row.game_type } }"
                 >
                   {{ $t("btn.settings") }}
                 </q-btn>
@@ -70,6 +70,7 @@
   import { useEnv } from "src/hook/useEnv"
   import { useSiteStore } from "src/stores/siteStore"
   import { getGameTypes, updateGameType } from "@/api/gameType"
+
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { usePermission } from "@/hook/usePermission"
@@ -92,8 +93,9 @@
 
   const queryConfigs = reactive<IQueryConfig>({
     allowSameSubmit: true,
+    useIntegration: true,
     useGameType: true,
-    useGameProductAll: true,
+    useProductNames: true,
     useKeyword: true
   })
 
@@ -196,26 +198,41 @@
     $q.loading.hide()
   }
 
-  async function onSubmit(queryForm: Request.ProductManage) {
-    const { game_type, product_code, keyword } = queryForm
-    if (queryForm.keyword) {
+  async function onSubmit(queryForm: Request.ProductSort) {
+    console.log(queryForm)
+    const { integration_id, game_type, product_name, keyword } = queryForm
+    /* if (queryForm.keyword || queryForm.product_name) {
       router.push({
         name: "SortGameSetting",
         query: {
           game_type,
-          product_code,
+          product_name,
+          keyword
+        }
+      })
+      return
+    }*/
+
+    if (queryForm.keyword) {
+      router.push({
+        name: "SortGameSetting",
+        query: {
+          integration_id,
+          game_type,
+          product_name,
           keyword
         }
       })
       return
     }
 
-    if (queryForm.product_code) {
+    if (queryForm.product_name) {
       router.push({
         name: "SortSetting",
         query: {
+          integration_id,
           game_type,
-          code: product_code
+          code: product_name
         }
       })
       return

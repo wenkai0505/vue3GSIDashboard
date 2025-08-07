@@ -587,7 +587,10 @@ export default {
     "chat_room": "Bilik sembang",
     "product_management_image": "Imej Akses Pengurusan Produk",
     "category_management": "Pengurusan Kategori",
-    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette"
+    "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette",
+    "free_game": "Game Percuma",
+    "alert_settings": "Tetapan Amaran",
+    "sort_settings": "Tetapan Isih"
   },
   "btn": {
     "query": "Parameter",
@@ -1336,7 +1339,12 @@ export default {
     "spin_count_after": "Putaran Setelah Perubahan",
     "change_at": "Waktu Perubahan",
     "platform_currency": "Mata Wang Platform",
-    "bet_source": "Sumber Pertaruhan"
+    "bet_source": "Sumber Pertaruhan",
+    "alert_interval": "Interval Amaran",
+    "alert_lower_limit": "Had Bawah Amaran",
+    "alert_upper_limit": "Had Atas Amaran",
+    "notification_content": "Kandungan Pemberitahuan",
+    "exclusion_list": "Senarai Pengecualian"
   },
   "message": {
     "success": "Berjaya",
@@ -1852,7 +1860,9 @@ export default {
     "ad_options": "Pilihan Iklan",
     "accept": "Terima",
     "do_not_accept": "Jangan terima",
-    "open_currency": "Mata Wang Terbuka"
+    "open_currency": "Mata Wang Terbuka",
+    "daily": "Harian",
+    "realtime": "Masa Nyata"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

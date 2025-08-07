@@ -591,7 +591,9 @@ export default {
     "category_management": "カテゴリ管理",
     "invitation_roulette_adjustment": "ルーレット回転調整",
     "free_round": "無料回転",
-    "free_game": "無料ゲーム"
+    "free_game": "無料ゲーム",
+    "alert_settings": "アラート設定",
+    "sort_settings": "並び替え設定"
   },
   "btn": {
     "query": "フィルター",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "プラットフォーム通貨",
     "given_time": "จำนวนที่ให้",
     "used": "ใช้แล้ว",
-    "bet_source": "ベット元"
+    "bet_source": "ベット元",
+    "alert_interval": "アラート間隔",
+    "alert_lower_limit": "アラート下限",
+    "alert_upper_limit": "アラート上限",
+    "notification_content": "通知内容",
+    "exclusion_list": "除外リスト",
+    "prize_distribution_type": "賞品の配布タイプ"
   },
   "message": {
     "success": "成功",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "広告オプション",
     "accept": "受け取る",
     "do_not_accept": "受け取らない",
-    "open_currency": "オープン通貨"
+    "open_currency": "オープン通貨",
+    "daily": "毎日",
+    "realtime": "リアルタイム"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

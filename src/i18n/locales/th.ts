@@ -591,7 +591,9 @@ export default {
     "category_management": "การจัดการหมวดหมู่",
     "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต",
     "free_round": "Vòng quay miễn phí",
-    "free_game": "เกมฟรี"
+    "free_game": "เกมฟรี",
+    "alert_settings": "การตั้งค่าการแจ้งเตือน",
+    "sort_settings": "Cài đặt sắp xếp"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "สกุลเงินของแพลตฟอร์ม",
     "given_time": "Số lần đã cho",
     "used": "Đã sử dụng",
-    "bet_source": "แหล่งที่มาของการเดิมพัน"
+    "bet_source": "แหล่งที่มาของการเดิมพัน",
+    "alert_interval": "ช่วงเวลาแจ้งเตือน",
+    "alert_lower_limit": "ขีดจำกัดล่างของการแจ้งเตือน",
+    "alert_upper_limit": "ขีดจำกัดบนของการแจ้งเตือน",
+    "notification_content": "เนื้อหาการแจ้งเตือน",
+    "exclusion_list": "รายการยกเว้น",
+    "prize_distribution_type": "Loại phân phối giải thưởng"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "ตัวเลือกโฆษณา",
     "accept": "รับ",
     "do_not_accept": "ไม่รับ",
-    "open_currency": "สกุลเงินที่เปิดใช้งานได้"
+    "open_currency": "สกุลเงินที่เปิดใช้งานได้",
+    "daily": "รายวัน",
+    "realtime": "เรียลไทม์"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

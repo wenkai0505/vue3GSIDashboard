@@ -588,7 +588,9 @@ export default {
     "product_management_image": "صورة مدخل إدارة المنتج",
     "category_management": "إدارة الفئات",
     "invitation_roulette_adjustment": "",
-    "free_game": "لعبة مجانية"
+    "free_game": "لعبة مجانية",
+    "alert_settings": "إعدادات التنبيه",
+    "sort_settings": "إعدادات الفرز"
   },
   "btn": {
     "query": "المعلمات",
@@ -1337,7 +1339,12 @@ export default {
     "spin_count_after": "",
     "change_at": "",
     "platform_currency": "عملة المنصة",
-    "bet_source": "مصدر الرهان"
+    "bet_source": "مصدر الرهان",
+    "alert_interval": "الفترة الزمنية للتنبيه",
+    "alert_lower_limit": "الحد الأدنى للتنبيه",
+    "alert_upper_limit": "الحد الأقصى للتنبيه",
+    "notification_content": "محتوى الإشعار",
+    "exclusion_list": "قائمة الاستبعاد"
   },
   "message": {
     "success": "تمت العملية بنجاح",
@@ -1853,7 +1860,9 @@ export default {
     "ad_options": "خيارات الإعلان",
     "accept": "قبول",
     "do_not_accept": "لا تقبل",
-    "open_currency": "العملة المفتوحة"
+    "open_currency": "العملة المفتوحة",
+    "daily": "နေ့စဉ်",
+    "realtime": "ချက်ချင်း"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

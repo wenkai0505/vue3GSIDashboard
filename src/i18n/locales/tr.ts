@@ -588,7 +588,9 @@ export default {
     "product_management_image": "",
     "category_management": "",
     "invitation_roulette_adjustment": "",
-    "free_game": "Ücretsiz Oyun"
+    "free_game": "Ücretsiz Oyun",
+    "alert_settings": "",
+    "sort_settings": ""
   },
   "btn": {
     "query": "",
@@ -1337,7 +1339,12 @@ export default {
     "spin_count_after": "",
     "change_at": "",
     "platform_currency": "",
-    "bet_source": ""
+    "bet_source": "",
+    "alert_interval": "",
+    "alert_lower_limit": "",
+    "alert_upper_limit": "",
+    "notification_content": "",
+    "exclusion_list": ""
   },
   "message": {
     "success": "",
@@ -1853,7 +1860,9 @@ export default {
     "ad_options": "",
     "accept": "",
     "do_not_accept": "",
-    "open_currency": ""
+    "open_currency": "",
+    "daily": "",
+    "realtime": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

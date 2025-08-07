@@ -591,7 +591,9 @@ export default {
     "category_management": "類別管理",
     "invitation_roulette_adjustment": "旋轉次數調整",
     "free_round": "免費旋轉",
-    "free_game": "免費遊戲"
+    "free_game": "免費遊戲",
+    "alert_settings": "告警設定",
+    "sort_settings": "排序設定"
   },
   "btn": {
     "query": "篩選",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "站台幣別",
     "given_time": "贈送次數",
     "used": "已使用",
-    "bet_source": "投注來源"
+    "bet_source": "投注來源",
+    "alert_interval": "告警週期",
+    "alert_lower_limit": "告警下限",
+    "alert_upper_limit": "告警上限",
+    "notification_content": "通知內容",
+    "exclusion_list": "排除名單",
+    "prize_distribution_type": "派獎類型"
   },
   "message": {
     "success": "成功",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "广告选项",
     "accept": "收",
     "do_not_accept": "不收",
-    "open_currency": "開放幣別"
+    "open_currency": "開放幣別",
+    "daily": "每日",
+    "realtime": "即時"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

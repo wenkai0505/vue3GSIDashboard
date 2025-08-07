@@ -1102,6 +1102,7 @@ export type ProductDropdown = {
   game_type: string
   currency: string
   game_type_id: number
+  integration_id: number
 }
 export type ProductDropdownList = ProductDropdown[]
 
@@ -1192,6 +1193,8 @@ export type productGameSettingItem = {
   provider_id: number
   is_custom_image: boolean
   custom_image: string
+  integration_id: number
+  product_code: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]

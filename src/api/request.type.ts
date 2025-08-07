@@ -659,6 +659,7 @@ export type GetProductGameList = BaseRequest & {
   lan: string
   integration_id?: number
   product_code?: string
+  keyword?: string
 }
 
 export type ProductCustomImageFormV2 = {
@@ -720,7 +721,15 @@ export type GetEntranceMapList = BaseRequest & {
   integration_id?: number
   product_code?: string
   product_name?: string
+  code?: string
   game_type?: number
+  lan: string
+}
+
+export type ProductSort = BaseRequest & {
+  game_type?: GAME_TYPE.Enums
+  product_name?: string
+  keyword?: string
   lan: string
 }
 

@@ -1926,21 +1926,13 @@ export const routes: RouteRecordRaw[] = [
                 path: "/Product/SortSetting/Setting",
                 name: "SortSetting",
                 component: () => import("pages/Product/SortSetting/Setting.vue"),
-                meta: {
-                  permission: [
-                    PERMISSION.Enums.S_F_PRODUCT_SWITCH,
-                    PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-                    PERMISSION.Enums.A_F_PRODUCT_SWITCH
-                  ]
-                }
+                meta: {}
               },
               {
                 path: "/Product/SortSetting/GameSetting",
                 name: "SortGameSetting",
                 component: () => import("pages/Product/SortSetting/GameSetting.vue"),
-                meta: {
-                  permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
-                }
+                meta: {}
               }
             ]
           },

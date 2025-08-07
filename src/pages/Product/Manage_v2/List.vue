@@ -185,9 +185,7 @@
 
   const { permission } = usePermission()
   const { t } = useI18n()
-  const router = useRouter()
-  const route = useRoute()
-  const queryStore = useQueryStore()
+
   const { envData, isAgentMode } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   const $q = useQuasar()
@@ -203,7 +201,8 @@
     }))
   )
 
-  const selectedLanguage = ref("")
+  //const selectedLanguage = ref("")
+  const selectedLanguage = ref(languageStore.currentLanguage)
 
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
@@ -447,7 +446,7 @@
     }
   }
   onMounted(async () => {
-    selectedLanguage.value = isAgentMode ? langOption.value[0].value : availableLanguages.value[0]
+    //selectedLanguage.value = isAgentMode ? langOption.value[0].value : availableLanguages.value[0]
   })
 </script>
 

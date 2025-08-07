@@ -591,7 +591,9 @@ export default {
     "category_management": "Gestión de categorías",
     "invitation_roulette_adjustment": "Ajuste de Giro de Ruleta",
     "free_round": "Roda Grátis",
-    "free_game": "Juego Gratis"
+    "free_game": "Juego Gratis",
+    "alert_settings": "Configurar alertas",
+    "sort_settings": "Configuración de orden"
   },
   "btn": {
     "query": "parámetros",
@@ -1345,7 +1347,13 @@ export default {
     "platform_currency": "Moneda de la plataforma",
     "given_time": "Vezes dadas",
     "used": "Usado",
-    "bet_source": "Fuente de apuesta"
+    "bet_source": "Fuente de apuesta",
+    "alert_interval": "Intervalo de alerta",
+    "alert_lower_limit": "Límite inferior de alerta",
+    "alert_upper_limit": "Límite superior de alerta",
+    "notification_content": "Contenido de notificación",
+    "exclusion_list": "Lista de exclusión",
+    "prize_distribution_type": "Tipo de distribuição de prêmios"
   },
   "message": {
     "success": "Éxito",
@@ -1867,7 +1875,9 @@ export default {
     "ad_options": "Opciones de anuncio",
     "accept": "Aceptar",
     "do_not_accept": "No aceptar",
-    "open_currency": "Moneda Abierta"
+    "open_currency": "Moneda Abierta",
+    "daily": "Diario",
+    "realtime": "En tiempo real"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",

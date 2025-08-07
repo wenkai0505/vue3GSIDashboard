@@ -12,7 +12,7 @@ import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
 import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
-import { getIntegrationList, getProductGameTypeV2 } from "@/api/productV2"
+import { getIntegrationList, getProductGameTypeV2, getProductV2Dropdown } from "@/api/productV2"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -115,6 +115,7 @@ export const useQueryStore = defineStore("queryStore", {
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[],
       monitorTypeList: [] as Constants.MONITORING_TYPE.Enums[],
       productDropdown: [] as DropdownType[],
+      productDropdownV2: [] as DropdownType[],
       productCodeMap: {} as ProductDropdownMap,
       gameDropdown: [] as GameDropdownType[],
       gameIdMap: {} as GameDropdownMap,
@@ -614,6 +615,33 @@ export const useQueryStore = defineStore("queryStore", {
         return {
           label,
           value
+        }
+      })
+    },
+    async getProductV2DropdownList() {
+      // 防止api 沒資料報錯 但開發時如果 api 更新要隱藏這段清緩存
+      // if (this.productDropdown.length) {
+      //   return
+      // }
+
+      const { data } = await getProductV2Dropdown()
+      if (!data || !data.length) {
+        this.productDropdownV2.length = 0
+        return
+      }
+      if (data) {
+        this.productDropdownV2 = []
+      }
+      this.productDropdownV2 = data.map((e) => {
+        const label = e.product_name
+        const value = e.product_code
+        const gameTypeId = e.game_type_id
+        const integrationId = e.integration_id
+        return {
+          label,
+          value,
+          gameTypeId,
+          integrationId
         }
       })
     }

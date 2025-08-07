@@ -214,13 +214,11 @@
   const router = useRouter()
   const { addProductCustomSquareDefault, getGamePublicImg } = useImage()
   const { envData, isAgentMode } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
   const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const queryStore = useQueryStore()
-
+  const languageStore = useLanguageStore()
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
-  console.log(langList.value)
   const langOption = computed(() =>
     langList.value.map((item) => ({
       label: item.label,
@@ -228,7 +226,7 @@
     }))
   )
 
-  const selectedLanguage = ref("")
+  const selectedLanguage = ref(languageStore.currentLanguage)
   const selectedImgLanguage = ref("")
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
@@ -719,7 +717,7 @@
     }
   }
   onMounted(async () => {
-    selectedLanguage.value = langOption.value[0].value
+    // selectedLanguage.value = langOption.value[0].value
   })
 </script>
 

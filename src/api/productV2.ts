@@ -61,6 +61,10 @@ export const getProductGameList = async (params?: Request.GetProductGameList) =>
     offset: params?.offset,
     size: params?.size
   }
+  //產品排序搜尋用
+  if (params?.keyword) {
+    payload.name = params?.keyword
+  }
   return get<Response.BaseList<Response.GameList>>("/product/game", payload, {
     usePlatform: true,
     useLanguage: params?.lan
@@ -99,6 +103,10 @@ export const getEntranceMapList = async (params?: Request.GetEntranceMapList) =>
     game_type: params?.game_type,
     offset: params?.offset,
     size: params?.size
+  }
+  //產品排序搜尋用
+  if (params?.code) {
+    payload.product_name = params?.code
   }
   return get<Response.BaseList<Response.GameList>>("/product/customize/list", payload, {
     usePlatform: true,
@@ -203,11 +211,8 @@ export const updateEntranceMapCustomize = (params: Request.ProductCustomFormV2) 
 }
 //更新產品排序
 export const updateProductSort = async (params: Request.SetGameSort) => {
-  /*return put(`/game/sort/${params.id}`, params, {
-    name: "updateGameSort"
-  })*/
-  return put(`/product/customize/position`, params, {
-    name: "updateProductSort"
+  return patch(`/product/sort`, params, {
+    usePlatform: true
   })
 }
 
@@ -235,3 +240,16 @@ export const updateAgentProductState = (params: { ids: number[]; status: boolean
   patch<Response.GetMemberList>(`/product/agent_product/status`, params, {
     usePlatform: true
   })
+
+//產品排序
+export const getGameTypes = async () => {
+  return get<Response.BaseList<Response.GameTypes>>("/product/sort", null, {
+    usePlatform: true
+  })
+}
+
+export const getProductV2Dropdown = async (params?: productGameCode) => {
+  return get<Response.ProductDropdownList>("product/dropdown", params, {
+    usePlatform: true
+  })
+}
