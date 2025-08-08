@@ -593,7 +593,8 @@ export default {
     "free_round": "무료 회전",
     "free_game": "Trò chơi miễn phí",
     "alert_settings": "Cài đặt cảnh báo",
-    "sort_settings": "정렬 설정"
+    "sort_settings": "Cài đặt sắp xếp",
+    "sabah_page": "Khu vực Sabah"
   },
   "btn": {
     "query": "thông số",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "Giới hạn trên cảnh báo",
     "notification_content": "Nội dung thông báo",
     "exclusion_list": "Danh sách loại trừ",
-    "prize_distribution_type": "상금 분배 유형"
+    "prize_distribution_type": "상금 분배 유형",
+    "wallet": "지갑"
   },
   "message": {
     "success": "Thành công",

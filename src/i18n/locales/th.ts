@@ -593,7 +593,8 @@ export default {
     "free_round": "Vòng quay miễn phí",
     "free_game": "เกมฟรี",
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
-    "sort_settings": "Cài đặt sắp xếp"
+    "sort_settings": "Cài đặt sắp xếp",
+    "sabah_page": "โซนซาบะฮ์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "ขีดจำกัดบนของการแจ้งเตือน",
     "notification_content": "เนื้อหาการแจ้งเตือน",
     "exclusion_list": "รายการยกเว้น",
-    "prize_distribution_type": "Loại phân phối giải thưởng"
+    "prize_distribution_type": "Loại phân phối giải thưởng",
+    "wallet": "Ví dụ"
   },
   "message": {
     "success": "ความสำเร็จ",

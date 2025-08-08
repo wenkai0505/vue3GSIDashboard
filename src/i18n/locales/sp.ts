@@ -593,7 +593,8 @@ export default {
     "free_round": "Roda Grátis",
     "free_game": "Juego Gratis",
     "alert_settings": "Configurar alertas",
-    "sort_settings": "Configuración de orden"
+    "sort_settings": "Configuración de orden",
+    "sabah_page": "Zona de Sabah"
   },
   "btn": {
     "query": "parámetros",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "Límite superior de alerta",
     "notification_content": "Contenido de notificación",
     "exclusion_list": "Lista de exclusión",
-    "prize_distribution_type": "Tipo de distribuição de prêmios"
+    "prize_distribution_type": "Tipo de distribuição de prêmios",
+    "wallet": "Carteira"
   },
   "message": {
     "success": "Éxito",

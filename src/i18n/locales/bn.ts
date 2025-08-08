@@ -590,7 +590,8 @@ export default {
     "invitation_roulette_adjustment": "রুলেট স্পিন সমন্বয়",
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
-    "sort_settings": "সর্ট সেটিংস"
+    "sort_settings": "সর্ট সেটিংস",
+    "sabah_page": "সাবাহ জোন"
   },
   "btn": {
     "query": "প্যারাম",

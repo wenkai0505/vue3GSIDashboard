@@ -593,7 +593,8 @@ export default {
     "free_round": "無料回転",
     "free_game": "無料ゲーム",
     "alert_settings": "アラート設定",
-    "sort_settings": "並び替え設定"
+    "sort_settings": "並び替え設定",
+    "sabah_page": "サバ特区"
   },
   "btn": {
     "query": "フィルター",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "アラート上限",
     "notification_content": "通知内容",
     "exclusion_list": "除外リスト",
-    "prize_distribution_type": "賞品の配布タイプ"
+    "prize_distribution_type": "賞品の配布タイプ",
+    "wallet": "กระเป๋าเงิน"
   },
   "message": {
     "success": "成功",

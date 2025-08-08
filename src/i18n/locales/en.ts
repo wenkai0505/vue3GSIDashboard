@@ -593,7 +593,8 @@ export default {
     "free_round": "Free Round",
     "free_game": "Free Game",
     "alert_settings": "Alert Settings",
-    "sort_settings": "Sort Settings"
+    "sort_settings": "Sort Settings",
+    "sabah_page": "Saba Page"
   },
   "btn": {
     "query": "params",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "Alert Upper Limit",
     "notification_content": "Notification Content",
     "exclusion_list": "Exclusion List",
-    "prize_distribution_type": "Prize Distribution Type"
+    "prize_distribution_type": "Prize Distribution Type",
+    "wallet": "Wallet"
   },
   "message": {
     "success": "Success",

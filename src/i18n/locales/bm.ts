@@ -590,7 +590,8 @@ export default {
     "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette",
     "free_game": "Game Percuma",
     "alert_settings": "Tetapan Amaran",
-    "sort_settings": "Tetapan Isih"
+    "sort_settings": "Tetapan Isih",
+    "sabah_page": "Zon Sabah"
   },
   "btn": {
     "query": "Parameter",

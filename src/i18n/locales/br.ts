@@ -593,7 +593,8 @@ export default {
     "free_round": "Pusing Percuma",
     "free_game": "Jogo Grátis",
     "alert_settings": "Configurações de alerta",
-    "sort_settings": "Configurações de ordenação"
+    "sort_settings": "Configurações de ordenação",
+    "sabah_page": "Zona de Sabah"
   },
   "btn": {
     "query": "parâmetros",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "Limite superior de alerta",
     "notification_content": "Conteúdo da notificação",
     "exclusion_list": "Lista de exclusão",
-    "prize_distribution_type": "Jenis pengagihan hadiah"
+    "prize_distribution_type": "Jenis pengagihan hadiah",
+    "wallet": "Dompet"
   },
   "message": {
     "success": "Sucesso",

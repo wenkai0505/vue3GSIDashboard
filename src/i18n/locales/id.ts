@@ -593,7 +593,8 @@ export default {
     "free_round": "Ronda Gratis",
     "free_game": "Game Gratis",
     "alert_settings": "Pengaturan Peringatan",
-    "sort_settings": "Pengaturan urutan"
+    "sort_settings": "Pengaturan urutan",
+    "sabah_page": "Zona Sabah"
   },
   "btn": {
     "query": "parameter",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "Batas Atas Peringatan",
     "notification_content": "Isi Notifikasi",
     "exclusion_list": "Daftar Pengecualian",
-    "prize_distribution_type": "Tipo de distribución de premios"
+    "prize_distribution_type": "Tipo de distribución de premios",
+    "wallet": "Billetera"
   },
   "message": {
     "success": "Sukses",

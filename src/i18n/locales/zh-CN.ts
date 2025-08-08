@@ -593,7 +593,8 @@ export default {
     "free_round": "免費旋轉",
     "free_game": "免费游戏",
     "alert_settings": "告警設定",
-    "sort_settings": "排序设置"
+    "sort_settings": "排序设置",
+    "sabah_page": "沙巴专区"
   },
   "btn": {
     "query": "筛选",
@@ -1353,7 +1354,8 @@ export default {
     "alert_upper_limit": "告警上限",
     "notification_content": "通知內容",
     "exclusion_list": "排除名單",
-    "prize_distribution_type": "派奖类型"
+    "prize_distribution_type": "派奖类型",
+    "wallet": "钱包"
   },
   "message": {
     "success": "成功",

@@ -245,7 +245,7 @@
       allowSameSubmit: true,
       useProductGameCode: true,
       useProductGameName: true,
-      useGameType: true,
+      useGameTypeV2: true,
       useProductStatus: true,
       usePagination: true
     }

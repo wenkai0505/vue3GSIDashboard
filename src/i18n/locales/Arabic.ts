@@ -590,7 +590,8 @@ export default {
     "invitation_roulette_adjustment": "",
     "free_game": "لعبة مجانية",
     "alert_settings": "إعدادات التنبيه",
-    "sort_settings": "إعدادات الفرز"
+    "sort_settings": "إعدادات الفرز",
+    "sabah_page": "منطقة صباح"
   },
   "btn": {
     "query": "المعلمات",
