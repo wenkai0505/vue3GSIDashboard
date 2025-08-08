@@ -591,7 +591,10 @@ export default {
     "category_management": "カテゴリ管理",
     "invitation_roulette_adjustment": "ルーレット回転調整",
     "free_round": "無料回転",
-    "free_game": "無料ゲーム"
+    "free_game": "無料ゲーム",
+    "alert_settings": "アラート設定",
+    "sort_settings": "並び替え設定",
+    "sabah_page": "サバ特区"
   },
   "btn": {
     "query": "フィルター",
@@ -1344,7 +1347,15 @@ export default {
     "change_at": "変更時間",
     "platform_currency": "プラットフォーム通貨",
     "given_time": "จำนวนที่ให้",
-    "used": "ใช้แล้ว"
+    "used": "ใช้แล้ว",
+    "bet_source": "ベット元",
+    "alert_interval": "アラート間隔",
+    "alert_lower_limit": "アラート下限",
+    "alert_upper_limit": "アラート上限",
+    "notification_content": "通知内容",
+    "exclusion_list": "除外リスト",
+    "prize_distribution_type": "賞品の配布タイプ",
+    "wallet": "กระเป๋าเงิน"
   },
   "message": {
     "success": "成功",
@@ -1866,7 +1877,9 @@ export default {
     "ad_options": "広告オプション",
     "accept": "受け取る",
     "do_not_accept": "受け取らない",
-    "open_currency": "オープン通貨"
+    "open_currency": "オープン通貨",
+    "daily": "毎日",
+    "realtime": "リアルタイム"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2564,6 +2577,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金額は100より大きく10000より小さくなければなりません",
     "P_AMOUNT_MUST_BE_INTEGER": "金額は整数でなければなりません",
     "P_PAYMENT_ERROR": "支払いエラー",
-    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です"
+    "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です",
+    "P_REFERRAL_CODE_NOT_EXIST": "紹介コードが存在しません",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません"
   }
 };

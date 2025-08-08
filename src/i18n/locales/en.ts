@@ -591,7 +591,10 @@ export default {
     "category_management": "Category Management",
     "invitation_roulette_adjustment": "Roulette Spin Adjustment",
     "free_round": "Free Round",
-    "free_game": "Free Game"
+    "free_game": "Free Game",
+    "alert_settings": "Alert Settings",
+    "sort_settings": "Sort Settings",
+    "sabah_page": "Saba Page"
   },
   "btn": {
     "query": "params",
@@ -1344,7 +1347,15 @@ export default {
     "change_at": "Change Time",
     "platform_currency": "Platform Currency",
     "given_time": "Given Times",
-    "used": "Used"
+    "used": "Used",
+    "bet_source": "Bet Source",
+    "alert_interval": "Alert Interval",
+    "alert_lower_limit": "Alert Lower Limit",
+    "alert_upper_limit": "Alert Upper Limit",
+    "notification_content": "Notification Content",
+    "exclusion_list": "Exclusion List",
+    "prize_distribution_type": "Prize Distribution Type",
+    "wallet": "Wallet"
   },
   "message": {
     "success": "Success",
@@ -1866,7 +1877,9 @@ export default {
     "ad_options": "Ad Options",
     "accept": "Accept",
     "do_not_accept": "Do not accept",
-    "open_currency": "Open Currency"
+    "open_currency": "Open Currency",
+    "daily": "Daily",
+    "realtime": "Real-time"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2564,6 +2577,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "The amount must be greater than 100 and less than 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "The amount must be an integer",
     "P_PAYMENT_ERROR": "Payment Error",
-    "P_USER_AUTH_REQUIRED": "User identity verification is required"
+    "P_USER_AUTH_REQUIRED": "User identity verification is required",
+    "P_REFERRAL_CODE_NOT_EXIST": "Referral code does not exist",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "The limit cannot be lower than the current accumulated limit"
   }
 };

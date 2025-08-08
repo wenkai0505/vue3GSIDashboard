@@ -588,7 +588,10 @@ export default {
     "product_management_image": "Imej Akses Pengurusan Produk",
     "category_management": "Pengurusan Kategori",
     "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette",
-    "free_game": "Game Percuma"
+    "free_game": "Game Percuma",
+    "alert_settings": "Tetapan Amaran",
+    "sort_settings": "Tetapan Isih",
+    "sabah_page": "Zon Sabah"
   },
   "btn": {
     "query": "Parameter",
@@ -1336,7 +1339,13 @@ export default {
     "spin_count": "Jumlah Putaran",
     "spin_count_after": "Putaran Setelah Perubahan",
     "change_at": "Waktu Perubahan",
-    "platform_currency": "Mata Wang Platform"
+    "platform_currency": "Mata Wang Platform",
+    "bet_source": "Sumber Pertaruhan",
+    "alert_interval": "Interval Amaran",
+    "alert_lower_limit": "Had Bawah Amaran",
+    "alert_upper_limit": "Had Atas Amaran",
+    "notification_content": "Kandungan Pemberitahuan",
+    "exclusion_list": "Senarai Pengecualian"
   },
   "message": {
     "success": "Berjaya",
@@ -1852,7 +1861,9 @@ export default {
     "ad_options": "Pilihan Iklan",
     "accept": "Terima",
     "do_not_accept": "Jangan terima",
-    "open_currency": "Mata Wang Terbuka"
+    "open_currency": "Mata Wang Terbuka",
+    "daily": "Harian",
+    "realtime": "Masa Nyata"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2550,6 +2561,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya mestilah lebih daripada 100 dan kurang daripada 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya mestilah integer",
     "P_PAYMENT_ERROR": "Ralat Pembayaran",
-    "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan"
+    "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan",
+    "P_REFERRAL_CODE_NOT_EXIST": "Kod rujukan tidak wujud",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Had tidak boleh lebih rendah daripada had terkumpul semasa"
   }
 };

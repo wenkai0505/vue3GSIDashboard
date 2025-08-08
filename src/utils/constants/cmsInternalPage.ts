@@ -90,7 +90,10 @@ export enum Enums {
   AI_AGENT = 30,
 
   /** 聊天室 */
-  CHAT_ROOM = 31
+  CHAT_ROOM = 31,
+
+  /** saba */
+  SABA_PAGE = 32
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -124,5 +127,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.INTERNAL_POP]: "menu.internal_popup",
   [Enums.SHAREHOLDER_STRATEGY]: "menu.shareholder_proxy",
   [Enums.AI_AGENT]: "menu.ai_agent",
-  [Enums.CHAT_ROOM]: "menu.chat_room"
+  [Enums.CHAT_ROOM]: "menu.chat_room",
+  [Enums.SABA_PAGE]: "menu.saba_page"
 }

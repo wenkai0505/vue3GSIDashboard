@@ -591,7 +591,10 @@ export default {
     "category_management": "Manajemen Kategori",
     "invitation_roulette_adjustment": "Penyesuaian Putaran Roulette",
     "free_round": "Ronda Gratis",
-    "free_game": "Game Gratis"
+    "free_game": "Game Gratis",
+    "alert_settings": "Pengaturan Peringatan",
+    "sort_settings": "Pengaturan urutan",
+    "sabah_page": "Zona Sabah"
   },
   "btn": {
     "query": "parameter",
@@ -1344,7 +1347,15 @@ export default {
     "change_at": "Waktu Perubahan",
     "platform_currency": "Mata Uang Platform",
     "given_time": "Veces otorgadas",
-    "used": "Usado"
+    "used": "Usado",
+    "bet_source": "Sumber Taruhan",
+    "alert_interval": "Interval Peringatan",
+    "alert_lower_limit": "Batas Bawah Peringatan",
+    "alert_upper_limit": "Batas Atas Peringatan",
+    "notification_content": "Isi Notifikasi",
+    "exclusion_list": "Daftar Pengecualian",
+    "prize_distribution_type": "Tipo de distribución de premios",
+    "wallet": "Billetera"
   },
   "message": {
     "success": "Sukses",
@@ -1866,7 +1877,9 @@ export default {
     "ad_options": "Opsi Iklan",
     "accept": "Terima",
     "do_not_accept": "Tidak terima",
-    "open_currency": "Mata Uang yang Dibuka"
+    "open_currency": "Mata Uang yang Dibuka",
+    "daily": "Harian",
+    "realtime": "Waktu nyata"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2564,6 +2577,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Jumlahnya harus lebih besar dari 100 dan kurang dari 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Jumlahnya harus berupa bilangan bulat",
     "P_PAYMENT_ERROR": "Kesalahan Pembayaran",
-    "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan"
+    "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan",
+    "P_REFERRAL_CODE_NOT_EXIST": "Kode rujukan tidak ada",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini"
   }
 };
