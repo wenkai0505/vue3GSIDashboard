@@ -379,6 +379,7 @@ export default {
     "current_times": "จำนวนครั้งปัจจุบัน",
     "free_round_active": "Đang hoạt động",
     "free_round_closed": "Đã đóng",
+    "betting_threshold": "Ngưỡng đặt cược",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -591,7 +592,10 @@ export default {
     "category_management": "การจัดการหมวดหมู่",
     "invitation_roulette_adjustment": "การปรับการหมุนรูเล็ต",
     "free_round": "Vòng quay miễn phí",
-    "free_game": "เกมฟรี"
+    "free_game": "เกมฟรี",
+    "alert_settings": "การตั้งค่าการแจ้งเตือน",
+    "sort_settings": "Cài đặt sắp xếp",
+    "sabah_page": "โซนซาบะฮ์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1344,7 +1348,15 @@ export default {
     "change_at": "เวลาเปลี่ยนแปลง",
     "platform_currency": "สกุลเงินของแพลตฟอร์ม",
     "given_time": "Số lần đã cho",
-    "used": "Đã sử dụng"
+    "used": "Đã sử dụng",
+    "bet_source": "แหล่งที่มาของการเดิมพัน",
+    "alert_interval": "ช่วงเวลาแจ้งเตือน",
+    "alert_lower_limit": "ขีดจำกัดล่างของการแจ้งเตือน",
+    "alert_upper_limit": "ขีดจำกัดบนของการแจ้งเตือน",
+    "notification_content": "เนื้อหาการแจ้งเตือน",
+    "exclusion_list": "รายการยกเว้น",
+    "prize_distribution_type": "Loại phân phối giải thưởng",
+    "wallet": "Ví dụ"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1866,7 +1878,9 @@ export default {
     "ad_options": "ตัวเลือกโฆษณา",
     "accept": "รับ",
     "do_not_accept": "ไม่รับ",
-    "open_currency": "สกุลเงินที่เปิดใช้งานได้"
+    "open_currency": "สกุลเงินที่เปิดใช้งานได้",
+    "daily": "รายวัน",
+    "realtime": "เรียลไทม์"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2564,6 +2578,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "จำนวนเงินต้องมากกว่า 100 และน้อยกว่า 10,000",
     "P_AMOUNT_MUST_BE_INTEGER": "จำนวนเงินจะต้องเป็นจำนวนเต็ม",
     "P_PAYMENT_ERROR": "ข้อผิดพลาดในการชำระเงิน",
-    "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้"
+    "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้",
+    "P_REFERRAL_CODE_NOT_EXIST": "รหัสอ้างอิงไม่มีอยู่",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "วงเงินต้องไม่ต่ำกว่าวงเงินสะสมปัจจุบัน"
   }
 };

@@ -379,6 +379,7 @@ export default {
     "current_times": "當前次數",
     "free_round_active": "已生效",
     "free_round_closed": "已關閉",
+    "betting_threshold": "投注门槛",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -591,7 +592,10 @@ export default {
     "category_management": "类别管理",
     "invitation_roulette_adjustment": "旋轉次數調整",
     "free_round": "免費旋轉",
-    "free_game": "免费游戏"
+    "free_game": "免费游戏",
+    "alert_settings": "告警設定",
+    "sort_settings": "排序设置",
+    "sabah_page": "沙巴专区"
   },
   "btn": {
     "query": "筛选",
@@ -1344,7 +1348,15 @@ export default {
     "change_at": "異動時間",
     "platform_currency": "站台幣別",
     "given_time": "贈送次數",
-    "used": "已使用"
+    "used": "已使用",
+    "bet_source": "投注來源",
+    "alert_interval": "告警週期",
+    "alert_lower_limit": "告警下限",
+    "alert_upper_limit": "告警上限",
+    "notification_content": "通知內容",
+    "exclusion_list": "排除名單",
+    "prize_distribution_type": "派奖类型",
+    "wallet": "钱包"
   },
   "message": {
     "success": "成功",
@@ -1866,7 +1878,9 @@ export default {
     "ad_options": "廣告選項",
     "accept": "收",
     "do_not_accept": "不收",
-    "open_currency": "开放币别"
+    "open_currency": "开放币别",
+    "daily": "每日",
+    "realtime": "即時"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2564,6 +2578,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "金额必须大于100且小于10000",
     "P_AMOUNT_MUST_BE_INTEGER": "金额必须为整数",
     "P_PAYMENT_ERROR": "支付错误",
-    "P_USER_AUTH_REQUIRED": "用户需做身分验证"
+    "P_USER_AUTH_REQUIRED": "用户需做身分验证",
+    "P_REFERRAL_CODE_NOT_EXIST": "推荐码不存在",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制额度不可低于当前累积额度"
   }
 };

@@ -379,6 +379,7 @@ export default {
     "current_times": "Số lần hiện tại",
     "free_round_active": "활성화됨",
     "free_round_closed": "닫힘",
+    "betting_threshold": "베팅 한계",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -591,7 +592,10 @@ export default {
     "category_management": "Quản lý danh mục",
     "invitation_roulette_adjustment": "Điều chỉnh lần quay roulette",
     "free_round": "무료 회전",
-    "free_game": "Trò chơi miễn phí"
+    "free_game": "Trò chơi miễn phí",
+    "alert_settings": "Cài đặt cảnh báo",
+    "sort_settings": "Cài đặt sắp xếp",
+    "sabah_page": "Khu vực Sabah"
   },
   "btn": {
     "query": "thông số",
@@ -1344,7 +1348,15 @@ export default {
     "change_at": "Thời gian thay đổi",
     "platform_currency": "Loại tiền tệ của nền tảng",
     "given_time": "제공된 횟수",
-    "used": "사용됨"
+    "used": "사용됨",
+    "bet_source": "Nguồn cược",
+    "alert_interval": "Chu kỳ cảnh báo",
+    "alert_lower_limit": "Giới hạn dưới cảnh báo",
+    "alert_upper_limit": "Giới hạn trên cảnh báo",
+    "notification_content": "Nội dung thông báo",
+    "exclusion_list": "Danh sách loại trừ",
+    "prize_distribution_type": "상금 분배 유형",
+    "wallet": "지갑"
   },
   "message": {
     "success": "Thành công",
@@ -1866,7 +1878,9 @@ export default {
     "ad_options": "Tùy chọn quảng cáo",
     "accept": "Chấp nhận",
     "do_not_accept": "Không chấp nhận",
-    "open_currency": "Loại tiền tệ được mở"
+    "open_currency": "Loại tiền tệ được mở",
+    "daily": "Hàng ngày",
+    "realtime": "Thời gian thực"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2564,6 +2578,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Số tiền phải lớn hơn 100 và nhỏ hơn 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Số tiền phải là số nguyên",
     "P_PAYMENT_ERROR": "Lỗi thanh toán",
-    "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng"
+    "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng",
+    "P_REFERRAL_CODE_NOT_EXIST": "Mã giới thiệu không tồn tại",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Giới hạn không thể thấp hơn giới hạn tích lũy hiện tại"
   }
 };

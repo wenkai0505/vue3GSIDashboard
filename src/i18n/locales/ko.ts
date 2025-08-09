@@ -379,6 +379,7 @@ export default {
     "current_times": "현재 횟수",
     "free_round_active": "Aktif",
     "free_round_closed": "Ditutup",
+    "betting_threshold": "Ambang taruhan",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -561,7 +562,7 @@ export default {
     "gcashHome": "",
     "shareholder_proxy": "",
     "commission_rate_setting": "",
-    "account _settings": "",
+    "account_settings": "",
     "commission_details": "",
     "internal_popup": "",
     "ai_features": "",
@@ -591,7 +592,10 @@ export default {
     "category_management": "",
     "invitation_roulette_adjustment": "룰렛 회전 조정",
     "free_round": "Putaran Gratis",
-    "free_game": "무료 게임"
+    "free_game": "무료 게임",
+    "alert_settings": "알림 설정",
+    "sort_settings": "정렬 설정",
+    "sabah_page": "사바 지역"
   },
   "btn": {
     "query": "",
@@ -1344,7 +1348,15 @@ export default {
     "change_at": "변경 시간",
     "platform_currency": "",
     "given_time": "Jumlah yang diberikan",
-    "used": "Digunakan"
+    "used": "Digunakan",
+    "bet_source": "베팅 출처",
+    "alert_interval": "알림 주기",
+    "alert_lower_limit": "알림 하한선",
+    "alert_upper_limit": "알림 상한선",
+    "notification_content": "알림 내용",
+    "exclusion_list": "제외 목록",
+    "prize_distribution_type": "Jenis distribusi hadiah",
+    "wallet": "Dompet"
   },
   "message": {
     "success": "",
@@ -1866,7 +1878,9 @@ export default {
     "ad_options": "",
     "accept": "",
     "do_not_accept": "",
-    "open_currency": ""
+    "open_currency": "",
+    "daily": "매일",
+    "realtime": "실시간"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2564,6 +2578,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "금액은 100보다 크고 10000보다 작아야 합니다.",
     "P_AMOUNT_MUST_BE_INTEGER": "금액은 정수여야 합니다.",
     "P_PAYMENT_ERROR": "결제 오류",
-    "P_USER_AUTH_REQUIRED": "사용자 본인 확인이 필요합니다"
+    "P_USER_AUTH_REQUIRED": "사용자 본인 확인이 필요합니다",
+    "P_REFERRAL_CODE_NOT_EXIST": "추천 코드가 존재하지 않습니다",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "한도는 현재 누적 한도보다 낮을 수 없습니다."
   }
 };

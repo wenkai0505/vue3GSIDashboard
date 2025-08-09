@@ -559,7 +559,7 @@ export default {
     "gcashHome": "",
     "shareholder_proxy": "",
     "commission_rate_setting": "",
-    "account _settings": "",
+    "account_settings": "",
     "commission_details": "",
     "internal_popup": "",
     "ai_features": "",
@@ -588,7 +588,10 @@ export default {
     "product_management_image": "",
     "category_management": "",
     "invitation_roulette_adjustment": "Pagsasaayos ng Pag-ikot ng Roulette",
-    "free_game": "Libreng Laro"
+    "free_game": "Libreng Laro",
+    "alert_settings": "Mga Setting ng Babala",
+    "sort_settings": "Sıralama Ayarları",
+    "sabah_page": "Sabah Zone"
   },
   "btn": {
     "query": "",
@@ -1336,7 +1339,13 @@ export default {
     "spin_count": "Bilang ng Pag-ikot",
     "spin_count_after": "Bilang ng Pag-ikot Pagkatapos ng Pagbabago",
     "change_at": "Oras ng Pagbabago",
-    "platform_currency": ""
+    "platform_currency": "",
+    "bet_source": "Pinagmulan ng Pusta",
+    "alert_interval": "Agwat ng Babala",
+    "alert_lower_limit": "Lower Limit ng Babala",
+    "alert_upper_limit": "Upper Limit ng Babala",
+    "notification_content": "Laman ng Abiso",
+    "exclusion_list": "Lista ng Mga Ibubukod"
   },
   "message": {
     "success": "",
@@ -1852,7 +1861,9 @@ export default {
     "ad_options": "",
     "accept": "",
     "do_not_accept": "",
-    "open_currency": ""
+    "open_currency": "",
+    "daily": "",
+    "realtime": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2550,6 +2561,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "Ang halaga ay dapat na higit sa 100 at mas mababa sa 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "Ang halaga ay dapat na isang integer",
     "P_PAYMENT_ERROR": "Error sa Pagbabayad",
-    "P_USER_AUTH_REQUIRED": "Kinakailangan ang pag-verify ng pagkakakilanlan ng user"
+    "P_USER_AUTH_REQUIRED": "Kinakailangan ang pag-verify ng pagkakakilanlan ng user",
+    "P_REFERRAL_CODE_NOT_EXIST": "Ang referral code ay hindi umiiral",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Ang limitasyon ay hindi maaaring mas mababa kaysa sa kasalukuyang naipon na limitasyon"
   }
 };

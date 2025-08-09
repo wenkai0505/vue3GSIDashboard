@@ -559,7 +559,7 @@ export default {
     "gcashHome": "",
     "shareholder_proxy": "",
     "commission_rate_setting": "",
-    "account _settings": "",
+    "account_settings": "",
     "commission_details": "",
     "internal_popup": "",
     "ai_features": "",
@@ -588,7 +588,10 @@ export default {
     "product_management_image": "",
     "category_management": "",
     "invitation_roulette_adjustment": "",
-    "free_game": "အခမဲ့ဂိမ်း"
+    "free_game": "အခမဲ့ဂိမ်း",
+    "alert_settings": "",
+    "sort_settings": "စဉ်စာရင်း ဆက်တင် Mga setting ng pag-uuri",
+    "sabah_page": "ဆာဘားဇုန်"
   },
   "btn": {
     "query": "",
@@ -1336,7 +1339,13 @@ export default {
     "spin_count": "",
     "spin_count_after": "",
     "change_at": "",
-    "platform_currency": ""
+    "platform_currency": "",
+    "bet_source": "",
+    "alert_interval": "",
+    "alert_lower_limit": "",
+    "alert_upper_limit": "",
+    "notification_content": "",
+    "exclusion_list": ""
   },
   "message": {
     "success": "",
@@ -1852,7 +1861,9 @@ export default {
     "ad_options": "",
     "accept": "",
     "do_not_accept": "",
-    "open_currency": ""
+    "open_currency": "",
+    "daily": "",
+    "realtime": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2550,6 +2561,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "ပမာဏသည် 100 နှင့် 10000 ထက်နည်းရပါမည်။",
     "P_AMOUNT_MUST_BE_INTEGER": "ပမာဏသည် ကိန်းပြည့်ဖြစ်ရမည်။",
     "P_PAYMENT_ERROR": "ငွေပေးချေမှု အမှား",
-    "P_USER_AUTH_REQUIRED": "အသုံးပြုသူအထောက်အထားအတည်ပြုရန် လိုအပ်ပါသည်။"
+    "P_USER_AUTH_REQUIRED": "အသုံးပြုသူအထောက်အထားအတည်ပြုရန် လိုအပ်ပါသည်။",
+    "P_REFERRAL_CODE_NOT_EXIST": "ရည်ညွှန်းကုဒ်မရှိပါ။",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "ကန့်သတ်ချက်သည် လက်ရှိစုဆောင်းထားသော ကန့်သတ်ချက်ထက် မနိမ့်နိုင်ပါ။"
   }
 };

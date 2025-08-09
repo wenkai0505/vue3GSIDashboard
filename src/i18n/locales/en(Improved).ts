@@ -379,6 +379,7 @@ export default {
     "current_times": "",
     "free_round_active": "",
     "free_round_closed": "",
+    "betting_threshold": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -561,7 +562,7 @@ export default {
     "gcashHome": "",
     "shareholder_proxy": "",
     "commission_rate_setting": "",
-    "account _settings": "",
+    "account_settings": "",
     "commission_details": "",
     "internal_popup": "",
     "ai_features": "",
@@ -591,7 +592,10 @@ export default {
     "category_management": "",
     "invitation_roulette_adjustment": "",
     "free_round": "",
-    "free_game": ""
+    "free_game": "",
+    "alert_settings": "",
+    "sort_settings": "",
+    "sabah_page": ""
   },
   "btn": {
     "query": "",
@@ -1344,7 +1348,15 @@ export default {
     "change_at": "",
     "platform_currency": "",
     "given_time": "贈与回数",
-    "used": "使用済み"
+    "used": "使用済み",
+    "bet_source": "",
+    "alert_interval": "",
+    "alert_lower_limit": "",
+    "alert_upper_limit": "",
+    "notification_content": "",
+    "exclusion_list": "",
+    "prize_distribution_type": "",
+    "wallet": "ウォレット"
   },
   "message": {
     "success": "",
@@ -1866,7 +1878,9 @@ export default {
     "ad_options": "",
     "accept": "",
     "do_not_accept": "",
-    "open_currency": ""
+    "open_currency": "",
+    "daily": "",
+    "realtime": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2564,6 +2578,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "",
     "P_AMOUNT_MUST_BE_INTEGER": "",
     "P_PAYMENT_ERROR": "",
-    "P_USER_AUTH_REQUIRED": ""
+    "P_USER_AUTH_REQUIRED": "",
+    "P_REFERRAL_CODE_NOT_EXIST": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": ""
   }
 };

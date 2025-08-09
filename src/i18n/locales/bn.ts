@@ -588,7 +588,10 @@ export default {
     "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ",
     "category_management": "বিভাগ ব্যবস্থাপনা",
     "invitation_roulette_adjustment": "রুলেট স্পিন সমন্বয়",
-    "free_game": "বিনামূল্যের গেম"
+    "free_game": "বিনামূল্যের গেম",
+    "alert_settings": "সতর্কতা সেটিংস",
+    "sort_settings": "সর্ট সেটিংস",
+    "sabah_page": "সাবাহ জোন"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1336,7 +1339,13 @@ export default {
     "spin_count": "ঘূর্ণন সংখ্যা",
     "spin_count_after": "পরিবর্তনের পর ঘূর্ণন সংখ্যা",
     "change_at": "পরিবর্তনের সময়",
-    "platform_currency": "প্ল্যাটফর্মের মুদ্রা"
+    "platform_currency": "প্ল্যাটফর্মের মুদ্রা",
+    "bet_source": "বেট উৎস",
+    "alert_interval": "সতর্কতা ব্যবধান",
+    "alert_lower_limit": "সতর্কতা নিম্ন সীমা",
+    "alert_upper_limit": "সতর্কতা ঊর্ধ্ব সীমা",
+    "notification_content": "বিজ্ঞপ্তির বিষয়বস্তু",
+    "exclusion_list": "বর্জন তালিকা"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1852,7 +1861,9 @@ export default {
     "ad_options": "বিজ্ঞাপনের বিকল্প",
     "accept": "গ্রহণ করুন",
     "do_not_accept": "গ্রহণ করবেন না",
-    "open_currency": "খোলা মুদ্রা"
+    "open_currency": "খোলা মুদ্রা",
+    "daily": "প্রতিদিন",
+    "realtime": "তাৎক্ষণিক"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2550,6 +2561,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "",
     "P_AMOUNT_MUST_BE_INTEGER": "",
     "P_PAYMENT_ERROR": "",
-    "P_USER_AUTH_REQUIRED": ""
+    "P_USER_AUTH_REQUIRED": "",
+    "P_REFERRAL_CODE_NOT_EXIST": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": ""
   }
 };

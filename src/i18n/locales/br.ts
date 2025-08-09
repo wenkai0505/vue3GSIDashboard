@@ -379,6 +379,7 @@ export default {
     "current_times": "Tempos Atuais",
     "free_round_active": "Aktif",
     "free_round_closed": "Ditutup",
+    "betting_threshold": "Ambang pertaruhan",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -591,7 +592,10 @@ export default {
     "category_management": "Gerenciamento de Categorias",
     "invitation_roulette_adjustment": "Ajuste de Giro de Roleta",
     "free_round": "Pusing Percuma",
-    "free_game": "Jogo Grátis"
+    "free_game": "Jogo Grátis",
+    "alert_settings": "Configurações de alerta",
+    "sort_settings": "Configurações de ordenação",
+    "sabah_page": "Zona de Sabah"
   },
   "btn": {
     "query": "parâmetros",
@@ -1344,7 +1348,15 @@ export default {
     "change_at": "Hora de Mudança",
     "platform_currency": "Moeda da Plataforma",
     "given_time": "Bilangan yang diberikan",
-    "used": "Digunakan"
+    "used": "Digunakan",
+    "bet_source": "Fonte da aposta",
+    "alert_interval": "Intervalo de alerta",
+    "alert_lower_limit": "Limite inferior de alerta",
+    "alert_upper_limit": "Limite superior de alerta",
+    "notification_content": "Conteúdo da notificação",
+    "exclusion_list": "Lista de exclusão",
+    "prize_distribution_type": "Jenis pengagihan hadiah",
+    "wallet": "Dompet"
   },
   "message": {
     "success": "Sucesso",
@@ -1866,7 +1878,9 @@ export default {
     "ad_options": "Opções de Anúncio",
     "accept": "Aceitar",
     "do_not_accept": "Não aceitar",
-    "open_currency": "Moeda Aberta"
+    "open_currency": "Moeda Aberta",
+    "daily": "Diário",
+    "realtime": "Tempo real"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2564,6 +2578,8 @@ export default {
     "P_AMOUNT_MUST_BE_BETWEEN_100_AND_10000": "O valor deve ser maior que 100 e menor que 10000",
     "P_AMOUNT_MUST_BE_INTEGER": "O valor deve ser um número inteiro",
     "P_PAYMENT_ERROR": "Erro de pagamento",
-    "P_USER_AUTH_REQUIRED": "A verificação da identidade do usuário é necessária"
+    "P_USER_AUTH_REQUIRED": "A verificação da identidade do usuário é necessária",
+    "P_REFERRAL_CODE_NOT_EXIST": "O código de referência não existe",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "O limite não pode ser inferior ao limite acumulado atual"
   }
 };
