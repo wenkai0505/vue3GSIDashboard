@@ -29,7 +29,8 @@ import {
   KYC_TYPE,
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
-  ACTIVE_STATUS_TYPE
+  ACTIVE_STATUS_TYPE,
+  PRIZE_TYPE
 } from "@/utils/constants"
 import { subDays } from "date-fns"
 
@@ -1004,6 +1005,7 @@ export type GetPromotionList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  prizeType?: PRIZE_TYPE.Enums
   start?: number
   end?: number
   status?: string
@@ -1017,12 +1019,30 @@ export type PromotionInfo = {
 }
 
 export type PromotionRewardItem = {
+  amount: number
+  condition: number
   currency: string
-  condition: number | string
-  type: PROMOTION_REWARD_TYPE.Enums
-  amount: number | string
-  limit?: number | string
+  free_round_setting: FreeRoundSettingItem[]
+  level: number
+  limit: number
+  negative_profit_condition?: number
+  negative_profit_type?: number
+  type: number
 }
+
+export type FreeRoundSettingItem = {
+  begin_date: number
+  bet_per_line: string
+  channel_code: string
+  currency_id: number
+  end_date: number
+  game_code: string
+  integration_id: number
+  product_code: number
+  remark?: string
+  rounds: number
+}
+
 export type PromotionLevelItem = {
   level: number
   currency: { currency: string; currency_id: number; condition: string | number; amount: string | number }[]
@@ -1035,38 +1055,27 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
-  content_setting: PromotionInfo[]
-  mode: string
-  type: EVENT_TYPE.Enums
-  category: CATEGORY_TYPE.Enums
-  offer_type: PROMO_TIME.Enums
-  show: boolean
-  start_date: string
-  end_date: string
-  allow_same_ip: boolean
-  auto_payout: boolean
-  audit_rate: number
-  info: PromotionInfo[]
-  block_label_ids: number[]
-  member_levels: number[]
-  reward: PromotionRewardItem[]
-  rewardType?: PROMOTION_REWARD_TYPE.Enums
-  settlement_type?: SETTLEMENT_CYCLE.Enums
-  settlement_week?: number
-  game_type?: number[]
-  product_code?: number[]
-  levelData: PromotionLevelItem[]
-  choice_game_type: number
-  show_component: boolean
-  bankCardTags?: number[]
-  electronicWallet?: number[]
-  ExternalChannelTags?: number[]
-  cryptoWalletTags?: number[]
-  cryptoWalletThirdTags?: number[]
-  thirdPayment?: number[]
-  filteredGatewayList?: promotionGatewayItem[]
-  payment_gateway?: number[]
-  wallet_type?: BONUS_WALLET_TYPE.Enums
+    allow_same_ip?: boolean
+    audit_rate: number
+    auto_payout: boolean
+    block_label_ids: number[]
+    category: number
+    end_date: string
+    game_type?: number[]
+    info: PromotionInfo[]
+    member_levels: number[]
+    offer_type: number
+    payment_gateway: number[]
+    prize_type: number
+    product_code?: number[]
+    reward: PromotionRewardItem[]
+    settlement_target?: number
+    settlement_type?: number
+    settlement_week?: number
+    show: boolean
+    start_date: string
+    type: number
+    wallet_type: number
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {

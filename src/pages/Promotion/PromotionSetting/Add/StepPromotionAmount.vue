@@ -2,8 +2,8 @@
   <q-card class="no-shadow bg-transparent add_card">
     <SingleDepositThreshold v-if="promotionItem.type !== EVENT_TYPE.Enums.BetBonus" />
     <PromotionAmount v-if="promotionItem.type !== EVENT_TYPE.Enums.BetBonus" />
-    <PromotionlevelAmount v-if="promotionItem.type === EVENT_TYPE.Enums.BetBonus" />
-
+    <PromotionlevelAmount v-if="promotionItem.type === EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.CASH" />
+    <PromotionFreeGame v-if="promotionItem.type === EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.FREE_GAME" />
     <q-card-section align="center" class="q-mt-xl">
       <q-btn class="q-px-xl" color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
       <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
@@ -22,7 +22,8 @@
   import SingleDepositThreshold from "@/pages/Promotion/PromotionSetting/component/SingleDepositThreshold.vue"
   import PromotionAmount from "@/pages/Promotion/PromotionSetting/component/PromotionAmount.vue"
   import PromotionlevelAmount from "@/pages/Promotion/PromotionSetting/component/PromotionlevelAmount.vue"
-  import { EVENT_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
+  import PromotionFreeGame from "@/pages/Promotion/PromotionSetting/component/PromotionFreeGame.vue"
+  import { EVENT_TYPE, PROMOTION_REWARD_TYPE, PRIZE_TYPE } from "@/utils/constants"
   import { useSearch } from "@/hook/useSearch"
   const $q = useQuasar()
   const { t } = useI18n()

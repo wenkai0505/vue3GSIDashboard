@@ -12,7 +12,7 @@
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
   import { usePromotionStore } from "@/stores/promotionStore"
-  import { EVENT_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, LANGUAGE_TYPE, PRIZE_TYPE } from "@/utils/constants"
   import { useStepper } from "@/hook/useStepper"
   import type * as Request from "@/api/request.type"
   import { AddPromotionItem } from "@/api/promotion"
@@ -56,6 +56,7 @@
     return true
   }
   function canSendApi(): boolean {
+    console.log(form.value)
     if (!checkInfoValidity(form.value.info)) {
       return false
     }
@@ -81,7 +82,7 @@
       }
 
       const rewardAmount = form.value.reward[0]?.amount
-      if (!rewardAmount || Number(rewardAmount) <= 0) {
+      if ((!rewardAmount || Number(rewardAmount) <= 0) && form.value.prize_type !== PRIZE_TYPE.Enums.FREE_GAME) {
         $q.notify({
           type: "negative",
           message: t("error_msg.amount_cannot_be_0"),
@@ -99,6 +100,7 @@
     if (!canSendApi()) {
       return
     }
+    console.log(form.value)
 
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
       const { search, status } = useSearch(AddPromotionItem)

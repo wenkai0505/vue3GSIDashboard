@@ -69,3 +69,13 @@ export const addFreeRound = (params: Request.AddFreeRound) =>
   post("/free_round", params, {
     name: "addFreeRound"
   })
+
+export const getFreeRoundChannelCode = (integration_id: number) => {
+  return get<Response.GetFreeRoundChannelCode>(
+    "/free_round/channel_code",
+    {},
+    {
+      name: "getFreeRoundChannelCode"
+    }
+  )
+}

@@ -101,7 +101,7 @@
     <q-card-section class="q-pt-s">
       <div class="row q-col-gutter-md">
         <!-- 活動類型 -->
-        <div class="col-4">
+        <div class="col-3">
           <div class="q-pb-xs">{{ $t("query_params.event_type") }}</div>
           <q-select
             v-model="form.type"
@@ -117,7 +117,7 @@
           />
         </div>
         <!-- 會員端分類 -->
-        <div class="col-4">
+        <div class="col-3">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_type") }}</div>
           <q-select
             v-model="form.category"
@@ -145,8 +145,28 @@
             ]"
           />
         </div>
+        <!--派獎類型-->
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+          <div class="q-pb-xs">{{ $t("table_header.prize_distribution_type") }}</div>
+          <q-select
+            v-model="form.prize_type"
+            :options="prizeTypeDropdownList"
+            class="edit-input"
+            borderless
+            dense
+            emit-value
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
         <!--錢包類型-->
-        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus && walletSwitch" class="col-2">
+        <div
+          v-if="
+            form.type !== EVENT_TYPE.Enums.CustomizeBonus && walletSwitch && form.prize_type === PRIZE_TYPE.Enums.CASH
+          "
+          class="col-2"
+        >
           <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
           <q-select
             v-model="form.wallet_type"
@@ -175,7 +195,7 @@
       </div>
       <div class="row q-col-gutter-md q-mt-md">
         <!-- 活動日期 -->
-        <div class="col-4">
+        <div class="col-3">
           <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
           <DateTimePicker
             class="edit-input"
@@ -187,7 +207,7 @@
           />
         </div>
         <!-- 優惠次數 -->
-        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus" class="col-4">
+        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus" class="col-3">
           <div class="q-pb-xs">{{ $t("promo_time.promo_time_title") }}</div>
           <q-select
             v-model="form.offer_type"
@@ -203,7 +223,10 @@
           />
         </div>
         <!-- 派發金額 -->
-        <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-4">
+        <div
+          v-if="form.type === EVENT_TYPE.Enums.RegisterBonus && form.prize_type !== PRIZE_TYPE.Enums.FREE_GAME"
+          class="col-3"
+        >
           <div class="q-pb-xs">{{ $t("edit_form.distribution_amount") }}</div>
           <div class="row q-gutter-sm">
             <div class="col-5">
@@ -227,6 +250,7 @@
                 dense
                 square
                 borderless
+                type="number"
                 class="edit-input"
                 :disable="form.mode === 'edit'"
               />
@@ -234,7 +258,7 @@
           </div>
         </div>
         <!-- 結算週期 -->
-        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus" class="col-4">
+        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus" class="col-3">
           <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
           <div class="q-pt-sm">
             <div class="row items-center col-12">
@@ -301,7 +325,10 @@
         </div>
 
         <!-- 稽核倍數 -->
-        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div
+          v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus && form.prize_type !== PRIZE_TYPE.Enums.FREE_GAME"
+          class="col-2"
+        >
           <div>{{ $t("edit_form.audit_multiple") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
             <q-btn size="md" square flat @click="subStep">-</q-btn>
@@ -315,6 +342,128 @@
             />
             <q-btn size="md" square flat @click="addStep">+</q-btn>
           </div>
+        </div>
+      </div>
+
+      <!-- 免费游戏设置 - 当 prize_type = 2 且 type = 2 时显示 -->
+      <div v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME && form.type === 2" class="row q-col-gutter-md q-mt-md">
+        <!-- 渠道 -->
+        <div class="col-3">
+          <q-select
+            v-model="channel"
+            :options="channelList"
+            emit-value
+            map-options
+            :label="`* ${$t('edit_form.gateway')}`"
+            outlined
+            :loading="channelLoading"
+          />
+        </div>
+
+        <!-- 幣別 -->
+        <div class="col-3">
+          <q-select
+            v-if="currencyList.length"
+            v-model="form.reward[0].free_round_setting![0].currency_id"
+            :options="currencyList"
+            emit-value
+            :label="`* ${$t('common.currency')}`"
+            map-options
+            outlined
+            @update:model-value="onCurrencyChange"
+          />
+        </div>
+
+        <!-- 投注門檻 -->
+        <div class="col-3">
+          <q-input
+            v-model.trim="form.reward![0].condition"
+            type="number"
+            class=""
+            outlined
+            :min="1"
+            :label="`* ${$t('common.betting_threshold')}`"
+            @keydown="onRoundsKeydown"
+          />
+        </div>
+
+        <!-- 產品 -->
+        <div class="col-3">
+          <q-select
+            v-model="form.reward[0].free_round_setting![0].product_code"
+            :options="productList"
+            emit-value
+            :label="`* ${$t('table_header.product')}`"
+            map-options
+            outlined
+            :loading="productLoading"
+            @update:model-value="onProductChange"
+          />
+        </div>
+
+        <!-- 遊戲 -->
+        <div class="col-3">
+          <q-select
+            v-model="form.reward[0].free_round_setting![0].game_code"
+            :options="gameList"
+            emit-value
+            :label="`* ${$t('table_header.game')}`"
+            map-options
+            outlined
+            :loading="gameLoading"
+            @update:model-value="onGameChange"
+          />
+        </div>
+
+        <!-- 投注額度 -->
+        <div class="col-3">
+          <q-select
+            v-model="form.reward[0].free_round_setting![0].bet_per_line"
+            :options="betPerLineList"
+            emit-value
+            :label="`* ${$t('query_params.betting_amount_per_line')}`"
+            map-options
+            outlined
+            :loading="betPerLineLoading"
+            :disable="!form.reward[0].free_round_setting![0].currency_id || !form.reward[0].free_round_setting![0].product_code || !form.reward[0].free_round_setting![0].game_code"
+          />
+        </div>
+
+        <!-- 開始時間 -->
+        <div class="col-3">
+          <DateTimePickerSingle
+            :date-time-model="beginDateObject"
+            :label="`* ${$t('query_params.start_time')}`"
+            :with-outlined="true"
+            :with-borderless="false"
+            :useTimePicker="true"
+            :on-update-date-time="(value:any) => onDateChange(value,'begin_date')"
+          />
+        </div>
+
+        <!-- 結束時間 -->
+        <div class="col-3">
+          <DateTimePickerSingle
+            :date-time-model="endDateObject"
+            :label="`* ${$t('query_params.end_time')}`"
+            :with-outlined="true"
+            :with-borderless="false"
+            :useTimePicker="true"
+            :on-update-date-time="(value:any) => onDateChange(value,'end_date')"
+          />
+        </div>
+
+        <!-- 次數 -->
+        <div class="col-3">
+          <q-input
+            v-model.trim="form.reward[0].free_round_setting![0].rounds"
+            type="number"
+            class=""
+            outlined
+            :min="1"
+            :label="`* ${$t('table_header.given_time')}`"
+            @keydown="onRoundsKeydown"
+          />
         </div>
       </div>
     </q-card-section>
@@ -345,14 +494,16 @@
     CATEGORY_TYPE,
     CURRENCY_TYPE,
     PROMOTION_REWARD_TYPE,
-    BONUS_WALLET_TYPE
+    BONUS_WALLET_TYPE,
+    PRIZE_TYPE
   } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useSiteStore } from "@/stores/siteStore"
   import { useEnv } from "src/hook/useEnv"
-
+  import DateTimePickerSingle from "@/components/query/dateTimePickerSingle.vue"
+  import { getFreeRoundChannelCode, getFreeRoundProduct, getFreeRoundGamesBetScales } from "@/api/freeRound"
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
@@ -369,6 +520,86 @@
   const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
   const promotionDetail = ref<Response.PromotionDetail[]>([])
+
+  // 免费游戏相关变量
+  const productLoading = ref(false)
+  const gameLoading = ref(false)
+  const betPerLineLoading = ref(false)
+  const channelLoading = ref(false)
+  const channel = ref<{ integration_id: number; channel_code: string } | null>(null)
+
+  const productList = ref<{ label: string; value: number }[]>([
+    {
+      label: "",
+      value: 0
+    }
+  ])
+  const gameList = ref<{ label: string; value: string }[]>([
+    {
+      label: "",
+      value: ""
+    }
+  ])
+  const betPerLineList = ref<{ label: string; value: number }[]>([])
+  const currencyList = ref<{ label: string; value: number }[]>([])
+  const channelList = ref<{ label: string; value: { integration_id: number; channel_code: string } }[]>([])
+
+  let productData: any = null
+
+  // 计算属性来处理日期格式转换
+  const beginDateObject = computed(() => {
+    if (!form.value.reward[0]?.free_round_setting?.[0]?.begin_date) {
+      return { from: "", fromHms: "", dateTime: "" }
+    }
+    const date = new Date(form.value.reward[0].free_round_setting[0].begin_date * 1000)
+    const from = date.toISOString().split("T")[0]
+    const fromHms = date.toTimeString().split(" ")[0]
+    return { from, fromHms, dateTime: `${from} ${fromHms}` }
+  })
+
+  const endDateObject = computed(() => {
+    if (!form.value.reward[0]?.free_round_setting?.[0]?.end_date) {
+      return { from: "", fromHms: "", dateTime: "" }
+    }
+    const date = new Date(form.value.reward[0].free_round_setting[0].end_date * 1000)
+    const from = date.toISOString().split("T")[0]
+    const fromHms = date.toTimeString().split(" ")[0]
+    return { from, fromHms, dateTime: `${from} ${fromHms}` }
+  })
+
+  // 监听 channel 变化，更新到 form.reward[0].free_round_setting
+  watch(
+    channel,
+    (newChannel) => {
+      if (newChannel && form.value.reward[0]) {
+        // 确保 free_round_setting 数组存在
+        if (!form.value.reward[0].free_round_setting) {
+          form.value.reward[0].free_round_setting = []
+        }
+
+        // 确保数组中有第一个元素
+        if (form.value.reward[0].free_round_setting.length === 0) {
+          form.value.reward[0].free_round_setting.push({
+            integration_id: 0,
+            currency_id: 0,
+            channel_code: "",
+            product_code: 0,
+            game_code: "",
+            bet_per_line: "",
+            begin_date: Math.floor(Date.now() / 1000),
+            end_date: Math.floor(Date.now() / 1000),
+            rounds: 0,
+            remark: ""
+          })
+        }
+
+        // 更新 integration_id 和 channel_code
+        form.value.reward[0].free_round_setting[0].integration_id = newChannel.integration_id
+        form.value.reward[0].free_round_setting[0].channel_code = newChannel.channel_code
+      }
+    },
+    { deep: true }
+  )
 
   const promotionDropdownList = computed(() => {
     if (promotionList.value.length === 0) {
@@ -426,7 +657,7 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-
+      form.value.prize_type = data.prize_type
       form.value.wallet_type = walletSwitch.value ? data.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
@@ -478,7 +709,13 @@
         form.value.settlement_week = data.settlement_week
         form.value.game_type = JSON.parse(data.game_type_json)
         form.value.product_code = JSON.parse(data.product_code_json)
-        form.value.reward = data.reward
+        form.value.reward = data.reward.map((item: Response.PromotionRewardItem) => ({
+          currency: CURRENCY_TYPE.Enums[item.currency_id],
+          condition: parseFloat(item.condition),
+          type: item.type,
+          amount: parseFloat(item.amount),
+          limit: item.limit === "0" ? "" : item.limit
+        }))
       }
 
       formatReward(form.value)
@@ -512,6 +749,7 @@
     }
     return ""
   }
+
   // 多語系（套用）
   const languageList = computed(() => {
     const languageList = siteStore.langList
@@ -527,7 +765,8 @@
 
   const language = reactive({
     list: languageList,
-    current: languageList?.value[0] ? languageList?.value[0].label : 0,
+    current:
+      languageStore.currentLanguageOption.backendKey || (languageList?.value[0] ? languageList?.value[0].label : 0),
     apply: languageList?.value[0] ? languageList?.value[0].value : 0
   })
 
@@ -617,6 +856,18 @@
       return e
     })
   )
+
+  //派獎類型
+  const prizeTypeDropdownList = computed(() => {
+    const list = numberEnumToArray(PRIZE_TYPE.Enums).map((item) => {
+      const label = t(PRIZE_TYPE.I18nKeys[item as keyof typeof PRIZE_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
+      }
+    })
+    return [...list]
+  })
   //錢包類型
   const bounsDropdownList = computed(() => {
     return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
@@ -658,7 +909,8 @@
   const reward = reactive<{
     currency: string
     amount: string
-  }>({ currency: "", amount: "0" })
+    reward: Request.PromotionRewardItem[]
+  }>({ currency: "", amount: "0", reward: [] })
   const currencyDropdown = reactive<{
     list: {
       label: string
@@ -668,7 +920,200 @@
     list: []
   })
 
-  async function getCurrencyDropdown() {
+  // 监听 prize_type 的变化，初始化或重置 wallet_type
+  watch(
+    () => form.value.prize_type,
+    (newPrizeType) => {
+      if (newPrizeType === PRIZE_TYPE.Enums.CASH) {
+        // 现金类型：初始化为一般钱包
+        form.value.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
+      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME) {
+        // 免费游戏类型：设为 undefined
+        form.value.wallet_type = undefined
+      }
+    },
+    { immediate: true }
+  )
+
+  // 免费游戏相关函数
+  const getCurrencyDropdown = async () => {
+    const { data: currencyData } = await getCurrencyList()
+    currencyList.value = Object.keys(currencyData).map((key) => ({
+      value: currencyData[key] as number,
+      label: t((CURRENCY_TYPE.I18nKeys as any)[currencyData[key] as keyof typeof CURRENCY_TYPE.I18nKeys] ?? key)
+    }))
+  }
+
+  const getChannelDropdown = async () => {
+    channelLoading.value = true
+    try {
+      const { data: channelData } = await getFreeRoundChannelCode(1)
+      channelList.value = (channelData as any).map((item: { integration_id: number; channel_code: string }) => ({
+        value: { integration_id: item.integration_id, channel_code: item.channel_code },
+        label: item.channel_code
+      }))
+    } catch (error) {
+      console.error("获取渠道列表失败:", error)
+    } finally {
+      channelLoading.value = false
+    }
+  }
+
+  function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
+    if (!form.value.reward[0]?.free_round_setting?.[0]) {
+      form.value.reward[0].free_round_setting = [
+        {
+          integration_id: 0,
+          currency_id: 0,
+          channel_code: "",
+          product_code: 0,
+          game_code: "",
+          bet_per_line: "",
+          begin_date: Math.floor(Date.now() / 1000),
+          end_date: Math.floor(Date.now() / 1000),
+          rounds: 0,
+          remark: ""
+        }
+      ]
+    }
+    // 将日期时间字符串转换为 Unix 时间戳
+    const dateTimeString = `${value.from} ${value.fromHms}`
+    const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
+    form.value.reward[0].free_round_setting[0][key] = timestamp
+  }
+
+  const onCurrencyChange = async (currencyId: number) => {
+    // 重置产品和游戏选择
+    form.value.reward[0].free_round_setting![0].product_code = 0
+    form.value.reward[0].free_round_setting![0].game_code = ""
+    form.value.reward[0].free_round_setting![0].bet_per_line = ""
+    productList.value = [
+      {
+        label: "",
+        value: 0
+      }
+    ]
+    gameList.value = [
+      {
+        label: "",
+        value: ""
+      }
+    ]
+    betPerLineList.value = []
+    productData = null
+
+    if (currencyId) {
+      productLoading.value = true
+      try {
+        const response = await getFreeRoundProduct(currencyId)
+        if (response?.data) {
+          productData = response.data
+          productList.value = response.data.products.map((item: any) => ({
+            label: item.product_name,
+            value: item.product_code
+          }))
+        }
+      } catch (error) {
+        console.error("获取产品列表失败:", error)
+      } finally {
+        productLoading.value = false
+      }
+    }
+  }
+
+  const onProductChange = async (productCode: number) => {
+    // 重置游戏和投注额度选择
+    form.value.reward[0].free_round_setting![0].game_code = ""
+    form.value.reward[0].free_round_setting![0].bet_per_line = ""
+    gameList.value = []
+    betPerLineList.value = []
+
+    if (productCode && productData) {
+      gameLoading.value = true
+      try {
+        const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
+        if (selectedProduct?.game_list) {
+          gameList.value = selectedProduct.game_list.map((item: any) => ({
+            label: item.game_name,
+            value: item.game_code
+          }))
+        }
+      } catch (error) {
+        console.error("获取游戏列表失败:", error)
+      } finally {
+        gameLoading.value = false
+      }
+    }
+  }
+
+  const onGameChange = async (gameCode: string) => {
+    // 重置投注额度选择
+    form.value.reward[0].free_round_setting![0].bet_per_line = ""
+    betPerLineList.value = []
+
+    if (
+      gameCode &&
+      form.value.reward[0].free_round_setting![0].currency_id &&
+      form.value.reward[0].free_round_setting![0].product_code
+    ) {
+      betPerLineLoading.value = true
+      try {
+        const response = await getFreeRoundGamesBetScales({
+          currency_id: form.value.reward[0].free_round_setting![0].currency_id,
+          product_code: form.value.reward[0].free_round_setting![0].product_code,
+          game_code: gameCode
+        })
+        if (response?.data?.betPerLineScales) {
+          betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
+            label: item.toString(),
+            value: item
+          }))
+        }
+      } catch (error) {
+        console.error("获取投注额度列表失败:", error)
+      } finally {
+        betPerLineLoading.value = false
+      }
+    }
+  }
+
+  function onRoundsKeydown(event: KeyboardEvent) {
+    // 禁止输入负号和点号
+    if (event.key === "-" || event.key === ".") {
+      event.preventDefault()
+      return false
+    }
+
+    // 只允许数字和功能键
+    const allowedKeys = [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "Backspace",
+      "Delete",
+      "Tab",
+      "Enter",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown"
+    ]
+
+    if (!allowedKeys.includes(event.key)) {
+      event.preventDefault()
+      return false
+    }
+  }
+
+  // 重新添加被删除的重要代码
+  async function getCurrencyDropdownForReward() {
     const { data } = await getCurrencyList()
     if (!data || !Object.keys(data).length) {
       currencyDropdown.list.length = 0
@@ -681,6 +1126,7 @@
       })
     })
   }
+
   // 間聽清零
   watch(
     () => reward.amount,
@@ -701,27 +1147,12 @@
     form.value.start_date = newValue.from || ""
     form.value.end_date = newValue.to || ""
   })
-  /*watch(
-    reward,
-    (newValue) => {
-      if (form.value.type !== EVENT_TYPE.Enums.BetBonus && form.value.mode !== "edit") {
-        const rewardItem: Request.PromotionRewardItem = {
-          currency: newValue.currency,
-          amount: parseFloat(newValue.amount),
-          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-          condition: 0,
-          limit: ""
-        }
-        form.value.reward[0] = rewardItem
-      }
-    },
-    { deep: true }
-  )*/
   //註冊優惠
   watch(
     reward,
     (newValue) => {
       if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.mode !== "edit") {
+        console.log("watch reward", newValue)
         const rewardItem: Request.PromotionRewardItem = {
           currency: newValue.currency,
           amount: parseFloat(newValue.amount),
@@ -735,8 +1166,11 @@
     { deep: true }
   )
   watch(languageList, (newValue) => {
-    language.current = newValue[0].label
-    language.apply = newValue[0].value
+    // 优先使用当前语系，如果当前语系不在列表中则使用第一个
+    const currentLang = languageStore.currentLanguageOption.backendKey
+    const langExists = newValue.some((lang) => lang.label === currentLang)
+    language.current = langExists ? currentLang : newValue[0]?.label
+    language.apply = newValue[0]?.value
   })
 
   watchEffect(async () => {
@@ -774,9 +1208,26 @@
     }
   })
 
+  form.value.reward = [
+    {
+      currency: "",
+      condition: 0,
+      type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+      amount: 0,
+      free_round_setting: [
+        {
+          begin_date: Math.floor(Date.now() / 1000),
+          end_date: Math.floor(Date.now() / 1000)
+        }
+      ]
+    }
+  ]
+
   onMounted(async () => {
     formatDateTimeSelector(form.value)
+    await getCurrencyDropdownForReward()
     await getCurrencyDropdown()
+    await getChannelDropdown()
     formatReward(form.value)
   })
 </script>
