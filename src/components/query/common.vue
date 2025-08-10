@@ -193,9 +193,6 @@
   import { useRoute, useRouter } from "vue-router"
   import GameCode from "@/components/query/selects/gameCode.vue"
   import GameName from "@/components/query/selects/gameName.vue"
-  import GameType from "@/components/query/selects/gameTypeV2.vue"
-  //import ProductCode from "@/components/query/selects/productCode.vue"
-  import Integration from "@/components/query/selects/integration.vue"
 
   import GameProduct from "@/components/query/selects/gameTypeV2.vue"
   import GameProductType from "@/components/query/selects/gameProductType.vue"
@@ -489,7 +486,7 @@
     "spinCountType",
     "referralWheelList",
     "integration",
-    "integrationStatus",
+    "intStatus",
     "productStatus",
     "gameTypeV2",
     "productCodeV2"
@@ -600,7 +597,7 @@
     useProductNames: "product_name",
     useProductGameName: "name",
     useProductGameCode: "code",
-    useIntegrationStatus: "integration_status",
+    useIntStatus: "integration_status",
     useProductStatus: "status",
     useGameTypeV2: "game_type",
     useProductCodeV2: "product_code"
