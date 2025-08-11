@@ -750,15 +750,14 @@ export function useCms() {
           product_code: 0,
           game_code: ""
         }*/
-        console.log("handleEntranceType")
-        await handleEntranceTypeList()
+        //await handleEntranceTypeList()
         await handleIntegrationList()
-        await handleAgentGameTypeList()
+        //await handleAgentGameTypeList()
         item.payload = {
           product_integration_id: productIntegrationList.value.length
             ? (productIntegrationList.value[0].value as number)
             : "",
-          game_type: productGameTypeList.value.length ? (productGameTypeList.value[0].value as number) : "",
+          game_type: 0,
           product_code: 0,
           game_code: ""
         }

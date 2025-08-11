@@ -217,7 +217,7 @@
     useProductNames: true,
     useGameTypeV2: true,
     useCurrency: true,
-    useIntStatus: true,
+    useIntegrationStatus: true,
     useProductStatus: true
   })
 

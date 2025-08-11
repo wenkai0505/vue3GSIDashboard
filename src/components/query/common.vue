@@ -486,7 +486,7 @@
     "spinCountType",
     "referralWheelList",
     "integration",
-    "intStatus",
+    "integrationStatus",
     "productStatus",
     "gameTypeV2",
     "productCodeV2"
@@ -597,7 +597,7 @@
     useProductNames: "product_name",
     useProductGameName: "name",
     useProductGameCode: "code",
-    useIntStatus: "integration_status",
+    useIntegrationStatus: "integration_status",
     useProductStatus: "status",
     useGameTypeV2: "game_type",
     useProductCodeV2: "product_code"
