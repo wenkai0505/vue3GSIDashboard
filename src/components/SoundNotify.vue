@@ -17,6 +17,9 @@
   import { useNotifyStore } from "@/stores/notifyStore"
   import { useAIHelperEvent } from "@/hook/useAIHelperEvent"
   import { AI_HELPER_EVENT } from "@/utils/constants"
+  import { useEnv } from "src/hook/useEnv"
+
+  const { isAgentMode } = useEnv()
 
   const { updateNewPendingTransactions } = useNotifyStore()
   const { postAIHelperIframeEvent } = useAIHelperEvent()
@@ -40,8 +43,10 @@
   }
 
   const start = () => {
-    getNotification()
-    audioTiimer = setInterval(getNotification, timerSec)
+    if (isAgentMode) {
+      getNotification()
+      audioTiimer = setInterval(getNotification, timerSec)
+    }
   }
 
   const cancel = () => {
