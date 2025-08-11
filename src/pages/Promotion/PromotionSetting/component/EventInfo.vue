@@ -578,6 +578,11 @@
           rounds: 0,
           remark: ""
         }
+      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length) {
+        channel.value = {
+          integration_id: form.value.reward[0].free_round_setting[0].integration_id,
+          channel_code: form.value.reward[0].free_round_setting[0].channel_code
+        }
       }
     },
     { immediate: true }
@@ -611,6 +616,7 @@
   watch(
     channel,
     (newChannel) => {
+      console.log("newChannel", newChannel)
       if (newChannel && form.value.reward[0]) {
         // 确保 free_round_setting 数组存在
         if (!form.value.reward[0].free_round_setting) {
@@ -621,21 +627,21 @@
         if (form.value.reward[0].free_round_setting.length === 0) {
           form.value.reward[0].free_round_setting.push({
             integration_id: 0,
-            currency_id: 0,
+            currency_id: null,
             channel_code: "",
             product_code: 0,
             game_code: "",
             bet_per_line: "",
-            begin_date: Math.floor(Date.now() / 1000),
-            end_date: Math.floor(Date.now() / 1000),
+            begin_date: 0,
+            end_date: 0,
             rounds: 0,
             remark: ""
           })
         }
 
         // 更新 integration_id 和 channel_code
-        form.value.reward[0].free_round_setting[0].integration_id = newChannel.integration_id
-        form.value.reward[0].free_round_setting[0].channel_code = newChannel.channel_code
+        form.value.reward[0].free_round_setting[0].integration_id = channel.integration_id
+        form.value.reward[0].free_round_setting[0].channel_code = channel.channel_code
       }
     },
     { deep: true }
@@ -1022,6 +1028,92 @@
     }
   }
 
+  // 根據載入的資料初始化 free round 相關列表
+  const initFreeRoundLists = async () => {
+    const freeRoundSetting = form.value.reward[0]?.free_round_setting?.[0]
+    if (!freeRoundSetting) return
+
+    // 如果有 currency_id，獲取產品列表
+    if (freeRoundSetting.currency_id) {
+      await getFreeRoundProductList(freeRoundSetting.currency_id)
+
+      // 如果有 product_code，獲取遊戲列表
+      if (freeRoundSetting.product_code) {
+        await getFreeRoundGameList(freeRoundSetting.product_code)
+
+        // 如果有 game_code，獲取投注額度列表
+        if (freeRoundSetting.game_code) {
+          await getFreeRoundBetScalesList(
+            freeRoundSetting.currency_id,
+            freeRoundSetting.product_code,
+            freeRoundSetting.game_code
+          )
+        }
+      }
+    }
+  }
+
+  // 獲取產品列表
+  const getFreeRoundProductList = async (currencyId: number) => {
+    productLoading.value = true
+    try {
+      const response = await getFreeRoundProduct(currencyId)
+      if (response?.data) {
+        productData = response.data
+        productList.value = response.data.products.map((item: any) => ({
+          label: item.product_name,
+          value: item.product_code
+        }))
+      }
+    } catch (error) {
+      console.error("获取产品列表失败:", error)
+    } finally {
+      productLoading.value = false
+    }
+  }
+
+  // 獲取遊戲列表
+  const getFreeRoundGameList = async (productCode: number) => {
+    if (!productData) return
+
+    gameLoading.value = true
+    try {
+      const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
+      if (selectedProduct?.game_list) {
+        gameList.value = selectedProduct.game_list.map((item: any) => ({
+          label: item.game_name,
+          value: item.game_code
+        }))
+      }
+    } catch (error) {
+      console.error("获取游戏列表失败:", error)
+    } finally {
+      gameLoading.value = false
+    }
+  }
+
+  // 獲取投注額度列表
+  const getFreeRoundBetScalesList = async (currencyId: number, productCode: number, gameCode: string) => {
+    betPerLineLoading.value = true
+    try {
+      const response = await getFreeRoundGamesBetScales({
+        currency_id: currencyId,
+        product_code: productCode,
+        game_code: gameCode
+      })
+      if (response?.data?.betPerLineScales) {
+        betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
+          label: item.toString(),
+          value: item
+        }))
+      }
+    } catch (error) {
+      console.error("获取投注额度列表失败:", error)
+    } finally {
+      betPerLineLoading.value = false
+    }
+  }
+
   function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
     if (!form.value.reward[0]?.free_round_setting?.[0]) {
       form.value.reward[0].free_round_setting = [
@@ -1066,21 +1158,7 @@
     productData = null
 
     if (currencyId) {
-      productLoading.value = true
-      try {
-        const response = await getFreeRoundProduct(currencyId)
-        if (response?.data) {
-          productData = response.data
-          productList.value = response.data.products.map((item: any) => ({
-            label: item.product_name,
-            value: item.product_code
-          }))
-        }
-      } catch (error) {
-        console.error("获取产品列表失败:", error)
-      } finally {
-        productLoading.value = false
-      }
+      await getFreeRoundProductList(currencyId)
     }
   }
 
@@ -1091,21 +1169,8 @@
     gameList.value = []
     betPerLineList.value = []
 
-    if (productCode && productData) {
-      gameLoading.value = true
-      try {
-        const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
-        if (selectedProduct?.game_list) {
-          gameList.value = selectedProduct.game_list.map((item: any) => ({
-            label: item.game_name,
-            value: item.game_code
-          }))
-        }
-      } catch (error) {
-        console.error("获取游戏列表失败:", error)
-      } finally {
-        gameLoading.value = false
-      }
+    if (productCode) {
+      await getFreeRoundGameList(productCode)
     }
   }
 
@@ -1119,24 +1184,11 @@
       form.value.reward[0].free_round_setting![0].currency_id &&
       form.value.reward[0].free_round_setting![0].product_code
     ) {
-      betPerLineLoading.value = true
-      try {
-        const response = await getFreeRoundGamesBetScales({
-          currency_id: form.value.reward[0].free_round_setting![0].currency_id,
-          product_code: form.value.reward[0].free_round_setting![0].product_code,
-          game_code: gameCode
-        })
-        if (response?.data?.betPerLineScales) {
-          betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
-            label: item.toString(),
-            value: item
-          }))
-        }
-      } catch (error) {
-        console.error("获取投注额度列表失败:", error)
-      } finally {
-        betPerLineLoading.value = false
-      }
+      await getFreeRoundBetScalesList(
+        form.value.reward[0].free_round_setting![0].currency_id,
+        form.value.reward[0].free_round_setting![0].product_code,
+        gameCode
+      )
     }
   }
 
@@ -1288,6 +1340,7 @@
     await getCurrencyDropdown()
     await getChannelDropdown()
     formatReward(form.value)
+    await initFreeRoundLists()
   })
 </script>
 

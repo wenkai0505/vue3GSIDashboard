@@ -131,6 +131,43 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
       })
     })
   }
+  if (params.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+    console.log("params.reward[0]", params.reward[0], params.reward[0].free_round_setting[0])
+
+    const parseToUnixSeconds = (value: any): number => {
+      if (typeof value === "number") return value
+      if (value && typeof value === "object" && "dateTime" in value) {
+        return Math.floor(new Date((value as any).dateTime).getTime() / 1000)
+      }
+      if (typeof value === "string") return Math.floor(new Date(value).getTime() / 1000)
+      return 0
+    }
+
+    const freeRoundSetting = params.reward[0]?.free_round_setting?.[0]
+    if (freeRoundSetting) {
+      console.log("freeRoundSetting", freeRoundSetting)
+      payload.reward[0] = {
+        currency: getCurrencyCode(freeRoundSetting.currency_id),
+        type: PROMOTION_REWARD_TYPE.Enums.FreeGame,
+        condition: params.reward[0].condition || 0,
+        amount: 0,
+        free_round_setting: [
+          {
+            integration_id: freeRoundSetting.integration_id,
+            currency_id: freeRoundSetting.currency_id,
+            channel_code: freeRoundSetting.channel_code,
+            product_code: freeRoundSetting.product_code,
+            game_code: freeRoundSetting.game_code,
+            bet_per_line: freeRoundSetting.bet_per_line,
+            begin_date: parseToUnixSeconds(freeRoundSetting.begin_date),
+            end_date: parseToUnixSeconds(freeRoundSetting.end_date),
+            rounds: freeRoundSetting.rounds,
+            remark: freeRoundSetting.remark || ""
+          }
+        ]
+      }
+    }
+  }
 
   return put(`promotions/${params.id}`, payload, { name: "updatePromotionItem" })
 }
@@ -200,7 +237,6 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
     if (params.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
       payload.reward = params.reward
       payload.reward[0].free_round_setting[0].rounds = parseInt(payload.reward[0].free_round_setting[0].rounds)
-
     } else {
       payload.reward = params.reward.map((e) => {
         const rewardObj: Request.PromotionRewardItem = {

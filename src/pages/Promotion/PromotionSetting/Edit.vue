@@ -270,19 +270,20 @@
     }
 
     //投注優惠
-    if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
+    if (form.value.type === EVENT_TYPE.Enums.BetBonus && form.value.prize_type === PRIZE_TYPE.Enums.CASH) {
       if (!checkLevelDataValidity()) {
         return false
       }
     }
     //存款優惠
-    if (form.value.type === EVENT_TYPE.Enums.DepositBonus) {
+    if (form.value.type === EVENT_TYPE.Enums.DepositBonus && form.value.prize_type === PRIZE_TYPE.Enums.CASH) {
       if (!checkCurrencyDataValidity()) {
         return false
       }
     }
 
     isLoading.value = true
+    console.log("form.value", form.value)
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {
       $q.notify({

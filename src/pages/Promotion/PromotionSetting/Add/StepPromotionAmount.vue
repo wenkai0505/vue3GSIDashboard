@@ -152,7 +152,7 @@
       console.log("form.value.reward", form.value.reward[0])
 
       if (form.value.type === EVENT_TYPE.Enums.DepositBonus) {
-        if (!checkCurrencyDataValidity()) {
+        if (promotionItem.prize_type === PRIZE_TYPE.Enums.CASH && !checkCurrencyDataValidity() ) {
           return false
         }
         const { search, status } = useSearch(AddPromotionItem)
@@ -172,7 +172,7 @@
 
       //投注優惠
       if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
-        if (!checkLevelDataValidity()) {
+        if (promotionItem.prize_type === PRIZE_TYPE.Enums.CASH && !checkLevelDataValidity()) {
           return false
         }
       }

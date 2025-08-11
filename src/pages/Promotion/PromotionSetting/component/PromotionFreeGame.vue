@@ -3,7 +3,7 @@
     <!-- 渠道 -->
     <div class="col-12">
       <q-select
-        v-model="form.reward[0].free_round_setting[0].channel_code"
+        v-model="channel"
         :options="channelList"
         emit-value
         map-options
@@ -89,7 +89,7 @@
     <!-- 開始時間 -->
     <div class="col-12">
       <DateTimePickerSingle
-        :date-time-model="beginDateObject"
+        :date-time-model="date.begin_date"
         class="edit-input"
         :label="`* ${$t('query_params.start_time')}`"
         :with-outlined="true"
@@ -102,7 +102,7 @@
     <!-- 結束時間 -->
     <div class="col-12">
       <DateTimePickerSingle
-        :date-time-model="endDateObject"
+        :date-time-model="date.end_date"
         class="edit-input"
         :label="`* ${$t('query_params.end_time')}`"
         :with-outlined="true"
@@ -131,7 +131,7 @@
   import { usePromotionStore } from "@/stores/promotionStore"
   import { computed, onMounted, reactive, ref, watch } from "vue"
   import { storeToRefs } from "pinia"
-  import { EVENT_TYPE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, EVENT_TYPE, PRIZE_TYPE } from "@/utils/constants"
   import { getCurrencyList } from "@/api/common"
   import { getFreeRoundChannelCode, getFreeRoundProduct, getFreeRoundGamesBetScales } from "@/api/freeRound"
   import { getMemberQuotaMemberSearch } from "@/api/member"
@@ -149,7 +149,7 @@
       end_date: 0,
       bet_per_line: "",
       channel_code: "",
-      currency_id: 0,
+      currency_id: null,
       game_code: "",
       integration_id: 0,
       product_code: 0,
@@ -163,30 +163,16 @@
   const { t } = useI18n()
 
   // 计算属性来处理日期格式转换
-  const beginDateObject = computed(() => {
-    if (!form.value.reward[0].free_round_setting[0]?.begin_date) {
-      return { from: "", fromHms: "", dateTime: "" }
-    }
-    const date = new Date(form.value.reward[0].free_round_setting[0].begin_date * 1000)
-    const from = date.toISOString().split("T")[0]
-    const fromHms = date.toTimeString().split(" ")[0]
-    return { from, fromHms, dateTime: `${from} ${fromHms}` }
-  })
-
-  const endDateObject = computed(() => {
-    if (!form.value.reward[0].free_round_setting[0]?.end_date) {
-      return { from: "", fromHms: "", dateTime: "" }
-    }
-    const date = new Date(form.value.reward[0].free_round_setting[0].end_date * 1000)
-    const from = date.toISOString().split("T")[0]
-    const fromHms = date.toTimeString().split(" ")[0]
-    return { from, fromHms, dateTime: `${from} ${fromHms}` }
+  const date = ref({
+    begin_date: { from: "", fromHms: "", dateTime: "" },
+    end_date: { from: "", fromHms: "", dateTime: "" }
   })
 
   const productLoading = ref(false)
   const gameLoading = ref(false)
   const betPerLineLoading = ref(false)
   const channelLoading = ref(false)
+  const channel = ref<{ integration_id: number; channel_code: string } | null>(null)
 
   const productList = ref<{ label: string; value: number }[]>([
     {
@@ -207,9 +193,190 @@
 
   let productData: any = null
 
+
+  watch(
+    () => form.value.prize_type,
+    (newPrizeType) => {
+      if (
+        form.value.type === EVENT_TYPE.Enums.RegisterBonus &&
+        newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
+        !form.value.reward[0]?.free_round_setting?.length
+      ) {
+        form.value.reward[0].free_round_setting = []
+        form.value.reward[0].free_round_setting[0] = {
+          begin_date: 0,
+          end_date: 0,
+          bet_per_line: "",
+          channel_code: "",
+          currency_id: 0,
+          game_code: "",
+          integration_id: 0,
+          product_code: 0,
+          rounds: 0,
+          remark: ""
+        }
+      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length) {
+        console.log("form.value.reward[0].free_round_setting", form.value.reward[0].free_round_setting)
+        channel.value = {
+          integration_id: form.value.reward[0].free_round_setting[0].integration_id,
+          channel_code: form.value.reward[0].free_round_setting[0].channel_code
+        }
+      }
+    },
+    { immediate: true }
+  )
+  // 監聽 channel 變化，更新到 form.reward[0].free_round_setting
+  watch(
+    channel,
+    (newChannel) => {
+      console.log("newChannel", newChannel)
+      if (newChannel && form.value.reward[0]) {
+        // 确保 free_round_setting 数组存在
+        if (!form.value.reward[0].free_round_setting) {
+          form.value.reward[0].free_round_setting = []
+        }
+
+        // 确保数组中有第一个元素
+        if (form.value.reward[0].free_round_setting.length === 0) {
+          form.value.reward[0].free_round_setting.push({
+            integration_id: 0,
+            currency_id: 0,
+            channel_code: "",
+            product_code: 0,
+            game_code: "",
+            bet_per_line: "",
+            begin_date: 0,
+            end_date: 0,
+            rounds: 0,
+            remark: ""
+          })
+        }
+
+        // 更新 integration_id 和 channel_code
+        form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
+        form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
+      }
+    },
+    { deep: true }
+  )
+
+  // 將時間戳轉換為日期格式的函數
+  const convertTimestampToDate = (timestamp: number | null | undefined) => {
+    if (!timestamp || timestamp === 0) {
+      return { from: "", fromHms: "", dateTime: "" }
+    }
+    const date = new Date(timestamp * 1000)
+    const from = date.toISOString().split("T")[0]
+    const fromHms = date.toTimeString().split(" ")[0]
+    return { from, fromHms, dateTime: `${from} ${fromHms}` }
+  }
+
+  // 初始化 date 值（只有在 form 中有資料時才轉換）
+  const initDateFromForm = () => {
+    const beginTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.begin_date
+    const endTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.end_date
+
+    if (beginTimestamp && beginTimestamp > 0) {
+      date.value.begin_date = convertTimestampToDate(beginTimestamp)
+    }
+    if (endTimestamp && endTimestamp > 0) {
+      date.value.end_date = convertTimestampToDate(endTimestamp)
+    }
+  }
+
+  // 根據載入的資料初始化 free round 相關列表
+  const initFreeRoundLists = async () => {
+    const freeRoundSetting = form.value.reward[0]?.free_round_setting?.[0]
+    if (!freeRoundSetting) return
+
+    // 如果有 currency_id，獲取產品列表
+    if (freeRoundSetting.currency_id) {
+      await getFreeRoundProductList(freeRoundSetting.currency_id)
+
+      // 如果有 product_code，獲取遊戲列表
+      if (freeRoundSetting.product_code) {
+        await getFreeRoundGameList(freeRoundSetting.product_code)
+
+        // 如果有 game_code，獲取投注額度列表
+        if (freeRoundSetting.game_code) {
+          await getFreeRoundBetScalesList(
+            freeRoundSetting.currency_id,
+            freeRoundSetting.product_code,
+            freeRoundSetting.game_code
+          )
+        }
+      }
+    }
+  }
+
+  // 獲取產品列表
+  const getFreeRoundProductList = async (currencyId: number) => {
+    productLoading.value = true
+    try {
+      const response = await getFreeRoundProduct(currencyId)
+      if (response?.data) {
+        productData = response.data
+        productList.value = response.data.products.map((item: any) => ({
+          label: item.product_name,
+          value: item.product_code
+        }))
+      }
+    } catch (error) {
+      console.error("获取产品列表失败:", error)
+    } finally {
+      productLoading.value = false
+    }
+  }
+
+  // 獲取遊戲列表
+  const getFreeRoundGameList = async (productCode: number) => {
+    if (!productData) return
+
+    gameLoading.value = true
+    try {
+      const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
+      if (selectedProduct?.game_list) {
+        gameList.value = selectedProduct.game_list.map((item: any) => ({
+          label: item.game_name,
+          value: item.game_code
+        }))
+      }
+    } catch (error) {
+      console.error("获取游戏列表失败:", error)
+    } finally {
+      gameLoading.value = false
+    }
+  }
+
+  // 獲取投注額度列表
+  const getFreeRoundBetScalesList = async (currencyId: number, productCode: number, gameCode: string) => {
+    betPerLineLoading.value = true
+    try {
+      const response = await getFreeRoundGamesBetScales({
+        currency_id: currencyId,
+        product_code: productCode,
+        game_code: gameCode
+      })
+      if (response?.data?.betPerLineScales) {
+        betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
+          label: item.toString(),
+          value: item
+        }))
+      }
+    } catch (error) {
+      console.error("获取投注额度列表失败:", error)
+    } finally {
+      betPerLineLoading.value = false
+    }
+  }
+
   onMounted(async () => {
     await getCurrencyDropdown()
     await getChannelDropdown()
+    // 初始化時，只有在 form 中有資料時才轉換進 date
+    initDateFromForm()
+    // 初始化 free round 相關列表
+    await initFreeRoundLists()
   })
 
   const getCurrencyDropdown = async () => {
@@ -241,7 +408,16 @@
     const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
     form.value.reward[0].free_round_setting[0][key] = timestamp
     console.log(dateTimeString, timestamp)
+
+    // 同步更新 date 值，保持顯示一致
+    date.value[key] = { from: value.from, fromHms: value.fromHms, dateTime: dateTimeString }
   }
+  // function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
+  //   if (begin_date && !beginDateObject) {
+  //     begin_date = { from: "", fromHms: "", dateTime: "" } // 確保它是物件
+  //   }
+  //   beginDateObject[key].dateTime = `${value.from} ${value.fromHms}`
+  // }
 
   const onCurrencyChange = async (currencyId: number) => {
     // 重置产品和游戏选择
@@ -264,21 +440,7 @@
     productData = null
 
     if (currencyId) {
-      productLoading.value = true
-      try {
-        const response = await getFreeRoundProduct(currencyId)
-        if (response?.data) {
-          productData = response.data
-          productList.value = response.data.products.map((item: any) => ({
-            label: item.product_name,
-            value: item.product_code
-          }))
-        }
-      } catch (error) {
-        console.error("获取产品列表失败:", error)
-      } finally {
-        productLoading.value = false
-      }
+      await getFreeRoundProductList(currencyId)
     }
   }
 
@@ -289,21 +451,8 @@
     gameList.value = []
     betPerLineList.value = []
 
-    if (productCode && productData) {
-      gameLoading.value = true
-      try {
-        const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
-        if (selectedProduct?.game_list) {
-          gameList.value = selectedProduct.game_list.map((item: any) => ({
-            label: item.game_name,
-            value: item.game_code
-          }))
-        }
-      } catch (error) {
-        console.error("获取游戏列表失败:", error)
-      } finally {
-        gameLoading.value = false
-      }
+    if (productCode) {
+      await getFreeRoundGameList(productCode)
     }
   }
 
@@ -326,27 +475,26 @@
       form.value.reward[0].free_round_setting[0].currency_id &&
       form.value.reward[0].free_round_setting[0].product_code
     ) {
-      betPerLineLoading.value = true
-      try {
-        const response = await getFreeRoundGamesBetScales({
-          currency_id: form.value.reward[0].free_round_setting[0].currency_id,
-          product_code: form.value.reward[0].free_round_setting[0].product_code,
-          game_code: gameCode
-        })
-        console.log("response", response?.data?.betPerLineScales)
-        if (response?.data?.betPerLineScales) {
-          betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
-            label: item.toString(),
-            value: item
-          }))
-        }
-      } catch (error) {
-        console.error("获取投注额度列表失败:", error)
-      } finally {
-        betPerLineLoading.value = false
-      }
+      await getFreeRoundBetScalesList(
+        form.value.reward[0].free_round_setting[0].currency_id,
+        form.value.reward[0].free_round_setting[0].product_code,
+        gameCode
+      )
     }
   }
+
+  watch(
+    () => form.value.prize_type,
+    (newPrizeType) => {
+      if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length) {
+        channel.value = {
+          integration_id: form.value.reward[0].free_round_setting[0].integration_id,
+          channel_code: form.value.reward[0].free_round_setting[0].channel_code
+        }
+      }
+    },
+    { immediate: true }
+  )
 
   function onRoundsKeydown(event: KeyboardEvent) {
     // 禁止输入负号和点号

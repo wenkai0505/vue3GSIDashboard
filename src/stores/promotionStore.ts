@@ -10,6 +10,7 @@ import {
 import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
 import { useLanguageStore } from "./languageStore"
+import { availableLanguages } from "../i18n/language-utils"
 
 export const usePromotionStore = defineStore("promotionStore", {
   state: () => {
@@ -33,14 +34,12 @@ export const usePromotionStore = defineStore("promotionStore", {
         allow_same_ip: true,
         auto_payout: false,
         audit_rate: 0,
-        info: [
-          {
-            lang: currentLang,
-            title: "",
-            content: "",
-            image: ""
-          }
-        ],
+        info: availableLanguages.map((lang) => ({
+          lang: lang.backendKey as LANGUAGE_TYPE.Enums,
+          title: "",
+          content: "",
+          image: ""
+        })),
         block_label_ids: [],
         member_levels: [],
         reward: [
