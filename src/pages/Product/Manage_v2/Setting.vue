@@ -1,7 +1,7 @@
 <template>
   <OnlyTitle backLabelI18nKey="btn.settings" :custom-back-func="router.back" />
   <div class="q-pa-md">
-    <query :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-select

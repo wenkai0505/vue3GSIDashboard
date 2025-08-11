@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-select
@@ -285,7 +285,8 @@
     allowSameSubmit: true,
     useIntegration: true,
     useProductCode: true,
-    useProductNames: true
+    useProductNames: true,
+    usePagination: true
   })
 
   const dropdownData = reactive<{
