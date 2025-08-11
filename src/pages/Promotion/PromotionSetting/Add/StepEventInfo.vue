@@ -26,6 +26,7 @@
   const { nextPrevStep } = useStepper()
 
   function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
+    console.log("info", info)
     for (let obj of info) {
       if (obj.title === "") {
         $q.notify({

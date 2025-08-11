@@ -10,7 +10,9 @@ import {
 import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
 import { useLanguageStore } from "./languageStore"
-import { availableLanguages } from "../i18n/language-utils"
+import { useSiteStore } from "src/stores/siteStore"
+
+const siteStore = useSiteStore()
 
 export const usePromotionStore = defineStore("promotionStore", {
   state: () => {
@@ -23,8 +25,10 @@ export const usePromotionStore = defineStore("promotionStore", {
       const languageStore = useLanguageStore()
       const currentLang = languageStore.currentLanguageOption.backendKey || LANGUAGE_TYPE.Enums.CN
 
+      // 從 siteStore 取得可用的語系列表
+      const availableLanguages = siteStore.boLangLabels || [currentLang]
+      console.log("availableLanguages", availableLanguages)
       this.promotionItem = {
-        mode: "",
         type: EVENT_TYPE.Enums.DepositBonus,
         category: CATEGORY_TYPE.Enums.NewMember,
         offer_type: PROMO_TIME.Enums.Once,
@@ -35,7 +39,7 @@ export const usePromotionStore = defineStore("promotionStore", {
         auto_payout: false,
         audit_rate: 0,
         info: availableLanguages.map((lang) => ({
-          lang: lang.backendKey as LANGUAGE_TYPE.Enums,
+          lang: lang as LANGUAGE_TYPE.Enums,
           title: "",
           content: "",
           image: ""
@@ -66,21 +70,10 @@ export const usePromotionStore = defineStore("promotionStore", {
             ]
           }
         ],
-        rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
         settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
         settlement_week: 1,
         game_type: [],
         product_code: [],
-        levelData: [],
-        choice_game_type: 1,
-        show_component: true,
-        bankCardTags: [],
-        electronicWallet: [],
-        ExternalChannelTags: [],
-        cryptoWalletTags: [],
-        cryptoWalletThirdTags: [],
-        thirdPayment: [],
-        filteredGatewayList: [],
         payment_gateway: [],
         wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY,
         prize_type: 1

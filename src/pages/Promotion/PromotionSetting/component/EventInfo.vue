@@ -691,28 +691,6 @@
   }*/
 
   const copyPromotion = async () => {
-    // 在編輯模式下，如果選擇的是當前正在編輯的優惠活動，則不執行複製操作
-    if (form.value.mode === "edit" && inheritEventId.value === form.value.id) {
-      $q.notify({
-        type: "warning",
-        message: "無法複製當前正在編輯的優惠活動",
-        position: "top",
-        timeout: 1000
-      })
-      return
-    }
-
-    // 在編輯模式下，提示用戶先保存當前內容
-    if (form.value.mode === "edit") {
-      $q.notify({
-        type: "warning",
-        message: "編輯模式下複製功能已停用，請先保存當前編輯內容",
-        position: "top",
-        timeout: 2000
-      })
-      return
-    }
-
     form.value.show_component = false
     const { code, msg, data } = await getPromotionDetail(inheritEventId.value)
     if (code === 0) {
