@@ -544,6 +544,30 @@
   const currencyList = ref<{ label: string; value: number }[]>([])
   const channelList = ref<{ label: string; value: { integration_id: number; channel_code: string } }[]>([])
 
+  // 監聽 prize_type 變化，當等於 FREE_GAME 時初始化 free_round_setting
+  watch(
+    () => form.value.prize_type,
+    (newPrizeType) => {
+      if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && !form.value.reward[0]?.free_round_setting?.length) {
+        form.value.reward[0].free_round_setting = []
+        form.value.reward[0].free_round_setting[0] = {
+          begin_date: 0,
+          end_date: 0,
+          bet_per_line: "",
+          channel_code: "",
+          currency_id: 0,
+          game_code: "",
+          integration_id: 0,
+          product_code: 0,
+          rounds: 0,
+          remark: ""
+        }
+      }
+    },
+    { immediate: true }
+  )
+
+  console.log("form", form.value)
   let productData: any = null
 
   // 计算属性来处理日期格式转换
@@ -1208,20 +1232,9 @@
     }
   })
 
-  form.value.reward = [
-    {
-      currency: "",
-      condition: 0,
-      type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-      amount: 0,
-      free_round_setting: [
-        {
-          begin_date: Math.floor(Date.now() / 1000),
-          end_date: Math.floor(Date.now() / 1000)
-        }
-      ]
-    }
-  ]
+  watch(form.value.reward, (newValue) => {
+    console.log("form.value.reward", newValue)
+  })
 
   onMounted(async () => {
     formatDateTimeSelector(form.value)

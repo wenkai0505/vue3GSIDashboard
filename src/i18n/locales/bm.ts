@@ -377,6 +377,7 @@ export default {
     "add": "Tambah",
     "subtract": "Mengurangi",
     "current_times": "Bilangan Semasa",
+    "reward": "পুরস্কার",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",

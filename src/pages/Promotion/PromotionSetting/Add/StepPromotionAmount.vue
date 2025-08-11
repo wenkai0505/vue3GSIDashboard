@@ -1,9 +1,13 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
-    <SingleDepositThreshold v-if="promotionItem.type !== EVENT_TYPE.Enums.BetBonus" />
-    <PromotionAmount v-if="promotionItem.type !== EVENT_TYPE.Enums.BetBonus" />
-    <PromotionlevelAmount v-if="promotionItem.type === EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.CASH" />
-    <PromotionFreeGame v-if="promotionItem.type === EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.FREE_GAME" />
+    <SingleDepositThreshold v-if="promotionItem.type !== EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.CASH"" />
+    <PromotionAmount v-if="promotionItem.type !== EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.CASH" />
+    <PromotionlevelAmount
+      v-if="promotionItem.type === EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.CASH"
+    />
+    <PromotionFreeGame
+      v-if="promotionItem.prize_type === PRIZE_TYPE.Enums.FREE_GAME"
+    />
     <q-card-section align="center" class="q-mt-xl">
       <q-btn class="q-px-xl" color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
       <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
@@ -74,7 +78,7 @@
     return true
   }
   async function onSubmit() {
-    if (promotionItem.type !== EVENT_TYPE.Enums.BetBonus) {
+    if (promotionItem.type !== EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.CASH) {
       //存款優惠
       if (form.value.type === EVENT_TYPE.Enums.DepositBonus) {
         if (!checkCurrencyDataValidity()) {
@@ -94,7 +98,8 @@
       } else {
         return
       }
-    } else {
+    } else if (promotionItem.type === EVENT_TYPE.Enums.BetBonus && promotionItem.prize_type === PRIZE_TYPE.Enums.CASH) {
+      console.log("CASH")
       form.value.reward = []
       form.value.levelData.forEach((item) => {
         item.currency.forEach((currency: any) => {
@@ -117,6 +122,53 @@
           )
         })
       })
+
+      //投注優惠
+      if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
+        if (!checkLevelDataValidity()) {
+          return false
+        }
+      }
+
+      //投注優惠後面還有產品設定
+      nextPrevStep(true)
+    } else {
+      console.log("FREEGAME")
+      console.log("form.value.reward[0].free_round_setting", form.value.reward, form.value.reward[0].free_round_setting[0])
+      const freeRoundSettingItem = {
+        bet_per_line: form.value.reward[0].free_round_setting[0].bet_per_line,
+        channel_code: form.value.reward[0].free_round_setting[0].channel_code.channel_code,
+        integration_id: form.value.reward[0].free_round_setting[0].channel_code.integration_id,
+        currency_id: form.value.reward[0].free_round_setting[0].currency_id,
+        game_code: form.value.reward[0].free_round_setting[0].game_code,
+        product_code: form.value.reward[0].free_round_setting[0].product_code,
+        rounds: parseInt(form.value.reward[0].free_round_setting[0].rounds),
+        begin_date: form.value.reward[0].free_round_setting[0].begin_date,
+        end_date: form.value.reward[0].free_round_setting[0].end_date
+      }
+      form.value.reward[0].free_round_setting[0] = freeRoundSettingItem
+      form.value.reward[0].type = 2
+      form.value.reward[0].condition = form.value.reward[0].condition
+      console.log("form.value.reward", form.value.reward[0])
+
+      if (form.value.type === EVENT_TYPE.Enums.DepositBonus) {
+        if (!checkCurrencyDataValidity()) {
+          return false
+        }
+        const { search, status } = useSearch(AddPromotionItem)
+        await search(form.value)
+        if (status.value) {
+          $q.notify({
+            color: "green",
+            message: t("message.add_success"),
+            position: "top",
+            timeout: 1000
+          })
+          nextPrevStep(true)
+        } else {
+          return
+        }
+      }
 
       //投注優惠
       if (form.value.type === EVENT_TYPE.Enums.BetBonus) {

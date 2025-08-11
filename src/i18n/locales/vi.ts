@@ -380,6 +380,7 @@ export default {
     "free_round_active": "활성화됨",
     "free_round_closed": "닫힘",
     "betting_threshold": "베팅 한계",
+    "reward": "보상",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",

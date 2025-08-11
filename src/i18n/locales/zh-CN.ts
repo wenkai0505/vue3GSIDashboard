@@ -380,6 +380,7 @@ export default {
     "free_round_active": "已生效",
     "free_round_closed": "已關閉",
     "betting_threshold": "投注门槛",
+    "reward": "獎勵",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",

@@ -380,6 +380,7 @@ export default {
     "free_round_active": "সক্রিয়",
     "free_round_closed": "বন্ধ",
     "betting_threshold": "বাজির থRESHOLD",
+    "reward": "報酬",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",

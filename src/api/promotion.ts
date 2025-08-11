@@ -168,13 +168,13 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
       return 0
     }
 
-    // 使用 params.reward[0].free_round_setting 而不是 params.free_round_setting
-    const freeRoundSetting = params.reward[0]?.free_round_setting?.[0]
+    const freeRoundSetting = params.reward[0]?.free_round_setting[0]
     if (freeRoundSetting) {
+      console.log("freeRoundSetting", freeRoundSetting)
       payload.reward[0] = {
         currency: getCurrencyCode(freeRoundSetting.currency_id),
-        type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-        condition: params.condition || 0,
+        type: PROMOTION_REWARD_TYPE.Enums.FreeGame,
+        condition: params.reward[0].condition || 0,
         amount: 0,
         free_round_setting: [
           {
@@ -194,19 +194,27 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
     }
   }
   if (params.type !== EVENT_TYPE.Enums.BetBonus) {
-    payload.reward = params.reward.map((e) => {
-      const rewardObj: Request.PromotionRewardItem = {
-        currency: e.currency,
-        amount: parseFloat(e.amount as any as string),
-        condition: parseFloat(e.condition as any as string),
-        type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
-      }
-      if (e.limit !== "") {
-        rewardObj.limit = parseFloat(e.limit as any as string)
-      }
-      return rewardObj
-    })
+    console.log("params", params)
+    if (params.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+      payload.reward = params.reward
+      payload.reward[0].free_round_setting[0].rounds = parseInt(payload.reward[0].free_round_setting[0].rounds)
+
+    } else {
+      payload.reward = params.reward.map((e) => {
+        const rewardObj: Request.PromotionRewardItem = {
+          currency: e.currency,
+          amount: parseFloat(e.amount as any as string),
+          condition: parseFloat(e.condition as any as string),
+          type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+        }
+        if (e.limit !== "") {
+          rewardObj.limit = parseFloat(e.limit as any as string)
+        }
+        return rewardObj
+      })
+    }
   } else {
+    console.log("params", params)
     if (params.choice_game_type === 1) {
       payload.game_type = params.game_type
       payload.product_code = []
@@ -234,6 +242,7 @@ export const getPromotionReviewList = async (params: Request.GetPromotionReviewL
     start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
     end_date: genTimeFormat(params.end as number, "yyyy-MM-dd"),
     wallet_type: params.wallet_type,
+    prize_type: params.prizeType,
     account: params.memberAccount,
     offset: params.offset,
     size: params.size

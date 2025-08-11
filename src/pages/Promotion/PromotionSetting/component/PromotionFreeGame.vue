@@ -3,7 +3,7 @@
     <!-- 渠道 -->
     <div class="col-12">
       <q-select
-        v-model="form.free_round_setting!.channel_code"
+        v-model="form.reward[0].free_round_setting[0].channel_code"
         :options="channelList"
         emit-value
         map-options
@@ -17,7 +17,7 @@
     <div class="col-4">
       <q-select
         v-if="currencyList.length"
-        v-model="form.free_round_setting!.currency_id"
+        v-model="form.reward[0].free_round_setting[0].currency_id"
         :options="currencyList"
         emit-value
         :label="`* ${$t('common.currency')}`"
@@ -30,13 +30,12 @@
     <!-- 投注門檻 -->
     <div class="col-8">
       <q-input
-        v-model.trim="form.condition"
+        v-model.trim="form.reward[0].condition"
         type="number"
         class=""
         outlined
         :min="1"
         :label="`* ${$t('common.betting_threshold')}`"
-        @blur="form.condition = Math.floor(form.condition || 0)"
         @keydown="onRoundsKeydown"
       />
     </div>
@@ -44,7 +43,7 @@
     <!-- 產品 -->
     <div class="col-12">
       <q-select
-        v-model="form.free_round_setting!.product_code"
+        v-model="form.reward[0].free_round_setting[0].product_code"
         :options="productList"
         emit-value
         :label="`* ${$t('table_header.product')}`"
@@ -58,7 +57,7 @@
     <!-- 遊戲 -->
     <div class="col-12">
       <q-select
-        v-model="form.free_round_setting!.game_code"
+        v-model="form.reward[0].free_round_setting[0].game_code"
         :options="gameList"
         emit-value
         :label="`* ${$t('table_header.game')}`"
@@ -72,14 +71,18 @@
     <!-- 投注額度 -->
     <div class="col-12">
       <q-select
-        v-model="form.free_round_setting!.bet_per_line"
+        v-model="form.reward[0].free_round_setting[0].bet_per_line"
         :options="betPerLineList"
         emit-value
         :label="`* ${$t('query_params.betting_amount_per_line')}`"
         map-options
         outlined
         :loading="betPerLineLoading"
-        :disable="!form.free_round_setting!.currency_id || !form.free_round_setting!.product_code || !form.free_round_setting!.game_code"
+        :disable="
+          !form.reward[0].free_round_setting[0].currency_id ||
+          !form.reward[0].free_round_setting[0].product_code ||
+          !form.reward[0].free_round_setting[0].game_code
+        "
       />
     </div>
 
@@ -112,13 +115,12 @@
     <!-- 次數 -->
     <div class="col-12">
       <q-input
-        v-model.trim="form.free_round_setting!.rounds"
+        v-model.trim="form.reward[0].free_round_setting[0].rounds"
         type="number"
         class=""
         outlined
         :min="1"
         :label="`* ${$t('table_header.given_time')}`"
-        @blur="form.free_round_setting!.rounds = Math.floor(form.free_round_setting!.rounds || 0)"
         @keydown="onRoundsKeydown"
       />
     </div>
@@ -140,26 +142,42 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
+  if (!form.value.reward[0]?.free_round_setting?.length) {
+    form.value.reward[0].free_round_setting = []
+    form.value.reward[0].free_round_setting[0] = {
+      begin_date: 0,
+      end_date: 0,
+      bet_per_line: "",
+      channel_code: "",
+      currency_id: 0,
+      game_code: "",
+      integration_id: 0,
+      product_code: 0,
+      rounds: 0,
+      remark: ""
+    }
+  }
 
+  console.log("form", form.value)
   const $q = useQuasar()
   const { t } = useI18n()
 
   // 计算属性来处理日期格式转换
   const beginDateObject = computed(() => {
-    if (!form.value.free_round_setting?.begin_date) {
+    if (!form.value.reward[0].free_round_setting[0]?.begin_date) {
       return { from: "", fromHms: "", dateTime: "" }
     }
-    const date = new Date(form.value.free_round_setting.begin_date * 1000)
+    const date = new Date(form.value.reward[0].free_round_setting[0].begin_date * 1000)
     const from = date.toISOString().split("T")[0]
     const fromHms = date.toTimeString().split(" ")[0]
     return { from, fromHms, dateTime: `${from} ${fromHms}` }
   })
 
   const endDateObject = computed(() => {
-    if (!form.value.free_round_setting?.end_date) {
+    if (!form.value.reward[0].free_round_setting[0]?.end_date) {
       return { from: "", fromHms: "", dateTime: "" }
     }
-    const date = new Date(form.value.free_round_setting.end_date * 1000)
+    const date = new Date(form.value.reward[0].free_round_setting[0].end_date * 1000)
     const from = date.toISOString().split("T")[0]
     const fromHms = date.toTimeString().split(" ")[0]
     return { from, fromHms, dateTime: `${from} ${fromHms}` }
@@ -218,31 +236,18 @@
   }
 
   function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
-    if (!form.value.free_round_setting) {
-      form.value.free_round_setting = {
-        begin_date: Math.floor(Date.now() / 1000),
-        end_date: Math.floor(Date.now() / 1000),
-        bet_per_line: "",
-        channel_code: "",
-        currency_id: 0,
-        game_code: "",
-        integration_id: 0,
-        product_code: 0,
-        rounds: 0,
-        remark: ""
-      }
-    }
     // 将日期时间字符串转换为 Unix 时间戳
     const dateTimeString = `${value.from} ${value.fromHms}`
     const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
-    form.value.free_round_setting[key] = timestamp
+    form.value.reward[0].free_round_setting[0][key] = timestamp
+    console.log(dateTimeString, timestamp)
   }
 
   const onCurrencyChange = async (currencyId: number) => {
     // 重置产品和游戏选择
-    form.value.free_round_setting!.product_code = 0
-    form.value.free_round_setting!.game_code = ""
-    form.value.free_round_setting!.bet_per_line = ""
+    form.value.reward[0].free_round_setting[0].product_code = 0
+    form.value.reward[0].free_round_setting[0].game_code = ""
+    form.value.reward[0].free_round_setting[0].bet_per_line = ""
     productList.value = [
       {
         label: "",
@@ -279,8 +284,8 @@
 
   const onProductChange = async (productCode: number) => {
     // 重置游戏和投注额度选择
-    form.value.free_round_setting!.game_code = ""
-    form.value.free_round_setting!.bet_per_line = ""
+    form.value.reward[0].free_round_setting[0].game_code = ""
+    form.value.reward[0].free_round_setting[0].bet_per_line = ""
     gameList.value = []
     betPerLineList.value = []
 
@@ -304,18 +309,28 @@
 
   const onGameChange = async (gameCode: string) => {
     // 重置投注额度选择
-    form.value.free_round_setting!.bet_per_line = ""
+    form.value.reward[0].free_round_setting[0].bet_per_line = ""
     betPerLineList.value = []
     console.log("gameCode", gameCode)
-    console.log("form.value.free_round_setting.currency_id", form.value.free_round_setting!.currency_id)
-    console.log("form.value.free_round_setting.product_code", form.value.free_round_setting!.product_code)
+    console.log(
+      "form.value.reward[0].free_round_setting.currency_id",
+      form.value.reward[0].free_round_setting[0].currency_id
+    )
+    console.log(
+      "form.value.reward[0].free_round_setting.product_code",
+      form.value.reward[0].free_round_setting[0].product_code
+    )
 
-    if (gameCode && form.value.free_round_setting!.currency_id && form.value.free_round_setting!.product_code) {
+    if (
+      gameCode &&
+      form.value.reward[0].free_round_setting[0].currency_id &&
+      form.value.reward[0].free_round_setting[0].product_code
+    ) {
       betPerLineLoading.value = true
       try {
         const response = await getFreeRoundGamesBetScales({
-          currency_id: form.value.free_round_setting!.currency_id,
-          product_code: form.value.free_round_setting!.product_code,
+          currency_id: form.value.reward[0].free_round_setting[0].currency_id,
+          product_code: form.value.reward[0].free_round_setting[0].product_code,
           game_code: gameCode
         })
         console.log("response", response?.data?.betPerLineScales)

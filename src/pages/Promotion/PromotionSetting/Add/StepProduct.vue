@@ -22,7 +22,7 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-
+  console.log("form", form.value)
   const { t } = useI18n()
 
   const { nextPrevStep } = useStepper()
@@ -30,6 +30,7 @@
   const $q = useQuasar()
 
   async function onSubmit() {
+    console.log("form", form.value)
     const { search, status } = useSearch(AddPromotionItem)
     await search(form.value)
 

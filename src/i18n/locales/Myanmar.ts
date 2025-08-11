@@ -377,6 +377,7 @@ export default {
     "add": "",
     "subtract": "",
     "current_times": "",
+    "reward": "Gantimpala",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",

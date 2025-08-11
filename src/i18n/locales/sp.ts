@@ -380,6 +380,7 @@ export default {
     "free_round_active": "Ativo",
     "free_round_closed": "Fechado",
     "betting_threshold": "Limite de aposta",
+    "reward": "Recompensa",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",

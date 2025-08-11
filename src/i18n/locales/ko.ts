@@ -380,6 +380,7 @@ export default {
     "free_round_active": "Aktif",
     "free_round_closed": "Ditutup",
     "betting_threshold": "Ambang taruhan",
+    "reward": "Hadiah",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",

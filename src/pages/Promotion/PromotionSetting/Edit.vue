@@ -18,11 +18,13 @@
           <CurrencyTags />
           <DepositMethodTags />
           <SingleDepositThreshold />
-          <PromotionAmount />
+          <PromotionAmount v-if="form.prize_type === PRIZE_TYPE.Enums.CASH" />
+          <PromotionFreeGame v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME" />
         </div>
         <div v-if="form.type === EVENT_TYPE.Enums.BetBonus && form.show_component">
           <BlockTags />
-          <PromotionlevelAmount />
+          <PromotionlevelAmount v-if="form.prize_type === PRIZE_TYPE.Enums.CASH" />
+          <PromotionFreeGame v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME" />
           <Product />
         </div>
 
@@ -53,7 +55,7 @@
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"
   import type * as Request from "@/api/request.type"
-  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE, PRIZE_TYPE } from "@/utils/constants"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -66,7 +68,7 @@
   import PromotionGuild from "./component/PromotionGuild.vue"
   import { useEnv } from "src/hook/useEnv"
   import SubPage from "layouts/SubPage/Index.vue"
-
+  import PromotionFreeGame from "@/pages/Promotion/PromotionSetting/component/PromotionFreeGame.vue"
   const promotionStore = usePromotionStore()
   promotionStore.initPromotionItem()
   const { promotionItem: form } = storeToRefs(promotionStore)

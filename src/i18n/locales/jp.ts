@@ -380,6 +380,7 @@ export default {
     "free_round_active": "有効",
     "free_round_closed": "閉じられた",
     "betting_threshold": "ベッティングしきい値",
+    "reward": "รางวัล",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",

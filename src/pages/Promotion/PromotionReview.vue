@@ -1,6 +1,12 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query
+      ref="queryComponent"
+      v-model:total="totalSize"
+      :configs="queryConfigs"
+      @query-update="onSubmit"
+      @query-field-change="onQueryFieldChange"
+    >
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" class="q-mr-md" @click="onExport">
@@ -40,15 +46,11 @@
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{
-                  props.row.wallet_type
-                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
-                    : "-"
-                }}
+              <q-td key="prize_type" :props="props">
+                {{ props.row.prize_type ? $t(PRIZE_TYPE.I18nKeys[props.row.prize_type as PRIZE_TYPE.Enums]) : "-" }}
               </q-td>
               <q-td key="reward_amount" :props="props">
-                {{ props.row.amount }}
+                {{ props.row.prize_type ? `${props.row.free_round_items[0].product_name} / ${props.row.free_round_items[0].game_name} / ${props.row.free_round_items[0].rounds} ` : props.row.amount }}
               </q-td>
               <q-td key="distribution_type" :props="props">
                 <span v-if="props.row.is_auto">{{ $t(REWARD_TYPE.I18nKeys[REWARD_TYPE.Enums.Auto]) }}</span>
@@ -140,7 +142,8 @@
     REWARD_TYPE,
     DISTRIBUTION_STATUS,
     AUTO_PAYOUT_REASON,
-    BONUS_WALLET_TYPE
+    BONUS_WALLET_TYPE,
+    PRIZE_TYPE
   } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -156,7 +159,14 @@
   const $q = useQuasar()
   const store = usePromotionStore()
 
+  // 跟踪当前的 PrizeType 值
+  const currentPrizeType = ref<number | undefined>(undefined)
+
+  // 引用 query 组件
+  const queryComponent = ref()
+
   const queryConfigs = computed<IQueryConfig>(() => {
+    console.log("currentPrizeType", currentPrizeType.value)
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
@@ -164,10 +174,13 @@
       useEventName: true,
       useEventType: true,
       useCurrency: true,
-      customDateTimeLabelI18nKey: "query_params.query_scope"
+      customDateTimeLabelI18nKey: "query_params.query_scope",
+      usePrizeType: true,
+      currentPrizeType: currentPrizeType.value
     }
 
-    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+    // 只有当 PrizeType 的值为 1（现金类型）时，才启用 useWalletType
+    if ((Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) && currentPrizeType.value === 1) {
       baseConfig.useWalletType = true
     }
     baseConfig.useDistributionStatus = true
@@ -182,8 +195,28 @@
 
   let catchQueryForm: GetPromotionList
   async function onSubmit(queryForm: GetPromotionList) {
+    console.log("queryForm", queryForm)
     catchQueryForm = queryForm
     await search(queryForm)
+  }
+
+  // 监听查询字段变化事件
+  function onQueryFieldChange(eventData: { queryForm: Record<string, any>; rawQueryForm: any }) {
+    console.log("查询字段发生变化:", eventData, queryComponent.value.queryForm.wallet_type)
+
+    // 检查 PrizeType 是否发生变化
+    const newPrizeType = eventData.queryForm.prizeType
+    const oldPrizeType = currentPrizeType.value
+
+    console.log("PrizeType 变化:", { oldPrizeType, newPrizeType })
+
+    // 更新当前的 PrizeType 值
+    currentPrizeType.value = newPrizeType
+
+    // 当 PrizeType 的值发生变化时，初始化 WalletType 的值
+    if (newPrizeType !== oldPrizeType) {
+      queryComponent.value.queryForm.wallet_type = null
+    }
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
@@ -224,15 +257,15 @@
         align: "center"
       },
       {
-        name: "wallet_type",
-        label: t("table_header.wallet_type"),
-        field: "wallet_type",
+        name: "prize_type",
+        label: t("table_header.prize_distribution_type"),
+        field: "prize_type",
         sortable: false,
         align: "center"
       },
       {
         name: "reward_amount",
-        label: t("table_header.reward_amount"),
+        label: t("common.reward"),
         field: "reward_amount",
         sortable: false,
         align: "center"

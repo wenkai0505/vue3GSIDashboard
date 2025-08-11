@@ -377,6 +377,7 @@ export default {
     "add": "যোগ করা",
     "subtract": "বিয়োগ করা",
     "current_times": "বর্তমান সংখ্যা",
+    "reward": "",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
