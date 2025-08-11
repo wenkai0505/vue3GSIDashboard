@@ -171,7 +171,7 @@
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
-        <template v-for="menuItem in menuItems" :key="menuItem.label">
+        <template v-for="menuItem in menuItems" :key="menuItem.permission">
           <q-item
             v-if="menuItem.menuShow"
             v-ripple
@@ -364,7 +364,6 @@
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
           let appMode = envData().VITE_APP_MODE
-
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
@@ -396,6 +395,7 @@
 
           return {
             label: label,
+            permission: route.meta.permission,
             icon: route.meta.icon || "default_icon",
             to: route.path,
             menuShow: menuShows,
@@ -503,7 +503,6 @@
       const tabModel = ref("")
 
       onMounted(async () => {
-
         try {
           const response = await getWhiteIpAuthWithAgent()
           if (!response.data) {
