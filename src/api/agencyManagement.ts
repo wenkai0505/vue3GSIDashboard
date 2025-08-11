@@ -6,7 +6,7 @@ import { get, post, put } from "@/utils/request"
 export const getAgencyManagementList = (params: Request.GetAgencyManagementList) => {
   const payload = {
     display_name: params.agentName,
-    agent_code: params.agent,
+    agent_code: params.agentId,
     enabled: params.enable,
     is_running: params.siteOperationType,
     is_ban: params.accountStatus,

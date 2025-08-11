@@ -379,6 +379,8 @@ export default {
     "current_times": "Current Times",
     "free_round_active": "Active",
     "free_round_closed": "Closed",
+    "betting_threshold": "Betting Threshold",
+    "reward": "Reward",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -802,6 +804,7 @@ export default {
     "keyword": "Keyword",
     "general_agent": "General Agent",
     "agent": "Agent",
+    "agent_id": "Agent ID",
     "frontend_status": "Frontend Status",
     "agent_status": "Agent Status",
     "product": "Product",

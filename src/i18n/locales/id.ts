@@ -379,6 +379,8 @@ export default {
     "current_times": "Jumlah Saat Ini",
     "free_round_active": "Activo",
     "free_round_closed": "Cerrado",
+    "betting_threshold": "Umbral de apuesta",
+    "reward": "Recompensa",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -802,6 +804,7 @@ export default {
     "keyword": "Kata kunci",
     "general_agent": "Agen Umum",
     "agent": "Agen",
+    "agent_id": "AgenID",
     "frontend_status": "Status frontend",
     "agent_status": "Status agen",
     "product": "Produk",

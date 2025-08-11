@@ -379,6 +379,8 @@ export default {
     "current_times": "現在の回数",
     "free_round_active": "有効",
     "free_round_closed": "閉じられた",
+    "betting_threshold": "ベッティングしきい値",
+    "reward": "รางวัล",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -802,6 +804,7 @@ export default {
     "keyword": "キーワード",
     "general_agent": "総代理",
     "agent": "代理店",
+    "agent_id": "代理店ID",
     "frontend_status": "フロントエンドの状態",
     "agent_status": "代理店の状態",
     "product": "製品",

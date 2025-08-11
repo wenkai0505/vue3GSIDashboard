@@ -379,6 +379,8 @@ export default {
     "current_times": "Tiempos Actuales",
     "free_round_active": "Ativo",
     "free_round_closed": "Fechado",
+    "betting_threshold": "Limite de aposta",
+    "reward": "Recompensa",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -802,6 +804,7 @@ export default {
     "keyword": "Palabra clave",
     "general_agent": "Agente general",
     "agent": "Agente",
+    "agent_id": "AgenteID",
     "frontend_status": "Estado de la interfaz",
     "agent_status": "Estado del agente",
     "product": "Producto",

@@ -379,6 +379,8 @@ export default {
     "current_times": "Tempos Atuais",
     "free_round_active": "Aktif",
     "free_round_closed": "Ditutup",
+    "betting_threshold": "Ambang pertaruhan",
+    "reward": "Ganjaran",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -802,6 +804,7 @@ export default {
     "keyword": "Palavra-chave",
     "general_agent": "Agente Geral",
     "agent": "Agente",
+    "agent_id": "AgenteID",
     "frontend_status": "Estado do frontend",
     "agent_status": "Estado do Agente",
     "product": "Produto",

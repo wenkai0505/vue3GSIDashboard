@@ -536,6 +536,7 @@
     useMasterAgentName: "masterAgentName",
     useGeneralAgent: "generalAgent",
     useAgent: "agent",
+    useAgentId: "agentId",
     useFrontendStatus: "frontendStatus",
     useAgentStatus: "agentStatus",
     useGameName: "gameName",

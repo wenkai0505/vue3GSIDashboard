@@ -379,6 +379,8 @@ export default {
     "current_times": "จำนวนครั้งปัจจุบัน",
     "free_round_active": "Đang hoạt động",
     "free_round_closed": "Đã đóng",
+    "betting_threshold": "Ngưỡng đặt cược",
+    "reward": "Phần thưởng",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -802,6 +804,7 @@ export default {
     "keyword": "คำสำคัญ",
     "general_agent": "ตัวแทนทั่วไป",
     "agent": "ตัวแทน",
+    "agent_id": "ตัวแทนID",
     "frontend_status": "สถานะส่วนหน้า",
     "agent_status": "สถานะตัวแทน",
     "product": "ผลิตภัณฑ์",

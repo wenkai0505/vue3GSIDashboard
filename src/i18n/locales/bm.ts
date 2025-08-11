@@ -377,6 +377,7 @@ export default {
     "add": "Tambah",
     "subtract": "Mengurangi",
     "current_times": "Bilangan Semasa",
+    "reward": "পুরস্কার",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -799,6 +800,7 @@ export default {
     "keyword": "Kata Kunci",
     "general_agent": "Ejen Am",
     "agent": "Ejen",
+    "agent_id": "EjenID",
     "frontend_status": "Status Hadapan",
     "agent_status": "Status Ejen",
     "product": "Produk",

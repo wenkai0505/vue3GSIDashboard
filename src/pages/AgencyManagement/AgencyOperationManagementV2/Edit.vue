@@ -302,7 +302,7 @@
   }
 
   function onCancel() {
-    router.push({ name: "AgencyOperationManagementList" })
+    router.push({ name: "AgencyOperationManagementList_v2" })
   }
 
   const $q = useQuasar()
@@ -344,7 +344,7 @@
         position: "top",
         timeout: 300
       })
-      router.push({ name: "AgencyOperationManagementList" })
+      router.push({ name: "AgencyOperationManagementList_v2" })
       isLoading.value = false
     } else {
       $q.notify({

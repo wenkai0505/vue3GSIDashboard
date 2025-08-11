@@ -89,7 +89,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useAgent: true,
+    useAgentId: true,
     useAgentName: true,
     //useSiteOperationType: true,
     useEnableStatus: true,

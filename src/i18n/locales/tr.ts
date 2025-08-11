@@ -590,7 +590,8 @@ export default {
     "invitation_roulette_adjustment": "",
     "free_game": "Ücretsiz Oyun",
     "alert_settings": "",
-    "sort_settings": ""
+    "sort_settings": "",
+    "sabah_page": "Sabah Bölgesi"
   },
   "btn": {
     "query": "",
@@ -798,6 +799,7 @@ export default {
     "keyword": "",
     "general_agent": "",
     "agent": "",
+    "agent_id": "",
     "frontend_status": "",
     "agent_status": "",
     "product": "",

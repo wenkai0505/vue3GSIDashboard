@@ -379,6 +379,8 @@ export default {
     "current_times": "Số lần hiện tại",
     "free_round_active": "활성화됨",
     "free_round_closed": "닫힘",
+    "betting_threshold": "베팅 한계",
+    "reward": "보상",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -802,6 +804,7 @@ export default {
     "keyword": "Từ khóa",
     "general_agent": "Tổng đại lý",
     "agent": "Đại lý",
+    "agent_id": "Đại lýID",
     "frontend_status": "Trạng thái giao diện người dùng",
     "agent_status": "Trạng thái đại lý",
     "product": "Sản phẩm",

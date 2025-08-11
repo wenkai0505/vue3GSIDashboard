@@ -379,6 +379,8 @@ export default {
     "current_times": "當前次數",
     "free_round_active": "已生效",
     "free_round_closed": "已關閉",
+    "betting_threshold": "投注門檻",
+    "reward": "獎勵",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -802,6 +804,7 @@ export default {
     "keyword": "關鍵字",
     "general_agent": "總代",
     "agent": "代理",
+    "agent_id": "代理ID",
     "frontend_status": "前端狀態",
     "agent_status": "代理端狀態",
     "product": "產品",

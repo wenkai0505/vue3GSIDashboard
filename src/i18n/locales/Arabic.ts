@@ -799,6 +799,7 @@ export default {
     "keyword": "كلمة مفتاحية",
     "general_agent": "الوكيل العام",
     "agent": "الوكيل",
+    "agent_id": "الوكيل",
     "frontend_status": "حالة الواجهة الأمامية",
     "agent_status": "حالة الوكيل",
     "product": "المنتج",

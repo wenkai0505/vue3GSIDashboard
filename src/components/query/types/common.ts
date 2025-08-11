@@ -162,6 +162,9 @@ export type IQueryConfig = {
   /** 是否啟用「代理」 */
   useAgent?: boolean
 
+  /** 是否啟用「代理ID」 */
+  useAgentId?: boolean
+
   /** 是否啟用「前端狀態」 */
   useFrontendStatus?: boolean
 

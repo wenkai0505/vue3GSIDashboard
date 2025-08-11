@@ -1,5 +1,5 @@
 <template>
-  <OnlyTitle backLabelI18nKey="btn.settings" :custom-back-func="router.back" />
+  <OnlyTitle backLabelI18nKey="btn.settings" :custom-back-func="onCancel" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
@@ -52,7 +52,7 @@
               </q-td>
               <!--  產品名稱 -->
               <q-td key="name" :props="props">
-                {{ props.row.name }}
+                {{ getGameName(props.row) }}
               </q-td>
 
               <!--  產品類型 -->
@@ -719,6 +719,14 @@
   onMounted(async () => {
     // selectedLanguage.value = langOption.value[0].value
   })
+
+  function getGameName(row: any) {
+    const match = row.customize?.find((c: any) => c.language_code === selectedLanguage.value)
+    return match?.game_name || row.name
+  }
+  function onCancel() {
+    router.push({ name: "ProductManageList_v2" })
+  }
 </script>
 
 <style scoped lang="scss">

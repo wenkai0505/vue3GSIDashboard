@@ -1442,7 +1442,7 @@ export type GetMemberBettingReport = BaseRequest & {
 
 export type GetAgencyManagementList = BaseRequest & {
   id: number
-  agent: string
+  agentId: string
   agentAccount: string
   agentName: string
   contact_person: string

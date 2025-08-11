@@ -377,6 +377,7 @@ export default {
     "add": "যোগ করা",
     "subtract": "বিয়োগ করা",
     "current_times": "বর্তমান সংখ্যা",
+    "reward": "",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -799,6 +800,7 @@ export default {
     "keyword": "কীওয়ার্ড",
     "general_agent": "সাধারণ এজেন্ট",
     "agent": "এজেন্ট",
+    "agent_id": "এজেন্টID",
     "frontend_status": "ফ্রন্টএন্ড অবস্থা",
     "agent_status": "এজেন্ট অবস্থা",
     "product": "পণ্য",
