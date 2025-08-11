@@ -306,6 +306,15 @@ export type IQueryConfig = {
   /** 是否啟用股東級數 */
   useShareholderLevel?: boolean
 
+  /** 是否啟用「免費旋轉狀態」 */
+  useFreeRoundStatus?: boolean
+
+  /** 是否啟用「免費旋轉產品」 */
+  useFreeRoundProduct?: boolean
+
+  /** 是否啟用「免費旋轉遊戲」 */
+  useFreeRoundGame?: boolean
+
   [key: string]:
     | boolean
     | string
@@ -401,6 +410,7 @@ export type IQueryParams = {
   progressStatus?: number
   shareholderAccount?: string
   shareholderLevel?: number
+  freeRoundStatus?: number
   [key: string]:
     | string
     | string[]

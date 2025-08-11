@@ -33,6 +33,7 @@
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
   import type { AddAdminAccount } from "@/api/request.type"
+  import { useSearch } from "@/hook/useSearch"
 
   // 步驟標頭
   const stepLabelsI18nKey = ["step_label.add_account", "step_label.permission_information", "step_label.finish"]
@@ -69,9 +70,10 @@
 
   const step2Submit = async (id: number) => {
     formData.role_id = id
-    const res = await addAdminAccount(formData)
-    console.log(res)
-    if (res.code === 0) {
+    const { search, status } = useSearch(addAdminAccount)
+    await search(formData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
@@ -79,13 +81,6 @@
         timeout: 300
       })
       nextPrevStep(true)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
     }
   }
   function SuccessFunc() {

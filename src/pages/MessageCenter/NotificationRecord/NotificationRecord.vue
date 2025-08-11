@@ -162,15 +162,7 @@
 
   // 匯出
   const onExport = async (params: GetNotificationRecordList) => {
-    const response: any = await getNotificationRecordExport(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(getNotificationRecordExport)
+    await search(params)
   }
 </script>

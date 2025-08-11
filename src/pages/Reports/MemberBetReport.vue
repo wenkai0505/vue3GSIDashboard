@@ -281,17 +281,10 @@
 
   const { getExportPath } = useExport()
   const onExport = async (params: Resquest.GetMemberBetReportList) => {
-    const response: any = await getMemberBetReportExport(params)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(getMemberBetReportExport)
+    await search(params)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
   const tableHeight = computed(() => {

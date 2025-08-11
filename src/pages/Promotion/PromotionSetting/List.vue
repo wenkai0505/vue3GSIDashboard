@@ -247,19 +247,12 @@
     }
     $q.loading.show()
     try {
-      const { code, msg } = await updatePromotionItemStatus(payload)
-      if (code === 0) {
+      const { search, status } = useSearch(updatePromotionItemStatus)
+      await search(payload)
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
-          position: "top",
-          timeout: 1000
-        })
-      } else {
-        onSubmit(catchQueryForm)
-        $q.notify({
-          type: "negative",
-          message: msg,
           position: "top",
           timeout: 1000
         })
@@ -296,19 +289,14 @@
   async function handleDelete() {
     openDeleteLoading()
     try {
-      const { code, msg } = await deletePromotionItem(dialogDataId.value)
-      if (code === 0) {
+      const { search, status } = useSearch(deletePromotionItem)
+      await search(dialogDataId.value)
+
+      if (status.value) {
         onSubmit(catchQueryForm)
         $q.notify({
           type: "positive",
           message: t("message.delete_success"),
-          position: "top",
-          timeout: 300
-        })
-      } else {
-        $q.notify({
-          type: "negative",
-          message: msg,
           position: "top",
           timeout: 300
         })

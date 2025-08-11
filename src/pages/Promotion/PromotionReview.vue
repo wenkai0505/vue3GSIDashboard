@@ -330,18 +330,9 @@
   async function handleDistribute() {
     try {
       openDistributeLoading()
-      const { code, msg } = await passPromotionReviewItem(dialogDataId.value)
-      console.log(code)
 
-      if (code !== 0) {
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
-        return
-      }
+      const { search } = useSearch(passPromotionReviewItem)
+      await search(dialogDataId.value)
 
       onSubmit(catchQueryForm)
       $q.notify({
@@ -353,8 +344,6 @@
 
       closeDistributeDialog()
     } catch (error) {
-      // used for error handling and avoid keep loading issue
-      console.error("Error during distribution:", error)
       $q.notify({
         type: "negative",
         message: "error",
@@ -381,16 +370,10 @@
   }
   async function handleReject() {
     openRejectLoading()
-    const { code, msg } = await rejectPromotionReviewItem(dialogDataId.value)
-    if (code !== 0) {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
-      return
-    }
+
+    const { search } = useSearch(rejectPromotionReviewItem)
+    await search(dialogDataId.value)
+
     onSubmit(catchQueryForm)
     $q.notify({
       type: "positive",
@@ -429,17 +412,10 @@
     // 匯出所有搜尋結果
     params.size = totalSize.value
 
-    const response: any = await getPromotionExport(params)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(getPromotionExport)
+    await search(params)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 

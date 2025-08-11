@@ -23,7 +23,7 @@
   import PromotionAmount from "@/pages/Promotion/PromotionSetting/component/PromotionAmount.vue"
   import PromotionlevelAmount from "@/pages/Promotion/PromotionSetting/component/PromotionlevelAmount.vue"
   import { EVENT_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
-
+  import { useSearch } from "@/hook/useSearch"
   const $q = useQuasar()
   const { t } = useI18n()
   const promotionStore = usePromotionStore()
@@ -80,24 +80,19 @@
           return false
         }
       }
-      const { code, msg } = await AddPromotionItem(form.value)
-      if (code !== 0) {
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
-        return
-      } else {
+      const { search, status } = useSearch(AddPromotionItem)
+      await search(form.value)
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.add_success"),
           position: "top",
           timeout: 1000
         })
+        nextPrevStep(true)
+      } else {
+        return
       }
-      nextPrevStep(true)
     } else {
       form.value.reward = []
       form.value.levelData.forEach((item) => {

@@ -2611,3 +2611,56 @@ export type GetRiskControl = {
     withdrawal_amount_threshold?: number
   }[]
 }
+
+export type GetFreeRoundItem = {
+  begin_date?: number
+  bonus_code?: string
+  created_at?: number
+  currency_id?: number
+  end_date?: number
+  game_code?: string
+  member_account?: string
+  member_id?: number
+  product_code?: number
+  remark?: string
+  rounds?: number
+  rounds_played?: number
+  status?: number
+  update_at?: number
+  update_by?: string
+}
+
+export type GetFreeRound = {
+  list: GetFreeRoundItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type GetFreeRoundStatus = [
+  {
+    id: number
+    name: string
+  }
+]
+
+export type GetFreeRoundProductGameList = {
+  game_code: string
+  game_name: string
+}
+
+export type GetFreeRoundProductItem = {
+  game_list?: GetFreeRoundProductGameList[];
+  product_code?: number;
+  product_name?: string;
+}
+
+export type GetFreeRoundProduct = {
+  products: GetFreeRoundProductItem[]
+}
+
+export type GetFreeRoundGamesBetScales = {
+  betPerLineScales: number[]
+}

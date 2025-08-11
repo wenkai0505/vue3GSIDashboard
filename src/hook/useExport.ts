@@ -2,6 +2,7 @@ import { useQuasar } from "quasar"
 import { useEnv } from "src/hook/useEnv"
 import { ERROR_CODE } from "@/utils/constants"
 import { getExportExcel } from "@/api/common"
+import { useSearch } from "@/hook/useSearch"
 
 export function useExport() {
   const $q = useQuasar()
@@ -12,12 +13,13 @@ export function useExport() {
     const sendData = {
       uuid: uuid
     }
-    const res = await getExportExcel(sendData)
-    if (res?.code === 0) {
+    const { search, status, tableData, resCode } = useSearch(getExportExcel)
+    await search(sendData)
+    if (status.value) {
       const fileUrl =
-        res.data.path.startsWith("http://") || res.data.path.startsWith("https://")
-          ? res.data.path
-          : `${VITE_APP_BASE_API}/${res.data.path}`
+        tableData.value.path.startsWith("http://") || tableData.value.path.startsWith("https://")
+          ? tableData.value.path
+          : `${VITE_APP_BASE_API}/${tableData.value.path}`
       const response = await fetch(fileUrl)
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`)
@@ -34,17 +36,10 @@ export function useExport() {
       link.click()
       window.URL.revokeObjectURL(url)
       document.body.removeChild(link)
-    } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
+    } else if (!status.value && resCode.value === ERROR_CODE.Enums.PROCESSING) {
       setTimeout(() => {
         getExportPath(uuid)
       }, 3000)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
     }
   }
 

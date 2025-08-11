@@ -92,6 +92,7 @@
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
   import { useFavicon } from "@vueuse/core"
+  import { useSearch } from "@/hook/useSearch"
 
   const { t } = useI18n()
 
@@ -160,22 +161,15 @@
     }
 
     loading.value = true
-    const res = await login(sendData)
+    const { search, status, tableData } = useSearch(login)
+    await search(sendData)
     loading.value = false
 
-    if (res.code === 0) {
-      sessionStorage.setItem("publicToken", res.data.accessToken)
+    if (status.value) {
+      sessionStorage.setItem("publicToken", tableData.value.accessToken)
       sessionStorage.setItem("account", formData.account)
-      sessionStorage.setItem("userID", res.data.userID)
+      sessionStorage.setItem("userID", tableData.value.userID)
       router.push({ name: "Dashboard" })
-    } else {
-      $q.notify({
-        color: "red-5",
-        textColor: "white",
-        icon: "warning",
-        message: res.msg,
-        position: "top"
-      })
     }
 
     // 登入後帶入的使用者基本資料, 先塞假資料

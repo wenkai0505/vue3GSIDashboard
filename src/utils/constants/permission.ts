@@ -400,6 +400,12 @@ export const enum Enums {
   A_A_OVERVIEW_REPORT_EDIT = 3041002, // Action 每日綜合報表_EDIT
   A_A_OVERVIEW_REPORT_EXPORT = 3041003, // Action 每日綜合報表_EXPORT
 
+  /**免費遊戲報表 */
+  A_F_FREE_ROUND_REPORT = 3041200, // Function 每日綜合報表
+  A_A_FREE_ROUND_REPORT_VIEW = 3041201, // Action 每日綜合報表_VIEW
+  A_A_FREE_ROUND_REPORT_EDIT = 3041202, // Action 每日綜合報表_EDIT
+  A_A_FREE_ROUND_REPORT_EXPORT = 3041203, // Action 每日綜合報表_EXPORT
+
   /** 訊息中心 */
   A_M_MESSAGE_CENTER = 3130000,
   A_F_NEWEST_ANNOUCEMENT = 3130100,
@@ -482,10 +488,15 @@ export const enum Enums {
   A_M_REFERRAL_WHEEL_MANAGEMENT = 3230000, // Menu 轉盤管理
   A_F_REFERRAL_WHEEL_SETTINGS = 3230100, // Function 轉盤設定
   A_A_REFERRAL_WHEEL_SETTINGS_VIEW = 3230101, // Action 轉盤設定_VIEW
-  A_A_REFERRAL_WHEEL_SETTINGS_EDIT = 3230102 // Action 轉盤設定_EDIT
+  A_A_REFERRAL_WHEEL_SETTINGS_EDIT = 3230102, // Action 轉盤設定_EDIT
+
+  A_M_FREE_ROUND_MANAGEMENT = 3250000, // Menu 免費旋轉管理
+  A_F_FREE_ROUND_SETTING = 3250100, // Function 免費旋轉設定
+  A_A_FREE_ROUND_SETTING_VIEW = 3250101, // Action 免費旋轉設定_VIEW
+  A_A_FREE_ROUND_SETTING_EDIT = 3250102 // Action 免費旋轉設定_EDIT
 }
 
-export const I18nKeys: Record<Enums | 0, string> = {
+export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.S_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
   [Enums.M_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
   [Enums.A_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
@@ -594,6 +605,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_BET_RECORD_INQUIRY]: "account_management.bet_record_inquiry",
   [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
   [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
+  [Enums.A_F_FREE_ROUND_REPORT]: "menu.free_game",
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
@@ -635,5 +647,10 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]: "menu.invitation_roulette",
   [Enums.A_F_REFERRAL_WHEEL_SETTINGS]: "menu.invitation_roulette",
   [Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW]: "menu.invitation_roulette",
-  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT]: "menu.invitation_roulette"
+  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT]: "menu.invitation_roulette",
+
+  [Enums.A_M_FREE_ROUND_MANAGEMENT]: "menu.free_round",
+  [Enums.A_F_FREE_ROUND_SETTING]: "menu.free_round",
+  [Enums.A_A_FREE_ROUND_SETTING_VIEW]: "menu.free_round",
+  [Enums.A_A_FREE_ROUND_SETTING_EDIT]: "menu.free_round"
 }

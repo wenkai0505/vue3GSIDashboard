@@ -158,6 +158,8 @@
           field: "login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "login_count",
           totalColumn: "login_count"
         },
         {
@@ -166,6 +168,8 @@
           field: "pc_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "pc_login_count",
           totalColumn: "pc_login_count"
         },
         {
@@ -174,6 +178,8 @@
           field: "android_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "android_login_count",
           totalColumn: "android_login_count"
         },
         {
@@ -182,6 +188,8 @@
           field: "ios_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "ios_login_count",
           totalColumn: "ios_login_count"
         },
         {
@@ -190,6 +198,8 @@
           field: "h5_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "h5_login_count",
           totalColumn: "h5_login_count"
         }
       ]
@@ -230,6 +240,8 @@
           field: "login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "login_count",
           totalColumn: "login_count"
         },
         {
@@ -248,6 +260,8 @@
           field: "pc_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "pc_login_count",
           totalColumn: "pc_login_count"
         },
         {
@@ -256,6 +270,8 @@
           field: "android_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "android_login_count",
           totalColumn: "android_login_count"
         },
         {
@@ -264,6 +280,8 @@
           field: "ios_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "ios_login_count",
           totalColumn: "ios_login_count"
         },
         {
@@ -272,6 +290,8 @@
           field: "h5_login_count",
           sortable: false,
           align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "h5_login_count",
           totalColumn: "h5_login_count"
         }
       ]
@@ -297,17 +317,10 @@
 
   const { getExportPath } = useExport()
   const onExport = async (params: GetUserReportList) => {
-    const response: any = await getUserReportExport(params)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(getUserReportExport)
+    await search(params)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
   const goMember = async (item: userReportItemDetail) => {

@@ -82,7 +82,7 @@
   import type { adminAccountItem, adminAccountPermissionItem } from "@/api/response.type"
   import { getAdminAccountPermissionDetail, getAdminAccountPermission } from "@/api/adminAccount"
   import { PERMISSION } from "@/utils/constants"
-
+  import { useSearch } from "@/hook/useSearch"
   interface IDropdownItem<T> {
     label: string
     value: T
@@ -176,13 +176,12 @@
   const getPermissionDetail = async () => {
     // console.log(form.role_id)
     const sendData = { id: form.role_id }
-    const { data } = await getAdminAccountPermissionDetail(sendData)
-
-    if (!data || !Object.keys(data).length) {
-      return
+    const { search, status, tableData } = useSearch(getAdminAccountPermissionDetail)
+    await search(sendData)
+    if (status.value) {
+      parent_permission.list = tableData.value.parent_permission
+      parent_permission.list?.sort((a, b) => a.id - b.id)
     }
-    parent_permission.list = data.parent_permission
-    console.log(parent_permission)
   }
 
   function onSubmit() {

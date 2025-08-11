@@ -433,7 +433,13 @@
               :key="`${item.upload_at}-${index}`"
             >
               <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
-              <q-img class="cursor-pointer" loading="lazy" width="300px" :src="`${item.path}?t=${Date.now()}`" @click="onZoomIn(item)" />
+              <q-img
+                class="cursor-pointer"
+                loading="lazy"
+                width="300px"
+                :src="`${item.path}?t=${Date.now()}`"
+                @click="onZoomIn(item)"
+              />
             </div>
           </div>
         </div>
@@ -1075,17 +1081,8 @@
 
     // 匯出所有搜尋結果
     params.size = totalSize.value
-
-    const response: any = await exportDepositList(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(exportDepositList)
+    await search(params)
   }
 
   const zoomInDialog = ref(false)

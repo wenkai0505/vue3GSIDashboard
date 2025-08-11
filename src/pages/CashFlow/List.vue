@@ -204,22 +204,17 @@
     }
     $q.loading.show()
     try {
-      const { code, msg } = await setGatewayInfo(payload)
-      if (code === 0) {
+      const { search, status } = useSearch(setGatewayInfo)
+      await search(payload)
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
           position: "top",
           timeout: 1000
         })
-      } else {
+        console.log("d")
         onSubmit(catchQueryForm)
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
       }
     } catch (error) {
       $q.loading.hide()
@@ -233,22 +228,16 @@
     }
     $q.loading.show()
     try {
-      const { code, msg } = await setAgentGatewayInfo(payload)
-      if (code === 0) {
+      const { search, status } = useSearch(setAgentGatewayInfo)
+      await search(payload)
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
           position: "top",
           timeout: 1000
         })
-      } else {
         onSubmit(catchQueryForm)
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
       }
     } catch (error) {
       $q.loading.hide()

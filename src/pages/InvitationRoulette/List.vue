@@ -14,11 +14,19 @@
           <template #body="props">
             <q-tr>
               <q-td key="start_time" :props="props">
-                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss") }} ~ {{ genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm:ss") }}
+                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss") }} ~
+                {{ genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm:ss") }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat round color="primary" icon="download" :loading="exportLoading" @click="onExport(props.row.id)"/>
+                <q-btn
+                  flat
+                  round
+                  color="primary"
+                  icon="download"
+                  :loading="exportLoading"
+                  @click="onExport(props.row.id)"
+                />
               </q-td>
             </q-tr>
           </template>
@@ -46,6 +54,7 @@
 
   import { useExport } from "@/hook/useExport"
   import { usePermission } from "@/hook/usePermission"
+  import { useSearch } from "@/hook/useSearch"
   const { genTimeFormat } = useCommon()
 
   const { permission } = usePermission()
@@ -104,18 +113,13 @@
   const exportLoading = ref(false)
   const onExport = async (id: number) => {
     exportLoading.value = true
-    const response: any = await exportReferralWheel(id)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(exportReferralWheel)
+    await search(id)
+
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
+
     exportLoading.value = false
   }
 </script>

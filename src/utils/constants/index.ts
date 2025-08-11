@@ -102,3 +102,4 @@ export * as AGENT_QUOTA_ADJUST_TYPE from "@/utils/constants/agentQuotaAdjustType
 export * as SHAREHOLDERS_REWARD_STATUS from "@/utils/constants/shareholdersRewardStatus"
 export * as PROCESS_STATUS from "@/utils/constants/processStatus"
 export * as SPIN_COUNT_TYPE from "@/utils/constants/spinCountType"
+export * as FREE_ROUND_STATUS from "@/utils/constants/freeRoundStatus"

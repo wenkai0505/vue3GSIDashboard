@@ -482,7 +482,7 @@
       closeAddLoading()
       closeAddDialog()
     } else {
-      if (res?.code === ERROR_CODE.Enums.INSUFFICIENT_BALANCE) {
+      if (res?.code === ERROR_CODE.Enums.A_INSUFFICIENT_BALANCE) {
         $q.notify({
           type: "negative",
           message: `${t(res.msg.split(":")[0])}${t("error_msg.insufficient_balance")}`,
