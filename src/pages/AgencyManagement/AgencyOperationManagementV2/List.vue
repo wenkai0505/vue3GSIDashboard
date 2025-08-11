@@ -90,12 +90,13 @@
     allowSameSubmit: true,
     usePagination: true,
     useAgent: true,
-    useSiteOperationType: true,
-    useEnableStatus: true,
-    useAccountStatus: true,
     useAgentName: true,
-    usePhone: true,
-    useEmail: true
+    //useSiteOperationType: true,
+    useEnableStatus: true,
+    useAccountStatus: true
+
+    //usePhone: true,
+    //useEmail: true
   })
 
   let { search, tableData, totalSize } = useSearch(getAgencyManagementList)
