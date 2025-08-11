@@ -261,13 +261,32 @@ export const getCmsGameDropdown = async (params: {
 }) => {
   const payload = {
     //status: params?.status,
+    game_type_id: params?.game_type,
+    integration_id: params?.integration_id,
+    product_code: params?.product_code
+  }
+
+  return get<Response.BaseList<Response.GameList>>("/product/game/dropdown", payload, {
+    usePlatform: true
+  })
+}
+
+// cms遊戲詳細
+export const getCmsGameDetail = async (params: {
+  game_type?: number
+  product_code?: number
+  integration_id?: number | string
+  game_code?: string
+}) => {
+  const payload = {
+    //status: params?.status,
     game_type: params?.game_type,
     integration_id: params?.integration_id,
     product_code: params?.product_code,
-    size: 500
+    game_code: params?.game_code
   }
 
-  return get<Response.BaseList<Response.GameList>>("/product/game", payload, {
+  return get<Response.BaseList<Response.GameList>>("/product/game/customize", payload, {
     usePlatform: true
   })
 }

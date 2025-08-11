@@ -334,7 +334,8 @@
     getIntegrationList,
     getAgentGameTypeList,
     getProductV2Dropdown,
-    getCmsGameDropdown
+    getCmsGameDropdown,
+    getCmsGameDetail
   } from "@/api/productV2"
   import { getGameNameDropdown } from "src/api/game"
 
@@ -577,28 +578,36 @@
     const product_code = props.entrance.payload.product_code
     const integration_id = props.entrance.payload.product_integration_id
     const { data } = await getCmsGameDropdown({ game_type, product_code, integration_id })
-
-    if (!data.list || !data.list.length) {
+    console.log(data)
+    if (!data || !data.length) {
       gameList.value.length = 0
       return
     }
-    cloneGameList.value = data.list
+
+    cloneGameList.value = data
     gameList.value = [
       {
         label: t("table_header.please_select"),
         value: ""
       },
-      ...data.list.map((e) => ({
-        label: e.name,
-        value: e.code
+      ...data.map((e) => ({
+        label: e.game_name,
+        value: e.game_code
       }))
     ]
   }
   async function handleGameCodeV2() {
-    const result = cloneGameList.value.find((item: { code: string }) => item.code === props.entrance.payload.game_code)
+    const game_type = props.entrance.payload.game_type
+    const product_code = props.entrance.payload.product_code
+    const integration_id = props.entrance.payload.product_integration_id
+    const game_code = props.entrance.payload.game_code
+    const { data } = await getCmsGameDetail({ game_type, product_code, integration_id, game_code })
+    if (!data) {
+      return
+    }
 
     const langMap = props.entrance.lang
-    const customizeList = result.customize
+    const customizeList = data.customize
 
     const customizeMap = Object.fromEntries(
       customizeList.map((item: { language_code: string; game_name: string }) => [item.language_code, item.game_name])
@@ -606,11 +615,11 @@
 
     for (const lang in langMap) {
       const gameName = customizeMap[lang]
-      langMap[lang] = gameName && gameName.trim() !== "" ? gameName : result.name
+      langMap[lang] = gameName && gameName.trim() !== "" ? gameName : data.name
     }
     //抓圖片
     const langKey = Object.keys(props.entrance.lang)[0] //抓第一個語系
-    const targetCustomize = result.customize.find(
+    const targetCustomize = data.customize.find(
       (item: { language_code: string; game_name: string }) => item.language_code === langKey
     )
     if (targetCustomize) {
