@@ -66,7 +66,26 @@ export enum Enums {
   VND = 9,
   VND2 = 60,
   ZAR = 26,
-  ZMW = 44
+  ZMW = 44,
+  AOA = 73,
+  COP2 = 86,
+  CRC = 82,
+  DZD = 69,
+  ETB = 70,
+  FRF = 71,
+  GC = 87,
+  GTQ = 83,
+  HNL = 84,
+  IRR = 74,
+  IRR2 = 75,
+  LBP = 76,
+  LBP2 = 77,
+  PTI = 80,
+  PTV = 81,
+  PYG = 72,
+  SC = 85,
+  UZS = 78,
+  UZS2 = 79
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -137,5 +156,24 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.VND]: "currency.VND",
   [Enums.VND2]: "currency.VND2",
   [Enums.ZAR]: "currency.ZAR",
-  [Enums.ZMW]: "currency.ZMW"
+  [Enums.ZMW]: "currency.ZMW",
+  [Enums.AOA]: "currency.AOA",
+  [Enums.COP2]: "currency.COP2",
+  [Enums.CRC]: "currency.CRC",
+  [Enums.DZD]: "currency.DZD",
+  [Enums.ETB]: "currency.ETB",
+  [Enums.FRF]: "currency.FRF",
+  [Enums.GC]: "currency.GC",
+  [Enums.GTQ]: "currency.GTQ",
+  [Enums.HNL]: "currency.HNL",
+  [Enums.IRR]: "currency.IRR",
+  [Enums.IRR2]: "currency.IRR2",
+  [Enums.LBP]: "currency.LBP",
+  [Enums.LBP2]: "currency.LBP2",
+  [Enums.PTI]: "currency.PTI",
+  [Enums.PTV]: "currency.PTV",
+  [Enums.PYG]: "currency.PYG",
+  [Enums.SC]: "currency.SC",
+  [Enums.UZS]: "currency.UZS",
+  [Enums.UZS2]: "currency.UZS2"
 }

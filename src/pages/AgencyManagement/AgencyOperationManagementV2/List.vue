@@ -25,6 +25,9 @@
                   {{ props.row.display_name }}
                 </q-btn>
               </q-td>
+              <q-td key="title" :props="props">
+                {{ props.row.title }}
+              </q-td>
               <q-td key="created_at" :props="props">
                 {{ genTimeFormat(props.row.created_at) }}
               </q-td>
@@ -90,6 +93,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useAgentId: true,
+    useAgentAccountInput: true,
     useAgentName: true,
     //useSiteOperationType: true,
     useEnableStatus: true,
@@ -119,6 +123,13 @@
         name: "display_name",
         label: t("table_header.agent_account"),
         field: "display_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("table_header.agent_name"),
+        field: "title",
         sortable: false,
         align: "center"
       },
