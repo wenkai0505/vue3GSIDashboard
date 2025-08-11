@@ -21,7 +21,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="date" :props="props" class="text-blue cursor-pointer">
-                {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
+                {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
