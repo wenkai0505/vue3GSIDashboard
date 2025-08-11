@@ -297,7 +297,7 @@
       useMemberLevel: true,
       useExcludeMemberLevel: true,
       customDateTimeLabelI18nKey: "table_header.registration_time",
-      dateTimeIsUnnecessary: true
+      dateTimeIsUnnecessary: false
     }
 
     if (agent_code === "anip" || agent_code === "fp1a") {
