@@ -57,6 +57,7 @@ export const updatePromotionItemStatus = async (params: Request.UpdatePromotionI
 }
 
 export const updatePromotionItem = async (params: Request.UpdatePromotionItem) => {
+  console.log("params", params)
   const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
   const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
   const payload: Request.UpdatePromotionItem = {
@@ -74,6 +75,7 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
     member_levels: params.member_levels,
     reward: params.reward,
     payment_gateway: params.payment_gateway,
+    prize_type: params.prize_type,
     wallet_type: params.wallet_type
   }
   if (params.type !== EVENT_TYPE.Enums.BetBonus) {

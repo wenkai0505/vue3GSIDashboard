@@ -93,6 +93,7 @@
     Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁
+        console.log("tableData", tableData.value)
         if (!isSuccess.value) {
           goBack()
         }
@@ -107,6 +108,7 @@
         form.value.allow_same_ip = tableData.value.allow_same_ip
         form.value.auto_payout = tableData.value.auto_payout
         form.value.audit_rate = tableData.value.audit_rate
+        form.value.prize_type = tableData.value.prize_type
 
         form.value.wallet_type = tableData.value.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
         //API來的資料把沒有的語系資料過濾掉
@@ -162,6 +164,19 @@
           form.value.game_type = JSON.parse(tableData.value.game_type_json)
           form.value.product_code = JSON.parse(tableData.value.product_code_json)
         }
+        if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+          form.value.reward = tableData.value.reward
+          form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
+            return {
+              currency: CURRENCY_TYPE.Enums[e.currency_id],
+              condition: parseFloat(e.condition),
+              type: e.type,
+              amount: parseFloat(e.amount),
+              limit: e.limit === "0" ? "" : e.limit,
+              free_round_setting: e.free_round_setting
+            }
+          })
+        }
 
         showComponent.value = true
       })
@@ -215,7 +230,7 @@
       for (const currencyItem of levelItem.currency) {
         const { currency, condition, amount } = currencyItem
 
-        if (condition !== "" && (Math.round(amount) === 0 || amount === "")) {
+        if (condition !== "" && (Math.round(amount) === 0 || amount === "") && form.value.prize_type === PRIZE_TYPE.Enums.CASH) {
           $q.notify({
             color: "green",
             message: `LV${level} 的 ${currency} ${t("error_msg.bonus_cannot_be_0")}`,
@@ -235,7 +250,7 @@
       const { currency, condition, amount } = currencyItem
 
       // 檢查 condition 為 0 或 amount 等於 0
-      if (Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") {
+      if ((Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") && form.value.prize_type === PRIZE_TYPE.Enums.CASH) {
         $q.notify({
           color: "green",
           message: `${currency} ${t("error_msg.amount_cannot_be_0")}`,
@@ -249,6 +264,7 @@
     return true
   }
   async function onSubmit() {
+    console.log("form", form.value)
     if (!checkInfoValidity(form.value.info)) {
       return false
     }

@@ -1,7 +1,7 @@
 <template>
   <div>
-    <!-- 沿用設定 -->
-    <q-card-section>
+    <!-- 沿用設定 - 只在新增模式下顯示 -->
+    <q-card-section v-if="form.mode !== 'edit'">
       <div class="row items-center q-col-gutter-md">
         <div>{{ $t("edit_form.inherit_settings") }}</div>
         <div class="col-3">
@@ -23,6 +23,17 @@
         </div>
       </div>
     </q-card-section>
+
+    <!-- 編輯模式提示 -->
+    <!-- <q-card-section v-if="form.mode === 'edit'" class="bg-blue-1 q-pa-md">
+      <div class="row items-center q-col-gutter-md">
+        <q-icon name="info" color="blue" size="sm" />
+        <div class="text-blue-8 text-body2">
+          <strong>編輯模式提示：</strong
+          >沿用設定功能已停用，避免重複獲取數據。如需複製其他優惠活動設定，請先保存當前編輯內容。
+        </div>
+      </div>
+    </q-card-section> -->
     <!-- 標頭 -->
     <q-card-section v-if="!!slots['title']">
       <slot name="title"></slot>
@@ -158,6 +169,7 @@
             map-options
             standout="bg-white text-black"
             rounded
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!--錢包類型-->
@@ -548,7 +560,11 @@
   watch(
     () => form.value.prize_type,
     (newPrizeType) => {
-      if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && !form.value.reward[0]?.free_round_setting?.length) {
+      if (
+        form.value.type === EVENT_TYPE.Enums.RegisterBonus &&
+        newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
+        !form.value.reward[0]?.free_round_setting?.length
+      ) {
         form.value.reward[0].free_round_setting = []
         form.value.reward[0].free_round_setting[0] = {
           begin_date: 0,
@@ -669,6 +685,28 @@
   }*/
 
   const copyPromotion = async () => {
+    // 在編輯模式下，如果選擇的是當前正在編輯的優惠活動，則不執行複製操作
+    if (form.value.mode === "edit" && inheritEventId.value === form.value.id) {
+      $q.notify({
+        type: "warning",
+        message: "無法複製當前正在編輯的優惠活動",
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
+    // 在編輯模式下，提示用戶先保存當前內容
+    if (form.value.mode === "edit") {
+      $q.notify({
+        type: "warning",
+        message: "編輯模式下複製功能已停用，請先保存當前編輯內容",
+        position: "top",
+        timeout: 2000
+      })
+      return
+    }
+
     form.value.show_component = false
     const { code, msg, data } = await getPromotionDetail(inheritEventId.value)
     if (code === 0) {
@@ -747,7 +785,7 @@
       form.value.show_component = true
       $q.notify({
         type: "positive",
-        message: t("message.edit_success"),
+        message: "複製成功",
         position: "top",
         timeout: 1000
       })
@@ -948,6 +986,7 @@
   watch(
     () => form.value.prize_type,
     (newPrizeType) => {
+      console.log("newPrizeType", newPrizeType)
       if (newPrizeType === PRIZE_TYPE.Enums.CASH) {
         // 现金类型：初始化为一般钱包
         form.value.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
@@ -1198,7 +1237,13 @@
   })
 
   watchEffect(async () => {
-    // 沿用設定
+    // 在編輯模式下，跳過沿用設定的 API 調用，避免重複獲取數據
+    if (form.value.mode === "edit") {
+      console.log("編輯模式，跳過沿用設定的 API 調用")
+      return
+    }
+
+    // 沿用設定 - 只在新增模式下執行
     const payload = {
       type: form.value.type
     }
@@ -1217,6 +1262,7 @@
       }
     }
 
+    // 獲取沿用設定的詳細數據
     if (inheritEventId.value) {
       const { code, data } = await getPromotionDetail(inheritEventId.value)
       if (code === 0) {
