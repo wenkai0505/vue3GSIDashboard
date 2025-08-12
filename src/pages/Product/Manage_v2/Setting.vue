@@ -214,7 +214,7 @@
   const router = useRouter()
   const { addProductCustomSquareDefault, getGamePublicImg } = useImage()
   const { envData, isAgentMode } = useEnv()
-  const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
+  //const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const queryStore = useQueryStore()
   const languageStore = useLanguageStore()
   const siteStore = useSiteStore()
@@ -627,7 +627,8 @@
     if (!img) return ""
     const isFullUrl = img.startsWith("http")
     const isBase64 = img.startsWith("data:image/")
-    return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}`
+    // return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}`
+    return isFullUrl || isBase64 ? img : `https://wowdata.gpsriowdl.com/gsi/dev/devm/${img}`
   }
 
   const imageFullPath = computed(() => getImageFullPath(dialogData.customImageForm.custom_image))

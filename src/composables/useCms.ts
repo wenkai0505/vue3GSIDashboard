@@ -396,7 +396,8 @@ export function useCms() {
 
   function formatImg(item: { base64?: string; path: string; updatedTime: number }) {
     if (item.path) {
-      return `${VITE_APP_DYNAMIC_RESOURCE_URL}/${item.path}?updateTime=${item.updatedTime}`
+      return `${VITE_APP_BASE_API}/${item.path}?updateTime=${item.updatedTime}`
+      //return `https://wowdata.gpsriowdl.com/gsi/dev/devm/${item.path}?updateTime=${item.updatedTime}`
     }
     if (item.base64) {
       return item.base64
