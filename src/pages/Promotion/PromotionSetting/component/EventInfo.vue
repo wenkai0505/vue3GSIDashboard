@@ -386,19 +386,6 @@
           />
         </div>
 
-        <!-- 投注門檻 -->
-        <div class="col-3">
-          <q-input
-            v-model.trim="form.reward![0].condition"
-            type="number"
-            class=""
-            outlined
-            :min="1"
-            :label="`* ${$t('common.betting_threshold')}`"
-            @keydown="onRoundsKeydown"
-          />
-        </div>
-
         <!-- 產品 -->
         <div class="col-3">
           <q-select
@@ -444,7 +431,7 @@
         <!-- 開始時間 -->
         <div class="col-3">
           <DateTimePickerSingle
-            :date-time-model="beginDateObject"
+            :date-time-model="date.begin_date"
             :label="`* ${$t('query_params.start_time')}`"
             :with-outlined="true"
             :with-borderless="false"
@@ -456,7 +443,7 @@
         <!-- 結束時間 -->
         <div class="col-3">
           <DateTimePickerSingle
-            :date-time-model="endDateObject"
+            :date-time-model="date.end_date"
             :label="`* ${$t('query_params.end_time')}`"
             :with-outlined="true"
             :with-borderless="false"
@@ -532,7 +519,7 @@
   const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
   const promotionDetail = ref<Response.PromotionDetail[]>([])
-
+  console.log("form", form.value)
   // 免费游戏相关变量
   const productLoading = ref(false)
   const gameLoading = ref(false)
@@ -570,15 +557,15 @@
           begin_date: 0,
           end_date: 0,
           bet_per_line: "",
-          channel_code: "",
-          currency_id: 0,
+          channel_code: null,
+          currency_id: null,
           game_code: "",
-          integration_id: 0,
-          product_code: 0,
-          rounds: 0,
+          integration_id: null,
+          product_code: null,
+          rounds: null,
           remark: ""
         }
-      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length) {
+      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length && form.value.reward[0].free_round_setting[0].integration_id && form.value.reward[0].free_round_setting[0].channel_code) {
         channel.value = {
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
           channel_code: form.value.reward[0].free_round_setting[0].channel_code
@@ -618,6 +605,7 @@
     (newChannel) => {
       console.log("newChannel", newChannel)
       if (newChannel && form.value.reward[0]) {
+        console.log("form.value.reward[0]", form.value.reward[0])
         // 确保 free_round_setting 数组存在
         if (!form.value.reward[0].free_round_setting) {
           form.value.reward[0].free_round_setting = []
@@ -626,22 +614,23 @@
         // 确保数组中有第一个元素
         if (form.value.reward[0].free_round_setting.length === 0) {
           form.value.reward[0].free_round_setting.push({
-            integration_id: 0,
+            integration_id: null,
             currency_id: null,
-            channel_code: "",
-            product_code: 0,
+            channel_code: null,
+            product_code: null,
             game_code: "",
             bet_per_line: "",
             begin_date: 0,
             end_date: 0,
-            rounds: 0,
+            rounds: null,
             remark: ""
           })
         }
 
         // 更新 integration_id 和 channel_code
-        form.value.reward[0].free_round_setting[0].integration_id = channel.integration_id
-        form.value.reward[0].free_round_setting[0].channel_code = channel.channel_code
+        form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
+        form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
+        console.log(form.value.reward[0].free_round_setting[0])
       }
     },
     { deep: true }
@@ -936,6 +925,13 @@
     }
   ])
 
+
+  // 计算属性来处理日期格式转换
+  const date = ref({
+    begin_date: { from: "", fromHms: "", dateTime: "" },
+    end_date: { from: "", fromHms: "", dateTime: "" }
+  })
+
   // 稽核倍數
   const auditMultipleStep = 0.5
   const generalOptions = {
@@ -1092,27 +1088,60 @@
     }
   }
 
-  function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
-    if (!form.value.reward[0]?.free_round_setting?.[0]) {
-      form.value.reward[0].free_round_setting = [
-        {
-          integration_id: 0,
-          currency_id: 0,
-          channel_code: "",
-          product_code: 0,
-          game_code: "",
-          bet_per_line: "",
-          begin_date: Math.floor(Date.now() / 1000),
-          end_date: Math.floor(Date.now() / 1000),
-          rounds: 0,
-          remark: ""
-        }
-      ]
+  // function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
+  //   if (!form.value.reward[0]?.free_round_setting?.[0]) {
+  //     form.value.reward[0].free_round_setting = [
+  //       {
+  //         integration_id: null,
+  //         currency_id: null,
+  //         channel_code: null,
+  //         product_code: null,
+  //         game_code: "",
+  //         bet_per_line: "",
+  //         begin_date: null,
+  //         end_date: null,
+  //         rounds: null,
+  //         remark: ""
+  //       }
+  //     ]
+  //   }
+  //   // 将日期时间字符串转换为 Unix 时间戳
+  //   const dateTimeString = `${value.from} ${value.fromHms}`
+  //   const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
+  //   form.value.reward[0].free_round_setting[0][key] = timestamp
+  // }
+   // 將時間戳轉換為日期格式的函數
+   const convertTimestampToDate = (timestamp: number | null | undefined) => {
+    if (!timestamp || timestamp === 0) {
+      return { from: "", fromHms: "", dateTime: "" }
     }
+    const date = new Date(timestamp * 1000)
+    const from = date.toISOString().split("T")[0]
+    const fromHms = date.toTimeString().split(" ")[0]
+    return { from, fromHms, dateTime: `${from} ${fromHms}` }
+  }
+
+  function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
     // 将日期时间字符串转换为 Unix 时间戳
     const dateTimeString = `${value.from} ${value.fromHms}`
     const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
     form.value.reward[0].free_round_setting[0][key] = timestamp
+    console.log(dateTimeString, timestamp)
+
+    // 同步更新 date 值，保持顯示一致
+    date.value[key] = { from: value.from, fromHms: value.fromHms, dateTime: dateTimeString }
+  }
+
+  const initDateFromForm = () => {
+    const beginTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.begin_date
+    const endTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.end_date
+
+    if (beginTimestamp && beginTimestamp > 0) {
+      date.value.begin_date = convertTimestampToDate(beginTimestamp)
+    }
+    if (endTimestamp && endTimestamp > 0) {
+      date.value.end_date = convertTimestampToDate(endTimestamp)
+    }
   }
 
   const onCurrencyChange = async (currencyId: number) => {
@@ -1317,6 +1346,9 @@
     await getCurrencyDropdownForReward()
     await getCurrencyDropdown()
     await getChannelDropdown()
+
+    // 初始化時，只有在 form 中有資料時才轉換進 date
+    initDateFromForm()
     formatReward(form.value)
     await initFreeRoundLists()
   })

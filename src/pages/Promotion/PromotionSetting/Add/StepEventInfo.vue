@@ -105,6 +105,9 @@
 
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
       const { search, status } = useSearch(AddPromotionItem)
+      if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+        form.value.reward.length = 1
+      }
       await search(form.value)
       if (status.value) {
         $q.notify({

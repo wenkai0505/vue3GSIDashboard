@@ -35,7 +35,7 @@
         class=""
         outlined
         :min="1"
-        :label="`* ${$t('common.betting_threshold')}`"
+        :label="`* ${form.type === EVENT_TYPE.Enums.DepositBonus ? $t('common.deposit_threshold') : $t('common.betting_threshold')}`"
         @keydown="onRoundsKeydown"
       />
     </div>
@@ -142,18 +142,26 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-  if (!form.value.reward[0]?.free_round_setting?.length) {
+  if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME && !form.value.reward[0]?.free_round_setting?.length) {
+    form.value.reward.length = 1
+    form.value.reward[0] = {
+      amount: null,
+      condition: null,
+      currency: "",
+      limit: "",
+      type: 2
+    }
     form.value.reward[0].free_round_setting = []
     form.value.reward[0].free_round_setting[0] = {
       begin_date: 0,
       end_date: 0,
       bet_per_line: "",
-      channel_code: "",
+      channel_code: null,
       currency_id: null,
       game_code: "",
-      integration_id: 0,
-      product_code: 0,
-      rounds: 0,
+      integration_id: null,
+      product_code: null,
+      rounds: null,
       remark: ""
     }
   }
@@ -173,7 +181,7 @@
   const betPerLineLoading = ref(false)
   const channelLoading = ref(false)
   const channel = ref<{ integration_id: number; channel_code: string } | null>(null)
-
+  console.log("channel", channel.value)
   const productList = ref<{ label: string; value: number }[]>([
     {
       label: "",
@@ -207,15 +215,15 @@
           begin_date: 0,
           end_date: 0,
           bet_per_line: "",
-          channel_code: "",
-          currency_id: 0,
+          channel_code: null,
+          currency_id: null,
           game_code: "",
-          integration_id: 0,
-          product_code: 0,
-          rounds: 0,
+          integration_id: null,
+          product_code: null,
+          rounds: null,
           remark: ""
         }
-      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length) {
+      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length && form.value.reward[0].free_round_setting[0].integration_id && form.value.reward[0].free_round_setting[0].channel_code) {
         console.log("form.value.reward[0].free_round_setting", form.value.reward[0].free_round_setting)
         channel.value = {
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
@@ -486,7 +494,8 @@
   watch(
     () => form.value.prize_type,
     (newPrizeType) => {
-      if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length) {
+      if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length && form.value.reward[0].free_round_setting[0].integration_id && form.value.reward[0].free_round_setting[0].channel_code) {
+        console.log("form.value.reward[0].free_round_setting", form.value.reward[0].free_round_setting)
         channel.value = {
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
           channel_code: form.value.reward[0].free_round_setting[0].channel_code

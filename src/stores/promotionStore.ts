@@ -49,21 +49,21 @@ export const usePromotionStore = defineStore("promotionStore", {
         reward: [
           {
             currency: "",
-            condition: 0,
+            condition: null,
             type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
             amount: 0,
             level: 0,
             limit: 0,
             free_round_setting: [
               {
-                begin_date: Math.floor(Date.now() / 1000),
-                end_date: Math.floor(Date.now() / 1000),
+                begin_date: null,
+                end_date: null,
                 bet_per_line: "",
-                channel_code: "",
-                currency_id: 0,
+                channel_code: null,
+                currency_id: null,
                 game_code: "",
-                integration_id: 0,
-                product_code: 0,
+                integration_id: null,
+                product_code: null,
                 rounds: 0,
                 remark: ""
               }

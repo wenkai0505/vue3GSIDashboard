@@ -19,7 +19,7 @@
   import { AddPromotionItem } from "@/api/promotion"
   import Product from "@/pages/Promotion/PromotionSetting/component/Product.vue"
   import { useSearch } from "@/hook/useSearch"
-
+  import { PRIZE_TYPE } from "@/utils/constants"
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
   console.log("form", form.value)
@@ -31,6 +31,9 @@
 
   async function onSubmit() {
     console.log("form", form.value)
+    if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+      form.value.reward.length = 1
+    }
     const { search, status } = useSearch(AddPromotionItem)
     await search(form.value)
 
