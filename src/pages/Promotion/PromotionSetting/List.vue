@@ -14,49 +14,47 @@
               <th v-for="item in tableColumn">{{ item.label }}</th>
             </tr>
           </thead>
-          <!-- disabled => 讓整行不能拉取 -->
-          <VueDraggableNext
-            class="drag-container"
-            :list="tableData"
-            tag="tbody"
-            :disabled="disabledDrag"
-            @end="onDragEnd"
-          >
-            <tr v-for="item in tableData">
-              <td>
-                {{ item.id }}
-                <!-- TODO: 事件判斷drag status -->
-                <!-- <q-icon
-                  name="menu"
-                  class="drag-icon"
-                  @mouseenter="disabledDrag = false"
-                  @mouseleave="disabledDrag = true"
-                  @touchstart="disabledDrag = false"
-                  @touchend="disabledDrag = true"
-                /> -->
-              </td>
-              <td>{{ getDynamicLangValue(item.title) }}</td>
-              <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
-              <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
-              <td>
-                {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
-                {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
-              </td>
-              <td>{{ item.currencies ? item.currencies.join("、") : "-" }}</td>
-              <td>
-                <q-toggle
-                  v-model="item.enabled"
-                  color="green"
-                  @update:model-value="updatePromotionStatus($event, item.id)"
-                  :disable="!permission.edit"
-                />
-              </td>
-              <td v-if="permission.edit">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
-              </td>
-            </tr>
-          </VueDraggableNext>
+
+          <tr v-for="item in tableData">
+            <!-- NO. -->
+            <td>
+              <q-number
+                v-model="item.sorts"
+                :options="{
+                  min: 1,
+                  minimumFractionDigits: '0',
+                  precision: '0',
+                  nullValue: '',
+                  separator: ''
+                }"
+                dense
+                outlined
+                class="sort-input"
+                @blur="handlePositionInput(item)"
+                placeholder=""
+              />
+            </td>
+            <td>{{ getDynamicLangValue(item.title) }}</td>
+            <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
+            <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
+            <td>
+              {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
+              {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
+            </td>
+            <td>{{ item.currencies ? item.currencies.join("、") : "-" }}</td>
+            <td>
+              <q-toggle
+                v-model="item.enabled"
+                color="green"
+                @update:model-value="updatePromotionStatus($event, item.id)"
+                :disable="!permission.edit"
+              />
+            </td>
+            <td v-if="permission.edit">
+              <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
+              <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
+            </td>
+          </tr>
         </q-markup-table>
       </template>
     </query>
@@ -82,7 +80,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { getPromotionList, updatePromotionItemStatus, deletePromotionItem } from "@/api/promotion"
+  import { getPromotionList, updatePromotionItemStatus, deletePromotionItem, promotionSort } from "@/api/promotion"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
@@ -208,6 +206,10 @@
   async function onSubmit(queryForm: Request.GetPromotionList) {
     catchQueryForm = queryForm
     await search(queryForm)
+    tableData.value = tableData.value.map((e) => {
+      e.origin_sort = e.sorts
+      return e
+    })
   }
 
   function onAction(row: Response.generalPromotionListItem) {
@@ -307,8 +309,45 @@
     closeDeleteLoading()
     closDeleteDialog()
   }
+
+  const handlePositionInput = async (item: { sorts: number; id: number; origin_sort: number }) => {
+    const position = item.sorts * 1
+    if (position === item.origin_sort) return
+
+    $q.loading.show()
+    try {
+      const { search, status } = useSearch(promotionSort)
+      const payload: { sort_number: number; id: number } = {
+        sort_number: Number(item.sorts),
+        id: item.id
+      }
+      await search(payload)
+      if (status.value) {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
 </script>
 
 <style lang="scss" scoped>
-  @import "@/css/dragTable.scss";
+  .sort-input {
+    width: 4.6875rem;
+    margin: 0 auto;
+
+    :deep(.q-field__native) {
+      .q-field__input {
+        text-align: center;
+      }
+    }
+  }
 </style>
