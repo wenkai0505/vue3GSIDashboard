@@ -20,13 +20,13 @@
           <template #body="props">
             <q-tr>
               <q-td key="agent_code" :props="props"> {{ props.row.agent_code }}</q-td>
-              <q-td key="display_name" :props="props">
+              <q-td key="user_account" :props="props">
                 <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
-                  {{ props.row.display_name }}
+                  {{ props.row.user_account }}
                 </q-btn>
               </q-td>
-              <q-td key="title" :props="props">
-                {{ props.row.title }}
+              <q-td key="display_name" :props="props">
+                {{ props.row.display_name }}
               </q-td>
               <q-td key="created_at" :props="props">
                 {{ genTimeFormat(props.row.created_at) }}
@@ -40,10 +40,13 @@
                   :disable="!permission.edit"
                 />
               </q-td>
-
               <q-td key="is_ban" :props="props">
-                <q-btn v-if="props.row.is_ban === true" color="primary" :label="$t('common.frozen')" size="12px" />
-                <q-btn v-else size="12px" color="grey" glossy :label="$t('common.un_frozen')" />
+                <q-toggle
+                  v-model="props.row.is_ban"
+                  color="green"
+                  @click="updateIsband(props.row)"
+                  :disable="!permission.edit"
+                />
               </q-td>
               <!-- 站台幣別 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
@@ -76,7 +79,8 @@
   import {
     getAgencyManagementList,
     UpdateAgencyManagementStatue,
-    UpdateAgencyManagementSiteOperation
+    UpdateAgencyManagementSiteOperation,
+    UpdateAgencyManagementIsBand
   } from "@/api/agencyManagement"
   import type { GetAgencyManagementList } from "@/api/request.type"
   import type { agencyManagementListItem } from "@/api/response.type"
@@ -120,16 +124,16 @@
         align: "center"
       },
       {
-        name: "display_name",
+        name: "user_account",
         label: t("table_header.agent_account"),
-        field: "display_name",
+        field: "user_account",
         sortable: false,
         align: "center"
       },
       {
-        name: "title",
+        name: "display_name",
         label: t("table_header.agent_name"),
-        field: "title",
+        field: "display_name",
         sortable: false,
         align: "center"
       },
@@ -232,6 +236,23 @@
       is_running: row.is_running
     }
     const res = await UpdateAgencyManagementSiteOperation(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  /*更新狀態*/
+  const updateIsband = async (row: agencyManagementListItem) => {
+    let sendData = {
+      id: row.id,
+      is_ban: row.is_ban
+    }
+    const res = await UpdateAgencyManagementIsBand(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",

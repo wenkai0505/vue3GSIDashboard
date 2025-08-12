@@ -5,9 +5,9 @@ import { get, post, put } from "@/utils/request"
 
 export const getAgencyManagementList = (params: Request.GetAgencyManagementList) => {
   const payload = {
-    display_name: params.agentAccount,
+    display_name: params.agentName,
     agent_code: params.agentId,
-    title: params.agentName,
+    user_account: params.agentAccount,
     enabled: params.enable,
     is_running: params.siteOperationType,
     is_ban: params.accountStatus,
@@ -28,6 +28,12 @@ export type statueData = {
 export const UpdateAgencyManagementStatue = (params: statueData) =>
   put<Response.GetGeneralAgencyManagementList>("/agent/" + params.id + "/enabled", params, {
     name: "updateAgencyManagementStatue",
+    needToken: true
+  })
+
+export const UpdateAgencyManagementIsBand = (params: statueData) =>
+  put<Response.GetGeneralAgencyManagementList>("/agent/" + params.id + "/is_banned", params, {
+    name: "UpdateAgencyManagementIsBand",
     needToken: true
   })
 

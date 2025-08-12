@@ -18,7 +18,7 @@
             </div>
             <div class="col-6">
               <q-input
-                v-model="form.display_name"
+                v-model="form.user_account"
                 outlined
                 readonly
                 stack-label
@@ -48,7 +48,7 @@
             </div>
             <div class="col-4">
               <q-input
-                v-model="form.title"
+                v-model="form.display_name"
                 outlined
                 stack-label
                 :loading="spinShow"
@@ -273,10 +273,10 @@
 
         form.agent_code = tableData.value.agent_code
         form.parent_id = tableData.value.parent_id
-        form.display_name = tableData.value.display_name
+        form.user_account = tableData.value.user_account
         form.password = tableData.value.password
         form.layer_id = tableData.value.layer_id
-        form.title = tableData.value.title
+        form.display_name = tableData.value.display_name
         form.contact = tableData.value.contact
         form.mobile = tableData.value.mobile
         form.email = tableData.value.email
@@ -316,7 +316,7 @@
     const sendData = {
       id: parseInt(id),
       password: form.password,
-      title: form.title,
+      display_name: form.display_name,
       contact: form.contact,
       mobile: form.mobile,
       email: form.email,
