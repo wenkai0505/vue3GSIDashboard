@@ -285,7 +285,7 @@
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
-      submitOnLoaded: true,
+      submitOnLoaded: false,
       allowSameSubmit: true,
       usePagination: true,
       useMemberAccount: true,
@@ -297,7 +297,8 @@
       useMemberLevel: true,
       useExcludeMemberLevel: true,
       customDateTimeLabelI18nKey: "table_header.registration_time",
-      dateTimeIsUnnecessary: false
+      dateTimeIsUnnecessary: false,
+      initialDateRange: 7
     }
 
     if (agent_code === "anip" || agent_code === "fp1a") {
