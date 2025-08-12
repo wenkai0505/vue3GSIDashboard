@@ -50,7 +50,7 @@
                 {{ props.row.prize_type ? $t(PRIZE_TYPE.I18nKeys[props.row.prize_type as PRIZE_TYPE.Enums]) : "-" }}
               </q-td>
               <q-td key="reward_amount" :props="props">
-                {{ props.row.prize_type ? `${props.row.free_round_items[0].product_name} / ${props.row.free_round_items[0].game_name} / ${props.row.free_round_items[0].rounds} ` : props.row.amount }}
+                {{ props.row.prize_type === PRIZE_TYPE.Enums.FREE_GAME ? `${props.row.free_round_items[0]?.product_name} / ${props.row.free_round_items[0]?.game_name} / ${props.row.free_round_items[0].rounds} ` : props.row.amount }}
               </q-td>
               <q-td key="distribution_type" :props="props">
                 <span v-if="props.row.is_auto">{{ $t(REWARD_TYPE.I18nKeys[REWARD_TYPE.Enums.Auto]) }}</span>
