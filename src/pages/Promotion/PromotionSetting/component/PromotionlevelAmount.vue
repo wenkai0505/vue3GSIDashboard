@@ -185,6 +185,9 @@
 
       currencies.push(rewardObj)
     })
+    if (!form.value.levelData) {
+      form.value.levelData = []
+    }
 
     form.value.levelData.push({
       level: form.value.levelData.length + 1,
