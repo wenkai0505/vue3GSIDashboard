@@ -35,7 +35,9 @@
         class=""
         outlined
         :min="1"
-        :label="`* ${form.type === EVENT_TYPE.Enums.DepositBonus ? $t('common.deposit_threshold') : $t('common.betting_threshold')}`"
+        :label="`* ${
+          form.type === EVENT_TYPE.Enums.DepositBonus ? $t('common.deposit_threshold') : $t('common.betting_threshold')
+        }`"
         @keydown="onRoundsKeydown"
       />
     </div>
@@ -201,7 +203,6 @@
 
   let productData: any = null
 
-
   watch(
     () => form.value.prize_type,
     (newPrizeType) => {
@@ -223,7 +224,12 @@
           rounds: null,
           remark: ""
         }
-      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length && form.value.reward[0].free_round_setting[0].integration_id && form.value.reward[0].free_round_setting[0].channel_code) {
+      } else if (
+        newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
+        form.value.reward[0]?.free_round_setting?.length &&
+        form.value.reward[0].free_round_setting[0].integration_id &&
+        form.value.reward[0].free_round_setting[0].channel_code
+      ) {
         console.log("form.value.reward[0].free_round_setting", form.value.reward[0].free_round_setting)
         channel.value = {
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
@@ -238,31 +244,42 @@
     channel,
     (newChannel) => {
       console.log("newChannel", newChannel)
-      if (newChannel && form.value.reward[0]) {
+      if (newChannel) {
+        if (!form.value.reward || !form.value.reward.length) {
+          form.value.reward = [{
+            amount: null,
+            condition: null,
+            currency: "",
+            limit: "",
+            type: 2,
+            free_round_setting: []
+          }]
+        }
         // 确保 free_round_setting 数组存在
-        if (!form.value.reward[0].free_round_setting) {
+        if (!form.value.reward[0]?.free_round_setting) {
           form.value.reward[0].free_round_setting = []
         }
 
         // 确保数组中有第一个元素
         if (form.value.reward[0].free_round_setting.length === 0) {
-          form.value.reward[0].free_round_setting.push({
-            integration_id: 0,
-            currency_id: 0,
-            channel_code: "",
-            product_code: 0,
+          form.value.reward[0].free_round_setting = [{
+            integration_id: null,
+            currency_id: null,
+            channel_code: null,
+            product_code: null,
             game_code: "",
             bet_per_line: "",
-            begin_date: 0,
-            end_date: 0,
-            rounds: 0,
+            begin_date: null,
+            end_date: null,
+            rounds: null,
             remark: ""
-          })
+          }]
         }
 
         // 更新 integration_id 和 channel_code
         form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
         form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
+        console.log("form.value.reward[0].free_round_setting", form.value.reward[0].free_round_setting)
       }
     },
     { deep: true }
@@ -490,20 +507,6 @@
       )
     }
   }
-
-  watch(
-    () => form.value.prize_type,
-    (newPrizeType) => {
-      if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length && form.value.reward[0].free_round_setting[0].integration_id && form.value.reward[0].free_round_setting[0].channel_code) {
-        console.log("form.value.reward[0].free_round_setting", form.value.reward[0].free_round_setting)
-        channel.value = {
-          integration_id: form.value.reward[0].free_round_setting[0].integration_id,
-          channel_code: form.value.reward[0].free_round_setting[0].channel_code
-        }
-      }
-    },
-    { immediate: true }
-  )
 
   function onRoundsKeydown(event: KeyboardEvent) {
     // 禁止输入负号和点号
