@@ -93,6 +93,7 @@
     Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁
+        form.value.show_component = false
         console.log("tableData", tableData.value)
         if (!isSuccess.value) {
           goBack()
@@ -179,6 +180,8 @@
         }
 
         showComponent.value = true
+
+        form.value.show_component = true
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -230,7 +233,11 @@
       for (const currencyItem of levelItem.currency) {
         const { currency, condition, amount } = currencyItem
 
-        if (condition !== "" && (Math.round(amount) === 0 || amount === "") && form.value.prize_type === PRIZE_TYPE.Enums.CASH) {
+        if (
+          condition !== "" &&
+          (Math.round(amount) === 0 || amount === "") &&
+          form.value.prize_type === PRIZE_TYPE.Enums.CASH
+        ) {
           $q.notify({
             color: "green",
             message: `LV${level} 的 ${currency} ${t("error_msg.bonus_cannot_be_0")}`,
@@ -250,7 +257,10 @@
       const { currency, condition, amount } = currencyItem
 
       // 檢查 condition 為 0 或 amount 等於 0
-      if ((Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") && form.value.prize_type === PRIZE_TYPE.Enums.CASH) {
+      if (
+        (Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") &&
+        form.value.prize_type === PRIZE_TYPE.Enums.CASH
+      ) {
         $q.notify({
           color: "green",
           message: `${currency} ${t("error_msg.amount_cannot_be_0")}`,
