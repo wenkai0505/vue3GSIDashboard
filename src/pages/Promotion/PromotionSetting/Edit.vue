@@ -17,7 +17,7 @@
           <MemberLevelTags />
           <CurrencyTags />
           <DepositMethodTags />
-          <SingleDepositThreshold />
+          <SingleDepositThreshold  v-if="form.prize_type === PRIZE_TYPE.Enums.CASH"/>
           <PromotionAmount v-if="form.prize_type === PRIZE_TYPE.Enums.CASH" />
           <PromotionFreeGame v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME" />
         </div>
