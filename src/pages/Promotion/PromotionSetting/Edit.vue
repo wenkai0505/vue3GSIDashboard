@@ -294,6 +294,10 @@
 
     isLoading.value = true
     console.log("form.value", form.value)
+    if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+      form.value.reward.length = 1
+      form.value.reward[0].free_round_setting[0].rounds = parseInt(form.value.reward[0].free_round_setting[0].rounds)
+    }
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {
       $q.notify({
