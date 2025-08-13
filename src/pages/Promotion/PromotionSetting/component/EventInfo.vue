@@ -804,6 +804,7 @@
       languageStore.currentLanguageOption.backendKey || (languageList?.value[0] ? languageList?.value[0].label : 0),
     apply: languageList?.value[0] ? languageList?.value[0].value : 0
   })
+  console.log("language", language)
 
   const applyToOtherLanguage = () => {
     const fromLanguage = language.current
