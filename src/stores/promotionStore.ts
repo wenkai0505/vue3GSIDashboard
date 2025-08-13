@@ -47,28 +47,28 @@ export const usePromotionStore = defineStore("promotionStore", {
         block_label_ids: [],
         member_levels: [],
         reward: [
-          {
-            currency: "",
-            condition: null,
-            type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-            amount: 0,
-            level: 0,
-            limit: 0,
-            free_round_setting: [
-              {
-                begin_date: null,
-                end_date: null,
-                bet_per_line: "",
-                channel_code: null,
-                currency_id: null,
-                game_code: "",
-                integration_id: null,
-                product_code: null,
-                rounds: 0,
-                remark: ""
-              }
-            ]
-          }
+          // {
+          //   currency: "",
+          //   condition: null,
+          //   type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+          //   amount: 0,
+          //   level: 0,
+          //   limit: 0,
+          //   free_round_setting: [
+          //     {
+          //       begin_date: null,
+          //       end_date: null,
+          //       bet_per_line: "",
+          //       channel_code: null,
+          //       currency_id: null,
+          //       game_code: "",
+          //       integration_id: null,
+          //       product_code: null,
+          //       rounds: 0,
+          //       remark: ""
+          //     }
+          //   ]
+          // }
         ],
         settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
         settlement_week: 1,
@@ -76,7 +76,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         product_code: [],
         payment_gateway: [],
         wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY,
-        prize_type: 1
+        prize_type: 1,
+        levelData: []
       }
     }
   },

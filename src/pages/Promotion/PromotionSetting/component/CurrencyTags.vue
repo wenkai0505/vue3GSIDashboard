@@ -77,18 +77,16 @@
   watch(
     checkCurreny,
     (newValue) => {
-      const hasReward = form.value.reward.filter((e) => !!e.currency)
-      console.log("hasReward", hasReward)
-      if (newValue.list.length === 0 ) {
+      if (newValue.list.length === 0) {
         //如果沒有選任何幣種
         form.value.reward = []
         form.value.filteredGatewayList = []
         form.value.payment_gateway = []
         return
       }
-      if (hasReward.length === 0) {
-        form.value.reward = []
-      }
+
+      form.value.reward = form.value.reward.filter((e) => !!e.currency)
+      console.log("form.value.reward", form.value.reward)
       const rewardCurrencyList = form.value.reward.map((e) => e.currency)
       newValue.list.forEach((currency) => {
         if (!rewardCurrencyList.includes(currency)) {
@@ -103,6 +101,7 @@
         }
       })
       form.value.reward = form.value.reward.filter((e) => newValue.list.includes(e.currency))
+      console.log("form.value.reward", form.value.reward)
       // 更新支付資料
       updateFilteredGatewayList()
     },
