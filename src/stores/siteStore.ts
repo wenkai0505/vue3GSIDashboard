@@ -14,7 +14,8 @@ export const useSiteStore = defineStore("siteStore", {
       agentType: Constants.AGENT_TYPE.Enums.Cash,
       is_bulk_data: 0,
       agent_code: "",
-      bo_ai_helper: 0
+      bo_ai_helper: 0,
+      wallet_type_bonus_flag: false
     }
   },
   getters: {
@@ -58,6 +59,7 @@ export const useSiteStore = defineStore("siteStore", {
 
       this.is_bulk_data = data.is_bulk_data ? data.is_bulk_data : 0
       this.agent_code = data.agent_code ? data.agent_code : ""
+      this.wallet_type_bonus_flag = data.wallet_type_bonus_flag
     }
   },
   persist: false
