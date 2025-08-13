@@ -908,16 +908,45 @@
     return [...list]
   })
   //錢包類型
-  const bounsDropdownList = computed(() => {
-    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+  const bounsDropdownList = ref<{ label: string; value: number; disable: boolean }[]>([])
+
+  // 更新 bounsDropdownList 的函數
+  const updateBounsDropdownList = () => {
+    console.log("更新 bounsDropdownList，walletSwitch:", walletSwitch.value)
+    bounsDropdownList.value = numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      console.log("item", item, BONUS_WALLET_TYPE.Enums.BONUS, walletSwitch.value)
       const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
       return {
         label,
         value: item as number,
-        disable: !walletSwitch && item === BONUS_WALLET_TYPE.Enums.BONUS
+        disable: !walletSwitch.value && item === BONUS_WALLET_TYPE.Enums.BONUS
       }
     })
-  })
+    console.log("bounsDropdownList 已更新，包含", bounsDropdownList.value.length, "個選項")
+  }
+
+  // 監聽 walletSwitch 變化，強制更新 bounsDropdownList
+  watch(
+    walletSwitch,
+    (newWalletSwitch) => {
+      console.log("walletSwitch 已更新:", newWalletSwitch)
+      updateBounsDropdownList()
+    },
+    { immediate: true }
+  )
+
+  // 監聽 siteStore 的變化，強制更新相關的 ref 屬性
+  watch(
+    () => siteStore.wallet_type_bonus_flag,
+    (newFlag) => {
+      console.log("siteStore.wallet_type_bonus_flag 已更新:", newFlag)
+      // 延遲一下更新，確保 walletSwitch 已經同步
+      setTimeout(() => {
+        updateBounsDropdownList()
+      }, 50)
+    },
+    { immediate: true }
+  )
   // 自動派發
   const autoPayoutOptions = computed(() => [
     {
@@ -978,32 +1007,6 @@
         // 免费游戏类型：设为 undefined
         form.value.wallet_type = undefined
       }
-    },
-    { immediate: true }
-  )
-
-  // 監聽 walletSwitch 變化，確保 bounsDropdownList 正確更新
-  watch(
-    walletSwitch,
-    (newWalletSwitch) => {
-      console.log("walletSwitch 已更新:", newWalletSwitch)
-      console.log("bounsDropdownList 將重新計算，包含", bounsDropdownList.value.length, "個選項")
-      // 強制觸發 bounsDropdownList 的重新計算
-      // 由於 bounsDropdownList 是 computed，它會自動重新計算
-    },
-    { immediate: true }
-  )
-
-  // 強制更新 bounsDropdownList 的機制
-  const forceUpdateDropdown = ref(0)
-
-  // 監聽 siteStore 的變化，強制更新相關的 computed 屬性
-  watch(
-    () => siteStore.wallet_type_bonus_flag,
-    (newFlag) => {
-      console.log("siteStore.wallet_type_bonus_flag 已更新:", newFlag)
-      // 強制觸發更新
-      forceUpdateDropdown.value++
     },
     { immediate: true }
   )
