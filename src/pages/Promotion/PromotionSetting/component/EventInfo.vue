@@ -175,7 +175,7 @@
         <!--錢包類型-->
         <div
           v-if="
-            form.type !== EVENT_TYPE.Enums.CustomizeBonus && walletSwitch && form.prize_type === PRIZE_TYPE.Enums.CASH
+            form.type !== EVENT_TYPE.Enums.CustomizeBonus && form.prize_type === PRIZE_TYPE.Enums.CASH
           "
           class="col-2"
         >
@@ -909,7 +909,8 @@
       const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
       return {
         label,
-        value: item as number
+        value: item as number,
+        disable: !walletSwitch && item === BONUS_WALLET_TYPE.Enums.BONUS
       }
     })
   })
