@@ -545,6 +545,9 @@
   watch(
     () => form.value.prize_type,
     (newPrizeType) => {
+      if (!form.value.reward || form.value.reward.length === 0) {
+        form.value.reward = [{}]
+      }
       if (
         form.value.type === EVENT_TYPE.Enums.RegisterBonus &&
         newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
@@ -790,7 +793,8 @@
 
   // 多語系（套用）
   const languageList = computed(() => {
-    const languageList = siteStore.langList
+    console.log("siteStore.langList", siteStore.langList)
+    const languageList = siteStore.boLangList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
