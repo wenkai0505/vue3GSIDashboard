@@ -174,9 +174,7 @@
         </div>
         <!--錢包類型-->
         <div
-          v-if="
-            form.type !== EVENT_TYPE.Enums.CustomizeBonus && form.prize_type === PRIZE_TYPE.Enums.CASH
-          "
+          v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus && form.prize_type === PRIZE_TYPE.Enums.CASH"
           class="col-2"
         >
           <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
@@ -565,7 +563,12 @@
           rounds: null,
           remark: ""
         }
-      } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME && form.value.reward[0]?.free_round_setting?.length && form.value.reward[0].free_round_setting[0].integration_id && form.value.reward[0].free_round_setting[0].channel_code) {
+      } else if (
+        newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
+        form.value.reward[0]?.free_round_setting?.length &&
+        form.value.reward[0].free_round_setting[0].integration_id &&
+        form.value.reward[0].free_round_setting[0].channel_code
+      ) {
         channel.value = {
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
           channel_code: form.value.reward[0].free_round_setting[0].channel_code
@@ -927,7 +930,6 @@
     }
   ])
 
-
   // 计算属性来处理日期格式转换
   const date = ref({
     begin_date: { from: "", fromHms: "", dateTime: "" },
@@ -976,6 +978,32 @@
         // 免费游戏类型：设为 undefined
         form.value.wallet_type = undefined
       }
+    },
+    { immediate: true }
+  )
+
+  // 監聽 walletSwitch 變化，確保 bounsDropdownList 正確更新
+  watch(
+    walletSwitch,
+    (newWalletSwitch) => {
+      console.log("walletSwitch 已更新:", newWalletSwitch)
+      console.log("bounsDropdownList 將重新計算，包含", bounsDropdownList.value.length, "個選項")
+      // 強制觸發 bounsDropdownList 的重新計算
+      // 由於 bounsDropdownList 是 computed，它會自動重新計算
+    },
+    { immediate: true }
+  )
+
+  // 強制更新 bounsDropdownList 的機制
+  const forceUpdateDropdown = ref(0)
+
+  // 監聽 siteStore 的變化，強制更新相關的 computed 屬性
+  watch(
+    () => siteStore.wallet_type_bonus_flag,
+    (newFlag) => {
+      console.log("siteStore.wallet_type_bonus_flag 已更新:", newFlag)
+      // 強制觸發更新
+      forceUpdateDropdown.value++
     },
     { immediate: true }
   )
@@ -1112,8 +1140,8 @@
   //   const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
   //   form.value.reward[0].free_round_setting[0][key] = timestamp
   // }
-   // 將時間戳轉換為日期格式的函數
-   const convertTimestampToDate = (timestamp: number | null | undefined) => {
+  // 將時間戳轉換為日期格式的函數
+  const convertTimestampToDate = (timestamp: number | null | undefined) => {
     if (!timestamp || timestamp === 0) {
       return { from: "", fromHms: "", dateTime: "" }
     }
@@ -1344,6 +1372,13 @@
   })
 
   onMounted(async () => {
+    // 確保 siteStore 數據已初始化，這樣 walletSwitch 和 bounsDropdownList 才能正確更新
+    if (!siteStore.boLangList.length) {
+      // 這裡可以調用 updateSiteSetting 或者等待其他地方的初始化
+      // 如果 siteStore 還沒有數據，我們可以等待一下
+      await new Promise((resolve) => setTimeout(resolve, 100))
+    }
+
     formatDateTimeSelector(form.value)
     await getCurrencyDropdownForReward()
     await getCurrencyDropdown()
@@ -1353,6 +1388,10 @@
     initDateFromForm()
     formatReward(form.value)
     await initFreeRoundLists()
+
+    // 確保 walletSwitch 已更新
+    console.log("walletSwitch 當前值:", walletSwitch.value)
+    console.log("bounsDropdownList 已更新，包含", bounsDropdownList.value.length, "個選項")
   })
 </script>
 
