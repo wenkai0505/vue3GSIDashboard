@@ -24,9 +24,9 @@ export const usePromotionStore = defineStore("promotionStore", {
     initPromotionItem() {
       const languageStore = useLanguageStore()
       const currentLang = languageStore.currentLanguageOption.backendKey || LANGUAGE_TYPE.Enums.CN
-
+      console.log("langList", siteStore.langList)
       // 從 siteStore 取得可用的語系列表
-      const availableLanguages = siteStore.boLangLabels || [currentLang]
+      const availableLanguages = siteStore.langList || [currentLang]
       console.log("availableLanguages", availableLanguages)
       this.promotionItem = {
         type: EVENT_TYPE.Enums.DepositBonus,
@@ -39,7 +39,7 @@ export const usePromotionStore = defineStore("promotionStore", {
         auto_payout: false,
         audit_rate: 0,
         info: availableLanguages.map((lang) => ({
-          lang: lang as LANGUAGE_TYPE.Enums,
+          lang: lang.label as LANGUAGE_TYPE.Enums,
           title: "",
           content: "",
           image: ""

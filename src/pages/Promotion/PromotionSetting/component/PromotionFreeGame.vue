@@ -369,7 +369,8 @@
       const response = await getFreeRoundGamesBetScales({
         currency_id: currencyId,
         product_code: productCode,
-        game_code: gameCode
+        game_code: gameCode,
+        channel_code: channel.value.channel_code
       })
       if (response?.data?.betPerLineScales) {
         betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({

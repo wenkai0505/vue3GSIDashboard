@@ -164,6 +164,7 @@
         console.log("form.value.reward", form.value.reward)
         const { search, status } = useSearch(AddPromotionItem)
         if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+          form.value.reward[0].free_round_setting[0].rounds = parseInt(form.value.reward[0].free_round_setting[0].rounds)
           form.value.reward.length = 1
         }
         await search(form.value)

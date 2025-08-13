@@ -553,6 +553,7 @@
         newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
         !form.value.reward[0]?.free_round_setting?.length
       ) {
+        form.value.reward[0] = {}
         form.value.reward[0].free_round_setting = []
         form.value.reward[0].free_round_setting[0] = {
           begin_date: 0,
@@ -794,7 +795,7 @@
   // 多語系（套用）
   const languageList = computed(() => {
     console.log("siteStore.langList", siteStore.langList)
-    const languageList = siteStore.boLangList
+    const languageList = siteStore.langList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
@@ -1110,7 +1111,8 @@
       const response = await getFreeRoundGamesBetScales({
         currency_id: currencyId,
         product_code: productCode,
-        game_code: gameCode
+        game_code: gameCode,
+        channel_code: channel.value.channel_code
       })
       if (response?.data?.betPerLineScales) {
         betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
@@ -1326,11 +1328,9 @@
   )
   watch(languageList, (newValue) => {
     // 优先使用当前语系，如果当前语系不在列表中则使用第一个
-    const currentLang = languageStore.currentLanguageOption.backendKey
-    const langExists = newValue.some((lang) => lang.label === currentLang)
-    language.current = langExists ? currentLang : newValue[0]?.label
+    language.current = newValue[0]?.label
     language.apply = newValue[0]?.value
-  })
+  }, { immediate: true })
 
   watchEffect(async () => {
     // 在編輯模式下，跳過沿用設定的 API 調用，避免重複獲取數據
@@ -1380,7 +1380,7 @@
 
   onMounted(async () => {
     // 確保 siteStore 數據已初始化，這樣 walletSwitch 和 bounsDropdownList 才能正確更新
-    if (!siteStore.boLangList.length) {
+    if (!siteStore.langList.length) {
       // 這裡可以調用 updateSiteSetting 或者等待其他地方的初始化
       // 如果 siteStore 還沒有數據，我們可以等待一下
       await new Promise((resolve) => setTimeout(resolve, 100))
