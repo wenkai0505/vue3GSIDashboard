@@ -146,13 +146,7 @@
   const { promotionItem: form } = storeToRefs(store)
   if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME && !form.value.reward[0]?.free_round_setting?.length) {
     form.value.reward.length = 1
-    form.value.reward[0] = {
-      amount: null,
-      condition: null,
-      currency: "",
-      limit: "",
-      type: 2
-    }
+    form.value.reward[0] = {}
     form.value.reward[0].free_round_setting = []
     form.value.reward[0].free_round_setting[0] = {
       begin_date: 0,
@@ -247,11 +241,6 @@
       if (newChannel) {
         if (!form.value.reward || !form.value.reward.length) {
           form.value.reward = [{
-            amount: null,
-            condition: null,
-            currency: "",
-            limit: "",
-            type: 2,
             free_round_setting: []
           }]
         }

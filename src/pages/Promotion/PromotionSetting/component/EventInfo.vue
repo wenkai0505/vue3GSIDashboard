@@ -546,7 +546,7 @@
     () => form.value.prize_type,
     (newPrizeType) => {
       if (!form.value.reward || form.value.reward.length === 0) {
-        form.value.reward = [{}]
+        form.value.reward = []
       }
       if (
         form.value.type === EVENT_TYPE.Enums.RegisterBonus &&
@@ -989,7 +989,7 @@
     currency: string
     amount: string
     reward: Request.PromotionRewardItem[]
-  }>({ currency: "", amount: "0", reward: [] })
+  }>({})
   const currencyDropdown = reactive<{
     list: {
       label: string
