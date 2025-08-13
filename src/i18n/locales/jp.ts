@@ -1716,7 +1716,7 @@ export default {
     "XOF": "フランス領太平洋地域",
     "XPF": "イエメン",
     "YER": "ウルグアイ",
-    "ZWL": ""
+    "ZWL": "ジンバブエ"
   },
   "statistics_label": {
     "today_betting": "今日の賭け",

@@ -1701,7 +1701,8 @@ export default {
     "XDR": "",
     "XOF": "",
     "XPF": "",
-    "YER": ""
+    "YER": "",
+    "ZWL": ""
   },
   "statistics_label": {
     "today_betting": "",

@@ -1716,7 +1716,7 @@ export default {
     "XOF": "ดินแดนฝรั่งเศสในแปซิฟิก",
     "XPF": "เยเมน",
     "YER": "อุรุกวัย",
-    "ZWL": ""
+    "ZWL": "ซิมบับเว"
   },
   "statistics_label": {
     "today_betting": "เดิมพันวันนี้",

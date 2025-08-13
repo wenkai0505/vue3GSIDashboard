@@ -1716,7 +1716,7 @@ export default {
     "XOF": "法属太平洋属地",
     "XPF": "也门",
     "YER": "乌拉圭",
-    "ZWL": ""
+    "ZWL": "津巴布韦"
   },
   "statistics_label": {
     "today_betting": "今日投注",
