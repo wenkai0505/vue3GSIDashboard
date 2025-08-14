@@ -2037,6 +2037,7 @@ export type GetFreeRoundGamesBetScales = {
   currency_id: number
   game_code: string
   product_code: number
+  channel_code: string
 }
 
 export type AddFreeRound = {

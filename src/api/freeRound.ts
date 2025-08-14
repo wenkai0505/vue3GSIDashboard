@@ -58,7 +58,7 @@ export const deleteFreeRound = (bonus_code: string) => {
 export const getFreeRoundGamesBetScales = (params : Request.GetFreeRoundGamesBetScales) => {
   return get<Response.GetFreeRoundGamesBetScales>(
     "/free_round/games_bet_scales",
-    { product_code: params.product_code, game_code: params.game_code, currency_id: params.currency_id },
+    { product_code: params.product_code, game_code: params.game_code, currency_id: params.currency_id, channel_code: params.channel_code },
     {
       name: "getFreeRoundProduct"
     }

@@ -144,6 +144,11 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
+
+  // 確保 form 是響應式的
+  if (!form.value) {
+    form.value = store.promotionItem
+  }
   if (
     form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME &&
     (!form.value.reward?.length || !form.value.reward[0]?.free_round_setting?.length)
@@ -204,7 +209,7 @@
     () => form.value.prize_type,
     (newPrizeType) => {
       if (
-        form.value.reward[0]?.free_round_setting?.length &&
+        form.value.reward?.[0]?.free_round_setting?.length &&
         form.value.reward[0].free_round_setting[0].integration_id &&
         form.value.reward[0].free_round_setting[0].channel_code
       ) {
@@ -226,6 +231,12 @@
         if (!form.value.reward || !form.value.reward.length) {
           form.value.reward = [
             {
+              amount: 0,
+              condition: 0,
+              currency: "",
+              level: 0,
+              type: 2,
+              limit: 0,
               free_round_setting: []
             }
           ]
@@ -254,8 +265,10 @@
         }
 
         // 更新 integration_id 和 channel_code
-        form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
-        form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
+        if (channel.value) {
+          form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
+          form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
+        }
         console.log("form.value.reward[0].free_round_setting", form.value.reward[0].free_round_setting)
       }
     },
@@ -395,7 +408,7 @@
     try {
       const { data: channelData } = await getFreeRoundChannelCode(1)
       channelList.value = (channelData as any).map((item: { integration_id: number; channel_code: string }) => ({
-        value: { integration_id: item.integration_id, channel_code: item.channel_code },
+        value: item,
         label: item.channel_code
       }))
     } catch (error) {
