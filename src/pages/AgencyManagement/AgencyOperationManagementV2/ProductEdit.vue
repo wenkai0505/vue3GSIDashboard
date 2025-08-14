@@ -13,7 +13,7 @@
         </q-card-section>
 
         <q-card-section>
-          <query :configs="queryConfigs" @query-update="onSubmit">
+          <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
             <template #mainContent>
               <div class="row q-mb-md justify-start">
                 <q-select
@@ -157,7 +157,7 @@
   const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
     return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
   })
-  const { search, spinShow, isSuccess, tableData } = useSearch(GetAgencyManagementProduct)
+  const { search, spinShow, totalSize, tableData } = useSearch(GetAgencyManagementProduct)
 
   let catchQueryForm: Request.GetAgentProductListV2
   const id = route.params.id as string
