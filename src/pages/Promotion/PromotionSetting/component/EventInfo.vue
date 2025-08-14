@@ -525,6 +525,19 @@
   const channelLoading = ref(false)
   const channel = ref<{ integration_id: number; channel_code: string } | null>(null)
 
+  const productList = ref<{ lab  const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
+  // 沿用設定
+  const inheritEventId = ref(0)
+  const promotionList = ref<Response.GetPromotionList>([])
+  const promotionDetail = ref<Response.PromotionDetail[]>([])
+  console.log("form", form.value)
+  // 免费游戏相关变量
+  const productLoading = ref(false)
+  const gameLoading = ref(false)
+  const betPerLineLoading = ref(false)
+  const channelLoading = ref(false)
+  const channel = ref<{ integration_id: number; channel_code: string } | null>(null)
+
   const productList = ref<{ label: string; value: number }[]>([
     {
       label: "",
@@ -616,26 +629,7 @@
         // 确保 free_round_setting 数组存在
         if (!form.value.reward[0].free_round_setting) {
           form.value.reward[0].free_round_setting = []
-        }
-
-        // 确保数组中有第一个元素
-        if (form.value.reward[0].free_round_setting.length === 0) {
-          form.value.reward[0].free_round_setting.push({
-            integration_id: null,
-            currency_id: null,
-            channel_code: null,
-            product_code: null,
-            game_code: "",
-            bet_per_line: "",
-            begin_date: 0,
-            end_date: 0,
-            rounds: null,
-            remark: ""
-          })
-        }
-
-        // 更新 integration_id 和 channel_code
-        if (channel.value) {
+              if (channel.value) {
           form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
           form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
         }
@@ -728,7 +722,7 @@
       form.value.info = filtered.map((e: Response.PromotionDetail) => {
         delete e.promotions_id
         if (e.image.includes("uploads")) {
-          e.image = `${VITE_APP_BASE_API}/${e.image}`
+          e.image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${e.image}`
         }
         return e
       })
@@ -1019,7 +1013,18 @@
         if (!form.value.reward || !form.value.reward.length) {
           form.value.reward = [
             {
-              free_round_setting: [{}]
+              free_round_setting: [{
+                integration_id: null,
+                currency_id: null,
+                channel_code: null,
+                product_code: null,
+                game_code: "",
+                bet_per_line: "",
+                begin_date: null,
+                end_date: null,
+                rounds: null,
+                remark: ""
+              }]
             }
           ]
         } else if (!form.value.reward[0]?.free_round_setting?.length) {
@@ -1027,7 +1032,18 @@
           if (!form.value.reward[0].free_round_setting) {
             form.value.reward[0].free_round_setting = []
           }
-          form.value.reward[0].free_round_setting[0] = {}
+          form.value.reward[0].free_round_setting[0] = {
+            integration_id: null,
+            currency_id: null,
+            channel_code: null,
+            product_code: null,
+            game_code: "",
+            bet_per_line: "",
+            begin_date: null,
+            end_date: null,
+            rounds: null,
+            remark: ""
+          }
         }
       }
     },
@@ -1353,57 +1369,24 @@
     },
     { immediate: true }
   )
-
-  watchEffect(async () => {
-    // 在編輯模式下，跳過沿用設定的 API 調用，避免重複獲取數據
-    if (form.value.mode === "edit") {
-      console.log("編輯模式，跳過沿用設定的 API 調用")
-      return
-    }
-
-    // 沿用設定 - 只在新增模式下執行
-    const payload = {
-      type: form.value.type
-    }
-
-    const { code, data } = await getPromotionList(payload)
-    if (code === 0) {
-      promotionList.value = [...data.list]
-      if (data.list.length > 0) {
-        inheritEventId.value = data.list[0].id
-        console.log("watchEffect triggered:", {
-          promotionList: promotionList.value,
-          inheritEventId: inheritEventId.value
-        })
-      } else {
-        inheritEventId.value = 0
-      }
-    }
-
-    // 獲取沿用設定的詳細數據
-    if (inheritEventId.value) {
-      const { code, data } = await getPromotionDetail(inheritEventId.value)
-      if (code === 0) {
-        promotionDetail.value = [...data.details]
-        console.log("Promotion details updated:", promotionDetail.value)
-
-        if (data.details.length > 0) {
-          inheritEventId.value = data.id
-        } else {
-          inheritEventId.value = 0
+   const rewardItem: Request.PromotionRewardItem = {
+          currency: newValue.currency,
+          amount: parseFloat(newValue.amount),
+          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+          condition: 0,
+          limit: ""
         }
+        form.value.reward[0] = rewardItem
       }
-    }
-  })
-
-  watch(form.value.reward, (newValue) => {
-    console.log("form.value.reward", newValue)
-  })
-
-  onMounted(async () => {
-    // 確保 siteStore 數據已初始化，這樣 walletSwitch 和 bounsDropdownList 才能正確更新
-    if (!siteStore.langList.length) {
-      // 這裡可以調用 updateSiteSetting 或者等待其他地方的初始化
+    },
+    { deep: true }
+  )
+  watch(languageList, (newValue) => {
+    // 优先使用当前语系，如果当前语系不在列表中则使用第一个
+    language.current = newValue[0]?.label
+    language.apply = newValue[0]?.value
+  }, { immediate: true })
+eSiteSetting 或者等待其他地方的初始化
       // 如果 siteStore 還沒有數據，我們可以等待一下
       await new Promise((resolve) => setTimeout(resolve, 100))
     }
