@@ -204,25 +204,6 @@
     () => form.value.prize_type,
     (newPrizeType) => {
       if (
-        form.value.type === EVENT_TYPE.Enums.RegisterBonus &&
-        newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
-        !form.value.reward[0]?.free_round_setting?.length
-      ) {
-        form.value.reward[0].free_round_setting = []
-        form.value.reward[0].free_round_setting[0] = {
-          begin_date: 0,
-          end_date: 0,
-          bet_per_line: "",
-          channel_code: null,
-          currency_id: null,
-          game_code: "",
-          integration_id: null,
-          product_code: null,
-          rounds: null,
-          remark: ""
-        }
-      } else if (
-        newPrizeType === PRIZE_TYPE.Enums.FREE_GAME &&
         form.value.reward[0]?.free_round_setting?.length &&
         form.value.reward[0].free_round_setting[0].integration_id &&
         form.value.reward[0].free_round_setting[0].channel_code
