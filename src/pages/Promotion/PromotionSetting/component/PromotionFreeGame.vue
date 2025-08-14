@@ -144,8 +144,11 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-  if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME && !form.value.reward[0]?.free_round_setting?.length) {
-    form.value.reward.length = 1
+  if (
+    form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME &&
+    (!form.value.reward?.length || !form.value.reward[0]?.free_round_setting?.length)
+  ) {
+    form.value.reward = []
     form.value.reward[0] = {}
     form.value.reward[0].free_round_setting = []
     form.value.reward[0].free_round_setting[0] = {
@@ -240,9 +243,11 @@
       console.log("newChannel", newChannel)
       if (newChannel) {
         if (!form.value.reward || !form.value.reward.length) {
-          form.value.reward = [{
-            free_round_setting: []
-          }]
+          form.value.reward = [
+            {
+              free_round_setting: []
+            }
+          ]
         }
         // 确保 free_round_setting 数组存在
         if (!form.value.reward[0]?.free_round_setting) {
@@ -251,18 +256,20 @@
 
         // 确保数组中有第一个元素
         if (form.value.reward[0].free_round_setting.length === 0) {
-          form.value.reward[0].free_round_setting = [{
-            integration_id: null,
-            currency_id: null,
-            channel_code: null,
-            product_code: null,
-            game_code: "",
-            bet_per_line: "",
-            begin_date: null,
-            end_date: null,
-            rounds: null,
-            remark: ""
-          }]
+          form.value.reward[0].free_round_setting = [
+            {
+              integration_id: null,
+              currency_id: null,
+              channel_code: null,
+              product_code: null,
+              game_code: "",
+              bet_per_line: "",
+              begin_date: null,
+              end_date: null,
+              rounds: null,
+              remark: ""
+            }
+          ]
         }
 
         // 更新 integration_id 和 channel_code
