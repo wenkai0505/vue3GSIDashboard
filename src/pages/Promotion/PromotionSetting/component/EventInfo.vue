@@ -635,8 +635,10 @@
         }
 
         // 更新 integration_id 和 channel_code
-        form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
-        form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
+        if (channel.value) {
+          form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
+          form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
+        }
         console.log(form.value.reward[0].free_round_setting[0])
       }
     },
@@ -1005,12 +1007,28 @@
     () => form.value.prize_type,
     (newPrizeType) => {
       console.log("newPrizeType", newPrizeType)
+      console.log("form.value", form.value)
       if (newPrizeType === PRIZE_TYPE.Enums.CASH) {
         // 现金类型：初始化为一般钱包
         form.value.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
       } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME) {
         // 免费游戏类型：设为 undefined
-        form.value.wallet_type = undefined
+        form.value.wallet_type = 0
+
+        // 如果 reward 沒有資料，初始化 FREE_GAME 的資料結構
+        if (!form.value.reward || !form.value.reward.length) {
+          form.value.reward = [
+            {
+              free_round_setting: [{}]
+            }
+          ]
+        } else if (!form.value.reward[0]?.free_round_setting?.length) {
+          // 如果 reward 存在但 free_round_setting 沒有資料，初始化 free_round_setting
+          if (!form.value.reward[0].free_round_setting) {
+            form.value.reward[0].free_round_setting = []
+          }
+          form.value.reward[0].free_round_setting[0] = {}
+        }
       }
     },
     { immediate: true }
@@ -1326,11 +1344,15 @@
     },
     { deep: true }
   )
-  watch(languageList, (newValue) => {
-    // 优先使用当前语系，如果当前语系不在列表中则使用第一个
-    language.current = newValue[0]?.label
-    language.apply = newValue[0]?.value
-  }, { immediate: true })
+  watch(
+    languageList,
+    (newValue) => {
+      // 优先使用当前语系，如果当前语系不在列表中则使用第一个
+      language.current = newValue[0]?.label
+      language.apply = newValue[0]?.value
+    },
+    { immediate: true }
+  )
 
   watchEffect(async () => {
     // 在編輯模式下，跳過沿用設定的 API 調用，避免重複獲取數據
