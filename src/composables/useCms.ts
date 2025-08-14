@@ -630,7 +630,10 @@ export function useCms() {
   async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
-    const payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
+    payload = removePrefixDeep(payload, `gsi/dev/devm/`)
+
     await search(payload)
     isLoading.value = false
     if (status.value) {
