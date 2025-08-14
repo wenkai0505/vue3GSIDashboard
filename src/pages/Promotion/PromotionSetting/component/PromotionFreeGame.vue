@@ -149,13 +149,32 @@
   if (!form.value) {
     form.value = store.promotionItem
   }
-  if (
-    form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME &&
-    (!form.value.reward?.length || !form.value.reward[0]?.free_round_setting?.length)
-  ) {
+
+  // 確保 reward 數組存在
+  if (!form.value.reward) {
     form.value.reward = []
-    form.value.reward[0] = {}
+  }
+
+  // 確保 reward[0] 存在
+  if (!form.value.reward[0]) {
+    form.value.reward[0] = {
+      amount: 0,
+      condition: 0,
+      currency: "",
+      level: 0,
+      type: 2,
+      limit: 0,
+      free_round_setting: []
+    }
+  }
+
+  // 確保 free_round_setting 數組存在
+  if (!form.value.reward[0].free_round_setting) {
     form.value.reward[0].free_round_setting = []
+  }
+
+  // 確保 free_round_setting[0] 存在
+  if (!form.value.reward[0].free_round_setting[0]) {
     form.value.reward[0].free_round_setting[0] = {
       begin_date: 0,
       end_date: 0,
@@ -222,48 +241,13 @@
     },
     { immediate: true }
   )
+
   // 監聽 channel 變化，更新到 form.reward[0].free_round_setting
   watch(
     channel,
     (newChannel) => {
       console.log("newChannel", newChannel)
       if (newChannel) {
-        if (!form.value.reward || !form.value.reward.length) {
-          form.value.reward = [
-            {
-              amount: 0,
-              condition: 0,
-              currency: "",
-              level: 0,
-              type: 2,
-              limit: 0,
-              free_round_setting: []
-            }
-          ]
-        }
-        // 确保 free_round_setting 数组存在
-        if (!form.value.reward[0]?.free_round_setting) {
-          form.value.reward[0].free_round_setting = []
-        }
-
-        // 确保数组中有第一个元素
-        if (form.value.reward[0].free_round_setting.length === 0) {
-          form.value.reward[0].free_round_setting = [
-            {
-              integration_id: null,
-              currency_id: null,
-              channel_code: null,
-              product_code: null,
-              game_code: "",
-              bet_per_line: "",
-              begin_date: null,
-              end_date: null,
-              rounds: null,
-              remark: ""
-            }
-          ]
-        }
-
         // 更新 integration_id 和 channel_code
         if (channel.value) {
           form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
@@ -371,7 +355,7 @@
         currency_id: currencyId,
         product_code: productCode,
         game_code: gameCode,
-        channel_code: channel.value.channel_code
+        channel_code: channel.value?.channel_code || ""
       })
       if (response?.data?.betPerLineScales) {
         betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
@@ -418,7 +402,8 @@
     }
   }
 
-  function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
+  // 日期變更處理函數
+  const onDateChange = (value: { from: string; fromHms: string }, key: "begin_date" | "end_date") => {
     // 将日期时间字符串转换为 Unix 时间戳
     const dateTimeString = `${value.from} ${value.fromHms}`
     const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
@@ -428,12 +413,6 @@
     // 同步更新 date 值，保持顯示一致
     date.value[key] = { from: value.from, fromHms: value.fromHms, dateTime: dateTimeString }
   }
-  // function onDateChange(value: { from: string; fromHms: string }, key: "begin_date" | "end_date") {
-  //   if (begin_date && !beginDateObject) {
-  //     begin_date = { from: "", fromHms: "", dateTime: "" } // 確保它是物件
-  //   }
-  //   beginDateObject[key].dateTime = `${value.from} ${value.fromHms}`
-  // }
 
   const onCurrencyChange = async (currencyId: number) => {
     // 重置产品和游戏选择
