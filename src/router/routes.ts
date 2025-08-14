@@ -1890,12 +1890,12 @@ export const routes: RouteRecordRaw[] = [
                 PERMISSION.Enums.M_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.A_F_PRODUCT_SWITCH
               ],
-              name: "ProductEntranceMap"
+              name: "ProductEntranceMapV2"
             },
             children: [
               {
                 path: "",
-                name: "ProductEntranceMap",
+                name: "ProductEntranceMapV2",
                 component: () => import("pages/Product/EntranceMap/List.vue"),
                 meta: {}
               }
