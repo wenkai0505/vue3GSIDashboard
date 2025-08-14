@@ -2898,9 +2898,9 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/FreeRound/List.vue")
               }
             ]
-          },
+          }
         ]
-      },
+      }
     ]
   },
 

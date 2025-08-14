@@ -4,6 +4,7 @@ import type * as CURRENCY_TYPE from "@/utils/constants/currency"
 import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
+import { getMemberAnnouncementType } from "@/api/announcement"
 import { getGameNameDropdown } from "@/api/game"
 import { getCurrencyList, getCustomerServiceList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
@@ -121,17 +122,18 @@ export const useQueryStore = defineStore("queryStore", {
       permissionList: {} as PermissionList,
       accountFlowType: [] as Array<{ label: string; value: number }>,
       memberTags: [] as Response.MemberTags[],
+      MemberAnnounceType: [] as Array<{ label: string; value: number }>,
       reloadIntervalDropdown: [
         {
-          label: 'no_reload',
+          label: "no_reload",
           value: 0
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 15
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 30
         }
       ] as DropdownType[]
@@ -529,6 +531,25 @@ export const useQueryStore = defineStore("queryStore", {
       this.accountFlowType = data.map((e) => {
         const label = e.wallet_trans_type
         const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getMemberAnnounceType() {
+      if (this.MemberAnnounceType.length) {
+        return
+      }
+      const { data } = await getMemberAnnouncementType()
+      if (!data || !data.length) {
+        this.MemberAnnounceType.length = 0
+        return
+      }
+
+      this.MemberAnnounceType = data.map((e) => {
+        const label = String(e.name)
+        const value = e.type
         return {
           label,
           value

@@ -1,6 +1,7 @@
 import {
   ANNOUNCEMENT_OBJECT,
   ANNOUNCEMENT_TYPE,
+  ANNOUNCEMENT_MEMBER_TYPE,
   COMMISSION_GROUP,
   CURRENCY_TYPE,
   EVENT_TYPE,
@@ -1369,6 +1370,11 @@ export type dayReportRegistDetailItem = {
 export type GetDayReportDateDetailList = dayReportDateDetailItem[]
 export type GetDayReportRegistDetailList = dayReportRegistDetailItem[]
 
+export type getMemberAnnouncementType = {
+  type: number
+  name: ANNOUNCEMENT_MEMBER_TYPE.Enums
+}
+
 export type announcementItem = {
   id: number
   announcement_type: ANNOUNCEMENT_TYPE.Enums
@@ -2652,9 +2658,9 @@ export type GetFreeRoundProductGameList = {
 }
 
 export type GetFreeRoundProductItem = {
-  game_list?: GetFreeRoundProductGameList[];
-  product_code?: number;
-  product_name?: string;
+  game_list?: GetFreeRoundProductGameList[]
+  product_code?: number
+  product_name?: string
 }
 
 export type GetFreeRoundProduct = {

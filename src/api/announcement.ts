@@ -2,7 +2,100 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
 import { useCommon } from "@/hook/useCommon"
-import { format } from "date-fns"
+import { format, parse, getTime } from "date-fns"
+import { idText } from "typescript"
+
+export const getMemberList = (params: { offset: number; size: number }) => {
+  const payload = {
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberList>("/member/list", payload, {
+    name: "getMemberList"
+  })
+}
+
+export const getMemberAnnouncementType = async () => {
+  return await get<Response.getMemberAnnouncementType[]>(
+    `/announcement/member/types`,
+    {},
+    {
+      name: "getMemberAnnouncementType"
+    }
+  )
+}
+
+export const addMemberAnnouncement = async (params: Request.AddMemberAnnouncement) => {
+  let payload = {
+    type: params.type,
+    start_time:
+      typeof params.start_time === "string"
+        ? getTime(parse(params.start_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
+        : params.start_time,
+    end_time:
+      typeof params.end_time === "string"
+        ? getTime(parse(params.end_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
+        : params.end_time,
+    enable: 1,
+    details: params.details,
+    target_member_ids: params.target_member_ids
+  }
+
+  return await post<Response.GetAnnouncementList>(`/announcement/member`, payload, {
+    name: "addMemberAnnouncement"
+  })
+}
+export const updateMemberAnnouncement = async (params: Request.AddMemberAnnouncement) => {
+  let payload = {
+    id: params.id,
+    type: params.type,
+    start_time:
+      typeof params.start_time === "string"
+        ? getTime(parse(params.start_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
+        : params.start_time,
+    end_time:
+      typeof params.end_time === "string"
+        ? getTime(parse(params.end_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
+        : params.end_time,
+    enable: 1,
+    details: params.details,
+    target_member_ids: params.target_member_ids
+  }
+
+  return await put<Response.GetAnnouncementList>(`/announcement/member`, payload, {
+    name: "updateMemberAnnouncement"
+  })
+}
+export const deleteMemberAnnouncement = async (id: number) => {
+  return await deleteData<Response.GetAnnouncementList>(
+    `/announcement/member/${id}`,
+    {},
+    {
+      name: "deleteMemberAnnouncement"
+    }
+  )
+}
+
+export const getMemberAnnouncementList = async (params: Request.GetAnnouncementList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    type: params.announcementType,
+    key_word: params.keyword,
+    target_member_id: params.displayObjectType,
+    start_time: Math.floor(params.start / 1000),
+    end_time: Math.floor(params.end / 1000),
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetAnnouncementList>("/announcement/member/list", payload, {
+    name: "getMemberAnnouncementList"
+  })
+}
+export const getMemberAnnouncementDetail = async (params: { id: number }) => {
+  return await get<Response.GetAnnouncementList>("/announcement/member", params, {
+    name: "getMemberAnnouncementDetail"
+  })
+}
 
 export const getAnnouncementList = async (params: Request.GetAnnouncementList) => {
   const { genTimeFormat } = useCommon()
@@ -29,6 +122,7 @@ export const getAnnouncementDetail = async (params: Request.GetAnnouncementList)
     }
   )
 }
+
 // 公告管理总理列表
 export const getAnnouncementMasterList = async () => {
   return await get<Response.GetAnnouncementList>(
@@ -107,38 +201,4 @@ export const deleteAnnouncementDetail = async (params: Request.GetSingleAnnounce
       name: "deleteAnnouncementDetail"
     }
   )
-}
-
-export const getMemberAnnouncementList = async (params: Request.GetMemberAnnouncementList) => {
-  const fakeList: Response.GetMemberLevelSetings = [
-    {
-      id: 3,
-      announcement_type: 1,
-      title: "青銅VIP",
-      desc: 100000,
-      time: 50000
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberAnnouncementList> = {
-    code: 0,
-    msg: "",
-    data: fakeList,
-    pagination: {}
-  }
-
-  return await fakeRes
-  // 目前尚未有 api 先用上面資料
-  // const payload = {
-  //   type: params.announcementType,
-  //   target: params.displayObjectType,
-  //   start_date: params.start,
-  //   end_date: params.end,
-  //   title: params.keyword,
-  //   offset: params.offset,
-  //   size: params.size
-  // }
-  // return await get<Response.GetMemberAnnouncementList>("/announcement/member/list", payload, {
-  //   name: "getMemberAnnouncementList"
-  // })
 }
