@@ -2652,9 +2652,9 @@ export type GetFreeRoundProductGameList = {
 }
 
 export type GetFreeRoundProductItem = {
-  game_list?: GetFreeRoundProductGameList[];
-  product_code?: number;
-  product_name?: string;
+  game_list?: GetFreeRoundProductGameList[]
+  product_code?: number
+  product_name?: string
 }
 
 export type GetFreeRoundProduct = {
@@ -2663,4 +2663,22 @@ export type GetFreeRoundProduct = {
 
 export type GetFreeRoundGamesBetScales = {
   betPerLineScales: number[]
+}
+
+export type getWarningList = {
+  id?: number
+  agent_id?: number
+  currency_id?: number
+  schedule_type?: number
+  schedule_trigger_time?: string
+  lower_limit?: number | string
+  upper_limit?: number | string
+  notification_message?: string
+  is_enabled?: boolean
+  last_executed_at: undefined | string
+  exclude_list: {
+    setting_id: number
+    member_id: number
+    member_account: string
+  }[]
 }

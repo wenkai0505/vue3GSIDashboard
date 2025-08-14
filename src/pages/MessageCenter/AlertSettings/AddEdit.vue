@@ -35,8 +35,8 @@
               <q-select
                 v-model="formData.alert_interval"
                 :options="[
-                  { label: t('edit_form.daily'), value: 0 },
-                  { label: t('edit_form.realtime'), value: 1 }
+                  { label: t('edit_form.realtime'), value: 0 },
+                  { label: t('edit_form.daily'), value: 1 }
                 ]"
                 class="edit-select"
                 outlined

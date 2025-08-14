@@ -22,10 +22,25 @@
               <q-td key="currency_id" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
               </q-td>
+              <q-td key="schedule_type" :props="props">
+                <template v-if="props.row.schedule_type === 1">
+                  {{ $t("edit_form.realtime") }}
+                </template>
+                <template v-else>
+                  {{ $t("edit_form.daily") }}
+                </template>
+              </q-td>
+              <q-td key="lower_limit" :props="props">
+                {{ moneyFormat(props.row.lower_limit, 2) }}
+              </q-td>
+              <q-td key="upper_limit" :props="props">
+                {{ moneyFormat(props.row.upper_limit, 2) }}
+              </q-td>
+
               <!-- 啟/停用 -->
-              <q-td key="enabled" :props="props">
+              <q-td key="is_enabled" :props="props">
                 <q-toggle
-                  v-model="props.row.enabled"
+                  v-model="props.row.is_enabled"
                   color="green"
                   :false-value="false"
                   :true-value="true"
@@ -45,6 +60,10 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
+                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
+                <q-btn class="q-mr-xs" color="grey" @click="onDelete(props.row)">
+                  {{ $t("btn.remove") }}
+                </q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -77,7 +96,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { getInvitationBounsList, deletePromotionItem } from "@/api/invitationBouns"
+  import { getWarningList, updateWarningEnabled, deleteWarning } from "@/api/warningSetting"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { CURRENCY_TYPE, REWARD_TYPE } from "@/utils/constants"
@@ -94,7 +113,7 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const invitationBonusStore = useInvitationBonusStore()
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   const languageStore = useLanguageStore()
   const {
@@ -129,15 +148,15 @@
         align: "center"
       },
       {
-        name: "alert_interval",
-        label: t("query_params.alert_interval"),
-        field: "alert_interval",
+        name: "schedule_type",
+        label: t("table_header.alert_interval"),
+        field: "schedule_type",
         sortable: false,
         align: "center"
       },
       {
         name: "alert_lower_limit",
-        label: t("query_params.alert_lower_limit"),
+        label: t("table_header.alert_lower_limit"),
         field: "alert_lower_limit",
         sortable: false,
         align: "center"
@@ -150,9 +169,9 @@
         align: "center"
       },
       {
-        name: "enabled",
+        name: "is_enabled",
         label: t("table_header.enable_or_disable"),
-        field: "enabled",
+        field: "is_enabled",
         sortable: false,
         align: "center"
       },
@@ -179,9 +198,9 @@
     return baseConfig
   })
 
-  let { search, tableData, totalSize } = useSearch(getInvitationBounsList)
-  let catchQueryForm: Request.GetInvitationBonusList
-  async function onSubmit(queryForm: Request.GetInvitationBonusList) {
+  let { search, tableData, totalSize } = useSearch(getWarningList)
+  let catchQueryForm: Request.getWarningList
+  async function onSubmit(queryForm: Request.getWarningList) {
     catchQueryForm = queryForm
     await search(queryForm)
   }
@@ -201,46 +220,40 @@
     })
   }
 
+  function onDelete(row: Request.getWarningList) {
+    dialogDataId.value = row.id
+    openDeleteDialog(row)
+  }
   async function handleDelete() {
     openDeleteLoading()
-    try {
-      const { code, msg } = await deletePromotionItem(dialogDataId.value)
-      if (code === 0) {
-        onSubmit(catchQueryForm)
-        $q.notify({
-          type: "positive",
-          message: t("message.delete_success"),
-          position: "top",
-          timeout: 300
-        })
-      } else {
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 300
-        })
-      }
-    } catch (error) {
-      closeDeleteLoading()
-    }
-    closeDeleteLoading()
-    closDeleteDialog()
-  }
 
-  const updateEnable = async (row: { id: number; enabled: boolean }) => {
-    let sendData = {
-      id: row.id,
-      enabled: row.enabled
-    }
-    const res = await updateAgentMemberCommissionSetting(sendData)
-    if (res.code === 0) {
+    const { search, status } = useSearch(deleteWarning)
+    await search(dialogDataId.value)
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
+    }
+
+    closeDeleteLoading()
+    closDeleteDialog()
+  }
+
+  const updateEnable = async (row: Request.getWarningList) => {
+    const { search, status } = useSearch(updateWarningEnabled)
+    await search(row)
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
     }
   }
 </script>
