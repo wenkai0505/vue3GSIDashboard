@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "Isi Notifikasi",
     "exclusion_list": "Daftar Pengecualian",
     "prize_distribution_type": "Tipo de distribución de premios",
-    "wallet": "Billetera"
+    "wallet": "Billetera",
+    "freeze": "Beku"
   },
   "message": {
     "success": "Sukses",

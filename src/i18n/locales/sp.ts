@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "Contenido de notificación",
     "exclusion_list": "Lista de exclusión",
     "prize_distribution_type": "Tipo de distribuição de prêmios",
-    "wallet": "Carteira"
+    "wallet": "Carteira",
+    "freeze": "Congelar"
   },
   "message": {
     "success": "Éxito",

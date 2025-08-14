@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "เนื้อหาการแจ้งเตือน",
     "exclusion_list": "รายการยกเว้น",
     "prize_distribution_type": "Loại phân phối giải thưởng",
-    "wallet": "Ví dụ"
+    "wallet": "Ví dụ",
+    "freeze": "ระงับ"
   },
   "message": {
     "success": "ความสำเร็จ",

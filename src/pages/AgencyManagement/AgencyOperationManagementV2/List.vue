@@ -153,7 +153,7 @@
       },
       {
         name: "is_ban",
-        label: t("table_header.account_status"),
+        label: t("table_header.freeze"),
         field: "is_ban",
         sortable: false,
         align: "center"

@@ -1347,7 +1347,8 @@ export default {
     "alert_lower_limit": "",
     "alert_upper_limit": "",
     "notification_content": "",
-    "exclusion_list": ""
+    "exclusion_list": "",
+    "freeze": ""
   },
   "message": {
     "success": "",

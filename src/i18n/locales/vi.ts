@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "Nội dung thông báo",
     "exclusion_list": "Danh sách loại trừ",
     "prize_distribution_type": "상금 분배 유형",
-    "wallet": "지갑"
+    "wallet": "지갑",
+    "freeze": "Đóng băng"
   },
   "message": {
     "success": "Thành công",

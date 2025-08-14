@@ -1347,7 +1347,8 @@ export default {
     "alert_lower_limit": "الحد الأدنى للتنبيه",
     "alert_upper_limit": "الحد الأقصى للتنبيه",
     "notification_content": "محتوى الإشعار",
-    "exclusion_list": "قائمة الاستبعاد"
+    "exclusion_list": "قائمة الاستبعاد",
+    "freeze": "تجميد"
   },
   "message": {
     "success": "تمت العملية بنجاح",

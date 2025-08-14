@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "Conteúdo da notificação",
     "exclusion_list": "Lista de exclusão",
     "prize_distribution_type": "Jenis pengagihan hadiah",
-    "wallet": "Dompet"
+    "wallet": "Dompet",
+    "freeze": "Congelar"
   },
   "message": {
     "success": "Sucesso",

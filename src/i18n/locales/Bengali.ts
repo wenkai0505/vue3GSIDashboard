@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "বিজ্ঞপ্তির বিষয়বস্তু",
     "exclusion_list": "বর্জন তালিকা",
     "prize_distribution_type": "পুরস্কার বিতরণ প্রকার",
-    "wallet": "ওয়ালেট"
+    "wallet": "ওয়ালেট",
+    "freeze": "ফ্রিজ"
   },
   "message": {
     "success": "সাফল্য",

@@ -1349,7 +1349,8 @@ export default {
     "alert_lower_limit": "Had Bawah Amaran",
     "alert_upper_limit": "Had Atas Amaran",
     "notification_content": "Kandungan Pemberitahuan",
-    "exclusion_list": "Senarai Pengecualian"
+    "exclusion_list": "Senarai Pengecualian",
+    "freeze": "Beku"
   },
   "message": {
     "success": "Berjaya",

@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "通知內容",
     "exclusion_list": "排除名單",
     "prize_distribution_type": "派奖类型",
-    "wallet": "钱包"
+    "wallet": "钱包",
+    "freeze": "冻结"
   },
   "message": {
     "success": "成功",

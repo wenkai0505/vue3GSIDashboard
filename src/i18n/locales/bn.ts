@@ -1349,7 +1349,8 @@ export default {
     "alert_lower_limit": "সতর্কতা নিম্ন সীমা",
     "alert_upper_limit": "সতর্কতা ঊর্ধ্ব সীমা",
     "notification_content": "বিজ্ঞপ্তির বিষয়বস্তু",
-    "exclusion_list": "বর্জন তালিকা"
+    "exclusion_list": "বর্জন তালিকা",
+    "freeze": "ফ্রিজ"
   },
   "message": {
     "success": "সফল হয়েছে",

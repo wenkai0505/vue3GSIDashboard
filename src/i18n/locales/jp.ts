@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "通知内容",
     "exclusion_list": "除外リスト",
     "prize_distribution_type": "賞品の配布タイプ",
-    "wallet": "กระเป๋าเงิน"
+    "wallet": "กระเป๋าเงิน",
+    "freeze": "凍結"
   },
   "message": {
     "success": "成功",

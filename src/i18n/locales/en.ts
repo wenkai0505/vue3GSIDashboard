@@ -1360,7 +1360,8 @@ export default {
     "notification_content": "Notification Content",
     "exclusion_list": "Exclusion List",
     "prize_distribution_type": "Prize Distribution Type",
-    "wallet": "Wallet"
+    "wallet": "Wallet",
+    "freeze": "Freeze"
   },
   "message": {
     "success": "Success",
