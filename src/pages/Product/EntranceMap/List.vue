@@ -247,6 +247,7 @@
     updateProductSort
   } from "@/api/productV2"
   import { storeToRefs } from "pinia"
+  import { useLanguageStore } from "src/stores/languageStore"
 
   const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
 
@@ -258,6 +259,7 @@
   const { envData, isAgentMode } = useEnv()
   //const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const $q = useQuasar()
+  const languageStore = useLanguageStore()
 
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
@@ -268,7 +270,7 @@
     }))
   )
 
-  const selectedLanguage = ref("")
+  const selectedLanguage = ref(langOption.value[0].value)
   const selectedGameType = ref(0)
   const selectedImgLanguage = ref("")
   const updateLanguage = (newLanguage: any) => {
@@ -309,7 +311,7 @@
       },
       {
         name: "product_code",
-        label: t("query_params.product_game_code"),
+        label: t("query_params.product_code"),
         field: "product_code",
         sortable: false,
         align: "center"
@@ -347,9 +349,11 @@
   let catchQueryForm: Request.GetEntranceMapList
   async function onSubmit(queryForm: Request.GetEntranceMapList) {
     catchQueryForm = queryForm
-    catchQueryForm.lan = selectedLanguage.value
-    catchQueryForm.game_type = selectedGameType.value
 
+    catchQueryForm.lan = selectedLanguage.value || langOption.value[0].value
+
+    catchQueryForm.game_type = selectedGameType.value
+    console.log(catchQueryForm)
     await search(queryForm)
   }
 
@@ -752,8 +756,8 @@
       }
     })
     selectedGameType.value = dropdownData.list[0].value
-    selectedLanguage.value = langOption.value[0].value
-    onSubmit(catchQueryForm)
+    //selectedLanguage.value = langOption.value[0].value
+    //onSubmit(catchQueryForm)
   })
 </script>
 

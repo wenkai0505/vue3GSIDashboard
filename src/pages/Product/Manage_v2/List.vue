@@ -202,7 +202,7 @@
   )
 
   //const selectedLanguage = ref("")
-  const selectedLanguage = ref(languageStore.currentLanguage)
+  const selectedLanguage = ref(langOption.value[0].value)
 
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
@@ -396,7 +396,10 @@
   let catchQueryForm: Request.GetGameListV2
   async function onSubmit(queryForm: Request.GetGameListV2) {
     catchQueryForm = queryForm
-    catchQueryForm.lan = selectedLanguage.value
+    console.log(langOption.value)
+    console.log(selectedLanguage.value)
+    catchQueryForm.lan = selectedLanguage.value || langOption.value[0].value
+
     await search(queryForm)
   }
   /*async function onSubmit(queryForm: Request.ProductManage) {

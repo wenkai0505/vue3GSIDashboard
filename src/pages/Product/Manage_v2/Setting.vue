@@ -226,7 +226,7 @@
     }))
   )
 
-  const selectedLanguage = ref(languageStore.currentLanguage)
+  const selectedLanguage = ref(langOption.value[0].value)
   const selectedImgLanguage = ref("")
   const updateLanguage = (newLanguage: any) => {
     selectedLanguage.value = newLanguage
