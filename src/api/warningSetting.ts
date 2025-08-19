@@ -88,7 +88,7 @@ export const deleteWarning = async (id: number) => {
 //詳細
 export const getWarningDetail = async (params: Request.getWarningDetail) => {
   const payload: Request.getWarningDetail = {
-    setting_id: params.id,
+    setting_id: params.setting_id,
     member_account: params.memberAccount,
     reason_type: params.reason_type,
     status: params.status,

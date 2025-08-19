@@ -53,7 +53,7 @@
           .map((item: { setting_id: number }) => item.setting_id)
         updateWarningStatue(result)
         if (result.length > 0) {
-          audioRef.value.play()
+          //audioRef.value.play()
         }
       }
     }

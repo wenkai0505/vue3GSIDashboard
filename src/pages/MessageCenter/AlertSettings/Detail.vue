@@ -200,7 +200,7 @@
   async function onSubmit(queryForm: Request.getWarningDetail) {
     catchQueryForm = queryForm
     catchQueryForm.setting_id = id
-    await search(queryForm)
+    await search(catchQueryForm)
   }
 
   const dialogConfigs = reactive<{
