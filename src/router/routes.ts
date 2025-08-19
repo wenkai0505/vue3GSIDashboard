@@ -2792,9 +2792,9 @@ export const routes: RouteRecordRaw[] = [
             path: "/MessageAgentCenter/AlertSettings",
             meta: {
               breadcrumb: [{ name: "告警設定", i18nKey: "menu.alert_settings", link: "/" }],
-              icon: "announcement",
+              icon: "warning_setting",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
+              permission: [PERMISSION.Enums.A_F_WARNING_SETTINGS]
             },
             children: [
               {
@@ -2821,6 +2821,14 @@ export const routes: RouteRecordRaw[] = [
                 meta: {
                   backRouteName: "AlertSettingsList",
                   disableTabs: true
+                }
+              },
+              {
+                path: "Detail/:id",
+                name: "AlertSettingsDetail",
+                component: () => import("pages/MessageCenter/AlertSettings/Detail.vue"),
+                meta: {
+                  backRouteName: "AlertSettingsList"
                 }
               }
             ]

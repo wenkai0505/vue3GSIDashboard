@@ -315,6 +315,12 @@ export type IQueryConfig = {
   /** 是否啟用「免費旋轉遊戲」 */
   useFreeRoundGame?: boolean
 
+  /** 是否啟用「告警狀態」 */
+  useWarningStatus?: boolean
+
+  /** 是否啟用「告警類別」 */
+  useWarningType?: boolean
+
   [key: string]:
     | boolean
     | string
@@ -411,6 +417,9 @@ export type IQueryParams = {
   shareholderAccount?: string
   shareholderLevel?: number
   freeRoundStatus?: number
+  warningStatus?: number
+  warningType?: number
+
   [key: string]:
     | string
     | string[]

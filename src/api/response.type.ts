@@ -2682,3 +2682,14 @@ export type getWarningList = {
     member_account: string
   }[]
 }
+export type getWarningDetail = {
+  id?: number
+  setting_id?: number
+  created_at?: string
+  member_account?: string
+  reason_type?: number
+  status?: number
+  payload: {
+    limit_value: string
+  }
+}

@@ -20,6 +20,13 @@
           <template #body="props">
             <q-tr>
               <q-td key="currency_id" :props="props">
+                <q-icon
+                  name="error"
+                  color="red"
+                  size="20px"
+                  class="q-ml-xs"
+                  v-if="warningNotifyStore.warningStatus.includes(Number(props.row.id))"
+                />
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="schedule_type" :props="props">
@@ -59,9 +66,13 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-                <q-btn class="q-mr-xs" color="grey" @click="onDelete(props.row)">
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+                  {{ $t("btn.edit") }}
+                </q-btn>
+                <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
+                  {{ $t("btn.detail") }}
+                </q-btn>
+                <q-btn flat fab-mini color="red" @click="onDelete(props.row)">
                   {{ $t("btn.remove") }}
                 </q-btn>
               </q-td>
@@ -78,7 +89,7 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
     <template #mainContent>
-      <div>{{ $t("common.sure_to_delete_event") }}</div>
+      <div>{{ $t("message.confirm_delete?") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -96,7 +107,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { getWarningList, updateWarningEnabled, deleteWarning } from "@/api/warningSetting"
+  import { getWarningList, updateWarningEnabled, deleteWarning, getWariningAlert } from "@/api/warningSetting"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { CURRENCY_TYPE, REWARD_TYPE } from "@/utils/constants"
@@ -105,6 +116,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { usePermission } from "@/hook/usePermission"
   import { useCommon } from "@/hook/useCommon"
+  import { useWarningNotifyStore } from "@/stores/warningNotifyStore"
 
   const { permission } = usePermission()
   const siteStore = useSiteStore()
@@ -114,6 +126,7 @@
   const $q = useQuasar()
   const invitationBonusStore = useInvitationBonusStore()
   const { genTimeFormat, moneyFormat } = useCommon()
+  const warningNotifyStore = useWarningNotifyStore()
 
   const languageStore = useLanguageStore()
   const {
@@ -155,16 +168,16 @@
         align: "center"
       },
       {
-        name: "alert_lower_limit",
+        name: "lower_limit",
         label: t("table_header.alert_lower_limit"),
-        field: "alert_lower_limit",
+        field: "lower_limit",
         sortable: false,
         align: "center"
       },
       {
-        name: "alert_upper_limit",
+        name: "upper_limit",
         label: t("table_header.alert_upper_limit"),
-        field: "alert_upper_limit",
+        field: "upper_limit",
         sortable: false,
         align: "center"
       },
@@ -203,13 +216,27 @@
   async function onSubmit(queryForm: Request.getWarningList) {
     catchQueryForm = queryForm
     await search(queryForm)
+    getNotification()
   }
 
-  function onAction(row: { id: number }) {
+  function onEdit(row: { id: number }) {
     router.push({
       name: "AlertSettingsEdit",
       params: {
         id: row.id
+      }
+    })
+  }
+
+  function onAction(row: { id: number; currency_id: number }) {
+    const currency = row.currency_id
+    router.push({
+      name: "AlertSettingsDetail",
+      params: {
+        id: row.id
+      },
+      query: {
+        currency
       }
     })
   }
@@ -232,7 +259,7 @@
     if (status.value) {
       $q.notify({
         type: "positive",
-        message: t("message.edit_success"),
+        message: t("message.delete_success"),
         position: "top",
         timeout: 300
       })
@@ -254,6 +281,19 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
+    }
+  }
+
+  const { updateWarningStatue } = useWarningNotifyStore()
+
+  const getNotification = async () => {
+    const { search, status, tableData } = useSearch(getWariningAlert)
+    await search()
+    if (status.value) {
+      const result = tableData.value.alert_list
+        .filter((item: { is_alert: boolean }) => item.is_alert)
+        .map((item: { setting_id: number }) => item.setting_id)
+      updateWarningStatue(result)
     }
   }
 </script>

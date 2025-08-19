@@ -11,130 +11,107 @@ export const getWarningList = async (params?: Request.getWarningList) => {
     "warning/setting/list",
     {},
     {
-      name: "getWarningList"
+      usePlatform: true
     }
   )
 }
+export const getMemberList = (params: { account: string }) => {
+  const payload = {
+    account: params.account
+  }
+  return get<Response.GetMemberList>("/member/list", payload, {
+    name: "getMemberList"
+  })
+}
+export const addWarringSetting = async (params: Request.getWarningList) => {
+  const times = params.schedule_type === 2 ? `${params.alert_interval_hour}:${params.alert_interval_min}:00` : ""
+  const payload: Request.getWarningList = {
+    currency_id: params.currency_id,
+    schedule_type: params.schedule_type,
+    lower_limit: params.lower_limit,
+    upper_limit: params.upper_limit,
+    notification_message: params.notification_message,
+    exclude_list: params.exclude_list.map((id) => ({ member_id: id })),
+    ...(params.schedule_type !== 1 && { schedule_trigger_time: times })
+  }
+  console.log(payload)
+  return post(`warning/setting`, payload, {
+    usePlatform: true
+  })
+}
+export const getWarringDetail = async (id: number) => {
+  return get<Response.getWarningList>(
+    `warning/setting`,
+    { setting_id: id },
+    {
+      usePlatform: true
+    }
+  )
+}
+
+export const editWarringSetting = async (params: Request.getWarningList) => {
+  const times = params.schedule_type === 2 ? `${params.alert_interval_hour}:${params.alert_interval_min}:00` : ""
+  const payload: Request.getWarningList = {
+    setting_id: params.setting_id,
+    currency_id: params.currency_id,
+    schedule_type: params.schedule_type,
+    lower_limit: params.lower_limit,
+    upper_limit: params.upper_limit,
+    notification_message: params.notification_message,
+    exclude_list: params.exclude_list.map((id) => ({ member_id: id })),
+    ...(params.schedule_type !== 1 && { schedule_trigger_time: times })
+  }
+  return put(`warning/setting`, payload, {
+    usePlatform: true
+  })
+}
+
 /*更新*/
-export const updateWarningEnabled = async (params?: Request.getWarningList) => {
-  return put(`warning/setting`, params, { name: "updateWarningEnabled" })
-}
-
-export const deleteWarning = async (setting_id: number) => {
-  const payload = {
-    setting_id: setting_id
-  }
-  return deleteData(`warning/setting`, payload, { name: "deleteWarning" })
-}
-
-export const getInvitationBounsDetail = async (id: number) => {
-  return get<Response.GetInvitationBonus>(`referral_signup/campaigns/${id}`, null, { name: "getInvitationBounsDetail" })
-}
-
-export const updateInvitationBounsItem = async (params: Request.AddInvitationBonusItem, id: number) => {
-  const payload: Request.AddInvitationBonusItem = {
-    settlement_enabled: params.settlement_enabled,
-    period_start_at: `${params.start_date}T00:00:00Z`,
-    period_end_at: `${params.end_date}T23:59:59Z`,
-    payout_method: params.payout_method,
-    turnover_rate: parseFloat(params.turnover_rate as any as string),
-    i18n: params.i18n,
-    labels: params.labels,
-    levels: params.levelData,
-    metrics: JSON.parse(JSON.stringify(params.metrics))
+export const updateWarningEnabled = async (params: Request.getWarningList) => {
+  const times = params.schedule_type === 2 ? `${params.alert_interval_hour}:${params.alert_interval_min}:00` : ""
+  const payload: Request.getWarningList = {
+    setting_id: params.id,
+    is_enabled: params.is_enabled
   }
 
-  //空字串API會報錯 所以強制給-1
-  payload.metrics.forEach((item) => {
-    if (item.valid_bet === "") {
-      item.valid_bet = -1
-    }
-    if (item.deposit === "") {
-      item.deposit = -1
-    }
-  })
-
-  return put(`referral_signup/campaigns/${id}`, payload, { name: "updatePromotionItem" })
-}
-
-export const AddInvitationBouns = async (params: Request.AddInvitationBonusItem) => {
-  const payload: Request.AddInvitationBonusItem = {
-    settlement_enabled: params.settlement_enabled,
-    period_start_at: `${params.start_date}T00:00:00Z`,
-    period_end_at: `${params.end_date}T23:59:59Z`,
-    payout_method: params.payout_method,
-    turnover_rate: parseFloat(params.turnover_rate as any as string),
-    i18n: params.i18n,
-    labels: params.labels,
-    levels: params.levelData,
-    metrics: params.metrics
-  }
-  console.log(payload)
-  return post(`referral_signup/campaigns`, payload, { name: "AddInvitationBouns" })
-}
-
-//取得獎勵事件
-export const getInvitationBounsEventList = async (params: Request.GetInvitationBonusEventList) => {
-  const payload: Request.GetInvitationBonusEventList = {
-    payout_method: params.rewardType,
-    offset: params.offset,
-    size: params.size
-  }
-  if (params?.start && params?.end) {
-    payload.start_time = formatDate(params?.start, false)
-    payload.end_time = formatDate(params?.end, true)
-  }
-  return get<Response.BaseList<Response.GetInvitationBonusDetail>>("referral_signup/events", payload, {
-    name: "getInvitationBounsEventList"
-  })
-}
-//取得獎勵明細
-export const getInvitationBounsDetailList = async (params: Request.GetInvitationBonusDetail) => {
-  const payload: Request.GetInvitationBonusDetail = {
-    campaign_id: params.campaign_id,
-    event_id: params.event_id
-  }
-
-  return get<Response.BaseList<Response.GetInvitationBonusDetail>>("referral_signup/entries", payload, {
-    name: "getInvitationBounsDetailList"
+  return put(`warning/setting/partial`, payload, {
+    usePlatform: true
   })
 }
 
-// 派發
-export const postInvitationBounsDist = async (params: { event_id: string; entry_id?: number }) => {
-  return post(
-    `/referral_signup/events/${params.event_id}/entries/${params.entry_id}/payout`,
+export const deleteWarning = async (id: number) => {
+  return deleteData(`warning/setting/${id}`, null, {
+    usePlatform: true
+  })
+}
+
+//詳細
+export const getWarningDetail = async (params: Request.getWarningDetail) => {
+  const payload: Request.getWarningDetail = {
+    setting_id: params.id,
+    member_account: params.memberAccount,
+    reason_type: params.reason_type,
+    status: params.status,
+    created_at: params.start ? format(new Date(parseInt(params.start)), "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") : ""
+  }
+
+  return get<Response.BaseList<Response.getWarningDetail>>("warning/setting/log/list", payload, {
+    usePlatform: true
+  })
+}
+
+export const updateWarningLog = async (params: Request.getWarningDetail) => {
+  return put(`warning/setting/log`, params, {
+    usePlatform: true
+  })
+}
+
+export const getWariningAlert = async () => {
+  return get<Response.BaseList<Response.getWarningList>>(
+    "warning/alert",
     {},
     {
-      name: "postInvitationBounsDist"
+      usePlatform: true
     }
   )
-}
-
-// 取消
-export const InvitationBounsDetailCancel = async (params: { event_id: string; entry_id?: number }) => {
-  return post(
-    `/referral_signup/events/${params.event_id}/entries/${params.entry_id}/cancel`,
-    {},
-    {
-      name: "InvitationBounsDetailCancel"
-    }
-  )
-}
-
-//下級明細
-export const getInvitationBounsNestedDetail = async (params: {
-  campaign_id: string
-  parent_id?: number
-  active_member_count?: number
-}) => {
-  const payload = {
-    campaign_id: params.campaign_id,
-    parent_id: params.parent_id,
-    active_member_count: params.active_member_count
-  }
-  console.log(payload)
-  return await get<Response.GetInvitationBonusDetail>(`/referral_signup/members`, payload, {
-    name: "getInvitationBounsNestedDetail"
-  })
 }
