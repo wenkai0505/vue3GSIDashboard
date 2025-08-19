@@ -29,7 +29,7 @@
 
           <!-- notification(alert) -->
           <SoundNotify />
-          <WarningNotify />
+
           <!-- settings -->
           <q-btn :ripple="false" round flat color="grey" icon="settings">
             <q-menu class="dropdownWrapper">
