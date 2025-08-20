@@ -16,7 +16,7 @@
     <!-- 幣別 -->
     <div class="col-4">
       <q-select
-        v-if="currencyList.length"
+        v-if="currencyList.length && isFormReady"
         v-model="form.reward[0].free_round_setting[0].currency_id"
         :options="currencyList"
         emit-value
@@ -30,6 +30,7 @@
     <!-- 投注門檻 -->
     <div class="col-8">
       <q-input
+        v-if="isFormReady"
         v-model.trim="form.reward[0].condition"
         type="number"
         class=""
@@ -45,6 +46,7 @@
     <!-- 產品 -->
     <div class="col-12">
       <q-select
+        v-if="isFormReady"
         v-model="form.reward[0].free_round_setting[0].product_code"
         :options="productList"
         emit-value
@@ -59,6 +61,7 @@
     <!-- 遊戲 -->
     <div class="col-12">
       <q-select
+        v-if="isFormReady"
         v-model="form.reward[0].free_round_setting[0].game_code"
         :options="gameList"
         emit-value
@@ -73,6 +76,7 @@
     <!-- 投注額度 -->
     <div class="col-12">
       <q-select
+        v-if="isFormReady"
         v-model="form.reward[0].free_round_setting[0].bet_per_line"
         :options="betPerLineList"
         emit-value
@@ -117,6 +121,7 @@
     <!-- 次數 -->
     <div class="col-12">
       <q-input
+        v-if="isFormReady"
         v-model.trim="form.reward[0].free_round_setting[0].rounds"
         type="number"
         class=""
@@ -188,6 +193,11 @@
       remark: ""
     }
   }
+
+  // 添加计算属性来检查表单是否准备好
+  const isFormReady = computed(() => {
+    return !!form.value?.reward?.[0]?.free_round_setting?.[0]
+  })
 
   console.log("form", form.value)
   const $q = useQuasar()
