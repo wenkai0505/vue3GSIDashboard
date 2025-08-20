@@ -373,8 +373,8 @@
         <!-- 幣別 -->
         <div class="col-3">
           <q-select
-            v-if="currencyList.length"
-            v-model="form.reward[0].free_round_setting![0].currency_id"
+            v-if="currencyList.length && isFormReady"
+            v-model="form.reward[0].free_round_setting[0].currency_id"
             :options="currencyList"
             emit-value
             :label="`* ${$t('common.currency')}`"
@@ -387,7 +387,8 @@
         <!-- 產品 -->
         <div class="col-3">
           <q-select
-            v-model="form.reward[0].free_round_setting![0].product_code"
+            v-if="isFormReady"
+            v-model="form.reward[0].free_round_setting[0].product_code"
             :options="productList"
             emit-value
             :label="`* ${$t('table_header.product')}`"
@@ -401,7 +402,8 @@
         <!-- 遊戲 -->
         <div class="col-3">
           <q-select
-            v-model="form.reward[0].free_round_setting![0].game_code"
+            v-if="isFormReady"
+            v-model="form.reward[0].free_round_setting[0].game_code"
             :options="gameList"
             emit-value
             :label="`* ${$t('table_header.game')}`"
@@ -415,14 +417,20 @@
         <!-- 投注額度 -->
         <div class="col-3">
           <q-select
-            v-model="form.reward[0].free_round_setting![0].bet_per_line"
+            v-if="isFormReady"
+            v-model="form.reward[0].free_round_setting[0].bet_per_line"
             :options="betPerLineList"
             emit-value
             :label="`* ${$t('query_params.betting_amount_per_line')}`"
             map-options
             outlined
             :loading="betPerLineLoading"
-            :disable="!form.reward[0].free_round_setting![0].currency_id || !form.reward[0].free_round_setting![0].product_code || !form.reward[0].free_round_setting![0].game_code"
+            :disable="
+              !isFormReady ||
+              !form.reward[0].free_round_setting[0].currency_id ||
+              !form.reward[0].free_round_setting[0].product_code ||
+              !form.reward[0].free_round_setting[0].game_code
+            "
           />
         </div>
 
@@ -453,7 +461,8 @@
         <!-- 次數 -->
         <div class="col-3">
           <q-input
-            v-model.trim="form.reward[0].free_round_setting![0].rounds"
+            v-if="isFormReady"
+            v-model.trim="form.reward[0].free_round_setting[0].rounds"
             type="number"
             class=""
             outlined
@@ -583,6 +592,12 @@
   )
 
   console.log("form", form.value)
+
+  // 添加计算属性来检查表单是否准备好
+  const isFormReady = computed(() => {
+    return !!form.value?.reward?.[0]?.free_round_setting?.[0]
+  })
+
   let productData: any = null
 
   // 计算属性来处理日期格式转换
