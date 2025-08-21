@@ -377,6 +377,10 @@ export default {
     "add": "",
     "subtract": "",
     "current_times": "",
+    "below_limit": "أقل من الحد",
+    "above_limit": "أعلى من الحد",
+    "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -591,7 +595,7 @@ export default {
     "free_game": "لعبة مجانية",
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
-    "sabah_page": "منطقة صباح"
+    "saba_page": "منطقة صباح"
   },
   "btn": {
     "query": "المعلمات",
@@ -1348,7 +1352,10 @@ export default {
     "alert_upper_limit": "الحد الأقصى للتنبيه",
     "notification_content": "محتوى الإشعار",
     "exclusion_list": "قائمة الاستبعاد",
-    "freeze": "تجميد"
+    "freeze": "تجميد",
+    "alarm_time": "وقت التنبيه",
+    "alarm_content": "محتوى التنبيه",
+    "alarm_type": "نوع التنبيه"
   },
   "message": {
     "success": "تمت العملية بنجاح",
@@ -1370,7 +1377,8 @@ export default {
     "published_successfully": "تم النشر بنجاح",
     "agent_quota_error": "الحساب المحدد ليس وكيلاً ولا يمكنه تعديل الحصة.",
     "agent_quota_no_balance": "رصيد الوكيل غير كافٍ. لا يمكن إتمام عملية الإضافة.",
-    "order_locked_successfully": "تم قفل الطلب بنجاح"
+    "order_locked_successfully": "تم قفل الطلب بنجاح",
+    "confirm_delete?": "تأكيد الحذف؟"
   },
   "member_level": {
     "modify_by_single": "تغيير فردي",
@@ -1790,7 +1798,15 @@ export default {
     "active_member_cannot_empty": "عدد الأعضاء النشطين لا يمكن أن يكون فارغًا",
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
     "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
-    "error_code_332002": ""
+    "error_code_332002": "",
+    "please_enter_lower_limit": "الرجاء إدخال الحد الأدنى للتنبيه",
+    "please_enter_upper_limit": "الرجاء إدخال الحد الأعلى للتنبيه",
+    "please_enter_notification_content": "الرجاء إدخال محتوى الإشعار",
+    "please_enter_the_exclusion_list": "الرجاء إدخال قائمة الاستبعاد",
+    "the_lower_alarm_limit": "لا يمكن أن يكون الحد الأدنى للتنبيه أعلى من الحد الأقصى للتنبيه",
+    "the_upper_alarm_limit": "لا يمكن أن يكون الحد الأقصى للتنبيه أقل من الحد الأدنى للتنبيه",
+    "the_upper_alarm_equal": "لا يمكن أن يكون الحد الأدنى للتنبيه مساوياً للحد الأقصى للتنبيه",
+    "can_enter_characters": "لا يمكنك إدخال أكثر من {count} حرفًا!"
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -2564,6 +2580,11 @@ export default {
     "not_started": "",
     "in_progress": "",
     "ended": ""
+  },
+  "warning_status": {
+    "pendings": "قيد الانتظار",
+    "success": "نجاح",
+    "cancelled": "لا تعالج"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "مفتاح التحكم في مخاطر السحب",

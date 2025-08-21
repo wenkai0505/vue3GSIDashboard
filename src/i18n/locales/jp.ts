@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "ベッティングしきい値",
     "reward": "รางวัล",
     "deposit_threshold": "ขีดจำกัดการฝากเงิน",
+    "below_limit": "限度未満",
+    "above_limit": "限度超過",
+    "waring_below_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}未満です",
+    "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -597,7 +601,7 @@ export default {
     "free_game": "無料ゲーム",
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
-    "sabah_page": "サバ特区"
+    "saba_page": "サバ特区"
   },
   "btn": {
     "query": "フィルター",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "除外リスト",
     "prize_distribution_type": "賞品の配布タイプ",
     "wallet": "กระเป๋าเงิน",
-    "freeze": "凍結"
+    "freeze": "凍結",
+    "alarm_time": "警告時間",
+    "alarm_content": "警告内容",
+    "alarm_type": "警告タイプ"
   },
   "message": {
     "success": "成功",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "公開に成功しました",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
     "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
-    "order_locked_successfully": "ロックが成功しました"
+    "order_locked_successfully": "ロックが成功しました",
+    "confirm_delete?": "削除してもよろしいですか？"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "ギフトの数を入力してください",
     "please_select_game": "ゲームを選択してください",
     "please_enter_the_start_time": "開始時間を入力してください",
-    "please_enter_the_end_time": "終了時間を入力してください"
+    "please_enter_the_end_time": "終了時間を入力してください",
+    "please_enter_lower_limit": "警報の下限を入力してください",
+    "please_enter_upper_limit": "警報の上限を入力してください",
+    "please_enter_notification_content": "通知内容を入力してください",
+    "please_enter_the_exclusion_list": "除外リストを入力してください",
+    "the_lower_alarm_limit": "アラームの下限は上限を超えることはできません",
+    "the_upper_alarm_limit": "アラームの上限は下限を下回ることはできません",
+    "the_upper_alarm_equal": "アラームの下限は上限と同じにはできません",
+    "can_enter_characters": "最大 {count} 文字まで入力できます！"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2583,6 +2599,11 @@ export default {
     "not_started": "未開始",
     "in_progress": "進行中",
     "ended": "終了済み"
+  },
+  "warning_status": {
+    "pendings": "処理待ち",
+    "success": "成功",
+    "cancelled": "処理しない"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "出金リスク管理スイッチ",

@@ -379,6 +379,10 @@ export default {
     "current_times": "Bilangan Semasa",
     "reward": "পুরস্কার",
     "deposit_threshold": "আমানত সীমা",
+    "below_limit": "Dibawah had",
+    "above_limit": "Melebihi had",
+    "waring_below_tip": "Batas semasa di bawah <span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "Batas semasa di atas <span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -593,7 +597,7 @@ export default {
     "free_game": "Game Percuma",
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
-    "sabah_page": "Zon Sabah"
+    "saba_page": "Zon Sabah"
   },
   "btn": {
     "query": "Parameter",
@@ -1350,7 +1354,10 @@ export default {
     "alert_upper_limit": "Had Atas Amaran",
     "notification_content": "Kandungan Pemberitahuan",
     "exclusion_list": "Senarai Pengecualian",
-    "freeze": "Beku"
+    "freeze": "Beku",
+    "alarm_time": "Waktu Amaran",
+    "alarm_content": "Kandungan Amaran",
+    "alarm_type": "Jenis Amaran"
   },
   "message": {
     "success": "Berjaya",
@@ -1372,7 +1379,8 @@ export default {
     "published_successfully": "Berjaya diterbitkan",
     "agent_quota_error": "Akaun yang ditentukan bukan agen dan tidak boleh menyesuaikan kuota.",
     "agent_quota_no_balance": "Ejen tidak mempunyai baki yang mencukupi. Tidak dapat menyelesaikan operasi kredit.",
-    "order_locked_successfully": "Pesanan berjaya dikunci"
+    "order_locked_successfully": "Pesanan berjaya dikunci",
+    "confirm_delete?": "Sahkan padam?"
   },
   "member_level": {
     "modify_by_single": "Tukar Tunggal",
@@ -1792,7 +1800,15 @@ export default {
     "active_member_cannot_empty": "Jumlah ahli aktif tidak boleh dibiarkan kosong",
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
-    "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।"
+    "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
+    "please_enter_lower_limit": "Sila masukkan had bawah amaran",
+    "please_enter_upper_limit": "Sila masukkan had atas amaran",
+    "please_enter_notification_content": "Sila masukkan kandungan pemberitahuan",
+    "please_enter_the_exclusion_list": "Sila masukkan senarai pengecualian",
+    "the_lower_alarm_limit": "Had bawah amaran tidak boleh lebih tinggi daripada had atas",
+    "the_upper_alarm_limit": "Had atas amaran tidak boleh lebih rendah daripada had bawah",
+    "the_upper_alarm_equal": "Had bawah amaran tidak boleh sama dengan had atas",
+    "can_enter_characters": "Anda hanya boleh memasukkan maksimum {count} aksara!"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -2566,6 +2582,11 @@ export default {
     "not_started": "Belum Bermula",
     "in_progress": "Sedang Berjalan",
     "ended": "Telah Tamat"
+  },
+  "warning_status": {
+    "pendings": "Tertunda",
+    "success": "Berjaya",
+    "cancelled": "Tidak diproses"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "Suis Kawalan Risiko Pengeluaran",

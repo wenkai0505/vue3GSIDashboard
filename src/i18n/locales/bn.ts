@@ -379,6 +379,10 @@ export default {
     "current_times": "বর্তমান সংখ্যা",
     "reward": "",
     "deposit_threshold": "",
+    "below_limit": "সীমার নিচে",
+    "above_limit": "সীমার উপরে",
+    "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
+    "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -593,7 +597,7 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সর্ট সেটিংস",
-    "sabah_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1350,7 +1354,10 @@ export default {
     "alert_upper_limit": "সতর্কতা ঊর্ধ্ব সীমা",
     "notification_content": "বিজ্ঞপ্তির বিষয়বস্তু",
     "exclusion_list": "বর্জন তালিকা",
-    "freeze": "ফ্রিজ"
+    "freeze": "ফ্রিজ",
+    "alarm_time": "সতর্কবার্তার সময়",
+    "alarm_content": "সতর্কবার্তার বিষয়বস্তু",
+    "alarm_type": "সতর্কবার্তার ধরন"
   },
   "message": {
     "success": "সফল হয়েছে",
@@ -1372,7 +1379,8 @@ export default {
     "published_successfully": "প্রকাশ সফল হয়েছে",
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
     "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
-    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে"
+    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
+    "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?"
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1792,7 +1800,15 @@ export default {
     "active_member_cannot_empty": "সক্রিয় সদস্য সংখ্যা খালি রাখা যাবে না",
     "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
     "error_code_332001": "",
-    "error_code_332002": ""
+    "error_code_332002": "",
+    "please_enter_lower_limit": "অনুগ্রহ করে সতর্কতার নিম্ন সীমা লিখুন",
+    "please_enter_upper_limit": "অনুগ্রহ করে সতর্কতার ঊর্ধ্ব সীমা লিখুন",
+    "please_enter_notification_content": "অনুগ্রহ করে বিজ্ঞপ্তির বিষয়বস্তু লিখুন",
+    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন",
+    "the_lower_alarm_limit": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার চেয়ে বেশি হতে পারবে না",
+    "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
+    "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
+    "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -2566,6 +2582,11 @@ export default {
     "not_started": "এখনো শুরু হয়নি",
     "in_progress": "চলমান",
     "ended": "শেষ হয়ে গেছে"
+  },
+  "warning_status": {
+    "pendings": "অপেক্ষমান",
+    "success": "সফলভাবে সম্পন্ন",
+    "cancelled": "প্রক্রিয়া করবেন না"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "উত্তোলনের ঝুঁকি নিয়ন্ত্রণ সুইচ",

@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "বাজির থRESHOLD",
     "reward": "報酬",
     "deposit_threshold": "入金の閾値",
+    "below_limit": "সীমার নিচে",
+    "above_limit": "সীমার উপরে",
+    "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
+    "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -597,7 +601,7 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
-    "sabah_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "বর্জন তালিকা",
     "prize_distribution_type": "পুরস্কার বিতরণ প্রকার",
     "wallet": "ওয়ালেট",
-    "freeze": "ফ্রিজ"
+    "freeze": "ফ্রিজ",
+    "alarm_time": "সতর্কতার সময়",
+    "alarm_content": "সতর্কতার বিষয়বস্তু",
+    "alarm_type": "সতর্কতার ধরন"
   },
   "message": {
     "success": "সাফল্য",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "সফলভাবে প্রকাশিত হয়েছে",
     "agent_quota_error": "এজেন্ট কোটার ত্রুটি",
     "agent_quota_no_balance": "এজেন্ট কোটার ব্যালেন্স নেই",
-    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে"
+    "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
+    "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?"
   },
   "member_level": {
     "modify_by_single": "একক দ্বারা সংশোধন",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "দয়া করে উপহার সংখ্যা লিখুন",
     "please_select_game": "দয়া করে গেম নির্বাচন করুন",
     "please_enter_the_start_time": "দয়া করে শুরু সময় লিখুন",
-    "please_enter_the_end_time": "দয়া করে শেষ সময় লিখুন"
+    "please_enter_the_end_time": "দয়া করে শেষ সময় লিখুন",
+    "please_enter_lower_limit": "অনুগ্রহ করে সতর্কতার নিম্ন সীমা লিখুন",
+    "please_enter_upper_limit": "অনুগ্রহ করে সতর্কতার ঊর্ধ্ব সীমা লিখুন",
+    "please_enter_notification_content": "অনুগ্রহ করে বিজ্ঞপ্তির বিষয়বস্তু লিখুন",
+    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন",
+    "the_lower_alarm_limit": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার চেয়ে বেশি হতে পারবে না",
+    "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
+    "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
+    "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!"
   },
   "page_log_type": {
     "general_agent_management": "সাধারণ এজেন্ট ব্যবস্থাপনা",
@@ -2584,6 +2600,11 @@ export default {
     "in_progress": "",
     "ended": ""
   },
+  "warning_status": {
+    "pendings": "",
+    "success": "",
+    "cancelled": "প্রক্রিয়াজাত করবেন না"
+  },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "",
     "withdrawal_risk_control_conditions": "",
@@ -2715,7 +2736,7 @@ export default {
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

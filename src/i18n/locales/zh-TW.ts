@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "投注門檻",
     "reward": "獎勵",
     "deposit_threshold": "存款門檻",
+    "below_limit": "低於限額",
+    "above_limit": "高於限額",
+    "waring_below_tip": "當前額度低於<span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "當前額度高於<span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -597,7 +601,7 @@ export default {
     "free_game": "免費遊戲",
     "alert_settings": "告警設定",
     "sort_settings": "排序設定",
-    "sabah_page": "沙巴專區"
+    "saba_page": "沙巴專區"
   },
   "btn": {
     "query": "篩選",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "排除名單",
     "prize_distribution_type": "派獎類型",
     "wallet": "錢包",
-    "freeze": "凍結"
+    "freeze": "凍結",
+    "alarm_time": "告警時間",
+    "alarm_content": "告警內容",
+    "alarm_type": "告警類型"
   },
   "message": {
     "success": "成功",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "發佈成功",
     "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
     "agent_quota_no_balance": "代理餘額不足無法完成加款操作",
-    "order_locked_successfully": "鎖單成功"
+    "order_locked_successfully": "鎖單成功",
+    "confirm_delete?": "確認刪除?"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "請輸入贈送次數",
     "please_select_game": "請選擇遊戲",
     "please_enter_the_start_time": "請輸入開始時間",
-    "please_enter_the_end_time": "請輸入結束時間"
+    "please_enter_the_end_time": "請輸入結束時間",
+    "please_enter_lower_limit": "請輸入告警下限",
+    "please_enter_upper_limit": "請輸入告警上限",
+    "please_enter_notification_content": "請輸入通知內容",
+    "please_enter_the_exclusion_list": "請輸入排除名單",
+    "the_lower_alarm_limit": "告警下限不可高於告警上限",
+    "the_upper_alarm_limit": "告警上限不可低於告警下限",
+    "the_upper_alarm_equal": "告警下限不可等於告警上限",
+    "can_enter_characters": "最多只能輸入 {count} 個字！"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2583,6 +2599,11 @@ export default {
     "not_started": "未開始",
     "in_progress": "進行中",
     "ended": "已結束"
+  },
+  "warning_status": {
+    "pendings": "待處理",
+    "success": "已處理",
+    "cancelled": "不處理"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "出款風控開關",

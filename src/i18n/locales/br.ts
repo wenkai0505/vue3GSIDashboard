@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "Ambang pertaruhan",
     "reward": "Ganjaran",
     "deposit_threshold": "Ambang Deposit",
+    "below_limit": "Abaixo do limite",
+    "above_limit": "Acima do limite",
+    "waring_below_tip": "O limite atual está abaixo de <span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "O limite atual está acima de <span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -597,7 +601,7 @@ export default {
     "free_game": "Jogo Grátis",
     "alert_settings": "Configurações de alerta",
     "sort_settings": "Configurações de ordenação",
-    "sabah_page": "Zona de Sabah"
+    "saba_page": "Zona de Sabah"
   },
   "btn": {
     "query": "parâmetros",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "Lista de exclusão",
     "prize_distribution_type": "Jenis pengagihan hadiah",
     "wallet": "Dompet",
-    "freeze": "Congelar"
+    "freeze": "Congelar",
+    "alarm_time": "Hora de Alarme",
+    "alarm_content": "Conteúdo do Alarme",
+    "alarm_type": "Tipo de Alarme"
   },
   "message": {
     "success": "Sucesso",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "Publicado com sucesso",
     "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
     "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito.",
-    "order_locked_successfully": "Pedido bloqueado com sucesso"
+    "order_locked_successfully": "Pedido bloqueado com sucesso",
+    "confirm_delete?": "Confirmar exclusão?"
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",
     "please_select_game": "Sila pilih permainan",
     "please_enter_the_start_time": "Sila masukkan waktu mula",
-    "please_enter_the_end_time": "Sila masukkan waktu akhir"
+    "please_enter_the_end_time": "Sila masukkan waktu akhir",
+    "please_enter_lower_limit": "Por favor, insira o limite inferior do alerta",
+    "please_enter_upper_limit": "Por favor, insira o limite superior do alerta",
+    "please_enter_notification_content": "Por favor, insira o conteúdo da notificação",
+    "please_enter_the_exclusion_list": "Por favor, insira a lista de exclusão",
+    "the_lower_alarm_limit": "O limite inferior do alarme não pode ser maior que o limite superior",
+    "the_upper_alarm_limit": "O limite superior do alarme não pode ser menor que o limite inferior",
+    "the_upper_alarm_equal": "O limite inferior do alarme não pode ser igual ao limite superior",
+    "can_enter_characters": "Você só pode inserir até {count} caracteres!"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -2583,6 +2599,11 @@ export default {
     "not_started": "Ainda não iniciado",
     "in_progress": "Em andamento",
     "ended": "Encerrado"
+  },
+  "warning_status": {
+    "pendings": "Pendente",
+    "success": "Sucesso",
+    "cancelled": "Não processar"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "Interruptor de controle de risco de saque",

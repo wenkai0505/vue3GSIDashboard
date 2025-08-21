@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "Betting Threshold",
     "reward": "Reward",
     "deposit_threshold": "Deposit Threshold",
+    "below_limit": "Below Limit",
+    "above_limit": "Above Limit",
+    "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -597,7 +601,7 @@ export default {
     "free_game": "Free Game",
     "alert_settings": "Alert Settings",
     "sort_settings": "Sort Settings",
-    "sabah_page": "Saba Page"
+    "saba_page": "Saba Page"
   },
   "btn": {
     "query": "params",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "Exclusion List",
     "prize_distribution_type": "Prize Distribution Type",
     "wallet": "Wallet",
-    "freeze": "Freeze"
+    "freeze": "Freeze",
+    "alarm_time": "Alarm Time",
+    "alarm_content": "Alarm Content",
+    "alarm_type": "Alarm Type"
   },
   "message": {
     "success": "Success",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "Published successfully",
     "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
     "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation.",
-    "order_locked_successfully": "Order Locked Successfully"
+    "order_locked_successfully": "Order Locked Successfully",
+    "confirm_delete?": "Confirm delete?"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "Please enter the number of gifts",
     "please_select_game": "Please select game",
     "please_enter_the_start_time": "Please enter the start time",
-    "please_enter_the_end_time": "Please enter the end time"
+    "please_enter_the_end_time": "Please enter the end time",
+    "please_enter_lower_limit": "Please enter the alarm lower limit",
+    "please_enter_upper_limit": "Please enter the alarm upper limit",
+    "please_enter_notification_content": "Please enter the notification content",
+    "please_enter_the_exclusion_list": "Please enter the exclusion list",
+    "the_lower_alarm_limit": "The lower alarm limit cannot be higher than the upper alarm limit",
+    "the_upper_alarm_limit": "The upper alarm limit cannot be lower than the lower alarm limit",
+    "the_upper_alarm_equal": "The lower alarm limit cannot be equal to the upper alarm limit",
+    "can_enter_characters": "You can enter up to {count} characters only!"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2583,6 +2599,11 @@ export default {
     "not_started": "Not Started",
     "in_progress": "In Progress",
     "ended": "Ended"
+  },
+  "warning_status": {
+    "pendings": "Pending",
+    "success": "Success",
+    "cancelled": "Do not process"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "Withdrawal Risk Control Toggle",

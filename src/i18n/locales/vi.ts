@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "베팅 한계",
     "reward": "보상",
     "deposit_threshold": "예치금 한도",
+    "below_limit": "Dưới hạn mức",
+    "above_limit": "Trên hạn mức",
+    "waring_below_tip": "Hạn mức hiện tại dưới <span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "Hạn mức hiện tại trên <span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -597,7 +601,7 @@ export default {
     "free_game": "Trò chơi miễn phí",
     "alert_settings": "Cài đặt cảnh báo",
     "sort_settings": "Cài đặt sắp xếp",
-    "sabah_page": "Khu vực Sabah"
+    "saba_page": "Khu vực Sabah"
   },
   "btn": {
     "query": "thông số",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "Danh sách loại trừ",
     "prize_distribution_type": "상금 분배 유형",
     "wallet": "지갑",
-    "freeze": "Đóng băng"
+    "freeze": "Đóng băng",
+    "alarm_time": "Thời gian cảnh báo",
+    "alarm_content": "Nội dung cảnh báo",
+    "alarm_type": "Loại cảnh báo"
   },
   "message": {
     "success": "Thành công",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "Đăng thành công",
     "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch.",
     "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng.",
-    "order_locked_successfully": "Đã khóa đơn hàng thành công"
+    "order_locked_successfully": "Đã khóa đơn hàng thành công",
+    "confirm_delete?": "Xác nhận xóa?"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "Vui lòng nhập số lượng quà tặng",
     "please_select_game": "Vui lòng chọn trò chơi",
     "please_enter_the_start_time": "Vui lòng nhập thời gian bắt đầu",
-    "please_enter_the_end_time": "Vui lòng nhập thời gian kết thúc"
+    "please_enter_the_end_time": "Vui lòng nhập thời gian kết thúc",
+    "please_enter_lower_limit": "Vui lòng nhập giới hạn dưới của cảnh báo",
+    "please_enter_upper_limit": "Vui lòng nhập giới hạn trên của cảnh báo",
+    "please_enter_notification_content": "Vui lòng nhập nội dung thông báo",
+    "please_enter_the_exclusion_list": "Vui lòng nhập danh sách loại trừ",
+    "the_lower_alarm_limit": "Giới hạn dưới cảnh báo không thể lớn hơn giới hạn trên",
+    "the_upper_alarm_limit": "Giới hạn trên cảnh báo không thể nhỏ hơn giới hạn dưới",
+    "the_upper_alarm_equal": "Giới hạn dưới cảnh báo không thể bằng với giới hạn trên",
+    "can_enter_characters": "Chỉ được nhập tối đa {count} ký tự!"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2583,6 +2599,11 @@ export default {
     "not_started": "Chưa bắt đầu",
     "in_progress": "Đang tiến hành",
     "ended": "Đã kết thúc"
+  },
+  "warning_status": {
+    "pendings": "Đang xử lý",
+    "success": "Thành công",
+    "cancelled": "Không xử lý"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "Công tắc kiểm soát rủi ro rút tiền",

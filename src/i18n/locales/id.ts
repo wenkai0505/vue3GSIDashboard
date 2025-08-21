@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "Umbral de apuesta",
     "reward": "Recompensa",
     "deposit_threshold": "Umbral de Depósito",
+    "below_limit": "Di bawah batas",
+    "above_limit": "Melebihi batas",
+    "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -597,7 +601,7 @@ export default {
     "free_game": "Game Gratis",
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
-    "sabah_page": "Zona Sabah"
+    "saba_page": "Zona Sabah"
   },
   "btn": {
     "query": "parameter",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "Daftar Pengecualian",
     "prize_distribution_type": "Tipo de distribución de premios",
     "wallet": "Billetera",
-    "freeze": "Beku"
+    "freeze": "Beku",
+    "alarm_time": "Waktu Alarm",
+    "alarm_content": "Konten Alarm",
+    "alarm_type": "Jenis Alarm"
   },
   "message": {
     "success": "Sukses",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "Berhasil dipublikasikan",
     "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
     "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
-    "order_locked_successfully": "Pesanan berhasil dikunci"
+    "order_locked_successfully": "Pesanan berhasil dikunci",
+    "confirm_delete?": "Konfirmasi hapus?"
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "Por favor ingrese el número de regalos",
     "please_select_game": "Por favor seleccione el juego",
     "please_enter_the_start_time": "Por favor ingrese la hora de inicio",
-    "please_enter_the_end_time": "Por favor ingrese la hora de finalización"
+    "please_enter_the_end_time": "Por favor ingrese la hora de finalización",
+    "please_enter_lower_limit": "Mohon masukkan batas bawah alarm",
+    "please_enter_upper_limit": "Mohon masukkan batas atas alarm",
+    "please_enter_notification_content": "Mohon masukkan isi notifikasi",
+    "please_enter_the_exclusion_list": "Mohon masukkan daftar pengecualian",
+    "the_lower_alarm_limit": "Batas bawah alarm tidak boleh lebih tinggi dari batas atas",
+    "the_upper_alarm_limit": "Batas atas alarm tidak boleh lebih rendah dari batas bawah",
+    "the_upper_alarm_equal": "Batas bawah alarm tidak boleh sama dengan batas atas",
+    "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2583,6 +2599,11 @@ export default {
     "not_started": "Belum Dimulai",
     "in_progress": "Sedang Berlangsung",
     "ended": "Sudah Berakhir"
+  },
+  "warning_status": {
+    "pendings": "Tertunda",
+    "success": "Berhasil",
+    "cancelled": "Tidak diproses"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "Tombol kontrol risiko penarikan",

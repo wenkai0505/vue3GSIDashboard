@@ -382,6 +382,10 @@ export default {
     "betting_threshold": "Ngưỡng đặt cược",
     "reward": "Phần thưởng",
     "deposit_threshold": "Ngưỡng gửi tiền",
+    "below_limit": "ต่ำกว่าขีดจำกัด",
+    "above_limit": "สูงกว่าขีดจำกัด",
+    "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
+    "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -469,7 +473,7 @@ export default {
     "member_management": "การจัดการสมาชิก",
     "member_list": "รายชื่อสมาชิก",
     "member_level": "ระดับสมาชิก",
-    "member_quota": "โควต้าสมาชิก",
+    "member_quota": "ทำรายการฝาก - ถอน",
     "member_tag_management": "แท็กสมาชิก",
     "member_level_settings": "การตั้งค่าระดับ",
     "member_level_modify": "ปรับเปลี่ยนระดับ",
@@ -597,7 +601,7 @@ export default {
     "free_game": "เกมฟรี",
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
-    "sabah_page": "โซนซาบะฮ์"
+    "saba_page": "โซนซาบะฮ์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -791,7 +795,7 @@ export default {
     "member_level": "ระดับสมาชิก",
     "date_time_range": "ช่วงวันที่และเวลา",
     "currency": "สกุลเงิน",
-    "quota_type": "พิมพ์",
+    "quota_type": "รายการ",
     "order_number": "หมายเลขคำสั่งซื้อ",
     "trade_number": "หมายเลขการค้า",
     "modify_time": "เวลาอัปเดต",
@@ -1361,7 +1365,10 @@ export default {
     "exclusion_list": "รายการยกเว้น",
     "prize_distribution_type": "Loại phân phối giải thưởng",
     "wallet": "Ví dụ",
-    "freeze": "ระงับ"
+    "freeze": "ระงับ",
+    "alarm_time": "เวลาแจ้งเตือน",
+    "alarm_content": "เนื้อหาการแจ้งเตือน",
+    "alarm_type": "ประเภทการแจ้งเตือน"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1383,7 +1390,8 @@ export default {
     "published_successfully": "เผยแพร่สำเร็จแล้ว",
     "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
     "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
-    "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว"
+    "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว",
+    "confirm_delete?": "ยืนยันการลบ?"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1393,7 +1401,7 @@ export default {
   },
   "reward_type": {
     "auto": "อัตโนมัติ",
-    "manual": "คู่มือ",
+    "manual": "ดำเนินการด้วยตัวเอง ",
     "today_bet": "วันนี้เดิมพัน",
     "today_winlose": "วันนี้ ชนะ/แพ้",
     "yesterday_bet": "เดิมพันเมื่อวานนี้",
@@ -1809,7 +1817,15 @@ export default {
     "please_enter_the_number_of_gifts": "",
     "please_select_game": "",
     "please_enter_the_start_time": "",
-    "please_enter_the_end_time": ""
+    "please_enter_the_end_time": "",
+    "please_enter_lower_limit": "กรุณาใส่ขีดจำกัดล่างของการแจ้งเตือน",
+    "please_enter_upper_limit": "กรุณาใส่ขีดจำกัดบนของการแจ้งเตือน",
+    "please_enter_notification_content": "กรุณากรอกเนื้อหาการแจ้งเตือน",
+    "please_enter_the_exclusion_list": "กรุณากรอกรายชื่อที่ถูกยกเว้น",
+    "the_lower_alarm_limit": "ขีดจำกัดล่างของการแจ้งเตือนต้องไม่สูงกว่าขีดจำกัดบน",
+    "the_upper_alarm_limit": "ขีดจำกัดบนของการแจ้งเตือนต้องไม่ต่ำกว่าขีดจำกัดล่าง",
+    "the_upper_alarm_equal": "ขีดจำกัดล่างของการแจ้งเตือนไม่สามารถเท่ากับขีดจำกัดบนได้",
+    "can_enter_characters": "สามารถกรอกได้สูงสุด {count} ตัวอักษรเท่านั้น!"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -2583,6 +2599,11 @@ export default {
     "not_started": "ยังไม่เริ่ม",
     "in_progress": "กำลังดำเนินการ",
     "ended": "สิ้นสุดแล้ว"
+  },
+  "warning_status": {
+    "pendings": "รอดำเนินการ",
+    "success": "ดำเนินการสำเร็จ",
+    "cancelled": "ไม่ดำเนินการ"
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "สวิตช์ควบคุมความเสี่ยงการถอนเงิน",
