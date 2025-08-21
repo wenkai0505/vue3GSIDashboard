@@ -595,7 +595,7 @@ export default {
     "free_game": "फ्री गेम",
     "alert_settings": "चेतावनी सेटिंग्स",
     "sort_settings": "क्रम सेटिंग",
-    "sabah_page": "सबा क्षेत्र"
+    "saba_page": "सबा क्षेत्र"
   },
   "btn": {
     "query": "क्वेरी",
@@ -1801,7 +1801,11 @@ export default {
     "please_enter_lower_limit": "कृपया अलार्म की निचली सीमा दर्ज करें",
     "please_enter_upper_limit": "कृपया अलार्म की ऊपरी सीमा दर्ज करें",
     "please_enter_notification_content": "कृपया अधिसूचना सामग्री दर्ज करें",
-    "please_enter_the_exclusion_list": "कृपया अपवर्जन सूची दर्ज करें"
+    "please_enter_the_exclusion_list": "कृपया अपवर्जन सूची दर्ज करें",
+    "the_lower_alarm_limit": "चेतावनी की निचली सीमा ऊपरी सीमा से अधिक नहीं हो सकती",
+    "the_upper_alarm_limit": "चेतावनी की ऊपरी सीमा निचली सीमा से कम नहीं हो सकती",
+    "the_upper_alarm_equal": "चेतावनी की निचली सीमा ऊपरी सीमा के बराबर नहीं हो सकती",
+    "can_enter_characters": "आप अधिकतम {count} अक्षर ही दर्ज कर सकते हैं!"
   },
   "page_log_type": {
     "general_agent_management": "सामान्य एजेंट प्रबंधन",

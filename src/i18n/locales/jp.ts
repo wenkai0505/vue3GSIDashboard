@@ -601,7 +601,7 @@ export default {
     "free_game": "無料ゲーム",
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
-    "sabah_page": "サバ特区"
+    "saba_page": "サバ特区"
   },
   "btn": {
     "query": "フィルター",
@@ -1821,7 +1821,11 @@ export default {
     "please_enter_lower_limit": "警報の下限を入力してください",
     "please_enter_upper_limit": "警報の上限を入力してください",
     "please_enter_notification_content": "通知内容を入力してください",
-    "please_enter_the_exclusion_list": "除外リストを入力してください"
+    "please_enter_the_exclusion_list": "除外リストを入力してください",
+    "the_lower_alarm_limit": "アラームの下限は上限を超えることはできません",
+    "the_upper_alarm_limit": "アラームの上限は下限を下回ることはできません",
+    "the_upper_alarm_equal": "アラームの下限は上限と同じにはできません",
+    "can_enter_characters": "最大 {count} 文字まで入力できます！"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

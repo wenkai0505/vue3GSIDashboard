@@ -601,7 +601,7 @@ export default {
     "free_game": "Trò chơi miễn phí",
     "alert_settings": "Cài đặt cảnh báo",
     "sort_settings": "Cài đặt sắp xếp",
-    "sabah_page": "Khu vực Sabah"
+    "saba_page": "Khu vực Sabah"
   },
   "btn": {
     "query": "thông số",
@@ -1821,7 +1821,11 @@ export default {
     "please_enter_lower_limit": "Vui lòng nhập giới hạn dưới của cảnh báo",
     "please_enter_upper_limit": "Vui lòng nhập giới hạn trên của cảnh báo",
     "please_enter_notification_content": "Vui lòng nhập nội dung thông báo",
-    "please_enter_the_exclusion_list": "Vui lòng nhập danh sách loại trừ"
+    "please_enter_the_exclusion_list": "Vui lòng nhập danh sách loại trừ",
+    "the_lower_alarm_limit": "Giới hạn dưới cảnh báo không thể lớn hơn giới hạn trên",
+    "the_upper_alarm_limit": "Giới hạn trên cảnh báo không thể nhỏ hơn giới hạn dưới",
+    "the_upper_alarm_equal": "Giới hạn dưới cảnh báo không thể bằng với giới hạn trên",
+    "can_enter_characters": "Chỉ được nhập tối đa {count} ký tự!"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

@@ -99,7 +99,7 @@
           </div>
           <div class="row items-center q-pt-lg q-pl-md">
             <div class="q-mr-md text-bold">{{ $t("table_header.notification_content") }}</div>
-            <div class="text-bold row items-center edit-input">
+            <div class="text-bold column edit-input">
               <q-input
                 type="textarea"
                 v-model.trim="formData.notification_message"
@@ -107,7 +107,12 @@
                 dense
                 class="edit-select"
                 standout="bg-white text-black"
+                :maxlength="100"
               />
+              <!-- 警告文字 -->
+              <div v-if="formData.notification_message.length >= 100" class="text-negative text-caption q-mt-sm">
+                {{ $t("error_msg.can_enter_characters", { count: 100 }) }}
+              </div>
             </div>
           </div>
           <div class="row items-center q-pt-lg q-pl-md">
@@ -278,15 +283,25 @@
       return false
     }
 
+    if (formData.value.lower_limit === formData.value.upper_limit) {
+      notifyError("error_msg.the_upper_alarm_equal")
+      return false
+    }
+
+    if (formData.value.lower_limit > formData.value.upper_limit) {
+      notifyError("error_msg.the_lower_alarm_limit")
+      return false
+    }
+
     if (!formData.value.notification_message) {
       notifyError("error_msg.please_enter_notification_content")
       return false
     }
 
-    if (formData.value.exclude_list.length === 0) {
+    /* if (formData.value.exclude_list.length === 0) {
       notifyError("error_msg.please_enter_the_exclusion_list")
       return false
-    }
+    }*/
     await search(formData.value)
     isLoading.value = false
     if (status.value) {

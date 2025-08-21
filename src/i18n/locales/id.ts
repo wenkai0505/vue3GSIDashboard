@@ -601,7 +601,7 @@ export default {
     "free_game": "Game Gratis",
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
-    "sabah_page": "Zona Sabah"
+    "saba_page": "Zona Sabah"
   },
   "btn": {
     "query": "parameter",
@@ -1821,7 +1821,11 @@ export default {
     "please_enter_lower_limit": "Mohon masukkan batas bawah alarm",
     "please_enter_upper_limit": "Mohon masukkan batas atas alarm",
     "please_enter_notification_content": "Mohon masukkan isi notifikasi",
-    "please_enter_the_exclusion_list": "Mohon masukkan daftar pengecualian"
+    "please_enter_the_exclusion_list": "Mohon masukkan daftar pengecualian",
+    "the_lower_alarm_limit": "Batas bawah alarm tidak boleh lebih tinggi dari batas atas",
+    "the_upper_alarm_limit": "Batas atas alarm tidak boleh lebih rendah dari batas bawah",
+    "the_upper_alarm_equal": "Batas bawah alarm tidak boleh sama dengan batas atas",
+    "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",

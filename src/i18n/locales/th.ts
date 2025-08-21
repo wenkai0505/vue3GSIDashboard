@@ -601,7 +601,7 @@ export default {
     "free_game": "เกมฟรี",
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
-    "sabah_page": "โซนซาบะฮ์"
+    "saba_page": "โซนซาบะฮ์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1821,7 +1821,11 @@ export default {
     "please_enter_lower_limit": "กรุณาใส่ขีดจำกัดล่างของการแจ้งเตือน",
     "please_enter_upper_limit": "กรุณาใส่ขีดจำกัดบนของการแจ้งเตือน",
     "please_enter_notification_content": "กรุณากรอกเนื้อหาการแจ้งเตือน",
-    "please_enter_the_exclusion_list": "กรุณากรอกรายชื่อที่ถูกยกเว้น"
+    "please_enter_the_exclusion_list": "กรุณากรอกรายชื่อที่ถูกยกเว้น",
+    "the_lower_alarm_limit": "ขีดจำกัดล่างของการแจ้งเตือนต้องไม่สูงกว่าขีดจำกัดบน",
+    "the_upper_alarm_limit": "ขีดจำกัดบนของการแจ้งเตือนต้องไม่ต่ำกว่าขีดจำกัดล่าง",
+    "the_upper_alarm_equal": "ขีดจำกัดล่างของการแจ้งเตือนไม่สามารถเท่ากับขีดจำกัดบนได้",
+    "can_enter_characters": "สามารถกรอกได้สูงสุด {count} ตัวอักษรเท่านั้น!"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

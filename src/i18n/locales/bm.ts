@@ -597,7 +597,7 @@ export default {
     "free_game": "Game Percuma",
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
-    "sabah_page": "Zon Sabah"
+    "saba_page": "Zon Sabah"
   },
   "btn": {
     "query": "Parameter",
@@ -1804,7 +1804,11 @@ export default {
     "please_enter_lower_limit": "Sila masukkan had bawah amaran",
     "please_enter_upper_limit": "Sila masukkan had atas amaran",
     "please_enter_notification_content": "Sila masukkan kandungan pemberitahuan",
-    "please_enter_the_exclusion_list": "Sila masukkan senarai pengecualian"
+    "please_enter_the_exclusion_list": "Sila masukkan senarai pengecualian",
+    "the_lower_alarm_limit": "Had bawah amaran tidak boleh lebih tinggi daripada had atas",
+    "the_upper_alarm_limit": "Had atas amaran tidak boleh lebih rendah daripada had bawah",
+    "the_upper_alarm_equal": "Had bawah amaran tidak boleh sama dengan had atas",
+    "can_enter_characters": "Anda hanya boleh memasukkan maksimum {count} aksara!"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",

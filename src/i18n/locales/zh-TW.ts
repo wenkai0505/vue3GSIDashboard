@@ -601,7 +601,7 @@ export default {
     "free_game": "免費遊戲",
     "alert_settings": "告警設定",
     "sort_settings": "排序設定",
-    "sabah_page": "沙巴專區"
+    "saba_page": "沙巴專區"
   },
   "btn": {
     "query": "篩選",
@@ -1821,7 +1821,11 @@ export default {
     "please_enter_lower_limit": "請輸入告警下限",
     "please_enter_upper_limit": "請輸入告警上限",
     "please_enter_notification_content": "請輸入通知內容",
-    "please_enter_the_exclusion_list": "請輸入排除名單"
+    "please_enter_the_exclusion_list": "請輸入排除名單",
+    "the_lower_alarm_limit": "告警下限不可高於告警上限",
+    "the_upper_alarm_limit": "告警上限不可低於告警下限",
+    "the_upper_alarm_equal": "告警下限不可等於告警上限",
+    "can_enter_characters": "最多只能輸入 {count} 個字！"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

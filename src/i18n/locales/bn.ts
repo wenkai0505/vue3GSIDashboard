@@ -597,7 +597,7 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সর্ট সেটিংস",
-    "sabah_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1804,7 +1804,11 @@ export default {
     "please_enter_lower_limit": "অনুগ্রহ করে সতর্কতার নিম্ন সীমা লিখুন",
     "please_enter_upper_limit": "অনুগ্রহ করে সতর্কতার ঊর্ধ্ব সীমা লিখুন",
     "please_enter_notification_content": "অনুগ্রহ করে বিজ্ঞপ্তির বিষয়বস্তু লিখুন",
-    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন"
+    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন",
+    "the_lower_alarm_limit": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার চেয়ে বেশি হতে পারবে না",
+    "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
+    "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
+    "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",

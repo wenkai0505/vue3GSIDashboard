@@ -601,7 +601,7 @@ export default {
     "free_game": "Free Game",
     "alert_settings": "Alert Settings",
     "sort_settings": "Sort Settings",
-    "sabah_page": "Saba Page"
+    "saba_page": "Saba Page"
   },
   "btn": {
     "query": "params",
@@ -1821,7 +1821,11 @@ export default {
     "please_enter_lower_limit": "Please enter the alarm lower limit",
     "please_enter_upper_limit": "Please enter the alarm upper limit",
     "please_enter_notification_content": "Please enter the notification content",
-    "please_enter_the_exclusion_list": "Please enter the exclusion list"
+    "please_enter_the_exclusion_list": "Please enter the exclusion list",
+    "the_lower_alarm_limit": "The lower alarm limit cannot be higher than the upper alarm limit",
+    "the_upper_alarm_limit": "The upper alarm limit cannot be lower than the lower alarm limit",
+    "the_upper_alarm_equal": "The lower alarm limit cannot be equal to the upper alarm limit",
+    "can_enter_characters": "You can enter up to {count} characters only!"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

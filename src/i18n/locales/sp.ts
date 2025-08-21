@@ -601,7 +601,7 @@ export default {
     "free_game": "Juego Gratis",
     "alert_settings": "Configurar alertas",
     "sort_settings": "Configuración de orden",
-    "sabah_page": "Zona de Sabah"
+    "saba_page": "Zona de Sabah"
   },
   "btn": {
     "query": "parámetros",
@@ -1821,7 +1821,11 @@ export default {
     "please_enter_lower_limit": "Por favor ingrese el límite inferior de alarma",
     "please_enter_upper_limit": "Por favor ingrese el límite superior de alarma",
     "please_enter_notification_content": "Por favor ingrese el contenido de la notificación",
-    "please_enter_the_exclusion_list": "Por favor ingrese la lista de exclusión"
+    "please_enter_the_exclusion_list": "Por favor ingrese la lista de exclusión",
+    "the_lower_alarm_limit": "El límite inferior de la alarma no puede ser mayor que el límite superior",
+    "the_upper_alarm_limit": "El límite superior de la alarma no puede ser menor que el límite inferior",
+    "the_upper_alarm_equal": "El límite inferior de la alarma no puede ser igual al límite superior",
+    "can_enter_characters": "¡Solo puedes ingresar hasta {count} caracteres!"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
