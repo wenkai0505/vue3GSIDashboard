@@ -356,7 +356,7 @@
       </div>
 
       <!-- 免费游戏设置 - 当 prize_type = 2 且 type = 2 时显示 -->
-      {{ form.reward }}
+
       <div v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME && form.type === 2" class="row q-col-gutter-md q-mt-md">
         <!-- 渠道 -->
         <div class="col-3">
@@ -569,12 +569,12 @@
           begin_date: 0,
           end_date: 0,
           bet_per_line: "",
-          channel_code: null,
-          currency_id: null,
+          channel_code: 0,
+          currency_id: 0,
           game_code: "",
-          integration_id: null,
-          product_code: null,
-          rounds: null,
+          integration_id: 0,
+          product_code: 0,
+          rounds: 0,
           remark: ""
         }
       } else if (
@@ -628,12 +628,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: null,
-            currency_id: null,
+            channel_code: 0,
+            currency_id: 0,
             game_code: "",
-            integration_id: null,
-            product_code: null,
-            rounds: null,
+            integration_id: 0,
+            product_code: 0,
+            rounds: 0,
             remark: ""
           })
         }
@@ -645,12 +645,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: null,
-            currency_id: null,
+            channel_code: 0,
+            currency_id: 0,
             game_code: "",
-            integration_id: null,
-            product_code: null,
-            rounds: null,
+            integration_id: 0,
+            product_code: 0,
+            rounds: 0,
             remark: ""
           })
         }
@@ -694,12 +694,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: null,
-            currency_id: null,
+            channel_code: 0,
+            currency_id: 0,
             game_code: "",
-            integration_id: null,
-            product_code: null,
-            rounds: null,
+            integration_id: 0,
+            product_code: 0,
+            rounds: 0,
             remark: ""
           })
         }
@@ -711,12 +711,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: null,
-            currency_id: null,
+            channel_code: 0,
+            currency_id: 0,
             game_code: "",
-            integration_id: null,
-            product_code: null,
-            rounds: null,
+            integration_id: 0,
+            product_code: 0,
+            rounds: 0,
             remark: ""
           })
         }
@@ -770,15 +770,15 @@
         // 确保数组中有第一个元素
         if (form.value.reward[0].free_round_setting.length === 0) {
           form.value.reward[0].free_round_setting.push({
-            integration_id: null,
-            currency_id: null,
-            channel_code: null,
-            product_code: null,
+            integration_id: 0,
+            currency_id: 0,
+            channel_code: 0,
+            product_code: 0,
             game_code: "",
             bet_per_line: "",
             begin_date: 0,
             end_date: 0,
-            rounds: null,
+            rounds: 0,
             remark: ""
           })
         }
@@ -1421,7 +1421,7 @@
       }
     ]
     betPerLineList.value = []
-    productData = null
+    productData = []
 
     if (currencyId) {
       await getFreeRoundProductList(currencyId)
