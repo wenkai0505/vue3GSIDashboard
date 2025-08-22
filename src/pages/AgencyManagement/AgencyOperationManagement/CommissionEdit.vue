@@ -134,7 +134,7 @@
                           >
                             <q-input
                               type="number"
-                              v-model.number="props.row.currencyRate[idx].rate"
+                              v-model.number="props.row.currencyRate[idx].commission_rate"
                               class="col-6"
                               input-class="text-right"
                               outlined
@@ -147,7 +147,7 @@
 
                             <q-input
                               type="number"
-                              v-model.number="props.row.currencyRate[idx].rate"
+                              v-model.number="props.row.currencyRate[idx].commission_rate"
                               class="col-6"
                               style="visibility: hidden"
                               v-else
@@ -215,7 +215,7 @@
   }
   const form = reactive<
     {
-      rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
+      rebate_rate_config: { game_type: string; product_code: number; currency_id: number; commission_rate: string }[]
     }[]
   >([
     {
@@ -254,7 +254,7 @@
   })
 
   type CurrencyRate = {
-    rate: number
+    commission_rate: number
     currencyId: number
     product_code: number
   }
@@ -280,7 +280,7 @@
     game_type: string
     product_id: number
     currency_id: number
-    rate: string
+    commission_rate: string
   }
 
   const getCurrency = async () => {
@@ -350,7 +350,7 @@
         item.result.forEach((resultItem) => {
           resultItem.currencyRate.forEach((rateItem) => {
             if (rateItem.currencyId === selectedSetCurrency.value) {
-              rateItem.rate = Number(categoryCurrency.value)
+              rateItem.commission_rate = Number(categoryCurrency.value)
             }
           })
         })
@@ -362,7 +362,7 @@
       if (item.value === selectedGameType.value) {
         item.result.forEach((resultItem) => {
           resultItem.currencyRate.forEach((rateItem) => {
-            rateItem.rate = Number(categoryPercent.value)
+            rateItem.commission_rate = Number(categoryPercent.value)
           })
         })
       }
@@ -398,7 +398,6 @@
           // 佣金比例設定
           formData.rebate_rate_config = tableData.value
           initTable()
-          isLoading.value = false
         }
       })
       .catch((e: any) => {
@@ -412,19 +411,19 @@
     if (formatGameTableColumn.value.length !== 0) {
       const filteredResult = filteredGameType.list.map((gameType) => {
         // 筛选出符合当前 gameType 的数据
-        const filteredItems = ProductDropdown.value.filter((item) => item.game_type_id === gameType.value)
+        const filteredItems = formData.rebate_rate_config.filter((item) => item.game_type === gameType.value)
         const result = filteredItems.map((product) => {
           const currencyRate = formatGameTableColumn.value
             .map((currencyColumn) => {
               if (currencyColumn.name === "provider_name") return null // 跳过 provider_name 列
 
-              const mapC = mapCurrency(product.currency)
+              //const mapC = mapCurrency(product.currency)
               const defaultData = {
                 currencyId: Number(currencyColumn.name),
                 currency_name: currencyColumn.label,
-                rate: 0,
+                commission_rate: 0,
                 game_type: gameType.value,
-                product_name: product.product_name,
+                product_name: "product.product_name",
                 //product_code: -1
                 product_code: product.product_code
               }
@@ -441,10 +440,11 @@
               return defaultData
             })
             .filter(Boolean) // 过滤掉 null 值
-
+          console.log("currencyRate")
+          console.log(currencyRate)
           return {
             game_type: gameType.value,
-            product_name: product.product_name,
+            product_name: "product.product_name",
             product_code: product.product_code,
             currencyRate
           }
@@ -460,26 +460,27 @@
 
       const rateMap = new Map()
       formData.rebate_rate_config.forEach(
-        (item: { game_type: string; product_code: number; currency_id: number; rate: string }) => {
-          rateMap.set(`${item.product_code}-${item.currency_id}-${item.game_type}`, item.rate)
+        (item: { game_type: string; product_code: number; currency_id: number; commission_rate: string }) => {
+          rateMap.set(`${item.product_code}-${item.currency_id}-${item.game_type}`, item.commission_rate)
         }
       )
-
+      console.log(formatTableData.rebateRateConfigList)
       // 更新 formatTableData.rebateRateConfigList
       formatTableData.rebateRateConfigList.forEach((gameType) => {
         gameType.result.forEach(
-          (product: { currencyRate: { product_code: number; rate: number; currencyId: number }[] }) => {
+          (product: { currencyRate: { product_code: number; commission_rate: number; currencyId: number }[] }) => {
             product.currencyRate.forEach((currency: any) => {
               // 生成匹配键
               const key = `${currency.product_code}-${currency.currencyId}-${currency.game_type}`
               if (rateMap.has(key)) {
                 // 更新 rate
-                currency.rate = rateMap.get(key)
+                currency.commission_rate = rateMap.get(key)
               }
             })
           }
         )
       })
+      console.log(formatTableData.rebateRateConfigList)
     }
   }
 
@@ -503,13 +504,13 @@
     let formatResult: any[] = []
     formatTableData.rebateRateConfigList.forEach((item) => {
       item.result.forEach((product: any) => {
-        product.currencyRate.forEach((pitem: { rate: number; currencyId: number; product_code: number }) => {
-          if (pitem.rate !== 0 && pitem.product_code !== -1) {
+        product.currencyRate.forEach((pitem: { commission_rate: number; currencyId: number; product_code: number }) => {
+          if (pitem.commission_rate !== 0 && pitem.product_code !== -1) {
             formatResult.push({
               game_type: product.game_type,
               product_code: pitem.product_code,
               currency_id: pitem.currencyId,
-              rate: pitem.rate.toString()
+              rate: pitem.commission_rate.toString()
             })
           }
         })
