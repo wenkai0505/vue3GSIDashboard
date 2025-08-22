@@ -369,7 +369,7 @@
             :loading="channelLoading"
           />
         </div>
-
+        <span v-show="false">{{ form.reward[0].free_round_setting[0] }}</span>
         <!-- 幣別 -->
         <div class="col-3">
           <q-select
@@ -585,6 +585,137 @@
         channel.value = {
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
           channel_code: form.value.reward[0].free_round_setting[0].channel_code
+        }
+      }
+    },
+    { immediate: true }
+  )
+
+  // 監聽 form.type 變化，確保 free_round_setting 結構被正確初始化
+  watch(
+    () => form.value.type,
+    (newType) => {
+      if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+        // 確保 reward 數組存在
+        if (!form.value.reward || form.value.reward.length === 0) {
+          form.value.reward = []
+        }
+
+        // 確保 reward[0] 存在
+        if (!form.value.reward[0]) {
+          form.value.reward[0] = {
+            amount: 0,
+            condition: 0,
+            currency: "",
+            level: 0,
+            type: 2,
+            limit: 0,
+            free_round_setting: []
+          }
+        }
+
+        // 確保 free_round_setting 數組存在
+        if (!form.value.reward[0].free_round_setting) {
+          form.value.reward[0].free_round_setting = []
+        }
+
+        // 確保 free_round_setting[0] 存在
+        if (form.value.reward[0].free_round_setting.length === 0) {
+          form.value.reward[0].free_round_setting.push({
+            begin_date: 0,
+            end_date: 0,
+            bet_per_line: "",
+            channel_code: null,
+            currency_id: null,
+            game_code: "",
+            integration_id: null,
+            product_code: null,
+            rounds: null,
+            remark: ""
+          })
+        }
+
+        // 如果 free_round_setting[0] 是空對象，填充默認值
+        const setting = form.value.reward[0].free_round_setting[0]
+        if (setting && Object.keys(setting).length === 0) {
+          Object.assign(setting, {
+            begin_date: 0,
+            end_date: 0,
+            bet_per_line: "",
+            channel_code: null,
+            currency_id: null,
+            game_code: "",
+            integration_id: null,
+            product_code: null,
+            rounds: null,
+            remark: ""
+          })
+        }
+      }
+    },
+    { immediate: true }
+  )
+
+  // 監聽 form.prize_type 變化，當為 FREE_GAME 時確保 free_round_setting 結構完整
+  watch(
+    () => form.value.prize_type,
+    (newPrizeType) => {
+      // 當 prize_type 為 FREE_GAME 時，確保 free_round_setting 結構完整
+      if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME) {
+        // 確保 reward 數組存在
+        if (!form.value.reward || form.value.reward.length === 0) {
+          form.value.reward = []
+        }
+
+        // 確保 reward[0] 存在
+        if (!form.value.reward[0]) {
+          form.value.reward[0] = {
+            amount: 0,
+            condition: 0,
+            currency: "",
+            level: 0,
+            type: 2,
+            limit: 0,
+            free_round_setting: []
+          }
+        }
+
+        // 確保 free_round_setting 數組存在
+        if (!form.value.reward[0].free_round_setting) {
+          form.value.reward[0].free_round_setting = []
+        }
+
+        // 確保 free_round_setting[0] 存在
+        if (form.value.reward[0].free_round_setting.length === 0) {
+          form.value.reward[0].free_round_setting.push({
+            begin_date: 0,
+            end_date: 0,
+            bet_per_line: "",
+            channel_code: null,
+            currency_id: null,
+            game_code: "",
+            integration_id: null,
+            product_code: null,
+            rounds: null,
+            remark: ""
+          })
+        }
+
+        // 如果 free_round_setting[0] 是空對象，填充默認值
+        const setting = form.value.reward[0].free_round_setting[0]
+        if (setting && Object.keys(setting).length === 0) {
+          Object.assign(setting, {
+            begin_date: 0,
+            end_date: 0,
+            bet_per_line: "",
+            channel_code: null,
+            currency_id: null,
+            game_code: "",
+            integration_id: null,
+            product_code: null,
+            rounds: null,
+            remark: ""
+          })
         }
       }
     },
@@ -1023,7 +1154,7 @@
     (newPrizeType) => {
       console.log("newPrizeType", newPrizeType)
       console.log("form.value", form.value)
-      if (newPrizeType === PRIZE_TYPE.Enums.CASH) {
+      if (newPrizeType === PRIZE_TYPE.Enums.CASH && !form.value.wallet_type) {
         // 现金类型：初始化为一般钱包
         form.value.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
       } else if (newPrizeType === PRIZE_TYPE.Enums.FREE_GAME) {
@@ -1197,6 +1328,56 @@
     // 将日期时间字符串转换为 Unix 时间戳
     const dateTimeString = `${value.from} ${value.fromHms}`
     const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
+    console.log(key, timestamp)
+    // 验证开始时间不能小于结束时间
+    if (key === "begin_date") {
+      const endTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.end_date
+      console.log(endTimestamp, timestamp)
+      if (endTimestamp && endTimestamp > 0 && timestamp >= endTimestamp) {
+        $q.notify({
+          type: "negative",
+          message: t("开始时间不能大于或等于结束时间"),
+          position: "top"
+        })
+        // 验证不通过时，将开始时间和结束时间都设置为 0
+        if (form.value.reward[0]?.free_round_setting?.[0]) {
+          form.value.reward[0].free_round_setting[0].begin_date = 0
+          form.value.reward[0].free_round_setting[0].end_date = 0
+        }
+        // 同时清空 date 值
+        date.value.begin_date = { from: "", fromHms: "", dateTime: "" }
+        date.value.end_date = { from: "", fromHms: "", dateTime: "" }
+        return
+      }
+    } else if (key === "end_date") {
+      const beginTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.begin_date
+      console.log(beginTimestamp, timestamp)
+      if (beginTimestamp && beginTimestamp > 0 && timestamp <= beginTimestamp) {
+        $q.notify({
+          type: "negative",
+          message: t("结束时间不能小于或等于开始时间"),
+          position: "top"
+        })
+        // 验证不通过时，将开始时间和结束时间都设置为 0
+        if (form.value.reward[0]?.free_round_setting?.[0]) {
+          form.value.reward[0].free_round_setting[0].begin_date = 0
+          form.value.reward[0].free_round_setting[0].end_date = 0
+        }
+        // 同时清空 date 值
+        date.value.begin_date = { from: "", fromHms: "", dateTime: "" }
+        date.value.end_date = { from: "", fromHms: "", dateTime: "" }
+        return
+      }
+    }
+    if (!form.value.reward) {
+      form.value.reward = []
+    }
+    if (!form.value.reward[0]) {
+      form.value.reward[0] = {}
+    }
+    if (!form.value.reward[0].free_round_setting) {
+      form.value.reward[0].free_round_setting = []
+    }
     form.value.reward[0].free_round_setting[0][key] = timestamp
     console.log(dateTimeString, timestamp)
 

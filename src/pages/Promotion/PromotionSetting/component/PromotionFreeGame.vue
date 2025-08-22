@@ -419,7 +419,54 @@
     const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
     form.value.reward[0].free_round_setting[0][key] = timestamp
     console.log(dateTimeString, timestamp)
-
+    if (key === "begin_date") {
+      const endTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.end_date
+      console.log(endTimestamp, timestamp)
+      if (endTimestamp && endTimestamp > 0 && timestamp >= endTimestamp) {
+        $q.notify({
+          type: "negative",
+          message: t("开始时间不能大于或等于结束时间"),
+          position: "top"
+        })
+        // 验证不通过时，将开始时间和结束时间都设置为 0
+        if (form.value.reward[0]?.free_round_setting?.[0]) {
+          form.value.reward[0].free_round_setting[0].begin_date = 0
+          form.value.reward[0].free_round_setting[0].end_date = 0
+        }
+        // 同时清空 date 值
+        date.value.begin_date = { from: "", fromHms: "", dateTime: "" }
+        date.value.end_date = { from: "", fromHms: "", dateTime: "" }
+        return
+      }
+    } else if (key === "end_date") {
+      const beginTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.begin_date
+      console.log(beginTimestamp, timestamp)
+      if (beginTimestamp && beginTimestamp > 0 && timestamp <= beginTimestamp) {
+        $q.notify({
+          type: "negative",
+          message: t("结束时间不能小于或等于开始时间"),
+          position: "top"
+        })
+        // 验证不通过时，将开始时间和结束时间都设置为 0
+        if (form.value.reward[0]?.free_round_setting?.[0]) {
+          form.value.reward[0].free_round_setting[0].begin_date = 0
+          form.value.reward[0].free_round_setting[0].end_date = 0
+        }
+        // 同时清空 date 值
+        date.value.begin_date = { from: "", fromHms: "", dateTime: "" }
+        date.value.end_date = { from: "", fromHms: "", dateTime: "" }
+        return
+      }
+    }
+    if (!form.value.reward) {
+      form.value.reward = []
+    }
+    if (!form.value.reward[0]) {
+      form.value.reward[0] = {}
+    }
+    if (!form.value.reward[0].free_round_setting) {
+      form.value.reward[0].free_round_setting = []
+    }
     // 同步更新 date 值，保持顯示一致
     date.value[key] = { from: value.from, fromHms: value.fromHms, dateTime: dateTimeString }
   }
