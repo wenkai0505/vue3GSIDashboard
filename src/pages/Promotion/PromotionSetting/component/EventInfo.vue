@@ -356,6 +356,7 @@
       </div>
 
       <!-- 免费游戏设置 - 当 prize_type = 2 且 type = 2 时显示 -->
+      {{ form.reward }}
       <div v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME && form.type === 2" class="row q-col-gutter-md q-mt-md">
         <!-- 渠道 -->
         <div class="col-3">
@@ -586,6 +587,8 @@
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
           channel_code: form.value.reward[0].free_round_setting[0].channel_code
         }
+        console.log("channel.value")
+        console.log(channel.value)
       }
     },
     { immediate: true }
@@ -785,6 +788,7 @@
           form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
           form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
         }
+        console.log("free_round_setting[0]")
         console.log(form.value.reward[0].free_round_setting[0])
       }
     },
@@ -1278,6 +1282,8 @@
         game_code: gameCode,
         channel_code: channel.value.channel_code
       })
+      console.log("getFreeRoundBetScalesList")
+      console.log(response)
       if (response?.data?.betPerLineScales) {
         betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
           label: item.toString(),
