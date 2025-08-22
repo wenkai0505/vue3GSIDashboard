@@ -11,169 +11,160 @@
         <q-card-section class="q-pb-xs">
           <div class="text-h6 text-bold">{{ $t("common.agent_information") }}</div>
         </q-card-section>
-        <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md">
-            <div class="col-6">
-              <q-input v-model="form.agent_code" outlined readonly stack-label :label="$t('table_header.agent_ID')" />
-            </div>
-            <div class="col-6">
-              <q-input
-                v-model="form.display_name"
-                outlined
-                readonly
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.agent_account')"
-              />
-            </div>
-            <div class="col-6">
-              <q-input
-                v-model="form.password"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.password')"
-                type="password"
-              />
-            </div>
-            <div class="col-6">
-              <q-input
-                v-model="form.confirm_password"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.confirm_password')"
-                type="password"
-              />
-            </div>
-            <div class="col-4">
-              <q-input
-                v-model="form.title"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.agent_name')"
-              />
-            </div>
-            <div class="col-4">
-              <q-input
-                v-model="form.contact"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('common.contact_person')"
-              />
-            </div>
-            <div class="col-4">
-              <q-input
-                v-model="form.mobile"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('query_params.phone')"
-              />
-            </div>
-            <div class="col-6">
-              <q-input
-                v-model="form.email"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.email')"
-              />
-            </div>
-            <div class="col-6">
-              <q-input
-                v-model="form.remark"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.remark')"
-              />
-            </div>
+        <q-card-section>
+          <q-card-section class="q-pb-xs">
+            <div class="text-h6 text-bold title">{{ $t("edit_form.commission_ratio_setting") }}</div>
 
-            <div class="col-4">
-              <span>{{ $t("table_header.enable_or_disable") }}</span>
-              <div class="enable">
-                <q-toggle
-                  v-model="form.enabled"
-                  :color="form.enabled ? 'positive' : 'negative'"
-                  :false-value="false"
-                  :true-value="true"
-                  stack-label
-                  map-options
-                  :loading="spinShow"
-                  :label="form.enabled ? $t('common.enable') : $t('common.disable')"
-                />
+            <div class="other-group">
+              <div class="row items-center d-flex direction">
+                <span>{{ $t("edit_form.set_by_category") }}</span>
+                <q-btn
+                  outline
+                  color="main-color"
+                  class="b-radius-30 q-mr-md"
+                  :class="{ 'bg-main-color': item.value === selectedGameType }"
+                  v-for="item in filteredGameTypeDropdownList"
+                  :key="item.value"
+                  @click="setGameType(item.value)"
+                >
+                  {{ item.label }}
+                </q-btn>
+                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                  <q-btn size="md" square flat @click="categorySubStep('categoryPercent')">-</q-btn>
+                  <q-number
+                    v-model="categoryPercent"
+                    :options="generalOptions"
+                    dense
+                    borderless
+                    square
+                    class="audit-multiple"
+                  >
+                    <template v-slot:append> % </template>
+                  </q-number>
+                  <q-btn size="md" square flat @click="categoryAddStep('categoryPercent')">+</q-btn>
+                </div>
+                <q-btn color="main-color" class="q-mr-md" @click="onSettingCategory">
+                  {{ $t("btn.settings") }}
+                </q-btn>
+              </div>
+
+              <div class="row items-center d-flex direction">
+                <span>{{ $t("edit_form.set_by_currency") }}</span>
+                <q-btn
+                  outline
+                  color="main-color"
+                  class="b-radius-30 q-mr-md"
+                  :class="{ 'bg-main-color': item.value === selectedSetCurrency }"
+                  v-for="item in currencyDropdownList"
+                  :key="item.value"
+                  @click="setCurrency(item.value)"
+                >
+                  {{ item.label }}
+                </q-btn>
+                <div class="q-pt-md">
+                  <div class="row items-center no-wrap audit-multiple-container">
+                    <q-btn size="md" square flat @click="categorySubStep('categoryCurrency')">-</q-btn>
+                    <q-number
+                      v-model="categoryCurrency"
+                      :options="generalOptions"
+                      dense
+                      borderless
+                      square
+                      class="audit-multiple"
+                    >
+                      <template v-slot:append> % </template>
+                    </q-number>
+                    <q-btn size="md" square flat @click="categoryAddStep('categoryCurrency')">+</q-btn>
+                  </div>
+                </div>
+                <q-btn color="main-color" class="q-mr-md" @click="onSettingCurrency">
+                  {{ $t("btn.settings") }}
+                </q-btn>
               </div>
             </div>
-            <div class="col-4">
-              <span style="display: block">{{ $t("table_header.status") }}</span>
-              <q-btn-toggle
-                v-model="form.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
+            <div class="row tableWrapper">
+              <div class="col-12">
+                <q-tabs
+                  v-model="filteredGameType.current"
+                  dense
+                  class="bg-transparent text-grey-8"
+                  active-color="main-color"
+                  content-class="languageTab"
+                  outside-arrows
+                  style="width: 100%"
+                >
+                  <q-tab
+                    outline
+                    color="main-color"
+                    class="b-radius-30 q-mr-md"
+                    v-for="item in filteredGameType.list"
+                    :key="item.value"
+                    :name="item.value"
+                    :label="item.label"
+                  />
+                </q-tabs>
+                <q-tab-panels v-model="filteredGameType.current" animated swipeable>
+                  <q-tab-panel
+                    v-for="item in filteredGameType.list"
+                    :name="item.value"
+                    :value="item.value"
+                    :label="item.value"
+                    class="q-px-none"
+                  >
+                    <q-table
+                      v-if="isLoading"
+                      :rows="formatTableData.rebateRateConfigList[filteredGameType.current - 1].result"
+                      :columns="formatGameTableColumn"
+                      row-key="id"
+                      hide-pagination
+                      flat
+                      :pagination="{
+                        rowsPerPage: 100,
+                        page: 1
+                      }"
+                    >
+                      <template v-slot:body="props">
+                        <q-tr>
+                          <q-td key="provider_name">
+                            {{ props.row.product_name }}
+                          </q-td>
+                          <q-td
+                            v-for="(col, idx) in formatGameTableColumn.length - 1"
+                            :key="props.row.currencyRate[idx]"
+                          >
+                            <q-input
+                              type="number"
+                              v-model.number="props.row.currencyRate[idx].rate"
+                              class="col-6"
+                              input-class="text-right"
+                              outlined
+                              stack-label
+                              :min="0"
+                              v-if="props.row.currencyRate[idx].product_code !== -1"
+                            >
+                              <template v-slot:append> % </template>
+                            </q-input>
+
+                            <q-input
+                              type="number"
+                              v-model.number="props.row.currencyRate[idx].rate"
+                              class="col-6"
+                              style="visibility: hidden"
+                              v-else
+                            >
+                            </q-input>
+                          </q-td>
+                        </q-tr>
+                      </template>
+                    </q-table>
+                  </q-tab-panel>
+                </q-tab-panels>
+              </div>
             </div>
-            <div class="col-4">
-              <!-- <span style="display: block">{{ $t("table_header.two_factor_auth") }}</span> -->
-              <!-- <q-btn-toggle
-                v-model="form.unbind_2fa"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.binding'), value: false },
-                  { label: t('common.not_bound'), value: true }
-                ]"
-              />-->
-              <!-- <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" /> -->
-            </div>
-            <!--<div class="col-4 col-md-3 col-lg-auto">
-              <q-toggle
-                v-model="form.binding"
-                :color="form.binding ? 'negative' : 'positive'"
-                :false-value="0"
-                :true-value="1"
-                keep-color
-                stack-label
-                :loading="spinShow"
-                :label="form.binding ? $t('common.binding') : $t('common.not_bound')"
-              />
-            </div>-->
-          </div>
-        </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <!-- 可開幣別 -->
-          <SelectAllOptionGroup
-            :parent-value="form.currency_ids"
-            :group-options="currencyList"
-            :select-all-label="$t('btn.select_all')"
-            :title="$t('common.available_currencies')"
-            @update:parentValue="handelCurrencyTags"
-            :disableArray="form.disableArray"
-            v-if="queryStore.currencyList.length"
-          />
+          </q-card-section>
+          <div></div>
         </q-card-section>
 
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-
-        <q-card-section class="q-pb-xs" v-if="!spinShow">
-          <SelectAllOptionGroup
-            :parent-value="form.product_code_list"
-            :group-options="productTag"
-            :title="$t('table_header.product_setting')"
-            @update:parentValue="handelproductTag"
-          />
-        </q-card-section>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
             {{ $t("btn.cancel") }}
@@ -185,284 +176,466 @@
       </q-form>
     </q-card>
   </div>
-  <!-- 刪除彈窗 -->
-  <dialog-comp v-model="unbindDialog" :configs="dialogConfigs.unbind" :loading="unbindLoading">
-    <template #mainContent>
-      <div>{{ $t("table_header.unbind_msg") }}</div>
-    </template>
-  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useQuasar } from "quasar"
+  import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
-
   import { useSearch } from "@/hook/useSearch"
-
-  import {
-    GetAgencyManagementDetail,
-    UpdateAgencyManagementDetail,
-    UpdateAgencyManagementUnbind
-  } from "@/api/agencyManagement"
-
-  import type { agencyManagementListItem } from "@/api/response.type"
-  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
-  import { CURRENCY_TYPE } from "@/utils/constants"
-
-  import DialogComp from "@/components/dialogs/index.vue"
-  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { useDialog } from "src/hook/useDialog"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { getCommissionSetting, getGameType, GetAgencyManagementDetail } from "@/api/agencyManagement"
   import { getProductDropdown } from "@/api/product"
+  import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { genEnumToDropdown } from "@/stores/queryStore"
+  import { Enums } from "@/utils/constants/gameType"
+  import { useCommon } from "@/hook/useCommon"
+  import { useDecimal } from "@/hook/useDecimal"
+  import { useSiteStore } from "@/stores/siteStore"
+  import { getCurrencyList } from "@/api/common"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const queryStore = useQueryStore()
+  const { preciseAdd, preciseSubtract } = useDecimal()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const tagLoading = ref(false)
-  const form = reactive<agencyManagementListItem>({
-    id: 0,
-    agent_code: "",
-    parent_id: 0,
-    display_name: "",
-    password: "",
-    confirm_password: "",
-    layer_id: 0,
-    title: "",
-    contact: "",
-    mobile: "",
-    email: "",
-    remark: "",
-    enabled: true,
-    is_ban: true,
-    is_running: true,
-    unbind_2fa: true,
-    created_at: "",
-    user_id: 0,
-    currency_ids: [],
-    disableArray: [],
-    product_code_list: []
+  const siteStore = useSiteStore()
+  const categoryPercent = ref(0)
+  const categoryCurrency = ref(0)
+  const selectedGameType = ref(1)
+  const selectedSetCurrency = ref(0)
+  const $q = useQuasar()
+  const isLoading = ref(false)
+  const auditMultipleStep = 0.5
+
+  const generalOptions = {
+    min: 0,
+    minimumFractionDigits: "2"
+  }
+  const form = reactive<
+    {
+      rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
+    }[]
+  >([
+    {
+      rebate_rate_config: []
+    }
+  ])
+
+  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
+    e.label = t(e.label)
+    return e
+  })
+  const filteredGameTypeDropdownList = computed(() => {
+    console.log(gameTypeDropdownList)
+    return gameTypeDropdownList.filter((item) => item.value !== 0)
   })
 
+  const languageList = computed(() => {
+    const languageList = siteStore.langList
+    return languageList.map((e) => {
+      const label = e.label
+      const value = e.value
+      return {
+        label,
+        value
+      }
+    })
+  })
+  const language = ref({
+    list: languageList,
+    current: languageList?.value[0] ? languageList?.value[0].value : 0
+  })
+
+  const filteredGameType = reactive({
+    list: filteredGameTypeDropdownList,
+    current: filteredGameTypeDropdownList.value[0].value
+  })
+
+  type CurrencyRate = {
+    rate: number
+    currencyId: number
+    product_code: number
+  }
+  type ResultItem = {
+    currencyRate: CurrencyRate[]
+  }
+  type RebateRateConfig = {
+    value: number
+    result: ResultItem[]
+  }
+
+  const formatTableData = reactive({
+    rebateRateConfigList: [] as RebateRateConfig[]
+  })
+
+  interface newItemType {
+    label?: string
+    value?: number
+  }
+  const currencyDropdownList = reactive<newItemType[]>([])
+
+  interface FormatResultItem {
+    game_type: string
+    product_id: number
+    currency_id: number
+    rate: string
+  }
+
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyDropdownList.length = 0
+      return
+    }
+
+    console.log(data)
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      } as newItemType
+      currencyDropdownList.push(newItem)
+    }
+  }
+
+  const formatGameTableColumn = computed((): CustomColumn[] => {
+    const providerName = "provider_name"
+    const gameColumns = currencyDropdownList.map((currency) => {
+      return {
+        name: currency.value ? currency.value : "",
+        label: currency.label || "",
+        field: currency.label || "",
+        sortable: false,
+        align: "center"
+      } as CustomColumn
+    })
+
+    // 在開頭插入 providerName
+    gameColumns.unshift({
+      name: providerName,
+      label: t("query_params.product_name"),
+      field: providerName,
+      sortable: false,
+      align: "center"
+    } as CustomColumn)
+
+    return gameColumns.sort((a, b) => Number(a.name) - Number(b.name))
+  })
   function goBack() {
     router.back()
   }
 
-  interface GameTag {
-    label: string
-    value: number
+  function mapCurrency(productCurrency: string | undefined) {
+    // 找到對應的物件
+    const mappedCurrency = currencyDropdownList.find((item) => productCurrency === item.label)
+
+    // 如果找到則返回物件，否則返回 false
+    return mappedCurrency || false
   }
 
   interface productItem {
     product_code: number
     product_name: string
-    game_type: string
+    game_type_id: number
+    currency: string
   }
-  const productTag = reactive<GameTag[]>([])
 
-  const handelCurrencyTags = (value: number[]) => {
-    form.currency_ids = value
-  }
-  const { search, spinShow, isSuccess, tableData } = useSearch(GetAgencyManagementDetail)
-
-  onMounted(async () => {
-    const id = route.params.id as string
-    //getCurrency()
-    await queryStore.getCurrencyList()
-
-    const { data }: { data: productItem[] } = await getProductDropdown()
-    const fliterProducts = Array.from(new Set(data.map((p) => p.product_code))).map((code) => {
-      return data.find((p) => p.product_code === code)
-    })
-    if (fliterProducts.length > 0) {
-      for (const product of fliterProducts) {
-        const newItem = {
-          label: product?.product_name,
-          value: product?.product_code
-        } as GameTag
-        productTag.push(newItem)
+  const onSettingCurrency = () => {
+    formatTableData.rebateRateConfigList.forEach((item) => {
+      // 目前有鎖定當下產品tab 如果不要拿掉判斷就好
+      if (item.value === filteredGameType.current) {
+        item.result.forEach((resultItem) => {
+          resultItem.currencyRate.forEach((rateItem) => {
+            if (rateItem.currencyId === selectedSetCurrency.value) {
+              rateItem.rate = Number(categoryCurrency.value)
+            }
+          })
+        })
       }
-    } else {
-      productTag.length = 0
-    }
+    })
+  }
+  const onSettingCategory = () => {
+    formatTableData.rebateRateConfigList.forEach((item) => {
+      if (item.value === selectedGameType.value) {
+        item.result.forEach((resultItem) => {
+          resultItem.currencyRate.forEach((rateItem) => {
+            rateItem.rate = Number(categoryPercent.value)
+          })
+        })
+      }
+    })
+  }
 
-    Promise.all([search({ id: parseInt(id) })])
-      .then(() => {
+  const ProductDropdown = ref<productItem[]>([])
+
+  const { search, spinShow, isSuccess, tableData } = useSearch(getCommissionSetting)
+  let productList = ref<string[]>([])
+  onMounted(async () => {
+    // await getCurrency()
+    const { data }: { data: productItem[] } = await getProductDropdown()
+    ProductDropdown.value = data
+    const id = route.params.id as string
+    Promise.all([search({ id: parseInt(id) }), GetAgencyManagementDetail({ id: parseInt(id) }), getCurrencyList()])
+      .then(([settingRes, detail, currencyData]) => {
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           goBack()
-        }
+        } else {
+          isLoading.value = true
 
-        form.agent_code = tableData.value.agent_code
-        form.parent_id = tableData.value.parent_id
-        form.display_name = tableData.value.display_name
-        form.password = tableData.value.password
-        form.layer_id = tableData.value.layer_id
-        form.title = tableData.value.title
-        form.contact = tableData.value.contact
-        form.mobile = tableData.value.mobile
-        form.email = tableData.value.email
-        form.remark = tableData.value.remark
-        form.enabled = tableData.value.enabled
-        form.is_running = tableData.value.is_running
-        form.created_at = tableData.value.created_at
-        form.user_id = tableData.value.user_id
-        form.currency_ids = tableData.value.currency_ids
-        // 已選的幣別無法更新非選幣別 做 disable 用
-        form.disableArray = tableData.value.currency_ids
-        form.is_ban = tableData.value.is_ban
-        form.unbind_2fa = tableData.value.unbind_2fa
-        form.product_code_list = tableData.value.product_code_list ? tableData.value.product_code_list : []
+          for (const [currency, id] of Object.entries(currencyData.data)) {
+            if (detail.data.currency_ids.includes(id)) {
+              currencyDropdownList.push({
+                label: currency,
+                value: id
+              })
+            }
+          }
+          console.log(tableData.value)
+          // 佣金比例設定
+          formData.rebate_rate_config = tableData.value
+          initTable()
+          isLoading.value = false
+        }
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
-        goBack()
+        //goBack()
       })
   })
-  const handelproductTag = (value: []) => {
-    form.product_code_list = value
+
+  const initTable = () => {
+    // 佣金比例設定
+    if (formatGameTableColumn.value.length !== 0) {
+      const filteredResult = filteredGameType.list.map((gameType) => {
+        // 筛选出符合当前 gameType 的数据
+        const filteredItems = ProductDropdown.value.filter((item) => item.game_type_id === gameType.value)
+        const result = filteredItems.map((product) => {
+          const currencyRate = formatGameTableColumn.value
+            .map((currencyColumn) => {
+              if (currencyColumn.name === "provider_name") return null // 跳过 provider_name 列
+
+              const mapC = mapCurrency(product.currency)
+              const defaultData = {
+                currencyId: Number(currencyColumn.name),
+                currency_name: currencyColumn.label,
+                rate: 0,
+                game_type: gameType.value,
+                product_name: product.product_name,
+                //product_code: -1
+                product_code: product.product_code
+              }
+              /*//如果幣別mapiing不到那就所有幣別可以輸入 例如IDR2 先保留
+              if (!mapC) {
+                const matchingProductMapping = filteredItems.find((item) => item.product_name === product.product_name)
+                defaultData.product_code = matchingProductMapping?.product_code ?? -1
+              } else {
+                const matchingProduct = filteredItems.find(
+                  (item) => item.currency === currencyColumn.label && item.product_name === product.product_name
+                )
+                defaultData.product_code = matchingProduct ? matchingProduct.product_code : -1
+              }*/
+              return defaultData
+            })
+            .filter(Boolean) // 过滤掉 null 值
+
+          return {
+            game_type: gameType.value,
+            product_name: product.product_name,
+            product_code: product.product_code,
+            currencyRate
+          }
+        })
+
+        return {
+          ...gameType,
+          result
+        }
+      })
+
+      formatTableData.rebateRateConfigList = filteredResult
+
+      const rateMap = new Map()
+      formData.rebate_rate_config.forEach(
+        (item: { game_type: string; product_code: number; currency_id: number; rate: string }) => {
+          rateMap.set(`${item.product_code}-${item.currency_id}-${item.game_type}`, item.rate)
+        }
+      )
+
+      // 更新 formatTableData.rebateRateConfigList
+      formatTableData.rebateRateConfigList.forEach((gameType) => {
+        gameType.result.forEach(
+          (product: { currencyRate: { product_code: number; rate: number; currencyId: number }[] }) => {
+            product.currencyRate.forEach((currency: any) => {
+              // 生成匹配键
+              const key = `${currency.product_code}-${currency.currencyId}-${currency.game_type}`
+              if (rateMap.has(key)) {
+                // 更新 rate
+                currency.rate = rateMap.get(key)
+              }
+            })
+          }
+        )
+      })
+    }
   }
+
+  const setCurrency = (value: any) => {
+    categoryPercent.value = 0
+    selectedSetCurrency.value = value
+  }
+
+  const setGameType = (value: any) => {
+    categoryPercent.value = 0
+    selectedGameType.value = value
+  }
+  const [formData] = form
 
   function onCancel() {
     router.push({ name: "AgencyOperationManagementList" })
   }
 
-  const $q = useQuasar()
-  const isLoading = ref(false)
-  const rule = /^[a-zA-Z0-9]{4,}$/
-
   const onSubmit = async () => {
-    isLoading.value = true
-    const id = route.params.id as string
+    // Get the rebate rate configuration data
+    let formatResult: any[] = []
+    formatTableData.rebateRateConfigList.forEach((item) => {
+      item.result.forEach((product: any) => {
+        product.currencyRate.forEach((pitem: { rate: number; currencyId: number; product_code: number }) => {
+          if (pitem.rate !== 0 && pitem.product_code !== -1) {
+            formatResult.push({
+              game_type: product.game_type,
+              product_code: pitem.product_code,
+              currency_id: pitem.currencyId,
+              rate: pitem.rate.toString()
+            })
+          }
+        })
+      })
+    })
+    formData.rebate_rate_config = formatResult
 
-    const sendData = {
-      id: parseInt(id),
-      password: form.password,
-      title: form.title,
-      contact: form.contact,
-      mobile: form.mobile,
-      email: form.email,
-      remark: form.remark,
-      enabled: form.enabled,
-      is_ban: form.is_ban,
-      unbind_2fa: form.unbind_2fa,
-      currency_ids: form.currency_ids,
-      product_code_list: form.product_code_list
-    }
-    if (form.password) {
-      if (!rule.test(form.password)) {
-        errorMsg("error_msg.enter_agent_password_error")
-        return
-      } else if (form.confirm_password !== form.password) {
-        errorMsg("common.confirm_password_error")
-        return
-      }
-    }
-    const res = await UpdateAgencyManagementDetail(sendData)
-    if (res.code === 0) {
+    formData.id = route.params.id as string
+
+    try {
+      const response = await updateCommssionSetting(formData)
+
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
-      router.push({ name: "AgencyOperationManagementList" })
-      isLoading.value = false
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
-      isLoading.value = false
+      setTimeout(() => {
+        router.push({ name: "AgencyOperationManagementList" })
+        isLoading.value = false
+      }, 500)
+    } catch (error) {
+      // Log the error response
+      console.log("Error Response:", error)
     }
   }
-  function errorMsg(msg: string) {
-    $q.notify({
-      type: "negative",
-      message: t(msg),
-      position: "top",
-      timeout: 1000
-    })
-    isLoading.value = false
-  }
-  const dialogConfigs = reactive<{
-    [key: string]: IDialogConfig
-  }>({
-    unbind: {
-      dialogLabelI18nKey: "btn.tip",
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleUnbind
+
+  function updateCategoryValue(category: string, operation: (a: number, b: number) => number) {
+    let target = category === "categoryPercent" ? categoryPercent : categoryCurrency
+
+    target.value = typeof target.value === "string" ? parseFloat(target.value) : target.value
+
+    if (typeof target.value !== "number" || isNaN(target.value)) {
+      target.value = 0
     }
-  })
-
-  const dialogData = reactive<{
-    unbind: {
-      id?: number
-    }
-  }>({
-    unbind: { id: 0 }
-  })
-  const {
-    dialog: unbindDialog,
-    openDialog: openUnbindDialog,
-    loading: unbindLoading,
-    openLoading: openUnbindLoading,
-    closeLoading: closeUnbindLoading,
-    closeDialog: closeUnbind
-  } = useDialog()
-
-  function onUnbind() {
-    const id = parseInt(route.params.id as string)
-    dialogData.unbind.id = id
-    openUnbindDialog(id)
-  }
-
-  async function handleUnbind() {
-    openUnbindLoading()
-
-    const res = await UpdateAgencyManagementUnbind(dialogData.unbind)
-    if (res.code === 0) {
-      $q.notify({
-        type: "positive",
-        message: t("message.unbind_success"),
-        position: "top",
-        timeout: 300
-      })
-      closeUnbindLoading()
-      closeUnbind()
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 1000
-      })
+    target.value = operation(target.value as number, auditMultipleStep)
+    if (target.value <= 0) {
+      target.value = 0
     }
   }
-  const currencyList = computed(() => {
-    return queryStore.currencyList.map((e) => {
-      const label = CURRENCY_TYPE.Enums[e.value as CURRENCY_TYPE.Enums]
-      const value = e.value
-      return { label, value }
-    })
-  })
+
+  function categoryAddStep(category: string) {
+    updateCategoryValue(category, preciseAdd)
+  }
+  function categorySubStep(category: string) {
+    updateCategoryValue(category, preciseSubtract)
+  }
 </script>
 
-<style lang="scss" scoped>
-  @import "@/css/subPage.scss";
-  .enable {
-    width: 47%;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
-    padding-right: 20px;
+<style scoped>
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
   }
-  .q-btn-group {
-    box-shadow: none;
-    border: 1px solid #6e39cb;
+
+  .radio-group > div {
+    display: flex;
+    margin-bottom: 0.8em;
+  }
+
+  .d-flex {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .direction {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  .d-center {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  .other-group > * {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: 1.8em 0;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .download {
+    cursor: pointer;
+    text-decoration: underline;
+    color: #5298ff;
+  }
+
+  .bg-main-color {
+    background: #6e39cb !important;
+    color: white !important;
+  }
+  .tableWrapper {
+    .q-tab--active {
+      background: #6e39cb !important;
+      color: white !important;
+    }
+  }
+
+  .b-radius-30 {
+    border-radius: 30px;
+  }
+  ::v-deep(.q-field__control) {
+    min-width: 80px;
+  }
+  .audit-multiple ::v-deep(.q-field__native) input {
+    text-align: right;
+  }
+  ::v-deep(.q-tab__indicator) {
+    display: none;
+  }
+
+  ::v-deep(.languageTab) {
+    justify-content: left !important;
   }
 </style>
