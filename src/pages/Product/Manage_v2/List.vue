@@ -193,14 +193,14 @@
   const { availableLanguages } = useLanguage()
 
   const siteStore = useSiteStore()
-  const { langList } = storeToRefs(siteStore)
-  const langOption = computed(() =>
-    langList.value.map((item) => ({
+  const { langList, boLangList } = storeToRefs(siteStore)
+  const langOption = computed(() => {
+    const source = isAgentMode ? langList.value : boLangList.value
+    return source.map((item) => ({
       label: item.label,
       value: item.label
     }))
-  )
-
+  })
   //const selectedLanguage = ref("")
   const selectedLanguage = ref(langOption.value[0].value)
 
