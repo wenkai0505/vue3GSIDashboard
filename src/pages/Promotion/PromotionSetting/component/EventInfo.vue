@@ -1336,7 +1336,7 @@
       if (endTimestamp && endTimestamp > 0 && timestamp >= endTimestamp) {
         $q.notify({
           type: "negative",
-          message: t("开始时间不能大于或等于结束时间"),
+          message: t("error_message.start_time_cannot_be_greater_than_end_time"),
           position: "top"
         })
         // 验证不通过时，将开始时间和结束时间都设置为 0
@@ -1355,7 +1355,7 @@
       if (beginTimestamp && beginTimestamp > 0 && timestamp <= beginTimestamp) {
         $q.notify({
           type: "negative",
-          message: t("结束时间不能小于或等于开始时间"),
+          message: t("error_message.end_time_cannot_be_less_than_start_time"),
           position: "top"
         })
         // 验证不通过时，将开始时间和结束时间都设置为 0
