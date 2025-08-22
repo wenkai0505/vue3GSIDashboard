@@ -356,7 +356,6 @@
       </div>
 
       <!-- 免费游戏设置 - 当 prize_type = 2 且 type = 2 时显示 -->
-
       <div v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME && form.type === 2" class="row q-col-gutter-md q-mt-md">
         <!-- 渠道 -->
         <div class="col-3">
@@ -569,12 +568,12 @@
           begin_date: 0,
           end_date: 0,
           bet_per_line: "",
-          channel_code: 0,
-          currency_id: 0,
+          channel_code: null,
+          currency_id: null,
           game_code: "",
-          integration_id: 0,
-          product_code: 0,
-          rounds: 0,
+          integration_id: null,
+          product_code: null,
+          rounds: null,
           remark: ""
         }
       } else if (
@@ -587,8 +586,6 @@
           integration_id: form.value.reward[0].free_round_setting[0].integration_id,
           channel_code: form.value.reward[0].free_round_setting[0].channel_code
         }
-        console.log("channel.value")
-        console.log(channel.value)
       }
     },
     { immediate: true }
@@ -628,12 +625,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: 0,
-            currency_id: 0,
+            channel_code: null,
+            currency_id: null,
             game_code: "",
-            integration_id: 0,
-            product_code: 0,
-            rounds: 0,
+            integration_id: null,
+            product_code: null,
+            rounds: null,
             remark: ""
           })
         }
@@ -645,12 +642,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: 0,
-            currency_id: 0,
+            channel_code: null,
+            currency_id: null,
             game_code: "",
-            integration_id: 0,
-            product_code: 0,
-            rounds: 0,
+            integration_id: null,
+            product_code: null,
+            rounds: null,
             remark: ""
           })
         }
@@ -694,12 +691,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: 0,
-            currency_id: 0,
+            channel_code: null,
+            currency_id: null,
             game_code: "",
-            integration_id: 0,
-            product_code: 0,
-            rounds: 0,
+            integration_id: null,
+            product_code: null,
+            rounds: null,
             remark: ""
           })
         }
@@ -711,12 +708,12 @@
             begin_date: 0,
             end_date: 0,
             bet_per_line: "",
-            channel_code: 0,
-            currency_id: 0,
+            channel_code: null,
+            currency_id: null,
             game_code: "",
-            integration_id: 0,
-            product_code: 0,
-            rounds: 0,
+            integration_id: null,
+            product_code: null,
+            rounds: null,
             remark: ""
           })
         }
@@ -770,15 +767,15 @@
         // 确保数组中有第一个元素
         if (form.value.reward[0].free_round_setting.length === 0) {
           form.value.reward[0].free_round_setting.push({
-            integration_id: 0,
-            currency_id: 0,
-            channel_code: 0,
-            product_code: 0,
+            integration_id: null,
+            currency_id: null,
+            channel_code: null,
+            product_code: null,
             game_code: "",
             bet_per_line: "",
             begin_date: 0,
             end_date: 0,
-            rounds: 0,
+            rounds: null,
             remark: ""
           })
         }
@@ -788,7 +785,6 @@
           form.value.reward[0].free_round_setting[0].integration_id = channel.value.integration_id
           form.value.reward[0].free_round_setting[0].channel_code = channel.value.channel_code
         }
-        console.log("free_round_setting[0]")
         console.log(form.value.reward[0].free_round_setting[0])
       }
     },
@@ -1282,8 +1278,6 @@
         game_code: gameCode,
         channel_code: channel.value.channel_code
       })
-      console.log("getFreeRoundBetScalesList")
-      console.log(response)
       if (response?.data?.betPerLineScales) {
         betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
           label: item.toString(),
@@ -1421,7 +1415,7 @@
       }
     ]
     betPerLineList.value = []
-    productData = []
+    productData = null
 
     if (currencyId) {
       await getFreeRoundProductList(currencyId)
