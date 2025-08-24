@@ -271,7 +271,8 @@
 
   const handleSubmit = async () => {
     const { search, status } = useSearch(isEditMode.value ? editWarringSetting : addWarringSetting)
-
+    console.log(formData.value.lower_limit)
+    console.log(formData.value.upper_limit)
     isLoading.value = true
     if (formData.value.lower_limit <= 0) {
       notifyError("error_msg.please_enter_lower_limit")
