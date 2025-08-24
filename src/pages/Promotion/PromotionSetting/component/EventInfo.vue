@@ -1535,7 +1535,25 @@
           condition: 0,
           limit: ""
         }
-        form.value.reward[0] = rewardItem
+        if (form.value.prize_type === PRIZE_TYPE.Enums.CASH) {
+          form.value.reward[0] = rewardItem
+        }
+        if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+          form.value.reward[0] = rewardItem
+          form.value.reward[0].free_round_setting = []
+          form.value.reward[0].free_round_setting[0] = {
+            begin_date: 0,
+            end_date: 0,
+            bet_per_line: "",
+            channel_code: null,
+            currency_id: null,
+            game_code: "",
+            integration_id: null,
+            product_code: null,
+            rounds: null,
+            remark: ""
+          }
+        }``
       }
     },
     { deep: true }
