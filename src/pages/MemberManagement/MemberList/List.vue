@@ -297,7 +297,7 @@
       useMemberLevel: true,
       useExcludeMemberLevel: true,
       customDateTimeLabelI18nKey: "table_header.registration_time",
-      dateTimeIsUnnecessary: false
+      dateTimeIsUnnecessary: true
     }
 
     if (agent_code === "anip" || agent_code === "fp1a") {
@@ -305,6 +305,13 @@
       baseConfig.useActiveStatus = true
       baseConfig.useGamingSite = true
     }
+
+    if (siteStore.is_bulk_data === 1) {
+      baseConfig.submitOnLoaded = false
+      baseConfig.dateTimeIsUnnecessary = false
+      baseConfig.initialDateRange = 7
+    }
+
     baseConfig.useDatePicker = true
     baseConfig.usePhone = true
 
@@ -348,10 +355,10 @@
   }
 
   /*
-  const catchQueryForms = (params: GetMemberList) => {
-    catchQueryForm = params
-  }
-*/
+    const catchQueryForms = (params: GetMemberList) => {
+      catchQueryForm = params
+    }
+  */
 
   const allColumnsMap: Record<string, QTableProps["columns"][number]> = {
     account: {

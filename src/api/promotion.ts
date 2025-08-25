@@ -176,6 +176,10 @@ export const deletePromotionItem = async (id: number) => {
   return deleteData(`promotions/${id}`, null, { name: "deletePromotionItem" })
 }
 
+export const promotionSort = async (params: { sort_number: number; id: number }) => {
+  return put(`/promotions/${params.id}/sort`, params)
+}
+
 export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
   const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
   const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
