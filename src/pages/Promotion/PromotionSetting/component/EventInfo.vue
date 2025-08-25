@@ -1340,8 +1340,26 @@
     const dateTimeString = `${value.from} ${value.fromHms}`
     const timestamp = Math.floor(new Date(dateTimeString).getTime() / 1000)
     console.log(key, timestamp)
-    // 验证开始时间不能小于结束时间
+
+    // 验证开始时间不能早于当前时间
     if (key === "begin_date") {
+      const currentTime = Math.floor(Date.now() / 1000)
+      if (timestamp < currentTime) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.start_date_cannot_than_today"),
+          position: "top",
+          timeout: 3000
+        })
+        // 验证不通过时，将开始时间设置为 0
+        if (form.value.reward[0]?.free_round_setting?.[0]) {
+          form.value.reward[0].free_round_setting[0].begin_date = 0
+        }
+        // 同时清空 date 值
+        date.value.begin_date = { from: "", fromHms: "", dateTime: "" }
+        return
+      }
+
       const endTimestamp = form.value.reward[0]?.free_round_setting?.[0]?.end_date
       console.log(endTimestamp, timestamp)
       if (endTimestamp && endTimestamp > 0 && timestamp >= endTimestamp) {

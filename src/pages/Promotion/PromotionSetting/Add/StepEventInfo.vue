@@ -71,6 +71,24 @@
       return false
     }
 
+    // 验证开始时间不能早于当前时间
+    const currentDate = new Date()
+    const startDate = new Date(form.value.start_date)
+
+    // 设置当前时间为当天的 00:00:00，只比较日期部分
+    currentDate.setHours(0, 0, 0, 0)
+    startDate.setHours(0, 0, 0, 0)
+
+    if (startDate < currentDate) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.start_date_cannot_than_today"),
+        position: "top",
+        timeout: 3000
+      })
+      return false
+    }
+
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus) {
       if (!form.value.reward || form.value.reward.length === 0) {
         $q.notify({
