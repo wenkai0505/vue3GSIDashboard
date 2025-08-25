@@ -98,3 +98,16 @@ export const getGameType = async () => {
     }
   )
 }
+
+export const updateCommssionSetting = async (params: {
+  id: number
+  rebate_rate_config: Request.GetCommissionSettingList
+}) => {
+  const payload = {
+    agent_id: params.id,
+    settings: params.rebate_rate_config
+  }
+  return await put<Response.GetCommissionSettingList>(`/agent/commission/settings`, payload, {
+    usePlatform: true
+  })
+}

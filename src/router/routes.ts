@@ -2031,7 +2031,10 @@ export const routes: RouteRecordRaw[] = [
                   layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/AgencyManagement/AgencyOperationManagement/CommissionEdit.vue")
                 },
-                meta: {}
+                meta: {
+                  backRouteName: "AgencyOperationManagementList",
+                  disableTabs: true
+                }
               }
             ]
           }

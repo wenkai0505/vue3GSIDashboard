@@ -3,18 +3,14 @@
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("common.agent_information") }}</div>
+          <div class="text-h5 text-bold text-dark">{{ $t("menu.commission_rate_setting") }}</div>
         </q-card-section>
         <q-card-section>
           <q-separator />
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">{{ $t("common.agent_information") }}</div>
-        </q-card-section>
+
         <q-card-section>
           <q-card-section class="q-pb-xs">
-            <div class="text-h6 text-bold title">{{ $t("edit_form.commission_ratio_setting") }}</div>
-
             <div class="other-group">
               <div class="row items-center d-flex direction">
                 <span>{{ $t("edit_form.set_by_category") }}</span>
@@ -169,9 +165,7 @@
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
             {{ $t("btn.cancel") }}
           </q-btn>
-          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
-            $t("btn.check")
-          }}</q-btn>
+          <q-btn color="main-color" class="btnSubmit" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
         </q-card-actions>
       </q-form>
     </q-card>
@@ -184,7 +178,12 @@
   import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { getCommissionSetting, getGameType, GetAgencyManagementDetail } from "@/api/agencyManagement"
+  import {
+    getCommissionSetting,
+    getGameType,
+    GetAgencyManagementDetail,
+    updateCommssionSetting
+  } from "@/api/agencyManagement"
   import { getProductDropdown } from "@/api/product"
   import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
@@ -328,7 +327,7 @@
     router.back()
   }
 
-  function mapCurrency(productCurrency: string | undefined) {
+  function mapCurrency(productCurrency: string | undefined | number) {
     // 找到對應的物件
     const mappedCurrency = currencyDropdownList.find((item) => productCurrency === item.label)
 
@@ -378,14 +377,13 @@
     const { data }: { data: productItem[] } = await getProductDropdown()
     ProductDropdown.value = data
     const id = route.params.id as string
+
     Promise.all([search({ id: parseInt(id) }), GetAgencyManagementDetail({ id: parseInt(id) }), getCurrencyList()])
       .then(([settingRes, detail, currencyData]) => {
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           goBack()
         } else {
-          isLoading.value = true
-
           for (const [currency, id] of Object.entries(currencyData.data)) {
             if (detail.data.currency_ids.includes(id)) {
               currencyDropdownList.push({
@@ -398,6 +396,7 @@
           // 佣金比例設定
           formData.rebate_rate_config = tableData.value
           initTable()
+          isLoading.value = true
         }
       })
       .catch((e: any) => {
@@ -416,8 +415,7 @@
           const currencyRate = formatGameTableColumn.value
             .map((currencyColumn) => {
               if (currencyColumn.name === "provider_name") return null // 跳过 provider_name 列
-
-              //const mapC = mapCurrency(product.currency)
+              const mapC = mapCurrency(product.currency_id)
               const defaultData = {
                 currencyId: Number(currencyColumn.name),
                 currency_name: currencyColumn.label,
@@ -427,6 +425,7 @@
                 //product_code: -1
                 product_code: product.product_code
               }
+              console.log(defaultData)
               /*//如果幣別mapiing不到那就所有幣別可以輸入 例如IDR2 先保留
               if (!mapC) {
                 const matchingProductMapping = filteredItems.find((item) => item.product_name === product.product_name)
@@ -440,8 +439,7 @@
               return defaultData
             })
             .filter(Boolean) // 过滤掉 null 值
-          console.log("currencyRate")
-          console.log(currencyRate)
+
           return {
             game_type: gameType.value,
             product_name: "product.product_name",
@@ -498,7 +496,6 @@
   function onCancel() {
     router.push({ name: "AgencyOperationManagementList" })
   }
-
   const onSubmit = async () => {
     // Get the rebate rate configuration data
     let formatResult: any[] = []
@@ -510,7 +507,7 @@
               game_type: product.game_type,
               product_code: pitem.product_code,
               currency_id: pitem.currencyId,
-              rate: pitem.commission_rate.toString()
+              commission_rate: pitem.commission_rate.toString()
             })
           }
         })
@@ -518,24 +515,22 @@
     })
     formData.rebate_rate_config = formatResult
 
-    formData.id = route.params.id as string
+    formData.id = Number(route.params.id)
 
-    try {
-      const response = await updateCommssionSetting(formData)
+    const { search, status } = useSearch(updateCommssionSetting)
+    await search(formData)
 
+    if (status.value) {
       $q.notify({
-        type: "positive",
+        color: "green",
         message: t("message.edit_success"),
         position: "top",
-        timeout: 300
+        timeout: 1000
       })
       setTimeout(() => {
         router.push({ name: "AgencyOperationManagementList" })
         isLoading.value = false
       }, 500)
-    } catch (error) {
-      // Log the error response
-      console.log("Error Response:", error)
     }
   }
 
