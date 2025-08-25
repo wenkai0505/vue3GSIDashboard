@@ -244,6 +244,8 @@
       api = editCmsItem
       msg = t("message.edit_success")
     }
+    cmsForm.value.setting.product_entrance_type = 0
+    cmsForm.value.setting.product_integration_id = 0
     const { search, status } = useSearch(api)
     isLoading.value = true
     await search(cmsForm.value)

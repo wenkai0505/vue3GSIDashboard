@@ -471,6 +471,8 @@
           img: ""
         }
       ]
+      cmsForm.value.setting.product_entrance_type = 0
+      cmsForm.value.setting.product_integration_id = 0
       await search(cmsForm.value)
       if (!status.value) {
         $q.notify({
