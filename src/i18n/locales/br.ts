@@ -1825,7 +1825,8 @@ export default {
     "the_lower_alarm_limit": "O limite inferior do alarme não pode ser maior que o limite superior",
     "the_upper_alarm_limit": "O limite superior do alarme não pode ser menor que o limite inferior",
     "the_upper_alarm_equal": "O limite inferior do alarme não pode ser igual ao limite superior",
-    "can_enter_characters": "Você só pode inserir até {count} caracteres!"
+    "can_enter_characters": "Você só pode inserir até {count} caracteres!",
+    "start_date_cannot_than_today": "A data de início não pode ser anterior a hoje"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -2755,6 +2756,8 @@ export default {
     "P_PAYMENT_ERROR": "Erro de pagamento",
     "P_USER_AUTH_REQUIRED": "A verificação da identidade do usuário é necessária",
     "P_REFERRAL_CODE_NOT_EXIST": "O código de referência não existe",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "O limite não pode ser inferior ao limite acumulado atual"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "O limite não pode ser inferior ao limite acumulado atual",
+    "start_time_cannot_be_greater_than_end_time": "Waktu mula tidak boleh melebihi waktu akhir",
+    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih awal daripada waktu mula"
   }
 };

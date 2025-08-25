@@ -1825,7 +1825,8 @@ export default {
     "the_lower_alarm_limit": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার চেয়ে বেশি হতে পারবে না",
     "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
     "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
-    "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!"
+    "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
+    "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না"
   },
   "page_log_type": {
     "general_agent_management": "সাধারণ এজেন্ট ব্যবস্থাপনা",
@@ -2736,7 +2737,7 @@ export default {
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
@@ -2755,6 +2756,8 @@ export default {
     "P_PAYMENT_ERROR": "পেমেন্ট ত্রুটি",
     "P_USER_AUTH_REQUIRED": "ব্যবহারকারীর পরিচয় যাচাইকরণ প্রয়োজন",
     "P_REFERRAL_CODE_NOT_EXIST": "রেফারেল কোড বিদ্যমান নেই",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না",
+    "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
+    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น"
   }
 };

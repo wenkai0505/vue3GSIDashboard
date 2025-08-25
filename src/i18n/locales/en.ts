@@ -1825,7 +1825,8 @@ export default {
     "the_lower_alarm_limit": "The lower alarm limit cannot be higher than the upper alarm limit",
     "the_upper_alarm_limit": "The upper alarm limit cannot be lower than the lower alarm limit",
     "the_upper_alarm_equal": "The lower alarm limit cannot be equal to the upper alarm limit",
-    "can_enter_characters": "You can enter up to {count} characters only!"
+    "can_enter_characters": "You can enter up to {count} characters only!",
+    "start_date_cannot_than_today": "Start date cannot be earlier than today"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2755,6 +2756,8 @@ export default {
     "P_PAYMENT_ERROR": "Payment Error",
     "P_USER_AUTH_REQUIRED": "User identity verification is required",
     "P_REFERRAL_CODE_NOT_EXIST": "Referral code does not exist",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "The limit cannot be lower than the current accumulated limit"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "The limit cannot be lower than the current accumulated limit",
+    "start_time_cannot_be_greater_than_end_time": "The start time cannot be greater than or equal to the end time",
+    "end_time_cannot_be_less_than_start_time": "The end time cannot be less than or equal to the start time"
   }
 };
