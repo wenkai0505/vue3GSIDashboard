@@ -485,6 +485,7 @@
     product_code: number
     code: number | string
     game_type: number
+    game_name: string
     customImageForm: Request.ProductCustomImageFormV2
     customize: CustomizeItem[]
   }>({
@@ -492,6 +493,7 @@
     product_code: 0,
     code: 0,
     game_type: 0,
+    game_name: "",
     customImageForm: {
       is_custom_image: false,
       custom_image: "",
@@ -595,6 +597,7 @@
     integration_id: number
     code: number
     game_type: number
+    name: string
     customize: CustomizeItem[]
   }) {
     dialogData.product_code = row.product_code
@@ -606,6 +609,7 @@
     dialogData.customImageForm.path = undefined
     dialogData.customImageForm.game_name = ""
     dialogData.game_type = row.game_type
+    dialogData.game_name = row.name
     selectedImgLanguage.value = ""
     /* dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
     dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")
@@ -666,7 +670,13 @@
         custom_image: item.path ?? item.custom_image
       }))
       .filter((item) => item.language_code && item.language_code.trim() !== "")
-    console.log(customize)
+
+    customize.forEach((item) => {
+      if (!item.game_name) {
+        item.game_name = dialogData.game_name
+      }
+    })
+
     const payload: Request.ProductCustomFormV2 = {
       integration_id: dialogData.integration_id,
       product_code: dialogData.product_code,

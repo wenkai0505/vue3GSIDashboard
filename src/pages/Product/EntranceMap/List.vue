@@ -425,13 +425,14 @@
     integration_id: number
     product_code: number
     game_type: number
+    product_name: string
     customImageForm: Request.SetGameTypeFormV2
     customize: CustomizeItem[]
   }>({
     integration_id: 0,
     product_code: 0,
     game_type: 0,
-
+    product_name: "",
     customImageForm: {
       use_tab_image: false,
       use_square_image: false,
@@ -588,11 +589,14 @@
     product_code: number
     integration_id: number
     game_type: number
+    product_name: string
     customize: CustomizeItem[]
   }) {
     dialogData.product_code = row.product_code
     dialogData.integration_id = row.integration_id
     dialogData.game_type = row.game_type
+    dialogData.product_name = row.product_name
+    console.log(dialogData.game_type)
     dialogData.customize = row.customize
 
     dialogData.customImageForm.use_tab_image = false
@@ -689,8 +693,12 @@
       square_image: item.square_path ?? item.square_image,
       wide_image: item.wide_path ?? item.wide_image
     }))
-    console.log(dialogData.customize)
     console.log(customize)
+    customize.forEach((item) => {
+      if (!item.product_name) {
+        item.product_name = dialogData.product_name
+      }
+    })
 
     const payload: Request.ProductCustomFormV2 = {
       integration_id: dialogData.integration_id,
@@ -727,7 +735,7 @@
           const payload: Request.UploadProductImages = {
             integration_id: 1,
             product_code: dialogData.product_code,
-            game_type: catchQueryForm.game_type,
+            game_type: dialogData.game_type,
             language_code: item.language_code,
             image: imagePath
           }
