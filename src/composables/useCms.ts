@@ -46,7 +46,7 @@ export function useCms() {
   const { langList } = storeToRefs(siteStore)
   const { numberEnumToArray } = useCommon()
   const { envData, removePrefixDeep } = useEnv()
-  const { VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
+  const { VITE_APP_BASE_API } = envData()
   const { permission } = usePermission()
 
   const isOld = siteStore.product_v2_agent
@@ -611,7 +611,10 @@ export function useCms() {
       cmsForm.value.setting.product_entrance_type = 0
       cmsForm.value.setting.product_integration_id = 0
     }
-    await search(cmsForm.value)
+    let payload = removePrefixDeep(cmsForm.value, `https://wowdata.gpsriowdl.com/gsi/dev/devm/`)
+    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
+
+    await search(payload)
     isLoading.value = false
     if (status.value) {
       $q.notify({
@@ -630,10 +633,10 @@ export function useCms() {
   async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
-    let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    let payload = removePrefixDeep(cmsForm.value, `https://wowdata.gpsriowdl.com/gsi/dev/devm/`)
     payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
-    payload = removePrefixDeep(payload, `gsi/dev/devm/`)
-
+    /*
+    payload = removePrefixDeep(payload, `gsi/dev/devm/`)*/
     await search(payload)
     isLoading.value = false
     if (status.value) {
