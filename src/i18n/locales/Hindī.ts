@@ -1805,7 +1805,8 @@ export default {
     "the_lower_alarm_limit": "चेतावनी की निचली सीमा ऊपरी सीमा से अधिक नहीं हो सकती",
     "the_upper_alarm_limit": "चेतावनी की ऊपरी सीमा निचली सीमा से कम नहीं हो सकती",
     "the_upper_alarm_equal": "चेतावनी की निचली सीमा ऊपरी सीमा के बराबर नहीं हो सकती",
-    "can_enter_characters": "आप अधिकतम {count} अक्षर ही दर्ज कर सकते हैं!"
+    "can_enter_characters": "आप अधिकतम {count} अक्षर ही दर्ज कर सकते हैं!",
+    "start_date_cannot_than_today": "प्रारंभ तिथि आज से पहले नहीं हो सकती"
   },
   "page_log_type": {
     "general_agent_management": "सामान्य एजेंट प्रबंधन",

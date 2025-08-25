@@ -1825,7 +1825,8 @@ export default {
     "the_lower_alarm_limit": "Giới hạn dưới cảnh báo không thể lớn hơn giới hạn trên",
     "the_upper_alarm_limit": "Giới hạn trên cảnh báo không thể nhỏ hơn giới hạn dưới",
     "the_upper_alarm_equal": "Giới hạn dưới cảnh báo không thể bằng với giới hạn trên",
-    "can_enter_characters": "Chỉ được nhập tối đa {count} ký tự!"
+    "can_enter_characters": "Chỉ được nhập tối đa {count} ký tự!",
+    "start_date_cannot_than_today": "Ngày bắt đầu không được nhỏ hơn hôm nay"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2755,6 +2756,8 @@ export default {
     "P_PAYMENT_ERROR": "Lỗi thanh toán",
     "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng",
     "P_REFERRAL_CODE_NOT_EXIST": "Mã giới thiệu không tồn tại",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Giới hạn không thể thấp hơn giới hạn tích lũy hiện tại"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Giới hạn không thể thấp hơn giới hạn tích lũy hiện tại",
+    "start_time_cannot_be_greater_than_end_time": "시작 시간은 종료 시간보다 클 수 없습니다",
+    "end_time_cannot_be_less_than_start_time": "종료 시간은 시작 시간보다 빠를 수 없습니다"
   }
 };

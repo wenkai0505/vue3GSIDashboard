@@ -1806,7 +1806,8 @@ export default {
     "the_lower_alarm_limit": "لا يمكن أن يكون الحد الأدنى للتنبيه أعلى من الحد الأقصى للتنبيه",
     "the_upper_alarm_limit": "لا يمكن أن يكون الحد الأقصى للتنبيه أقل من الحد الأدنى للتنبيه",
     "the_upper_alarm_equal": "لا يمكن أن يكون الحد الأدنى للتنبيه مساوياً للحد الأقصى للتنبيه",
-    "can_enter_characters": "لا يمكنك إدخال أكثر من {count} حرفًا!"
+    "can_enter_characters": "لا يمكنك إدخال أكثر من {count} حرفًا!",
+    "start_date_cannot_than_today": "لا يمكن أن يكون تاريخ البدء قبل اليوم"
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",

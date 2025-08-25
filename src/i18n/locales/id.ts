@@ -1825,7 +1825,8 @@ export default {
     "the_lower_alarm_limit": "Batas bawah alarm tidak boleh lebih tinggi dari batas atas",
     "the_upper_alarm_limit": "Batas atas alarm tidak boleh lebih rendah dari batas bawah",
     "the_upper_alarm_equal": "Batas bawah alarm tidak boleh sama dengan batas atas",
-    "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!"
+    "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!",
+    "start_date_cannot_than_today": "Tanggal mulai tidak boleh lebih awal dari hari ini"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2755,6 +2756,8 @@ export default {
     "P_PAYMENT_ERROR": "Kesalahan Pembayaran",
     "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan",
     "P_REFERRAL_CODE_NOT_EXIST": "Kode rujukan tidak ada",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini",
+    "start_time_cannot_be_greater_than_end_time": "El tiempo de inicio no puede ser mayor o igual al tiempo de finalización",
+    "end_time_cannot_be_less_than_start_time": "El tiempo de finalización no puede ser menor o igual al tiempo de inicio"
   }
 };

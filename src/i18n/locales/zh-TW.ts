@@ -1825,7 +1825,8 @@ export default {
     "the_lower_alarm_limit": "告警下限不可高於告警上限",
     "the_upper_alarm_limit": "告警上限不可低於告警下限",
     "the_upper_alarm_equal": "告警下限不可等於告警上限",
-    "can_enter_characters": "最多只能輸入 {count} 個字！"
+    "can_enter_characters": "最多只能輸入 {count} 個字！",
+    "start_date_cannot_than_today": "開始日期不可小於今天"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2755,6 +2756,8 @@ export default {
     "P_PAYMENT_ERROR": "支付錯誤",
     "P_USER_AUTH_REQUIRED": "用戶需做身分驗證",
     "P_REFERRAL_CODE_NOT_EXIST": "推薦碼不存在",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制額度不可低於當前累積額度"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制額度不可低於當前累積額度",
+    "start_time_cannot_be_greater_than_end_time": "開始時間不能大於或等於結束時間",
+    "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間"
   }
 };

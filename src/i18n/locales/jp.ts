@@ -1825,7 +1825,8 @@ export default {
     "the_lower_alarm_limit": "アラームの下限は上限を超えることはできません",
     "the_upper_alarm_limit": "アラームの上限は下限を下回ることはできません",
     "the_upper_alarm_equal": "アラームの下限は上限と同じにはできません",
-    "can_enter_characters": "最大 {count} 文字まで入力できます！"
+    "can_enter_characters": "最大 {count} 文字まで入力できます！",
+    "start_date_cannot_than_today": "開始日は今日より前にできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2755,6 +2756,8 @@ export default {
     "P_PAYMENT_ERROR": "支払いエラー",
     "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です",
     "P_REFERRAL_CODE_NOT_EXIST": "紹介コードが存在しません",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません",
+    "start_time_cannot_be_greater_than_end_time": "開始時間は終了時間を超えてはいけません",
+    "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません"
   }
 };

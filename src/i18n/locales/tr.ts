@@ -1805,7 +1805,8 @@ export default {
     "the_lower_alarm_limit": "",
     "the_upper_alarm_limit": "",
     "the_upper_alarm_equal": "",
-    "can_enter_characters": ""
+    "can_enter_characters": "",
+    "start_date_cannot_than_today": ""
   },
   "page_log_type": {
     "general_agent_management": "",
