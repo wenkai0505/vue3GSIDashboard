@@ -271,8 +271,7 @@
 
   const handleSubmit = async () => {
     const { search, status } = useSearch(isEditMode.value ? editWarringSetting : addWarringSetting)
-    console.log(formData.value.lower_limit)
-    console.log(formData.value.upper_limit)
+
     isLoading.value = true
     if (formData.value.lower_limit <= 0) {
       notifyError("error_msg.please_enter_lower_limit")
@@ -284,12 +283,12 @@
       return false
     }
 
-    if (formData.value.lower_limit === formData.value.upper_limit) {
+    if (Number(formData.value.lower_limit) === Number(formData.value.upper_limit)) {
       notifyError("error_msg.the_upper_alarm_equal")
       return false
     }
 
-    if (formData.value.lower_limit > formData.value.upper_limit) {
+    if (Number(formData.value.lower_limit) > Number(formData.value.upper_limit)) {
       notifyError("error_msg.the_lower_alarm_limit")
       return false
     }
