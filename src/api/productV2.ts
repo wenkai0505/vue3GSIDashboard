@@ -179,8 +179,8 @@ export const uploadProductImage = async (params: Request.UploadPaymentImage) => 
 }
 //更新遊戲入口圖
 export const updateProductCustomize = (params: Request.ProductCustomFormV2) => {
-  const { removePrefixDeep } = useEnv()
-
+  const { removePrefixDeep, envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const payload = {
     integration_id: params.integration_id,
     product_code: params.product_code,
@@ -188,7 +188,7 @@ export const updateProductCustomize = (params: Request.ProductCustomFormV2) => {
     game_code: params.game_code,
     customize: params.customize
   }
-  let prePayload = removePrefixDeep(payload, `https://wowdata.gpsriowdl.com/gsi/dev/devm/`)
+  let prePayload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
 
   return patch<Response.ProductImage>(`/product/game/customize`, prePayload, {
     usePlatform: true
@@ -205,15 +205,16 @@ export const uploadEntranceMapImage = async (params: Request.UploadPaymentImage)
 }
 //更新產品入口圖
 export const updateEntranceMapCustomize = (params: Request.ProductCustomFormV2) => {
-  const { removePrefixDeep } = useEnv()
+  const { removePrefixDeep, envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const payload = {
     integration_id: params.integration_id,
     product_code: params.product_code,
     game_type: Number(params.game_type),
     customize: params.customize
   }
-  let prePayload = removePrefixDeep(payload, `https://wowdata.gpsriowdl.com/gsi/dev/devm/`)
-
+  //let prePayload = removePrefixDeep(payload, `https://wowdata.gpsriowdl.com/gsi/dev/devm/`)
+  let prePayload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
   return patch<Response.ProductImage>(`/product/customize`, prePayload, {
     usePlatform: true
   })

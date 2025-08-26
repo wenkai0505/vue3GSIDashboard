@@ -361,6 +361,7 @@
   const isOld = siteStore.product_v2_agent
   const agent_code = siteStore.agent_code.toLocaleLowerCase()
   const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   //const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
 
   const props = defineProps({
@@ -637,8 +638,8 @@
     if (!img) return ""
     const isFullUrl = img.startsWith("http")
     const isBase64 = img.startsWith("data:image/")
-    // return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}`
-    return isFullUrl || isBase64 ? img : `https://wowdata.gpsriowdl.com/gsi/dev/devm/${img}`
+    return isFullUrl || isBase64 ? img : `${VITE_APP_BASE_API}/${img}`
+    //return isFullUrl || isBase64 ? img : `https://wowdata.gpsriowdl.com/gsi/dev/devm/${img}`
   }
 
   async function handleIntegrationType() {

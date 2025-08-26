@@ -611,7 +611,7 @@ export function useCms() {
       cmsForm.value.setting.product_entrance_type = 0
       cmsForm.value.setting.product_integration_id = 0
     }
-    let payload = removePrefixDeep(cmsForm.value, `https://wowdata.gpsriowdl.com/gsi/dev/devm/`)
+    let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_BASE_API}/`)
 
     await search(payload)
     isLoading.value = false
