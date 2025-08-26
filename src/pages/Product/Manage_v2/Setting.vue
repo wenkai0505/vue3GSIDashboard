@@ -214,7 +214,7 @@
   const router = useRouter()
   const { addProductCustomSquareDefault, getGamePublicImg } = useImage()
   const { envData, isAgentMode } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
+  const { VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   //const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const queryStore = useQueryStore()
   const languageStore = useLanguageStore()
@@ -358,6 +358,7 @@
       e.origin_position = e.sort
       return e
     })
+    console.log(VITE_APP_DYNAMIC_RESOURCE_URL)
   }
   const getGameLabel = computed(() => (gameType: GAME_TYPE.Enums) => {
     return t(GAME_TYPE.I18nKeys[gameType as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
@@ -632,7 +633,7 @@
     if (!img) return ""
     const isFullUrl = img.startsWith("http")
     const isBase64 = img.startsWith("data:image/")
-    return isFullUrl || isBase64 ? img : `${VITE_APP_BASE_API}/${img}`
+    return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}`
     //return isFullUrl || isBase64 ? img : `https://wowdata.gpsriowdl.com/gsi/dev/devm/${img}`
   }
 
