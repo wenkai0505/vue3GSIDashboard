@@ -13,6 +13,7 @@ import {
   GIFT_TYPE,
   RECEIVE_STATUS,
   COLLABORATION_REWARD_TYPE,
+  S3_STORAGE_CATEGORY,
   GAME_TYPE,
   CUSTOMER_SERVICES,
   CMS_TYPE,
@@ -39,6 +40,12 @@ export type BaseRequest = {
   sort_by?: SORT_BY.Enums
   offset?: number
   size?: number
+}
+
+export type UploadFileToS3 = {
+  file: File
+  storage_category: S3_STORAGE_CATEGORY.Enums
+  expiration?: number
 }
 
 export type GetDashboard = {
