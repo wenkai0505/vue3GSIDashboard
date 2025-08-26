@@ -78,6 +78,19 @@
           />
         </div>
 
+        <!-- 渠道 -->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.add.channel_code"
+            :options="channelList"
+            emit-value
+            map-options
+            :label="`* ${$t('edit_form.gateway')}`"
+            outlined
+            :loading="channelLoading"
+          />
+        </div>
+
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -194,7 +207,12 @@
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { getMemberQuotaMemberSearch } from "@/api/member"
-  import { getFreeRoundProduct, getFreeRoundGamesBetScales, addFreeRound } from "@/api/freeRound"
+  import {
+    getFreeRoundProduct,
+    getFreeRoundGamesBetScales,
+    addFreeRound,
+    getFreeRoundChannelCode
+  } from "@/api/freeRound"
   import { useCommon } from "@/hook/useCommon"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -211,6 +229,7 @@
   const productLoading = ref(false)
   const gameLoading = ref(false)
   const betPerLineLoading = ref(false)
+  const channelLoading = ref(false)
 
   const productList = ref<{ label: string; value: number }[]>([
     {
@@ -225,6 +244,7 @@
     }
   ])
   const betPerLineList = ref<{ label: string; value: number }[]>([])
+  const channelList = ref<{ label: string; value: string }[]>([])
   let productData: any = null
 
   const dropdownData = reactive<{
@@ -335,6 +355,7 @@
       bet_per_line: "",
       rounds: 0,
       remark: "",
+      channel_code: "",
       begin_date: { from: "", fromHms: "00:00:00", dateTime: "" },
       end_date: { from: "", fromHms: "00:00:00", dateTime: "" }
     },
@@ -362,6 +383,7 @@
     dialogData.add.rounds = 0
     dialogData.add.bet_per_line = ""
     dialogData.add.remark = ""
+    dialogData.add.channel_code = ""
     dialogData.add.begin_date.from = ""
     dialogData.add.begin_date.fromHms = "00:00:00"
     dialogData.add.begin_date.dateTime = ""
@@ -374,6 +396,9 @@
 
     //匯入重製
     quotaModes.value = "single"
+
+    // 獲取渠道列表
+    await getChannelDropdown()
 
     openAddDialog()
   }
@@ -422,12 +447,16 @@
       bet_per_line: `${dialogData.add.bet_per_line}`,
       rounds: dialogData.add.rounds ? Number(dialogData.add.rounds) : 0,
       remark: dialogData.add.remark,
+      channel_code: dialogData.add.channel_code,
       begin_date: Math.floor(new Date(dialogData.add.begin_date.dateTime).getTime() / 1000),
       end_date: Math.floor(new Date(dialogData.add.end_date.dateTime).getTime() / 1000)
     }
 
     if (!sendData.member_id) {
       errorMsg("error_msg.please_select_member_account")
+      return
+    } else if (!sendData.channel_code) {
+      errorMsg("error_msg.please_select_gateway")
       return
     } else if (!sendData.currency_id) {
       errorMsg("error_msg.please_select_currency")
@@ -662,6 +691,22 @@
       } finally {
         betPerLineLoading.value = false
       }
+    }
+  }
+
+  // 獲取渠道列表
+  const getChannelDropdown = async () => {
+    channelLoading.value = true
+    try {
+      const { data: channelData } = await getFreeRoundChannelCode(1)
+      channelList.value = (channelData as any).map((item: { integration_id: number; channel_code: string }) => ({
+        value: item.channel_code,
+        label: item.channel_code
+      }))
+    } catch (error) {
+      console.error("获取渠道列表失败:", error)
+    } finally {
+      channelLoading.value = false
     }
   }
 </script>

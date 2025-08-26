@@ -1,6 +1,12 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query
+      ref="queryComponent"
+      v-model:total="totalSize"
+      :configs="queryConfigs"
+      @query-update="onSubmit"
+      @query-field-change="onQueryFieldChange"
+    >
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -44,6 +50,7 @@
               <td>{{ getDynamicLangValue(item.title) }}</td>
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
               <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
+              <td>{{ item.prize_type ? $t(PRIZE_TYPE.I18nKeys[item.prize_type as PRIZE_TYPE.Enums]) : "-" }}</td>
               <td>
                 {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
                 {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
@@ -91,7 +98,7 @@
   import { getPromotionList, updatePromotionItemStatus, deletePromotionItem, promotionSort } from "@/api/promotion"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE, BONUS_WALLET_TYPE, PRIZE_TYPE } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useSiteStore } from "@/stores/siteStore"
@@ -158,6 +165,13 @@
         align: "center"
       },
       {
+        name: "prize_type",
+        label: t("table_header.prize_distribution_type"),
+        field: "prize_type",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "event_time",
         label: t("query_params.event_time"),
         field: "event_time",
@@ -191,7 +205,14 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
+  // 跟踪当前的 PrizeType 值
+  const currentPrizeType = ref<number | undefined>(undefined)
+
+  // 引用 query 组件
+  const queryComponent = ref()
+
   const queryConfigs = computed<IQueryConfig>(() => {
+    console.log("currentPrizeType", currentPrizeType.value)
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
@@ -200,9 +221,12 @@
       useEventType: true,
       useEnableStatus: true,
       customDateTimeLabelI18nKey: "query_params.event_time",
-      dateTimeIsUnnecessary: true
+      dateTimeIsUnnecessary: true,
+      usePrizeType: true,
+      currentPrizeType: currentPrizeType.value
     }
-    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+    // 只有当 PrizeType 的值为 1（现金类型）时，才启用 useWalletType
+    if ((Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) && currentPrizeType.value === 1) {
       baseConfig.useWalletType = true
     }
     baseConfig.useDatePicker = true
@@ -220,6 +244,24 @@
     })
   }
 
+  // 监听查询字段变化事件
+  function onQueryFieldChange(eventData: { queryForm: Record<string, any>; rawQueryForm: any }) {
+    console.log("查询字段发生变化:", eventData, queryComponent.value.queryForm.wallet_type)
+
+    // 检查 PrizeType 是否发生变化
+    const newPrizeType = eventData.queryForm.prizeType
+    const oldPrizeType = currentPrizeType.value
+
+    console.log("PrizeType 变化:", { oldPrizeType, newPrizeType })
+
+    // 更新当前的 PrizeType 值
+    currentPrizeType.value = newPrizeType
+
+    // 当 PrizeType 的值发生变化时，初始化 WalletType 的值
+    if (newPrizeType !== oldPrizeType) {
+      queryComponent.value.queryForm.wallet_type = null
+    }
+  }
   function onAction(row: Response.generalPromotionListItem) {
     router.push({
       name: "PromotionSettingEdit",
