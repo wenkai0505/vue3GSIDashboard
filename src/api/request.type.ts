@@ -465,6 +465,7 @@ export type GetAgentBetReportList = BaseRequest & {
   agent_account?: string
   game_type?: string
   code?: number
+  product_code?: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string

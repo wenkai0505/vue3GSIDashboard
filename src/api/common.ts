@@ -100,6 +100,15 @@ export const getExportExcel = async (params: { uuid: string }) => {
     }
   )
 }
+//總代
+export const getAgentExportExcel = async (params: { uuid: string }) => {
+  const payload = {
+    export_id: params.uuid
+  }
+  return await get<Response.exportItem>(`/export/status`, payload, {
+    usePlatform: true
+  })
+}
 
 /*代理取得後台LOGO*/
 export const getSiteLogo = async () => {

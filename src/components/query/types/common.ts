@@ -315,6 +315,9 @@ export type IQueryConfig = {
   /** 是否啟用「免費旋轉遊戲」 */
   useFreeRoundGame?: boolean
 
+  /**總代產品*/
+  useAgentGameCode?: boolean
+
   [key: string]:
     | boolean
     | string

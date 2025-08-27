@@ -421,11 +421,10 @@
                 currency_name: currencyColumn.label,
                 commission_rate: 0,
                 game_type: gameType.value,
-                product_name: "product.product_name",
+                product_name: product.product_name,
                 //product_code: -1
                 product_code: product.product_code
               }
-              console.log(defaultData)
               /*//如果幣別mapiing不到那就所有幣別可以輸入 例如IDR2 先保留
               if (!mapC) {
                 const matchingProductMapping = filteredItems.find((item) => item.product_name === product.product_name)
@@ -442,7 +441,7 @@
 
           return {
             game_type: gameType.value,
-            product_name: "product.product_name",
+            product_name: product.product_name,
             product_code: product.product_code,
             currencyRate
           }
@@ -454,15 +453,22 @@
         }
       })
 
-      formatTableData.rebateRateConfigList = filteredResult
+      formatTableData.rebateRateConfigList = filteredResult.map((group) => {
+        const uniqueResult = group.result.filter(
+          (item, index, self) =>
+            index ===
+            self.findIndex((t) => t.product_code === item.product_code && t.product_name === item.product_name)
+        )
+        return { ...group, result: uniqueResult }
+      })
 
+      console.log(formatTableData.rebateRateConfigList)
       const rateMap = new Map()
       formData.rebate_rate_config.forEach(
         (item: { game_type: string; product_code: number; currency_id: number; commission_rate: string }) => {
           rateMap.set(`${item.product_code}-${item.currency_id}-${item.game_type}`, item.commission_rate)
         }
       )
-      console.log(formatTableData.rebateRateConfigList)
       // 更新 formatTableData.rebateRateConfigList
       formatTableData.rebateRateConfigList.forEach((gameType) => {
         gameType.result.forEach(
@@ -478,7 +484,6 @@
           }
         )
       })
-      console.log(formatTableData.rebateRateConfigList)
     }
   }
 

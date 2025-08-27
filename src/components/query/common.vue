@@ -505,7 +505,8 @@
     "taskStatus",
     "spinCountType",
     "referralWheelList",
-    "freeRoundStatus"
+    "freeRoundStatus",
+    "agentGameCode"
   ]
 
   // 映射配置和相應的name值
@@ -610,7 +611,8 @@
     useReferralWheelList: "referralWheelList",
     useFreeRoundStatus: "freeRoundStatus",
     useFreeRoundProduct: "freeRoundProduct",
-    useFreeRoundGame: "freeRoundGame"
+    useFreeRoundGame: "freeRoundGame",
+    useAgentGameCode: "product_code"
   }
 
   const resetFields = Object.keys(configToNameMap)
