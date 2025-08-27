@@ -2489,7 +2489,7 @@ export const routes: RouteRecordRaw[] = [
               ],
               icon: "attach_money",
               menuShow: ["generalAgent"],
-              permission: [PERMISSION.Enums.M_F_AGENT_BET_REPORT]
+              permission: [PERMISSION.Enums.M_F_AGENT_COMMISSION_REPORT]
             }
           },
           {
