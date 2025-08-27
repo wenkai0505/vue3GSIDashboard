@@ -94,6 +94,24 @@ instance.interceptors.response.use(
   async (response) => {
     const { status: httpStatusCode, data: httpResponseData, config, headers } = response
 
+    // 若請求為直接 call AWS 服務，則直接透過 http status code 來判斷是否成功
+    if (config.directCallAWS) {
+      if (httpStatusCode >= 200 && httpStatusCode < 300) {
+        return Promise.resolve({
+          status: true,
+          code: ERROR_CODE.Enums.SUCCESS,
+          msg: "success",
+          data: httpResponseData
+        })
+      }
+      return Promise.resolve({
+        status: false,
+        code: ERROR_CODE.Enums.CALL_S3_FAILED,
+        msg: "AWS request failed.",
+        data: httpResponseData
+      })
+    }
+
     if (!httpResponseData) {
       return Promise.resolve({
         status: false,

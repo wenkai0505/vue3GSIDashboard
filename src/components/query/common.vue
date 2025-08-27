@@ -249,7 +249,7 @@
     }
   })
 
-  const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
+  const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm", "queryFieldChange"])
 
   const formRef = ref<QForm | null>(null)
   const queryForm = reactive<Partial<IQueryParams>>({})
@@ -299,13 +299,26 @@
     pagination.total = props.total
   })
 
-  /*watch(
+  // 监听 queryForm 的变化，当任何查询字段值发生变化时，抛出事件
+  watch(
     () => queryForm,
-    () => {
-      onQueryForm()
+    (newValue, oldValue) => {
+      // 过滤掉 undefined、空字符串、null、空数组的参数
+      const filterQueryForm = Object.entries(newValue).reduce((filteredQuery, [key, value]) => {
+        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+          filteredQuery[key] = value
+        }
+        return filteredQuery
+      }, {} as Record<string, any>)
+
+      // 抛出字段变化事件
+      emit("queryFieldChange", {
+        queryForm: filterQueryForm,
+        rawQueryForm: newValue
+      })
     },
     { deep: true }
-  )*/
+  )
   let cacheQuery = {}
 
   function hardCodeQuery(query: any) {
@@ -506,6 +519,7 @@
     "spinCountType",
     "referralWheelList",
     "freeRoundStatus",
+    "prizeType",
     "agentGameCode"
   ]
 
@@ -612,6 +626,7 @@
     useFreeRoundStatus: "freeRoundStatus",
     useFreeRoundProduct: "freeRoundProduct",
     useFreeRoundGame: "freeRoundGame",
+    usePrizeType: "prizeType",
     useAgentGameCode: "product_code"
   }
 

@@ -19,10 +19,10 @@
   import { AddPromotionItem } from "@/api/promotion"
   import Product from "@/pages/Promotion/PromotionSetting/component/Product.vue"
   import { useSearch } from "@/hook/useSearch"
-
+  import { PRIZE_TYPE, EVENT_TYPE } from "@/utils/constants"
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-
+  console.log("form", form.value)
   const { t } = useI18n()
 
   const { nextPrevStep } = useStepper()
@@ -30,6 +30,24 @@
   const $q = useQuasar()
 
   async function onSubmit() {
+    console.log("form", form.value)
+    if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+      form.value.reward.length = 1
+      form.value.reward[0].free_round_setting[0].rounds = parseInt(
+        String(form.value.reward[0].free_round_setting[0].rounds)
+      )
+    }
+    if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
+      if ((form.value.game_type?.length || 0) === 0 && (form.value.product_code?.length || 0) === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.please_select_product"),
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
     const { search, status } = useSearch(AddPromotionItem)
     await search(form.value)
 
