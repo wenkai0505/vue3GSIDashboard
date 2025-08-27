@@ -579,14 +579,19 @@ export const useQueryStore = defineStore("queryStore", {
       })
     },
     async getGameTypeListV2() {
-      if (this.gameTypeListV2.length) {
+      /*if (this.gameTypeListV2.length) {
         return
-      }
+      }*/
       const { data } = await getProductGameTypeV2()
       if (!data || !data.length) {
         this.gameTypeListV2.length = 0
         return
       }
+      if (data) {
+        this.gameTypeListV2.length = 0
+      }
+      console.log("getGameTypeListV2")
+      console.log(data)
       const sortedData = data.sort((a, b) => a.id - b.id)
 
       this.gameTypeListV2 = sortedData.map((e) => {
