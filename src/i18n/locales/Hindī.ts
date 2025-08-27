@@ -595,7 +595,8 @@ export default {
     "free_game": "फ्री गेम",
     "alert_settings": "चेतावनी सेटिंग्स",
     "sort_settings": "क्रम सेटिंग",
-    "saba_page": "सबा क्षेत्र"
+    "saba_page": "सबा क्षेत्र",
+    "agent_commission_report": "एजेंट कमीशन रिपोर्ट"
   },
   "btn": {
     "query": "क्वेरी",

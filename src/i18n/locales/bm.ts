@@ -597,7 +597,8 @@ export default {
     "free_game": "Game Percuma",
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
-    "saba_page": "Zon Sabah"
+    "saba_page": "Zon Sabah",
+    "agent_commission_report": "Laporan Komisi Ejen"
   },
   "btn": {
     "query": "Parameter",

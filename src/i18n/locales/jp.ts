@@ -601,7 +601,8 @@ export default {
     "free_game": "無料ゲーム",
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
-    "saba_page": "サバ特区"
+    "saba_page": "サバ特区",
+    "agent_commission_report": "代理手数料レポート"
   },
   "btn": {
     "query": "フィルター",

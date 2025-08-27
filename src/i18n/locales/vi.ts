@@ -601,7 +601,8 @@ export default {
     "free_game": "Trò chơi miễn phí",
     "alert_settings": "Cài đặt cảnh báo",
     "sort_settings": "Cài đặt sắp xếp",
-    "saba_page": "Khu vực Sabah"
+    "saba_page": "Khu vực Sabah",
+    "agent_commission_report": "Báo cáo hoa hồng đại lý"
   },
   "btn": {
     "query": "thông số",

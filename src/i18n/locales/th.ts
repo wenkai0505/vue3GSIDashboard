@@ -601,7 +601,8 @@ export default {
     "free_game": "เกมฟรี",
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
-    "saba_page": "โซนซาบะฮ์"
+    "saba_page": "โซนซาบะฮ์",
+    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน"
   },
   "btn": {
     "query": "พารามิเตอร์",

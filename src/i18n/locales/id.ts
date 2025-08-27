@@ -601,7 +601,8 @@ export default {
     "free_game": "Game Gratis",
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
-    "saba_page": "Zona Sabah"
+    "saba_page": "Zona Sabah",
+    "agent_commission_report": "Laporan Komisi Agen"
   },
   "btn": {
     "query": "parameter",

@@ -601,7 +601,8 @@ export default {
     "free_game": "Juego Gratis",
     "alert_settings": "Configurar alertas",
     "sort_settings": "Configuración de orden",
-    "saba_page": "Zona de Sabah"
+    "saba_page": "Zona de Sabah",
+    "agent_commission_report": "Informe de comisión de agentes"
   },
   "btn": {
     "query": "parámetros",

@@ -601,7 +601,8 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
-    "saba_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন",
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
   },
   "btn": {
     "query": "অনুসন্ধান",

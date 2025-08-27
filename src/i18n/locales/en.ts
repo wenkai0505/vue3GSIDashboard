@@ -601,7 +601,8 @@ export default {
     "free_game": "Free Game",
     "alert_settings": "Alert Settings",
     "sort_settings": "Sort Settings",
-    "saba_page": "Saba Page"
+    "saba_page": "Saba Page",
+    "agent_commission_report": "Agent Commission Report"
   },
   "btn": {
     "query": "params",

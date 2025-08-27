@@ -601,7 +601,8 @@ export default {
     "free_game": "免费游戏",
     "alert_settings": "告警設定",
     "sort_settings": "排序设置",
-    "saba_page": "沙巴专区"
+    "saba_page": "沙巴专区",
+    "agent_commission_report": "代理佣金报表"
   },
   "btn": {
     "query": "筛选",

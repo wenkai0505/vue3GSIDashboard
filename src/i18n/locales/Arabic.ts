@@ -595,7 +595,8 @@ export default {
     "free_game": "لعبة مجانية",
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
-    "saba_page": "منطقة صباح"
+    "saba_page": "منطقة صباح",
+    "agent_commission_report": "تقرير عمولة الوكيل"
   },
   "btn": {
     "query": "المعلمات",

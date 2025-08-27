@@ -595,7 +595,8 @@ export default {
     "free_game": "Ücretsiz Oyun",
     "alert_settings": "",
     "sort_settings": "",
-    "saba_page": "Sabah Bölgesi"
+    "saba_page": "Sabah Bölgesi",
+    "agent_commission_report": ""
   },
   "btn": {
     "query": "",
