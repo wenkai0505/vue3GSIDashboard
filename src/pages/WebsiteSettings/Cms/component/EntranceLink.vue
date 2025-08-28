@@ -15,7 +15,7 @@
     </q-select>
   </div>
   <!-- 遊戲連結 -->
-  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK && entrance.payload.product_integration_id">
+  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK">
     <!--集成-->
     <div class="entrance-link">
       <q-select
@@ -128,105 +128,7 @@
       </q-select>
     </div>
   </template>
-  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK && !entrance.payload.product_integration_id"
-    ><!--舊版-->
 
-    <div class="entrance-link">
-      <q-select
-        v-model="entrance.payload.game_type"
-        :options="gameTypeList"
-        dense
-        options-dense
-        outlined
-        map-options
-        emit-value
-        class="cms-form-input"
-        @update:model-value="handleGameType"
-        :disable="props.cardDisabled"
-      >
-      </q-select>
-    </div>
-    <div class="entrance-link">
-      <q-select
-        v-model="entrance.payload.product_code"
-        :options="filterProductList"
-        dense
-        options-dense
-        outlined
-        map-options
-        emit-value
-        class="cms-form-input"
-        @update:model-value="handleProductCode"
-        :disable="props.cardDisabled"
-      >
-        <template #before-options>
-          <q-input
-            v-model="productKeyword"
-            dense
-            outlined
-            class="search-input q-mt-sm q-mx-sm"
-            :placeholder="$t('common.search')"
-          >
-            <template v-slot:prepend> <q-icon name="search" /> </template
-          ></q-input>
-        </template>
-        <template v-slot:no-option>
-          <q-input
-            v-model="productKeyword"
-            dense
-            outlined
-            class="search-input q-mt-sm q-mx-sm"
-            :placeholder="$t('common.search')"
-            :disable="props.cardDisabled"
-          >
-            <template v-slot:prepend> <q-icon name="search" /> </template
-          ></q-input>
-          <q-item>
-            <q-item-section class="text-grey"> {{ $t("common.no_result") }} </q-item-section>
-          </q-item>
-        </template>
-      </q-select>
-    </div>
-    <div class="entrance-link" v-if="entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT">
-      <q-select
-        v-model="entrance.payload.game_code"
-        :options="filterGameList"
-        dense
-        options-dense
-        outlined
-        map-options
-        emit-value
-        class="cms-form-input"
-        :disable="props.cardDisabled"
-      >
-        <template #before-options>
-          <q-input
-            v-model="gameKeyword"
-            dense
-            outlined
-            class="search-input q-mt-sm q-mx-sm"
-            :placeholder="$t('common.search')"
-          >
-            <template v-slot:prepend> <q-icon name="search" /> </template
-          ></q-input>
-        </template>
-        <template v-slot:no-option>
-          <q-input
-            v-model="gameKeyword"
-            dense
-            outlined
-            class="search-input q-mt-sm q-mx-sm"
-            :placeholder="$t('common.search')"
-          >
-            <template v-slot:prepend> <q-icon name="search" /> </template
-          ></q-input>
-          <q-item>
-            <q-item-section class="text-grey"> {{ $t("common.no_result") }} </q-item-section>
-          </q-item>
-        </template>
-      </q-select>
-    </div>
-  </template>
   <!-- 分類大廳 -->
   <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY">
     <div class="entrance-link">
@@ -475,7 +377,11 @@
   }
 
   async function initGameLinkPayload() {
-    if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK && props.entrance.payload.product_integration_id) {
+    if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
+      if (!props.entrance.payload.product_integration_id) {
+        //舊資料沒有product_integration_id 預設給1
+        props.entrance.payload.product_integration_id = 1
+      }
       await handleIntegrationList()
       await handleAgentGameTypeList()
       if (!props.entrance.payload.game_type) {
@@ -491,7 +397,7 @@
       } else {
         handleGameTypeV2()
       }
-    } else if (
+    } /*else if (
       props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK &&
       !props.entrance.payload.product_integration_id
     ) {
@@ -505,7 +411,7 @@
       } else {
         handleGameType()
       }
-    }
+    }*/
   }
   async function changeHomeList() {
     const foundItem = queryStore.cmsHomeList.find((item) => item.value === props.entrance.payload.link_id)
@@ -579,7 +485,6 @@
     const product_code = props.entrance.payload.product_code
     const integration_id = props.entrance.payload.product_integration_id
     const { data } = await getCmsGameDropdown({ game_type, product_code, integration_id })
-    console.log(data)
     if (!data || !data.length) {
       gameList.value.length = 0
       return
