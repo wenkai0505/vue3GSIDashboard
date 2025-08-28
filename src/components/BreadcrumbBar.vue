@@ -1,7 +1,7 @@
 <template>
   <div class="breadcrumb-bar">
     <q-breadcrumbs active-color="white" style="font-size: 13px">
-      <q-breadcrumbs-el v-for="(item, index) in list" :key="index" :to="item.link" :label="item.name" />
+      <q-breadcrumbs-el v-for="(item, index) in list" :key="index" :to="item.link" />
     </q-breadcrumbs>
   </div>
 </template>
