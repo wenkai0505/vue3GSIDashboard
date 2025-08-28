@@ -232,7 +232,7 @@
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="gameTypeList"
+        :options="productGameTypeList"
         dense
         options-dense
         outlined
