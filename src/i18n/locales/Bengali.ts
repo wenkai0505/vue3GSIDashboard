@@ -601,7 +601,8 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
-    "saba_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন",
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "গ্রহণ করবেন না",
     "open_currency": "মুদ্রা চালু করুন",
     "daily": "প্রতিদিন",
-    "realtime": "তাৎক্ষণিক"
+    "realtime": "তাৎক্ষণিক",
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2734,10 +2736,10 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

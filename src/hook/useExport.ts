@@ -1,21 +1,24 @@
 import { useQuasar } from "quasar"
 import { useEnv } from "src/hook/useEnv"
 import { ERROR_CODE } from "@/utils/constants"
-import { getExportExcel } from "@/api/common"
+import { getExportExcel, getAgentExportExcel } from "@/api/common"
 import { useSearch } from "@/hook/useSearch"
 
 export function useExport() {
   const $q = useQuasar()
-  const { envData } = useEnv()
+  const { envData, isAgentMode } = useEnv()
   const { VITE_APP_BASE_API } = envData()
 
   async function getExportPath(uuid: string) {
     const sendData = {
       uuid: uuid
     }
-    const { search, status, tableData, resCode } = useSearch(getExportExcel)
+
+    const apiFn = isAgentMode ? getExportExcel : getAgentExportExcel
+    const { search, status, tableData, resCode } = useSearch(apiFn)
     await search(sendData)
     if (status.value) {
+      console.log(tableData.value)
       const fileUrl =
         tableData.value.path.startsWith("http://") || tableData.value.path.startsWith("https://")
           ? tableData.value.path

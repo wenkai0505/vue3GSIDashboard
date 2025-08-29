@@ -595,7 +595,8 @@ export default {
     "free_game": "Libreng Laro",
     "alert_settings": "Mga Setting ng Babala",
     "sort_settings": "Sıralama Ayarları",
-    "saba_page": "Sabah Zone"
+    "saba_page": "Sabah Zone",
+    "agent_commission_report": ""
   },
   "btn": {
     "query": "",

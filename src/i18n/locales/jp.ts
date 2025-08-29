@@ -601,7 +601,8 @@ export default {
     "free_game": "無料ゲーム",
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
-    "saba_page": "サバ特区"
+    "saba_page": "サバ特区",
+    "agent_commission_report": "代理手数料レポート"
   },
   "btn": {
     "query": "フィルター",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "受け取らない",
     "open_currency": "オープン通貨",
     "daily": "毎日",
-    "realtime": "リアルタイム"
+    "realtime": "リアルタイム",
+    "agent_commission_ratio_setting": "手数料比率設定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

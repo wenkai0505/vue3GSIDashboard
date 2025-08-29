@@ -601,7 +601,8 @@ export default {
     "free_game": "Jogo Grátis",
     "alert_settings": "Configurações de alerta",
     "sort_settings": "Configurações de ordenação",
-    "saba_page": "Zona de Sabah"
+    "saba_page": "Zona de Sabah",
+    "agent_commission_report": "Relatório de comissão de agentes"
   },
   "btn": {
     "query": "parâmetros",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "Não aceitar",
     "open_currency": "Moeda Aberta",
     "daily": "Diário",
-    "realtime": "Tempo real"
+    "realtime": "Tempo real",
+    "agent_commission_ratio_setting": "Configuração da proporção de comissão"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

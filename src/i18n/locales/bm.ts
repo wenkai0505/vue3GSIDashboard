@@ -597,7 +597,8 @@ export default {
     "free_game": "Game Percuma",
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
-    "saba_page": "Zon Sabah"
+    "saba_page": "Zon Sabah",
+    "agent_commission_report": "Laporan Komisi Ejen"
   },
   "btn": {
     "query": "Parameter",
@@ -2034,7 +2035,8 @@ export default {
     "do_not_accept": "Jangan terima",
     "open_currency": "Mata Wang Terbuka",
     "daily": "Harian",
-    "realtime": "Masa Nyata"
+    "realtime": "Masa Nyata",
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

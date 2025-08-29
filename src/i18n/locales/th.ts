@@ -601,7 +601,8 @@ export default {
     "free_game": "เกมฟรี",
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
-    "saba_page": "โซนซาบะฮ์"
+    "saba_page": "โซนซาบะฮ์",
+    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "ไม่รับ",
     "open_currency": "สกุลเงินที่เปิดใช้งานได้",
     "daily": "รายวัน",
-    "realtime": "เรียลไทม์"
+    "realtime": "เรียลไทม์",
+    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

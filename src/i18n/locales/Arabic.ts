@@ -595,7 +595,8 @@ export default {
     "free_game": "لعبة مجانية",
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
-    "saba_page": "منطقة صباح"
+    "saba_page": "منطقة صباح",
+    "agent_commission_report": "تقرير عمولة الوكيل"
   },
   "btn": {
     "query": "المعلمات",
@@ -2032,7 +2033,8 @@ export default {
     "do_not_accept": "لا تقبل",
     "open_currency": "العملة المفتوحة",
     "daily": "နေ့စဉ်",
-    "realtime": "ချက်ချင်း"
+    "realtime": "ချက်ချင်း",
+    "agent_commission_ratio_setting": "إعداد نسبة العمولة"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

@@ -400,6 +400,55 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
     name: "getAgentBetReportList"
   })
 }
+//總代-佣金報表
+export const getAgentCommissionReportList = async (params: Request.GetAgentBetReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  let payload = {
+    agent_id: params.agentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    game_type: params.game_type,
+    product_code: params.product_code,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetAgentBetReportList>("/report/agent-commission", payload, {
+    usePlatform: true
+  })
+}
+
+export const AgentCommissionReportExport = async (params: Request.GetAgentBetReportList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    agent_id: params.agentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    game_type: params.game_type,
+    product_code: params.product_code,
+    offset: params.offset,
+    size: params.size
+  }
+  const response = await get<any>("/report/agent-commission/export", payload, {
+    name: "getUserReportExport",
+    responseType: "blob",
+    usePlatform: true
+  })
+  return response
+}
+
+/** 取得總代產品 */
+export const getAgentProductList = async () => {
+  return get<Response.CustomerServiceLinkList>(
+    "/report/options/available-products",
+    {},
+    {
+      usePlatform: true
+    }
+  )
+}
 
 export const getBetRecordList = async (params: Request.GetBetRecordList) => {
   const { genTimeFormat } = useCommon()

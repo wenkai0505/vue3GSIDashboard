@@ -519,7 +519,8 @@
     "spinCountType",
     "referralWheelList",
     "freeRoundStatus",
-    "prizeType"
+    "prizeType",
+    "agentGameCode"
   ]
 
   // 映射配置和相應的name值
@@ -625,7 +626,8 @@
     useFreeRoundStatus: "freeRoundStatus",
     useFreeRoundProduct: "freeRoundProduct",
     useFreeRoundGame: "freeRoundGame",
-    usePrizeType: "prizeType"
+    usePrizeType: "prizeType",
+    useAgentGameCode: "product_code"
   }
 
   const resetFields = Object.keys(configToNameMap)

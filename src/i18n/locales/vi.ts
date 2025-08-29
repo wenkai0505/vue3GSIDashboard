@@ -601,7 +601,8 @@ export default {
     "free_game": "Trò chơi miễn phí",
     "alert_settings": "Cài đặt cảnh báo",
     "sort_settings": "Cài đặt sắp xếp",
-    "saba_page": "Khu vực Sabah"
+    "saba_page": "Khu vực Sabah",
+    "agent_commission_report": "Báo cáo hoa hồng đại lý"
   },
   "btn": {
     "query": "thông số",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "Không chấp nhận",
     "open_currency": "Loại tiền tệ được mở",
     "daily": "Hàng ngày",
-    "realtime": "Thời gian thực"
+    "realtime": "Thời gian thực",
+    "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

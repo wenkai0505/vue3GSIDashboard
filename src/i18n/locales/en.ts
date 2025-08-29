@@ -601,7 +601,8 @@ export default {
     "free_game": "Free Game",
     "alert_settings": "Alert Settings",
     "sort_settings": "Sort Settings",
-    "saba_page": "Saba Page"
+    "saba_page": "Saba Page",
+    "agent_commission_report": "Agent Commission Report"
   },
   "btn": {
     "query": "params",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "Do not accept",
     "open_currency": "Open Currency",
     "daily": "Daily",
-    "realtime": "Real-time"
+    "realtime": "Real-time",
+    "agent_commission_ratio_setting": "Commission Ratio Setting"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

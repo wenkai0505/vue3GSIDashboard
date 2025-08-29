@@ -318,6 +318,9 @@ export type IQueryConfig = {
   /** 是否啟用「派獎類型」 */
   usePrizeType?: boolean
 
+  /**總代產品*/
+  useAgentGameCode?: boolean
+
   [key: string]:
     | boolean
     | string
