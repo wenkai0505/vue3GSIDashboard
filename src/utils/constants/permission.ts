@@ -601,6 +601,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_PRODUCT_BET_REPORT]: "account_management.product_bet_report",
   [Enums.S_F_MASTER_BET_REPORT]: "account_management.master_bet_report",
   [Enums.M_F_AGENT_BET_REPORT]: "account_management.agent_bet_report",
+  [Enums.M_F_AGENT_COMMISSION_REPORT]: "menu.agent_commission_report",
   [Enums.S_F_USER_REPORT]: "account_management.user_report",
   [Enums.M_F_USER_REPORT]: "account_management.user_report",
   [Enums.A_F_USER_REPORT]: "account_management.user_report",
