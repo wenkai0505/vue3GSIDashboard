@@ -2052,7 +2052,8 @@ export default {
     "do_not_accept": "No aceptar",
     "open_currency": "Moneda Abierta",
     "daily": "Diario",
-    "realtime": "En tiempo real"
+    "realtime": "En tiempo real",
+    "agent_commission_ratio_setting": "Configuración de proporción de comisión"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",

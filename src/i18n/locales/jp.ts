@@ -2052,7 +2052,8 @@ export default {
     "do_not_accept": "受け取らない",
     "open_currency": "オープン通貨",
     "daily": "毎日",
-    "realtime": "リアルタイム"
+    "realtime": "リアルタイム",
+    "agent_commission_ratio_setting": "手数料比率設定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

@@ -3,7 +3,7 @@
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("menu.commission_rate_setting") }}</div>
+          <div class="text-h5 text-bold text-dark">{{ $t("edit_form.agent_commission_ratio_setting") }}</div>
         </q-card-section>
         <q-card-section>
           <q-separator />

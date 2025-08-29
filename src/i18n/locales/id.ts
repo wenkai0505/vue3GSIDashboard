@@ -2052,7 +2052,8 @@ export default {
     "do_not_accept": "Tidak terima",
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
-    "realtime": "Waktu nyata"
+    "realtime": "Waktu nyata",
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

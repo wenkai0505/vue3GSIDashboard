@@ -2033,7 +2033,8 @@ export default {
     "do_not_accept": "لا تقبل",
     "open_currency": "العملة المفتوحة",
     "daily": "နေ့စဉ်",
-    "realtime": "ချက်ချင်း"
+    "realtime": "ချက်ချင်း",
+    "agent_commission_ratio_setting": "إعداد نسبة العمولة"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

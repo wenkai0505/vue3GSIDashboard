@@ -2052,7 +2052,8 @@ export default {
     "do_not_accept": "ไม่รับ",
     "open_currency": "สกุลเงินที่เปิดใช้งานได้",
     "daily": "รายวัน",
-    "realtime": "เรียลไทม์"
+    "realtime": "เรียลไทม์",
+    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

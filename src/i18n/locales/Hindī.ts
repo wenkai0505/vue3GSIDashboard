@@ -2032,7 +2032,8 @@ export default {
     "do_not_accept": "स्वीकार न करें",
     "open_currency": "मुद्रा खोलें",
     "daily": "दैनिक",
-    "realtime": "रीयल-टाइम"
+    "realtime": "रीयल-टाइम",
+    "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",

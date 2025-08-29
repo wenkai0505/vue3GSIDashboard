@@ -2052,7 +2052,8 @@ export default {
     "do_not_accept": "Không chấp nhận",
     "open_currency": "Loại tiền tệ được mở",
     "daily": "Hàng ngày",
-    "realtime": "Thời gian thực"
+    "realtime": "Thời gian thực",
+    "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

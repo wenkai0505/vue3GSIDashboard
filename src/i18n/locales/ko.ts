@@ -2052,7 +2052,8 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "매일",
-    "realtime": "실시간"
+    "realtime": "실시간",
+    "agent_commission_ratio_setting": "커미션 비율 설정"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

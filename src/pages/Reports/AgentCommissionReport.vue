@@ -13,8 +13,8 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="product_code" :props="props">
-                {{ props.row.product_code }}
+              <q-td key="product_name" :props="props">
+                {{ props.row.product_name }}
               </q-td>
               <q-td key="game_type" :props="props">
                 {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums] || "common.unknow") }}
@@ -119,9 +119,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "product_code",
+      name: "product_name",
       label: t("query_params.product"),
-      field: "product_code",
+      field: "product_name",
       sortable: false,
       align: "center"
     },
@@ -182,7 +182,7 @@
     },
     {
       name: "commission_amount",
-      label: t("table_header.valid_bet"),
+      label: t("common.commission_flow_type"),
       field: "commission_amount",
       sortable: false,
       align: "center",

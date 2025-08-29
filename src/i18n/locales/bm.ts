@@ -2035,7 +2035,8 @@ export default {
     "do_not_accept": "Jangan terima",
     "open_currency": "Mata Wang Terbuka",
     "daily": "Harian",
-    "realtime": "Masa Nyata"
+    "realtime": "Masa Nyata",
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

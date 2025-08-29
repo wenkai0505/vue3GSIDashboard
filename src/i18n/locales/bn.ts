@@ -2035,7 +2035,8 @@ export default {
     "do_not_accept": "গ্রহণ করবেন না",
     "open_currency": "খোলা মুদ্রা",
     "daily": "প্রতিদিন",
-    "realtime": "তাৎক্ষণিক"
+    "realtime": "তাৎক্ষণিক",
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
