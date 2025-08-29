@@ -2,26 +2,24 @@
   <!-- 今日熱門供應商 -->
   <q-card>
     <q-card-section class="q-pb-none">
-      <div class="text-h5 text-grey-8 text-bold row items-center">
+      <div class="text-grey-8 text-bold row items-center dash-title">
         <span>{{ datas && datas.label ? $t(datas.label) : $t("common.unknow") }}</span>
         <q-space />
-        <q-btn outline color="success" @click="onDetails()">
+        <q-btn outline color="success" @click="onDetails()" class="dash-detail">
           {{ $t("btn.view_details") }}
-          <q-icon class="q-ml-sm" size="xs" name="add" />
         </q-btn>
       </div>
     </q-card-section>
 
     <q-card-section class="q-pa-md">
       <q-table
-        class="table"
+        class="table_v2"
         flat
         hide-pagination
         :rows-per-page-options="[0]"
         :rows="datas.list"
         :columns="tableColumn"
         row-key="id"
-        table-header-class="bg-success"
       >
         <template #body="props">
           <q-tr>
@@ -141,31 +139,7 @@
 </script>
 
 <style lang="scss" scoped>
-.h-100 {
-  height: 100%;
-}
-
-.table {
-  height: 750px;
-
-  :deep(.q-table) {
-    thead tr th {
-      position: sticky;
-      z-index: 1999;
-      background: #652DCC !important;
-    }
-
-    thead tr:first-child th {
-      top: 0;
-    }
-
-    &.q-table--loading thead tr:last-child th {
-      top: 48px;
-    }
-
-    tbody {
-      scroll-margin-top: 48px;
-    }
+  .h-100 {
+    height: 100%;
   }
-}
 </style>

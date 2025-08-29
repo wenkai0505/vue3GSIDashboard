@@ -15,12 +15,11 @@
       <!-- 今日存提款統計板 -->
       <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard q-mr-auto">
         <q-card-section class="q-pb-none">
-          <div class="text-h5 text-grey-8 text-bold row items-center">
+          <div class="text-grey-8 text-bold row items-center dash-title">
             <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
             <q-space />
-            <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)">
+            <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)" class="dash-detail">
               {{ $t("btn.view_details") }}
-              <q-icon class="q-ml-sm" size="xs" name="add" />
             </q-btn>
           </div>
         </q-card-section>
@@ -43,11 +42,37 @@
           </div>
         </q-card-section>
       </q-card>
+      <q-card class="q-mb-md rankCard q-mr-auto">
+        <!-- 今日熱門供應商 -->
+        <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
+          <Supplier :datas="rankTableData[RankEnum.Supplier]" class="" />
+        </div>
+
+        <!-- 今日流量排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
+          <Traffic :datas="rankTableData[RankEnum.Traffic]" class="h-100" />
+        </div>
+
+        <!-- 今日存款排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
+          <Deposit :datas="rankTableData[RankEnum.Deposit]" class="h-100" />
+        </div>
+
+        <!-- 今日投注排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
+          <Betting :datas="rankTableData[RankEnum.Betting]" class="h-100" />
+        </div>
+
+        <!-- 今日熱門產品排行 -->
+        <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
+          <Product :datas="rankTableData[RankEnum.Product]" />
+        </div>
+      </q-card>
 
       <!-- 今日流量統計板 -->
       <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard">
         <q-card-section class="q-pb-none">
-          <div class="text-h5 text-grey-8 text-bold row items-center">
+          <div class="text-grey-8 text-bold row items-center dash-title">
             <span>{{ $t("reward_type.today_traffic") }}</span>
             <q-space />
             <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
@@ -109,34 +134,6 @@
           <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="width: 100%; height: 450px"></div>
         </q-card-section>
       </q-card>
-
-      <div class="row q-col-gutter-md SupplierCard">
-        <!-- 排行榜 -->
-        <!-- 今日熱門供應商 -->
-        <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
-          <Supplier :datas="rankTableData[RankEnum.Supplier]" class="h-100" />
-        </div>
-
-        <!-- 今日流量排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
-          <Traffic :datas="rankTableData[RankEnum.Traffic]" class="h-100" />
-        </div>
-
-        <!-- 今日存款排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
-          <Deposit :datas="rankTableData[RankEnum.Deposit]" class="h-100" />
-        </div>
-
-        <!-- 今日投注排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
-          <Betting :datas="rankTableData[RankEnum.Betting]" class="h-100" />
-        </div>
-
-        <!-- 今日熱門產品排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
-          <Product :datas="rankTableData[RankEnum.Product]" class="h-100" />
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -222,8 +219,8 @@
     [STATISTICS.Enums.TodayWinloss]: {
       label: isAnibetAgent.value ? "table_header.ggr" : "statistics_label.today_winloss",
       icon: STATISTICS.Enums.TodayWinloss,
-      bgColor: "green-2",
-      color: "green-8",
+      bgColor: "green",
+      color: "green",
       quota: "0",
       percentage: undefined,
       prependString: undefined
@@ -231,7 +228,7 @@
     [STATISTICS.Enums.YesterdayBetting]: {
       label: "statistics_label.yesterday_betting",
       icon: STATISTICS.Enums.YesterdayBetting,
-      bgColor: "deep-purple-2",
+      bgColor: "purple",
       color: "deep-purple-6",
       quota: "0",
       percentage: undefined,
@@ -240,7 +237,7 @@
     [STATISTICS.Enums.YesterdayWinloss]: {
       label: isAnibetAgent.value ? "table_header.yesterday_ggr" : "statistics_label.yesterday_winloss",
       icon: STATISTICS.Enums.YesterdayWinloss,
-      bgColor: "teal-2",
+      bgColor: "green",
       color: "teal-5",
       quota: "0",
       percentage: undefined,
@@ -498,7 +495,104 @@
         break
       case "product_data":
         // 今日熱門供應商
-        rankTableData[RankEnum.Supplier].list = options.data.product_data
+        rankTableData[RankEnum.Supplier].list = [
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          },
+          {
+            product_title: "xxxxxx",
+            bet_count: "0",
+            valid_bet_amount: "0",
+            profit: 0
+          }
+        ]
         break
       case "traffic_rank":
         // 今日流量排行
@@ -759,7 +853,7 @@
     [STATISTICS.Enums.TodayViewer]: {
       label: "statistics_label.today_viewer",
       icon: STATISTICS.Enums.TodayViewer,
-      bgColor: "deep-purple-2",
+      bgColor: "purple",
       color: "deep-purple-6",
       quota: 0,
       percentage: undefined,
@@ -768,7 +862,7 @@
     [STATISTICS.Enums.TodayLogin]: {
       label: "statistics_label.today_login",
       icon: STATISTICS.Enums.TodayLogin,
-      bgColor: "green-2",
+      bgColor: "green",
       color: "green-8",
       quota: 0,
       percentage: undefined,
@@ -777,7 +871,7 @@
     [STATISTICS.Enums.TodayBettingNumber]: {
       label: "statistics_label.betting_number",
       icon: STATISTICS.Enums.TodayBettingNumber,
-      bgColor: "orange-2",
+      bgColor: "orange",
       color: "deep-orange-7",
       quota: 0,
       percentage: undefined,
@@ -786,7 +880,7 @@
     [STATISTICS.Enums.TodayDeposit]: {
       label: "statistics_label.deposit",
       icon: STATISTICS.Enums.TodayDeposit,
-      bgColor: "deep-purple-2",
+      bgColor: "purple",
       color: "deep-purple-6",
       quota: 0,
       percentage: undefined,
@@ -795,7 +889,7 @@
     [STATISTICS.Enums.TodayWithdraw]: {
       label: "statistics_label.withdraw",
       icon: STATISTICS.Enums.TodayWithdraw,
-      bgColor: "green-2",
+      bgColor: "green",
       color: "green-8",
       quota: 0,
       percentage: undefined,
@@ -804,7 +898,7 @@
     [STATISTICS.Enums.TodayWinlose]: {
       label: "statistics_label.winlose",
       icon: STATISTICS.Enums.TodayWinlose,
-      bgColor: "orange-2",
+      bgColor: "orange",
       color: "deep-orange-7",
       quota: 0,
       percentage: undefined,

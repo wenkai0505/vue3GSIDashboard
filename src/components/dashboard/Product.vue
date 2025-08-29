@@ -21,14 +21,11 @@
         :rows="datas.list"
         :columns="tableColumn"
         row-key="id"
-        table-header-class="bg-success"
       >
         <template #body="props">
           <q-tr>
             <!-- 產品 -->
-            <q-td key="product_title" :props="props">
-              {{ props.row.product_title || props.row.product_code }}
-            </q-td>
+            <q-td key="product_title" :props="props">xsd{{ props.row.product_title || props.row.product_code }} </q-td>
 
             <!-- 投注人數 -->
             <q-td key="bet_count" :props="props">
@@ -135,31 +132,31 @@
   }
 </script>
 <style lang="scss" scoped>
-.h-100 {
-  height: 100%;
-}
+  .h-100 {
+    height: 100%;
+  }
 
-.table {
-  height: 750px;
+  .table {
+    height: 750px;
 
-  :deep(.q-table) {
-    thead tr th {
-      position: sticky;
-      z-index: 1999;
-      background: #652DCC !important;
-    }
+    :deep(.q-table) {
+      thead tr th {
+        position: sticky;
+        z-index: 1999;
+        background: #652dcc !important;
+      }
 
-    thead tr:first-child th {
-      top: 0;
-    }
+      thead tr:first-child th {
+        top: 0;
+      }
 
-    &.q-table--loading thead tr:last-child th {
-      top: 48px;
-    }
+      &.q-table--loading thead tr:last-child th {
+        top: 48px;
+      }
 
-    tbody {
-      scroll-margin-top: 48px;
+      tbody {
+        scroll-margin-top: 48px;
+      }
     }
   }
-}
 </style>

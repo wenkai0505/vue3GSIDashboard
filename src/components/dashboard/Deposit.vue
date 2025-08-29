@@ -2,12 +2,11 @@
   <!-- 今日存款排行 -->
   <q-card>
     <q-card-section class="q-pb-none">
-      <div class="text-h5 text-grey-8 text-bold row items-center">
+      <div class="text-grey-8 text-bold row items-center dash-title">
         <span>{{ datas && datas.label ? $t(datas.label) : $t("common.unknow") }}</span>
         <q-space />
-        <q-btn outline color="success" @click="onDetails()">
+        <q-btn outline color="success" @click="onDetails()" class="dash-detail">
           {{ $t("btn.view_details") }}
-          <q-icon class="q-ml-sm" size="xs" name="add" />
         </q-btn>
       </div>
     </q-card-section>
@@ -123,31 +122,31 @@
   }
 </script>
 <style lang="scss" scoped>
-.h-100 {
-  height: 100%;
-}
+  .h-100 {
+    height: 100%;
+  }
 
-.table {
-  height: 750px;
+  .table {
+    height: 750px;
 
-  :deep(.q-table) {
-    thead tr th {
-      position: sticky;
-      z-index: 1999;
-      background: #652DCC !important;
-    }
+    :deep(.q-table) {
+      thead tr th {
+        position: sticky;
+        z-index: 1999;
+        background: #652dcc !important;
+      }
 
-    thead tr:first-child th {
-      top: 0;
-    }
+      thead tr:first-child th {
+        top: 0;
+      }
 
-    &.q-table--loading thead tr:last-child th {
-      top: 48px;
-    }
+      &.q-table--loading thead tr:last-child th {
+        top: 48px;
+      }
 
-    tbody {
-      scroll-margin-top: 48px;
+      tbody {
+        scroll-margin-top: 48px;
+      }
     }
   }
-}
 </style>

@@ -409,7 +409,7 @@ div:has(.side-menu-icon) {
 //========== replace color ==========
 
 .text-success {
-  color: #652DCC !important;
+  color: #409eff !important;
 }
 
 .bg-success {
@@ -556,4 +556,27 @@ div:has(.side-menu-icon) {
     top: 0;
     z-index: 1;
   }
+}
+
+
+.dash-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.dash-detail {
+  height: 32px;
+  font-size: 0.875rem;
+  min-height: unset;
+  line-height: 0;
+  background: rgba(239, 247, 255, 1) !important;
+}
+
+
+.table_v2 {
+
+  th {
+    border: 0 !important;
+  }
+
 }
