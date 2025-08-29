@@ -12,44 +12,46 @@
     </q-card-section>
 
     <q-card-section class="q-pa-md">
-      <q-table
-        class="table_v2"
-        flat
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="datas.list"
-        :columns="tableColumn"
-        row-key="id"
-      >
-        <template #body="props">
-          <q-tr>
-            <!-- 供應商 -->
-            <q-td key="product_title" :props="props">
-              {{ props.row.product_title || props.row.product_code }}
-            </q-td>
+      <div :style="{ height: tableHeight }" class="table-container">
+        <q-table
+          class="table_v2"
+          flat
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="datas.list"
+          :columns="tableColumn"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr>
+              <!-- 供應商 -->
+              <q-td key="product_title" :props="props">
+                {{ props.row.product_title || props.row.product_code }}
+              </q-td>
 
-            <!-- 投注人數 -->
-            <q-td key="player_count" :props="props">
-              {{ moneyFormat(props.row.player_count) }}
-            </q-td>
+              <!-- 投注人數 -->
+              <q-td key="player_count" :props="props">
+                {{ moneyFormat(props.row.player_count) }}
+              </q-td>
 
-            <!-- 有效投注 -->
-            <q-td key="valid_bet_amount" :props="props">
-              {{ moneyFormat(props.row.valid_bet_amount) }}
-            </q-td>
+              <!-- 有效投注 -->
+              <q-td key="valid_bet_amount" :props="props">
+                {{ moneyFormat(props.row.valid_bet_amount) }}
+              </q-td>
 
-            <!-- 盈虧 -->
-            <q-td key="profit" :props="props">
-              {{ moneyFormat(props.row.profit) }}
-            </q-td>
-          </q-tr>
-        </template>
+              <!-- 盈虧 -->
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit) }}
+              </q-td>
+            </q-tr>
+          </template>
 
-        <!-- 查無資料 -->
-        <template #no-data>
-          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-        </template>
-      </q-table>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </div>
     </q-card-section>
   </q-card>
 </template>
@@ -136,6 +138,18 @@
       }
     })
   }
+  const tableHeight = computed(() => {
+    const rowHeight = 37
+    const headerHeight = 37
+    const maxHeight = 326
+    const rowCount = props.datas.list.length
+    if (rowCount === 0 || rowCount <= 10) {
+      return "auto"
+    }
+
+    const contentHeight = rowCount * rowHeight + headerHeight
+    return `${Math.min(contentHeight, maxHeight)}px`
+  })
 </script>
 
 <style lang="scss" scoped>

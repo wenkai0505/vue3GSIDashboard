@@ -10,97 +10,103 @@
   <div class="q-pa-md" v-else>
     <div
       v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
-      class="col-12 row"
+      class="row q-col-gutter-lg"
     >
-      <!-- 今日存提款統計板 -->
-      <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard q-mr-auto">
-        <q-card-section class="q-pb-none">
-          <div class="text-grey-8 text-bold row items-center dash-title">
-            <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
-            <q-space />
-            <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)" class="dash-detail">
-              {{ $t("btn.view_details") }}
-            </q-btn>
+      <div class="col-12 col-md-6 column">
+        <!-- 今日存提款統計板 -->
+        <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard">
+          <q-card-section class="q-pb-none">
+            <div class="text-grey-8 text-bold row items-center dash-title">
+              <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
+              <q-space />
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)" class="dash-detail">
+                {{ $t("btn.view_details") }}
+              </q-btn>
+            </div>
+          </q-card-section>
+          <q-card-section class="q-pa-md rankCard">
+            <div class="row q-col-gutter-md">
+              <!-- 存款 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayDeposit]" />
+              </div>
+
+              <!-- 提款 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWithdraw]" />
+              </div>
+
+              <!-- 淨出入 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWinlose]" />
+              </div>
+            </div>
+          </q-card-section>
+        </q-card>
+
+        <!-- 今日流量統計板 -->
+        <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard">
+          <q-card-section class="q-pb-none">
+            <div class="text-grey-8 text-bold row items-center dash-title">
+              <span>{{ $t("reward_type.today_traffic") }}</span>
+              <q-space />
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
+                {{ $t("btn.view_details") }}
+                <q-icon class="q-ml-sm" size="xs" name="add" />
+              </q-btn>
+            </div>
+          </q-card-section>
+          <q-card-section class="q-pa-md">
+            <div class="row q-col-gutter-md">
+              <!-- 瀏覽人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayViewer]" />
+              </div>
+
+              <!-- 登入人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayLogin]" />
+              </div>
+
+              <!-- 下注人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayBettingNumber]" />
+              </div>
+            </div>
+          </q-card-section>
+        </q-card>
+      </div>
+      <!-- 右側：表格 -->
+      <div class="col-12 col-md-6">
+        <q-card class="q-mb-md rankCard q-mr-auto">
+          <!-- 今日熱門供應商 -->
+          <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
+            <Supplier :datas="rankTableData[RankEnum.Supplier]" />
           </div>
-        </q-card-section>
-        <q-card-section class="q-pa-md">
-          <div class="row q-col-gutter-md">
-            <!-- 存款 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayDeposit]" />
-            </div>
 
-            <!-- 提款 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWithdraw]" />
-            </div>
-
-            <!-- 淨出入 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWinlose]" />
-            </div>
+          <!-- 今日流量排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
+            <Traffic :datas="rankTableData[RankEnum.Traffic]" />
           </div>
-        </q-card-section>
-      </q-card>
-      <q-card class="q-mb-md rankCard q-mr-auto">
-        <!-- 今日熱門供應商 -->
-        <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
-          <Supplier :datas="rankTableData[RankEnum.Supplier]" class="" />
-        </div>
 
-        <!-- 今日流量排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
-          <Traffic :datas="rankTableData[RankEnum.Traffic]" class="h-100" />
-        </div>
-
-        <!-- 今日存款排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
-          <Deposit :datas="rankTableData[RankEnum.Deposit]" class="h-100" />
-        </div>
-
-        <!-- 今日投注排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
-          <Betting :datas="rankTableData[RankEnum.Betting]" class="h-100" />
-        </div>
-
-        <!-- 今日熱門產品排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
-          <Product :datas="rankTableData[RankEnum.Product]" />
-        </div>
-      </q-card>
-
-      <!-- 今日流量統計板 -->
-      <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard">
-        <q-card-section class="q-pb-none">
-          <div class="text-grey-8 text-bold row items-center dash-title">
-            <span>{{ $t("reward_type.today_traffic") }}</span>
-            <q-space />
-            <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
-              {{ $t("btn.view_details") }}
-              <q-icon class="q-ml-sm" size="xs" name="add" />
-            </q-btn>
+          <!-- 今日存款排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
+            <Deposit :datas="rankTableData[RankEnum.Deposit]" />
           </div>
-        </q-card-section>
-        <q-card-section class="q-pa-md">
-          <div class="row q-col-gutter-md">
-            <!-- 瀏覽人數 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayViewer]" />
-            </div>
 
-            <!-- 登入人數 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayLogin]" />
-            </div>
-
-            <!-- 下注人數 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayBettingNumber]" />
-            </div>
+          <!-- 今日投注排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
+            <Betting :datas="rankTableData[RankEnum.Betting]" />
           </div>
-        </q-card-section>
-      </q-card>
+
+          <!-- 今日熱門產品排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
+            <Product :datas="rankTableData[RankEnum.Product]" />
+          </div>
+        </q-card>
+      </div>
     </div>
+
     <div class="row">
       <q-card class="chartCard q-mr-auto">
         <!-- 投注詳情統計 -->
@@ -495,104 +501,7 @@
         break
       case "product_data":
         // 今日熱門供應商
-        rankTableData[RankEnum.Supplier].list = [
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          },
-          {
-            product_title: "xxxxxx",
-            bet_count: "0",
-            valid_bet_amount: "0",
-            profit: 0
-          }
-        ]
+        rankTableData[RankEnum.Supplier].list = options.data.product_data
         break
       case "traffic_rank":
         // 今日流量排行
@@ -971,12 +880,8 @@
     margin-top: 1rem;
   }
 
-  .rankCard {
-    width: calc(50% - 8px);
-  }
-
   .chartCard {
-    width: calc(75% - 8px);
+    width: 100%;
   }
 
   .SupplierCard {
