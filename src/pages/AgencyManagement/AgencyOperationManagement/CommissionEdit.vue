@@ -507,7 +507,7 @@
     formatTableData.rebateRateConfigList.forEach((item) => {
       item.result.forEach((product: any) => {
         product.currencyRate.forEach((pitem: { commission_rate: number; currencyId: number; product_code: number }) => {
-          if (pitem.commission_rate !== 0 && pitem.product_code !== -1) {
+          if (pitem.product_code !== -1) {
             formatResult.push({
               game_type: product.game_type,
               product_code: pitem.product_code,
