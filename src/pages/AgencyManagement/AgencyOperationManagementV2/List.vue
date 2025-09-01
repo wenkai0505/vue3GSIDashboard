@@ -48,6 +48,12 @@
                   :disable="!permission.edit"
                 />
               </q-td>
+              <!-- 佔成 -->
+              <q-td key="commission_setting" :props="props" v-if="permission.edit">
+                <q-btn flat fab-mini color="main-color" @click="onCommissionSetting(props.row)">
+                  {{ $t("btn.settings") }}
+                </q-btn>
+              </q-td>
               <!-- 站台幣別 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn flat fab-mini icon="attach_money" color="secondary" @click="onCurrencyAction(props.row)">
@@ -159,6 +165,13 @@
         align: "center"
       },
       {
+        name: "commission_setting",
+        label: t("menu.commission_rate_setting"),
+        field: "commission_setting",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "actions",
         label: t("table_header.platform_currency"),
         field: "actions",
@@ -261,5 +274,15 @@
         timeout: 300
       })
     }
+  }
+
+  /*佔成*/
+  const onCommissionSetting = (row: agencyManagementListItem) => {
+    router.push({
+      name: "AgencyOperationManagementCommissionEdit",
+      params: {
+        id: row.id
+      }
+    })
   }
 </script>

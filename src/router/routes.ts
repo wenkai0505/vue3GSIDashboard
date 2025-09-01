@@ -2218,6 +2218,18 @@ export const routes: RouteRecordRaw[] = [
                   backRouteName: "AgencyOperationManagementList_v2",
                   disableTabs: true
                 }
+              },
+              {
+                path: "commission/:id",
+                name: "AgencyOperationManagementCommissionEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgencyManagement/AgencyOperationManagement/CommissionEdit.vue")
+                },
+                meta: {
+                  backRouteName: "AgencyOperationManagementList_v2",
+                  disableTabs: true
+                }
               }
             ]
           }

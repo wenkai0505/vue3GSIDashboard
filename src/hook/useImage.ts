@@ -105,7 +105,7 @@ export function useImage() {
     productCode: number,
     gameCode: number | string
   ): string {
-    return `/statics/staging/publics/images/games/${integrationId}/${productCode}/${gameType}/${gameCode}.png`
+    return `${VITE_APP_STATIC_RESOURCE_URL}/publics/images/games/${integrationId}/${productCode}/${gameType}/${gameCode}.png`
   }
   const dashboardImg = () => new URL(`../assets/images/common/dashboard.png`, import.meta.url).href
   const commonImg = (file: string) => new URL(`../assets/images/common/${file}`, import.meta.url).href

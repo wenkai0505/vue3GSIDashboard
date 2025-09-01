@@ -499,7 +499,7 @@
   const [formData] = form
 
   function onCancel() {
-    router.push({ name: "AgencyOperationManagementList" })
+    router.push({ name: "AgencyOperationManagementList_v2" })
   }
   const onSubmit = async () => {
     // Get the rebate rate configuration data
@@ -533,7 +533,7 @@
         timeout: 1000
       })
       setTimeout(() => {
-        router.push({ name: "AgencyOperationManagementList" })
+        router.push({ name: "AgencyOperationManagementList_v2" })
         isLoading.value = false
       }, 500)
     }
