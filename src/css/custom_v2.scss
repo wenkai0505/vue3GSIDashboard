@@ -634,7 +634,7 @@ div:has(.side-menu-icon) {
 }
 
 .btn-blue {
-  background: #409eff;
+  background: $mainColor;
 }
 
 .btn-green {
@@ -646,7 +646,41 @@ div:has(.side-menu-icon) {
 }
 
 .btn-export {
-  color: #409eff;
-  border: 1px #409eff solid;
+  color: $mainColor;
+  border: 1px $mainColor solid;
   background: rgba(239, 247, 255, 1);
+}
+
+.edit_pen {
+  color: $mainColor;
+}
+
+.toggle {
+
+  .q-toggle__inner--truthy .q-toggle__thumb {
+    left: 38px;
+  }
+
+  .q-toggle__inner--truthy .q-toggle__thumb:after {
+    background-color: white;
+  }
+
+  .q-toggle__track {
+    opacity: 1;
+    height: 17px;
+    background-color: $mainColor;
+  }
+
+  .q-toggle__inner--falsy {
+    .q-toggle__track {
+      background-color: #e5e5e5;
+    }
+  }
+
+  .q-toggle__thumb {
+    width: 15px;
+    height: 15px;
+    left: 17px;
+    top: 17px;
+  }
 }

@@ -106,7 +106,9 @@
                 <q-td key="enabled" :props="props">
                   <q-toggle
                     v-model="props.row.enabled"
-                    color="green"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
                     :false-value="false"
                     :true-value="true"
                     keep-color
@@ -119,7 +121,9 @@
                 <q-td key="block" :props="props">
                   <q-toggle
                     v-model="props.row.block"
-                    color="green"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
                     :false-value="false"
                     :true-value="true"
                     keep-color
@@ -132,8 +136,8 @@
                   <q-btn
                     flat
                     fab-mini
-                    icon="settings"
-                    color="secondary"
+                    icon="edit"
+                    class="edit_pen"
                     @click="onAction(props.row)"
                     :disable="!permission.edit"
                   >
