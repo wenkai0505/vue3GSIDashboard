@@ -601,7 +601,8 @@ export default {
     "free_game": "免費遊戲",
     "alert_settings": "告警設定",
     "sort_settings": "排序設定",
-    "saba_page": "沙巴專區"
+    "saba_page": "沙巴專區",
+    "agent_commission_report": "代理佣金報表"
   },
   "btn": {
     "query": "篩選",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "不收",
     "open_currency": "開放幣別",
     "daily": "每日",
-    "realtime": "即時"
+    "realtime": "即時",
+    "agent_commission_ratio_setting": "佔成比設定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

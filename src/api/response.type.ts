@@ -38,7 +38,8 @@ import {
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
   INPUT_TYPE,
-  AI_HELPER_EVENT
+  AI_HELPER_EVENT,
+  PRIZE_TYPE
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -62,6 +63,23 @@ export type BaseResponse<T> = {
   }
   total?: unknown
   sub_total?: unknown
+  status: boolean
+}
+
+export type GetS3UploadUrl = {
+  upload_url: string
+  object_key: string
+  expires_at: string
+}
+
+export type UploadFileToS3 = {
+  status: boolean
+  data: {
+    file: File
+    objectKey: string
+    expiresAt: string
+  } | null
+  msg?: string | null
 }
 
 export type GetCurrencyList = {
@@ -1538,6 +1556,19 @@ export type PromotionDetail = {
   image: string
 }
 
+export type FreeRoundSettingItem = {
+  integration_id: number
+  currency_id: number
+  channel_code: string
+  product_code: number
+  game_code: string
+  bet_per_line: string
+  begin_date: number
+  end_date: number
+  rounds: number
+  remark: string
+}
+
 export type PromotionRewardItem = {
   promotions_id: number
   currency_id: number
@@ -1545,6 +1576,7 @@ export type PromotionRewardItem = {
   type: PROMOTION_REWARD_TYPE.Enums
   amount: string
   limit: string
+  free_round_setting: FreeRoundSettingItem[]
 }
 
 export type PromotionBlockLebel = {
@@ -1562,6 +1594,7 @@ export type GetPromotionDetail = {
   agent_id: number
   sorts: number
   type: EVENT_TYPE.Enums
+  prize_type: PRIZE_TYPE.Enums
   category: CATEGORY_TYPE.Enums
   offer_type: PROMO_TIME.Enums
   enabled: boolean
@@ -2624,4 +2657,62 @@ export type GetRiskControl = {
     is_amount_threshold?: boolean
     withdrawal_amount_threshold?: number
   }[]
+}
+
+export type GetFreeRoundItem = {
+  begin_date?: number
+  bonus_code?: string
+  created_at?: number
+  currency_id?: number
+  end_date?: number
+  game_code?: string
+  member_account?: string
+  member_id?: number
+  product_code?: number
+  remark?: string
+  rounds?: number
+  rounds_played?: number
+  status?: number
+  update_at?: number
+  update_by?: string
+}
+
+export type GetFreeRound = {
+  list: GetFreeRoundItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type GetFreeRoundStatus = [
+  {
+    id: number
+    name: string
+  }
+]
+
+export type GetFreeRoundProductGameList = {
+  game_code: string
+  game_name: string
+}
+
+export type GetFreeRoundProductItem = {
+  game_list?: GetFreeRoundProductGameList[];
+  product_code?: number;
+  product_name?: string;
+}
+
+export type GetFreeRoundProduct = {
+  products: GetFreeRoundProductItem[]
+}
+
+export type GetFreeRoundGamesBetScales = {
+  betPerLineScales: number[]
+}
+
+export type GetFreeRoundChannelCode = {
+  integration_id: number
+  channel_code: string
 }

@@ -48,5 +48,14 @@ declare module "axios" {
      * 預設為 en
      */
     useLanguage?: string
+
+    /**
+     * 用來判斷此請求是否直接呼叫 AWS 的服務
+     * @預設 undefined
+     *
+     * @undefined 預設為 false
+     * @true時 response 的 status 會直接使用 http status code 來判斷
+     */
+    directCallAWS?: boolean
   }
 }

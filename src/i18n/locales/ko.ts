@@ -601,7 +601,8 @@ export default {
     "free_game": "무료 게임",
     "alert_settings": "알림 설정",
     "sort_settings": "정렬 설정",
-    "saba_page": "사바 지역"
+    "saba_page": "사바 지역",
+    "agent_commission_report": "대리점 수수료 보고서"
   },
   "btn": {
     "query": "",
@@ -1825,7 +1826,8 @@ export default {
     "the_lower_alarm_limit": "경고 하한은 상한보다 클 수 없습니다",
     "the_upper_alarm_limit": "경고 상한은 하한보다 작을 수 없습니다",
     "the_upper_alarm_equal": "경고 하한은 상한과 같을 수 없습니다",
-    "can_enter_characters": "최대 {count}자까지만 입력할 수 있습니다!"
+    "can_enter_characters": "최대 {count}자까지만 입력할 수 있습니다!",
+    "start_date_cannot_than_today": "시작 날짜는 오늘보다 이를 수 없습니다"
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2050,7 +2052,8 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "매일",
-    "realtime": "실시간"
+    "realtime": "실시간",
+    "agent_commission_ratio_setting": "커미션 비율 설정"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2755,6 +2758,8 @@ export default {
     "P_PAYMENT_ERROR": "결제 오류",
     "P_USER_AUTH_REQUIRED": "사용자 본인 확인이 필요합니다",
     "P_REFERRAL_CODE_NOT_EXIST": "추천 코드가 존재하지 않습니다",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "한도는 현재 누적 한도보다 낮을 수 없습니다."
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "한도는 현재 누적 한도보다 낮을 수 없습니다.",
+    "start_time_cannot_be_greater_than_end_time": "Waktu mulai tidak boleh lebih besar dari atau sama dengan waktu akhir",
+    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih kecil dari atau sama dengan waktu mulai"
   }
 };

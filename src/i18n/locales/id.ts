@@ -601,7 +601,8 @@ export default {
     "free_game": "Game Gratis",
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
-    "saba_page": "Zona Sabah"
+    "saba_page": "Zona Sabah",
+    "agent_commission_report": "Laporan Komisi Agen"
   },
   "btn": {
     "query": "parameter",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "Tidak terima",
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
-    "realtime": "Waktu nyata"
+    "realtime": "Waktu nyata",
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

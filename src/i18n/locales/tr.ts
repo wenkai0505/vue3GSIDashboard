@@ -377,6 +377,10 @@ export default {
     "add": "",
     "subtract": "",
     "current_times": "",
+    "below_limit": "",
+    "above_limit": "",
+    "waring_below_tip": "",
+    "waring_above_tip": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -591,7 +595,8 @@ export default {
     "free_game": "Ücretsiz Oyun",
     "alert_settings": "",
     "sort_settings": "",
-    "sabah_page": "Sabah Bölgesi"
+    "saba_page": "Sabah Bölgesi",
+    "agent_commission_report": ""
   },
   "btn": {
     "query": "",
@@ -1348,7 +1353,10 @@ export default {
     "alert_upper_limit": "",
     "notification_content": "",
     "exclusion_list": "",
-    "freeze": ""
+    "freeze": "",
+    "alarm_time": "",
+    "alarm_content": "",
+    "alarm_type": ""
   },
   "message": {
     "success": "",
@@ -1370,7 +1378,8 @@ export default {
     "published_successfully": "",
     "agent_quota_error": "",
     "agent_quota_no_balance": "",
-    "order_locked_successfully": ""
+    "order_locked_successfully": "",
+    "confirm_delete?": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1789,7 +1798,16 @@ export default {
     "active_member_cannot_empty": "",
     "the_event_period_overlaps": "",
     "error_code_332001": "",
-    "error_code_332002": ""
+    "error_code_332002": "",
+    "please_enter_lower_limit": "",
+    "please_enter_upper_limit": "",
+    "please_enter_notification_content": "",
+    "please_enter_the_exclusion_list": "",
+    "the_lower_alarm_limit": "",
+    "the_upper_alarm_limit": "",
+    "the_upper_alarm_equal": "",
+    "can_enter_characters": "",
+    "start_date_cannot_than_today": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2014,7 +2032,8 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "",
-    "realtime": ""
+    "realtime": "",
+    "agent_commission_ratio_setting": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2563,6 +2582,11 @@ export default {
     "not_started": "",
     "in_progress": "",
     "ended": ""
+  },
+  "warning_status": {
+    "pendings": "",
+    "success": "",
+    "cancelled": ""
   },
   "risk_control_settings": {
     "withdrawal_risk_control_toggle": "",

@@ -400,6 +400,55 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
     name: "getAgentBetReportList"
   })
 }
+//總代-佣金報表
+export const getAgentCommissionReportList = async (params: Request.GetAgentBetReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  let payload = {
+    agent_id: params.agentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    game_type: params.game_type,
+    product_code: params.product_code,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetAgentBetReportList>("/report/agent-commission", payload, {
+    usePlatform: true
+  })
+}
+
+export const AgentCommissionReportExport = async (params: Request.GetAgentBetReportList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    agent_id: params.agentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    game_type: params.game_type,
+    product_code: params.product_code,
+    offset: params.offset,
+    size: params.size
+  }
+  const response = await get<any>("/report/agent-commission/export", payload, {
+    name: "getUserReportExport",
+    responseType: "blob",
+    usePlatform: true
+  })
+  return response
+}
+
+/** 取得總代產品 */
+export const getAgentProductList = async () => {
+  return get<Response.CustomerServiceLinkList>(
+    "/report/options/available-products",
+    {},
+    {
+      usePlatform: true
+    }
+  )
+}
 
 export const getBetRecordList = async (params: Request.GetBetRecordList) => {
   const { genTimeFormat } = useCommon()
@@ -458,8 +507,8 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
   const payload = {
     master_id: params.adminAgentAccount,
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
@@ -475,8 +524,8 @@ export const getUserReportExport = async (params: Request.GetUserReportList) => 
 
   const payload = {
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
@@ -754,8 +803,8 @@ export const getDailyOverviewtReportList = async (params: Request.GetDailyOvervi
   const { genTimeFormat } = useCommon()
   const payload = {
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     gaming_site: params.gaming_site,
     offset: params.offset,
     size: params.size
@@ -813,8 +862,8 @@ export const getAuroraOverviewReportExport = async (params: Request.GetAuroraOve
 
   const payload = {
     agent_code: params.auroraAdminAgentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
@@ -834,5 +883,32 @@ export const getAgentWagerGameHistory = async (params: Request.GetAgentWagerGame
   }
   return await get("/wager/game_history", payload, {
     name: "getAgentWagerGameHistory"
+  })
+}
+
+export const getFreeGameList = async (params: Request.GetBetRecordList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    member_account: params.memberAccount,
+    code: params.betNumber,
+    currency_id: params.currency,
+    product_code: params.code,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
+    is_free_round: true,
+    offset: params.offset,
+    size: params.size
+  }
+  if (params.multiDateType?.length === 2) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.All
+  }
+
+  if (params.multiDateType?.length === 1 && params.multiDateType?.includes(BET_REPORT_DATE_TYPE.Enums.Settle)) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.Settle
+  }
+  return await get<Response.GetBetRecordList>("/wager/list", payload, {
+    name: "getFreeGameList"
   })
 }

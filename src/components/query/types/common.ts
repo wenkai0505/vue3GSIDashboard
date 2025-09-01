@@ -340,6 +340,21 @@ export type IQueryConfig = {
   /** 是否啟用產品 */
   useProductCodeV2?: boolean
 
+  /** 是否啟用「免費旋轉狀態」 */
+  useFreeRoundStatus?: boolean
+
+  /** 是否啟用「免費旋轉產品」 */
+  useFreeRoundProduct?: boolean
+
+  /** 是否啟用「免費旋轉遊戲」 */
+  useFreeRoundGame?: boolean
+
+  /** 是否啟用「派獎類型」 */
+  usePrizeType?: boolean
+
+  /**總代產品*/
+  useAgentGameCode?: boolean
+
   [key: string]:
     | boolean
     | string
@@ -441,7 +456,8 @@ export type IQueryParams = {
   productGameCode?: string
   gameTypeV2?: string
   productCodeV2?: number
-
+  freeRoundStatus?: number
+  prizeType?: number
   [key: string]:
     | string
     | string[]

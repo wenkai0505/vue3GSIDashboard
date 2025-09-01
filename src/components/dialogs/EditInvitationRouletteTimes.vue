@@ -25,7 +25,7 @@
             map-options
             hide-selected
             fill-input
-            input-debounce="0"
+            input-debounce="600"
             @filter="filterAccount"
             @input-value="setAccount"
             @update:model-value="getMemberInfo('add')"
@@ -124,11 +124,6 @@
     // 获取当期期数
     // await getCurrentIssue()
 
-    //搜尋會員
-    getMember("")
-    //取得會員標籤
-    getMemberTag()
-
     eventbus.on("handleEditInvitationRouletteTimesShow", (data) => {
       if (data.show) {
         onEditInvitationRouletteTimes(data.type)
@@ -218,7 +213,7 @@
     }
   }
 
-  function onEditInvitationRouletteTimes(type: "add" | "remove") {
+  async function onEditInvitationRouletteTimes(type: "add" | "remove") {
     // 根据类型设置不同的标题和配置
     dialogData.add.type = type
     dialogData.add.id = 0
@@ -295,36 +290,42 @@
     }[]
   >([])
 
-  const filterAccount = (val: string, update: Function, abort: Function) => {
-    update(() => {
-      const needle = val.toLowerCase()
-      getMember(needle)
-    })
-  }
-
-  //搜尋會員
-  const getMember = async (name: string | "") => {
+  // 搜尋會員
+  const getMember = async (name: string) => {
     const sendData = {
       type: 1,
       account: name + "%",
       offset: 0,
       size: 100
     }
+
     const { data } = await getMemberQuotaMemberSearch(sendData)
-    if (!data || !Object.keys(data).length || !data.list) {
+
+    accountOption.value.length = 0
+
+    if (!data || !Object.keys(data).length || !data.list) return
+
+    data.list.forEach((item: any) => {
+      accountOption.value.push({
+        label: item.account,
+        value: item.id
+      } as never)
+    })
+  }
+
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    const needle = val.trim().toLowerCase()
+
+    if (needle === "") {
       accountOption.value.length = 0
       return
     }
 
-    accountOption.value.length = 0
-    data.list.forEach((item: any) => {
-      const newItem = {
-        label: item.account,
-        value: item.id
-      }
-      accountOption.value.push(newItem as never)
+    update(() => {
+      getMember(needle)
     })
   }
+
   const selectedMember = ref<{ label: string; value: number } | undefined>(undefined)
   const setAccount = async (value: string) => {
     selectedMember.value = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
@@ -359,28 +360,5 @@
       currentIssue.value.max_spin_count = res.data.data[0].max_spin_count
       currentIssue.value.used_spin_count = res.data.data[0].used_spin_count
     }
-  }
-
-  //取得所有會員標籤
-  const memberTag: Tag[] = reactive([])
-
-  const getMemberTag = async () => {
-    const sendData = {
-      enableStatus: true,
-      offset: 0,
-      size: 100
-    }
-    const res = await getMemberTagList(sendData)
-
-    Object.assign(memberTag, res.data.list)
-  }
-
-  function getLevel(memberLevel: number) {
-    for (const item of store.memberLevel) {
-      if (item.value === memberLevel) {
-        return item.label
-      }
-    }
-    return ""
   }
 </script>

@@ -92,6 +92,25 @@
               <div v-else-if="config === 'useWithdrawalMethod'" :class="initialEveryColumnClass">
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.withdrawal_method" />
               </div>
+              <div v-else-if="config === 'useFreeRoundProduct'" :class="initialEveryColumnClass">
+                <freeRoundProduct
+                  :hide-bottom-space="true"
+                  :name="configToNameMap[config]"
+                  :currencyId="queryForm.currency || 0"
+                  outlined
+                  v-model="queryForm[configToNameMap[config]] as string | number | undefined"
+                  @update:gameList="(newGameList) => (gameList = newGameList)"
+                />
+              </div>
+              <div v-else-if="config === 'useFreeRoundGame'" :class="initialEveryColumnClass">
+                <freeRoundGame
+                  :hide-bottom-space="true"
+                  :name="configToNameMap[config]"
+                  :gameList="gameList"
+                  outlined
+                  v-model="queryForm[configToNameMap[config]] as string | number | undefined"
+                />
+              </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
                   v-model="queryForm[configToNameMap[config]]"
@@ -197,6 +216,8 @@
   import GameProduct from "@/components/query/selects/gameTypeV2.vue"
   import GameProductType from "@/components/query/selects/gameProductType.vue"
   import FundMethod from "@/components/query/selects/fundMethod.vue"
+  import freeRoundProduct from "@/components/query/selects/freeRoundProduct.vue"
+  import freeRoundGame from "@/components/query/selects/freeRoundGame.vue"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
 
   const $q = useQuasar()
@@ -230,10 +251,11 @@
     }
   })
 
-  const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
+  const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm", "queryFieldChange"])
 
   const formRef = ref<QForm | null>(null)
   const queryForm = reactive<Partial<IQueryParams>>({})
+  const gameList = ref<Array<{ game_code: string; game_name: string }>>([])
 
   defineExpose({
     queryForm,
@@ -279,13 +301,27 @@
     pagination.total = props.total
   })
 
-  /*watch(
-      () => queryForm,
-      () => {
-        onQueryForm()
-      },
-      { deep: true }
-    )*/
+  // 监听 queryForm 的变化，当任何查询字段值发生变化时，抛出事件
+  watch(
+    () => queryForm,
+    (newValue, oldValue) => {
+      // 过滤掉 undefined、空字符串、null、空数组的参数
+      const filterQueryForm = Object.entries(newValue).reduce((filteredQuery, [key, value]) => {
+        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+          filteredQuery[key] = value
+        }
+        return filteredQuery
+      }, {} as Record<string, any>)
+
+      // 抛出字段变化事件
+      emit("queryFieldChange", {
+        queryForm: filterQueryForm,
+        rawQueryForm: newValue
+      })
+    },
+    { deep: true }
+  )
+
   let cacheQuery = {}
 
   function hardCodeQuery(query: any) {
@@ -489,7 +525,10 @@
     "integrationStatus",
     "productStatus",
     "gameTypeV2",
-    "productCodeV2"
+    "productCodeV2",
+    "freeRoundStatus",
+    "prizeType",
+    "agentGameCode"
   ]
 
   // 映射配置和相應的name值
@@ -602,7 +641,12 @@
     useIntegrationStatus: "integration_status",
     useProductStatus: "status",
     useGameTypeV2: "game_type",
-    useProductCodeV2: "product_code"
+    useProductCodeV2: "product_code",
+    useFreeRoundStatus: "freeRoundStatus",
+    useFreeRoundProduct: "freeRoundProduct",
+    useFreeRoundGame: "freeRoundGame",
+    usePrizeType: "prizeType",
+    useAgentGameCode: "product_code"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -853,41 +897,54 @@
   })
 
   /*function onQueryForm() {
-      // 過濾掉 undefined、空字串、null，或是空陣列 的參數
-      const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
-        (filteredQuery, [key, value]) => {
-          // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
-          if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
-            filteredQuery[key] = value
+        // 過濾掉 undefined、空字串、null，或是空陣列 的參數
+        const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
+          (filteredQuery, [key, value]) => {
+            // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+            if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+              filteredQuery[key] = value
+            }
+            return filteredQuery
+          },
+          {}
+        )
+        if (dateTimeSelector.from) {
+          let fromHms = "00:00:00"
+          if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+            fromHms = dateTimeSelector.fromHms
           }
-          return filteredQuery
-        },
-        {}
-      )
-      if (dateTimeSelector.from) {
-        let fromHms = "00:00:00"
-        if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
-          fromHms = dateTimeSelector.fromHms
+          // 插入 start 参数
+          filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
         }
-        // 插入 start 参数
-        filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
-      }
-      if (dateTimeSelector.to) {
-        let toHms = "23:59:59"
-        if (props.configs.useTimePicker && dateTimeSelector.toHms) {
-          toHms = dateTimeSelector.toHms
+        if (dateTimeSelector.to) {
+          let toHms = "23:59:59"
+          if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+            toHms = dateTimeSelector.toHms
+          }
+          // 插入 end 参数
+          filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
         }
-        // 插入 end 参数
-        filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
-      }
 
-      emit("queryCatchForm", filterQueryForm)
-    }*/
+        emit("queryCatchForm", filterQueryForm)
+      }*/
 
   const onInputChange = (configKey: string, val: string) => {
     const key = configToNameMap[configKey]
     queryForm[key] = configKey === "useMemberAccount" ? val : val.trim()
   }
+
+  // 监听货币变化，重置产品和游戏选择
+  watch(
+    () => queryForm.currency,
+    () => {
+      // 重置产品选择
+      queryForm.freeRoundProduct = undefined
+      // 重置游戏选择
+      queryForm.freeRoundGame = undefined
+      // 清空游戏列表
+      gameList.value = []
+    }
+  )
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")
