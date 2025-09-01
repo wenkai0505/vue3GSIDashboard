@@ -807,7 +807,7 @@
   /* Customize the dropdown menu */
   .custom-q-select {
     background: #edefff !important;
-    color: #553b85 !important;
+    color: #409eff !important;
   }
 
   .flag-item:hover {

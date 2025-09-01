@@ -50,9 +50,8 @@
             <div class="text-grey-8 text-bold row items-center dash-title">
               <span>{{ $t("reward_type.today_traffic") }}</span>
               <q-space />
-              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)" class="dash-detail">
                 {{ $t("btn.view_details") }}
-                <q-icon class="q-ml-sm" size="xs" name="add" />
               </q-btn>
             </div>
           </q-card-section>
@@ -127,13 +126,11 @@
             <q-btn
               v-for="(range, key) in statisticsRangeList"
               :key="key"
-              color="main-color"
-              class="q-mr-md"
+              class="dash-btn"
               :flat="range !== statisticsRange"
-              :text-color="range === statisticsRange ? 'white' : 'main-color'"
+              :color="range === statisticsRange ? 'success' : ''"
+              :text-color="range === statisticsRange ? 'white' : 'success'"
               :label="$t('common.num_day', { num: range })"
-              style="min-width: 5rem"
-              rounded
               @click="statisticsRange = range"
             />
           </div>
@@ -295,7 +292,7 @@
         type: "value",
         name: getChartColumnTitle(ChartColumn.Betting),
         nameTextStyle: {
-          color: "#F32B57"
+          color: "#3370eb"
         },
         axisLabel: {
           formatter: "{value}"
@@ -306,7 +303,7 @@
         type: "value",
         name: getChartColumnTitle(ChartColumn.Winloss),
         nameTextStyle: {
-          color: "#17B039"
+          color: "#1bcebf"
         },
         axisLabel: {
           formatter: "{value} %"
@@ -321,7 +318,7 @@
         barWidth: "16",
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
-          color: "#F9567A"
+          color: "#3370eb"
         },
         tooltip: {
           valueFormatter: function (value: number) {
@@ -337,7 +334,7 @@
         barWidth: "16",
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
-          color: "#22C55E"
+          color: "#1bcebf"
         },
         tooltip: {
           valueFormatter: function (value: number) {
@@ -356,7 +353,7 @@
         barWidth: "16",
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
-          color: "#88A9FF",
+          color: "#ffc60a",
           shadowColor: "rgba(0, 0, 0, 0.2)",
           shadowBlur: 3,
           shadowOffsetY: 1
@@ -890,5 +887,16 @@
 
   .h-100 {
     height: 100%;
+  }
+
+  .dash-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .dash-btn {
+    width: 4.3125rem;
+    height: 2rem;
+    font-size: 0.875rem;
   }
 </style>
