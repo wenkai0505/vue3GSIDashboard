@@ -215,10 +215,13 @@ export const patch = async function <T>(url: string, data: any, config?: AxiosRe
 
 export const deleteData = async function <T>(
   url: string,
-  data: any,
+  data?: any,
   config?: AxiosRequestConfig
 ): Promise<BaseResponse<T>> {
-  return instance.delete(url, data)
+  return instance.delete(url, {
+    ...config,
+    data
+  })
 }
 
 export default instance

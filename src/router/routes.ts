@@ -2814,6 +2814,51 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
+            path: "/MessageAgentCenter/AlertSettings",
+            meta: {
+              breadcrumb: [{ name: "告警設定", i18nKey: "menu.alert_settings", link: "/" }],
+              icon: "warning_setting",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_WARNING_SETTINGS]
+            },
+            children: [
+              {
+                path: "",
+                name: "AlertSettingsList",
+                component: () => import("pages/MessageCenter/AlertSettings/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AlertSettingsEdit",
+                components: {
+                  default: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue")
+                },
+                meta: {
+                  backRouteName: "AlertSettingsList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "Add",
+                name: "AlertSettingsAdd",
+                component: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue"),
+                meta: {
+                  backRouteName: "AlertSettingsList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "Detail/:id",
+                name: "AlertSettingsDetail",
+                component: () => import("pages/MessageCenter/AlertSettings/Detail.vue"),
+                meta: {
+                  backRouteName: "AlertSettingsList"
+                }
+              }
+            ]
+          },
+          {
             path: "/MessageAgentCenter/MonitoringSettings",
             component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
             meta: {

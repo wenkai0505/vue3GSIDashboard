@@ -520,6 +520,8 @@
     "referralWheelList",
     "freeRoundStatus",
     "prizeType",
+    "warningStatus",
+    "warningType",
     "agentGameCode"
   ]
 
@@ -627,6 +629,8 @@
     useFreeRoundProduct: "freeRoundProduct",
     useFreeRoundGame: "freeRoundGame",
     usePrizeType: "prizeType",
+    useWarningStatus: "status",
+    useWarningType: "reason_type",
     useAgentGameCode: "product_code"
   }
 
@@ -878,36 +882,36 @@
   })
 
   /*function onQueryForm() {
-    // 過濾掉 undefined、空字串、null，或是空陣列 的參數
-    const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
-      (filteredQuery, [key, value]) => {
-        // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
-        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
-          filteredQuery[key] = value
+      // 過濾掉 undefined、空字串、null，或是空陣列 的參數
+      const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
+        (filteredQuery, [key, value]) => {
+          // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+          if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+            filteredQuery[key] = value
+          }
+          return filteredQuery
+        },
+        {}
+      )
+      if (dateTimeSelector.from) {
+        let fromHms = "00:00:00"
+        if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+          fromHms = dateTimeSelector.fromHms
         }
-        return filteredQuery
-      },
-      {}
-    )
-    if (dateTimeSelector.from) {
-      let fromHms = "00:00:00"
-      if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
-        fromHms = dateTimeSelector.fromHms
+        // 插入 start 参数
+        filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
       }
-      // 插入 start 参数
-      filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
-    }
-    if (dateTimeSelector.to) {
-      let toHms = "23:59:59"
-      if (props.configs.useTimePicker && dateTimeSelector.toHms) {
-        toHms = dateTimeSelector.toHms
+      if (dateTimeSelector.to) {
+        let toHms = "23:59:59"
+        if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+          toHms = dateTimeSelector.toHms
+        }
+        // 插入 end 参数
+        filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
       }
-      // 插入 end 参数
-      filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
-    }
 
-    emit("queryCatchForm", filterQueryForm)
-  }*/
+      emit("queryCatchForm", filterQueryForm)
+    }*/
 
   const onInputChange = (configKey: string, val: string) => {
     const key = configToNameMap[configKey]
