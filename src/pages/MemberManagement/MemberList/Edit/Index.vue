@@ -14,7 +14,7 @@
               content-class="tabsMenu"
               indicator-color="transparent"
               active-color="white"
-              active-bg-color="main-color"
+              active-bg-color="edit-color"
               align="left"
             >
               <q-route-tab
