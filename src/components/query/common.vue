@@ -528,6 +528,8 @@
     "productCodeV2",
     "freeRoundStatus",
     "prizeType",
+    "warningStatus",
+    "warningType",
     "agentGameCode"
   ]
 
@@ -646,6 +648,8 @@
     useFreeRoundProduct: "freeRoundProduct",
     useFreeRoundGame: "freeRoundGame",
     usePrizeType: "prizeType",
+    useWarningStatus: "status",
+    useWarningType: "reason_type",
     useAgentGameCode: "product_code"
   }
 
