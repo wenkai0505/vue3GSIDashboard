@@ -78,3 +78,36 @@ export const getAuroraAgentList = (params: Request.GetAuroraAgentList) => {
     name: "getAuroraAgentList"
   })
 }
+
+//佔成設定
+export const getCommissionSetting = async (params: Request.GetCommissionSettingList) => {
+  const payload = {
+    agent_id: params.id
+  }
+  return await get<Response.GetCommissionSettingList>(`/agent/commission/settings`, payload, {
+    usePlatform: true
+  })
+}
+
+export const getGameType = async () => {
+  return get<Response.ProductDropdownList>(
+    "/agent/commission/game-types",
+    {},
+    {
+      usePlatform: true
+    }
+  )
+}
+
+export const updateCommssionSetting = async (params: {
+  id: number
+  rebate_rate_config: Request.GetCommissionSettingList
+}) => {
+  const payload = {
+    agent_id: params.id,
+    settings: params.rebate_rate_config
+  }
+  return await put<Response.GetCommissionSettingList>(`/agent/commission/settings`, payload, {
+    usePlatform: true
+  })
+}

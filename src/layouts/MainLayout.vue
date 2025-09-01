@@ -302,7 +302,7 @@
 
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
-      const { getMetaData } = useMetaData()
+      const { getMetaData, logoUrl } = useMetaData()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -335,21 +335,8 @@
         })
       }
       onMounted(async () => {
-        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo(), getCurrencyList()])
-          .then(([permissionListRes, agentSettingRes, siteLogoRes, currencyData]) => {
-            if (siteLogoRes.code === 0) {
-              const { bo_logo, bo_ico, updated_time } = siteLogoRes.data
-              if (bo_logo !== "") {
-                webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
-              }
-              if (bo_ico !== "") {
-                useFavicon(`/${bo_ico}?updateTime=${updated_time}`, {
-                  baseUrl: envData().VITE_APP_BASE_API,
-                  rel: "icon"
-                })
-              }
-            }
-
+        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getCurrencyList()])
+          .then(([permissionListRes, agentSettingRes, currencyData]) => {
             if (!currencyData.data || !Object.keys(currencyData.data).length) {
               return
             }
@@ -529,6 +516,9 @@
 
         await authWhiteIp()
         await getMetaData()
+        if (logoUrl.value !== "") {
+          webSiteLogo.value = logoUrl.value
+        }
         tabModel.value = route.path
       })
 

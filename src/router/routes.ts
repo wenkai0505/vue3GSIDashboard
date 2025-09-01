@@ -2023,6 +2023,18 @@ export const routes: RouteRecordRaw[] = [
                   backRouteName: "AgencyOperationManagementList",
                   disableTabs: true
                 }
+              },
+              {
+                path: "commission/:id",
+                name: "AgencyOperationManagementCommissionEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgencyManagement/AgencyOperationManagement/CommissionEdit.vue")
+                },
+                meta: {
+                  backRouteName: "AgencyOperationManagementList",
+                  disableTabs: true
+                }
               }
             ]
           }
@@ -2465,6 +2477,19 @@ export const routes: RouteRecordRaw[] = [
               icon: "attach_money",
               menuShow: ["generalAgent"],
               permission: [PERMISSION.Enums.M_F_AGENT_BET_REPORT]
+            }
+          },
+          {
+            path: "/Report/AgentCommissionReport",
+            name: "AgentCommissionReport",
+            component: () => import("pages/Reports/AgentCommissionReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "代理佣金報表", i18nKey: "menu.agent_commission_report", link: "/AgentCommissionReport" }
+              ],
+              icon: "attach_money",
+              menuShow: ["generalAgent"],
+              permission: [PERMISSION.Enums.M_F_AGENT_COMMISSION_REPORT]
             }
           },
           {

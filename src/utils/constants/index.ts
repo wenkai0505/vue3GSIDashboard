@@ -58,6 +58,7 @@ export * as REWARD_STATUS from "@/utils/constants/rewardStatus"
 export * as REWARD_TYPE from "@/utils/constants/rewardType"
 export * as COLLABORATION_DISTRIBUTION_STATUS from "@/utils/constants/collaborationDistributionStatus"
 export * as COLLABORATION_REWARD_TYPE from "@/utils/constants/collaborationRewardType"
+export * as S3_STORAGE_CATEGORY from "@/utils/constants/s3StorageCategory"
 export * as SAVE_STATUS_TYPE from "@/utils/constants/saveStatusType"
 export * as SEND_TYPE from "@/utils/constants/sendType"
 export * as SERVICE_TYPE from "@/utils/constants/serviceType"
@@ -104,3 +105,5 @@ export * as SHAREHOLDERS_REWARD_STATUS from "@/utils/constants/shareholdersRewar
 export * as PROCESS_STATUS from "@/utils/constants/processStatus"
 export * as SPIN_COUNT_TYPE from "@/utils/constants/spinCountType"
 export * as FREE_ROUND_STATUS from "@/utils/constants/freeRoundStatus"
+export * as PRIZE_TYPE from "@/utils/constants/prizeType"
+

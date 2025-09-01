@@ -38,7 +38,8 @@ import {
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
   INPUT_TYPE,
-  AI_HELPER_EVENT
+  AI_HELPER_EVENT,
+  PRIZE_TYPE
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -62,6 +63,23 @@ export type BaseResponse<T> = {
   }
   total?: unknown
   sub_total?: unknown
+  status: boolean
+}
+
+export type GetS3UploadUrl = {
+  upload_url: string
+  object_key: string
+  expires_at: string
+}
+
+export type UploadFileToS3 = {
+  status: boolean
+  data: {
+    file: File
+    objectKey: string
+    expiresAt: string
+  } | null
+  msg?: string | null
 }
 
 export type GetCurrencyList = {
@@ -1531,6 +1549,19 @@ export type PromotionDetail = {
   image: string
 }
 
+export type FreeRoundSettingItem = {
+  integration_id: number
+  currency_id: number
+  channel_code: string
+  product_code: number
+  game_code: string
+  bet_per_line: string
+  begin_date: number
+  end_date: number
+  rounds: number
+  remark: string
+}
+
 export type PromotionRewardItem = {
   promotions_id: number
   currency_id: number
@@ -1538,6 +1569,7 @@ export type PromotionRewardItem = {
   type: PROMOTION_REWARD_TYPE.Enums
   amount: string
   limit: string
+  free_round_setting: FreeRoundSettingItem[]
 }
 
 export type PromotionBlockLebel = {
@@ -1555,6 +1587,7 @@ export type GetPromotionDetail = {
   agent_id: number
   sorts: number
   type: EVENT_TYPE.Enums
+  prize_type: PRIZE_TYPE.Enums
   category: CATEGORY_TYPE.Enums
   offer_type: PROMO_TIME.Enums
   enabled: boolean
@@ -2663,6 +2696,11 @@ export type GetFreeRoundProduct = {
 
 export type GetFreeRoundGamesBetScales = {
   betPerLineScales: number[]
+}
+
+export type GetFreeRoundChannelCode = {
+  integration_id: number
+  channel_code: string
 }
 
 export type getWarningList = {

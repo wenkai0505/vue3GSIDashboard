@@ -315,11 +315,17 @@ export type IQueryConfig = {
   /** 是否啟用「免費旋轉遊戲」 */
   useFreeRoundGame?: boolean
 
+  /** 是否啟用「派獎類型」 */
+  usePrizeType?: boolean
+
   /** 是否啟用「告警狀態」 */
   useWarningStatus?: boolean
 
   /** 是否啟用「告警類別」 */
   useWarningType?: boolean
+
+  /**總代產品*/
+  useAgentGameCode?: boolean
 
   [key: string]:
     | boolean
@@ -417,9 +423,9 @@ export type IQueryParams = {
   shareholderAccount?: string
   shareholderLevel?: number
   freeRoundStatus?: number
+  prizeType?: number
   warningStatus?: number
   warningType?: number
-
   [key: string]:
     | string
     | string[]

@@ -249,7 +249,7 @@
     }
   })
 
-  const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
+  const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm", "queryFieldChange"])
 
   const formRef = ref<QForm | null>(null)
   const queryForm = reactive<Partial<IQueryParams>>({})
@@ -299,13 +299,26 @@
     pagination.total = props.total
   })
 
-  /*watch(
+  // 监听 queryForm 的变化，当任何查询字段值发生变化时，抛出事件
+  watch(
     () => queryForm,
-    () => {
-      onQueryForm()
+    (newValue, oldValue) => {
+      // 过滤掉 undefined、空字符串、null、空数组的参数
+      const filterQueryForm = Object.entries(newValue).reduce((filteredQuery, [key, value]) => {
+        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+          filteredQuery[key] = value
+        }
+        return filteredQuery
+      }, {} as Record<string, any>)
+
+      // 抛出字段变化事件
+      emit("queryFieldChange", {
+        queryForm: filterQueryForm,
+        rawQueryForm: newValue
+      })
     },
     { deep: true }
-  )*/
+  )
   let cacheQuery = {}
 
   function hardCodeQuery(query: any) {
@@ -506,8 +519,10 @@
     "spinCountType",
     "referralWheelList",
     "freeRoundStatus",
+    "prizeType",
     "warningStatus",
-    "warningType"
+    "warningType",
+    "agentGameCode"
   ]
 
   // 映射配置和相應的name值
@@ -613,8 +628,10 @@
     useFreeRoundStatus: "freeRoundStatus",
     useFreeRoundProduct: "freeRoundProduct",
     useFreeRoundGame: "freeRoundGame",
+    usePrizeType: "prizeType",
     useWarningStatus: "status",
-    useWarningType: "reason_type"
+    useWarningType: "reason_type",
+    useAgentGameCode: "product_code"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -865,36 +882,36 @@
   })
 
   /*function onQueryForm() {
-    // 過濾掉 undefined、空字串、null，或是空陣列 的參數
-    const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
-      (filteredQuery, [key, value]) => {
-        // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
-        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
-          filteredQuery[key] = value
+      // 過濾掉 undefined、空字串、null，或是空陣列 的參數
+      const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
+        (filteredQuery, [key, value]) => {
+          // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+          if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+            filteredQuery[key] = value
+          }
+          return filteredQuery
+        },
+        {}
+      )
+      if (dateTimeSelector.from) {
+        let fromHms = "00:00:00"
+        if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+          fromHms = dateTimeSelector.fromHms
         }
-        return filteredQuery
-      },
-      {}
-    )
-    if (dateTimeSelector.from) {
-      let fromHms = "00:00:00"
-      if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
-        fromHms = dateTimeSelector.fromHms
+        // 插入 start 参数
+        filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
       }
-      // 插入 start 参数
-      filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
-    }
-    if (dateTimeSelector.to) {
-      let toHms = "23:59:59"
-      if (props.configs.useTimePicker && dateTimeSelector.toHms) {
-        toHms = dateTimeSelector.toHms
+      if (dateTimeSelector.to) {
+        let toHms = "23:59:59"
+        if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+          toHms = dateTimeSelector.toHms
+        }
+        // 插入 end 参数
+        filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
       }
-      // 插入 end 参数
-      filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
-    }
 
-    emit("queryCatchForm", filterQueryForm)
-  }*/
+      emit("queryCatchForm", filterQueryForm)
+    }*/
 
   const onInputChange = (configKey: string, val: string) => {
     const key = configToNameMap[configKey]
