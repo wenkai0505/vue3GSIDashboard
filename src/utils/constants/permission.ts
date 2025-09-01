@@ -344,6 +344,12 @@ export const enum Enums {
   M_A_AGENT_BET_REPORT_EDIT = 2040302,
   M_A_AGENT_BET_REPORT_EXPORT = 2040303,
 
+  /** 代理佣金報表功能 */
+  M_F_AGENT_COMMISSION_REPORT = 2090300,
+  M_A_AGENT_COMMISSION_REPORT_VIEW = 2090301,
+  M_A_AGENT_COMMISSION_EDIT = 2090303,
+  M_A_AGENT_COMMISSION_REPORT_EXPORT = 2090302,
+
   /** 用戶報表功能 */
   S_F_USER_REPORT = 1040400,
   S_A_USER_REPORT_VIEW = 1040401,
@@ -420,7 +426,9 @@ export const enum Enums {
   A_F_NOTIFICATION_RECORD = 3130400,
   A_A_NOTIFICATION_RECORD_VIEW = 3130401,
   A_A_NOTIFICATION_RECORD_EDIT = 3130402,
-
+  A_F_WARNING_SETTINGS = 3130500,
+  A_A_WARNING_SETTINGS_VIEW = 3130501,
+  A_A_WARNING_SETTINGS_EDIT = 3130502,
   /** 文檔下載 */
   S_M_FILE_MANAGEMENT = 1050000,
   S_F_DOCUMENT_DOWNLOAD = 1050100,
@@ -595,6 +603,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_PRODUCT_BET_REPORT]: "account_management.product_bet_report",
   [Enums.S_F_MASTER_BET_REPORT]: "account_management.master_bet_report",
   [Enums.M_F_AGENT_BET_REPORT]: "account_management.agent_bet_report",
+  [Enums.M_F_AGENT_COMMISSION_REPORT]: "menu.agent_commission_report",
   [Enums.S_F_USER_REPORT]: "account_management.user_report",
   [Enums.M_F_USER_REPORT]: "account_management.user_report",
   [Enums.A_F_USER_REPORT]: "account_management.user_report",

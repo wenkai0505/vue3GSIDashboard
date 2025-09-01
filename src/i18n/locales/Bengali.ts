@@ -601,7 +601,8 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
-    "saba_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন",
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1821,7 +1822,12 @@ export default {
     "please_enter_lower_limit": "অনুগ্রহ করে সতর্কতার নিম্ন সীমা লিখুন",
     "please_enter_upper_limit": "অনুগ্রহ করে সতর্কতার ঊর্ধ্ব সীমা লিখুন",
     "please_enter_notification_content": "অনুগ্রহ করে বিজ্ঞপ্তির বিষয়বস্তু লিখুন",
-    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন"
+    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন",
+    "the_lower_alarm_limit": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার চেয়ে বেশি হতে পারবে না",
+    "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
+    "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
+    "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
+    "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না"
   },
   "page_log_type": {
     "general_agent_management": "সাধারণ এজেন্ট ব্যবস্থাপনা",
@@ -2046,7 +2052,8 @@ export default {
     "do_not_accept": "গ্রহণ করবেন না",
     "open_currency": "মুদ্রা চালু করুন",
     "daily": "প্রতিদিন",
-    "realtime": "তাৎক্ষণিক"
+    "realtime": "তাৎক্ষণিক",
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2729,10 +2736,10 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
@@ -2751,6 +2758,8 @@ export default {
     "P_PAYMENT_ERROR": "পেমেন্ট ত্রুটি",
     "P_USER_AUTH_REQUIRED": "ব্যবহারকারীর পরিচয় যাচাইকরণ প্রয়োজন",
     "P_REFERRAL_CODE_NOT_EXIST": "রেফারেল কোড বিদ্যমান নেই",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না",
+    "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
+    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น"
   }
 };

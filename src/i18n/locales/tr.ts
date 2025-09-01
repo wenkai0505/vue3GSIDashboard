@@ -595,7 +595,8 @@ export default {
     "free_game": "Ücretsiz Oyun",
     "alert_settings": "",
     "sort_settings": "",
-    "saba_page": "Sabah Bölgesi"
+    "saba_page": "Sabah Bölgesi",
+    "agent_commission_report": ""
   },
   "btn": {
     "query": "",
@@ -1801,7 +1802,12 @@ export default {
     "please_enter_lower_limit": "",
     "please_enter_upper_limit": "",
     "please_enter_notification_content": "",
-    "please_enter_the_exclusion_list": ""
+    "please_enter_the_exclusion_list": "",
+    "the_lower_alarm_limit": "",
+    "the_upper_alarm_limit": "",
+    "the_upper_alarm_equal": "",
+    "can_enter_characters": "",
+    "start_date_cannot_than_today": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2026,7 +2032,8 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "",
-    "realtime": ""
+    "realtime": "",
+    "agent_commission_ratio_setting": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

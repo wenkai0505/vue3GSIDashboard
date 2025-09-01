@@ -597,7 +597,8 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সর্ট সেটিংস",
-    "saba_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন",
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1804,7 +1805,12 @@ export default {
     "please_enter_lower_limit": "অনুগ্রহ করে সতর্কতার নিম্ন সীমা লিখুন",
     "please_enter_upper_limit": "অনুগ্রহ করে সতর্কতার ঊর্ধ্ব সীমা লিখুন",
     "please_enter_notification_content": "অনুগ্রহ করে বিজ্ঞপ্তির বিষয়বস্তু লিখুন",
-    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন"
+    "please_enter_the_exclusion_list": "অনুগ্রহ করে বাদ দেওয়া তালিকা লিখুন",
+    "the_lower_alarm_limit": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার চেয়ে বেশি হতে পারবে না",
+    "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
+    "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
+    "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
+    "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -2029,7 +2035,8 @@ export default {
     "do_not_accept": "গ্রহণ করবেন না",
     "open_currency": "খোলা মুদ্রা",
     "daily": "প্রতিদিন",
-    "realtime": "তাৎক্ষণিক"
+    "realtime": "তাৎক্ষণিক",
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2734,6 +2741,8 @@ export default {
     "P_PAYMENT_ERROR": "",
     "P_USER_AUTH_REQUIRED": "",
     "P_REFERRAL_CODE_NOT_EXIST": "",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": ""
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "",
+    "start_time_cannot_be_greater_than_end_time": "အစပိုင်းအချိန်သည် အဆုံးအချိန်ထက် ပိုကြီးမဟုတ်ရပါဘူး",
+    "end_time_cannot_be_less_than_start_time": "အဆုံးအချိန်သည် အစပိုင်းအချိန်ထက် ပိုလျော့မရပါဘူး"
   }
 };

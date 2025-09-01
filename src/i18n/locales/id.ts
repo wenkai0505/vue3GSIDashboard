@@ -601,7 +601,8 @@ export default {
     "free_game": "Game Gratis",
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
-    "saba_page": "Zona Sabah"
+    "saba_page": "Zona Sabah",
+    "agent_commission_report": "Laporan Komisi Agen"
   },
   "btn": {
     "query": "parameter",
@@ -1821,7 +1822,12 @@ export default {
     "please_enter_lower_limit": "Mohon masukkan batas bawah alarm",
     "please_enter_upper_limit": "Mohon masukkan batas atas alarm",
     "please_enter_notification_content": "Mohon masukkan isi notifikasi",
-    "please_enter_the_exclusion_list": "Mohon masukkan daftar pengecualian"
+    "please_enter_the_exclusion_list": "Mohon masukkan daftar pengecualian",
+    "the_lower_alarm_limit": "Batas bawah alarm tidak boleh lebih tinggi dari batas atas",
+    "the_upper_alarm_limit": "Batas atas alarm tidak boleh lebih rendah dari batas bawah",
+    "the_upper_alarm_equal": "Batas bawah alarm tidak boleh sama dengan batas atas",
+    "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!",
+    "start_date_cannot_than_today": "Tanggal mulai tidak boleh lebih awal dari hari ini"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2046,7 +2052,8 @@ export default {
     "do_not_accept": "Tidak terima",
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
-    "realtime": "Waktu nyata"
+    "realtime": "Waktu nyata",
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2751,6 +2758,8 @@ export default {
     "P_PAYMENT_ERROR": "Kesalahan Pembayaran",
     "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan",
     "P_REFERRAL_CODE_NOT_EXIST": "Kode rujukan tidak ada",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini",
+    "start_time_cannot_be_greater_than_end_time": "El tiempo de inicio no puede ser mayor o igual al tiempo de finalización",
+    "end_time_cannot_be_less_than_start_time": "El tiempo de finalización no puede ser menor o igual al tiempo de inicio"
   }
 };

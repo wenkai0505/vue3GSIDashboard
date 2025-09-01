@@ -14,7 +14,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
-                {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
+                {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
               </q-td>
               <q-td key="wallet_type" :props="props" v-if="walletSwitch">
                 {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}

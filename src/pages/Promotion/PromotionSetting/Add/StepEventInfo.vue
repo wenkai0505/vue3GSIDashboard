@@ -12,7 +12,7 @@
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
   import { usePromotionStore } from "@/stores/promotionStore"
-  import { EVENT_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, LANGUAGE_TYPE, PRIZE_TYPE } from "@/utils/constants"
   import { useStepper } from "@/hook/useStepper"
   import type * as Request from "@/api/request.type"
   import { AddPromotionItem } from "@/api/promotion"
@@ -26,6 +26,7 @@
   const { nextPrevStep } = useStepper()
 
   function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
+    console.log("info", info)
     for (let obj of info) {
       if (obj.title === "") {
         $q.notify({
@@ -56,6 +57,7 @@
     return true
   }
   function canSendApi(): boolean {
+    console.log(form.value)
     if (!checkInfoValidity(form.value.info)) {
       return false
     }
@@ -65,6 +67,24 @@
         message: `${t("table_header.please_select")}${t("edit_form.event_date")}`,
         position: "top",
         timeout: 1000
+      })
+      return false
+    }
+
+    // 验证开始时间不能早于当前时间
+    const currentDate = new Date()
+    const startDate = new Date(form.value.start_date)
+
+    // 设置当前时间为当天的 00:00:00，只比较日期部分
+    currentDate.setHours(0, 0, 0, 0)
+    startDate.setHours(0, 0, 0, 0)
+
+    if (startDate < currentDate) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.start_date_cannot_than_today"),
+        position: "top",
+        timeout: 3000
       })
       return false
     }
@@ -81,7 +101,7 @@
       }
 
       const rewardAmount = form.value.reward[0]?.amount
-      if (!rewardAmount || Number(rewardAmount) <= 0) {
+      if ((!rewardAmount || Number(rewardAmount) <= 0) && form.value.prize_type !== PRIZE_TYPE.Enums.FREE_GAME) {
         $q.notify({
           type: "negative",
           message: t("error_msg.amount_cannot_be_0"),
@@ -99,9 +119,15 @@
     if (!canSendApi()) {
       return
     }
+    console.log(form.value)
 
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
       const { search, status } = useSearch(AddPromotionItem)
+      if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
+        form.value.reward.length = 1
+        form.value.reward[0].free_round_setting[0].rounds = parseInt(form.value.reward[0].free_round_setting[0].rounds)
+      }
+
       await search(form.value)
       if (status.value) {
         $q.notify({

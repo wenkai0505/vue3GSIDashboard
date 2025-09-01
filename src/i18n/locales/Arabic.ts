@@ -595,7 +595,8 @@ export default {
     "free_game": "لعبة مجانية",
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
-    "saba_page": "منطقة صباح"
+    "saba_page": "منطقة صباح",
+    "agent_commission_report": "تقرير عمولة الوكيل"
   },
   "btn": {
     "query": "المعلمات",
@@ -1802,7 +1803,12 @@ export default {
     "please_enter_lower_limit": "الرجاء إدخال الحد الأدنى للتنبيه",
     "please_enter_upper_limit": "الرجاء إدخال الحد الأعلى للتنبيه",
     "please_enter_notification_content": "الرجاء إدخال محتوى الإشعار",
-    "please_enter_the_exclusion_list": "الرجاء إدخال قائمة الاستبعاد"
+    "please_enter_the_exclusion_list": "الرجاء إدخال قائمة الاستبعاد",
+    "the_lower_alarm_limit": "لا يمكن أن يكون الحد الأدنى للتنبيه أعلى من الحد الأقصى للتنبيه",
+    "the_upper_alarm_limit": "لا يمكن أن يكون الحد الأقصى للتنبيه أقل من الحد الأدنى للتنبيه",
+    "the_upper_alarm_equal": "لا يمكن أن يكون الحد الأدنى للتنبيه مساوياً للحد الأقصى للتنبيه",
+    "can_enter_characters": "لا يمكنك إدخال أكثر من {count} حرفًا!",
+    "start_date_cannot_than_today": "لا يمكن أن يكون تاريخ البدء قبل اليوم"
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -2027,7 +2033,8 @@ export default {
     "do_not_accept": "لا تقبل",
     "open_currency": "العملة المفتوحة",
     "daily": "နေ့စဉ်",
-    "realtime": "ချက်ချင်း"
+    "realtime": "ချက်ချင်း",
+    "agent_commission_ratio_setting": "إعداد نسبة العمولة"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

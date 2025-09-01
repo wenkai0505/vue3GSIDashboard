@@ -84,7 +84,7 @@
   import { useI18n } from "vue-i18n"
 
   const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
+  const { promotionItem: form } = storeToRefs(store) as any
 
   const optionsLimit = {
     minimumFractionDigits: "2",
@@ -134,6 +134,7 @@
       count = 1
     }
     if (form.value.levelData.length === 0) {
+      console.log("form.value.levelData", form.value.levelData)
       for (let lv = 1; lv <= count; lv++) {
         const currencies: { currency: string; currency_id: number; condition: string; amount: string }[] = []
 
@@ -185,6 +186,9 @@
 
       currencies.push(rewardObj)
     })
+    if (!form.value.levelData) {
+      form.value.levelData = []
+    }
 
     form.value.levelData.push({
       level: form.value.levelData.length + 1,

@@ -34,5 +34,21 @@ declare module "axios" {
      * @有值時 Api path會改成該值
      */
     fixedApiPath?: string
+
+    /**
+     * api是否是新架構platform
+     *
+     * 預設為 false
+     */
+    usePlatform?: boolean
+
+    /**
+     * 用來判斷此請求是否直接呼叫 AWS 的服務
+     * @預設 undefined
+     *
+     * @undefined 預設為 false
+     * @true時 response 的 status 會直接使用 http status code 來判斷
+     */
+    directCallAWS?: boolean
   }
 }

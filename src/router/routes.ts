@@ -2023,6 +2023,18 @@ export const routes: RouteRecordRaw[] = [
                   backRouteName: "AgencyOperationManagementList",
                   disableTabs: true
                 }
+              },
+              {
+                path: "commission/:id",
+                name: "AgencyOperationManagementCommissionEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgencyManagement/AgencyOperationManagement/CommissionEdit.vue")
+                },
+                meta: {
+                  backRouteName: "AgencyOperationManagementList",
+                  disableTabs: true
+                }
               }
             ]
           }
@@ -2468,6 +2480,19 @@ export const routes: RouteRecordRaw[] = [
             }
           },
           {
+            path: "/Report/AgentCommissionReport",
+            name: "AgentCommissionReport",
+            component: () => import("pages/Reports/AgentCommissionReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "代理佣金報表", i18nKey: "menu.agent_commission_report", link: "/AgentCommissionReport" }
+              ],
+              icon: "attach_money",
+              menuShow: ["generalAgent"],
+              permission: [PERMISSION.Enums.M_F_AGENT_COMMISSION_REPORT]
+            }
+          },
+          {
             path: "/Report/BetRecord",
             name: "BetRecord",
             component: () => import("pages/Reports/BetRecord.vue"),
@@ -2789,6 +2814,51 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
+            path: "/MessageAgentCenter/AlertSettings",
+            meta: {
+              breadcrumb: [{ name: "告警設定", i18nKey: "menu.alert_settings", link: "/" }],
+              icon: "warning_setting",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_WARNING_SETTINGS]
+            },
+            children: [
+              {
+                path: "",
+                name: "AlertSettingsList",
+                component: () => import("pages/MessageCenter/AlertSettings/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AlertSettingsEdit",
+                components: {
+                  default: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue")
+                },
+                meta: {
+                  backRouteName: "AlertSettingsList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "Add",
+                name: "AlertSettingsAdd",
+                component: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue"),
+                meta: {
+                  backRouteName: "AlertSettingsList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "Detail/:id",
+                name: "AlertSettingsDetail",
+                component: () => import("pages/MessageCenter/AlertSettings/Detail.vue"),
+                meta: {
+                  backRouteName: "AlertSettingsList"
+                }
+              }
+            ]
+          },
+          {
             path: "/MessageAgentCenter/MonitoringSettings",
             component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
             meta: {
@@ -2898,9 +2968,9 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/FreeRound/List.vue")
               }
             ]
-          },
+          }
         ]
-      },
+      }
     ]
   },
 

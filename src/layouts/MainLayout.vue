@@ -150,11 +150,25 @@
             v-for="child in childRoutes"
             :key="child.path"
             :name="child.path"
-            :label="getChildRouteLabel(child)"
             class="q-pa-none q-mr-lg"
             :to="{ path: child.path }"
             :ripple="false"
-          />
+          >
+            <!-- label slot -->
+            <template v-slot:default>
+              <q-icon
+                name="error"
+                color="red"
+                size="20px"
+                class="q-ml-xs"
+                v-if="
+                  child.meta.permission[0] === PERMISSION.Enums.A_F_WARNING_SETTINGS &&
+                  warningNotifyStore.warningStatus.length > 0
+                "
+              />
+              {{ getChildRouteLabel(child) }}
+            </template>
+          </q-route-tab>
         </q-tabs>
       </div>
     </q-header>
@@ -210,6 +224,7 @@
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
   import SoundNotify from "@/components/SoundNotify.vue"
+  import WarningNotify from "@/components/WarningNotify.vue"
   import Clock from "@/components/clocks/Index.vue"
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
   import { useI18n } from "vue-i18n"
@@ -238,6 +253,7 @@
   import { useLanguage } from "src/composables/useLanguage"
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
+  import { useWarningNotifyStore } from "@/stores/warningNotifyStore"
   import AIHelper from "@/components/ai/Helper.vue"
   import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
   import { getWhiteIpAuthWithAgent } from "@/api/common"
@@ -254,7 +270,8 @@
       SoundNotify,
       AIHelper,
       AddGiftDdetails,
-      EditInvitationRouletteTimes
+      EditInvitationRouletteTimes,
+      WarningNotify
       // EssentialLink,
       // Messages
     },
@@ -269,7 +286,7 @@
       const { getAgentSetting, availableLanguages } = useLanguage()
 
       // In the parent component
-
+      const warningNotifyStore = useWarningNotifyStore()
       const username = sessionStorage.getItem("account")
 
       const leftDrawerOpen = ref(false)
@@ -285,7 +302,7 @@
 
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
-      const { getMetaData } = useMetaData()
+      const { getMetaData, logoUrl } = useMetaData()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -318,21 +335,8 @@
         })
       }
       onMounted(async () => {
-        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo(), getCurrencyList()])
-          .then(([permissionListRes, agentSettingRes, siteLogoRes, currencyData]) => {
-            if (siteLogoRes.code === 0) {
-              const { bo_logo, bo_ico, updated_time } = siteLogoRes.data
-              if (bo_logo !== "") {
-                webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
-              }
-              if (bo_ico !== "") {
-                useFavicon(`/${bo_ico}?updateTime=${updated_time}`, {
-                  baseUrl: envData().VITE_APP_BASE_API,
-                  rel: "icon"
-                })
-              }
-            }
-
+        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getCurrencyList()])
+          .then(([permissionListRes, agentSettingRes, currencyData]) => {
             if (!currencyData.data || !Object.keys(currencyData.data).length) {
               return
             }
@@ -501,7 +505,6 @@
       const tabModel = ref("")
 
       onMounted(async () => {
-
         try {
           const response = await getWhiteIpAuthWithAgent()
           if (!response.data) {
@@ -513,6 +516,9 @@
 
         await authWhiteIp()
         await getMetaData()
+        if (logoUrl.value !== "") {
+          webSiteLogo.value = logoUrl.value
+        }
         tabModel.value = route.path
       })
 
@@ -603,7 +609,9 @@
         updateCurrency,
         dropdownData,
         appModes,
-        adminLogo
+        adminLogo,
+        PERMISSION,
+        warningNotifyStore
       }
     }
   })

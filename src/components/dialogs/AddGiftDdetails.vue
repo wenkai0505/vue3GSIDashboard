@@ -71,7 +71,7 @@
             map-options
             hide-selected
             fill-input
-            input-debounce="0"
+            input-debounce="600"
             @filter="filterAccount"
             @input-value="setAccount"
             @update:model-value="getMemberInfo('add')"
@@ -241,14 +241,6 @@
   const store = useQueryStore()
 
   onMounted(async () => {
-    store.getCurrencyList()
-    await store.getMemberLevel()
-
-    //搜尋會員
-    getMember("")
-    //取得會員標籤
-    getMemberTag()
-
     //錢包類型
     numberEnumToArray(BONUS_WALLET_TYPE.Enums).forEach((item) => {
       dropdownData.walletList.push({
@@ -367,7 +359,12 @@
     closeDialog: closeAddDialog
   } = useDialog()
 
-  function onAdd() {
+  async function onAdd() {
+    store.getCurrencyList()
+    await store.getMemberLevel()
+
+    //取得會員標籤
+    getMemberTag()
     dialogData.add.id = 0
     //dialogData.add.currency_id = 0
     dialogData.add.amount = 0
@@ -576,37 +573,41 @@
   >([])
   //const stringOptions = ref([])
 
-  const filterAccount = (val: string, update: Function, abort: Function) => {
-    update(() => {
-      const needle = val.toLowerCase()
-      getMember(needle)
-      //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
-    })
-  }
-  //搜尋會員
-  const getMember = async (name: string | "") => {
+  const getMember = async (name: string) => {
     const sendData = {
       type: 1,
       account: name + "%",
       offset: 0,
       size: 100
     }
+
     const { data } = await getMemberQuotaMemberSearch(sendData)
-    if (!data || !Object.keys(data).length || !data.list) {
+
+    accountOption.value.length = 0
+
+    if (!data || !Object.keys(data).length || !data.list) return
+
+    data.list.forEach((item: any) => {
+      accountOption.value.push({
+        label: item.account,
+        value: item.id
+      } as never)
+    })
+  }
+
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    const needle = val.trim().toLowerCase() // 避免空格誤觸
+
+    if (needle === "") {
       accountOption.value.length = 0
       return
     }
 
-    accountOption.value.length = 0
-    data.list.forEach((item: any) => {
-      const newItem = {
-        label: item.account,
-        value: item.id
-      }
-      // 将新对象添加到 accountOption 数组中
-      accountOption.value.push(newItem as never)
+    update(() => {
+      getMember(needle)
     })
   }
+
   const turnover = ref(0)
   const audit_turnover = ref(0)
   const setAccount = async (value: string) => {

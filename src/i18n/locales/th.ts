@@ -601,7 +601,8 @@ export default {
     "free_game": "เกมฟรี",
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
-    "saba_page": "โซนซาบะฮ์"
+    "saba_page": "โซนซาบะฮ์",
+    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1821,7 +1822,12 @@ export default {
     "please_enter_lower_limit": "กรุณาใส่ขีดจำกัดล่างของการแจ้งเตือน",
     "please_enter_upper_limit": "กรุณาใส่ขีดจำกัดบนของการแจ้งเตือน",
     "please_enter_notification_content": "กรุณากรอกเนื้อหาการแจ้งเตือน",
-    "please_enter_the_exclusion_list": "กรุณากรอกรายชื่อที่ถูกยกเว้น"
+    "please_enter_the_exclusion_list": "กรุณากรอกรายชื่อที่ถูกยกเว้น",
+    "the_lower_alarm_limit": "ขีดจำกัดล่างของการแจ้งเตือนต้องไม่สูงกว่าขีดจำกัดบน",
+    "the_upper_alarm_limit": "ขีดจำกัดบนของการแจ้งเตือนต้องไม่ต่ำกว่าขีดจำกัดล่าง",
+    "the_upper_alarm_equal": "ขีดจำกัดล่างของการแจ้งเตือนไม่สามารถเท่ากับขีดจำกัดบนได้",
+    "can_enter_characters": "สามารถกรอกได้สูงสุด {count} ตัวอักษรเท่านั้น!",
+    "start_date_cannot_than_today": "วันเริ่มต้นต้องไม่ก่อนวันนี้"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -2046,7 +2052,8 @@ export default {
     "do_not_accept": "ไม่รับ",
     "open_currency": "สกุลเงินที่เปิดใช้งานได้",
     "daily": "รายวัน",
-    "realtime": "เรียลไทม์"
+    "realtime": "เรียลไทม์",
+    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2751,6 +2758,8 @@ export default {
     "P_PAYMENT_ERROR": "ข้อผิดพลาดในการชำระเงิน",
     "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้",
     "P_REFERRAL_CODE_NOT_EXIST": "รหัสอ้างอิงไม่มีอยู่",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "วงเงินต้องไม่ต่ำกว่าวงเงินสะสมปัจจุบัน"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "วงเงินต้องไม่ต่ำกว่าวงเงินสะสมปัจจุบัน",
+    "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
+    "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu"
   }
 };

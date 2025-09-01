@@ -601,7 +601,8 @@ export default {
     "free_game": "Juego Gratis",
     "alert_settings": "Configurar alertas",
     "sort_settings": "Configuración de orden",
-    "saba_page": "Zona de Sabah"
+    "saba_page": "Zona de Sabah",
+    "agent_commission_report": "Informe de comisión de agentes"
   },
   "btn": {
     "query": "parámetros",
@@ -1821,7 +1822,12 @@ export default {
     "please_enter_lower_limit": "Por favor ingrese el límite inferior de alarma",
     "please_enter_upper_limit": "Por favor ingrese el límite superior de alarma",
     "please_enter_notification_content": "Por favor ingrese el contenido de la notificación",
-    "please_enter_the_exclusion_list": "Por favor ingrese la lista de exclusión"
+    "please_enter_the_exclusion_list": "Por favor ingrese la lista de exclusión",
+    "the_lower_alarm_limit": "El límite inferior de la alarma no puede ser mayor que el límite superior",
+    "the_upper_alarm_limit": "El límite superior de la alarma no puede ser menor que el límite inferior",
+    "the_upper_alarm_equal": "El límite inferior de la alarma no puede ser igual al límite superior",
+    "can_enter_characters": "¡Solo puedes ingresar hasta {count} caracteres!",
+    "start_date_cannot_than_today": "La fecha de inicio no puede ser anterior a hoy"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -2046,7 +2052,8 @@ export default {
     "do_not_accept": "No aceptar",
     "open_currency": "Moneda Abierta",
     "daily": "Diario",
-    "realtime": "En tiempo real"
+    "realtime": "En tiempo real",
+    "agent_commission_ratio_setting": "Configuración de proporción de comisión"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2751,6 +2758,8 @@ export default {
     "P_PAYMENT_ERROR": "Error de pago",
     "P_USER_AUTH_REQUIRED": "Se requiere verificación de identidad del usuario",
     "P_REFERRAL_CODE_NOT_EXIST": "El código de referencia no existe",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "El límite no puede ser inferior al límite acumulado actual"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "El límite no puede ser inferior al límite acumulado actual",
+    "start_time_cannot_be_greater_than_end_time": "O horário de início não pode ser maior ou igual ao horário de término",
+    "end_time_cannot_be_less_than_start_time": "O horário de término não pode ser menor ou igual ao horário de início"
   }
 };

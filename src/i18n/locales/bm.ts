@@ -597,7 +597,8 @@ export default {
     "free_game": "Game Percuma",
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
-    "saba_page": "Zon Sabah"
+    "saba_page": "Zon Sabah",
+    "agent_commission_report": "Laporan Komisi Ejen"
   },
   "btn": {
     "query": "Parameter",
@@ -1804,7 +1805,12 @@ export default {
     "please_enter_lower_limit": "Sila masukkan had bawah amaran",
     "please_enter_upper_limit": "Sila masukkan had atas amaran",
     "please_enter_notification_content": "Sila masukkan kandungan pemberitahuan",
-    "please_enter_the_exclusion_list": "Sila masukkan senarai pengecualian"
+    "please_enter_the_exclusion_list": "Sila masukkan senarai pengecualian",
+    "the_lower_alarm_limit": "Had bawah amaran tidak boleh lebih tinggi daripada had atas",
+    "the_upper_alarm_limit": "Had atas amaran tidak boleh lebih rendah daripada had bawah",
+    "the_upper_alarm_equal": "Had bawah amaran tidak boleh sama dengan had atas",
+    "can_enter_characters": "Anda hanya boleh memasukkan maksimum {count} aksara!",
+    "start_date_cannot_than_today": "Tarikh mula tidak boleh lebih awal daripada hari ini"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -2029,7 +2035,8 @@ export default {
     "do_not_accept": "Jangan terima",
     "open_currency": "Mata Wang Terbuka",
     "daily": "Harian",
-    "realtime": "Masa Nyata"
+    "realtime": "Masa Nyata",
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2734,6 +2741,8 @@ export default {
     "P_PAYMENT_ERROR": "Ralat Pembayaran",
     "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan",
     "P_REFERRAL_CODE_NOT_EXIST": "Kod rujukan tidak wujud",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Had tidak boleh lebih rendah daripada had terkumpul semasa"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Had tidak boleh lebih rendah daripada had terkumpul semasa",
+    "start_time_cannot_be_greater_than_end_time": "শুরু সময় শেষ সময়ের চেয়ে বেশি হতে পারে না",
+    "end_time_cannot_be_less_than_start_time": "শেষ সময় শুরু সময়ের চেয়ে কম হতে পারে না"
   }
 };

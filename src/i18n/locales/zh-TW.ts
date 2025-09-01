@@ -601,7 +601,8 @@ export default {
     "free_game": "免費遊戲",
     "alert_settings": "告警設定",
     "sort_settings": "排序設定",
-    "saba_page": "沙巴專區"
+    "saba_page": "沙巴專區",
+    "agent_commission_report": "代理佣金報表"
   },
   "btn": {
     "query": "篩選",
@@ -1821,7 +1822,12 @@ export default {
     "please_enter_lower_limit": "請輸入告警下限",
     "please_enter_upper_limit": "請輸入告警上限",
     "please_enter_notification_content": "請輸入通知內容",
-    "please_enter_the_exclusion_list": "請輸入排除名單"
+    "please_enter_the_exclusion_list": "請輸入排除名單",
+    "the_lower_alarm_limit": "告警下限不可高於告警上限",
+    "the_upper_alarm_limit": "告警上限不可低於告警下限",
+    "the_upper_alarm_equal": "告警下限不可等於告警上限",
+    "can_enter_characters": "最多只能輸入 {count} 個字！",
+    "start_date_cannot_than_today": "開始日期不可小於今天"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2046,7 +2052,8 @@ export default {
     "do_not_accept": "不收",
     "open_currency": "開放幣別",
     "daily": "每日",
-    "realtime": "即時"
+    "realtime": "即時",
+    "agent_commission_ratio_setting": "佔成比設定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2751,6 +2758,8 @@ export default {
     "P_PAYMENT_ERROR": "支付錯誤",
     "P_USER_AUTH_REQUIRED": "用戶需做身分驗證",
     "P_REFERRAL_CODE_NOT_EXIST": "推薦碼不存在",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制額度不可低於當前累積額度"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制額度不可低於當前累積額度",
+    "start_time_cannot_be_greater_than_end_time": "開始時間不能大於或等於結束時間",
+    "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間"
   }
 };

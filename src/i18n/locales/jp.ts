@@ -601,7 +601,8 @@ export default {
     "free_game": "無料ゲーム",
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
-    "saba_page": "サバ特区"
+    "saba_page": "サバ特区",
+    "agent_commission_report": "代理手数料レポート"
   },
   "btn": {
     "query": "フィルター",
@@ -1821,7 +1822,12 @@ export default {
     "please_enter_lower_limit": "警報の下限を入力してください",
     "please_enter_upper_limit": "警報の上限を入力してください",
     "please_enter_notification_content": "通知内容を入力してください",
-    "please_enter_the_exclusion_list": "除外リストを入力してください"
+    "please_enter_the_exclusion_list": "除外リストを入力してください",
+    "the_lower_alarm_limit": "アラームの下限は上限を超えることはできません",
+    "the_upper_alarm_limit": "アラームの上限は下限を下回ることはできません",
+    "the_upper_alarm_equal": "アラームの下限は上限と同じにはできません",
+    "can_enter_characters": "最大 {count} 文字まで入力できます！",
+    "start_date_cannot_than_today": "開始日は今日より前にできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2046,7 +2052,8 @@ export default {
     "do_not_accept": "受け取らない",
     "open_currency": "オープン通貨",
     "daily": "毎日",
-    "realtime": "リアルタイム"
+    "realtime": "リアルタイム",
+    "agent_commission_ratio_setting": "手数料比率設定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2751,6 +2758,8 @@ export default {
     "P_PAYMENT_ERROR": "支払いエラー",
     "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です",
     "P_REFERRAL_CODE_NOT_EXIST": "紹介コードが存在しません",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません",
+    "start_time_cannot_be_greater_than_end_time": "開始時間は終了時間を超えてはいけません",
+    "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません"
   }
 };
