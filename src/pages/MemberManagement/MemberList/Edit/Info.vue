@@ -231,7 +231,7 @@
           <div class="edit_title">{{ $t("kyc_common.backend_kyc_upload") }}</div>
         </div>
         <div class="q-pt-md">
-          <div class="row q-col-gutter-md">
+          <div class="row">
             <div class="col-3 kyc-edit" v-for="(imgitem, index) in formData.img" :key="index">
               <div class="">
                 <PreviewImage
@@ -1202,8 +1202,8 @@
       gap: 10px;
       border-radius: 4px;
       border-width: 1px;
-      margin-left: 2%;
-      margin-top: 2%;
+      margin-right: 2%;
+      margin-bottom: 1%;
     }
   }
   .member_table {
