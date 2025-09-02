@@ -1,17 +1,16 @@
 <template>
-  <div class="q-pa-md">
+  <q-card class="q-pa-md no-shadow editWrapper_v2">
     <div class="row justify-start">
-      <q-btn outline color="main-color" @click="onAdd">
+      <q-btn @click="onAdd" class="btns btn-blue">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
     <!-- 銀行轉帳 -->
-    <q-card-section class="q-pa-none q-pt-md">
-      <div class="text-h6 text-grey-8 row justify-between align-center">
-        {{ $t("table_header.money_transfer") }}
-      </div>
-    </q-card-section>
+    <div class="edit_title q-mb-sm q-mt-md">
+      {{ $t("table_header.money_transfer") }}
+    </div>
+
     <q-table
       square
       hide-pagination
@@ -19,7 +18,7 @@
       :rows="tableData.bank_transfer_list"
       :columns="bankTableColumn"
       row-key="id"
-      table-header-class="bg-success"
+      class="table_v2"
     >
       <template #body="props">
         <q-tr>
@@ -64,11 +63,10 @@
       </template>
     </q-table>
     <!-- 虛擬貨幣 -->
-    <q-card-section class="q-pa-none q-pt-md">
-      <div class="text-h6 text-grey-8">
-        {{ $t("common.crypto_wallet") }}
-      </div>
-    </q-card-section>
+    <div class="edit_title q-mb-sm q-mt-md">
+      {{ $t("common.crypto_wallet") }}
+    </div>
+
     <q-table
       square
       hide-pagination
@@ -76,7 +74,7 @@
       :rows="tableData.crypto_list"
       :columns="cryptoWalletTableColumn"
       row-key="id"
-      table-header-class="bg-success"
+      class="table_v2"
     >
       <template #body="props">
         <q-tr>
@@ -114,11 +112,11 @@
     </q-table>
 
     <!-- 第三方支付 -->
-    <q-card-section>
-      <div class="text-h6 text-grey-8 row justify-between align-center">
-        {{ $t("fund_method_type.third_party_payment") }}
-      </div>
-    </q-card-section>
+
+    <div class="edit_title q-mb-sm q-mt-md">
+      {{ $t("fund_method_type.third_party_payment") }}
+    </div>
+
     <q-table
       square
       hide-pagination
@@ -126,7 +124,7 @@
       :rows="tableData.e_wallet_list"
       :columns="bankTableColumn"
       row-key="id"
-      table-header-class="bg-success"
+      class="table_v2"
     >
       <template #body="props">
         <q-tr>
@@ -173,12 +171,14 @@
     <!-- 編輯彈窗 -->
     <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
       <template #label>
-        <div>{{ $t("common.add_and_edit_withdrawal_method") }}</div>
+        <div class="q-card__section q-card__section--vert">
+          <div class="dialog_title">{{ $t("common.add_and_edit_withdrawal_method") }}</div>
+        </div>
       </template>
       <template #mainContent>
         <!-- 類別 -->
-        <div class="row q-col-gutter-md items-baseline q-mb-md">
-          <div class="col-12 col-sm-3">*{{ $t("query_params.withdraw_status") }}</div>
+        <div class="items-baseline q-mb-md">
+          <div class="col-12 col-sm-3 dialog_title2">*{{ $t("query_params.withdraw_status") }}</div>
           <div class="col-12 col-sm-9">
             <q-select
               v-model="dialogData.edit.type"
@@ -188,35 +188,36 @@
               map-options
               outlined
               readonly
+              class="default-input"
             />
           </div>
         </div>
         <!-- 銀行轉帳 -->
         <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.MoneyTransfer">
           <!-- 銀行 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.bank" outlined />
+              <q-input v-model="dialogData.edit.bank" outlined class="default-input" />
             </div>
           </div>
           <!-- 分行 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.bankName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.branch" outlined />
+              <q-input v-model="dialogData.edit.branch" outlined class="default-input" />
             </div>
           </div>
           <!-- 卡號 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.card_number") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.card_no" outlined />
+              <q-input v-model="dialogData.edit.card_no" outlined class="default-input" />
             </div>
           </div>
           <!-- 幣別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.currency") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.currency") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.edit.currency"
@@ -228,50 +229,51 @@
                 color="primary"
                 style="min-width: 4.6875rem"
                 :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+                class="default-input"
               />
             </div>
           </div>
           <!-- 帳戶名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.account_name") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.account_name") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.account_name" outlined />
+              <q-input v-model="dialogData.edit.account_name" outlined class="default-input" />
             </div>
           </div>
         </div>
         <!-- 電子錢包 -->
         <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.CryptoWallet">
           <!-- 卡片名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.bank" outlined />
+              <q-input v-model="dialogData.edit.bank" outlined class="default-input" />
             </div>
           </div>
           <!-- 錢包位址 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.wallet_address") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.wallet_address") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.wallet_address" outlined />
+              <q-input v-model="dialogData.edit.wallet_address" outlined class="default-input" />
             </div>
           </div>
           <!-- 虛擬貨幣 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.currency_brand") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.currency_brand") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.currency_brand" outlined />
+              <q-input v-model="dialogData.edit.currency_brand" outlined class="default-input" />
             </div>
           </div>
           <!-- 區塊鏈 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.chain") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.chain") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.chain" outlined />
+              <q-input v-model="dialogData.edit.chain" outlined class="default-input" />
             </div>
           </div>
           <!--出款幣別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.withdrawal_currency") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.withdrawal_currency") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.edit.currency"
@@ -282,6 +284,7 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
+                class="default-input"
                 :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
@@ -289,15 +292,15 @@
         </div>
         <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">
           <!-- 卡片名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.bank" outlined />
+              <q-input v-model="dialogData.edit.bank" outlined class="default-input" />
             </div>
           </div>
           <!-- 幣別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.currency") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.currency") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.edit.currency"
@@ -308,13 +311,14 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
+                class="default-input"
                 :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
           </div>
           <!-- gateway -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("edit_form.gateway") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("edit_form.gateway") }}</div>
             <div class="col-12 col-sm-9">
               <Gateway
                 :currency="dialogData.edit.currency"
@@ -325,8 +329,8 @@
             </div>
           </div>
           <!-- BankName -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.bankName") }}</div>
             <div class="col-12 col-sm-9">
               <BankName
                 :selectedOption="dialogData.edit.bank_id"
@@ -336,62 +340,72 @@
             </div>
           </div>
           <!-- 卡號 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.card_number") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.card_no" outlined />
+              <q-input v-model="dialogData.edit.card_no" outlined class="default-input" />
             </div>
           </div>
 
           <!-- 帳戶名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.account_name") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.account_name") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.account_name" outlined />
+              <q-input v-model="dialogData.edit.account_name" outlined class="default-input" />
             </div>
           </div>
         </div>
       </template>
     </dialog-comp>
     <!-- 新增彈窗 -->
-    <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+    <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading" max-width="600px">
       <template #label>
-        <div>{{ $t("common.add_and_edit_withdrawal_method") }}</div>
+        <div class="q-card__section q-card__section--vert">
+          <div class="dialog_title">{{ $t("common.add_and_edit_withdrawal_method") }}</div>
+        </div>
       </template>
       <template #mainContent>
         <!-- 類別 -->
-        <div class="row q-col-gutter-md items-baseline q-mb-md">
-          <div class="col-12 col-sm-3">*{{ $t("query_params.withdraw_status") }}</div>
+        <div class="items-baseline q-mb-md">
+          <div class="col-12 col-sm-3 dialog_title2">*{{ $t("query_params.withdraw_status") }}</div>
           <div class="col-12 col-sm-9">
-            <q-select v-model="dialogData.add.type" :options="typeDropdownList" dense emit-value map-options outlined />
+            <q-select
+              v-model="dialogData.add.type"
+              :options="typeDropdownList"
+              dense
+              emit-value
+              map-options
+              outlined
+              class="default-input"
+            />
           </div>
         </div>
         <!-- 銀行轉帳 -->
         <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.MoneyTransfer">
           <!-- 銀行 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.bank" outlined />
+              <q-input v-model="dialogData.add.bank" outlined class="default-input" />
             </div>
           </div>
           <!-- 分行 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.bankName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.branch" outlined />
+              <q-input v-model="dialogData.add.branch" outlined class="default-input" />
             </div>
           </div>
           <!-- 卡號 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.card_number") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.card_no" outlined />
+              <q-input v-model="dialogData.add.card_no" outlined class="default-input" />
             </div>
           </div>
           <!-- 幣別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.currency") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.currency") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.add.currency"
@@ -402,51 +416,52 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
+                class="default-input"
                 :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
           </div>
           <!-- 帳戶名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.account_name") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.account_name") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.account_name" outlined />
+              <q-input v-model="dialogData.add.account_name" outlined class="default-input" />
             </div>
           </div>
         </div>
         <!-- 虛擬貨幣錢包 -->
         <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.CryptoWallet">
           <!-- 卡片名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.bank" outlined />
+              <q-input v-model="dialogData.add.bank" outlined class="default-input" />
             </div>
           </div>
           <!-- 錢包位址 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.wallet_address") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.wallet_address") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.wallet_address" outlined />
+              <q-input v-model="dialogData.add.wallet_address" outlined class="default-input" />
             </div>
           </div>
           <!-- 虛擬貨幣 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="row items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.currency_brand") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.currency_brand" outlined />
+              <q-input v-model="dialogData.add.currency_brand" outlined class="default-input" />
             </div>
           </div>
           <!-- 區塊鏈 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.chain") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.chain") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.chain" outlined />
+              <q-input v-model="dialogData.add.chain" outlined class="default-input" />
             </div>
           </div>
           <!-- 出款幣別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.withdrawal_currency") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.withdrawal_currency") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.add.currency"
@@ -457,6 +472,7 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
+                class="default-input"
                 :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
@@ -465,15 +481,15 @@
         <!--第三方-->
         <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">
           <!-- 卡片名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.bank" outlined />
+              <q-input v-model="dialogData.add.bank" outlined class="default-input" />
             </div>
           </div>
           <!-- 幣別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.currency") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.currency") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.add.currency"
@@ -484,13 +500,14 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
+                class="default-input"
                 :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
           </div>
           <!-- gateway -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("edit_form.gateway") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("edit_form.gateway") }}</div>
             <div class="col-12 col-sm-9">
               <Gateway
                 :currency="dialogData.add.currency"
@@ -501,8 +518,8 @@
             </div>
           </div>
           <!-- BankName -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.bankName") }}</div>
             <div class="col-12 col-sm-9">
               <BankName
                 :selectedOption="dialogData.add.bank_id"
@@ -513,18 +530,18 @@
           </div>
 
           <!-- 卡號 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("common.card_number") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.card_no" outlined />
+              <q-input v-model="dialogData.add.card_no" outlined class="default-input" />
             </div>
           </div>
 
           <!-- 帳戶名稱 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.account_name") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.account_name") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.account_name" outlined />
+              <q-input v-model="dialogData.add.account_name" outlined class="default-input" />
             </div>
           </div>
         </div>
@@ -532,12 +549,12 @@
     </dialog-comp>
 
     <!-- 刪除彈窗 -->
-    <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading" max-width="600px">
       <template #mainContent>
-        <div>{{ $t("common.delete_withdrawal settings") }}</div>
+        <div class="text-red q-mb-lg">{{ $t("common.delete_withdrawal settings") }}</div>
       </template>
     </dialog-comp>
-  </div>
+  </q-card>
 </template>
 
 <script lang="ts" setup>
@@ -1246,16 +1263,3 @@
     dialogData.edit.bank_id = value
   }
 </script>
-
-<style lang="scss" scoped>
-  ::v-deep(
-      .q-field--auto-height.q-field--dense .q-field__control,
-      .q-field--auto-height.q-field--dense .q-field__native
-    ) {
-    min-height: 60px;
-  }
-
-  ::v-deep(.q-field__append) {
-    height: auto;
-  }
-</style>

@@ -12,9 +12,9 @@
       </q-card-section>
 
       <!-- 標頭 -->
-      <q-card-section v-if="!!slots['label']">
+      <div v-if="!!slots['label']">
         <slot name="label" />
-      </q-card-section>
+      </div>
 
       <q-card-section v-else-if="configs.dialogLabelI18nKey" class="row justify-between">
         <div class="text-h6">{{ $t(configs.dialogLabelI18nKey) }}</div>
@@ -28,8 +28,6 @@
         />
       </q-card-section>
 
-      <q-separator v-if="props.configs.type !== DialogType.CONFIRM" />
-
       <!-- 內文 -->
       <template v-if="props.configs.type !== DialogType.CONFIRM">
         <q-card-section class="scroll dialogMainWrapper">
@@ -37,8 +35,6 @@
             <slot name="mainContent" />
           </q-form>
         </q-card-section>
-
-        <q-separator />
       </template>
 
       <q-card-section v-if="!!slots['customerContent']" class="scroll dialogMainWrapper">
@@ -48,9 +44,20 @@
       </q-card-section>
 
       <!-- 按鈕組 -->
-      <q-card-actions v-if="configs.useActions || props.configs.type === DialogType.CONFIRM" align="right">
-        <q-btn v-close-popup outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
-        <q-btn :label="$t('btn.check')" color="primary" :loading="loading" :disable="disable" @click="onSubmit" />
+      <q-card-actions
+        v-if="configs.useActions || props.configs.type === DialogType.CONFIRM"
+        align="right"
+        class="q-pb-md"
+      >
+        <q-btn v-close-popup outline :label="$t('btn.cancel')" color="primary" @click="onCancel" class="dash-detail" />
+        <q-btn
+          :label="$t('btn.check')"
+          color="primary"
+          :loading="loading"
+          :disable="disable"
+          @click="onSubmit"
+          class="btns btn-blue"
+        />
       </q-card-actions>
     </q-card>
   </q-dialog>

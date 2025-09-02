@@ -1,10 +1,11 @@
 <template>
+  <p>{{ `${props.item.required ? "*" : ""} ${$t(`website_settings_reg.${props.item.column_name}`)}` }}</p>
   <q-input
     v-model="model"
     outlined
-    :label="`${props.item.required ? '*' : ''} ${$t(`website_settings_reg.${props.item.column_name}`)}`"
     :disable="!props.item.edit"
     :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
+    class="default-input"
   >
     <template #prepend>
       <q-icon name="event" class="cursor-pointer">

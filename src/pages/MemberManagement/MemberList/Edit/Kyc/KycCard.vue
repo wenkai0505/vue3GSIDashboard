@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="col-2"
-    style="min-width: 23.8rem"
-  >
+  <div class="col-2" style="min-width: 23.8rem">
     <q-card bordered flat class="q-pa-md">
       <div class="row">
         <div class="col-grow">

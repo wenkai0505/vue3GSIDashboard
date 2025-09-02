@@ -283,7 +283,7 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 }
 
 .q-date__header {
-  background-color: #652DCC !important;
+  background-color: #409EFF !important;
 }
 
 div:has(.side-menu-icon) {
@@ -656,6 +656,10 @@ div:has(.side-menu-icon) {
   background: rgba(239, 247, 255, 1);
 }
 
+.text-red {
+  color: red;
+}
+
 .edit_pen {
   color: $mainColor;
 }
@@ -717,6 +721,18 @@ div:has(.side-menu-icon) {
     min-height: 40px;
   }
 
+  .q-field__inner {
+    height: 40px;
+  }
+
+  .q-field__marginal {
+    height: 100%;
+  }
+
+  .q-field__native {
+    min-height: 40px;
+  }
+
   .disable_bg {
     .q-field__control {
       background: #e5e5e5 !important;
@@ -724,6 +740,23 @@ div:has(.side-menu-icon) {
   }
 }
 
+.q-field--disabled {
+  .q-field__control {
+    background: #e5e5e5 !important;
+  }
+}
+
+.dialog_title {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 1.125rem;
+  color: rgba(83, 82, 82, 1);
+}
+
+.dialog_title2 {
+  font-weight: 400;
+  font-size: .875rem;
+}
 
 
 .editWrapper_v2 {
@@ -745,4 +778,29 @@ div:has(.side-menu-icon) {
       height: 40px !important;
     }
   }
+
+  .q-checkbox {
+    margin-top: 1%;
+
+    .q-checkbox__inner {
+      width: 20px;
+      min-width: 14px;
+      height: 20px;
+
+
+
+      .q-checkbox__bg {
+        top: 7%;
+        left: 0%;
+        width: 80%;
+        height: 80%;
+      }
+    }
+  }
+}
+
+.q-checkbox__inner--truthy .q-checkbox__bg,
+.q-checkbox__inner--indet .q-checkbox__bg {
+  background: $mainColor;
+  border: 2px solid $mainColor;
 }

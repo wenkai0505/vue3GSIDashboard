@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md">
+  <q-card class="q-pa-md no-shadow editWrapper_v2">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="tip bg-orange-1 q-py-xs q-px-sm q-mb-md text-orange-8">
@@ -11,8 +11,8 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
-          table-header-class="bg-success"
           row-key="id"
+          class="table_v2"
         >
           <template #body="props">
             <q-tr>
@@ -45,7 +45,7 @@
         </q-table>
       </template>
     </query>
-  </div>
+  </q-card>
 </template>
 
 <script lang="ts" setup>

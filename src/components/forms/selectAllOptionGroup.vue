@@ -192,7 +192,7 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "../../css/_variable.sass";
+  @import "../../css/_variable_v2.sass";
   ::v-deep(.button-style) {
     margin-top: 1.25rem;
     .q-checkbox__inner {
