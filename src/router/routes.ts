@@ -1304,13 +1304,40 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/Cms",
             name: "Cms",
             component: () => import("pages/WebsiteSettings/Cms/Index.vue"),
-            redirect: "/WebsiteSettings/Cms/Home/List",
+            redirect: "/WebsiteSettings/Cms/CustomPage/List",
             meta: {
-              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/Home" }],
+              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/CustomPage" }],
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_CMS_SETTINGS]
             },
             children: [
+              {
+                path: "CustomPage",
+                name: "CmsCustomPage",
+                component: () => import("pages/WebsiteSettings/Cms/CustomPage/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/CustomPage/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/CustomPage/List.vue"),
+                    name: "CmsCustomPageList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/CustomPage/AddEdit.vue"),
+                    name: "CmsCustomPageAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/CustomPage/AddEdit.vue"),
+                    name: "CmsCustomPageEdit",
+                    meta: {}
+                  }
+                ]
+              },
               {
                 path: "Home",
                 name: "CmsHome",

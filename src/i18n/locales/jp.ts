@@ -1498,7 +1498,13 @@ export default {
     "add_category": "カテゴリを追加する",
     "add_product": "製品を追加する",
     "product_category": "製品カテゴリ",
-    "apply_language": "言語を適用する"
+    "apply_language": "言語を適用する",
+    "custom_page": "カスタムページ",
+    "slider": "カルーセル",
+    "text": "テキスト",
+    "image": "画像",
+    "game_entrance": "ゲーム入口",
+    "title_text": "タイトルテキスト"
   },
   "action_type": {
     "deposit": "入金",

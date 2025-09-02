@@ -1498,7 +1498,13 @@ export default {
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
     "product_category": "Kategori Produk",
-    "apply_language": "Terapkan Bahasa"
+    "apply_language": "Terapkan Bahasa",
+    "custom_page": "Halaman Kustom",
+    "slider": "Carousel",
+    "text": "Teks",
+    "image": "Gambar",
+    "game_entrance": "Pintu Masuk Game",
+    "title_text": "Teks Judul"
   },
   "action_type": {
     "deposit": "deposit",

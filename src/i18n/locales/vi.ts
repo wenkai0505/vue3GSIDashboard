@@ -1498,7 +1498,13 @@ export default {
     "add_category": "Thêm danh mục",
     "add_product": "Thêm sản phẩm",
     "product_category": "Danh mục sản phẩm",
-    "apply_language": "Áp dụng ngôn ngữ"
+    "apply_language": "Áp dụng ngôn ngữ",
+    "custom_page": "Trang tùy chỉnh",
+    "slider": "Hình ảnh xoay vòng",
+    "text": "Văn bản",
+    "image": "Hình ảnh",
+    "game_entrance": "Lối vào trò chơi",
+    "title_text": "Văn bản tiêu đề"
   },
   "action_type": {
     "deposit": "tiền gửi",

@@ -1498,7 +1498,13 @@ export default {
     "add_category": "",
     "add_product": "",
     "product_category": "",
-    "apply_language": ""
+    "apply_language": "",
+    "custom_page": "사용자 정의 페이지",
+    "slider": "캐러셀",
+    "text": "텍스트",
+    "image": "이미지",
+    "game_entrance": "게임 입구",
+    "title_text": "제목 텍스트"
   },
   "action_type": {
     "deposit": "",
@@ -2742,7 +2748,7 @@ export default {
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
-    "CODE_DATABASE_ABNORMAL": "비정상적인 데이터",
+    "CODE_DATABASE_ABNORMAL": "비정상 데이터",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
     "P_EMAIL_NOT_EXIST": "회원 이메일이 존재하지 않습니다",
     "P_PHONE_NOT_EXIST": "회원 휴대폰 번호가 존재하지 않습니다.",

@@ -1498,7 +1498,13 @@ export default {
     "add_category": "Adicionar categoria",
     "add_product": "Adicionar produto",
     "product_category": "Categoria de produto",
-    "apply_language": "Aplicar idioma"
+    "apply_language": "Aplicar idioma",
+    "custom_page": "Página personalizada",
+    "slider": "Carrossel",
+    "text": "Texto",
+    "image": "Imagem",
+    "game_entrance": "Entrada do jogo",
+    "title_text": "Texto do título"
   },
   "action_type": {
     "deposit": "depositar",

@@ -18,6 +18,7 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   CMS_VIEW_SHOW,
+  CMS_PAGE_COMPONENT_TYPE,
   LANGUAGE_TYPE,
   GAME_TYPE,
   ENTRANCE_TYPE
@@ -125,6 +126,18 @@ export function useCms() {
       return {
         label: t(CMS_OPENING_METHOD.I18nKeys[value]),
         value
+      }
+    })
+  )
+
+  // 自訂頁面元件
+  const pageComponets = computed(() =>
+    numberEnumToArray(CMS_PAGE_COMPONENT_TYPE.Enums).map((e) => {
+      // TODO: gen 各id需要的資料
+      const type = e as CMS_PAGE_COMPONENT_TYPE.Enums
+      return {
+        // label: t(CMS_PAGE_COMPONENT_TYPE.I18nKeys[value]),
+        type
       }
     })
   )
@@ -852,6 +865,9 @@ export function useCms() {
 
     /** 開啟連結方式 */
     openingMethodList,
+
+    /** 自訂頁面元件 */
+    pageComponets,
 
     /** 遊戲類別 */
     gameTypeList,

@@ -1498,7 +1498,13 @@ export default {
     "add_category": "Add Category",
     "add_product": "Add Product",
     "product_category": "Product Category",
-    "apply_language": "Apply Language"
+    "apply_language": "Apply Language",
+    "custom_page": "Custom Page",
+    "slider": "Slider",
+    "text": "Text",
+    "image": "Image",
+    "game_entrance": "Game Entrance",
+    "title_text": "Title Text"
   },
   "action_type": {
     "deposit": "deposit",

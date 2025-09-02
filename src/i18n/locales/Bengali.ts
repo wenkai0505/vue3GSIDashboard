@@ -1498,7 +1498,13 @@ export default {
     "add_category": "বিভাগ যোগ করুন",
     "add_product": "পণ্য যোগ করুন",
     "product_category": "পণ্য বিভাগ",
-    "apply_language": "ভাষা প্রয়োগ করুন"
+    "apply_language": "ভাষা প্রয়োগ করুন",
+    "custom_page": "কাস্টম পৃষ্ঠা",
+    "slider": "ক্যারোসেল",
+    "text": "টেক্সট",
+    "image": "ছবি",
+    "game_entrance": "গেম প্রবেশদ্বার",
+    "title_text": "শিরোনামের টেক্সট"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2739,7 +2745,7 @@ export default {
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

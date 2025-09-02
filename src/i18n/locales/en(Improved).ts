@@ -601,7 +601,8 @@ export default {
     "free_game": "",
     "alert_settings": "",
     "sort_settings": "",
-    "saba_page": ""
+    "saba_page": "",
+    "agent_commission_report": ""
   },
   "btn": {
     "query": "",
@@ -1497,7 +1498,13 @@ export default {
     "add_category": "",
     "add_product": "",
     "product_category": "",
-    "apply_language": ""
+    "apply_language": "",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "",
+    "title_text": ""
   },
   "action_type": {
     "deposit": "",
@@ -2051,7 +2058,8 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "",
-    "realtime": ""
+    "realtime": "",
+    "agent_commission_ratio_setting": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

@@ -1,0 +1,33 @@
+export enum Enums {
+  /** 輪播圖 */
+  SLIDER = 101,
+
+  /** 標題文字 */
+  TEXT = 102,
+
+  /** 圖片 */
+  IMAGE = 103,
+
+  /** 遊戲入口 */
+  GAME_ENTRANCE = 104
+}
+
+export const I18nKeys: Record<Enums, string> = {
+  [Enums.SLIDER]: "cms.slider",
+  [Enums.TEXT]: "cms.text",
+  [Enums.IMAGE]: "cms.image",
+  [Enums.GAME_ENTRANCE]: "cms.game_entrance"
+}
+
+export const ImageName: Record<Enums, string> = {
+  [Enums.SLIDER]: "slider",
+  [Enums.TEXT]: "",
+  [Enums.IMAGE]: "image",
+  [Enums.GAME_ENTRANCE]: "game-entrance"
+}
+export const Label: Record<Enums, string> = {
+  [Enums.SLIDER]: "",
+  [Enums.TEXT]: "cms.title_text",
+  [Enums.IMAGE]: "",
+  [Enums.GAME_ENTRANCE]: ""
+}

@@ -1498,7 +1498,13 @@ export default {
     "add_category": "新增類別",
     "add_product": "新增產品",
     "product_category": "產品類別",
-    "apply_language": "套用語系"
+    "apply_language": "套用語系",
+    "custom_page": "自定义页",
+    "slider": "轮播图",
+    "text": "文字",
+    "image": "图片",
+    "game_entrance": "游戏路口",
+    "title_text": "标题文字"
   },
   "action_type": {
     "deposit": "存款",

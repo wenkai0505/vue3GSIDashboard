@@ -1498,7 +1498,13 @@ export default {
     "add_category": "เพิ่มหมวดหมู่",
     "add_product": "เพิ่มสินค้า",
     "product_category": "หมวดหมู่สินค้า",
-    "apply_language": "ใช้ภาษา"
+    "apply_language": "ใช้ภาษา",
+    "custom_page": "หน้าที่กำหนดเอง",
+    "slider": "ภาพสไลด์",
+    "text": "ข้อความ",
+    "image": "รูปภาพ",
+    "game_entrance": "ทางเข้าเกม",
+    "title_text": "ข้อความหัวเรื่อง"
   },
   "action_type": {
     "deposit": "เงินฝาก",

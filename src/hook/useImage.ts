@@ -83,6 +83,8 @@ export function useImage() {
   const btnAdd = () => new URL(`../assets/images/common/btn-add.png`, import.meta.url).href
 
   const cmsFooter = (url: number) => new URL(`../assets/images/common/footer_product/${url}.png`, import.meta.url).href
+  const cmsCustomPage = (fileName: string) =>
+    new URL(`../assets/images/cms/custom-page/${fileName}.png`, import.meta.url).href
   const addProductCustomTabDefault = () =>
     new URL(`../assets/images/common/add-product-custom-tab-default.png`, import.meta.url).href
   const addProductCustomSquareDefault = () =>
@@ -137,6 +139,7 @@ export function useImage() {
     btnTrash,
     btnAdd,
     cmsFooter,
+    cmsCustomPage,
     addProductCustomTabDefault,
     addProductCustomSquareDefault,
     addProductCustomWideDefault,
