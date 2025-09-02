@@ -621,6 +621,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.member_announcement",
   [Enums.A_F_MONITORING_SETTINGS]: "menu.monitoring_settings",
   [Enums.A_F_NOTIFICATION_RECORD]: "menu.notification_record",
+  [Enums.A_F_WARNING_SETTINGS]: "menu.alert_settings",
 
   [Enums.S_M_FILE_MANAGEMENT]: "account_management.file_management",
   [Enums.S_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
@@ -651,7 +652,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_M_SHAREHOLDER_MANAGEMENT]: "menu.shareholder_proxy",
   [Enums.A_F_SHAREHOLDER_SETUP]: "menu.commission_rate_setting",
   [Enums.A_F_SHAREHOLDER_DETAIL]: "menu.commission_details",
-  [Enums.A_F_SHAREHOLDER_PARTICIPANT]: "menu.account _settings",
+  [Enums.A_F_SHAREHOLDER_PARTICIPANT]: "menu.account_settings",
 
   [Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]: "menu.invitation_roulette",
   [Enums.A_F_REFERRAL_WHEEL_SETTINGS]: "menu.invitation_roulette",
