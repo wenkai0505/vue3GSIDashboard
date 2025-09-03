@@ -3,9 +3,9 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
         <q-table
@@ -14,7 +14,7 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
-          table-header-class="bg-success"
+          class="table_v2"
           row-key="id"
         >
           <template #body="props">
@@ -50,18 +50,34 @@
               </q-td>
 
               <q-td key="block_label_count" :props="props">
-                {{ props.row.block_label_count }}
+                <div class="block_label_count">{{ props.row.block_label_count }}</div>
               </q-td>
 
               <q-td key="enable" :props="props">
-                <q-toggle v-model="props.row.enable" color="green" @update:model-value="updateStatus(props.row)" />
+                <q-toggle
+                  v-model="props.row.enable"
+                  class="toggle"
+                  color="blue"
+                  size="lg"
+                  :false-value="false"
+                  :true-value="true"
+                  keep-color
+                  :disable="!permission.edit"
+                  @update:model-value="updateStatus(props.row)"
+                />
               </q-td>
 
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="secondary" class="q-mr-xs" @click="onCopy(props.row)">{{ $t("btn.copy") }}</q-btn>
-                <q-btn color="red" class="q-mr-xs" @click="onDelete(props.row)">{{ $t("common.delete") }}</q-btn>
+                <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="content_copy" class="copy q-mr-xs" @click="onCopy(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onDelete(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
+                </q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -74,8 +90,13 @@
       </template>
     </query>
   </div>
+
   <!-- 刪除彈窗 -->
-  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" max-width="600px">
+    <template #mainContent>
+      <div class="text-red q-mb-lg">{{ $t("common.sure_to_delete_commission_settings") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -238,10 +259,11 @@
     openLoading: openDeleteLoading,
     closeLoading: closeDeleteLoading
   } = useDialog()
+
   const dialogConfigs = reactive<{ delete: IDialogConfig }>({
     delete: {
-      dialogLabelI18nKey: "common.sure_to_delete_commission_settings",
-      type: DialogType.CONFIRM,
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleDelete
     }

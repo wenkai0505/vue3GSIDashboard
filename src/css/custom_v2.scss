@@ -715,6 +715,27 @@ div:has(.side-menu-icon) {
   color: $mainColor;
 }
 
+.copy {
+  color: #67c23a
+}
+
+.del {
+  color: #f56c6c
+}
+
+.block_label_count {
+  width: 2rem;
+  height: 1.6875rem;
+  border-radius: 6.25rem;
+  padding-top: .25rem;
+  padding-right: .875rem;
+  padding-bottom: .3125rem;
+  padding-left: .75rem;
+  color: rgba(64, 158, 255, 1);
+  background-color: #eff7ff;
+  margin: 0 auto;
+}
+
 .toggle {
 
   .q-toggle__inner--truthy .q-toggle__thumb {
@@ -854,4 +875,82 @@ div:has(.side-menu-icon) {
 .q-checkbox__inner--indet .q-checkbox__bg {
   background: $mainColor;
   border: 2px solid $mainColor;
+}
+
+.languageTabsWrapper {
+  .q-tabs--dense .q-tab {
+    min-height: 33px;
+    min-width: 62px;
+    margin: 0px;
+    padding-left: 1%;
+    padding-right: 1%;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-left-width: 1px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
+
+  .q-field--outlined .q-field__control:hover:before {
+    box-shadow: none !important;
+  }
+
+  .languageTab {
+    padding-left: 2%;
+  }
+
+  .text-main-color {
+    color: black;
+    background-color: rgba(239, 247, 255, 1);
+  }
+
+  .max-w {
+    max-width: 770px;
+  }
+
+  .q-tab-panels {
+    height: 60;
+    border-radius: 10px;
+    padding: 0 10px 0 10px;
+    background-color: rgba(239, 247, 255, 1);
+  }
+}
+
+/*反水編輯*/
+.edit_area_style1 {
+  background: #fcf8ff;
+  border-radius: 10px;
+  padding-left: 1.875rem;
+  width: 100%;
+  margin-top: 1%;
+  padding-bottom: 1%;
+
+  .q-card {
+    box-shadow: none;
+  }
+
+  .my-card {
+    width: 25%;
+    min-width: 25%;
+  }
+
+  .my-card2 {
+    width: 50%;
+  }
+
+  .my-card,
+  .my-card2 {
+    .my-card-title {
+      padding-bottom: 0px;
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  .text-subtitle1 {
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14px;
+    line-height: 100%;
+  }
 }
