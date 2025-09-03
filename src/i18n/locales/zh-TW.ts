@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "確定拒絕付款？",
     "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
     "opening_method": "開啟方式設定",
+    "deposit_number_merchant": "存款筆數商戶ID",
+    "withdrawal_number_merchant": "提款筆數商戶ID",
     "changePassword": {
       "original_password": "原始密碼",
       "new_password": "新密碼",
@@ -601,7 +603,8 @@ export default {
     "free_game": "免費遊戲",
     "alert_settings": "告警設定",
     "sort_settings": "排序設定",
-    "saba_page": "沙巴專區"
+    "saba_page": "沙巴專區",
+    "agent_commission_report": "代理佣金報表"
   },
   "btn": {
     "query": "篩選",
@@ -1497,7 +1500,13 @@ export default {
     "add_category": "新增類別",
     "add_product": "新增產品",
     "product_category": "產品類別",
-    "apply_language": "套用語系"
+    "apply_language": "套用語系",
+    "custom_page": "自訂頁面",
+    "slider": "輪播圖",
+    "text": "文字",
+    "image": "圖片",
+    "game_entrance": "遊戲路口",
+    "title_text": "標題文字"
   },
   "action_type": {
     "deposit": "存款",
@@ -2051,7 +2060,8 @@ export default {
     "do_not_accept": "不收",
     "open_currency": "開放幣別",
     "daily": "每日",
-    "realtime": "即時"
+    "realtime": "即時",
+    "agent_commission_ratio_setting": "佔成比設定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "Xác nhận từ chối thanh toán?",
     "once_confirmed_not": "Sau khi xác nhận, giao dịch sẽ được coi là thất bại và không thể khôi phục. Vui lòng xác nhận bạn chưa thanh toán.",
     "opening_method": "Cài đặt phương thức mở",
+    "deposit_number_merchant": "Số lần nạp Merchant ID",
+    "withdrawal_number_merchant": "Số lần rút Merchant ID",
     "changePassword": {
       "original_password": "mật khẩu gốc",
       "new_password": "Mật khẩu mới",
@@ -601,7 +603,8 @@ export default {
     "free_game": "Trò chơi miễn phí",
     "alert_settings": "Cài đặt cảnh báo",
     "sort_settings": "Cài đặt sắp xếp",
-    "saba_page": "Khu vực Sabah"
+    "saba_page": "Khu vực Sabah",
+    "agent_commission_report": "Báo cáo hoa hồng đại lý"
   },
   "btn": {
     "query": "thông số",
@@ -1497,7 +1500,13 @@ export default {
     "add_category": "Thêm danh mục",
     "add_product": "Thêm sản phẩm",
     "product_category": "Danh mục sản phẩm",
-    "apply_language": "Áp dụng ngôn ngữ"
+    "apply_language": "Áp dụng ngôn ngữ",
+    "custom_page": "Trang tùy chỉnh",
+    "slider": "Hình ảnh xoay vòng",
+    "text": "Văn bản",
+    "image": "Hình ảnh",
+    "game_entrance": "Lối vào trò chơi",
+    "title_text": "Văn bản tiêu đề"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2051,7 +2060,8 @@ export default {
     "do_not_accept": "Không chấp nhận",
     "open_currency": "Loại tiền tệ được mở",
     "daily": "Hàng ngày",
-    "realtime": "Thời gian thực"
+    "realtime": "Thời gian thực",
+    "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

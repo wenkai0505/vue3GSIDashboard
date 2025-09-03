@@ -5,7 +5,7 @@
       <div class="text-grey-8 text-bold row items-center dash-title">
         <span>{{ datas && datas.label ? $t(datas.label) : $t("common.unknow") }}</span>
         <q-space />
-        <q-btn outline color="success" @click="onDetails()" class="dash-detail">
+        <q-btn outline color="success" @click="onDetails()" class="detail-btn">
           {{ $t("btn.view_details") }}
         </q-btn>
       </div>

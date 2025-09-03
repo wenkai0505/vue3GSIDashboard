@@ -3,10 +3,6 @@
     <query ref="queryRef" v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
           <q-select
             v-model="reloadInterval"
             :options="queryStore.reloadIntervalDropdown"
@@ -15,7 +11,7 @@
             emit-value
             map-options
             color="primary"
-            class="q-ml-md reloadInterval"
+            class="reloadInterval currency-select"
             style="min-width: 4.6875rem"
             @update:model-value="onReloadIntervalChange"
             :option-label="
@@ -23,6 +19,11 @@
                 !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })
             "
           />
+          <q-space />
+          <q-btn @click="onExport" class="q-ml-md btns btn-export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
         </div>
         <q-table
           square
@@ -30,7 +31,7 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
-          table-header-class="bg-success"
+          class="table_v2"
           row-key="id"
         >
           <template v-slot:header="props">
@@ -333,20 +334,22 @@
 
   <!-- 彈窗 -->
   <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail">
+    <template #label>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("dialog.withdrawal_number_merchant") }}</div>
+      </div>
+    </template>
     <template #mainContent>
       <div class="row q-col-gutter-md">
-        <div class="col-12 q-mb-sm">
-          <div class="q-pb-md q-pt-md">
-            {{ $t("query_params.withdraw_number") }}
+        <div class="col-12">
+          <div class="q-pb-md">
+            <span class="q-mr-xl h7-bold grey">{{ $t("query_params.withdraw_number") }}</span>
             <span class="text-blue">{{ dialogData.detail.trans_code }}</span>
           </div>
-          <q-card-section style="padding: 0">
-            <q-separator />
-          </q-card-section>
         </div>
         <!--會員資料-->
         <div class="col-12" v-if="dialogMemberData[0].id !== 0">
-          <div class="q-mb-md">
+          <div class="q-mb-sm bold h4-bold grey">
             {{ $t("table_header.member_details") }}
           </div>
           <q-table
@@ -355,7 +358,7 @@
             :rows="dialogMemberData"
             :columns="dialogAccountColumn"
             row-key="order_number"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template #body="props">
               <q-tr>
@@ -397,7 +400,7 @@
             </template>
           </q-table>
           <!--金流明細-->
-          <div class="q-my-md">
+          <div class="q-my-sm bold h4-bold grey">
             {{ $t("table_header.cash_flow_details") }}
           </div>
           <q-table
@@ -406,7 +409,7 @@
             :rows="dialogBankData"
             :columns="dialogAccountColumn"
             row-key="order_number"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template #body="props">
               <q-tr>
@@ -486,7 +489,7 @@
               </q-tr>
             </template>
           </q-table>
-          <div class="q-my-md">
+          <div class="q-my-sm bold h4-bold grey">
             {{ $t("table_header.withdrawal_details") }}
           </div>
           <q-table
@@ -495,7 +498,7 @@
             :rows="dialogAmountData"
             :columns="dialogWithdrawalColumn"
             row-key="order_number"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template #body="props">
               <q-tr>
@@ -534,7 +537,7 @@
               </q-tr>
             </template>
           </q-table>
-          <div class="q-my-md">
+          <div class="q-my-md bold h4-bold grey">
             {{ $t("table_header.withdrawal_info") }}
           </div>
           <div
@@ -545,25 +548,29 @@
             <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
             <q-img :src="`${item.path}?t=${Date.now()}`" alt="withdrawal_info" width="300px" />
           </div>
-          <div class="q-my-md">
+          <div class="q-my-md bold h4-bold grey">
             {{ $t("table_header.private_remark") }}
           </div>
+          <!--<p class="bold h4-bold grey">
+            {{ $t("table_header.apply_template") }}
+          </p>-->
           <div class="row q-col-gutter-sm">
-            <div class="col-8">
+            <div class="col-6">
               <q-select
                 v-model="dialogData.detail.remark_template"
                 :options="templateOption"
                 emit-value
-                :label="`* ${$t('table_header.apply_template')}`"
                 map-options
                 outlined
+                class="default-input"
               />
             </div>
             <div class="col-4" style="display: flex; align-items: center">
-              <q-btn outline color="main-color" @click="changeTemplate">
+              <q-btn @click="changeTemplate" class="btns btn-blue">
                 {{ $t("btn.apply") }}
               </q-btn>
             </div>
+
             <div class="col-12">
               <q-input
                 v-model="dialogData.detail.remark"
@@ -576,7 +583,7 @@
           </div>
           <div class="row q-col-gutter-sm">
             <div class="col-12 q-mt-lg" style="justify-content: end; display: flex">
-              <q-btn outline color="primary" @click="closeDetailDialog">
+              <q-btn outline color="primary" @click="closeDetailDialog" class="btns detail-btn">
                 {{ $t("btn.cancel") }}
               </q-btn>
               <!--風控-->
@@ -588,20 +595,26 @@
                 "
               >
                 <template v-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.RISKCONTROLPROGRESS">
-                  <q-btn color="green" class="q-ml-sm" @click="riskLock(dialogData.detail.id)">{{
+                  <q-btn class="q-ml-sm btns btn-green" @click="riskLock(dialogData.detail.id)">{{
                     $t("btn.risk_control_lock")
                   }}</q-btn>
                 </template>
                 <template v-else-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED">
-                  <q-btn color="green" class="q-mr-xs q-ml-xs" @click="riskAgree(dialogData.detail.id)">{{
-                    $t("btn.pass")
-                  }}</q-btn>
+                  <q-btn
+                    color="green btns btn-green"
+                    class="q-mr-xs q-ml-xs"
+                    @click="riskAgree(dialogData.detail.id)"
+                    >{{ $t("btn.pass") }}</q-btn
+                  >
                   <q-btn color="red" @click="riskDisagree(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
                 </template>
                 <template v-else-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK">
-                  <q-btn color="green" class="q-mr-xs q-ml-xs" @click="onConfirm(dialogData.detail.id)">{{
-                    $t("btn.pass")
-                  }}</q-btn>
+                  <q-btn
+                    color="green btns btn-green"
+                    class="q-mr-xs q-ml-xs"
+                    @click="onConfirm(dialogData.detail.id)"
+                    >{{ $t("btn.pass") }}</q-btn
+                  >
                   <q-btn color="red" @click="onReject(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
                 </template>
               </template>
@@ -614,18 +627,16 @@
                   "
                 >
                   <q-btn
-                    color="green"
                     :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
                     @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
-                    class="q-ml-sm"
+                    class="q-ml-sm btns btn-green"
                   >
                     {{ $t("btn.pass") }}
                   </q-btn>
                   <q-btn
-                    color="red"
                     :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
                     @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
-                    class="q-ml-sm"
+                    class="q-ml-sm btns btn-pink"
                   >
                     {{ $t("btn.reject") }}
                   </q-btn>
@@ -645,18 +656,16 @@
                     "
                   >
                     <q-btn
-                      color="green"
                       :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
                       @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
-                      class="q-ml-sm"
+                      class="q-ml-sm btns btn-green"
                     >
                       {{ $t("btn.pass") }}
                     </q-btn>
                     <q-btn
-                      color="red"
                       :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
                       @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
-                      class="q-ml-sm"
+                      class="q-ml-sm btns btn-pink"
                     >
                       {{ $t("btn.reject") }}
                     </q-btn>
@@ -669,26 +678,24 @@
                     "
                   >
                     <q-btn
-                      color="green"
                       :disable="
                         ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
                           dialogData.detail.status
                         )
                       "
                       @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
-                      class="q-ml-sm"
+                      class="q-ml-sm btns btn-green"
                     >
                       {{ $t("btn.pass") }}
                     </q-btn>
                     <q-btn
-                      color="red"
                       :disable="
                         ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
                           dialogData.detail.status
                         )
                       "
                       @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
-                      class="q-ml-sm"
+                      class="q-ml-sm btns btn-pink"
                     >
                       {{ $t("btn.reject") }}
                     </q-btn>
@@ -700,7 +707,11 @@
                       dialogData.detail.operator?.toLowerCase() !== username?.toLowerCase()
                     "
                   >
-                    <q-btn color="orange" class="q-ml-sm" @click="openCheckLocked(dialogData.detail.id)">
+                    <q-btn
+                      color="orange"
+                      class="q-ml-sm btns btn-orange"
+                      @click="openCheckLocked(dialogData.detail.id)"
+                    >
                       {{ $t("btn.has_locked") }}
                     </q-btn>
                   </template>
@@ -708,7 +719,7 @@
                   <template v-else-if="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
                     <q-btn
                       color="orange"
-                      class="q-ml-sm"
+                      class="q-ml-sm btns btn-orange"
                       @click="onLocked(dialogData.detail.id)"
                       :disable="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.MEMBERCANCELL"
                     >

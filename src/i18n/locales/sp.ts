@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "¿Confirmar el rechazo del pago?",
     "once_confirmed_not": "Una vez confirmado, la transacción se considerará fallida y no podrá recuperarse. Asegúrese de no haber realizado el pago.",
     "opening_method": "Configurar método de apertura",
+    "deposit_number_merchant": "Número de depósitos ID de comerciante",
+    "withdrawal_number_merchant": "Número de retiros ID de comerciante",
     "changePassword": {
       "original_password": "contraseña original",
       "new_password": "Nueva contraseña",
@@ -601,7 +603,8 @@ export default {
     "free_game": "Juego Gratis",
     "alert_settings": "Configurar alertas",
     "sort_settings": "Configuración de orden",
-    "saba_page": "Zona de Sabah"
+    "saba_page": "Zona de Sabah",
+    "agent_commission_report": "Informe de comisión de agentes"
   },
   "btn": {
     "query": "parámetros",
@@ -1497,7 +1500,13 @@ export default {
     "add_category": "Agregar categoría",
     "add_product": "Agregar producto",
     "product_category": "Categoría de producto",
-    "apply_language": "Aplicar idioma"
+    "apply_language": "Aplicar idioma",
+    "custom_page": "Página personalizada",
+    "slider": "Carrusel",
+    "text": "Texto",
+    "image": "Imagen",
+    "game_entrance": "Entrada al juego",
+    "title_text": "Texto del título"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -2051,7 +2060,8 @@ export default {
     "do_not_accept": "No aceptar",
     "open_currency": "Moneda Abierta",
     "daily": "Diario",
-    "realtime": "En tiempo real"
+    "realtime": "En tiempo real",
+    "agent_commission_ratio_setting": "Configuración de proporción de comisión"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",

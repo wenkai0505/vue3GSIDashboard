@@ -3,10 +3,6 @@
     <query ref="queryRef" v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
           <q-select
             v-model="reloadInterval"
             :options="queryStore.reloadIntervalDropdown"
@@ -15,7 +11,7 @@
             emit-value
             map-options
             color="primary"
-            class="q-ml-md reloadInterval"
+            class="reloadInterval currency-select"
             style="min-width: 4.6875rem"
             @update:model-value="onReloadIntervalChange"
             :option-label="
@@ -23,6 +19,11 @@
                 !item.value ? $t(`query_params.${item.label}`) : $t(`query_params.${item.label}`, { num: item.value })
             "
           />
+          <q-space />
+          <q-btn @click="onExport" class="q-ml-md btns btn-export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
         </div>
         <q-table
           square
@@ -30,7 +31,7 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
-          table-header-class="bg-success"
+          class="table_v2"
           row-key="id"
         >
           <template v-slot:header="props">
@@ -224,7 +225,7 @@
             :rows="dialogMemberData"
             :columns="dialogAccountColumn"
             row-key="order_number"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template #body="props">
               <q-tr>
@@ -275,7 +276,7 @@
             :rows="dialogBankData"
             :columns="dialogAccountColumn"
             row-key="order_number"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template #body="props">
               <q-tr>
@@ -329,7 +330,7 @@
             :rows="dialogAmountData"
             :columns="dialogWithdrawalColumn"
             row-key="order_number"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template #body="props">
               <q-tr>
@@ -402,16 +403,18 @@
 
   <!-- 彈窗 -->
   <dialog-comp v-model="remarkDialog" :configs="dialogConfigs.remark">
+    <template #label>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("dialog.deposit_number_merchant") }}</div>
+      </div>
+    </template>
     <template #mainContent>
-      <div class="row q-col-gutter-md">
-        <div class="col-12 q-mb-sm">
-          <div class="q-pb-md q-pt-md">
-            {{ $t("table_header.deposit_number") }}
+      <div class="row">
+        <div class="col-12">
+          <div class="q-pb-md">
+            <span class="q-mr-xl">{{ $t("table_header.deposit_number") }}</span>
             <span class="text-blue">{{ dialogData.remark.trans_code }}</span>
           </div>
-          <q-card-section style="padding: 0">
-            <q-separator />
-          </q-card-section>
         </div>
         <div class="col-12">
           <div class="q-mb-md">
@@ -446,7 +449,7 @@
       </div>
       <div class="row q-col-gutter-sm">
         <div class="col-12 q-mt-lg" style="justify-content: end; display: flex">
-          <q-btn outline color="primary" @click="closeremarkDialog">
+          <q-btn outline color="primary" @click="closeremarkDialog" class="btns detail-btn">
             {{ $t("btn.cancel") }}
           </q-btn>
         </div>

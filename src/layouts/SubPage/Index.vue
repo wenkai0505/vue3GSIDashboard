@@ -3,8 +3,8 @@
     <div class="row q-col-gutter-md">
       <div class="col">
         <q-btn flat color="grey-8" size="lg" @click="onBack">
-          <q-icon name="arrow_back" size="sm" class="q-mr-sm" />
-          <div>{{ $t((breadcrumbList[0] && breadcrumbList[0].name) || "btn.back_page") }}</div>
+          <q-icon name="arrow_left" size="md" class="q-mr-sm" />
+          <div class="bold h3-bold">{{ $t((breadcrumbList[0] && breadcrumbList[0].name) || "btn.back_page") }}</div>
         </q-btn>
         <q-btn flat color="blue" size="sm" @click="openDialog" v-if="dialogBtn">
           <q-icon name="help" size="sm" />

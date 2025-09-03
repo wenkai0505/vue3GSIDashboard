@@ -428,6 +428,8 @@ export default {
     "confirm_reject_payment": "আপনি কি নিশ্চিতভাবে পেমেন্ট প্রত্যাখ্যান করতে চান?",
     "once_confirmed_not": "নিশ্চিত করার পর লেনদেনটি ব্যর্থ হিসাবে বিবেচিত হবে এবং এটি পুনরুদ্ধারযোগ্য নয়। অনুগ্রহ করে নিশ্চিত করুন যে আপনি এখনও পেমেন্ট করেননি।",
     "opening_method": "খোলার পদ্ধতির সেটিং",
+    "deposit_number_merchant": "ডিপোজিট সংখ্যা মার্চেন্ট আইডি",
+    "withdrawal_number_merchant": "উত্তোলন সংখ্যা মার্চেন্ট আইডি",
     "changePassword": {
       "original_password": "মূল পাসওয়ার্ড",
       "new_password": "নতুন পাসওয়ার্ড",
@@ -597,7 +599,8 @@ export default {
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সর্ট সেটিংস",
-    "saba_page": "সাবাহ জোন"
+    "saba_page": "সাবাহ জোন",
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
   },
   "btn": {
     "query": "প্যারাম",
@@ -2034,7 +2037,8 @@ export default {
     "do_not_accept": "গ্রহণ করবেন না",
     "open_currency": "খোলা মুদ্রা",
     "daily": "প্রতিদিন",
-    "realtime": "তাৎক্ষণিক"
+    "realtime": "তাৎক্ষণিক",
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

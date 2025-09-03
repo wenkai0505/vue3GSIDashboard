@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "支払いを拒否しますか？",
     "once_confirmed_not": "確認後、取引は失敗と見なされ、元に戻すことはできません。支払いが完了していないことを確認してください。",
     "opening_method": "起動方法の設定",
+    "deposit_number_merchant": "入金件数マーチャントID",
+    "withdrawal_number_merchant": "出金件数マーチャントID",
     "changePassword": {
       "original_password": "元のパスワード",
       "new_password": "新しいパスワード",
@@ -601,7 +603,8 @@ export default {
     "free_game": "無料ゲーム",
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
-    "saba_page": "サバ特区"
+    "saba_page": "サバ特区",
+    "agent_commission_report": "代理手数料レポート"
   },
   "btn": {
     "query": "フィルター",
@@ -1497,7 +1500,13 @@ export default {
     "add_category": "カテゴリを追加する",
     "add_product": "製品を追加する",
     "product_category": "製品カテゴリ",
-    "apply_language": "言語を適用する"
+    "apply_language": "言語を適用する",
+    "custom_page": "カスタムページ",
+    "slider": "カルーセル",
+    "text": "テキスト",
+    "image": "画像",
+    "game_entrance": "ゲーム入口",
+    "title_text": "タイトルテキスト"
   },
   "action_type": {
     "deposit": "入金",
@@ -2051,7 +2060,8 @@ export default {
     "do_not_accept": "受け取らない",
     "open_currency": "オープン通貨",
     "daily": "毎日",
-    "realtime": "リアルタイム"
+    "realtime": "リアルタイム",
+    "agent_commission_ratio_setting": "手数料比率設定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

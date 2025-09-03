@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "Pengaturan Metode Pembukaan",
+    "deposit_number_merchant": "Jumlah Deposit Merchant ID",
+    "withdrawal_number_merchant": "Jumlah Penarikan Merchant ID",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -601,7 +603,8 @@ export default {
     "free_game": "Game Gratis",
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
-    "saba_page": "Zona Sabah"
+    "saba_page": "Zona Sabah",
+    "agent_commission_report": "Laporan Komisi Agen"
   },
   "btn": {
     "query": "parameter",
@@ -1497,7 +1500,13 @@ export default {
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
     "product_category": "Kategori Produk",
-    "apply_language": "Terapkan Bahasa"
+    "apply_language": "Terapkan Bahasa",
+    "custom_page": "Halaman Kustom",
+    "slider": "Carousel",
+    "text": "Teks",
+    "image": "Gambar",
+    "game_entrance": "Pintu Masuk Game",
+    "title_text": "Teks Judul"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2051,7 +2060,8 @@ export default {
     "do_not_accept": "Tidak terima",
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
-    "realtime": "Waktu nyata"
+    "realtime": "Waktu nyata",
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

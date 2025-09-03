@@ -44,14 +44,25 @@
 }
 
 .addWrapper {
+  padding-top: 10px;
+
+  .q-card__section--vert {
+    padding-top: 0px;
+
+  }
+
   .add_card {
-    width: 800px;
+    width: 100%;
+    max-width: 63.75rem;
     margin: 0 auto;
+
   }
 
   ::v-deep(.q-stepper) {
-    border: 1px solid #ababab;
+    border: 0px;
+    box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.1);
     background: white !important;
-    border-radius: 0.3125rem;
+    border-top: none;
+    border-radius: 0 0 .625rem 0.625rem;
   }
 }

@@ -426,6 +426,8 @@ export default {
     "confirm_reject_payment": "भुगतान अस्वीकार करने की पुष्टि करें",
     "once_confirmed_not": "एक बार पुष्टि की गई, रद्द नहीं किया जा सकता",
     "opening_method": "खोलने की विधि",
+    "deposit_number_merchant": "जमा संख्या व्यापारी आईडी",
+    "withdrawal_number_merchant": "निकासी संख्या व्यापारी आईडी",
     "changePassword": {
       "original_password": "मूल पासवर्ड",
       "new_password": "नया पासवर्ड",
@@ -595,7 +597,8 @@ export default {
     "free_game": "फ्री गेम",
     "alert_settings": "चेतावनी सेटिंग्स",
     "sort_settings": "क्रम सेटिंग",
-    "saba_page": "सबा क्षेत्र"
+    "saba_page": "सबा क्षेत्र",
+    "agent_commission_report": "एजेंट कमीशन रिपोर्ट"
   },
   "btn": {
     "query": "क्वेरी",
@@ -2031,7 +2034,8 @@ export default {
     "do_not_accept": "स्वीकार न करें",
     "open_currency": "मुद्रा खोलें",
     "daily": "दैनिक",
-    "realtime": "रीयल-टाइम"
+    "realtime": "रीयल-टाइम",
+    "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",

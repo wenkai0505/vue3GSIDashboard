@@ -4,8 +4,10 @@
       <img :src="successIcon()" />
     </q-card-section>
     <q-card-section align="center">
-      <q-btn color="main-color" outline @click="nextPrevStep(false)" v-if="showPrev">{{ $t("btn.prev_step") }}</q-btn>
-      <q-btn class="q-ml-md" color="main-color" @click="onSubmit">{{ $t("step_label.finish") }}</q-btn>
+      <q-btn color="main-color" class="edit_btns" outline @click="nextPrevStep(false)" v-if="showPrev">{{
+        $t("btn.prev_step")
+      }}</q-btn>
+      <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit">{{ $t("step_label.finish") }}</q-btn>
     </q-card-section>
   </q-card>
 </template>

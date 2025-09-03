@@ -49,7 +49,14 @@
         align="right"
         class="q-pb-md"
       >
-        <q-btn v-close-popup outline :label="$t('btn.cancel')" color="primary" @click="onCancel" class="dash-detail" />
+        <q-btn
+          v-close-popup
+          outline
+          :label="$t('btn.cancel')"
+          color="primary"
+          @click="onCancel"
+          class="btns detail-btn"
+        />
         <q-btn
           :label="$t('btn.check')"
           color="primary"

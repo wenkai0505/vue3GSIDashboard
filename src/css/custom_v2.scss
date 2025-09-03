@@ -550,7 +550,7 @@ div:has(.side-menu-icon) {
   }
 }
 
-.dash-detail {
+.detail-btn {
   height: 2rem;
   font-size: 0.875rem;
   min-height: unset;
@@ -647,7 +647,10 @@ div:has(.side-menu-icon) {
 
 .btn-pink {
   background: #f56c6c;
+}
 
+.btn-orange {
+  background: #ff5050;
 }
 
 .btn-export {
@@ -655,6 +658,54 @@ div:has(.side-menu-icon) {
   border: 1px $mainColor solid;
   background: rgba(239, 247, 255, 1);
 }
+
+.edit_btns {
+  width: 35%;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.grey {
+  color: $textGreyColor
+}
+
+.h1-bold {
+  font-size: 30px;
+}
+
+.h2-bold {
+  font-size: 26px;
+}
+
+.h3-bold {
+  font-size: 20px;
+}
+
+.h4-bold {
+  font-size: 18px
+}
+
+.h5-bold {
+  font-size: 14px
+}
+
+.h6-bold {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.h7-bold {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.h8-bold {
+  font-weight: 400;
+  font-size: 12px;
+}
+
 
 .text-red {
   color: red;

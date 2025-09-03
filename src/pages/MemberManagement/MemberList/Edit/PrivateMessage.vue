@@ -225,7 +225,7 @@
           </div>
         </div>
         <q-card-actions align="right">
-          <q-btn outline :label="$t('btn.cancel')" color="success" @click="closeDialog" class="dash-detail" />
+          <q-btn outline :label="$t('btn.cancel')" color="success" @click="closeDialog" class="detail-btn" />
           <q-btn
             :label="$t('btn.check')"
             color="primary"

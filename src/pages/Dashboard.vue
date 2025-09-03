@@ -19,7 +19,7 @@
             <div class="text-grey-8 text-bold row items-center dash-title">
               <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
               <q-space />
-              <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)" class="dash-detail">
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)" class="detail-btn">
                 {{ $t("btn.view_details") }}
               </q-btn>
             </div>
@@ -50,7 +50,7 @@
             <div class="text-grey-8 text-bold row items-center dash-title">
               <span>{{ $t("reward_type.today_traffic") }}</span>
               <q-space />
-              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)" class="dash-detail">
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)" class="detail-btn">
                 {{ $t("btn.view_details") }}
               </q-btn>
             </div>
