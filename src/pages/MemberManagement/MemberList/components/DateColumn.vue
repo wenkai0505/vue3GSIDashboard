@@ -8,7 +8,7 @@
     class="default-input"
   >
     <template #prepend>
-      <q-icon name="event" class="cursor-pointer">
+      <q-icon name="event" class="cursor-pointer" size="16px">
         <q-popup-proxy cover transition-show="scale" transition-hide="scale">
           <q-date v-model="model" mask="YYYY-MM-DD">
             <div class="row items-center justify-end">

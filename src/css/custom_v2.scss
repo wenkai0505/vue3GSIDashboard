@@ -550,6 +550,10 @@ div:has(.side-menu-icon) {
   }
 }
 
+.bg-white {
+  background-color: white;
+}
+
 .detail-btn {
   height: 2rem;
   font-size: 0.875rem;
@@ -812,6 +816,35 @@ div:has(.side-menu-icon) {
   }
 }
 
+.default-input-sm {
+  width: 30%;
+  height: 28px;
+
+  .q-field__control {
+    height: 100%;
+    min-height: 28px !important;
+  }
+
+  .q-field__inner {
+    height: 28px !important;
+  }
+
+  .q-field__marginal {
+    height: 100%;
+  }
+
+  .q-field__native {
+    min-height: 28px !important;
+    line-height: 0 !important;
+  }
+
+  .disable_bg {
+    .q-field__control {
+      background: #e5e5e5 !important;
+    }
+  }
+}
+
 .q-field--disabled {
   .q-field__control {
     background: #e5e5e5 !important;
@@ -919,8 +952,8 @@ div:has(.side-menu-icon) {
 /*反水編輯*/
 .edit_area_style1 {
   background: #fcf8ff;
-  border-radius: 10px;
-  padding-left: 1.875rem;
+  border-radius: .625rem;
+  padding-left: 1.25rem;
   width: 100%;
   margin-top: 1%;
   padding-bottom: 1%;
@@ -929,28 +962,17 @@ div:has(.side-menu-icon) {
     box-shadow: none;
   }
 
-  .my-card {
-    width: 25%;
-    min-width: 25%;
-  }
+  .q-radio__inner {
+    width: 14px;
+    min-width: 14px;
+    height: 14px;
+    margin-right: 3px;
 
-  .my-card2 {
-    width: 50%;
-  }
-
-  .my-card,
-  .my-card2 {
-    .my-card-title {
-      padding-bottom: 0px;
-      padding-left: 0;
-      padding-right: 0;
+    .q-radio__bg {
+      width: 14px;
+      height: 14px;
+      top: 0px;
+      left: 0px;
     }
-  }
-
-  .text-subtitle1 {
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 14px;
-    line-height: 100%;
   }
 }

@@ -8,13 +8,12 @@
       :outlined="withOutlined"
       :borderless="withBorderless"
       :readonly="readonly"
-      :label="label ? $t(label) : ''"
       :disable="disable"
       @click="openDateTimePicker"
       :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
     >
       <template #prepend>
-        <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
+        <q-icon name="event" size="16px" :class="{ 'cursor-pointer': !readonly }" />
         <q-popup-proxy
           ref="proxyPopup"
           cover
@@ -27,11 +26,7 @@
         >
           <!-- 日期快速選擇 -->
           <div v-if="bindDateRange">
-            <DateTimeQuickSelector
-              v-model="props.dateTimeModel"
-              :quick-selectors="props.quickSelectors"
-              class="mr-4"
-            />
+            <DateTimeQuickSelector v-model="props.dateTimeModel" :quick-selectors="props.quickSelectors" class="mr-4" />
           </div>
           <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
             <template #default>

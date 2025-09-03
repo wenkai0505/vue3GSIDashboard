@@ -4,23 +4,23 @@
       <q-card-section class="q-pb-xs">
         <div class="edit_title">{{ $t("common.account_info") }}</div>
       </q-card-section>
-      <div class="row q-mb-sm q-px-md member_edit">
+      <div class="row q-mb-sm q-col-gutter-md member_edit">
         <!-- 出款密碼 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
+        <q-card class="col-4 bg-transparent">
           <div class="h7-bold q-pt-md">{{ $t("website_settings.withdrawal_password") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
             <q-btn color="grey-7" class="btns q-mr-sm" v-if="!formData.has_withdrawal_pass">
               {{ $t("website_settings.not_set") }}
             </q-btn>
-            <q-btn class="btns btn-pink q-mr-md" @click="removeWithdrawalPw">
+            <q-btn v-else class="btns btn-pink q-mr-md" @click="removeWithdrawalPw">
               {{ $t("website_settings.remove") }}
             </q-btn>
           </q-card-actions>
         </q-card>
 
         <!-- 可否投注 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
+        <q-card class="col-4 bg-transparent">
           <div class="h7-bold q-pt-md">{{ $t("query_params.is_betting") }}</div>
           <q-card-actions class="q-px-none" align="left">
             <q-btn-toggle
@@ -38,7 +38,7 @@
         </q-card>
 
         <!-- 凍結 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
+        <q-card class="col-4 bg-transparent">
           <div class="h7-bold q-pt-md">{{ $t("query_params.member_frozen_status") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
@@ -57,10 +57,10 @@
           </q-card-actions>
         </q-card>
 
-        <q-card class="my-card q-mt-sm bg-transparent">
+        <q-card class="col-4 bg-transparent q-pt-md">
           <div class="h7-bold q-pt-md">{{ $t("table_header.active_status") }} ：</div>
 
-          <q-card-actions class="q-px-none" align="left">
+          <q-card-actions class="q-px-none" align="left" style="width: 60%">
             <q-input
               outlined
               class="q-mr-sm default-input disable_bg"
@@ -71,14 +71,14 @@
         </q-card>
 
         <!-- 自我排除 -->
-        <q-card class="my-card2 q-mt-sm bg-transparent">
+        <q-card class="col-4 bg-transparent q-pt-md">
           <div class="h7-bold q-pt-md">{{ $t("query_params.self_exclusion_status") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
             <div class="flex items-center no-wrap date-input">
               <q-input class="q-mr-sm default-input" outlined :model-value="formattedDate">
-                <template v-slot:append>
-                  <q-icon name="event" class="cursor-pointer">
+                <template v-slot:prepend>
+                  <q-icon name="event" class="cursor-pointer" size="16px">
                     <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                       <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
                         <div class="row items-center justify-end">
@@ -107,7 +107,7 @@
           </q-card-actions>
         </q-card>
         <!-- 代理身分 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
+        <q-card class="col-4 bg-transparent q-pt-md">
           <div class="h7-bold q-pt-md">{{ $t("edit_form.agent_identity") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
@@ -1158,20 +1158,13 @@
   .member_edit {
     background: #fcf8ff;
     border-radius: 10px;
-    padding-left: 1.875rem;
     width: 98%;
     margin-left: 1%;
     margin-top: 1%;
     padding-bottom: 1%;
-    .my-card {
-      width: 25%;
-      min-width: 25%;
+    .q-card {
+      padding-top: 0px !important;
     }
-
-    .my-card2 {
-      width: 50%;
-    }
-
     .kyc-edit {
       width: 360px;
       height: 190px;
