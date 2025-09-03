@@ -49,3 +49,7 @@ export const getCmsWebIntroductionList = async () => {
 export const delCmsItem = async (id: number) => {
   return deleteData<Response.GetPromotionDetail>(`cms/${id}`, null, { name: "delCmsItem" })
 }
+
+export const getCmsCustomPages = async () => {
+  return get<Response.CmsList>("custom_page/dropdown", {}, { name: "getCmsCustomPageList" })
+}

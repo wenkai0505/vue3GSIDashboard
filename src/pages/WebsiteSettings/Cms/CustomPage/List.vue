@@ -17,31 +17,9 @@
     >
       <template #body="props">
         <q-tr>
-          <!-- 排序 -->
-          <q-td key="sort" :props="props" width="100px">
-            <q-number
-              v-model="props.row.sort"
-              :options="optionsSort"
-              dense
-              outlined
-              class="sort-input"
-              @blur="handleSortInput(props.row)"
-              placeholder=""
-              :disable="isLoading || !permission.edit || !props.row.is_editable"
-            />
-          </q-td>
           <!-- 標題 -->
           <q-td key="title" :props="props">
             {{ props.row.title }}
-          </q-td>
-          <q-td key="icon" :props="props">
-            <img
-              v-if="props.row.icon_path"
-              :src="formatImg({ path: props.row.icon_path, updatedTime: props.row.updated_time })"
-              alt=""
-              class="icon-img"
-            />
-            <img v-else :src="cmsIconDefault()" alt="" class="icon-img" />
           </q-td>
           <!-- 啟停用 -->
           <q-td key="enabled" :props="props">
@@ -57,9 +35,10 @@
           </q-td>
           <!-- 功能 -->
           <q-td key="actions" :props="props">
-            <q-btn flat fab-mini color="blue" :to="{ name: 'CmsHomeEdit', params: { id: props.row.id } }">
+            <q-btn flat fab-mini color="blue" :to="{ name: 'CmsCustomPageEdit', params: { id: props.row.id } }">
               {{ $t("btn.edit") }}
             </q-btn>
+            <!-- 預覽 -->
             <q-btn flat fab-mini color="red" @click="onRemove(props.row)" v-if="props.row.is_editable">
               {{ $t("btn.remove") }}
             </q-btn>
@@ -86,7 +65,6 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useCms } from "src/composables/useCms"
-  import { useImage } from "src/hook/useImage"
   import { CMS_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
@@ -96,39 +74,15 @@
   import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
-  const {
-    isLoading,
-    optionsSort,
-    cmsList,
-    handleGetCmsList,
-    handleCmsItemSort,
-    handleCmsItemStatus,
-    formatImg,
-    handleDelCmsList
-  } = useCms()
-  const { cmsIconDefault } = useImage()
+  const { isLoading, cmsList, handleGetCmsList, handleCmsItemStatus, handleDelCmsList } = useCms()
   const { permission } = usePermission()
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
       {
-        name: "sort",
-        label: t("table_header.order"),
-        field: "sort",
-        sortable: false,
-        align: "center"
-      },
-      {
         name: "title",
         label: t("table_header.title"),
         field: "title",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "icon",
-        label: "icon",
-        field: "icon",
         sortable: false,
         align: "center"
       },
@@ -186,28 +140,11 @@
     openRemoveLoading()
 
     await handleDelCmsList({
-      type: CMS_TYPE.Enums.HOME,
+      type: CMS_TYPE.Enums.CUSTOM_PAGE,
       id: dialogData.remove.id
     })
     closeRemoveLoading()
     closeRemove()
-  }
-
-  function handleSortInput(row: Response.CmsItem) {
-    //如果有鎖定的資料 禁止輸入0跟1
-    const hasEditable = cmsList.value.some((item) => item.is_editable)
-    if (hasEditable) {
-      if (Number(row.sort) === 0 || Number(row.sort) === 1) {
-        row.sort = 2
-      }
-    }
-    const params: Request.UpdateCmsItemSort = {
-      id: row.id,
-      sort: Number(row.sort),
-      title: row.title,
-      type: CMS_TYPE.Enums.HOME
-    }
-    handleCmsItemSort(params)
   }
 
   function updateStatus(row: Response.CmsItem) {
@@ -215,14 +152,14 @@
       const params: Request.UpdateCmsItemStatus = {
         id: row.id,
         enabled: row.enabled,
-        type: CMS_TYPE.Enums.HOME
+        type: CMS_TYPE.Enums.CUSTOM_PAGE
       }
       handleCmsItemStatus(params)
     }
   }
 
   onMounted(() => {
-    handleGetCmsList(CMS_TYPE.Enums.HOME)
+    handleGetCmsList(CMS_TYPE.Enums.CUSTOM_PAGE)
   })
 </script>
 

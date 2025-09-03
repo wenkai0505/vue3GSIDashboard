@@ -1176,27 +1176,27 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
-    allow_same_ip?: boolean
-    audit_rate: number
-    auto_payout: boolean
-    block_label_ids: number[]
-    category: number
-    end_date: string
-    game_type?: number[]
-    info: PromotionInfo[]
-    member_levels: number[]
-    offer_type: number
-    payment_gateway: number[]
-    prize_type: number
-    product_code?: number[]
-    reward: PromotionRewardItem[]
-    settlement_target?: number
-    settlement_type?: number
-    settlement_week?: number
-    show: boolean
-    start_date: string
-    type: number
-    wallet_type: number
+  allow_same_ip?: boolean
+  audit_rate: number
+  auto_payout: boolean
+  block_label_ids: number[]
+  category: number
+  end_date: string
+  game_type?: number[]
+  info: PromotionInfo[]
+  member_levels: number[]
+  offer_type: number
+  payment_gateway: number[]
+  prize_type: number
+  product_code?: number[]
+  reward: PromotionRewardItem[]
+  settlement_target?: number
+  settlement_type?: number
+  settlement_week?: number
+  show: boolean
+  start_date: string
+  type: number
+  wallet_type: number
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -1869,10 +1869,11 @@ export type CmsEntranceItem = {
   type: CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums
   payload: {
     sort?: number // 排序由小到大
-    page_entrance?: CmsEntranceItem[] // 嵌套 entrance
-    page: CmsPageItem[] // 嵌套 page
+    nested_entrance?: CmsEntranceItem[] // 嵌套 entrance
+    page?: CmsPageItem[] // 嵌套 page
     row_show?: number // 每列數量
     row_num?: number // 列數
+    alt_tag?: string
     game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
     product_code?: number
     game_type?: GAME_TYPE.Enums | number
@@ -1887,6 +1888,7 @@ export type CmsEntranceItem = {
   }
   lang: CmsLangTitle
   img: string
+  img_path?: string
   is_editable: boolean
   sort: number
 }

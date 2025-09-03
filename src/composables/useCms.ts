@@ -135,9 +135,219 @@ export function useCms() {
     numberEnumToArray(CMS_PAGE_COMPONENT_TYPE.Enums).map((e) => {
       // TODO: gen 各id需要的資料
       const type = e as CMS_PAGE_COMPONENT_TYPE.Enums
+      let payload: Request.CmsEntranceItem["payload"] = {}
+
+      // TODO: 刪除假資料
+      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER) {
+        payload = {
+          nested_entrance: [
+            {
+              type: 1,
+              lang: {
+                en: "Epic Ape en",
+                jp: "Epic Ape jp",
+                "zh-cn": "Epic Ape cn",
+                "zh-tw": "Epic Ape tw"
+              },
+              payload: {
+                product_integration_id: 1,
+                game_type: 1,
+                product_code: 1006,
+                game_code: "vs10gbseries",
+                alt_tag: "slider 01"
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/bd69e73a-df2a-412f-bf53-2e83b1a75307.png",
+              img: "",
+              is_editable: true,
+              sort: 1
+            },
+            {
+              type: 2,
+              lang: {
+                en: "live en",
+                jp: "live jp",
+                "zh-cn": "live cn",
+                "zh-tw": "live tw"
+              },
+              payload: {
+                game_type: 2,
+                cms_product_category_id: 0
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/73995368-7b00-444a-a670-2649f4849394.png",
+              img: "",
+              is_editable: true,
+              sort: 2
+            },
+            {
+              type: 3,
+              lang: {
+                en: "google en",
+                jp: "google jp",
+                "zh-cn": "google cn",
+                "zh-tw": "google tw"
+              },
+              payload: {
+                link: "https://google.com",
+                opening_method: 0
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/520f284f-8bf6-47c7-a896-b7186ea4f90c.png",
+              img: "",
+              is_editable: true,
+              sort: 3
+            }
+          ]
+        }
+      }
+      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE) {
+        payload = {
+          nested_entrance: [
+            {
+              type: 1,
+              lang: {
+                en: "Epic Ape en",
+                jp: "Epic Ape jp",
+                "zh-cn": "Epic Ape cn",
+                "zh-tw": "Epic Ape tw"
+              },
+              payload: {
+                product_integration_id: 1,
+                game_type: 1,
+                product_code: 1006,
+                game_code: "vs10gbseries",
+                alt_tag: "slider 01"
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/bd69e73a-df2a-412f-bf53-2e83b1a75307.png",
+              img: "",
+              is_editable: true,
+              sort: 1
+            },
+            {
+              type: 2,
+              lang: {
+                en: "live en",
+                jp: "live jp",
+                "zh-cn": "live cn",
+                "zh-tw": "live tw"
+              },
+              payload: {
+                game_type: 2,
+                cms_product_category_id: 0
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/73995368-7b00-444a-a670-2649f4849394.png",
+              img: "",
+              is_editable: true,
+              sort: 2
+            },
+            {
+              type: 3,
+              lang: {
+                en: "google en",
+                jp: "google jp",
+                "zh-cn": "google cn",
+                "zh-tw": "google tw"
+              },
+              payload: {
+                link: "https://google.com",
+                opening_method: 0
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/520f284f-8bf6-47c7-a896-b7186ea4f90c.png",
+              img: "",
+              is_editable: true,
+              sort: 3
+            },
+            {
+              type: 4,
+              lang: {
+                en: "lock en",
+                "zh-tw": "lock tw",
+                "zh-cn": "lock cn",
+                jp: "lock jp"
+              },
+              payload: {
+                link_id: 79,
+                did: "lock"
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/225287b3-f941-4688-8fdb-3966d9e09018.png",
+              img: "",
+              is_editable: true,
+              sort: 4
+            },
+            {
+              type: 5,
+              lang: {
+                en: "promotion en",
+                "zh-tw": "promotion tw",
+                "zh-cn": "promotion cn",
+                jp: "promotion jp"
+              },
+              payload: {
+                link_id: 16,
+                did: "promotion"
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/1e2fdd7f-f0a9-4489-a2e2-7c46be6236e7.png",
+              img: "",
+              is_editable: true,
+              sort: 5
+            },
+            {
+              type: 6,
+              lang: {
+                en: "live chat en",
+                "zh-tw": "live chat tw",
+                "zh-cn": "live chat cn",
+                jp: "live chat jp"
+              },
+              payload: {
+                link_id: 1,
+                did: "Unus Live Chat"
+              },
+              img_path: "uploads/cms_setting_entrance/imgs/79/228c8bff-0515-4a4b-b8f2-77b77e80b881.png",
+              img: "",
+              is_editable: true,
+              sort: 6
+            }
+          ]
+        }
+      }
+      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT) {
+        payload = {
+          page: [
+            {
+              lang: "en",
+              title: "",
+              content: '<p><a href="https://www.google.com/">About US</a></p>'
+            },
+            {
+              lang: "jp",
+              title: "",
+              content: '<p><a href="https://www.google.com/">About US</a></p>'
+            },
+            {
+              lang: "zh-cn",
+              title: "",
+              content: '<p><a href="https://www.google.com/" target="_blank" rel="noopener">About US</a></p>'
+            },
+            {
+              lang: "zh-tw",
+              title: "",
+              content: '<p><a href="https://www.google.com/" target="_blank" rel="noopener">About US</a></p>'
+            }
+          ]
+        }
+      }
+      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
+        payload = {
+          row_show: 3, // 新增欄位 - 每列數量,
+          row_num: 4, // 新增欄位 - 列數
+          game_type_entrance_type: 2, // 新增欄位 - 呈現方式 , 1-單一入口、 2-遊戲清單
+          game_type: 1,
+          product_code: 1086
+        }
+      }
       return {
         // label: t(CMS_PAGE_COMPONENT_TYPE.I18nKeys[value]),
-        type
+        type,
+        payload
       }
     })
   )
@@ -397,6 +607,7 @@ export function useCms() {
     if (status.value) {
       await queryStore.getGameTypeList()
       await queryStore.getCmsHomeList()
+      await queryStore.getCmsCustomPageList()
       await queryStore.getCustomerServiceLinkList()
       await queryStore.getCmsInternaslList()
 
@@ -624,6 +835,12 @@ export function useCms() {
       cmsForm.value.setting.product_entrance_type = 0
       cmsForm.value.setting.product_integration_id = 0
     }
+    if (cmsForm.value.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
+      cmsForm.value.entrance = cmsForm.value.entrance.map((entrance, index) => {
+        entrance.sort = index + 1
+        return entrance
+      })
+    }
     let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
 
     await search(payload)
@@ -831,6 +1048,13 @@ export function useCms() {
             ? (queryStore.customerServiceLinkList[0].value as number)
             : 0,
           did: queryStore.customerServiceLinkList.length ? queryStore.customerServiceLinkList[0].label : ""
+        }
+        break
+      case CMS_ENTRANCE_TYPE.Enums.CUSTOM_PAGE:
+        await queryStore.getCmsCustomPageList()
+        item.payload = {
+          link_id: queryStore.cmsCustomPageList.length ? (queryStore.cmsCustomPageList[0].value as number) : 0,
+          did: queryStore.cmsCustomPageList.length ? queryStore.cmsCustomPageList[0].label : ""
         }
         break
 

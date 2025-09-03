@@ -220,6 +220,24 @@
       </q-select>
     </div>
   </template>
+  <!-- 自訂頁面 -->
+  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CUSTOM_PAGE">
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.link_id"
+        :options="queryStore.cmsCustomPageList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+        @update:model-value="changeCustomPageList()"
+        :disable="props.cardDisabled"
+      >
+      </q-select>
+    </div>
+  </template>
 </template>
 
 <script setup lang="ts">
@@ -227,7 +245,7 @@
   import { useCms } from "src/composables/useCms"
   import { useI18n } from "vue-i18n"
   import { useQueryStore, DropdownType } from "src/stores/queryStore"
-  import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE, CMS_TYPE } from "src/utils/constants"
+  import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE, CMS_TYPE, CMS_PAGE_COMPONENT_TYPE } from "src/utils/constants"
   import { getProductDropdown } from "src/api/product"
   import { GAME_TYPE } from "@/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
@@ -257,7 +275,7 @@
     productGameTypeList
   } = useCms()
   const queryStore = useQueryStore()
-  const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums>()
+  const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums>()
   const siteStore = useSiteStore()
 
   const isOld = siteStore.product_v2_agent
@@ -415,6 +433,12 @@
   }
   async function changeHomeList() {
     const foundItem = queryStore.cmsHomeList.find((item) => item.value === props.entrance.payload.link_id)
+    if (foundItem) {
+      props.entrance.payload.did = foundItem.label
+    }
+  }
+  async function changeCustomPageList() {
+    const foundItem = queryStore.cmsCustomPageList.find((item) => item.value === props.entrance.payload.link_id)
     if (foundItem) {
       props.entrance.payload.did = foundItem.label
     }

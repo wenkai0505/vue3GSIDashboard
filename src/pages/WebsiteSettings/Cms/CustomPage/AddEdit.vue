@@ -1,6 +1,6 @@
 <template>
-  <!-- <div>pageComponets : {{ pageComponets }}</div> -->
-  <div>cmsForm : {{ cmsForm }}</div>
+  <!-- <div>pageComponets : {{ pageComponets }}</div>
+  <div>cmsForm : {{ cmsForm }}</div> -->
   <div class="q-pl-md q-pt-md q-pr-md">
     <SubPageOnlyTitle :backLabelI18nKey="isEditMode ? 'btn.edit' : 'btn.add'" />
 
@@ -41,7 +41,7 @@
           <div class="custom-page">
             <VueDraggableNext v-model="cmsForm.entrance" group="shared" @end="onDragEnd" class="shared-content">
               <!-- TODO: handle click 彈窗設定 -->
-              <div v-for="(entrance, entranceIndex) in cmsForm.entrance" :key="entranceIndex">
+              <div v-for="(entrance, entranceIndex) in cmsForm.entrance" :key="entranceIndex" class="my-4">
                 {{ entrance }}
               </div>
             </VueDraggableNext>
@@ -109,6 +109,8 @@
 <script lang="ts" setup>
   import { reactive, computed, onMounted } from "vue"
   import { useRoute } from "vue-router"
+  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
   import { useDialog } from "@/hook/useDialog"
@@ -121,8 +123,11 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const route = useRoute()
+  const { t } = useI18n()
+  const $q = useQuasar()
   const Rules = useRule()
-  const { isLoading, cmsForm, pageComponets, handleGetCmsDetail, initCmsForm, addCmsFormEntrance } = useCms()
+  const { isLoading, cmsForm, pageComponets, handleGetCmsDetail, initCmsForm, handleEditCmsItem, handleAddCmsItem } =
+    useCms()
 
   const backRouteName = "CmsCustomPageList"
   const cmsId = computed(() => Number(route.params.id) || 0)
@@ -167,6 +172,22 @@
     console.log("handleSubmit")
     console.log("isEditMode", isEditMode.value)
     console.log("cmsForm", cmsForm.value)
+
+    if (!cmsForm.value.entrance.length) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.entrance_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
+    if (isEditMode.value) {
+      handleEditCmsItem(backRouteName)
+      return
+    }
+    handleAddCmsItem(backRouteName)
   }
 
   // dialog
@@ -235,7 +256,7 @@
         @apply flex-[2];
 
         .shared-content {
-          @apply mx-auto w-[400px] h-[900px] overflow-y-auto overflow-auto;
+          @apply mx-auto w-[400px] h-[900px] overflow-y-auto overflow-auto py-8;
           border: 1px solid #888;
         }
       }
