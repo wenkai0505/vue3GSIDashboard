@@ -16,17 +16,32 @@
   </div>
   <!-- 遊戲連結 -->
   <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK">
+    <!--集成-->
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.product_integration_id"
+        :options="productIntegrationList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        @update:model-value="handleIntegrationType"
+        class="cms-form-input"
+      >
+      </q-select>
+    </div>
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="gameTypeList"
+        :options="productGameTypeList"
         dense
         options-dense
         outlined
         map-options
         emit-value
         class="cms-form-input"
-        @update:model-value="handleGameType"
+        @update:model-value="handleGameTypeV2"
         :disable="props.cardDisabled"
       >
       </q-select>
@@ -41,7 +56,7 @@
         map-options
         emit-value
         class="cms-form-input"
-        @update:model-value="handleProductCode"
+        @update:model-value="handleProductCodeV2"
         :disable="props.cardDisabled"
       >
         <template #before-options>
@@ -83,6 +98,7 @@
         emit-value
         class="cms-form-input"
         :disable="props.cardDisabled"
+        @update:model-value="handleGameCodeV2"
       >
         <template #before-options>
           <q-input
@@ -112,12 +128,13 @@
       </q-select>
     </div>
   </template>
+
   <!-- 分類大廳 -->
   <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY">
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="gameTypeList"
+        :options="productGameTypeList"
         dense
         options-dense
         outlined
@@ -206,20 +223,48 @@
 </template>
 
 <script setup lang="ts">
-  import { PropType, defineProps, defineModel, ref, computed, onMounted, watchEffect } from "vue"
+  import { PropType, defineProps, defineModel, ref, computed, onMounted, watch } from "vue"
   import { useCms } from "src/composables/useCms"
   import { useI18n } from "vue-i18n"
   import { useQueryStore, DropdownType } from "src/stores/queryStore"
   import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE, CMS_TYPE } from "src/utils/constants"
-  import { getGameNameDropdown } from "src/api/game"
   import { getProductDropdown } from "src/api/product"
   import { GAME_TYPE } from "@/utils/constants"
+  import { useSiteStore } from "src/stores/siteStore"
+  import {
+    getEntranceTypeList,
+    getIntegrationList,
+    getAgentGameTypeList,
+    getProductV2Dropdown,
+    getCmsGameDropdown,
+    getCmsGameDetail
+  } from "@/api/productV2"
+  import { getGameNameDropdown } from "src/api/game"
 
   import type * as Request from "src/api/request.type"
+  import { useEnv } from "src/hook/useEnv"
 
-  const { entranceTypeList, openingMethodList, handleEntranceType, gameTypeList } = useCms()
+  const {
+    entranceTypeList,
+    openingMethodList,
+    handleEntranceType,
+    gameTypeList,
+    cateGoryList,
+    productIntegrationList,
+    handleEntranceTypeList,
+    handleIntegrationList,
+    handleAgentGameTypeList,
+    productGameTypeList
+  } = useCms()
   const queryStore = useQueryStore()
   const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums>()
+  const siteStore = useSiteStore()
+
+  const isOld = siteStore.product_v2_agent
+  const agent_code = siteStore.agent_code.toLocaleLowerCase()
+  const { envData } = useEnv()
+  //const { VITE_APP_BASE_API } = envData()
+  const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
 
   const props = defineProps({
     entrance: {
@@ -271,6 +316,7 @@
         value: option.value
       }))
   })
+
   async function handleGameType() {
     props.entrance.payload.product_code = 0
     await getProductList()
@@ -332,6 +378,29 @@
 
   async function initGameLinkPayload() {
     if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
+      if (!props.entrance.payload.product_integration_id) {
+        //舊資料沒有product_integration_id 預設給1
+        props.entrance.payload.product_integration_id = 1
+      }
+      await handleIntegrationList()
+      await handleAgentGameTypeList()
+      if (!props.entrance.payload.game_type) {
+        props.entrance.payload.game_type = productGameTypeList.value[0].value as number
+      }
+      if (props.entrance.payload.product_code) {
+        await getProductListV2()
+        if (props.entrance.payload.game_code) {
+          await getGameListV2()
+        } else {
+          handleProductCodeV2()
+        }
+      } else {
+        handleGameTypeV2()
+      }
+    } /*else if (
+      props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK &&
+      !props.entrance.payload.product_integration_id
+    ) {
       if (props.entrance.payload.product_code) {
         await getProductList()
         if (props.entrance.payload.game_code) {
@@ -342,7 +411,7 @@
       } else {
         handleGameType()
       }
-    }
+    }*/
   }
   async function changeHomeList() {
     const foundItem = queryStore.cmsHomeList.find((item) => item.value === props.entrance.payload.link_id)
@@ -363,9 +432,128 @@
     }
   }
 
-  onMounted(() => {
+  onMounted(async () => {
     initGameLinkPayload()
   })
+  async function handleGameTypeV2() {
+    props.entrance.payload.product_code = ""
+    await getProductListV2()
+    handleProductCodeV2()
+  }
+  const cloneProductDropdown = ref<any>([])
+  async function getProductListV2() {
+    const game_type = props.entrance.payload.game_type
+    const integration_id = props.entrance.payload.product_integration_id
+
+    if (cloneProductDropdown.value.length <= 0) {
+      const { data } = await getProductV2Dropdown()
+      if (!data || !data.length) {
+        productList.value.length = 0
+        return
+      }
+      cloneProductDropdown.value = data
+    }
+
+    const fliterDate = cloneProductDropdown.value.filter(
+      (item: { game_type_id: number; integration_id: number }) =>
+        item.game_type_id === game_type && item.integration_id === integration_id
+    )
+
+    productList.value = fliterDate.map((e: { product_name: string; product_code: string }) => {
+      return {
+        label: e.product_name,
+        value: e.product_code
+      }
+    })
+
+    if (!props.entrance.payload.product_code) {
+      props.entrance.payload.product_code = fliterDate[0].product_code
+    }
+  }
+
+  async function handleProductCodeV2() {
+    props.entrance.payload.game_code = ""
+    if (props.entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT) {
+      await getGameListV2()
+    } else {
+      props.entrance.payload.game_code = ""
+    }
+  }
+  const cloneGameList = ref<any>([])
+  async function getGameListV2() {
+    const game_type = props.entrance.payload.game_type
+    const product_code = props.entrance.payload.product_code
+    const integration_id = props.entrance.payload.product_integration_id
+    const { data } = await getCmsGameDropdown({ game_type, product_code, integration_id })
+    if (!data || !data.length) {
+      gameList.value.length = 0
+      return
+    }
+
+    cloneGameList.value = data
+    gameList.value = [
+      {
+        label: t("table_header.please_select"),
+        value: ""
+      },
+      ...data.map((e) => ({
+        label: e.game_name,
+        value: e.game_code
+      }))
+    ]
+  }
+  async function handleGameCodeV2() {
+    const game_type = props.entrance.payload.game_type
+    const product_code = props.entrance.payload.product_code
+    const integration_id = props.entrance.payload.product_integration_id
+    const game_code = props.entrance.payload.game_code
+    const { data } = await getCmsGameDetail({ game_type, product_code, integration_id, game_code })
+    if (!data) {
+      return
+    }
+
+    const langMap = props.entrance.lang
+    const customizeList = data.customize
+
+    const customizeMap = Object.fromEntries(
+      customizeList.map((item: { language_code: string; game_name: string }) => [item.language_code, item.game_name])
+    )
+
+    for (const lang in langMap) {
+      const gameName = customizeMap[lang]
+      langMap[lang] = gameName && gameName.trim() !== "" ? gameName : data.name
+    }
+    //抓圖片
+    const langKey = Object.keys(props.entrance.lang)[0] //抓第一個語系
+    const targetCustomize = data.customize.find(
+      (item: { language_code: string; game_name: string }) => item.language_code === langKey
+    )
+    if (targetCustomize) {
+      if (targetCustomize.custom_image) {
+        props.entrance.img = getImageFullPath(targetCustomize.custom_image)
+      } else {
+        props.entrance.img = ""
+      }
+    } else {
+      props.entrance.img = ""
+    }
+  }
+
+  const getImageFullPath = (img?: string) => {
+    if (!img) return ""
+    const isFullUrl = img.startsWith("http")
+    const isBase64 = img.startsWith("data:image/")
+    return isFullUrl || isBase64 ? img : `${VITE_APP_DYNAMIC_RESOURCE_URL}/${img}`
+    //return isFullUrl || isBase64 ? img : `https://wowdata.gpsriowdl.com/gsi/dev/devm/${img}`
+  }
+
+  async function handleIntegrationType() {
+    await handleAgentGameTypeList()
+    props.entrance.payload.product_code = ""
+    props.entrance.payload.game_code = ""
+    await getProductListV2()
+    await getGameListV2()
+  }
 </script>
 <style scoped lang="scss">
   @import "../../../../css/_variable.sass";

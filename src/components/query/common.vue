@@ -14,6 +14,7 @@
                   v-model="queryForm[configToNameMap[config]]"
                 />
               </div>
+
               <div v-else-if="config === 'useGameCodeName'" class="col-12 col-sm-6 col-md-6 col-lg-4">
                 <div class="row col-12 q-col-gutter-md">
                   <GameCode v-model="queryForm.gameCode" class="col-12 col-sm-6" />
@@ -211,8 +212,9 @@
   import { useRoute, useRouter } from "vue-router"
   import GameCode from "@/components/query/selects/gameCode.vue"
   import GameName from "@/components/query/selects/gameName.vue"
+
+  import GameProduct from "@/components/query/selects/gameTypeV2.vue"
   import GameProductType from "@/components/query/selects/gameProductType.vue"
-  import GameProduct from "@/components/query/selects/gameProduct.vue"
   import FundMethod from "@/components/query/selects/fundMethod.vue"
   import freeRoundProduct from "@/components/query/selects/freeRoundProduct.vue"
   import freeRoundGame from "@/components/query/selects/freeRoundGame.vue"
@@ -319,6 +321,7 @@
     },
     { deep: true }
   )
+
   let cacheQuery = {}
 
   function hardCodeQuery(query: any) {
@@ -518,8 +521,16 @@
     "taskStatus",
     "spinCountType",
     "referralWheelList",
+    "integration",
+    "integrationStatus",
+    "productStatus",
+    "gameTypeV2",
+    "productCodeV2",
     "freeRoundStatus",
-    "prizeType"
+    "prizeType",
+    "warningStatus",
+    "warningType",
+    "agentGameCode"
   ]
 
   // 映射配置和相應的name值
@@ -566,6 +577,8 @@
     useMasterAgentName: "masterAgentName",
     useGeneralAgent: "generalAgent",
     useAgent: "agent",
+    useAgentId: "agentId",
+    useAgentAccountInput: "agentAccount",
     useFrontendStatus: "frontendStatus",
     useAgentStatus: "agentStatus",
     useGameName: "gameName",
@@ -622,10 +635,22 @@
     useShareholderLevel: "tier",
     useSpinCountType: "spinCountType",
     useReferralWheelList: "referralWheelList",
+    useIntegration: "integration_id",
+    useProductCode: "product_code",
+    useProductNames: "product_name",
+    useProductGameName: "name",
+    useProductGameCode: "code",
+    useIntegrationStatus: "integration_status",
+    useProductStatus: "status",
+    useGameTypeV2: "game_type",
+    useProductCodeV2: "product_code",
     useFreeRoundStatus: "freeRoundStatus",
     useFreeRoundProduct: "freeRoundProduct",
     useFreeRoundGame: "freeRoundGame",
-    usePrizeType: "prizeType"
+    usePrizeType: "prizeType",
+    useWarningStatus: "status",
+    useWarningType: "reason_type",
+    useAgentGameCode: "product_code"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -876,36 +901,36 @@
   })
 
   /*function onQueryForm() {
-    // 過濾掉 undefined、空字串、null，或是空陣列 的參數
-    const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
-      (filteredQuery, [key, value]) => {
-        // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
-        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
-          filteredQuery[key] = value
+        // 過濾掉 undefined、空字串、null，或是空陣列 的參數
+        const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
+          (filteredQuery, [key, value]) => {
+            // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+            if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+              filteredQuery[key] = value
+            }
+            return filteredQuery
+          },
+          {}
+        )
+        if (dateTimeSelector.from) {
+          let fromHms = "00:00:00"
+          if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+            fromHms = dateTimeSelector.fromHms
+          }
+          // 插入 start 参数
+          filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
         }
-        return filteredQuery
-      },
-      {}
-    )
-    if (dateTimeSelector.from) {
-      let fromHms = "00:00:00"
-      if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
-        fromHms = dateTimeSelector.fromHms
-      }
-      // 插入 start 参数
-      filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
-    }
-    if (dateTimeSelector.to) {
-      let toHms = "23:59:59"
-      if (props.configs.useTimePicker && dateTimeSelector.toHms) {
-        toHms = dateTimeSelector.toHms
-      }
-      // 插入 end 参数
-      filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
-    }
+        if (dateTimeSelector.to) {
+          let toHms = "23:59:59"
+          if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+            toHms = dateTimeSelector.toHms
+          }
+          // 插入 end 参数
+          filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
+        }
 
-    emit("queryCatchForm", filterQueryForm)
-  }*/
+        emit("queryCatchForm", filterQueryForm)
+      }*/
 
   const onInputChange = (configKey: string, val: string) => {
     const key = configToNameMap[configKey]

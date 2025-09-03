@@ -601,7 +601,8 @@ export default {
     "free_game": "무료 게임",
     "alert_settings": "알림 설정",
     "sort_settings": "정렬 설정",
-    "saba_page": "사바 지역"
+    "saba_page": "사바 지역",
+    "agent_commission_report": "대리점 수수료 보고서"
   },
   "btn": {
     "query": "",
@@ -2051,7 +2052,8 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "매일",
-    "realtime": "실시간"
+    "realtime": "실시간",
+    "agent_commission_ratio_setting": "커미션 비율 설정"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

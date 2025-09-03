@@ -473,6 +473,7 @@ export type GetAgentBetReportList = BaseRequest & {
   agent_account?: string
   game_type?: string
   code?: number
+  product_code?: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -595,6 +596,7 @@ export type GetProductList = BaseRequest & {
   code?: string
   title?: string
   keyword?: string
+  lan: string
 }
 
 export type SetProductStatus = {
@@ -636,6 +638,117 @@ export type GetGameList = BaseRequest & {
   product_code?: number
   game_type?: number
   code?: number
+}
+
+export type GetGameListV2 = BaseRequest & {
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  game_type?: number
+  currency_id?: number
+  currency?: number
+  integration_status?: number
+  status?: boolean
+  lan: string
+}
+export type GetProductListV2 = BaseRequest & {
+  game_type?: number
+  code?: string
+  title?: string
+  keyword?: string
+  lan: string
+  integration_id: number | string
+  product_code: number | string
+}
+export type GetProductGameList = BaseRequest & {
+  code?: string
+  name?: string
+  game_type?: number
+  status?: boolean
+  lan: string
+  integration_id?: number
+  product_code?: string
+  keyword?: string
+}
+
+export type ProductCustomImageFormV2 = {
+  is_custom_image: any
+  custom_image: string
+  path?: File | string
+  game_name: string
+}
+
+export type ProductCustomFormV2 = {
+  integration_id: string | number
+  product_code: string | number
+  game_type?: string | number
+  game_code: string | number
+  customize: {
+    language_code: string
+    is_custom_image: boolean
+    custom_image: string
+    path?: File | string
+  }[]
+}
+
+export type UploadProductImages = {
+  integration_id: string | number
+  product_code: string | number
+  game_type?: string | number
+  language_code: string
+  image: File
+}
+
+export type SetGameTypeFormV2 = {
+  use_tab_image: boolean
+  use_square_image: boolean
+  use_wide_image: boolean
+  tab_image?: string
+  square_image?: string
+  wide_image?: string
+  tab_path?: File | string
+  square_path?: File | string
+  wide_path?: File | string
+  product_name: string
+}
+
+export type GetAgentProductListV2 = BaseRequest & {
+  agent_id?: number
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  game_type?: number
+  currency_id?: number
+  currency?: number
+  integration_status?: number
+  status?: boolean
+  is_active?: boolean
+  lan: string
+}
+
+export type GetEntranceMapList = BaseRequest & {
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  code?: string
+  game_type?: number
+  lan: string
+}
+
+export type ProductSort = BaseRequest & {
+  game_type?: GAME_TYPE.Enums
+  product_name?: string
+  keyword?: string
+  lan: string
+  product_code?: number
+  integration_id?: number
+}
+
+export type SetGameTypeV2 = {
+  game_type: number
+  integration_id: number
+  product_code: number
+  position: number
 }
 
 export type SetGameStatus = {
@@ -1347,7 +1460,7 @@ export type GetMemberBettingReport = BaseRequest & {
 
 export type GetAgencyManagementList = BaseRequest & {
   id: number
-  agent: string
+  agentId: string
   agentAccount: string
   agentName: string
   contact_person: string
@@ -1745,22 +1858,30 @@ export type CmsSettingItem = {
   pop_up_content: string
   arrangement_row_pc: number
   arrangement_row_mob: number
+  product_entrance_type: number | string
+  product_integration_id: number | string
+  product_type: number | string
+  product_code: number | string
 }
 
 export type CmsEntranceItem = {
   type: CMS_ENTRANCE_TYPE.Enums
   payload: {
     product_code?: number
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     game_code?: string
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_INTERNALPAGE.Enums
     did?: string
+    cms_product_category_id?: number
+    product_entrance_type?: number | string
+    product_integration_id?: number | string
   }
   lang: CmsLangTitle
   img: string
   is_editable: boolean
+  sort: number
 }
 
 export type CmsPageItem = {
@@ -1821,6 +1942,7 @@ export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums
   product_code: number
   keyword: string
+  lan: string
 }
 
 export type webSiteLanguageSetting = BaseRequest & {
@@ -2057,4 +2179,35 @@ export type AddFreeRound = {
   product_code: number
   remark: string
   rounds: number
+}
+
+export type getWarningList = BaseRequest & {
+  id?: number
+  setting_id?: number
+  agent_id?: number
+  currency_id?: number
+  schedule_type?: number
+  schedule_trigger_time?: string
+  alert_interval_hour?: string
+  alert_interval_min?: string
+  lower_limit?: number | string
+  upper_limit?: number | string
+  notification_message?: string
+  is_enabled?: boolean
+  last_executed_at: undefined | string
+  exclude_list: {
+    setting_id: number
+    member_id: number
+    member_account: string
+  }[]
+}
+export type getWarningDetail = BaseRequest & {
+  id: number
+  setting_id: number
+  created_at?: string
+  member_account?: string
+  memberAccount?: string
+  reason_type?: number
+  status?: number
+  start?: number | string
 }

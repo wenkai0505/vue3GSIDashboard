@@ -205,6 +205,7 @@
   onMounted(() => {
     if (isEditMode.value && cmsId.value) {
       handleGetCmsDetail(cmsId.value)
+      console.log(cmsForm.value)
     } else {
       initCmsForm(CMS_TYPE.Enums.NAVIGATION_BAR)
       addCmsFormEntrance()

@@ -53,11 +53,23 @@ instance.interceptors.request.use(
       config.baseURL += `${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     }
 
+    const { usePlatform = false, useLanguage = "" } = config
+
+    if (usePlatform) {
+      config.baseURL = config.baseURL?.replace(/(https:\/\/[^\/]+)(\/v1\/.*)/, "$1/platform$2")
+    }
+
     const { useFormData = false } = config
     if (useFormData) {
       config.headers["Content-Type"] = "multipart/form-data"
     }
 
+    // 加入 Accept-Language header
+    if (typeof useLanguage === "string" && useLanguage.trim() !== "") {
+      const lang = useLanguage.trim()
+      config.headers["Accept-Language"] = lang
+      console.log("Set Accept-Language:", lang)
+    }
     const { needToken = true } = config
     if (needToken) {
       const auth = `Bearer ${sessionStorage.getItem("publicToken")}`
@@ -209,10 +221,13 @@ export const patch = async function <T>(url: string, data: any, config?: AxiosRe
 
 export const deleteData = async function <T>(
   url: string,
-  data: any,
+  data?: any,
   config?: AxiosRequestConfig
 ): Promise<BaseResponse<T>> {
-  return instance.delete(url, data)
+  return instance.delete(url, {
+    ...config,
+    data
+  })
 }
 
 export default instance

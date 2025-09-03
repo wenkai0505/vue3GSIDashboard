@@ -36,6 +36,20 @@ declare module "axios" {
     fixedApiPath?: string
 
     /**
+     * api是否是新架構platform
+     *
+     * 預設為 false
+     */
+    usePlatform?: boolean
+
+    /**
+     * api語系
+     *
+     * 預設為 en
+     */
+    useLanguage?: string
+
+    /**
      * 用來判斷此請求是否直接呼叫 AWS 的服務
      * @預設 undefined
      *

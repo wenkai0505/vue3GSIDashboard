@@ -1120,6 +1120,7 @@ export type ProductDropdown = {
   game_type: string
   currency: string
   game_type_id: number
+  integration_id: number
 }
 export type ProductDropdownList = ProductDropdown[]
 
@@ -1140,6 +1141,7 @@ export type ProductItem = {
   is_custom_image: boolean
   custom_image_path: string
   position: number
+  sort: number
   origin_position?: number
   tab_image: string
   square_image: string
@@ -1209,6 +1211,8 @@ export type productGameSettingItem = {
   provider_id: number
   is_custom_image: boolean
   custom_image: string
+  integration_id: number
+  product_code: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]
@@ -1437,6 +1441,9 @@ export type GatewatItemDetail = GatewayItem & {
 
 export type PaymentImage = {
   image_id: number
+}
+export type ProductImage = {
+  path: string
 }
 
 export type cashFlowItem = {
@@ -2380,6 +2387,12 @@ export type CmsSettingItem = {
     row_show_mob: number
     arrangement_pc_row: number
     arrangement_mob_row: number
+    arrangement_row_pc: number
+    arrangement_row_mob: number
+    product_entrance_type: number
+    product_integration_id: number
+    product_type: number
+    product_code: number
   }
   logo_sort: string[]
   updated_time: number
@@ -2398,10 +2411,11 @@ export type CmsEntranceItem = {
   payload: {
     product_code?: number
     game_code?: string
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_ENTRANCE_TYPE.Enums
+    cms_product_category_id?: number
   }
 }
 
@@ -2685,9 +2699,9 @@ export type GetFreeRoundProductGameList = {
 }
 
 export type GetFreeRoundProductItem = {
-  game_list?: GetFreeRoundProductGameList[];
-  product_code?: number;
-  product_name?: string;
+  game_list?: GetFreeRoundProductGameList[]
+  product_code?: number
+  product_name?: string
 }
 
 export type GetFreeRoundProduct = {
@@ -2701,4 +2715,33 @@ export type GetFreeRoundGamesBetScales = {
 export type GetFreeRoundChannelCode = {
   integration_id: number
   channel_code: string
+}
+
+export type getWarningList = {
+  id?: number
+  agent_id?: number
+  currency_id?: number
+  schedule_type?: number
+  schedule_trigger_time?: string
+  lower_limit?: number | string
+  upper_limit?: number | string
+  notification_message?: string
+  is_enabled?: boolean
+  last_executed_at: undefined | string
+  exclude_list: {
+    setting_id: number
+    member_id: number
+    member_account: string
+  }[]
+}
+export type getWarningDetail = {
+  id?: number
+  setting_id?: number
+  created_at?: string
+  member_account?: string
+  reason_type?: number
+  status?: number
+  payload: {
+    limit_value: string
+  }
 }

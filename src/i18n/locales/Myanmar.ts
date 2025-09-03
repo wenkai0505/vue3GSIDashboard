@@ -597,7 +597,8 @@ export default {
     "free_game": "အခမဲ့ဂိမ်း",
     "alert_settings": "",
     "sort_settings": "စဉ်စာရင်း ဆက်တင် Mga setting ng pag-uuri",
-    "saba_page": "ဆာဘားဇုန်"
+    "saba_page": "ဆာဘားဇုန်",
+    "agent_commission_report": ""
   },
   "btn": {
     "query": "",
