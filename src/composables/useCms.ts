@@ -6,6 +6,7 @@ import { useQuasar, QTableProps } from "quasar"
 import { clone } from "ramda"
 import { useSearch } from "@/hook/useSearch"
 import { useCommon } from "src/hook/useCommon"
+import { useLanguage } from "src/composables/useLanguage"
 import { useSiteStore } from "src/stores/siteStore"
 import { useQueryStore } from "src/stores/queryStore"
 import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
@@ -46,6 +47,7 @@ export function useCms() {
   const queryStore = useQueryStore()
   const { langList } = storeToRefs(siteStore)
   const { numberEnumToArray } = useCommon()
+  const { getLanguage } = useLanguage()
   const { envData, removePrefixDeep } = useEnv()
   const { VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const { permission } = usePermission()
@@ -309,30 +311,18 @@ export function useCms() {
           ]
         }
       }
+      /**
+       *     page: langList.value.map((e) => {
+      return {
+        lang: e.label,
+        title: "",
+        content: ""
+      }
+    }),
+       */
       if (type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT) {
         payload = {
-          page: [
-            {
-              lang: "en",
-              title: "",
-              content: '<p><a href="https://www.google.com/">About US</a></p>'
-            },
-            {
-              lang: "jp",
-              title: "",
-              content: '<p><a href="https://www.google.com/">About US</a></p>'
-            },
-            {
-              lang: "zh-cn",
-              title: "",
-              content: '<p><a href="https://www.google.com/" target="_blank" rel="noopener">About US</a></p>'
-            },
-            {
-              lang: "zh-tw",
-              title: "",
-              content: '<p><a href="https://www.google.com/" target="_blank" rel="noopener">About US</a></p>'
-            }
-          ]
+          page: clone(pageLangObj.value)
         }
       }
       if (type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
@@ -447,6 +437,16 @@ export function useCms() {
       langObj[e.label] = ""
     })
     return langObj
+  })
+
+  const pageLangObj = computed(() => {
+    return langList.value.map((e) => {
+      return {
+        lang: e.label,
+        title: "",
+        content: ""
+      }
+    })
   })
 
   const emptyCmsEntrance = computed<Request.CmsEntranceItem>(() => {
@@ -795,6 +795,22 @@ export function useCms() {
     })
   }
 
+  function parsePage(pages?: Request.CmsPageItem[]) {
+    if (pages && pages.length) {
+      let page = pages[0]
+      const langPage = pages.find((e) => e.lang === getLanguage())
+
+      if (langPage) {
+        page = langPage
+      }
+      page.content = page.content.replaceAll(VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL)
+
+      return page
+    }
+
+    return null
+  }
+
   async function handleCmsItemSort(params: Request.UpdateCmsItemSort) {
     const { search, status } = useSearch(updateCmsItemSort)
     isLoading.value = true
@@ -862,6 +878,12 @@ export function useCms() {
   async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
+    if (cmsForm.value.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
+      cmsForm.value.entrance = cmsForm.value.entrance.map((entrance, index) => {
+        entrance.sort = index + 1
+        return entrance
+      })
+    }
     let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
     payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
     /*
@@ -1125,6 +1147,9 @@ export function useCms() {
 
     /** 調整cms排序 */
     handleCmsItemSort,
+
+    /** 解析page 格式 */
+    parsePage,
 
     /** 調整cms啟停用 */
     handleCmsItemStatus,

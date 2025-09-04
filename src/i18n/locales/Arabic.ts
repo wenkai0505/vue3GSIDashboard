@@ -426,6 +426,8 @@ export default {
     "confirm_reject_payment": "تأكيد رفض الدفع؟",
     "once_confirmed_not": "",
     "opening_method": "إعداد طريقة الفتح",
+    "deposit_number_merchant": "عدد عمليات الإيداع معرف التاجر",
+    "withdrawal_number_merchant": "عدد عمليات السحب معرف التاجر",
     "changePassword": {
       "original_password": "كلمة المرور الأصلية",
       "new_password": "كلمة المرور الجديدة",

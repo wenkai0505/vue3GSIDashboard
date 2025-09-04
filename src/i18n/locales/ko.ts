@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "",
+    "deposit_number_merchant": "입금 건수 상점 ID",
+    "withdrawal_number_merchant": "출금 건수 상점 ID",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -1504,7 +1506,8 @@ export default {
     "text": "텍스트",
     "image": "이미지",
     "game_entrance": "게임 입구",
-    "title_text": "제목 텍스트"
+    "title_text": "제목 텍스트",
+    "page_title": "페이지 제목"
   },
   "action_type": {
     "deposit": "",

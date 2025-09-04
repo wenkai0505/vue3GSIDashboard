@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "¿Confirmar el rechazo del pago?",
     "once_confirmed_not": "Una vez confirmado, la transacción se considerará fallida y no podrá recuperarse. Asegúrese de no haber realizado el pago.",
     "opening_method": "Configurar método de apertura",
+    "deposit_number_merchant": "Número de depósitos ID de comerciante",
+    "withdrawal_number_merchant": "Número de retiros ID de comerciante",
     "changePassword": {
       "original_password": "contraseña original",
       "new_password": "Nueva contraseña",
@@ -1504,7 +1506,8 @@ export default {
     "text": "Texto",
     "image": "Imagen",
     "game_entrance": "Entrada al juego",
-    "title_text": "Texto del título"
+    "title_text": "Texto del título",
+    "page_title": "Título de la página"
   },
   "action_type": {
     "deposit": "Depósito",

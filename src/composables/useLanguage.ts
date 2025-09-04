@@ -23,7 +23,6 @@ import { useSearch } from "@/hook/useSearch"
 
 export function useLanguage() {
   const { locale, availableLocales } = useI18n()
-  console.log(availableLocales)
   const langStore = useLanguageStore()
   const siteStore = useSiteStore()
   const availableLanguages = computed(() =>

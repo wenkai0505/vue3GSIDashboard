@@ -25,6 +25,7 @@
 
 <style scoped lang="scss">
   .page-component-item {
+    @apply cursor-pointer;
     .page-component-item-label {
       @apply text-xl font-medium;
     }

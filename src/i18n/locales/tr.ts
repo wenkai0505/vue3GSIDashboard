@@ -426,6 +426,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "",
+    "deposit_number_merchant": "",
+    "withdrawal_number_merchant": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",

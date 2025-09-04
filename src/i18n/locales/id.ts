@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "Pengaturan Metode Pembukaan",
+    "deposit_number_merchant": "Jumlah Deposit Merchant ID",
+    "withdrawal_number_merchant": "Jumlah Penarikan Merchant ID",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -1504,7 +1506,8 @@ export default {
     "text": "Teks",
     "image": "Gambar",
     "game_entrance": "Pintu Masuk Game",
-    "title_text": "Teks Judul"
+    "title_text": "Teks Judul",
+    "page_title": "Judul Halaman"
   },
   "action_type": {
     "deposit": "deposit",

@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "确定拒绝付款？",
     "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
     "opening_method": "开启方式设置",
+    "deposit_number_merchant": "存款笔数商户ID",
+    "withdrawal_number_merchant": "提款笔数商户ID",
     "changePassword": {
       "original_password": "原始密码",
       "new_password": "新密码",
@@ -1504,7 +1506,8 @@ export default {
     "text": "文字",
     "image": "图片",
     "game_entrance": "游戏路口",
-    "title_text": "标题文字"
+    "title_text": "标题文字",
+    "page_title": "页面标题"
   },
   "action_type": {
     "deposit": "存款",

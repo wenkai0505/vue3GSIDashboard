@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
     "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
     "opening_method": "การตั้งค่าวิธีการเปิด",
+    "deposit_number_merchant": "จำนวนการฝาก Merchant ID",
+    "withdrawal_number_merchant": "จำนวนการถอน Merchant ID",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -1504,7 +1506,8 @@ export default {
     "text": "ข้อความ",
     "image": "รูปภาพ",
     "game_entrance": "ทางเข้าเกม",
-    "title_text": "ข้อความหัวเรื่อง"
+    "title_text": "ข้อความหัวเรื่อง",
+    "page_title": "ชื่อหน้า"
   },
   "action_type": {
     "deposit": "เงินฝาก",

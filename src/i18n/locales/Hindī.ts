@@ -426,6 +426,8 @@ export default {
     "confirm_reject_payment": "भुगतान अस्वीकार करने की पुष्टि करें",
     "once_confirmed_not": "एक बार पुष्टि की गई, रद्द नहीं किया जा सकता",
     "opening_method": "खोलने की विधि",
+    "deposit_number_merchant": "जमा संख्या व्यापारी आईडी",
+    "withdrawal_number_merchant": "निकासी संख्या व्यापारी आईडी",
     "changePassword": {
       "original_password": "मूल पासवर्ड",
       "new_password": "नया पासवर्ड",

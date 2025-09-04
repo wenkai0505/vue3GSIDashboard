@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "পেমেন্ট প্রত্যাখ্যানের নিশ্চিতকরণ",
     "once_confirmed_not": "একবার নিশ্চিত করলে বাতিল করা যাবে না",
     "opening_method": "খোলার পদ্ধতি",
+    "deposit_number_merchant": "ডিপোজিট সংখ্যা মার্চেন্ট আইডি",
+    "withdrawal_number_merchant": "উত্তোলন সংখ্যা মার্চেন্ট আইডি",
     "changePassword": {
       "original_password": "মূল পাসওয়ার্ড",
       "new_password": "নতুন পাসওয়ার্ড",
@@ -1504,7 +1506,8 @@ export default {
     "text": "টেক্সট",
     "image": "ছবি",
     "game_entrance": "গেম প্রবেশদ্বার",
-    "title_text": "শিরোনামের টেক্সট"
+    "title_text": "শিরোনামের টেক্সট",
+    "page_title": "পৃষ্ঠার শিরোনাম"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2742,10 +2745,10 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

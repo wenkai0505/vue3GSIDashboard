@@ -1,21 +1,12 @@
 <template>
-  <!-- <div>pageComponets : {{ pageComponets }}</div>
-  <div>cmsForm : {{ cmsForm }}</div> -->
   <div class="q-pl-md q-pt-md q-pr-md">
     <SubPageOnlyTitle :backLabelI18nKey="isEditMode ? 'btn.edit' : 'btn.add'" />
-
-    <!-- <div>
-      targetList :
-      <div v-for="item in targetList" :key="item.id">
-        {{ item }}
-      </div>
-    </div> -->
 
     <q-form @submit="handleSubmit">
       <q-card flat class="cms-custom-page-wrapper">
         <!-- 標題 -->
-        <q-card-section class="cms-custom-page-header row items-center q-gutter-md">
-          <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("table_header.title") }}</h3>
+        <q-card-section class="cms-custom-page-header flex items-center gap-4">
+          <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.page_title") }}</h3>
           <q-input
             v-model="cmsForm.title"
             dense
@@ -24,7 +15,13 @@
             :placeholder="$t('common.please_enter_content')"
             lazy-rules
             :rules="[Rules.required()]"
+            hide-bottom-space
           ></q-input>
+        </q-card-section>
+        <!-- 標題 -->
+        <q-card-section class="cms-custom-page-header flex items-center gap-4">
+          <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.page_url") }}</h3>
+          <div>cmspage/{{ cmsId }}</div>
         </q-card-section>
         <!-- 自訂頁面 -->
         <q-card-section class="cms-custom-page-body">
@@ -35,16 +32,22 @@
             :sort="false"
             class="page-componets"
           >
-            <PageComponentItem v-for="item in pageComponets" :key="item.type" :id="item.type" />
+            <DragComponents v-for="item in pageComponets" :key="item.type" :id="item.type" />
           </VueDraggableNext>
 
           <div class="custom-page">
-            <VueDraggableNext v-model="cmsForm.entrance" group="shared" @end="onDragEnd" class="shared-content">
-              <!-- TODO: handle click 彈窗設定 -->
-              <div v-for="(entrance, entranceIndex) in cmsForm.entrance" :key="entranceIndex" class="my-4">
-                {{ entrance }}
-              </div>
-            </VueDraggableNext>
+            <div class="shared-wrapper">
+              <VueDraggableNext v-model="cmsForm.entrance" group="shared" @end="onDragEnd" class="shared-content">
+                <div
+                  v-for="(entrance, entranceIndex) in cmsForm.entrance"
+                  :key="entranceIndex"
+                  class="shared-item"
+                  @click="onCustomComponent(entrance, entranceIndex)"
+                >
+                  <DisplayComponents :entrance="entrance" />
+                </div>
+              </VueDraggableNext>
+            </div>
           </div>
         </q-card-section>
         <!-- btns -->
@@ -66,7 +69,7 @@
       </q-card>
     </q-form>
   </div>
-  <!-- 批次彈窗 -->
+  <!-- 刪除彈窗 -->
   <dialog-comp
     v-model="entranceRemoveDialog"
     :configs="dialogConfigs.remove"
@@ -75,6 +78,16 @@
   >
     <template #mainContent>
       <div>{{ $t("common.sure_to_delete_information") }}</div>
+    </template>
+  </dialog-comp>
+  <!-- 組件彈窗 -->
+  <dialog-comp
+    v-model="customComponentDialog"
+    :configs="dialogConfigs.customComponent"
+    :loading="customComponentLoading"
+  >
+    <template #mainContent>
+      <EditComponents :entrance="dialogData.entrance" />
     </template>
   </dialog-comp>
 
@@ -111,6 +124,7 @@
   import { useRoute } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
+  import { clone } from "ramda"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
   import { useDialog } from "@/hook/useDialog"
@@ -118,7 +132,9 @@
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
-  import PageComponentItem from "./components/PageComponentItem.vue"
+  import DragComponents from "./components/DragComponents/Index.vue"
+  import DisplayComponents from "./components/DisplayComponents/Index.vue"
+  import EditComponents from "./components/EditComponents/Index.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
@@ -150,7 +166,7 @@
   }
 
   const onDragEnd = (evt: DragEndEvent) => {
-    const shared = document.querySelector(".shared-content") as HTMLElement | null
+    const shared = document.querySelector(".shared-wrapper") as HTMLElement | null
     if (!shared) return
 
     const rect = shared.getBoundingClientRect()
@@ -159,11 +175,11 @@
     const x = evt.originalEvent.clientX
     const y = evt.originalEvent.clientY
 
-    // 判斷是否還在 shared-content 範圍內
+    // 判斷是否還在 shared-wrapper 範圍內
     const inside = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom
 
     if (!inside && evt.oldIndex !== undefined) {
-      onEntranceRemove(evt.oldIndex)
+      onEntranceRemove(evt.oldIndex + 1)
     }
   }
   //#endregion drag
@@ -197,14 +213,21 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleEntranceRemove
+    },
+    customComponent: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleCustomComponent
     }
   })
   const dialogData = reactive<{
-    entrance: {
-      index?: number
-    }
+    removeIndex: number
+    entranceIndex: number
+    entrance?: Request.CmsEntranceItem
   }>({
-    entrance: { index: 0 }
+    removeIndex: 0,
+    entranceIndex: 0
   })
 
   const {
@@ -217,23 +240,49 @@
   } = useDialog()
 
   function onEntranceRemove(index: number) {
-    dialogData.entrance.index = index
+    dialogData.removeIndex = index
     openEntranceRemoveDialog()
   }
 
   function handleEntranceRemove() {
     openEntranceRemoveLoading()
-    if (dialogData.entrance.index) {
-      cmsForm.value.entrance.splice(dialogData.entrance.index, 1)
+    if (dialogData.removeIndex) {
+      cmsForm.value.entrance.splice(dialogData.removeIndex - 1, 1)
     }
     closeEntranceRemoveDialog()
     closeEntranceRemoveLoading()
+  }
+
+  const {
+    dialog: customComponentDialog,
+    openDialog: openCustomComponentDialog,
+    closeDialog: closeCustomComponentDialog,
+    loading: customComponentLoading,
+    openLoading: openCustomComponentLoading,
+    closeLoading: closeCustomComponentLoading
+  } = useDialog()
+
+  function onCustomComponent(entrance: Request.CmsEntranceItem, entranceIndex: number) {
+    dialogConfigs.customComponent.dialogLabelI18nKey =
+      CMS_PAGE_COMPONENT_TYPE.I18nKeys[entrance.type as CMS_PAGE_COMPONENT_TYPE.Enums]
+    dialogData.entrance = clone(entrance)
+    dialogData.entranceIndex = entranceIndex
+    openCustomComponentDialog()
+  }
+
+  function handleCustomComponent() {
+    openCustomComponentLoading()
+    cmsForm.value.entrance.splice(dialogData.entranceIndex, 1, {
+      ...dialogData.entrance
+    } as Request.CmsEntranceItem)
+    closeCustomComponentDialog()
+    closeCustomComponentLoading()
   }
   // dialog
 
   onMounted(async () => {
     if (isEditMode.value && cmsId.value) {
-      await handleGetCmsDetail(cmsId.value)
+      await handleGetCmsDetail(cmsId.value, CMS_TYPE.Enums.CUSTOM_PAGE)
     } else {
       initCmsForm(CMS_TYPE.Enums.CUSTOM_PAGE)
     }
@@ -255,9 +304,15 @@
       .custom-page {
         @apply flex-[2];
 
-        .shared-content {
-          @apply mx-auto w-[400px] h-[900px] overflow-y-auto overflow-auto py-8;
-          border: 1px solid #888;
+        .shared-wrapper {
+          @apply mx-auto w-[400px] h-[800px] overflow-hidden  px-7 py-[70px];
+          background-image: url("src/assets/images/cms/custom-page/bg-phone.png");
+          background-repeat: no-repeat;
+          background-size: contain;
+
+          .shared-content {
+            @apply h-[672px] overflow-y-scroll flex flex-col gap-6;
+          }
         }
       }
     }

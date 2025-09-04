@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
     "opening_method": "Opening Method Setting",
+    "deposit_number_merchant": "Deposit Number Merchant ID",
+    "withdrawal_number_merchant": "Withdrawal Number Merchant ID",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -1504,7 +1506,8 @@ export default {
     "text": "Text",
     "image": "Image",
     "game_entrance": "Game Entrance",
-    "title_text": "Title Text"
+    "title_text": "Title Text",
+    "page_title": "Page Title"
   },
   "action_type": {
     "deposit": "deposit",

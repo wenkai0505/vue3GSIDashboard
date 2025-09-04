@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "支払いを拒否しますか？",
     "once_confirmed_not": "確認後、取引は失敗と見なされ、元に戻すことはできません。支払いが完了していないことを確認してください。",
     "opening_method": "起動方法の設定",
+    "deposit_number_merchant": "入金件数マーチャントID",
+    "withdrawal_number_merchant": "出金件数マーチャントID",
     "changePassword": {
       "original_password": "元のパスワード",
       "new_password": "新しいパスワード",
@@ -1504,7 +1506,8 @@ export default {
     "text": "テキスト",
     "image": "画像",
     "game_entrance": "ゲーム入口",
-    "title_text": "タイトルテキスト"
+    "title_text": "タイトルテキスト",
+    "page_title": "ページタイトル"
   },
   "action_type": {
     "deposit": "入金",

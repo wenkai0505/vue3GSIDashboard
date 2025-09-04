@@ -428,6 +428,8 @@ export default {
     "confirm_reject_payment": "Sahkan penolakan pembayaran?",
     "once_confirmed_not": "Setelah disahkan, transaksi akan dianggap gagal dan tidak boleh dipulihkan. Sila pastikan anda belum membuat pembayaran.",
     "opening_method": "Tetapan Kaedah Pembukaan",
+    "deposit_number_merchant": "Bilangan Deposit Merchant ID",
+    "withdrawal_number_merchant": "Bilangan Pengeluaran Merchant ID",
     "changePassword": {
       "original_password": "Kata Laluan Asal",
       "new_password": "Kata Laluan Baharu",

@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "確定拒絕付款？",
     "once_confirmed_not": "確認後將視為交易失敗，無法恢復請確認尚未付款。",
     "opening_method": "開啟方式設定",
+    "deposit_number_merchant": "存款筆數商戶ID",
+    "withdrawal_number_merchant": "提款筆數商戶ID",
     "changePassword": {
       "original_password": "原始密碼",
       "new_password": "新密碼",
@@ -1504,7 +1506,8 @@ export default {
     "text": "文字",
     "image": "圖片",
     "game_entrance": "遊戲路口",
-    "title_text": "標題文字"
+    "title_text": "標題文字",
+    "page_title": "頁面標題"
   },
   "action_type": {
     "deposit": "存款",
