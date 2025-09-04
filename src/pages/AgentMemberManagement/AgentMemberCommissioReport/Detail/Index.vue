@@ -14,14 +14,16 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="parent_account" :props="props" @click="onAction(props.row)">
-                <span v-if="props.row.next_level_member_count > 0" class="text-blue cursor-pointer">
-                  {{ props.row.member_account }}
-                </span>
-                <span v-else>
-                  {{ props.row.member_account }}
-                </span>
+              <q-td
+                key="parent_account"
+                :props="props"
+                v-if="props.row.next_level_member_count > 0"
+                class="text-blue cursor-pointer"
+                @click="onAction(props.row)"
+              >
+                {{ props.row.member_account }}
               </q-td>
+              <q-td v-else> {{ props.row.member_account }}</q-td>
 
               <q-td key="next_level_member_count" :props="props">
                 {{ props.row.next_level_member_count }}
