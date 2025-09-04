@@ -1,6 +1,6 @@
 <template>
   <!-- 今日熱門供應商 -->
-  <q-card>
+  <q-card style="min-height: 406px">
     <q-card-section class="q-pb-none">
       <div class="text-grey-8 text-bold row items-center dash-title">
         <span>{{ datas && datas.label ? $t(datas.label) : $t("common.unknow") }}</span>

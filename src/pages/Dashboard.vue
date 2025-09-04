@@ -128,8 +128,8 @@
               :key="key"
               class="dash-btn"
               :flat="range !== statisticsRange"
-              :color="range === statisticsRange ? 'success' : ''"
-              :text-color="range === statisticsRange ? 'white' : 'success'"
+              :color="range === statisticsRange ? 'success2' : ''"
+              :text-color="range === statisticsRange ? 'white' : 'success2'"
               :label="$t('common.num_day', { num: range })"
               @click="statisticsRange = range"
             />
