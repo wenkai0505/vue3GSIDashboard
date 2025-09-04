@@ -611,9 +611,9 @@ export function useCms() {
       cmsForm.value.setting.product_entrance_type = 0
       cmsForm.value.setting.product_integration_id = 0
     }
-    let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    //let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
 
-    await search(payload)
+    await search(cmsForm.value)
     isLoading.value = false
     if (status.value) {
       $q.notify({
@@ -632,11 +632,10 @@ export function useCms() {
   async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
-    let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
-    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
-    /*
-    payload = removePrefixDeep(payload, `gsi/dev/devm/`)*/
-    await search(payload)
+    /*let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)*/
+
+    await search(cmsForm.value)
     isLoading.value = false
     if (status.value) {
       $q.notify({
