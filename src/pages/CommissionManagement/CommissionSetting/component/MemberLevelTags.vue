@@ -1,13 +1,12 @@
 <template>
-  <q-card-section class="q-pb-xs">
-    <!-- 派發會員層級 -->
+  <div>
     <SelectAllOptionGroup
       :parentValue="parentValue"
       :group-options="memberLevels.list"
       @update:parentValue="handelMemberLevelTags"
-      :title="$t('common.distribute_membership_levels')"
+      :is-column="isColumn"
     />
-  </q-card-section>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -26,6 +25,10 @@
       type: Array<any>,
       required: true,
       default: () => ({})
+    },
+    isColumn: {
+      type: Boolean,
+      default: false
     }
   })
   const memberLevels = reactive<{

@@ -75,10 +75,6 @@
   }
 }
 
-.q-tab-panels {
-  background-color: transparent !important;
-}
-
 .edit-input {
   border: 0.0625rem solid #c2c2ca;
   border-radius: 0.25rem;
@@ -104,16 +100,22 @@
 }
 
 .audit-multiple-container {
-  max-width: 175px;
-  border: 0.0625rem solid #999;
+  max-width: 10.9375rem;
+  border: 1px solid #999;
+  border-top-left-radius: .25rem;
+  border-bottom-left-radius: .25rem;
+  border-top-right-radius: .25rem;
+  border-bottom-right-radius: .25rem;
+  background-color: #fff;
 
   .q-btn {
-    height: 1.25rem;
-    background-color: #f3f4ff;
-    font-size: 0.625rem;
+    width: 2.25rem;
+    height: 2.5rem;
+    font-size: .625rem;
   }
 
   .audit-multiple {
+    max-width: 4.875rem;
     border-left: 0.0625rem solid #999;
     border-right: 0.0625rem solid #999;
 

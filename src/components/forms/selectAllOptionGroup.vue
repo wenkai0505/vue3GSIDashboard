@@ -30,10 +30,11 @@
           :label="checkboxLabel"
           :disable="readOnly"
           @update:model-value="toggleSelectAll"
+          class="q-mb-xs"
         />
       </div>
 
-      <div class="row">
+      <div :class="props.isColumn ? 'column' : 'row'">
         <q-checkbox
           v-for="item in groupOptions"
           :key="item.value"
@@ -42,7 +43,7 @@
           :val="item.value"
           :disable="disableArray ? disableValue(item.value) : readOnly"
           :class="{ 'button-style': itemButtonStyle }"
-          class="q-mr-xl"
+          class="q-mr-xl q-mb-xs"
         >
           <img v-if="openSelectIcon" :src="item.iconLink" />
         </q-checkbox>
@@ -117,6 +118,10 @@
       type: Array<any>,
       required: false,
       default: () => []
+    },
+    isColumn: {
+      type: Boolean,
+      default: false
     }
   })
   const { parentValue, groupOptions, selectAllLabel, disableArray } = toRefs(props)

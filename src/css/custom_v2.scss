@@ -710,7 +710,6 @@ div:has(.side-menu-icon) {
   font-size: 12px;
 }
 
-
 .text-red {
   color: red;
 }
@@ -888,17 +887,16 @@ div:has(.side-menu-icon) {
     margin-top: 1%;
 
     .q-checkbox__inner {
-      width: 20px;
-      min-width: 14px;
-      height: 20px;
-
-
+      width: .875rem;
+      min-width: .875rem;
+      height: .875rem;
+      margin-right: .1875rem;
 
       .q-checkbox__bg {
-        top: 7%;
+        top: 0%;
         left: 0%;
-        width: 80%;
-        height: 80%;
+        width: .875rem;
+        height: .875rem;
       }
     }
   }
@@ -953,9 +951,10 @@ div:has(.side-menu-icon) {
 .edit_area_style1 {
   background: #fcf8ff;
   border-radius: .625rem;
-  padding-left: 1.25rem;
+  padding-left: 0px;
   width: 100%;
   margin-top: 1%;
+  margin-left: 0px;
   padding-bottom: 1%;
 
   .q-card {

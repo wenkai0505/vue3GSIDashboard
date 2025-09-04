@@ -173,7 +173,7 @@
         </div>
       </q-card-section>
 
-      <div class="member_edit">
+      <div class="member_edit" style="padding-left: 20px">
         <!-- 會員標籤 -->
         <div class="q-pt-lg">
           <div class="edit_title">{{ $t("table_header.member_tag") }}</div>

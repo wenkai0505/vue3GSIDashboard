@@ -43,15 +43,16 @@
                       outline
                       borderless
                       :placeholder="$t('common.please_enter_content')"
+                      class="bg-white"
                     />
                   </div>
                 </q-tab-panel>
               </q-tab-panels>
             </div>
           </div>
-          <div class="row q-mb-sm q-px-sm edit_area_style1">
+          <div class="row q-col-gutter-md q-mb-sm edit_area_style1">
             <!-- 結算週期 -->
-            <q-card class="col-4 bg-transparent q-pt-md">
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
               <div>
                 <p class="h7-bold">{{ $t("table_header.settle_cycle") }}</p>
               </div>
@@ -144,7 +145,7 @@
               </q-card-actions>
             </q-card>
             <!-- 結算週期 -->
-            <q-card class="col-4 bg-transparent q-pt-md">
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
               <div>
                 <p class="h7-bold">{{ $t("common.effective_time") }}</p>
               </div>
@@ -156,57 +157,64 @@
                   :label="''"
                   :outlined="true"
                   style="width: 98%"
+                  class="bg-white"
                 />
               </q-card-actions>
             </q-card>
-          </div>
-
-          <!-- 派發方式 -->
-          <div class="row items-center q-mt-md">
-            <div class="q-mr-md text-bold">{{ $t("table_header.reward_type") }}</div>
-            <div class="text-bold row items-center">
-              <div class="col">
-                <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
+            <!-- 派發方式 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.reward_type") }}</p>
               </div>
-            </div>
-          </div>
-          <div class="row items-center q-mt-md" v-if="walletSwitch">
-            <div class="q-mr-md text-bold">{{ $t("edit_form.bonus_type") }}</div>
-            <div class="text-bold row items-center">
-              <q-select
-                v-model="formData.wallet_type"
-                :options="bounsDropdownList"
-                class="edit-input"
-                outlined
-                dense
-                emit-value
-                map-options
-                standout="bg-white text-black"
-              />
-            </div>
-          </div>
-          <div class="row items-center q-mt-md">
-            <!-- 稽核倍數 -->
-            <label class="q-mr-md text-bold">{{ $t("edit_form.audit_multiple") }}</label>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList">
+                </q-option-group>
+              </q-card-actions>
+            </q-card>
 
-            <div class="row items-center no-wrap audit-multiple-container">
-              <q-btn size="md" square flat @click="subStep">-</q-btn>
-              <q-number
-                v-model="formData.audit_rate"
-                :options="generalOptions"
-                dense
-                borderless
-                square
-                class="audit-multiple"
-              />
-              <q-btn size="md" square flat @click="addStep">+</q-btn>
-            </div>
-          </div>
-          <!-- 盈虧 -->
-          <div class="row items-center q-mt-md">
-            <div class="q-mr-md text-bold">{{ $t("table_header.reward_type") }}</div>
-            <div class="text-bold row items-center">
-              <div class="col">
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("edit_form.bonus_type") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <q-select
+                  v-model="formData.wallet_type"
+                  :options="bounsDropdownList"
+                  class="default-input bg-white"
+                  outlined
+                  dense
+                  emit-value
+                  map-options
+                  style="max-width: 18.75rem"
+                />
+              </q-card-actions>
+            </q-card>
+            <!-- 稽核倍數 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("edit_form.bonus_type") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <div class="row items-center no-wrap audit-multiple-container">
+                  <q-btn size="md" square flat @click="subStep" class="q-left">-</q-btn>
+                  <q-number
+                    v-model="formData.audit_rate"
+                    :options="generalOptions"
+                    dense
+                    borderless
+                    square
+                    class="audit-multiple"
+                  />
+                  <q-btn size="md" square flat @click="addStep" class="q-right">+</q-btn>
+                </div>
+              </q-card-actions>
+            </q-card>
+            <!-- 盈虧 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.reward_type") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
                 <q-option-group
                   v-model="formData.calculate_type"
                   color="primary"
@@ -214,20 +222,32 @@
                     { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
                     { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
                   ]"
-                  inline
-                />
+                >
+                </q-option-group>
+              </q-card-actions>
+            </q-card>
+
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
               </div>
-            </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <MemberLevelTags
+                  :parent-value="formData.level_ids"
+                  @update:parentValue="handelMemberLevelTags"
+                  :is-column="true"
+                />
+              </q-card-actions>
+            </q-card>
+            <q-card class="col-4 bg-transparent q-pt-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.member_tag") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <memberTagOption :parent-value="formData.label_ids" @update:labelValue="handelMergeTags" />
+              </q-card-actions>
+            </q-card>
           </div>
-        </q-card-section>
-        <q-card-section class="q-pa-none">
-          <MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />
-          <BlockTags
-            :parent-value="formData.label_ids"
-            :showTitle="true"
-            @update:labelValue="handelMergeTags"
-            v-if="!spinShow"
-          />
         </q-card-section>
 
         <q-card-section>
@@ -482,6 +502,7 @@
   import { Enums } from "@/utils/constants/gameType"
   import BlockTags from "./component/BlockTags.vue"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
+
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useDecimal } from "@/hook/useDecimal"
@@ -1086,7 +1107,7 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
-
+  @import "@/css/setting.scss";
   .radio-group {
     display: flex;
     flex-direction: column;
