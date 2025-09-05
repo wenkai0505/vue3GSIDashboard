@@ -142,184 +142,15 @@ export function useCms() {
       // TODO: 刪除假資料
       if (type === CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER) {
         payload = {
-          nested_entrance: [
-            {
-              type: 1,
-              lang: {
-                en: "Epic Ape en",
-                jp: "Epic Ape jp",
-                "zh-cn": "Epic Ape cn",
-                "zh-tw": "Epic Ape tw"
-              },
-              payload: {
-                product_integration_id: 1,
-                game_type: 1,
-                product_code: 1006,
-                game_code: "vs10gbseries",
-                alt_tag: "slider 01"
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/bd69e73a-df2a-412f-bf53-2e83b1a75307.png",
-              img: "",
-              is_editable: true,
-              sort: 1
-            },
-            {
-              type: 2,
-              lang: {
-                en: "live en",
-                jp: "live jp",
-                "zh-cn": "live cn",
-                "zh-tw": "live tw"
-              },
-              payload: {
-                game_type: 2,
-                cms_product_category_id: 0
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/73995368-7b00-444a-a670-2649f4849394.png",
-              img: "",
-              is_editable: true,
-              sort: 2
-            },
-            {
-              type: 3,
-              lang: {
-                en: "google en",
-                jp: "google jp",
-                "zh-cn": "google cn",
-                "zh-tw": "google tw"
-              },
-              payload: {
-                link: "https://google.com",
-                opening_method: 0
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/520f284f-8bf6-47c7-a896-b7186ea4f90c.png",
-              img: "",
-              is_editable: true,
-              sort: 3
-            }
-          ]
+          nested_entrance: [initEntrance()]
         }
       }
       if (type === CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE) {
         payload = {
-          nested_entrance: [
-            {
-              type: 1,
-              lang: {
-                en: "Epic Ape en",
-                jp: "Epic Ape jp",
-                "zh-cn": "Epic Ape cn",
-                "zh-tw": "Epic Ape tw"
-              },
-              payload: {
-                product_integration_id: 1,
-                game_type: 1,
-                product_code: 1006,
-                game_code: "vs10gbseries",
-                alt_tag: "slider 01"
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/bd69e73a-df2a-412f-bf53-2e83b1a75307.png",
-              img: "",
-              is_editable: true,
-              sort: 1
-            },
-            {
-              type: 2,
-              lang: {
-                en: "live en",
-                jp: "live jp",
-                "zh-cn": "live cn",
-                "zh-tw": "live tw"
-              },
-              payload: {
-                game_type: 2,
-                cms_product_category_id: 0
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/73995368-7b00-444a-a670-2649f4849394.png",
-              img: "",
-              is_editable: true,
-              sort: 2
-            },
-            {
-              type: 3,
-              lang: {
-                en: "google en",
-                jp: "google jp",
-                "zh-cn": "google cn",
-                "zh-tw": "google tw"
-              },
-              payload: {
-                link: "https://google.com",
-                opening_method: 0
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/520f284f-8bf6-47c7-a896-b7186ea4f90c.png",
-              img: "",
-              is_editable: true,
-              sort: 3
-            },
-            {
-              type: 4,
-              lang: {
-                en: "lock en",
-                "zh-tw": "lock tw",
-                "zh-cn": "lock cn",
-                jp: "lock jp"
-              },
-              payload: {
-                link_id: 79,
-                did: "lock"
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/225287b3-f941-4688-8fdb-3966d9e09018.png",
-              img: "",
-              is_editable: true,
-              sort: 4
-            },
-            {
-              type: 5,
-              lang: {
-                en: "promotion en",
-                "zh-tw": "promotion tw",
-                "zh-cn": "promotion cn",
-                jp: "promotion jp"
-              },
-              payload: {
-                link_id: 16,
-                did: "promotion"
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/1e2fdd7f-f0a9-4489-a2e2-7c46be6236e7.png",
-              img: "",
-              is_editable: true,
-              sort: 5
-            },
-            {
-              type: 6,
-              lang: {
-                en: "live chat en",
-                "zh-tw": "live chat tw",
-                "zh-cn": "live chat cn",
-                jp: "live chat jp"
-              },
-              payload: {
-                link_id: 1,
-                did: "Unus Live Chat"
-              },
-              img_path: "uploads/cms_setting_entrance/imgs/79/228c8bff-0515-4a4b-b8f2-77b77e80b881.png",
-              img: "",
-              is_editable: true,
-              sort: 6
-            }
-          ]
+          row_show: 3,
+          nested_entrance: [initEntrance()]
         }
       }
-      /**
-       *     page: langList.value.map((e) => {
-      return {
-        lang: e.label,
-        title: "",
-        content: ""
-      }
-    }),
-       */
       if (type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT) {
         payload = {
           page: clone(pageLangObj.value)
@@ -548,9 +379,15 @@ export function useCms() {
     }
   }
 
-  async function addCmsFormEntrance() {
+  function initEntrance() {
     const deepCloneEntrance = clone(emptyCmsEntrance.value)
-    await handleEntranceType(deepCloneEntrance)
+    handleEntranceType(deepCloneEntrance)
+
+    return deepCloneEntrance
+  }
+
+  function addCmsFormEntrance() {
+    const deepCloneEntrance = initEntrance()
     cmsForm.value.entrance.push(deepCloneEntrance)
     /*
     if (cmsForm.value.type === CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
@@ -692,6 +529,24 @@ export function useCms() {
       Object.keys(titleLangObj.value).forEach((key: string) => {
         sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
       })
+
+      if (e.payload.nested_entrance) {
+        e.payload.nested_entrance = e.payload.nested_entrance.map((subEntrance) => {
+          const sortedSubEntranceLang: { [key: string]: string } = {}
+          Object.keys(titleLangObj.value).forEach((key: string) => {
+            sortedSubEntranceLang[key] = subEntrance.lang[key as keyof typeof subEntrance.lang] || ""
+          })
+          subEntrance.lang = sortedSubEntranceLang
+          // TODO: 有時間做s3上傳要改成 進出都是path
+          subEntrance.img = formatImg({
+            base64: subEntrance.img,
+            path: subEntrance.img_path,
+            updatedTime: subEntrance.updated_time
+          })
+          return subEntrance
+        })
+      }
+
       return {
         type: e.type,
         payload: e.payload,
@@ -854,9 +709,17 @@ export function useCms() {
     if (cmsForm.value.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
       cmsForm.value.entrance = cmsForm.value.entrance.map((entrance, index) => {
         entrance.sort = index + 1
+
+        if (entrance.payload.nested_entrance) {
+          entrance.payload.nested_entrance.map((subEntrance, subEntranceIndex) => {
+            subEntrance.sort = subEntranceIndex + 1
+            return subEntrance
+          })
+        }
         return entrance
       })
     }
+
     let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
 
     await search(payload)
@@ -881,6 +744,13 @@ export function useCms() {
     if (cmsForm.value.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
       cmsForm.value.entrance = cmsForm.value.entrance.map((entrance, index) => {
         entrance.sort = index + 1
+
+        if (entrance.payload.nested_entrance) {
+          entrance.payload.nested_entrance.map((subEntrance, subEntranceIndex) => {
+            subEntrance.sort = subEntranceIndex + 1
+            return subEntrance
+          })
+        }
         return entrance
       })
     }
@@ -998,7 +868,6 @@ export function useCms() {
     })
   }
   async function handleEntranceType(item: Request.CmsEntranceItem) {
-    // TODO: 內部頁面
     switch (item.type) {
       case CMS_ENTRANCE_TYPE.Enums.GAME_LINK:
         /*舊版
@@ -1135,6 +1004,9 @@ export function useCms() {
 
     /** 初始化cme detail */
     initCmsForm,
+
+    /** 初始化entrance */
+    initEntrance,
 
     /** 新增自訂入口 */
     addCmsFormEntrance,

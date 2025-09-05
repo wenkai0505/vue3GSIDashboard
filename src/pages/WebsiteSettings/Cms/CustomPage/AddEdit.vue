@@ -4,7 +4,7 @@
 
     <q-form @submit="handleSubmit">
       <q-card flat class="cms-custom-page-wrapper">
-        <!-- 標題 -->
+        <!-- 頁面標題 -->
         <q-card-section class="cms-custom-page-header flex items-center gap-4">
           <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.page_title") }}</h3>
           <q-input
@@ -18,8 +18,8 @@
             hide-bottom-space
           ></q-input>
         </q-card-section>
-        <!-- 標題 -->
-        <q-card-section class="cms-custom-page-header flex items-center gap-4">
+        <!-- 頁面網址 -->
+        <q-card-section v-if="isEditMode" class="cms-custom-page-header flex items-center gap-4">
           <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.page_url") }}</h3>
           <div>cmspage/{{ cmsId }}</div>
         </q-card-section>
@@ -85,6 +85,7 @@
     v-model="customComponentDialog"
     :configs="dialogConfigs.customComponent"
     :loading="customComponentLoading"
+    max-width="58rem"
   >
     <template #mainContent>
       <EditComponents :entrance="dialogData.entrance" />

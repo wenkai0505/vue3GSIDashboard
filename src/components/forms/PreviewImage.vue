@@ -38,9 +38,13 @@
   import { QFile, useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useImage } from "@/hook/useImage"
+  import { useS3Upload } from "src/composables/useS3Upload"
+
   const $q = useQuasar()
   const { t } = useI18n()
   const { addQrcodeDefault } = useImage()
+  const { S3_STORAGE_CATEGORY, uploadSingleFile } = useS3Upload()
+
   const props = defineProps({
     parentImage: {
       type: String,
@@ -87,6 +91,11 @@
       default: ""
     },
     imgWidth: {
+      type: String,
+      required: false,
+      default: ""
+    },
+    s3StorageCategory: {
       type: String,
       required: false,
       default: ""

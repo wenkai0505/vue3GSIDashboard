@@ -26,6 +26,7 @@ import {
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
   CMS_ENTRANCE_TYPE,
+  CMS_PAGE_COMPONENT_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
@@ -2404,11 +2405,18 @@ export type CmsSettingItem = {
 
 export type CmsEntranceItem = {
   lang: CmsLangTitle
+  img?: string
   img_path: string
   img_base64: string
-  type: CMS_ENTRANCE_TYPE.Enums
+  type: CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums
   updated_time: number
   payload: {
+    nested_entrance?: CmsEntranceItem[] // 嵌套 entrance
+    page?: CmsPageItem[] // 嵌套 page
+    row_show?: number // 每列數量
+    row_num?: number // 列數
+    alt_tag?: string
+    game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
     product_code?: number
     game_code?: string
     game_type?: GAME_TYPE.Enums | number

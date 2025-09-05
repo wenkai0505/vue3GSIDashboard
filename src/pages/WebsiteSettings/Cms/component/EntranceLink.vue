@@ -1,4 +1,7 @@
 <template>
+  <div v-if="CMS_PAGE_COMPONENT_TYPE.AltTag[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums]" class="entrance-link">
+    <q-input v-model="entrance.payload.alt_tag" dense outlined class="cms-form-input" placeholder="ALT TAG"> </q-input>
+  </div>
   <div class="entrance-link">
     <q-select
       v-model="modelValue"
@@ -294,6 +297,11 @@
     },
     type: {
       type: [Number],
+      required: false,
+      default: () => 0
+    },
+    mainEntranceType: {
+      type: Number as PropType<CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums | 0>,
       required: false,
       default: () => 0
     },

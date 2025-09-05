@@ -1,10 +1,5 @@
 <template>
-  <template v-if="props.entrance.type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT">
-    <EditComponentText :entrance="props.entrance" />
-  </template>
-  <template v-else>
-    {{ entrance }}
-  </template>
+  <component :is="componentMap[props.entrance.type as CMS_PAGE_COMPONENT_TYPE.Enums]" :entrance="props.entrance" />
 </template>
 
 <script setup lang="ts">
@@ -12,6 +7,7 @@
   import type * as Request from "src/api/request.type"
   import { CMS_PAGE_COMPONENT_TYPE } from "src/utils/constants"
   import EditComponentText from "./Text.vue"
+  import EditComponentSlider from "./Slider.vue"
 
   const props = defineProps({
     entrance: {
@@ -22,6 +18,13 @@
       }
     }
   })
+
+  const componentMap = {
+    [CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER]: EditComponentSlider,
+    [CMS_PAGE_COMPONENT_TYPE.Enums.TEXT]: EditComponentText,
+    [CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE]: EditComponentText,
+    [CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE]: EditComponentText
+  }
 </script>
 
 <style scoped lang="scss"></style>

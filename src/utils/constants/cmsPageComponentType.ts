@@ -31,3 +31,9 @@ export const Label: Record<Enums, string> = {
   [Enums.IMAGE]: "",
   [Enums.GAME_ENTRANCE]: ""
 }
+export const AltTag: Record<Enums, boolean> = {
+  [Enums.SLIDER]: true,
+  [Enums.TEXT]: false,
+  [Enums.IMAGE]: true,
+  [Enums.GAME_ENTRANCE]: false
+}
