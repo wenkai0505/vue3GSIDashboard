@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("table_header.game_site") }}
+  </p>
   <!-- 遊戲場地 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('table_header.game_site')"
     :list="dropdownData.list"
   />
 </template>
@@ -19,6 +21,9 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { getGameSiteList } from "@/api/member"
+  import { useI18n } from "vue-i18n"
+
+  const { t } = useI18n()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */

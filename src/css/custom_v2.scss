@@ -365,6 +365,16 @@ div:has(.side-menu-icon) {
 
 .queryForm {
 
+  .q-radio__inner,
+  .q-checkbox__inner {
+    font-size: 25px;
+  }
+
+  .q-option-group {
+    position: relative;
+    top: 26%;
+  }
+
   .q-field {
 
     .q-field__label,
@@ -376,6 +386,11 @@ div:has(.side-menu-icon) {
 
     .q-field__control {
       border-radius: 5px;
+
+      &:before {
+        border: 1px solid rgba(0, 0, 0, 0.24);
+        transition: border-color 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+      }
 
       &:hover:before {
         border: none !important;
@@ -1072,4 +1087,9 @@ div:has(.side-menu-icon) {
     }
   }
 
+}
+
+
+.custom-hide {
+  border-radius: 10px;
 }

@@ -92,8 +92,8 @@
             class="dropdownWrapper"
             @show="avatarOpen = true"
             @hide="avatarOpen = false"
-            anchor="bottom right"
-            self="top right"
+            anchor="bottom middle"
+            self="top middle"
           >
             <q-list>
               <q-item
