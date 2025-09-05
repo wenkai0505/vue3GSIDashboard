@@ -2,7 +2,7 @@
   <div class="q-py-md">
     <div class="row items-center">
       <div class="col">
-        <div class="row items-center">
+        <div class="row items-center" style="color: rgba(83, 82, 82, 1)">
           {{
             $t("common.first_last_and_total", {
               first: (pageModel - 1) * perPageModel + 1,
@@ -15,8 +15,8 @@
             :options="perPageList"
             dense
             outlined
-            style="min-width: 100px"
-            class="q-pl-md"
+            style="min-width: 100px; width: 23%"
+            class="q-pl-md default-input"
             :display-value="`${$t('common.perpage_and_page', { perPage: perPageModel })}`"
           />
         </div>
@@ -30,7 +30,7 @@
             :max-pages="6"
             direction-links
             outline
-            color="success"
+            color="success2"
           />
         </div>
       </div>
@@ -182,4 +182,17 @@
   // ::v-deep(.q-field__control) {
   //   border-radius: 7px;
   // }
+  ::v-deep(.q-btn--outline:before) {
+    background: transparent !important;
+    border: 0;
+  }
+  ::v-deep(.q-btn-item, .q-field__native) {
+    color: rgba(83, 82, 82, 1);
+  }
+  ::v-deep(.q-field__native) {
+    color: rgba(83, 82, 82, 1);
+  }
+  ::v-deep(.text-white) {
+    color: white !important;
+  }
 </style>
