@@ -1,0 +1,432 @@
+<template>
+  <SubPage :action-label-i18n-key="message" class="q-mt-md" :custom-back-func="onBackTo" />
+
+  <div class="q-pa-md">
+    <div class="row q-col-gutter-md">
+      <div class="col-12 col-md-12 q-pb-lg">
+        <p class="text-subtitle2">{{ $t("table_header.kol_analysis") }}({{ analysis_info.kol.account }})</p>
+        <q-markup-table square separator="none" class="q-mt-md">
+          <thead>
+            <tr>
+              <th>{{ $t("table_header.account") }}</th>
+              <th>{{ $t("table_header.followers_count") }}</th>
+              <th>{{ $t("table_header.posts_count") }}</th>
+              <th>{{ $t("table_header.reach") }}</th>
+              <th>{{ $t("table_header.impressions") }}</th>
+              <th>{{ $t("table_header.engagement_rate") }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ analysis_info.kol.account }}</td>
+              <td>{{ moneyFormat(analysis_info.kol.following) }}</td>
+              <td>{{ moneyFormat(analysis_info.kol.posts) }}</td>
+              <td>{{ moneyFormat(analysis_info.reach_count) }}</td>
+              <td>{{ moneyFormat(analysis_info.impression) }}</td>
+              <td>{{ analysis_info.engagement_rate }}%</td>
+            </tr>
+          </tbody>
+        </q-markup-table>
+      </div>
+      <div class="col-12 col-md-12 q-pb-lg">
+        <p class="text-subtitle2">
+          {{ $t("table_header.post_performance_analysis") }}({{ analysis_info.kol.account }})
+        </p>
+        <q-markup-table square separator="none" class="q-mt-md">
+          <thead>
+            <tr>
+              <th>{{ $t("table_header.date") }}</th>
+              <th>{{ $t("table_header.post_likes") }}</th>
+              <th>{{ $t("table_header.number_of_comments") }}</th>
+              <th>{{ $t("table_header.reach") }}</th>
+              <th>{{ $t("table_header.operate") }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item, keys) in posts" :key="keys">
+              <td>{{ parseDate(item.date) }}</td>
+              <td>{{ moneyFormat(item.like_count) }}</td>
+              <td>{{ moneyFormat(item.comment_count) }}</td>
+              <td>{{ moneyFormat(item.reach_count) }}</td>
+              <td>
+                <q-btn flat fab-mini color="blue cursor-pointer" @click="onView(item.url)">
+                  {{ $t("btn.view_post") }} </q-btn
+                ><!--<q-btn flat fab-mini color="red cursor-pointer" @click="onDelete(item.post_id)">
+                  {{ $t("btn.delete_post") }}
+                </q-btn>-->
+              </td>
+            </tr>
+          </tbody>
+          <!-- 查無資料 -->
+          <template v-if="!posts.length">
+            <tr>
+              <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
+            </tr>
+            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+          </template>
+        </q-markup-table>
+      </div>
+      <div class="col-12 col-md-12 q-pb-lg">
+        <p class="text-subtitle2">{{ $t("table_header.kol_message_center") }}({{ analysis_info.kol.account }})</p>
+        <q-markup-table square separator="none" class="q-mt-md">
+          <thead>
+            <tr>
+              <th>{{ $t("table_header.follower_account") }}</th>
+              <th>{{ $t("table_header.ai_replies") }}</th>
+              <th>{{ $t("table_header.follower_messages") }}</th>
+              <th>{{ $t("table_header.chat_bot_cost") }}</th>
+              <th>{{ $t("table_header.operate") }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item, keys) in chats" :key="keys">
+              <td>{{ item.username }}</td>
+              <td>{{ moneyFormat(item.kol_message_count) }}</td>
+              <td>{{ moneyFormat(item.user_message_count) }}</td>
+              <td>US {{ moneyFormat(item.cost) }}</td>
+              <td>
+                <q-btn flat fab-mini color="blue cursor-pointer" @click="onChat(item)">
+                  {{ $t("btn.message_details") }}
+                  <span v-if="item.status === 'unread'" style="color: red" class="q-ml-sm">(NEW)</span>
+                </q-btn>
+              </td>
+            </tr>
+          </tbody>
+          <!-- 查無資料 -->
+          <template v-if="!chats.length">
+            <tr>
+              <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
+            </tr>
+            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+          </template>
+        </q-markup-table>
+      </div>
+    </div>
+  </div>
+  <dialog-comp
+    v-model="viewDialog"
+    :hide-scrolly="true"
+    :configs="dialogConfigs.view"
+    :loading="viewLoading"
+    max-width="62rem"
+  >
+    <template #label>
+      <div>{{ $t("btn.message_details") }}</div>
+    </template>
+    <template #mainContent>
+      <q-page class="row q-pa-md" style="height: 655px; max-height: 778px; min-height: 655px">
+        <div class="col-8 q-pr-md">
+          <q-scroll-area
+            ref="scrollAreaRef"
+            :thumb-style="thumbStyle"
+            class="q-pa-sm bg-grey-2"
+            style="height: 100%; border-radius: 8px"
+          >
+            <div class="q-mb-md" ref="chatScrollInner">
+              <q-chat-message
+                v-for="message in chatMessages"
+                :text="[message.content]"
+                :sent="message.sender_type === 'user'"
+                :received="message.sender_type === 'kol'"
+                :avatar="message.sender_type === 'kol' ? memberAvatar : undefined"
+                :bg-color="message.sender_type === 'kol' ? 'grey-4' : 'blue-1'"
+              />
+            </div>
+          </q-scroll-area>
+        </div>
+
+        <div class="col-4" style="border-left: 1px solid #ccc; padding-left: 16px">
+          <!--<div
+            class="text-caption q-mb-sm items-center"
+            style="font-size: 14px; color: gray; display: flex; justify-content: center"
+          >
+            2025-05-05 12:45
+          </div>-->
+          <q-card
+            class="q-pa-md items-center text-center"
+            style="width: 100%; background-color: rgba(240, 250, 255, 1)"
+          >
+            <q-avatar size="64px" class="q-mx-auto q-mb-sm" rounded>
+              <img src="~assets/images/common/member.png" />
+            </q-avatar>
+            <div class="text-subtitle2">{{ dialogData.view.follower_account }}</div>
+          </q-card>
+          <q-card
+            class="q-mt-md q-pa-sm"
+            style="border: 1px solid #b3e5fc; background-color: white; border-radius: 8px; box-shadow: none"
+          >
+            <div class="q-pa-sm">
+              <div class="text-body2 q-mb-xs">
+                {{ $t("table_header.total_messages") }}：{{ dialogData.view.total_message_count }}
+              </div>
+              <div class="text-body2 q-mb-xs">
+                {{ $t("table_header.ai_replies") }}：{{ dialogData.view.kol_message_count }}
+              </div>
+              <div class="text-body2 q-mb-xs">
+                {{ $t("table_header.follower_messages") }}：{{ dialogData.view.user_message_count }}
+              </div>
+              <div class="text-body2">{{ $t("table_header.chat_bot_cost") }}：US {{ dialogData.view.cost }}</div>
+            </div>
+          </q-card>
+        </div>
+      </q-page>
+    </template>
+  </dialog-comp>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.delete_post") }}</div>
+    </template>
+  </dialog-comp>
+</template>
+
+<script lang="ts" setup>
+  import type * as Response from "@/api/response.type"
+  import { onMounted, ref, reactive, computed, nextTick, onUnmounted } from "vue"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { useRouter, useRoute } from "vue-router"
+  import SubPage from "layouts/SubPage/Index.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { getKolDetail, deleteKolPost, updateKolNewStatu } from "@/api/ai"
+  import { useDialog } from "src/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { usePermission } from "@/hook/usePermission"
+  import memberAvatar from "@/assets/images/common/member.png"
+  const { t } = useI18n()
+  const { moneyFormat, parseDate } = useCommon()
+  const router = useRouter()
+  const route = useRoute()
+
+  const $q = useQuasar()
+
+  const { permission } = usePermission()
+
+  const isLoading = ref(false)
+  const thumbStyle = {
+    right: "0px",
+    borderRadius: "5px",
+    backgroundColor: "#6332C4",
+    width: "5px",
+    opacity: 1
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    view: {
+      type: DialogType.VIEW,
+      useActions: false
+    },
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+
+  const dialogData = reactive<{
+    remove: {
+      id?: number
+    }
+    view: {
+      chatData: any[]
+      follower_account: string
+      total_message_count: number | string
+      kol_message_count: number | string
+      user_message_count: number | string
+      cost: number | string
+    }
+  }>({
+    remove: { id: 0 },
+    view: {
+      chatData: [],
+      follower_account: "",
+      total_message_count: 0,
+      kol_message_count: 0,
+      user_message_count: 0,
+      cost: 0
+    }
+  })
+
+  const analysis_info = ref<Response.AiKolAnalysisInfo["analysis_info"]>({
+    kol: {
+      account: "",
+      followers: 0,
+      following: 0,
+      posts: 0
+    },
+    reach_count: 0,
+    impression: 0,
+    engagement_rate: 0
+  })
+  const posts = ref<Response.AiKolAnalysisInfo["posts"]>([])
+  const chats = ref<Response.AiKolAnalysisInfo["chats"]["individual"]>([])
+  const chatMessages = ref<Response.AiKolAnalysisInfo["message"]>([])
+
+  const message = computed(() => {
+    return analysis_info.value.kol.account
+  })
+
+  let tiimer: any
+
+  onMounted(async () => {
+    getDetail()
+    tiimer = setInterval(getDetail, 5000)
+  })
+
+  onUnmounted(() => {
+    clearInterval(tiimer)
+  })
+  function onBackTo() {
+    router.push({
+      name: "AiKolOverview"
+    })
+  }
+  const scrollAreaRef = ref(null)
+  let kolId = ref("")
+
+  async function getDetail() {
+    const id = route.params.id as string
+    const res = await getKolDetail(id)
+    if (res.code === 0) {
+      analysis_info.value = res.data.analysis_info
+      posts.value = res.data.posts
+      chats.value = res.data.chats.individual
+      /* await nextTick()
+      setTimeout(() => {
+        if (scrollAreaRef.value) {
+          scrollAreaRef.value.setScrollPosition("vertical", 9999)
+        }
+      }, 300)*/
+      if (kolId.value !== "") {
+        const result: any = chats.value.find((item: any) => item.id === kolId.value)
+        const kolRoles = new Set(["KOL"])
+        chatMessages.value = result.chat.map((item: { role: string }) => ({
+          ...item,
+          sender_type: kolRoles.has(item.role) ? "kol" : "user"
+        }))
+        dialogData.view.follower_account = result.username
+        dialogData.view.kol_message_count = moneyFormat(result.kol_message_count)
+        dialogData.view.user_message_count = moneyFormat(result.user_message_count)
+        dialogData.view.cost = moneyFormat(result.cost)
+        dialogData.view.total_message_count = moneyFormat(result.total_message_count)
+      }
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+
+  async function onView(url: string) {
+    const popup = window.open(url, "_blank")
+    /*const res = await getKolPost(id)
+      if (res.code === 0) {
+        popup.location.href = res.data.post_url
+      } else {
+        if (popup) {
+          popup.close()
+        }
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 1000
+        })
+      }*/
+  }
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
+  } = useDialog()
+
+  function onDelete(id: number) {
+    dialogData.remove.id = id
+    openRemoveDialog(id)
+  }
+  async function handleRemove() {
+    openRemoveLoading()
+
+    const res = await deleteKolPost(dialogData.remove.id!)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeRemoveLoading()
+      closeRemove()
+      getDetail()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
+  async function onChat(item: any) {
+    kolId.value = item.id
+    const kolRoles = new Set(["KOL"])
+    chatMessages.value = item.chat.map((item: { role: string }) => ({
+      ...item,
+      sender_type: kolRoles.has(item.role) ? "kol" : "user"
+    }))
+    dialogData.view.follower_account = item.username
+    dialogData.view.kol_message_count = moneyFormat(item.kol_message_count)
+    dialogData.view.user_message_count = moneyFormat(item.user_message_count)
+    dialogData.view.cost = moneyFormat(item.cost)
+    dialogData.view.total_message_count = moneyFormat(item.total_message_count)
+    openViewDialog()
+
+    await nextTick()
+    setTimeout(() => {
+      if (scrollAreaRef.value) {
+        scrollAreaRef.value.setScrollPosition("vertical", 9999)
+      }
+    }, 300)
+
+    const res = await updateKolNewStatu(item.id)
+    if (res.code === 0) {
+      getDetail()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+
+    /*const res = await getKolMessage(item.chat_id)
+      if (res.code === 0) {
+        chatMessages.value = res.data.messages
+
+        openViewDialog()
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 1000
+        })
+      }*/
+  }
+</script>
+
+<style scoped>
+  @import "@/css/ai.scss";
+</style>

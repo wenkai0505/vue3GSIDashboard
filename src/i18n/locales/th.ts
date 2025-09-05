@@ -1506,7 +1506,8 @@ export default {
     "text": "ข้อความ",
     "image": "รูปภาพ",
     "game_entrance": "ทางเข้าเกม",
-    "title_text": "ข้อความหัวเรื่อง"
+    "title_text": "ข้อความหัวเรื่อง",
+    "page_title": "ชื่อหน้า"
   },
   "action_type": {
     "deposit": "เงินฝาก",

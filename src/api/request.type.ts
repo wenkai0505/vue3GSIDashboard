@@ -1175,27 +1175,27 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
-    allow_same_ip?: boolean
-    audit_rate: number
-    auto_payout: boolean
-    block_label_ids: number[]
-    category: number
-    end_date: string
-    game_type?: number[]
-    info: PromotionInfo[]
-    member_levels: number[]
-    offer_type: number
-    payment_gateway: number[]
-    prize_type: number
-    product_code?: number[]
-    reward: PromotionRewardItem[]
-    settlement_target?: number
-    settlement_type?: number
-    settlement_week?: number
-    show: boolean
-    start_date: string
-    type: number
-    wallet_type: number
+  allow_same_ip?: boolean
+  audit_rate: number
+  auto_payout: boolean
+  block_label_ids: number[]
+  category: number
+  end_date: string
+  game_type?: number[]
+  info: PromotionInfo[]
+  member_levels: number[]
+  offer_type: number
+  payment_gateway: number[]
+  prize_type: number
+  product_code?: number[]
+  reward: PromotionRewardItem[]
+  settlement_target?: number
+  settlement_type?: number
+  settlement_week?: number
+  show: boolean
+  start_date: string
+  type: number
+  wallet_type: number
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -1991,6 +1991,27 @@ export type GetCollaborationDomain = BaseRequest & {
   title: string
   offset: number
   size: number
+}
+
+export type AiKolCreateImg = {
+  account: string
+  language_code: string | number
+  background_image_b64: string
+  pose_image_b64: string
+  outfit_image_b64: string
+  expression_image_b64: string
+  background_prompt: string
+  pose_prompt: string
+  outfit_prompt: string
+  expression_prompt: string
+  image_path: string
+  full_image_path: string
+  description: string
+}
+
+export type adMarketing = BaseRequest & {
+  marketing_budget: number
+  country: number
 }
 
 export type ShareholderProxyLevelItem = {

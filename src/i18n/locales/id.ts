@@ -1506,7 +1506,8 @@ export default {
     "text": "Teks",
     "image": "Gambar",
     "game_entrance": "Pintu Masuk Game",
-    "title_text": "Teks Judul"
+    "title_text": "Teks Judul",
+    "page_title": "Judul Halaman"
   },
   "action_type": {
     "deposit": "deposit",

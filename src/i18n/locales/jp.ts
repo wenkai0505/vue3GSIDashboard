@@ -1506,7 +1506,8 @@ export default {
     "text": "テキスト",
     "image": "画像",
     "game_entrance": "ゲーム入口",
-    "title_text": "タイトルテキスト"
+    "title_text": "タイトルテキスト",
+    "page_title": "ページタイトル"
   },
   "action_type": {
     "deposit": "入金",

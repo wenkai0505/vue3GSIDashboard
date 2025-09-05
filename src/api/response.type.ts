@@ -2483,6 +2483,90 @@ export type GiftQuota = {
   }
 }
 
+export type AiKolAccount = {
+  kols: {
+    account: string
+    remark: string
+    followers: number
+    following: number
+    posts: number
+  }[]
+}
+export type AiKolSystemInfo = {
+  system_info: {
+    total_message_count: number
+    total_ai_response_count: number
+    total_follower_request_count: number
+    chatbot_fee: number
+    status: number
+  }
+  follower_growth: {
+    date: string
+    follower_growth_data: {
+      account: string
+      followers: number
+    }[]
+  }
+}
+export type AiKolAnalysisInfo = {
+  analysis_info: {
+    kol: {
+      account: string
+      followers: number
+      following: number
+      posts: number
+    }
+    reach_count: number
+    impression: number
+    engagement_rate: number
+  }
+  posts: {
+    account: string
+    post_id: number
+    date: string
+    like_count: number
+    comment_count: number
+    reach_count: number
+  }[]
+  chats: {
+    individual: {
+      username: string
+      chat_id: number
+      kol_message_count: number
+      user_message_count: number
+      cost: number
+    }[]
+  }
+  message: {
+    sender_type: string
+    sender_name: string
+    content: number
+    sent_at: string
+  }[]
+}
+
+export type AiKolPost = {
+  account: string
+  language_code: string | number
+  post: number
+  background_image_b64: string
+  pose_image_b64: string
+  outfit_image_b64: string
+  expression_image_b64: string
+  background_prompt: string
+  pose_prompt: string
+  outfit_prompt: string
+  expression_prompt: string
+  image_path: string
+  full_image_path: string
+  description: string
+  captions: {
+    add_prompt: string
+    caption: string
+    post_id: string
+  }[]
+}
+
 export interface AIHelperEvent {
   [key: string]: any
   event: AI_HELPER_EVENT.Enums

@@ -1506,7 +1506,8 @@ export default {
     "text": "Texto",
     "image": "Imagem",
     "game_entrance": "Entrada do jogo",
-    "title_text": "Texto do título"
+    "title_text": "Texto do título",
+    "page_title": "Título da página"
   },
   "action_type": {
     "deposit": "depositar",

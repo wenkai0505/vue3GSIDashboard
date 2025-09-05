@@ -1506,7 +1506,8 @@ export default {
     "text": "Văn bản",
     "image": "Hình ảnh",
     "game_entrance": "Lối vào trò chơi",
-    "title_text": "Văn bản tiêu đề"
+    "title_text": "Văn bản tiêu đề",
+    "page_title": "Tiêu đề trang"
   },
   "action_type": {
     "deposit": "tiền gửi",

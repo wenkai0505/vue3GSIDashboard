@@ -1506,7 +1506,8 @@ export default {
     "text": "文字",
     "image": "圖片",
     "game_entrance": "遊戲路口",
-    "title_text": "標題文字"
+    "title_text": "標題文字",
+    "page_title": "頁面標題"
   },
   "action_type": {
     "deposit": "存款",
