@@ -990,6 +990,33 @@ div:has(.side-menu-icon) {
   }
 }
 
+/*新增*/
+.add_area_style {
+  width: 100%;
+  margin-top: 1%;
+  margin-left: 0px;
+  padding-bottom: 1%;
+
+  .q-card {
+    box-shadow: none;
+  }
+
+  .q-radio__inner {
+    width: 14px;
+    min-width: 14px;
+    height: 14px;
+    margin-right: 3px;
+
+    .q-radio__bg {
+      width: 14px;
+      height: 14px;
+      top: 0px;
+      left: 0px;
+    }
+  }
+}
+
+
 /*百分比大小調整*/
 .per-size {
   .q-field__marginal {

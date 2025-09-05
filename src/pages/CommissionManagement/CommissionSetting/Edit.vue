@@ -318,7 +318,7 @@
             <div class="col-12 col-md-6 q-col-gutter-md q-pa-md row items-end">
               <!-- 左側文字 + 下拉 -->
               <div class="col-6 col-md-5 column">
-                <div class="text-caption q-mb-xs">{{ $t("edit_form.set_by_category") }}</div>
+                <div class="bold h5-bold q-mb-xs">{{ $t("edit_form.set_by_category") }}</div>
                 <q-select
                   v-model="selectedGameType"
                   :options="filteredGameTypeDropdownList"
@@ -357,7 +357,7 @@
             <!-- 右邊卡片 (同樣邏輯) -->
             <div class="col-12 col-md-6 q-col-gutter-md q-pa-md row items-end">
               <div class="col-6 col-md-5 column">
-                <div class="text-caption q-mb-xs">{{ $t("edit_form.set_by_currency") }}</div>
+                <div class="bold h5-bold q-mb-xs">{{ $t("edit_form.set_by_currency") }}</div>
                 <q-select
                   v-model="selectedSetCurrency"
                   :options="currencyDropdownList"
