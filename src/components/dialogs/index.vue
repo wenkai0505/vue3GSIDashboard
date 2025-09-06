@@ -17,7 +17,7 @@
       </div>
 
       <q-card-section v-else-if="configs.dialogLabelI18nKey" class="row justify-between">
-        <div class="text-h6">{{ $t(configs.dialogLabelI18nKey) }}</div>
+        <div class="bold h4-bold grey">{{ $t(configs.dialogLabelI18nKey) }}</div>
         <q-icon
           v-if="props.configs.showLabelCloseBtn"
           size="md"

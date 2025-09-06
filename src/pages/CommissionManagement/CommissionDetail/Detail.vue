@@ -1,16 +1,11 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
+  <SubPage :action-label-i18n-key="'common.detail'" class="q-pt-sm" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start m-12-t">
-          <q-btn outline color="main-color" @click="onExport" class="q-mr-md">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
           <q-btn
-            outline
-            color="main-color"
+            class="btns btn-green"
             @click="onBatch"
             v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()"
           >
@@ -19,83 +14,92 @@
           <span class="q-pt-sm q-ml-md" v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()">{{
             $t("common.sure_to_distribute_all_tip")
           }}</span>
+          <q-space />
+          <q-btn @click="onExport" class="q-ml-md btns btn-export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- 会员账号 -->
-              <q-td key="member_name" :props="props">
-                {{ props.row.member_name }}
-              </q-td>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 会员账号 -->
+                <q-td key="member_name" :props="props">
+                  {{ props.row.member_name }}
+                </q-td>
 
-              <!-- 币别 -->
-              <q-td key="currency" :props="props">
-                {{ props.row.currency }}
-              </q-td>
+                <!-- 币别 -->
+                <q-td key="currency" :props="props">
+                  {{ props.row.currency }}
+                </q-td>
 
-              <!-- 有效投注 -->
-              <q-td key="valid_bet" :props="props">
-                {{ moneyFormat(props.row.valid_bet) }}
-              </q-td>
-              <!-- 盈虧 -->
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit) }}
-              </q-td>
-              <!-- 比例 -->
-              <!--<q-td key="rebate_rate" :props="props">
+                <!-- 有效投注 -->
+                <q-td key="valid_bet" :props="props">
+                  {{ moneyFormat(props.row.valid_bet) }}
+                </q-td>
+                <!-- 盈虧 -->
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit) }}
+                </q-td>
+                <!-- 比例 -->
+                <!--<q-td key="rebate_rate" :props="props">
                 {{ props.row.rebate_rate }}
               </q-td>-->
-              <!-- 佣金金額 -->
-              <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount) }}
-              </q-td>
+                <!-- 佣金金額 -->
+                <q-td key="amount" :props="props">
+                  {{ moneyFormat(props.row.amount) }}
+                </q-td>
 
-              <!-- 阻擋派發標籤 -->
-              <q-td key="block_label_count" :props="props">
-                {{ props.row.block_label_count }}
-              </q-td>
+                <!-- 阻擋派發標籤 -->
+                <q-td key="block_label_count" :props="props">
+                  {{ props.row.block_label_count }}
+                </q-td>
 
-              <q-td key="dispatch_at" :props="props">
-                {{ props.row.dispatch_at ? genTimeFormat(props.row.dispatch_at, "yyyy-MM-dd HH:mm") : "-" }}
-              </q-td>
-              <!-- 狀態 -->
-              <q-td key="status" :props="props">
-                {{ $t(REWARD_STATUS.I18nKeys[props.row.status as REWARD_STATUS.Enums] || $t("reward_status.pending")) }}
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn
-                  :color="props.row.status !== 0 ? 'grey' : 'success'"
-                  :disable="props.row.status !== 0"
-                  class="q-mr-md"
-                  @click="onMandatoryDistribution(props.row)"
-                >
-                  {{ $t("btn.force_send") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <q-td key="dispatch_at" :props="props">
+                  {{ props.row.dispatch_at ? genTimeFormat(props.row.dispatch_at, "yyyy-MM-dd HH:mm") : "-" }}
+                </q-td>
+                <!-- 狀態 -->
+                <q-td key="status" :props="props">
+                  {{
+                    $t(REWARD_STATUS.I18nKeys[props.row.status as REWARD_STATUS.Enums] || $t("reward_status.pending"))
+                  }}
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props" v-if="permission.edit">
+                  <q-btn
+                    :color="props.row.status !== 0 ? 'grey' : 'success'"
+                    :disable="props.row.status !== 0"
+                    class="q-mr-md btns"
+                    @click="onMandatoryDistribution(props.row)"
+                  >
+                    {{ $t("btn.force_send") }}
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
   <!-- 確認彈窗 -->
-  <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading">
+  <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading" max-width="600px">
     <template #mainContent>
-      <div>{{ $t("common.sure_to_force_all_send_reward") }}</div>
+      <div class="q-mb-lg">{{ $t("common.sure_to_force_all_send_reward") }}</div>
     </template>
   </dialog-comp>
 </template>

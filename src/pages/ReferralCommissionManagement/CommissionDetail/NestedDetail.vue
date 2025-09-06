@@ -1,53 +1,55 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
-  <div class="q-pa-md">
+  <SubPage :action-label-i18n-key="'common.detail'" class="q-pt-sm" :custom-back-func="onBackTo" />
+  <div class="q-pa-md" style="padding-top: 0">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- 会员账号 -->
-              <q-td key="member_name" :props="props">
-                {{ props.row.member_name }}
-              </q-td>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 会员账号 -->
+                <q-td key="member_name" :props="props">
+                  {{ props.row.member_name }}
+                </q-td>
 
-              <!-- 币别 -->
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) }}
-              </q-td>
+                <!-- 币别 -->
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) }}
+                </q-td>
 
-              <!-- 有效投注 -->
-              <q-td key="valid_bet" :props="props">
-                {{ moneyFormat(props.row.valid_bet) }}
-              </q-td>
-              <!-- 盈虧 -->
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit) }}
-              </q-td>
-              <!-- 佣金金額 -->
-              <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount) }}
-              </q-td>
-              <!--返佣層級 -->
-              <q-td key="tier" :props="props">
-                {{ props.row.tier }}
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- 有效投注 -->
+                <q-td key="valid_bet" :props="props">
+                  {{ moneyFormat(props.row.valid_bet) }}
+                </q-td>
+                <!-- 盈虧 -->
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit) }}
+                </q-td>
+                <!-- 佣金金額 -->
+                <q-td key="amount" :props="props">
+                  {{ moneyFormat(props.row.amount) }}
+                </q-td>
+                <!--返佣層級 -->
+                <q-td key="tier" :props="props">
+                  {{ props.row.tier }}
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
