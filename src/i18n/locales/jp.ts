@@ -1507,7 +1507,8 @@ export default {
     "image": "画像",
     "game_entrance": "ゲーム入口",
     "title_text": "タイトルテキスト",
-    "page_title": "ページタイトル"
+    "page_title": "ページタイトル",
+    "display _count": "表示数"
   },
   "action_type": {
     "deposit": "入金",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "オープン通貨",
     "daily": "毎日",
     "realtime": "リアルタイム",
-    "agent_commission_ratio_setting": "手数料比率設定"
+    "agent_commission_ratio_setting": "手数料比率設定",
+    "deposit_allowed": "入金可能か"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

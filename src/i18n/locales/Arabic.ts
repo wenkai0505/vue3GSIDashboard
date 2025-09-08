@@ -2036,7 +2036,8 @@ export default {
     "open_currency": "العملة المفتوحة",
     "daily": "နေ့စဉ်",
     "realtime": "ချက်ချင်း",
-    "agent_commission_ratio_setting": "إعداد نسبة العمولة"
+    "agent_commission_ratio_setting": "إعداد نسبة العمولة",
+    "deposit_allowed": "إمكانية الإيداع"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

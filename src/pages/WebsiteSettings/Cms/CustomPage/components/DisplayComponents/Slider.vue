@@ -11,7 +11,6 @@
       "
     />
   </q-carousel>
-  <div>{{ props.entrance }}</div>
 </template>
 
 <script setup lang="ts">

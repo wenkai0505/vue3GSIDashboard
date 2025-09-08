@@ -8,6 +8,7 @@
   import { CMS_PAGE_COMPONENT_TYPE } from "src/utils/constants"
   import DisplayComponentText from "./Text.vue"
   import DisplayComponentSlider from "./Slider.vue"
+  import DisplayComponentImage from "./Image.vue"
 
   const props = defineProps({
     entrance: {
@@ -22,7 +23,7 @@
   const componentMap = {
     [CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER]: DisplayComponentSlider,
     [CMS_PAGE_COMPONENT_TYPE.Enums.TEXT]: DisplayComponentText,
-    [CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE]: DisplayComponentText,
+    [CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE]: DisplayComponentImage,
     [CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE]: DisplayComponentText
   }
 </script>

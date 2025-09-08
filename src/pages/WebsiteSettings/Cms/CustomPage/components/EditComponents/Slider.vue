@@ -1,5 +1,4 @@
 <template>
-  <div>edit slider</div>
   <q-card-section>
     <h3 class="text-subtitle1 text-weight-bold">{{ $t("cms.custom_entrance") }}</h3>
     <div class="row items-start entrance-row">
@@ -39,6 +38,7 @@
               :maxWidth="'10rem'"
               @update:modelValue="updateEntranceImgUrl($event, subEntrance)"
               @update:img-file="updateEntranceImgFile($event, subEntrance)"
+              imageToBase64
             />
           </div>
           <EntranceLink v-model="subEntrance.type" :entrance="subEntrance" :mainEntranceType="props.entrance.type" />
@@ -61,22 +61,19 @@
       </VueDraggableNext>
     </div>
   </q-card-section>
-  <div>{{ props.entrance }}</div>
 </template>
 
 <script setup lang="ts">
-  import { PropType, defineProps, computed, ref } from "vue"
+  import { PropType, defineProps, ref } from "vue"
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
-  import { useS3Upload } from "src/composables/useS3Upload"
-  import { CMS_TYPE, LANGUAGE_TYPE, CMS_ARRANGEMENT } from "src/utils/constants"
+  import { LANGUAGE_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
 
-  const { initEntrance } = useCms()
-  const { S3_STORAGE_CATEGORY, uploadSingleFile, uploadMultipleFiles } = useS3Upload()
+  const { initEntrance, setFile } = useCms()
   const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
 
   const props = defineProps({
@@ -98,19 +95,13 @@
   }
 
   const updateEntranceImgUrl = (value: string, item: Request.CmsEntranceItem) => {
-    // TODO: 後端沒有轉圖片到s3, 需要自己轉
     item.img = value
-    console.log("updateEntranceImgUrl", value)
   }
+
   const updateEntranceImgFile = async (file: File, item: Request.CmsEntranceItem) => {
-    // TODO: 寫到previrw image 組件裡
-    console.log("updateEntranceImgFile", file)
     if (file) {
-      const { status, data, msg } = await uploadSingleFile({
-        file: file,
-        storage_category: S3_STORAGE_CATEGORY.Enums.cms
-      })
-      console.log(status, data, msg)
+      setFile(file)
+      item.imgFileName = file.name
     }
   }
 

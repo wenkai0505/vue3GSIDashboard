@@ -291,6 +291,10 @@
 </script>
 
 <style lang="scss" scoped>
+  @import "../../../../css/_variable.sass";
+  @import "../../../../css/cms.scss";
+  @import "../../../../css/dragTable.scss";
+
   .cms-custom-page-wrapper {
     @apply p-8 bg-white rounded-lg;
     .cms-custom-page-body {

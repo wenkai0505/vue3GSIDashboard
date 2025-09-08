@@ -2038,7 +2038,8 @@ export default {
     "open_currency": "খোলা মুদ্রা",
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
-    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

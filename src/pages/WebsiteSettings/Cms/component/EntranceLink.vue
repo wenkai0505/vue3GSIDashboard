@@ -566,8 +566,10 @@
       } else {
         props.entrance.img = ""
       }
+      props.entrance.imgFileName = ""
     } else {
       props.entrance.img = ""
+      props.entrance.imgFileName = ""
     }
   }
 

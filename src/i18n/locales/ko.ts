@@ -1507,7 +1507,8 @@ export default {
     "image": "이미지",
     "game_entrance": "게임 입구",
     "title_text": "제목 텍스트",
-    "page_title": "페이지 제목"
+    "page_title": "페이지 제목",
+    "display _count": "표시 수"
   },
   "action_type": {
     "deposit": "",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "",
     "daily": "매일",
     "realtime": "실시간",
-    "agent_commission_ratio_setting": "커미션 비율 설정"
+    "agent_commission_ratio_setting": "커미션 비율 설정",
+    "deposit_allowed": "입금 가능 여부"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2751,7 +2753,7 @@ export default {
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
-    "CODE_DATABASE_ABNORMAL": "비정상 데이터",
+    "CODE_DATABASE_ABNORMAL": "비정상적인 데이터",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
     "P_EMAIL_NOT_EXIST": "회원 이메일이 존재하지 않습니다",
     "P_PHONE_NOT_EXIST": "회원 휴대폰 번호가 존재하지 않습니다.",

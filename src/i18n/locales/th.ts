@@ -1507,7 +1507,8 @@ export default {
     "image": "รูปภาพ",
     "game_entrance": "ทางเข้าเกม",
     "title_text": "ข้อความหัวเรื่อง",
-    "page_title": "ชื่อหน้า"
+    "page_title": "ชื่อหน้า",
+    "display _count": "จำนวนที่แสดง"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "สกุลเงินที่เปิดใช้งานได้",
     "daily": "รายวัน",
     "realtime": "เรียลไทม์",
-    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น"
+    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
+    "deposit_allowed": "สามารถฝากได้หรือไม่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

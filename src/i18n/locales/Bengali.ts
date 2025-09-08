@@ -1507,7 +1507,8 @@ export default {
     "image": "ছবি",
     "game_entrance": "গেম প্রবেশদ্বার",
     "title_text": "শিরোনামের টেক্সট",
-    "page_title": "পৃষ্ঠার শিরোনাম"
+    "page_title": "পৃষ্ঠার শিরোনাম",
+    "display _count": "প্রদর্শনের সংখ্যা"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "মুদ্রা চালু করুন",
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
-    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

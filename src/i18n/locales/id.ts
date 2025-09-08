@@ -1507,7 +1507,8 @@ export default {
     "image": "Gambar",
     "game_entrance": "Pintu Masuk Game",
     "title_text": "Teks Judul",
-    "page_title": "Judul Halaman"
+    "page_title": "Judul Halaman",
+    "display _count": "Jumlah Tampilan"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
     "realtime": "Waktu nyata",
-    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
+    "deposit_allowed": "Bisa deposit atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

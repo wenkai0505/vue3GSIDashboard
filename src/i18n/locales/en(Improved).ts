@@ -1507,7 +1507,8 @@ export default {
     "image": "",
     "game_entrance": "",
     "title_text": "",
-    "page_title": "Webpage Title"
+    "page_title": "Webpage Title",
+    "display _count": "Number to Show"
   },
   "action_type": {
     "deposit": "",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "",
     "daily": "",
     "realtime": "",
-    "agent_commission_ratio_setting": ""
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

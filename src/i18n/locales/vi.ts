@@ -1507,7 +1507,8 @@ export default {
     "image": "Hình ảnh",
     "game_entrance": "Lối vào trò chơi",
     "title_text": "Văn bản tiêu đề",
-    "page_title": "Tiêu đề trang"
+    "page_title": "Tiêu đề trang",
+    "display _count": "Số lượng hiển thị"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "Loại tiền tệ được mở",
     "daily": "Hàng ngày",
     "realtime": "Thời gian thực",
-    "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng"
+    "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
+    "deposit_allowed": "Có thể nạp không"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

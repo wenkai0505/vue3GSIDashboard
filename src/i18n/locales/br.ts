@@ -1507,7 +1507,8 @@ export default {
     "image": "Imagem",
     "game_entrance": "Entrada do jogo",
     "title_text": "Texto do título",
-    "page_title": "Título da página"
+    "page_title": "Título da página",
+    "display _count": "Quantidade a mostrar"
   },
   "action_type": {
     "deposit": "depositar",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "Moeda Aberta",
     "daily": "Diário",
     "realtime": "Tempo real",
-    "agent_commission_ratio_setting": "Configuração da proporção de comissão"
+    "agent_commission_ratio_setting": "Configuração da proporção de comissão",
+    "deposit_allowed": "Se pode depositar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

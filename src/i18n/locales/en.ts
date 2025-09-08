@@ -1507,7 +1507,8 @@ export default {
     "image": "Image",
     "game_entrance": "Game Entrance",
     "title_text": "Title Text",
-    "page_title": "Page Title"
+    "page_title": "Page Title",
+    "display _count": "Display Count"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "Open Currency",
     "daily": "Daily",
     "realtime": "Real-time",
-    "agent_commission_ratio_setting": "Commission Ratio Setting"
+    "agent_commission_ratio_setting": "Commission Ratio Setting",
+    "deposit_allowed": "Deposit Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

@@ -1874,6 +1874,7 @@ export type CmsEntranceItem = {
     row_show?: number // 每列數量
     row_num?: number // 列數
     alt_tag?: string
+    title?: string
     game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
     product_code?: number
     game_type?: GAME_TYPE.Enums | number
@@ -1887,8 +1888,10 @@ export type CmsEntranceItem = {
     product_integration_id?: number | string
   }
   lang: CmsLangTitle
+  imgFileName?: string
   img: string
   img_path?: string
+  img_base64?: string
   is_editable: boolean
   sort: number
 }

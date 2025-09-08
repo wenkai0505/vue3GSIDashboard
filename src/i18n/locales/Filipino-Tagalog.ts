@@ -2036,7 +2036,8 @@ export default {
     "open_currency": "",
     "daily": "",
     "realtime": "",
-    "agent_commission_ratio_setting": ""
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

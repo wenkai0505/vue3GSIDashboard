@@ -1507,7 +1507,8 @@ export default {
     "image": "圖片",
     "game_entrance": "遊戲路口",
     "title_text": "標題文字",
-    "page_title": "頁面標題"
+    "page_title": "頁面標題",
+    "display _count": "顯示數量"
   },
   "action_type": {
     "deposit": "存款",
@@ -2062,7 +2063,8 @@ export default {
     "open_currency": "開放幣別",
     "daily": "每日",
     "realtime": "即時",
-    "agent_commission_ratio_setting": "佔成比設定"
+    "agent_commission_ratio_setting": "佔成比設定",
+    "deposit_allowed": "可否存款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
