@@ -76,32 +76,10 @@
 
           <q-card-actions class="q-px-none" align="left">
             <div class="flex items-center no-wrap date-input">
-              <q-input class="q-mr-sm default-input" outlined :model-value="formattedDate">
-                <template v-slot:prepend>
-                  <q-icon name="event" class="cursor-pointer" size="16px">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>
-              </q-input>
-
-              <q-btn-toggle
-                readonly
-                :model-value="isSelfExcluded()"
-                class="btn_toggle_style"
-                toggle-color="primary"
-                unelevated
-                rounded
-                map-options
-                :options="[
-                  { label: $t('common.self_active'), value: false },
-                  { label: $t('common.self_excluded'), value: true }
-                ]"
+              <exclusionDateTimePicker
+                :exclusion_at="formData.self_exclusion_at"
+                :returnMs="false"
+                @update:parentValue="formData.self_exclusion_at = $event"
               />
             </div>
           </q-card-actions>
@@ -123,6 +101,40 @@
                 { label: t('common.enable'), value: true }
               ]"
             />
+          </q-card-actions>
+        </q-card>
+        <q-card class="col-4 bg-transparent q-pt-md">
+          <div class="h7-bold q-pt-md">{{ $t("edit_form.ad_options") }} ：</div>
+          <q-card-actions class="q-px-none" align="left" style="width: 60%">
+            <template v-if="formData.is_sub_ad">
+              <q-input
+                outlined
+                class="q-mr-sm default-input disable_bg"
+                :disable="true"
+                :model-value="t('edit_form.accept')"
+              />
+            </template>
+            <template v-else>
+              <q-input
+                outlined
+                class="q-mr-sm default-input disable_bg"
+                :disable="true"
+                :model-value="t('edit_form.do_not_accept')"
+              />
+            </template>
+          </q-card-actions>
+        </q-card>
+        <!-- 玩家自我排除 -->
+        <q-card class="col-4 bg-transparent q-pt-md">
+          <div class="h7-bold q-pt-md">{{ $t("query_params.player_betting_status") }}</div>
+
+          <q-card-actions class="q-px-none" align="left">
+            <div class="flex items-center no-wrap date-input">
+              <exclusionDateTimePicker
+                :exclusion_at="formData.member_exclusion_at"
+                @update:parentValue="formData.member_exclusion_at = $event"
+              />
+            </div>
           </q-card-actions>
         </q-card>
       </div>
@@ -507,6 +519,7 @@
   import { useUserInfo } from "src/hook/useUserInfo"
 
   import { CURRENCY_TYPE } from "@/utils/constants"
+  import exclusionDateTimePicker from "./component/exclusionDateTimePicker.vue"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -566,7 +579,9 @@
       has_withdrawal_pass: false,
       kycs: [],
       approval_status: 0,
-      is_member_agent: 0
+      is_member_agent: 0,
+      is_sub_ad: false,
+      member_exclusion_at: 0
     }
   ])
 
@@ -672,6 +687,8 @@
 
         formData.self_exclusion_at = data.self_exclusion_at
 
+        formData.member_exclusion_at = data.member_exclusion_at
+        //formData.member_exclusion_at = 1753070400000
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.referral_code = data?.referral_code ?? ""
@@ -752,6 +769,8 @@
             created_by: 0
           })
         }
+
+        formData.is_sub_ad = data.is_sub_ad ? data.is_sub_ad : ""
       })
       .catch((e: any) => {
         console.log(e)
@@ -932,6 +951,7 @@
       approval_status: formData.approval_status,
       self_exclusion_at: formData.self_exclusion_at,
       is_member_agent: formData.is_member_agent
+      //member_exclusion_at: formData.member_exclusion_at
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
@@ -1054,7 +1074,7 @@
   }
 
   // 自主停用狀態時間
-  const formattedDate = computed<string>(() => {
+  /* const formattedDate = computed<string>(() => {
     return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY-MM-DD") : ""
   })
 
@@ -1070,6 +1090,37 @@
     maxDate.setHours(23, 59, 59, 0)
 
     return formData.self_exclusion_at ? formData.self_exclusion_at >= Math.floor(maxDate.getTime() / 1000) : false
+  }*/
+
+  // 玩家自我排除
+
+  const playerFormattedDateDisplay = computed(() => {
+    return formData.member_exclusion_at
+      ? date.formatDate(formData.member_exclusion_at * 1000, "YYYY-MM-DD HH:mm:ss")
+      : ""
+  })
+
+  // 控制元件綁定值
+  const selectedDate = ref<string>("")
+  const hour = ref<number>(23)
+  const minute = ref<number>(59)
+  const second = ref<number>(59)
+
+  const hours = Array.from({ length: 24 }, (_, i) => i)
+  const minutes = Array.from({ length: 60 }, (_, i) => i)
+  const seconds = Array.from({ length: 60 }, (_, i) => i)
+
+  const applyDateTime = () => {
+    if (!selectedDate.value) return
+    const [year, month, day] = selectedDate.value.split("-").map(Number)
+    const d = new Date(year, month - 1, day, hour.value, minute.value, second.value)
+    formData.member_exclusion_at = Math.floor(d.getTime() / 1000)
+  }
+  // 是否還在排除期內
+  const isPlayerSelfExcluded = () => {
+    let maxDate = new Date()
+    maxDate.setHours(23, 59, 59, 0)
+    return formData.member_exclusion_at ? formData.member_exclusion_at >= Math.floor(maxDate.getTime() / 1000) : false
   }
 </script>
 

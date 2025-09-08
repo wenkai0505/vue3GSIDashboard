@@ -280,6 +280,7 @@ export type MemberInformationItem = {
   kycs: KycItem[]
   approval_status: number
   self_exclusion_at: number
+  member_exclusion_at: number
 }
 export type GetMemberInformation = MemberInformationItem[]
 
