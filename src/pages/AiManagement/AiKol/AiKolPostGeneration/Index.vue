@@ -4,10 +4,7 @@
       <div class="msk" v-if="!permission.edit"></div>
       <q-form>
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("menu.ai_kol_post_gen") }}</div>
-        </q-card-section>
-        <q-card-section class="q-pa-none">
-          <q-separator />
+          <div class="bold h1-bold text-center grey">{{ $t("menu.referral_commission_setup") }}</div>
         </q-card-section>
 
         <q-card-section class="q-pa-none">
@@ -75,12 +72,16 @@
           </div>
           <div class="q-mt-lg text-subtitle2">{{ $t("edit_form.upload_example_image") }}</div>
           <div class="q-mt-md text-subtitle2 text-success">
-            <q-btn color="main-color" class="createImg" @click="onCreateImg" :loading="photoLoading">{{
+            <q-btn color="main-color" class="createImg btns btn-blue" @click="onCreateImg" :loading="photoLoading">{{
               $t("edit_form.generate_image_content")
             }}</q-btn>
-            <q-btn color="main-color" class="createImg q-ml-md" :loading="textLoading" @click="onCreateText">{{
-              $t("edit_form.generate_copy")
-            }}</q-btn>
+            <q-btn
+              color="main-color"
+              class="createImg q-ml-md btns btn-blue"
+              :loading="textLoading"
+              @click="onCreateText"
+              >{{ $t("edit_form.generate_copy") }}</q-btn
+            >
           </div>
 
           <div class="row">
@@ -251,7 +252,7 @@
                 @click="onCreateImg()"
                 :loading="photoLoading"
                 style="align-self: center"
-                class="q-mt-md"
+                class="q-mt-md detail-btn"
                 >{{ $t("edit_form.regenerate_image") }}</q-btn
               >
             </div>
@@ -292,6 +293,7 @@
                 @click="onCreateTextSingle(0)"
                 :loading="textLoading"
                 style="align-self: end"
+                class="detail-btn"
                 >{{ $t("edit_form.generate_copy") }}</q-btn
               >
             </div>
@@ -326,6 +328,7 @@
                 @click="onCreateTextSingle(1)"
                 :loading="textLoading"
                 style="align-self: end"
+                class="detail-btn"
                 >{{ $t("edit_form.generate_copy") }}</q-btn
               >
             </div>
@@ -360,13 +363,14 @@
                 @click="onCreateTextSingle(2)"
                 :loading="textLoading"
                 style="align-self: end"
+                class="detail-btn"
                 >{{ $t("edit_form.generate_copy") }}</q-btn
               >
             </div>
           </div>
         </div>
         <q-card-actions class="q-pb-lg" align="center">
-          <q-btn color="main-color" class="btnSubmit" @click="onPost">{{ $t("edit_form.confirm_publishing") }}</q-btn>
+          <q-btn color="main-color" class="edit_btns" @click="onPost">{{ $t("edit_form.confirm_publishing") }}</q-btn>
         </q-card-actions>
       </q-form>
     </q-card>

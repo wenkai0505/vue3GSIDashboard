@@ -810,6 +810,8 @@ div:has(.side-menu-icon) {
 .btn_toggle_style {
   min-width: 10.4375rem;
   height: 2.5625rem;
+  background-color: #f0f2f5;
+  //box-shadow: 0px 0px 4px 0px rgba(8, 110, 255, 1);
 
   .q-btn {
     background-color: #f0f2f5;
@@ -822,6 +824,16 @@ div:has(.side-menu-icon) {
     background: $mainBlueColor !important;
   }
 
+
+  .q-btn-item:not(:last-child) {
+    border-top-right-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+
+  .q-btn-item:not(:first-child) {
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+  }
 
 }
 
@@ -1095,8 +1107,12 @@ div:has(.side-menu-icon) {
       padding-right: 2%;
     }
 
-    ::v-deep(input.q-field__input) {
-      text-align: center;
+    .q-field__control {
+      box-shadow: none;
+    }
+
+    .q-field__input {
+      text-align: center !important;
     }
   }
 

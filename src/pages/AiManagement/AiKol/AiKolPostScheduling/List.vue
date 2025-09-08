@@ -1,83 +1,83 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-between">
-      <div class="schedule_title">{{ $t("table_header.post_schedule") }}</div>
-      <q-btn outline color="main-color">
+      <q-btn class="btns btn-blue">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add_schedule") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
+    <div class="table-white-bg">
+      <q-table
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="tableData"
+        :columns="tableColumn"
+        row-key="id"
+        table-header-class="bg-success"
+      >
+        <template #body="props">
+          <q-tr>
+            <q-td key="platform" :props="props">
+              {{ props.row.platform }}
+            </q-td>
+            <q-td key="account" :props="props">
+              {{ props.row.account }}
+            </q-td>
+            <q-td key="status" :props="props">
+              <template v-if="props.row.status === 0">
+                {{ $t("common.scheduling") }}
+              </template>
+              <template v-else>
+                {{ $t("common.published") }}
+              </template>
+            </q-td>
+            <q-td key="post_type" :props="props">
+              {{ $t("table_header.posts") }}
+            </q-td>
+            <q-td key="language" :props="props">
+              {{ props.row.language }}
+            </q-td>
+            <q-td key="repeat_schedule" :props="props">
+              <template v-if="props.row.repeat_schedule === 0">
+                {{ $t("first_deposit_type.yes") }}
+              </template>
+              <template v-else>
+                {{ $t("first_deposit_type.no") }}
+              </template>
+            </q-td>
+            <q-td key="publish_date" :props="props">
+              {{ props.row.publish_date }}
+            </q-td>
+            <q-td key="created_by" :props="props">
+              {{ props.row.created_by }}
+            </q-td>
+            <q-td key="created_on" :props="props">
+              {{ props.row.created_on }}
+            </q-td>
+            <q-td key="actions" :props="props">
+              <q-btn flat fab-mini color="blue">
+                {{ $t("btn.edit") }}
+              </q-btn>
+              <q-btn flat fab-mini color="blue" v-if="props.row.status === 0">
+                {{ $t("btn.details") }}
+              </q-btn>
+              <q-btn flat fab-mini color="blue" v-else>
+                {{ $t("btn.preview") }}
+              </q-btn>
+              <q-btn flat fab-mini color="red">
+                {{ $t("btn.remove") }}
+              </q-btn>
+            </q-td>
+          </q-tr>
+        </template>
 
-    <q-table
-      square
-      hide-pagination
-      :rows-per-page-options="[0]"
-      :rows="tableData"
-      :columns="tableColumn"
-      row-key="id"
-      table-header-class="bg-success"
-    >
-      <template #body="props">
-        <q-tr>
-          <q-td key="platform" :props="props">
-            {{ props.row.platform }}
-          </q-td>
-          <q-td key="account" :props="props">
-            {{ props.row.account }}
-          </q-td>
-          <q-td key="status" :props="props">
-            <template v-if="props.row.status === 0">
-              {{ $t("common.scheduling") }}
-            </template>
-            <template v-else>
-              {{ $t("common.published") }}
-            </template>
-          </q-td>
-          <q-td key="post_type" :props="props">
-            {{ $t("table_header.posts") }}
-          </q-td>
-          <q-td key="language" :props="props">
-            {{ props.row.language }}
-          </q-td>
-          <q-td key="repeat_schedule" :props="props">
-            <template v-if="props.row.repeat_schedule === 0">
-              {{ $t("first_deposit_type.yes") }}
-            </template>
-            <template v-else>
-              {{ $t("first_deposit_type.no") }}
-            </template>
-          </q-td>
-          <q-td key="publish_date" :props="props">
-            {{ props.row.publish_date }}
-          </q-td>
-          <q-td key="created_by" :props="props">
-            {{ props.row.created_by }}
-          </q-td>
-          <q-td key="created_on" :props="props">
-            {{ props.row.created_on }}
-          </q-td>
-          <q-td key="actions" :props="props">
-            <q-btn flat fab-mini color="blue">
-              {{ $t("btn.edit") }}
-            </q-btn>
-            <q-btn flat fab-mini color="blue" v-if="props.row.status === 0">
-              {{ $t("btn.details") }}
-            </q-btn>
-            <q-btn flat fab-mini color="blue" v-else>
-              {{ $t("btn.preview") }}
-            </q-btn>
-            <q-btn flat fab-mini color="red">
-              {{ $t("btn.remove") }}
-            </q-btn>
-          </q-td>
-        </q-tr>
-      </template>
-
-      <!-- 查無資料 -->
-      <template #no-data>
-        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-      </template>
-    </q-table>
+        <!-- 查無資料 -->
+        <template #no-data>
+          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+        </template>
+      </q-table>
+    </div>
   </div>
 </template>
 

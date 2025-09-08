@@ -1035,28 +1035,6 @@
     justify-content: flex-start;
   }
 
-  .container {
-    flex-direction: column;
-  }
-
-  .other-group > * {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    margin: 1.8em 0;
-  }
-
-  .download {
-    cursor: pointer;
-    text-decoration: underline;
-    color: #5298ff;
-  }
-
-  .bg-main-color {
-    background: #6e39cb !important;
-    color: white !important;
-  }
   .tableWrapper {
     .q-tab--active {
       background: #6e39cb !important;

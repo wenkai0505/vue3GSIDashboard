@@ -11,8 +11,9 @@
             </div>
             <q-btn
               outline
+              color="success"
+              class="detail-btn q-ml-sm"
               :label="$t('btn.view_details')"
-              class="text-purple q-ml-sm"
               @click="onAction(item.account)"
             />
           </div>
@@ -45,31 +46,33 @@
         </q-card>
       </div>
       <div class="col-12 col-md-12 q-pb-lg">
-        <p class="text-subtitle2">{{ $t("table_header.message_management_center") }}</p>
-        <q-markup-table square separator="none" class="q-mt-md">
-          <thead>
-            <tr>
-              <th>{{ $t("table_header.total_messages") }}</th>
-              <th>{{ $t("table_header.ai_replies") }}</th>
-              <th>{{ $t("table_header.follower_messages") }}</th>
-              <th>{{ $t("table_header.chat_bot_cost") }}</th>
-              <th>{{ $t("table_header.service_status") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>{{ moneyFormat(system_info.total_message_count) }}</td>
-              <td>{{ moneyFormat(system_info.total_ai_response_count) }}</td>
-              <td>{{ moneyFormat(system_info.total_follower_request_count) }}</td>
-              <td>{{ moneyFormat(system_info.chatbot_fee) }}</td>
-              <td>
-                <span :style="{ color: system_info.status === 1 ? '#27B060' : 'red' }">
-                  {{ system_info.status === 1 ? $t("edit_form.in_use_normally") : $t("edit_form.stop") }}
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </q-markup-table>
+        <div class="table-white-bg">
+          <p class="text-subtitle2">{{ $t("table_header.message_management_center") }}</p>
+          <q-markup-table square separator="none" class="q-mt-md">
+            <thead>
+              <tr>
+                <th>{{ $t("table_header.total_messages") }}</th>
+                <th>{{ $t("table_header.ai_replies") }}</th>
+                <th>{{ $t("table_header.follower_messages") }}</th>
+                <th>{{ $t("table_header.chat_bot_cost") }}</th>
+                <th>{{ $t("table_header.service_status") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ moneyFormat(system_info.total_message_count) }}</td>
+                <td>{{ moneyFormat(system_info.total_ai_response_count) }}</td>
+                <td>{{ moneyFormat(system_info.total_follower_request_count) }}</td>
+                <td>{{ moneyFormat(system_info.chatbot_fee) }}</td>
+                <td>
+                  <span :style="{ color: system_info.status === 1 ? '#27B060' : 'red' }">
+                    {{ system_info.status === 1 ? $t("edit_form.in_use_normally") : $t("edit_form.stop") }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
+        </div>
       </div>
     </div>
   </div>
@@ -376,7 +379,7 @@
     console.log(chartOptions)
   }
   function getAccountColor(index: number): string {
-    const colorPalette = ["#F9567A", "#22C55E", "#88A9FF", "#FFB800", "#A855F7", "#0EA5E9", "#FACC15"]
+    const colorPalette = ["#3370eb", "#1bcebf", "#ffc60a", "#ed6d0c", "#A855F7", "#0EA5E9", "#FACC15"]
     return colorPalette[index % colorPalette.length]
   }
 

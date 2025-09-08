@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-pt-sm" :custom-back-func="onBackTo" />
+  <SubPage :action-label-i18n-key="'common.detail'" class="q-pt-xs" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>

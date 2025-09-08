@@ -1,105 +1,110 @@
 <template>
-  <SubPage :action-label-i18n-key="message" class="q-mt-md" :custom-back-func="onBackTo" />
-
-  <div class="q-pa-md">
+  <SubPage :action-label-i18n-key="message" class="q-pt-xs" :custom-back-func="onBackTo" />
+  <div class="q-pa-md q-pt-sm" style="padding-top: 0">
     <div class="row q-col-gutter-md">
       <div class="col-12 col-md-12 q-pb-lg">
-        <p class="text-subtitle2">{{ $t("table_header.kol_analysis") }}({{ analysis_info.kol.account }})</p>
-        <q-markup-table square separator="none" class="q-mt-md">
-          <thead>
-            <tr>
-              <th>{{ $t("table_header.account") }}</th>
-              <th>{{ $t("table_header.followers_count") }}</th>
-              <th>{{ $t("table_header.posts_count") }}</th>
-              <th>{{ $t("table_header.reach") }}</th>
-              <th>{{ $t("table_header.impressions") }}</th>
-              <th>{{ $t("table_header.engagement_rate") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>{{ analysis_info.kol.account }}</td>
-              <td>{{ moneyFormat(analysis_info.kol.following) }}</td>
-              <td>{{ moneyFormat(analysis_info.kol.posts) }}</td>
-              <td>{{ moneyFormat(analysis_info.reach_count) }}</td>
-              <td>{{ moneyFormat(analysis_info.impression) }}</td>
-              <td>{{ analysis_info.engagement_rate }}%</td>
-            </tr>
-          </tbody>
-        </q-markup-table>
+        <div class="table-white-bg">
+          <p class="text-subtitle2">{{ $t("table_header.kol_analysis") }}({{ analysis_info.kol.account }})</p>
+          <q-markup-table square separator="none" class="q-mt-md">
+            <thead>
+              <tr>
+                <th>{{ $t("table_header.account") }}</th>
+                <th>{{ $t("table_header.followers_count") }}</th>
+                <th>{{ $t("table_header.posts_count") }}</th>
+                <th>{{ $t("table_header.reach") }}</th>
+                <th>{{ $t("table_header.impressions") }}</th>
+                <th>{{ $t("table_header.engagement_rate") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ analysis_info.kol.account }}</td>
+                <td>{{ moneyFormat(analysis_info.kol.following) }}</td>
+                <td>{{ moneyFormat(analysis_info.kol.posts) }}</td>
+                <td>{{ moneyFormat(analysis_info.reach_count) }}</td>
+                <td>{{ moneyFormat(analysis_info.impression) }}</td>
+                <td>{{ analysis_info.engagement_rate }}%</td>
+              </tr>
+            </tbody>
+          </q-markup-table>
+        </div>
       </div>
       <div class="col-12 col-md-12 q-pb-lg">
-        <p class="text-subtitle2">
-          {{ $t("table_header.post_performance_analysis") }}({{ analysis_info.kol.account }})
-        </p>
-        <q-markup-table square separator="none" class="q-mt-md">
-          <thead>
-            <tr>
-              <th>{{ $t("table_header.date") }}</th>
-              <th>{{ $t("table_header.post_likes") }}</th>
-              <th>{{ $t("table_header.number_of_comments") }}</th>
-              <th>{{ $t("table_header.reach") }}</th>
-              <th>{{ $t("table_header.operate") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(item, keys) in posts" :key="keys">
-              <td>{{ parseDate(item.date) }}</td>
-              <td>{{ moneyFormat(item.like_count) }}</td>
-              <td>{{ moneyFormat(item.comment_count) }}</td>
-              <td>{{ moneyFormat(item.reach_count) }}</td>
-              <td>
-                <q-btn flat fab-mini color="blue cursor-pointer" @click="onView(item.url)">
-                  {{ $t("btn.view_post") }} </q-btn
-                ><!--<q-btn flat fab-mini color="red cursor-pointer" @click="onDelete(item.post_id)">
+        <div class="table-white-bg">
+          <p class="text-subtitle2">
+            {{ $t("table_header.post_performance_analysis") }}({{ analysis_info.kol.account }})
+          </p>
+          <q-markup-table square separator="none" class="q-mt-md">
+            <thead>
+              <tr>
+                <th>{{ $t("table_header.date") }}</th>
+                <th>{{ $t("table_header.post_likes") }}</th>
+                <th>{{ $t("table_header.number_of_comments") }}</th>
+                <th>{{ $t("table_header.reach") }}</th>
+                <th>{{ $t("table_header.operate") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(item, keys) in posts" :key="keys">
+                <td>{{ parseDate(item.date) }}</td>
+                <td>{{ moneyFormat(item.like_count) }}</td>
+                <td>{{ moneyFormat(item.comment_count) }}</td>
+                <td>{{ moneyFormat(item.reach_count) }}</td>
+                <td>
+                  <q-btn flat fab-mini color="blue cursor-pointer" @click="onView(item.url)">
+                    {{ $t("btn.view_post") }} </q-btn
+                  ><!--<q-btn flat fab-mini color="red cursor-pointer" @click="onDelete(item.post_id)">
                   {{ $t("btn.delete_post") }}
                 </q-btn>-->
-              </td>
-            </tr>
-          </tbody>
-          <!-- 查無資料 -->
-          <template v-if="!posts.length">
-            <tr>
-              <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
-            </tr>
-            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
-          </template>
-        </q-markup-table>
+                </td>
+              </tr>
+            </tbody>
+            <!-- 查無資料 -->
+            <template v-if="!posts.length">
+              <tr>
+                <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
+              </tr>
+              <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+            </template>
+          </q-markup-table>
+        </div>
       </div>
       <div class="col-12 col-md-12 q-pb-lg">
-        <p class="text-subtitle2">{{ $t("table_header.kol_message_center") }}({{ analysis_info.kol.account }})</p>
-        <q-markup-table square separator="none" class="q-mt-md">
-          <thead>
-            <tr>
-              <th>{{ $t("table_header.follower_account") }}</th>
-              <th>{{ $t("table_header.ai_replies") }}</th>
-              <th>{{ $t("table_header.follower_messages") }}</th>
-              <th>{{ $t("table_header.chat_bot_cost") }}</th>
-              <th>{{ $t("table_header.operate") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(item, keys) in chats" :key="keys">
-              <td>{{ item.username }}</td>
-              <td>{{ moneyFormat(item.kol_message_count) }}</td>
-              <td>{{ moneyFormat(item.user_message_count) }}</td>
-              <td>US {{ moneyFormat(item.cost) }}</td>
-              <td>
-                <q-btn flat fab-mini color="blue cursor-pointer" @click="onChat(item)">
-                  {{ $t("btn.message_details") }}
-                  <span v-if="item.status === 'unread'" style="color: red" class="q-ml-sm">(NEW)</span>
-                </q-btn>
-              </td>
-            </tr>
-          </tbody>
-          <!-- 查無資料 -->
-          <template v-if="!chats.length">
-            <tr>
-              <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
-            </tr>
-            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
-          </template>
-        </q-markup-table>
+        <div class="table-white-bg">
+          <p class="text-subtitle2">{{ $t("table_header.kol_message_center") }}({{ analysis_info.kol.account }})</p>
+          <q-markup-table square separator="none" class="q-mt-md">
+            <thead>
+              <tr>
+                <th>{{ $t("table_header.follower_account") }}</th>
+                <th>{{ $t("table_header.ai_replies") }}</th>
+                <th>{{ $t("table_header.follower_messages") }}</th>
+                <th>{{ $t("table_header.chat_bot_cost") }}</th>
+                <th>{{ $t("table_header.operate") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(item, keys) in chats" :key="keys">
+                <td>{{ item.username }}</td>
+                <td>{{ moneyFormat(item.kol_message_count) }}</td>
+                <td>{{ moneyFormat(item.user_message_count) }}</td>
+                <td>US {{ moneyFormat(item.cost) }}</td>
+                <td>
+                  <q-btn flat fab-mini color="blue cursor-pointer" @click="onChat(item)">
+                    {{ $t("btn.message_details") }}
+                    <span v-if="item.status === 'unread'" style="color: red" class="q-ml-sm">(NEW)</span>
+                  </q-btn>
+                </td>
+              </tr>
+            </tbody>
+            <!-- 查無資料 -->
+            <template v-if="!chats.length">
+              <tr>
+                <td colspan="5" class="text-center">{{ $t("common.no_data") }}</td>
+              </tr>
+              <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+            </template>
+          </q-markup-table>
+        </div>
       </div>
     </div>
   </div>
@@ -108,10 +113,11 @@
     :hide-scrolly="true"
     :configs="dialogConfigs.view"
     :loading="viewLoading"
-    max-width="62rem"
+    max-width="62.5rem"
   >
     <template #label>
-      <div>{{ $t("btn.message_details") }}</div>
+      <div class="bold h4-bold grey" style="height: 62px; padding: 20px">{{ $t("btn.message_details") }}</div>
+      <div style="border: 1px solid rgba(229, 229, 229, 1)"></div>
     </template>
     <template #mainContent>
       <q-page class="row q-pa-md" style="height: 655px; max-height: 778px; min-height: 655px">
@@ -144,12 +150,14 @@
           </div>-->
           <q-card
             class="q-pa-md items-center text-center"
-            style="width: 100%; background-color: rgba(240, 250, 255, 1)"
+            style="width: 100%; background-color: rgba(239, 247, 255, 1); box-shadow: none"
           >
             <q-avatar size="64px" class="q-mx-auto q-mb-sm" rounded>
               <img src="~assets/images/common/member.png" />
             </q-avatar>
-            <div class="text-subtitle2">{{ dialogData.view.follower_account }}</div>
+            <div class="h7-bold" style="color: rgba(8, 110, 255, 1)">
+              {{ dialogData.view.follower_account }}
+            </div>
           </q-card>
           <q-card
             class="q-mt-md q-pa-sm"
