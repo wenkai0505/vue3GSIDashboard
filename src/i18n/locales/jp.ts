@@ -1508,7 +1508,14 @@ export default {
     "game_entrance": "ゲーム入口",
     "title_text": "タイトルテキスト",
     "page_title": "ページタイトル",
-    "display _count": "表示数"
+    "display_count": "表示数",
+    "number_of_rows": "行数",
+    "items_per_row": "各行の数量",
+    "title": "タイトル",
+    "display_mode": "表示方法",
+    "type": "種類",
+    "product": "製品",
+    "supplier_entrance": "サプライヤー入口"
   },
   "action_type": {
     "deposit": "入金",

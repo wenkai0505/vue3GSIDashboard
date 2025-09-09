@@ -1508,7 +1508,14 @@ export default {
     "game_entrance": "গেম প্রবেশদ্বার",
     "title_text": "শিরোনামের টেক্সট",
     "page_title": "পৃষ্ঠার শিরোনাম",
-    "display _count": "প্রদর্শনের সংখ্যা"
+    "display_count": "প্রদর্শনের সংখ্যা",
+    "number_of_rows": "সারির সংখ্যা",
+    "items_per_row": "প্রতি সারির সংখ্যা",
+    "title": "শিরোনাম",
+    "display_mode": "প্রদর্শনের ধরন",
+    "type": "ধরন",
+    "product": "পণ্য",
+    "supplier_entrance": "সরবরাহকারী প্রবেশদ্বার"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2747,7 +2754,7 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",

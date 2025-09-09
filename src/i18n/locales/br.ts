@@ -1508,7 +1508,14 @@ export default {
     "game_entrance": "Entrada do jogo",
     "title_text": "Texto do título",
     "page_title": "Título da página",
-    "display _count": "Quantidade a mostrar"
+    "display_count": "Quantidade a mostrar",
+    "number_of_rows": "Número de linhas",
+    "items_per_row": "Quantidade por linha",
+    "title": "Título",
+    "display_mode": "Modo de apresentação",
+    "type": "Tipo",
+    "product": "Produto",
+    "supplier_entrance": "Entrada de fornecedores"
   },
   "action_type": {
     "deposit": "depositar",

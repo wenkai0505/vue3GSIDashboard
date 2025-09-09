@@ -1508,7 +1508,14 @@ export default {
     "game_entrance": "Game Entrance",
     "title_text": "Title Text",
     "page_title": "Page Title",
-    "display _count": "Display Count"
+    "display_count": "Display Count",
+    "number_of_rows": "Number of Rows",
+    "items_per_row": "Items per Row",
+    "title": "Title",
+    "display_mode": "Display Mode",
+    "type": "Type",
+    "product": "Product",
+    "supplier_entrance": "Supplier Entrance"
   },
   "action_type": {
     "deposit": "deposit",

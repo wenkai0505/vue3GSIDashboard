@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-  import { PropType, defineProps, ref, watch } from "vue"
+  import { PropType, defineProps } from "vue"
   import { useImage } from "src/hook/useImage"
   import { CMS_PAGE_COMPONENT_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
@@ -28,20 +28,6 @@
   })
 
   const { cmsCustomPage } = useImage()
-
-  const slide = ref(0)
-
-  watch(
-    () => props.entrance.payload.nested_entrance,
-    (newValue) => {
-      if (newValue) {
-        if (slide.value > newValue?.length - 1) {
-          slide.value = 0
-        }
-      }
-    },
-    { immediate: true }
-  )
 </script>
 
 <style scoped lang="scss">

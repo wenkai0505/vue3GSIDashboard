@@ -9,6 +9,7 @@
   import EditComponentText from "./Text.vue"
   import EditComponentSlider from "./Slider.vue"
   import EditComponentImage from "./Image.vue"
+  import EditComponentGameEntrance from "./GameEntrance.vue"
 
   const props = defineProps({
     entrance: {
@@ -24,7 +25,7 @@
     [CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER]: EditComponentSlider,
     [CMS_PAGE_COMPONENT_TYPE.Enums.TEXT]: EditComponentText,
     [CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE]: EditComponentImage,
-    [CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE]: EditComponentText
+    [CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE]: EditComponentGameEntrance
   }
 </script>
 

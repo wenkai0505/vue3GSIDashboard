@@ -80,12 +80,13 @@
       <div>{{ $t("common.sure_to_delete_information") }}</div>
     </template>
   </dialog-comp>
+
   <!-- 組件彈窗 -->
   <dialog-comp
     v-model="customComponentDialog"
     :configs="dialogConfigs.customComponent"
     :loading="customComponentLoading"
-    max-width="58rem"
+    :max-width="CMS_PAGE_COMPONENT_TYPE.DialogWidth[dialogData.entrance?.type as  CMS_PAGE_COMPONENT_TYPE.Enums] || '' "
   >
     <template #mainContent>
       <EditComponents :entrance="dialogData.entrance" />

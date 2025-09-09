@@ -1505,10 +1505,17 @@ export default {
     "slider": "Hình ảnh xoay vòng",
     "text": "Văn bản",
     "image": "Hình ảnh",
-    "game_entrance": "Lối vào trò chơi",
+    "game_entrance": "Cổng trò chơi",
     "title_text": "Văn bản tiêu đề",
     "page_title": "Tiêu đề trang",
-    "display _count": "Số lượng hiển thị"
+    "display_count": "Số lượng hiển thị",
+    "number_of_rows": "Số hàng",
+    "items_per_row": "Số lượng mỗi hàng",
+    "title": "Tiêu đề",
+    "display_mode": "Cách trình bày",
+    "type": "Loại",
+    "product": "Sản phẩm",
+    "supplier_entrance": "Cổng nhà cung cấp"
   },
   "action_type": {
     "deposit": "tiền gửi",

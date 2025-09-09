@@ -137,14 +137,23 @@ export function useCms() {
     })
   )
 
+  // 遊戲入口類型
+  const gameTypeEntranceTypeList = computed(() =>
+    numberEnumToArray(GAME_TYPE.ENTRANCE_TYPE).map((e) => {
+      const value = e as GAME_TYPE.ENTRANCE_TYPE
+      return {
+        label: t(GAME_TYPE.EntranceTypeI18nKeys[value]),
+        value
+      }
+    })
+  )
+
   // 自訂頁面元件
   const pageComponets = computed(() =>
     numberEnumToArray(CMS_PAGE_COMPONENT_TYPE.Enums).map((e) => {
-      // TODO: gen 各id需要的資料
       const type = e as CMS_PAGE_COMPONENT_TYPE.Enums
       let payload: Request.CmsEntranceItem["payload"] = {}
 
-      // TODO: 刪除假資料
       if (type === CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER) {
         payload = {
           nested_entrance: [initEntrance()]
@@ -163,16 +172,23 @@ export function useCms() {
       }
       if (type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
         payload = {
-          row_show: 3, // 新增欄位 - 每列數量,
-          row_num: 4, // 新增欄位 - 列數
-          game_type_entrance_type: 2, // 新增欄位 - 呈現方式 , 1-單一入口、 2-遊戲清單
-          game_type: 1,
-          product_code: 1086,
-          title: "遊戲入口測試"
+          row_show: 3,
+          row_num: 3,
+          game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY
+          // game_type_id: GAME_TYPE.Enums.LIVECASINO,
+          // title: "單一入口"
         }
+        // payload = {
+        //   row_show: 3,
+        //   row_num: 3,
+        //   game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.GAME_LIST,
+        //   game_type_id: GAME_TYPE.Enums.SLOT,
+        //   title: "遊戲清單",
+        //   product_code: 1006,         // 差異欄位
+        //   product_integration_id: 1   // 差異欄位
+        // }
       }
       return {
-        // label: t(CMS_PAGE_COMPONENT_TYPE.I18nKeys[value]),
         type,
         payload
       }
@@ -1018,6 +1034,9 @@ export function useCms() {
 
     /** 顯示裝置 */
     displayDeviceList,
+
+    /** 呈現方式 */
+    gameTypeEntranceTypeList,
 
     /** 顯示View all */
     viewAllList,

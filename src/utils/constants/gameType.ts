@@ -45,6 +45,11 @@ export enum ENTRANCE_TYPE {
   GAME_LIST = 2 // 遊戲清單
 }
 
+export const EntranceTypeI18nKeys: Record<ENTRANCE_TYPE, string> = {
+  [ENTRANCE_TYPE.SINGLE_ENTRY]: "cms.supplier_entrance",
+  [ENTRANCE_TYPE.GAME_LIST]: "cms.game_entrance"
+}
+
 // 暫時由前端寫死，等產品重構後移除
 export const Category: Record<Enums, number> = {
   [Enums.SLOT]: ENTRANCE_TYPE.GAME_LIST,

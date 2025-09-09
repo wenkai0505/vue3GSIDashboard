@@ -1508,7 +1508,14 @@ export default {
     "game_entrance": "ทางเข้าเกม",
     "title_text": "ข้อความหัวเรื่อง",
     "page_title": "ชื่อหน้า",
-    "display _count": "จำนวนที่แสดง"
+    "display_count": "จำนวนที่แสดง",
+    "number_of_rows": "จำนวนแถว",
+    "items_per_row": "จำนวนต่อแถว",
+    "title": "หัวเรื่อง",
+    "display_mode": "วิธีการนำเสนอ",
+    "type": "ประเภท",
+    "product": "ผลิตภัณฑ์",
+    "supplier_entrance": "ทางเข้าผู้จัดหา"
   },
   "action_type": {
     "deposit": "เงินฝาก",

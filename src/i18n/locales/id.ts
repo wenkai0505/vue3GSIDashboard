@@ -1508,7 +1508,14 @@ export default {
     "game_entrance": "Pintu Masuk Game",
     "title_text": "Teks Judul",
     "page_title": "Judul Halaman",
-    "display _count": "Jumlah Tampilan"
+    "display_count": "Jumlah Tampilan",
+    "number_of_rows": "Jumlah Baris",
+    "items_per_row": "Jumlah per Baris",
+    "title": "Judul",
+    "display_mode": "Mode Tampilan",
+    "type": "Jenis",
+    "product": "Produk",
+    "supplier_entrance": "Pintu Masuk Pemasok"
   },
   "action_type": {
     "deposit": "deposit",

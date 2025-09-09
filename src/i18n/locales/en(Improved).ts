@@ -1505,10 +1505,17 @@ export default {
     "slider": "",
     "text": "",
     "image": "",
-    "game_entrance": "",
+    "game_entrance": "Game Portal",
     "title_text": "",
     "page_title": "Webpage Title",
-    "display _count": "Number to Show"
+    "display_count": "Number to Show",
+    "number_of_rows": "Row Count",
+    "items_per_row": "Quantity per Row",
+    "title": "Heading",
+    "display_mode": "Presentation Style",
+    "type": "Category",
+    "product": "Item",
+    "supplier_entrance": "Vendor Portal"
   },
   "action_type": {
     "deposit": "",

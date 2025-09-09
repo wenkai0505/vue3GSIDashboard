@@ -1,6 +1,6 @@
 <template>
   <q-card-section class="cms-custom-page-header flex items-center gap-4">
-    <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.display _count") }}</h3>
+    <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.display_count") }}</h3>
     <q-input
       v-model="props.entrance.payload.row_show"
       dense

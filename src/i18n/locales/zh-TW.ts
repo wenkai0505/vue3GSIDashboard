@@ -1505,10 +1505,17 @@ export default {
     "slider": "輪播圖",
     "text": "文字",
     "image": "圖片",
-    "game_entrance": "遊戲路口",
+    "game_entrance": "遊戲入口",
     "title_text": "標題文字",
     "page_title": "頁面標題",
-    "display _count": "顯示數量"
+    "display_count": "顯示數量",
+    "number_of_rows": "列數",
+    "items_per_row": "每列數量",
+    "title": "標題",
+    "display_mode": "呈現方式",
+    "type": "類型",
+    "product": "產品",
+    "supplier_entrance": "供應商入口"
   },
   "action_type": {
     "deposit": "存款",

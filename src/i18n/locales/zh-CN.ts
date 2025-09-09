@@ -1505,10 +1505,17 @@ export default {
     "slider": "轮播图",
     "text": "文字",
     "image": "图片",
-    "game_entrance": "游戏路口",
+    "game_entrance": "游戏入口",
     "title_text": "标题文字",
     "page_title": "页面标题",
-    "display _count": "显示数量"
+    "display_count": "显示数量",
+    "number_of_rows": "列数",
+    "items_per_row": "每列数量",
+    "title": "标题",
+    "display_mode": "呈现方式",
+    "type": "类型",
+    "product": "产品",
+    "supplier_entrance": "供应商入口"
   },
   "action_type": {
     "deposit": "存款",

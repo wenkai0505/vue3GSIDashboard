@@ -37,3 +37,9 @@ export const AltTag: Record<Enums, boolean> = {
   [Enums.IMAGE]: true,
   [Enums.GAME_ENTRANCE]: false
 }
+export const DialogWidth: Record<Enums, string> = {
+  [Enums.SLIDER]: "58rem",
+  [Enums.TEXT]: "",
+  [Enums.IMAGE]: "58rem",
+  [Enums.GAME_ENTRANCE]: "31.25rem"
+}
