@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
     "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
     "opening_method": "การตั้งค่าวิธีการเปิด",
+    "deposit_number_merchant": "จำนวนการฝาก Merchant ID",
+    "withdrawal_number_merchant": "จำนวนการถอน Merchant ID",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -1498,7 +1500,14 @@ export default {
     "add_category": "เพิ่มหมวดหมู่",
     "add_product": "เพิ่มสินค้า",
     "product_category": "หมวดหมู่สินค้า",
-    "apply_language": "ใช้ภาษา"
+    "apply_language": "ใช้ภาษา",
+    "custom_page": "หน้าที่กำหนดเอง",
+    "slider": "ภาพสไลด์",
+    "text": "ข้อความ",
+    "image": "รูปภาพ",
+    "game_entrance": "ทางเข้าเกม",
+    "title_text": "ข้อความหัวเรื่อง",
+    "page_title": "ชื่อหน้า"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2053,7 +2062,8 @@ export default {
     "open_currency": "สกุลเงินที่เปิดใช้งานได้",
     "daily": "รายวัน",
     "realtime": "เรียลไทม์",
-    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น"
+    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
+    "deposit_allowed": "สามารถฝากได้หรือไม่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

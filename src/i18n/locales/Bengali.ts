@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "পেমেন্ট প্রত্যাখ্যানের নিশ্চিতকরণ",
     "once_confirmed_not": "একবার নিশ্চিত করলে বাতিল করা যাবে না",
     "opening_method": "খোলার পদ্ধতি",
+    "deposit_number_merchant": "ডিপোজিট সংখ্যা মার্চেন্ট আইডি",
+    "withdrawal_number_merchant": "উত্তোলন সংখ্যা মার্চেন্ট আইডি",
     "changePassword": {
       "original_password": "মূল পাসওয়ার্ড",
       "new_password": "নতুন পাসওয়ার্ড",
@@ -1498,7 +1500,14 @@ export default {
     "add_category": "বিভাগ যোগ করুন",
     "add_product": "পণ্য যোগ করুন",
     "product_category": "পণ্য বিভাগ",
-    "apply_language": "ভাষা প্রয়োগ করুন"
+    "apply_language": "ভাষা প্রয়োগ করুন",
+    "custom_page": "কাস্টম পৃষ্ঠা",
+    "slider": "ক্যারোসেল",
+    "text": "টেক্সট",
+    "image": "ছবি",
+    "game_entrance": "গেম প্রবেশদ্বার",
+    "title_text": "শিরোনামের টেক্সট",
+    "page_title": "পৃষ্ঠার শিরোনাম"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2053,7 +2062,8 @@ export default {
     "open_currency": "মুদ্রা চালু করুন",
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
-    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2736,7 +2746,7 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",

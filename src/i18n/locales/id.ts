@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "Pengaturan Metode Pembukaan",
+    "deposit_number_merchant": "Jumlah Deposit Merchant ID",
+    "withdrawal_number_merchant": "Jumlah Penarikan Merchant ID",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -1498,7 +1500,14 @@ export default {
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
     "product_category": "Kategori Produk",
-    "apply_language": "Terapkan Bahasa"
+    "apply_language": "Terapkan Bahasa",
+    "custom_page": "Halaman Kustom",
+    "slider": "Carousel",
+    "text": "Teks",
+    "image": "Gambar",
+    "game_entrance": "Pintu Masuk Game",
+    "title_text": "Teks Judul",
+    "page_title": "Judul Halaman"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2053,7 +2062,8 @@ export default {
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
     "realtime": "Waktu nyata",
-    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
+    "deposit_allowed": "Bisa deposit atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

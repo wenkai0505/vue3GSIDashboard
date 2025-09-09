@@ -431,6 +431,8 @@ export default {
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
     "opening_method": "Opening Method Setting",
+    "deposit_number_merchant": "Deposit Number Merchant ID",
+    "withdrawal_number_merchant": "Withdrawal Number Merchant ID",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -1498,7 +1500,14 @@ export default {
     "add_category": "Add Category",
     "add_product": "Add Product",
     "product_category": "Product Category",
-    "apply_language": "Apply Language"
+    "apply_language": "Apply Language",
+    "custom_page": "Custom Page",
+    "slider": "Slider",
+    "text": "Text",
+    "image": "Image",
+    "game_entrance": "Game Entrance",
+    "title_text": "Title Text",
+    "page_title": "Page Title"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2053,7 +2062,8 @@ export default {
     "open_currency": "Open Currency",
     "daily": "Daily",
     "realtime": "Real-time",
-    "agent_commission_ratio_setting": "Commission Ratio Setting"
+    "agent_commission_ratio_setting": "Commission Ratio Setting",
+    "deposit_allowed": "Deposit Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

@@ -426,6 +426,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "",
+    "deposit_number_merchant": "",
+    "withdrawal_number_merchant": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -2033,7 +2035,8 @@ export default {
     "open_currency": "",
     "daily": "",
     "realtime": "",
-    "agent_commission_ratio_setting": ""
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
