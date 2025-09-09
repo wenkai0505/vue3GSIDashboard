@@ -74,7 +74,7 @@
               <q-td key="status" :props="props"
                 ><q-toggle
                   v-model="props.row.status"
-                  color="green"
+                  color="blue"
                   :false-value="false"
                   :true-value="true"
                   keep-color
@@ -88,7 +88,7 @@
                   flat
                   fab-mini
                   icon="settings"
-                  color="secondary"
+                  color="blue"
                   @click="onEdit(props.row)"
                   :disable="!permission.edit"
                   v-if="props.row.allow_entrance_type !== 0"
