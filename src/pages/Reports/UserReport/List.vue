@@ -1,7 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -99,8 +105,7 @@
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
-      usePagination: true,
-      useExport: permission.value.export
+      usePagination: true
     }
     // 區分環境
     if (isGeneralAgentMode) {
@@ -116,8 +121,9 @@
   let { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getUserReportList)
 
   const { genTimeFormat, genStartByDay, convertToTimestamp } = useCommon()
-
+  let catchQueryForm: GetUserReportList
   async function onSubmit(queryForm: GetUserReportList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -346,3 +352,11 @@
     })
   }
 </script>
+
+<style lang="scss" scoped>
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
+  }
+</style>

@@ -1,8 +1,14 @@
 <template>
   <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn v-if="Boolean(route.query.export)" class="btns q-ml-xs btn-export" @click="() => onExport()">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -84,8 +90,7 @@
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: true,
-    useExport: Boolean(route.query.export)
+    usePagination: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } =

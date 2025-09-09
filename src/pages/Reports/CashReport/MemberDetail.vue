@@ -5,7 +5,7 @@
         <q-breadcrumbs-el :label="memberAccount" />
       </template>
     </SubPage>
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
           square

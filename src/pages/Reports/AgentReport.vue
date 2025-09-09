@@ -1,7 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -54,15 +60,15 @@
       allowSameSubmit: true,
       usePagination: true,
       useAuroraAdminAgentAccount: true,
-      useExport: true
     }
     baseConfig.useDatePicker = true
     return baseConfig
   })
 
   let { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAuroraOverviewReportList)
-
+  let catchQueryForm: GetAuroraOverviewReportList
   async function onSubmit(queryForm: GetAuroraOverviewReportList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -240,3 +246,11 @@
     }
   }
 </script>
+
+<style lang="scss" scoped>
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
+  }
+</style>

@@ -1,7 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn v-if="!isAdminMode && permission.export" class="btns q-ml-xs btn-export ml-auto" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -90,8 +96,7 @@
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
-      usePagination: true,
-      useExport: !isAdminMode && permission.value.export ? true : false
+      usePagination: true
     }
 
     /* if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
@@ -110,12 +115,13 @@
     return baseConfig
   })
 
-  console.log(queryConfigs)
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getCashReportList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
 
+  const catchQueryForm = ref<GetCashReportList>({} as GetCashReportList)
   async function onSubmit(queryForm: GetCashReportList) {
+    catchQueryForm.value = queryForm
     await search(queryForm)
   }
 
@@ -213,5 +219,11 @@
   }
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
+  }
+
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
   }
 </style>
