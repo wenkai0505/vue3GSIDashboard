@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="amber-9" @click="onAddTimes()">
+          <q-btn color="green" @click="onAddTimes()">
             {{ $t("btn.add_times") }}
           </q-btn>
         </div>
@@ -63,6 +63,7 @@
                 <q-btn
                   :disable="props.row.status !== FREE_ROUND_STATUS.Enums.Active"
                   color="negative"
+                  flat
                   @click="handleDelete(props.row.bonus_code)"
                   >{{ $t("btn.cancel") }}</q-btn
                 >
