@@ -10,10 +10,10 @@
                 <q-card
                   class="row items-center q-px-md q-py-sm"
                   style="
-                    background: #f7ebfb;
-                    height: 76px;
-                    border-radius: 12px;
-                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+                    height: 64px;
+                    border-radius: 10px;
+                    border: 0;
+                    background: linear-gradient(180deg, #eff7ff 0%, #bfdaff 100%);
                   "
                 >
                   <!-- 左側 Icon -->
@@ -21,131 +21,150 @@
                     <img src="~assets/images/common/ads/aipoint.png" />
                   </div>
 
-                  <div class="text-body1" style="font-size: 16px; color: #000">
-                    <span class="text-weight-bold">{{ $t("ads_marketing_service.your_remaining") }}</span>
-                    <span class="text-weight-bold">AI Point：</span>
-                    <span class="text-weight-bold">30,000</span>
+                  <div class="bold grey" style="font-size: 16px">
+                    <span>{{ $t("ads_marketing_service.your_remaining") }}</span>
+                    <span>AI Point：</span>
+                    <span>30,000</span>
                   </div>
 
                   <div class="q-mx-sm" style="flex: 1"></div>
 
-                  <q-btn color="success" @click="openAddDialog" :loading="spinShow" style="">{{
+                  <q-btn @click="openAddDialog" :loading="spinShow" style="" class="btns btn-blue">{{
                     $t("btn.purchase_point_credits")
                   }}</q-btn>
                 </q-card>
               </div>
               <div class="col-2 column">
-                <div>{{ $t("ads_marketing_service.auto_renewal") }}：</div>
-                <div class="enable">
-                  <q-toggle
+                <div class="h7-bold">{{ $t("ads_marketing_service.auto_renewal") }}</div>
+                <q-card-actions class="q-px-none q-py-none" align="left">
+                  <q-btn-toggle
                     v-model="renew_contract"
-                    :color="renew_contract ? 'positive' : 'negative'"
-                    :false-value="false"
-                    :true-value="true"
-                    stack-label
-                    size="lg"
-                    :label="renew_contract ? $t('common.enable') : $t('common.disable')"
+                    class="btn_toggle_style"
+                    toggle-color="primary"
+                    unelevated
+                    rounded
+                    map-options
+                    :options="[
+                      { label: t('common.disable'), value: false },
+                      { label: t('common.enable'), value: true }
+                    ]"
                   />
-                </div>
+                </q-card-actions>
               </div>
 
               <div class="col row justify-end">
-                <q-btn color="success" @click="onSubmit" :loading="spinShow" style="min-width: 10rem; height: 46px">{{
+                <q-btn class="btns btn-blue" @click="onSubmit" :loading="spinShow" style="min-width: 10rem">{{
                   $t("btn.submit_order")
                 }}</q-btn>
               </div>
             </div>
+            <q-card-section>
+              <div class="bold h4-bold grey q-mt-md">
+                {{ $t("ads_marketing_service.select_marketing_budget_plan") }}
+              </div>
+              <div class="row col-12 col-sm languageTabsWrapper q-mt-sm">
+                <div class="col-12">
+                  <q-tabs
+                    v-model="form.marketing_budget"
+                    dense
+                    class="bg-transparent text-grey-8"
+                    active-color="main-color"
+                    content-class="languageTab"
+                    outside-arrows
+                  >
+                    <q-tab
+                      v-for="item in budgetList"
+                      :key="item.value"
+                      :name="item.value"
+                      :label="item.label"
+                      class="q-px-none q-mr-md"
+                      content-class="languageTabItem"
+                    />
+                  </q-tabs>
+                  <q-tab-panels v-model="form.marketing_budget" animated swipeable>
+                    <q-tab-panel
+                      v-for="(items, key) in budgetList"
+                      :key="items.value"
+                      :name="items.value"
+                      :label="items.label"
+                      class="q-px-none"
+                    >
+                      <q-card-section style="padding-top: 0px">
+                        <div class="text-subtitle3 text-primary q-pb-md">
+                          {{ $t("ads_marketing_service.marketing_budget") }} : {{ amount * form.marketing_budget }} AI
+                          Point
+                        </div>
+                        <div class="row q-col-gutter-md">
+                          <!-- 卡片區塊模板 -->
+                          <div class="col-12 col-sm-4">
+                            <div class="q-pa-md bg-white text-center rounded-borders shadow-1 q-pb-lg">
+                              <div class="item-block">
+                                <img src="~assets/images/common/ads/people.png" class="item-image" />
+                                <div class="text-caption text-weight-medium">
+                                  {{ $t("ads_marketing_service.account_quantity") }}
+                                </div>
 
-            <div class="q-mt-xs">
-              <div class="text-caption">{{ $t("ads_marketing_service.select_marketing_budget_plan") }}</div>
-              <q-btn
-                outline
-                color="main-color"
-                class="b-radius-30 q-mr-md q-mt-xs"
-                :class="{ 'btn-act': item.value === form.marketing_budget }"
-                v-for="item in budgetList"
-                :key="item.value"
-                @click="setBudget(item.value)"
-              >
-                {{ item.label }}
-              </q-btn>
+                                <div class="text-primary text-h6 gradient-text">
+                                  {{
+                                    $t("ads_marketing_service.more_than_items", { limit: 10 * form.marketing_budget })
+                                  }}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
 
-              <q-card class="q-mt-md q-pl-sm q-pr-sm q-pb-md">
+                          <div class="col-12 col-sm-4">
+                            <div class="q-pa-md bg-white text-center rounded-borders shadow-1 q-pb-lg">
+                              <div class="item-block">
+                                <img src="~assets/images/common/ads/video.png" class="item-image" />
+                                <div class="text-caption text-weight-medium">
+                                  {{ $t("ads_marketing_service.video_quantity") }}
+                                </div>
+                                <div class="text-primary text-h6 gradient-text">
+                                  {{
+                                    $t("ads_marketing_service.more_than_units", { limit: 20 * form.marketing_budget })
+                                  }}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="col-12 col-sm-4">
+                            <div class="q-pa-md bg-white text-center rounded-borders shadow-1 q-pb-lg">
+                              <div class="item-block">
+                                <img src="~assets/images/common/ads/rendering.png" class="item-image" />
+                                <div class="text-caption text-weight-medium">
+                                  {{ $t("ads_marketing_service.video_traffic") }}
+                                </div>
+                                <div class="text-primary text-h6 gradient-text">
+                                  {{
+                                    $t("ads_marketing_service.more_than_100000", { limit: 50 * form.marketing_budget })
+                                  }}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- 服務說明 -->
+                        <div class="q-mt-md text-caption text-grey-7">
+                          {{ $t("ads_marketing_service.service_content") }}：<br />
+                          {{ $t("ads_marketing_service.matrix_exposure_note") }}
+                        </div>
+                      </q-card-section>
+                    </q-tab-panel>
+                  </q-tab-panels>
+                </div>
+              </div>
+            </q-card-section>
+
+            <div>
+              <div class="h4-bold bold grey">{{ $t("ads_marketing_service.exposure_region") }}</div>
+              <div class="h8-bold grey">{{ $t("ads_marketing_service.select_exposure_region") }}</div>
+              <q-card class="q-mt-sm q-pl-sm q-pr-sm q-pb-md ad_area_style">
                 <q-card-section>
-                  <div class="text-subtitle3 text-primary q-pt-md q-pb-md">
-                    {{ $t("ads_marketing_service.marketing_budget") }} : {{ amount * form.marketing_budget }} AI Point
-                  </div>
-                  <div class="row q-col-gutter-md">
-                    <!-- 卡片區塊模板 -->
-                    <div class="col-12 col-sm-4">
-                      <div class="q-pa-md bg-white text-center rounded-borders shadow-1 q-pb-lg">
-                        <div class="item-block">
-                          <img src="~assets/images/common/ads/people.png" class="item-image" />
-                          <div class="text-caption text-weight-medium">
-                            {{ $t("ads_marketing_service.account_quantity") }}
-                          </div>
+                  <div class="h4-bold bold grey q-mt-sm">{{ $t("ads_marketing_service.asia_region") }}</div>
 
-                          <div class="text-primary text-h6 gradient-text">
-                            {{ $t("ads_marketing_service.more_than_items", { limit: 10 * form.marketing_budget }) }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="col-12 col-sm-4">
-                      <div class="q-pa-md bg-white text-center rounded-borders shadow-1 q-pb-lg">
-                        <div class="item-block">
-                          <img src="~assets/images/common/ads/video.png" class="item-image" />
-                          <div class="text-caption text-weight-medium">
-                            {{ $t("ads_marketing_service.video_quantity") }}
-                          </div>
-                          <div class="text-primary text-h6 gradient-text">
-                            {{ $t("ads_marketing_service.more_than_units", { limit: 20 * form.marketing_budget }) }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="col-12 col-sm-4">
-                      <div class="q-pa-md bg-white text-center rounded-borders shadow-1 q-pb-lg">
-                        <div class="item-block">
-                          <img src="~assets/images/common/ads/rendering.png" class="item-image" />
-                          <div class="text-caption text-weight-medium">
-                            {{ $t("ads_marketing_service.video_traffic") }}
-                          </div>
-                          <div class="text-primary text-h6 gradient-text">
-                            {{ $t("ads_marketing_service.more_than_100000", { limit: 50 * form.marketing_budget }) }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 服務說明 -->
-                  <div class="q-mt-md text-caption text-grey-7">
-                    {{ $t("ads_marketing_service.service_content") }}：<br />
-                    {{ $t("ads_marketing_service.matrix_exposure_note") }}
-                  </div>
-                </q-card-section>
-              </q-card>
-            </div>
-            <div class="q-mt-xs">
-              <div class="text-caption">{{ $t("ads_marketing_service.exposure_region") }}</div>
-              <div class="text-tip q-mt-sm">{{ $t("ads_marketing_service.select_exposure_region") }}</div>
-              <q-card class="q-mt-md q-pl-sm q-pr-sm q-pb-md">
-                <q-card-section>
-                  <div class="text-caption q-mt-sm">{{ $t("ads_marketing_service.asia_region") }}</div>
-                  <!--<q-btn
-                outline
-                color="main-color"
-                class="b-radius-30 q-mr-md q-mt-md"
-                :class="{ 'btn-act': item.value === form.country }"
-                v-for="item in asiaList"
-                :key="item.value"
-                @click="setnCountry(item.value)"
-              >
-                {{ item.label }}
-              </q-btn>-->
                   <q-checkbox
                     v-for="item in asiaList"
                     :key="item.value"
@@ -156,7 +175,7 @@
                   >
                   </q-checkbox>
                   <q-separator class="q-mt-lg" />
-                  <div class="text-caption q-mt-md">{{ $t("ads_marketing_service.europe_region") }}</div>
+                  <div class="h4-bold bold grey q-mt-md">{{ $t("ads_marketing_service.europe_region") }}</div>
                   <!-- <q-btn
                 outline
                 color="main-color"
@@ -180,13 +199,13 @@
                 ></q-card-section>
               </q-card>
             </div>
-            <div class="q-mt-xs">
-              <div class="text-caption">{{ $t("ads_marketing_service.exposure_platform") }}</div>
-              <div class="text-tip q-mt-sm">{{ $t("ads_marketing_service.please_select_platforms") }}</div>
-              <q-card class="q-mt-md q-pl-sm q-pr-sm q-pb-md">
+            <div class="q-mt-sm">
+              <div class="h4-bold bold grey">{{ $t("ads_marketing_service.exposure_platform") }}</div>
+              <div class="h8-bold grey">{{ $t("ads_marketing_service.please_select_platforms") }}</div>
+              <q-card class="q-mt-sm q-pl-sm q-pr-sm q-pb-md ad_area_style">
                 <q-card-section>
-                  <div class="q-pt-md">
-                    <div class="row items-center q-gutter-sm q-mt-sm">
+                  <div>
+                    <div class="row items-center q-gutter-sm q-mt-xs">
                       <!-- Checkbox -->
                       <q-checkbox
                         v-model="platforms[0].selected"
@@ -282,7 +301,7 @@
                         </span>
                       </div>
                     </div>
-                    <div class="row items-center q-gutter-sm q-mt-sm">
+                    <div class="row items-center q-gutter-sm q-mt-sm q-pb-xs">
                       <!-- Checkbox -->
                       <q-checkbox
                         v-model="platforms[3].selected"
@@ -319,14 +338,14 @@
               </q-card>
             </div>
 
-            <div class="q-mt-xs">
-              <div class="text-caption">{{ $t("ads_marketing_service.exposure_time") }}</div>
-              <div class="row q-col-gutter-md q-mt-xs">
+            <div class="q-mt-sm">
+              <div class="h7-bold">{{ $t("ads_marketing_service.exposure_time") }}</div>
+              <div class="row q-col-gutter-md">
                 <div class="col-4">
                   <DateTimePickerSingle
                     :date-time-model="dateTimeRange.dispatched_at"
-                    class="edit-input"
-                    :label="`${$t('common.select_date')}`"
+                    class="default-input"
+                    :label="'YYYY-MM-DD'"
                     :with-outlined="true"
                     :with-borderless="false"
                     :on-update-date-time="(value:any) => onDateChange(value,'dispatched_at')"
@@ -336,58 +355,50 @@
                 <div class="col-4">
                   <DateTimePickerSingle
                     :date-time-model="dateTimeRange.expired_at"
-                    class="edit-input"
-                    :label="`${$t('common.select_date')}`"
+                    class="default-input"
+                    :label="'YYYY-MM-DD'"
                     :with-outlined="true"
                     :with-borderless="false"
                     :on-update-date-time="(value:any) => onDateChange(value,'expired_at')"
                   />
                 </div>
               </div>
+              <q-separator class="q-mt-lg" style="padding-top: 0px" />
             </div>
 
-            <div class="q-mt-xs">
-              <div class="text-subtitle2">{{ $t("ads_marketing_service.video_data") }}</div>
+            <div class="q-mt-sm">
+              <div class="h4-bold bold grey">{{ $t("ads_marketing_service.video_data") }}</div>
               <div class="row q-col-gutter-md q-mt-xs">
                 <!-- 影片數量 -->
                 <div class="col-4">
-                  <div
-                    class="q-pa-md bg-purple-1 rounded-borders"
-                    style="min-height: 120px; display: flex; flex-direction: column"
-                  >
+                  <div class="q-pa-md video_area">
                     <div class="row items-center">
-                      <img src="~assets/images/common/video.png" width="30" class="q-mr-sm" />
+                      <img src="~assets/images/common/video.png" width="20" class="q-mr-sm" />
                     </div>
-                    <div class="q-mt-lg">{{ $t("ads_marketing_service.video_quantity") }}</div>
-                    <div class="text-purple-10 text-video-data">98</div>
+                    <div class="q-mt-sm h6-bold grey">{{ $t("ads_marketing_service.video_quantity") }}</div>
+                    <div class="h3-bold bold">98</div>
                   </div>
                 </div>
 
                 <!-- 總按讚數 -->
                 <div class="col-4">
-                  <div
-                    class="q-pa-md bg-green-1 rounded-borders"
-                    style="min-height: 120px; display: flex; flex-direction: column"
-                  >
+                  <div class="q-pa-md video_area">
                     <div class="row items-center">
-                      <img src="~assets/images/common/like.png" width="30" class="q-mr-sm" />
+                      <img src="~assets/images/common/like.png" width="20" class="q-mr-sm" />
                     </div>
-                    <div class="q-mt-lg">{{ $t("ads_marketing_service.total_likes") }}</div>
-                    <div class="text-green-10 text-video-data">86,572,123</div>
+                    <div class="q-mt-sm h6-bold grey">{{ $t("ads_marketing_service.total_likes") }}</div>
+                    <div class="h3-bold bold">86,572,123</div>
                   </div>
                 </div>
 
                 <!-- 總流量 -->
                 <div class="col-4">
-                  <div
-                    class="q-pa-md bg-orange-1 rounded-borders"
-                    style="min-height: 120px; display: flex; flex-direction: column"
-                  >
+                  <div class="q-pa-md video_area">
                     <div class="row items-center">
-                      <img src="~assets/images/common/flow.png" width="30" class="q-mr-sm" />
+                      <img src="~assets/images/common/flow.png" width="20" class="q-mr-sm" />
                     </div>
-                    <div class="q-mt-lg">{{ $t("ads_marketing_service.total_traffic") }}</div>
-                    <div class="text-orange-10 text-video-data">6,572,123</div>
+                    <div class="q-mt-sm h6-bold grey">{{ $t("ads_marketing_service.total_traffic") }}</div>
+                    <div class="h3-bold bold">6,572,123</div>
                   </div>
                 </div>
               </div>
@@ -437,9 +448,11 @@
 
                     <!-- 連結 -->
                     <q-td class="cursor-pointer" key="link" :props="props">
-                      <span class="text-blue" @click="onAction(props.row.link)">{{
-                        $t("ads_marketing_service.link")
-                      }}</span>
+                      <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row.link)">
+                        <q-tooltip anchor="top middle" self="bottom middle">{{
+                          $t("ads_marketing_service.link")
+                        }}</q-tooltip>
+                      </q-btn>
                     </q-td>
                   </q-tr>
                 </template>
@@ -857,28 +870,35 @@
     background: #6e39cb !important;
     color: white !important;
   }
+  ::v-deep(.q-tabs__content--align-center) {
+    justify-content: unset !important;
+  }
   ::v-deep(.button-style) {
     margin-top: 1.25rem;
     .q-checkbox__inner {
       display: none;
     }
     .q-checkbox__label {
-      color: #6e39cb;
+      color: #535252;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 400;
+      min-width: 4.9375rem;
       display: flex;
       flex-direction: row-reverse;
       align-items: center;
       justify-content: center;
-      border: 0.0625rem solid #6e39cb;
-      padding: 0.5rem 32px;
-      border-radius: 62.4375rem;
+
+      border-radius: 0.25rem;
+      padding-top: 0.5rem;
+      padding-right: 1rem;
+      padding-bottom: 0.5rem;
+      padding-left: 1rem;
     }
     &[aria-checked="true"] {
       .q-checkbox__label {
-        background: #6e39cb !important;
+        background: #086eff !important;
+        box-shadow: 0px 0px 4px 0px #086eff;
         color: white !important;
-        border-width: 0.0625rem;
       }
     }
   }
@@ -951,5 +971,27 @@
     .coin {
       font-size: 20px;
     }
+  }
+  .ad_area_style {
+    background: rgba(239, 247, 255, 1);
+    padding: 1.25rem;
+    border-radius: 0.625rem;
+    box-shadow: none;
+    padding-top: 0rem;
+    padding-bottom: 0rem;
+    padding-left: 0.625rem;
+    padding-right: 0rem;
+  }
+  .video_area {
+    display: flex;
+    flex-direction: column;
+    height: 105px;
+    min-height: 105px;
+    border-radius: 10px;
+    padding-top: 16px;
+    padding-right: 20px;
+    padding-bottom: 16px;
+    padding-left: 20px;
+    border: 2px solid rgba(229, 229, 229, 1);
   }
 </style>
