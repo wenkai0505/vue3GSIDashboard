@@ -32,10 +32,8 @@
                   />
                 </div>
               </div>
-              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3">
-                <p>
-                  {{ t("common.select_date") }}
-                </p>
+              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper col-12 col-sm-4 col-md-4 col-lg-4">
+                <p>{{ t("common.select_date") }}</p>
                 <DateTimePicker
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
@@ -47,11 +45,9 @@
               </div>
               <div
                 v-else-if="config === 'useDatePickerSingle'"
-                class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3"
+                class="datePickerWrapper col-12 col-sm-4 col-md-4 col-lg-4"
               >
-                <p>
-                  {{ configs.customDateTimeLabelI18nKey || t("common.select_date") }}
-                </p>
+                <p>{{ configs.customDateTimeLabelI18nKey || t("common.select_date") }}</p>
                 <DateTimePickerSingle
                   :date-time-model="dateTimeSelector"
                   :with-dense="true"
