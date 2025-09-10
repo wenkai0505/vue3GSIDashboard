@@ -115,9 +115,10 @@
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
       baseConfig.useWalletType = true
     }
+
+    baseConfig.useTransactionNumber = true
     baseConfig.useDatePicker = true
     baseConfig.useDateType = true
-    baseConfig.useTransactionNumber = true
     baseConfig.useVisibleBtn = true
     return baseConfig
   })

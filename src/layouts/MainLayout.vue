@@ -20,7 +20,7 @@
           <SoundNotify />
           <q-btn :ripple="false" unelevated text-color="white" size="md" class="country">
             <!--<img :src="useGetFlagImg(selectedLanguage)" width="24" class="flag" />-->
-            <img src="/src/assets/images/common/earth.svg" />
+            <img src="~assets/images/common/earth.svg" />
             <q-menu class="dropdownWrapper" anchor="bottom middle" self="top middle">
               <q-list>
                 <q-item
@@ -45,15 +45,11 @@
           </q-btn>
 
           <q-btn :ripple="false" text square flat class="currency-btn">
-            <img src="/src/assets/images/common/header_coin.svg" class="q-ml-xs" />
+            <img src="~assets/images/common/header_coin.svg" class="q-ml-xs" />
             <span class="q-ml-sm" style="padding-left: 0.3125rem; padding-right: 0.625rem">
               {{ $t(dropdownData.currencyList.find((c) => c.value === selectedCurrency)?.label || "common.unknow") }}
             </span>
-            <img
-              src="/src/assets/images/common/tip_down.svg"
-              class="arrow-icon q-ml-xs"
-              :class="{ open: currencyOpen }"
-            />
+            <img src="~assets/images/common/tip_down.svg" class="arrow-icon q-ml-xs" :class="{ open: currencyOpen }" />
             <q-menu
               class="dropdownWrapper"
               @show="currencyOpen = true"
@@ -87,7 +83,7 @@
             <span class="text-left text-bold user-name">{{ username }}</span>
             <Clock />
           </div>
-          <img src="/src/assets/images/common/tip_down.svg" class="arrow-icon" :class="{ open: avatarOpen }" />
+          <img src="~assets/images/common/tip_down.svg" class="arrow-icon" :class="{ open: avatarOpen }" />
           <q-menu
             class="dropdownWrapper"
             @show="avatarOpen = true"

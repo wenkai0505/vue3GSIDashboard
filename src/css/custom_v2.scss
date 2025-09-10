@@ -639,6 +639,7 @@ div:has(.side-menu-icon) {
     font-weight: 400;
     color: #6b6b6b;
     border-bottom: 1px solid #f0f2f5;
+    text-align: center;
   }
 
 
@@ -843,11 +844,11 @@ div:has(.side-menu-icon) {
 
   .q-field__control {
     height: 100%;
-    min-height: 40px;
+    min-height: 38px;
   }
 
   .q-field__inner {
-    height: 40px;
+    height: 38px;
   }
 
   .q-field__marginal {
@@ -978,6 +979,7 @@ div:has(.side-menu-icon) {
 
   .languageTab {
     padding-left: 2%;
+    justify-content: left !important;
   }
 
   .q-tab__indicator {
@@ -1125,4 +1127,40 @@ div:has(.side-menu-icon) {
 
 .q-layout__shadow:after {
   box-shadow: none;
+}
+
+.ckeckbox-style {
+  .q-checkbox {
+    margin-top: 1%;
+
+    .q-checkbox__inner {
+      width: .875rem;
+      min-width: .875rem;
+      height: .875rem;
+      margin-right: .1875rem;
+
+      .q-checkbox__bg {
+        top: 0%;
+        left: 0%;
+        width: .875rem;
+        height: .875rem;
+      }
+    }
+  }
+}
+
+.q-radio-style {
+  .q-radio__inner {
+    width: 14px;
+    min-width: 14px;
+    height: 14px;
+    margin-right: 3px;
+
+    .q-radio__bg {
+      width: 14px;
+      height: 14px;
+      top: 0px;
+      left: 0px;
+    }
+  }
 }
