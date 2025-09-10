@@ -161,7 +161,7 @@
 
     if (entranceType === GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY) {
       const params: Request.GetEntranceMapList = {
-        game_type: 1,
+        game_type: gameTypeId,
         offset,
         size
       }
