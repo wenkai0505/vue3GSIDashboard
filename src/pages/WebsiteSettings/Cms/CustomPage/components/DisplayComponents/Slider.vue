@@ -1,5 +1,12 @@
 <template>
-  <q-carousel v-if="props.entrance.payload.nested_entrance" animated v-model="slide" navigation infinite>
+  <q-carousel
+    v-if="props.entrance.payload.nested_entrance"
+    animated
+    v-model="slide"
+    navigation
+    infinite
+    class="cursor-pointer"
+  >
     <template v-slot:navigation-icon="{ active, btnProps, onClick }">
       <q-btn size="sm" :icon="btnProps.icon" color="white" flat round dense @click.stop="onClick" />
     </template>

@@ -32,6 +32,6 @@
 
 <style scoped lang="scss">
   .custom-image-wrapper {
-    @apply grid gap-4;
+    @apply grid gap-4 cursor-pointer;
   }
 </style>

@@ -1,5 +1,7 @@
 import { STATISTICS } from "@/utils/constants"
 import { ENV_MODE_ENUM, useEnv } from "src/hook/useEnv"
+import gameDefaultImg from "@/assets/images/default/game.png"
+import productDefaultImg from "@/assets/images/default/product.png"
 
 export function useImage() {
   const { envData } = useEnv()
@@ -98,6 +100,9 @@ export function useImage() {
     const imageElement = e.target as HTMLImageElement
     imageElement.src = new URL(`../assets/images/common/default/game.png`, import.meta.url).href
   }
+  function getProductImg(gameType: string, productCode: number, siteKey = "okbet"): string {
+    return `${VITE_APP_STATIC_RESOURCE_URL}/images/products/${siteKey}/${gameType}/${productCode}.png`
+  }
   function getGametImg(gameType: string, productCode: number, gameCode: string): string {
     return `${VITE_APP_STATIC_RESOURCE_URL}/images/games/${productCode}/${gameType}/${gameCode}.png`
   }
@@ -115,6 +120,18 @@ export function useImage() {
 
   const adminLogo = () => new URL(`../assets/images/common/aurora_logo.png`, import.meta.url).href
   const adminFav = () => new URL(`../assets/images/common/aurora.ico`, import.meta.url).href
+
+  const aiKol = () => new URL(`../assets/images/common/ai-kol.png`, import.meta.url).href
+
+  function setDefaultProductImg(e: Event) {
+    const image = e.target as HTMLImageElement
+    image.src = productDefaultImg
+  }
+
+  function setDefaultGameImg(e: Event) {
+    const image = e.target as HTMLImageElement
+    image.src = gameDefaultImg
+  }
 
   return {
     statisticsImg,
@@ -146,11 +163,21 @@ export function useImage() {
     addGameCustomDefault,
     setGameDefaultImg,
     getGametImg,
+    getProductImg,
     dashboardImg,
     commonImg,
     aiImg,
     adminLogo,
     adminFav,
-    getGamePublicImg
+    getGamePublicImg,
+    aiKol,
+
+    /** 設定產品預設圖 */
+    setDefaultProductImg,
+    productDefaultImg,
+
+    /** 設定遊戲預設圖 */
+    setDefaultGameImg,
+    gameDefaultImg
   }
 }

@@ -92,33 +92,6 @@
       <EditComponents :entrance="dialogData.entrance" />
     </template>
   </dialog-comp>
-
-  <!-- flex style -->
-  <!-- <div class="clone-demo">
-    <div class="source">
-      <h3>Source (Clone)</h3>
-      <VueDraggableNext
-        v-model="pageComponets"
-        :group="{ name: 'shared', pull: 'clone', put: false }"
-        :clone="cloneItem"
-        :sort="true"
-      >
-        <div v-for="item in pageComponets" :key="item.value">
-          {{ item.label }}
-        </div>
-      </VueDraggableNext>
-    </div>
-
-    <div class="target">
-      <h3>Target</h3>
-      <VueDraggableNext v-model="targetList" group="shared">
-
-        <div v-for="item in targetList" :key="item.value">
-          {{ item.label }}
-        </div>
-      </VueDraggableNext>
-    </div>
-  </div> -->
 </template>
 
 <script lang="ts" setup>
@@ -156,7 +129,6 @@
 
   //#region drag
   const cloneItem = (original: Request.CmsEntranceItem) => {
-    console.log("original", original)
     return {
       ...original
     }
@@ -187,10 +159,6 @@
   //#endregion drag
 
   const handleSubmit = () => {
-    console.log("handleSubmit")
-    console.log("isEditMode", isEditMode.value)
-    console.log("cmsForm", cmsForm.value)
-
     if (!cmsForm.value.entrance.length) {
       $q.notify({
         type: "negative",
@@ -311,13 +279,13 @@
         @apply flex-[2];
 
         .shared-wrapper {
-          @apply mx-auto w-[400px] h-[800px] overflow-hidden  px-7 py-[70px];
+          @apply mx-auto w-[400px] h-[800px] overflow-hidden px-6 py-16;
           background-image: url("src/assets/images/cms/custom-page/bg-phone.png");
           background-repeat: no-repeat;
           background-size: contain;
 
           .shared-content {
-            @apply h-[672px] overflow-y-scroll flex flex-col gap-6;
+            @apply h-[672px] overflow-y-scroll flex flex-col gap-6 px-2 pt-4 pb-20;
           }
         }
       }

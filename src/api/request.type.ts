@@ -657,7 +657,7 @@ export type GetProductListV2 = BaseRequest & {
   code?: string
   title?: string
   keyword?: string
-  lan: string
+  lan?: string
   integration_id: number | string
   product_code: number | string
 }
@@ -666,7 +666,7 @@ export type GetProductGameList = BaseRequest & {
   name?: string
   game_type?: number
   status?: boolean
-  lan: string
+  lan?: string
   integration_id?: number
   product_code?: string
   keyword?: string
@@ -733,7 +733,7 @@ export type GetEntranceMapList = BaseRequest & {
   product_name?: string
   code?: string
   game_type?: number
-  lan: string
+  lan?: string
 }
 
 export type ProductSort = BaseRequest & {
