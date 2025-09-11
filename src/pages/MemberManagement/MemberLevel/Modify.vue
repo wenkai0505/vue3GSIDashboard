@@ -101,7 +101,9 @@
   <!-- 單一編輯彈窗 -->
   <dialog-comp v-model="singleEditDialog" :configs="dialogConfigs.singleEdit" :loading="singleEditLoading">
     <template #label>
-      <div>{{ $t("btn.edit_level") }} {{ dialogData.singleEdit.account }}</div>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("btn.edit_level") }} {{ dialogData.singleEdit.account }}</div>
+      </div>
     </template>
     <template #mainContent>
       <!-- 當前層級 -->

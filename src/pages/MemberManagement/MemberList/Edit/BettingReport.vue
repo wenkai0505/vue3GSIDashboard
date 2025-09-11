@@ -129,6 +129,7 @@
     baseConfig.useDatePicker = true
     baseConfig.useVisibleBtn = true
     baseConfig.useDateType = true
+    baseConfig.useVisibleTitle = false
 
     return baseConfig
   })

@@ -1,11 +1,19 @@
 <template>
   <div>
-    <div class="row column q-mb-md custom-hide bg-white q-pa-md">
-      <div class="col-auto q-ml-auto" style="z-index: 2" v-if="useVisibleBtn">
-        <q-btn fab-mini flat color="dark" size="xs" class="q-px-md" @click="store.toggleVisible">
-          {{ $t(`btn.${visible ? "hide" : "show"}`) }}
-          <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
-        </q-btn>
+    <div class="row column q-mb-md custom-hide bg-white q-pa-md bg-shadow">
+      <div style="z-index: 2" v-if="useVisibleBtn">
+        <div class="row items-center justify-between full-width q-mb-md">
+          <!-- 靠左 -->
+          <div class="q-mb-none blod h2-bold grey">
+            <p v-if="useVisibleTitle">{{ t(route.meta.breadcrumb[0].i18nKey) }}</p>
+          </div>
+
+          <!-- 靠右 -->
+          <q-btn fab-mini flat color="dark" size="xs" class="q-px-md" @click="store.toggleVisible">
+            {{ $t(`btn.${visible ? "hide" : "show"}`) }}
+            <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
+          </q-btn>
+        </div>
       </div>
       <q-form ref="formRef" class="col queryForm">
         <q-slide-transition>
@@ -287,6 +295,9 @@
   const useVisibleBtn = computed(() => {
     return props.configs.useVisibleBtn === undefined ? true : props.configs.useVisibleBtn
   })
+  const useVisibleTitle = computed(() => {
+    return props.configs.useVisibleTitle === undefined ? true : props.configs.useVisibleTitle
+  })
   function camelToSnake(str: string): string {
     return str.replace(/[A-Z]/g, (letter, index) => (index === 0 ? letter.toLowerCase() : `_${letter.toLowerCase()}`))
   }
@@ -436,6 +447,8 @@
     router.push(location).then(async () => {
       emit("queryUpdate", query)
     })
+    console.log(router)
+    console.log(route)
   }
 
   const dateTimeSelector = reactive<{ from?: string; fromHms?: string; to?: string; toHms?: string }>({
