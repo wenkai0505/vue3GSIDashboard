@@ -7,7 +7,7 @@
             v-for="(tab, key) in tabs.list"
             :key="key"
             :to="{ name: tab.routerName }"
-            :color="$route.name === tab.routerName ? 'primary' : 'transparent'"
+            :color="$route.name === tab.routerName ? 'main-color' : 'transparent'"
             :text-color="$route.name === tab.routerName ? 'white' : 'grey'"
             :flat="$route.name !== tab.routerName"
             class="q-mx-xs q-py-xs tabLabel"
