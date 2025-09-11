@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "প্রদর্শনের ধরন",
     "type": "ধরন",
     "product": "পণ্য",
-    "supplier_entrance": "সরবরাহকারী প্রবেশদ্বার"
+    "supplier_entrance": "সরবরাহকারী প্রবেশদ্বার",
+    "link_opening_method": "লিঙ্ক খোলার পদ্ধতি"
   },
   "action_type": {
     "deposit": "জমা",

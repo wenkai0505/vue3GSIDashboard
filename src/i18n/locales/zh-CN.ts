@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "呈现方式",
     "type": "类型",
     "product": "产品",
-    "supplier_entrance": "供应商入口"
+    "supplier_entrance": "供应商入口",
+    "link_opening_method": "链接开启方式"
   },
   "action_type": {
     "deposit": "存款",

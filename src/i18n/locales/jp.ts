@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "表示方法",
     "type": "種類",
     "product": "製品",
-    "supplier_entrance": "サプライヤー入口"
+    "supplier_entrance": "サプライヤー入口",
+    "link_opening_method": "リンクの開き方"
   },
   "action_type": {
     "deposit": "入金",

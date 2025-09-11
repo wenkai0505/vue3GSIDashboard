@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "Cách trình bày",
     "type": "Loại",
     "product": "Sản phẩm",
-    "supplier_entrance": "Cổng nhà cung cấp"
+    "supplier_entrance": "Cổng nhà cung cấp",
+    "link_opening_method": "Cách mở liên kết"
   },
   "action_type": {
     "deposit": "tiền gửi",

@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "Modo de presentación",
     "type": "Tipo",
     "product": "Producto",
-    "supplier_entrance": "Entrada de proveedores"
+    "supplier_entrance": "Entrada de proveedores",
+    "link_opening_method": "Método de apertura de enlace"
   },
   "action_type": {
     "deposit": "Depósito",

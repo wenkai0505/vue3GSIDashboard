@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "Presentation Style",
     "type": "Category",
     "product": "Item",
-    "supplier_entrance": "Vendor Portal"
+    "supplier_entrance": "Vendor Portal",
+    "link_opening_method": "How to Open the Link"
   },
   "action_type": {
     "deposit": "",

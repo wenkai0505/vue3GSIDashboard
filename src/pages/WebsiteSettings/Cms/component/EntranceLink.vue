@@ -1,11 +1,9 @@
 <template>
-  <div v-if="CMS_PAGE_COMPONENT_TYPE.AltTag[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums]" class="entrance-link">
-    <q-input v-model="entrance.payload.alt_tag" dense outlined class="cms-form-input" placeholder="ALT TAG"> </q-input>
-  </div>
   <div
     v-if="CMS_PAGE_COMPONENT_TYPE.OpeningMethod[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums] && entrance.type !== CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK"
     class="entrance-link"
   >
+    <div class="text-lg font-semibold">{{ $t("cms.link_opening_method") }}</div>
     <q-select
       v-model="entrance.payload.opening_method"
       :options="openingMethodList"
@@ -18,6 +16,10 @@
       :disable="props.cardDisabled"
     >
     </q-select>
+  </div>
+  <div v-if="CMS_PAGE_COMPONENT_TYPE.AltTag[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums]" class="entrance-link">
+    <div class="text-lg font-semibold">{{ $t("common.link") }}</div>
+    <q-input v-model="entrance.payload.alt_tag" dense outlined class="cms-form-input" placeholder="ALT TAG"> </q-input>
   </div>
   <div class="entrance-link">
     <q-select

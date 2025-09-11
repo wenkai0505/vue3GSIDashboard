@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "Mode Tampilan",
     "type": "Jenis",
     "product": "Produk",
-    "supplier_entrance": "Pintu Masuk Pemasok"
+    "supplier_entrance": "Pintu Masuk Pemasok",
+    "link_opening_method": "Cara Membuka Tautan"
   },
   "action_type": {
     "deposit": "deposit",

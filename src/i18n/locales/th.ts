@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "วิธีการนำเสนอ",
     "type": "ประเภท",
     "product": "ผลิตภัณฑ์",
-    "supplier_entrance": "ทางเข้าผู้จัดหา"
+    "supplier_entrance": "ทางเข้าผู้จัดหา",
+    "link_opening_method": "วิธีการเปิดลิงก์"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2168,7 +2169,7 @@ export default {
   },
   "send_type": {
     "auto": "อัตโนมัติ",
-    "manual": "คู่มือ"
+    "manual": "ดำเนินการด้วยตัวเอง"
   },
   "level_up_condition_since": {
     "from_beginning": "สะสมตั้งแต่วันลงทะเบียน",

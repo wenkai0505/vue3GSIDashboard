@@ -1515,7 +1515,8 @@ export default {
     "display_mode": "표시 방식",
     "type": "유형",
     "product": "제품",
-    "supplier_entrance": "공급업체 입구"
+    "supplier_entrance": "공급업체 입구",
+    "link_opening_method": "링크 열기 방식"
   },
   "action_type": {
     "deposit": "",
