@@ -11,12 +11,11 @@
         <q-img :src="aiImg('helper2.png')" loading="lazy" class="ai-img"></q-img>
       </div>
       <div class="ai-helper-bottom">
-        <div v-show="isAIHelperNewMessage" class="ai-helper-new-message" />
         <span class="ai-name">AI {{ $t("menu.sales_assistant") }}</span>
       </div>
     </div>
     <div class="iframe-content" :class="{ active: isAIHelperIframeShow }">
-      <q-btn class="absolute top-0 right-0" flat rounded size="lg" @click="isAIHelperIframeShow = false">X</q-btn>
+      <q-btn class="absolute top-7 right-2" flat rounded size="lg" @click="isAIHelperIframeShow = false">X</q-btn>
       <iframe
         v-if="iframeUrl"
         :src="iframeUrl"
@@ -35,19 +34,12 @@
   import { useImage } from "src/hook/useImage"
 
   const { commonImg, aiImg } = useImage()
-  const {
-    iframeOrigin,
-    iframeUrl,
-    isAIHelperShow,
-    isAIHelperIframeShow,
-    aiHelperIframeRef,
-    isAIHelperNewMessage,
-    closeAIHelper
-  } = useAIHelperEvent()
+  const { iframeOrigin, iframeUrl, isAIHelperShow, isAIHelperIframeShow, aiHelperIframeRef, closeAIHelper } =
+    useAIHelperEvent()
 
   onMounted(() => {
-    iframeOrigin.value = "https://assistancebot.gpsriowdl.com"
-    iframeUrl.value = "https://assistancebot.gpsriowdl.com/assets/assistant_backend.html"
+    iframeOrigin.value = "https://oi.aimate.am"
+    iframeUrl.value = "https://oi.aimate.am/widget/assistant.html"
   })
 </script>
 
@@ -121,17 +113,6 @@
 
     .ai-helper-bottom {
       @apply flex justify-center items-center relative z-10;
-
-      .ai-helper-new-message {
-        position: absolute;
-        top: -0.1875rem;
-        right: 0.525rem;
-        width: 0.7rem;
-        height: 0.7rem;
-        background-color: #ff0000;
-        border-radius: 50%;
-        z-index: 11;
-      }
 
       .ai-name {
         padding: 0.25rem 0.75rem;
