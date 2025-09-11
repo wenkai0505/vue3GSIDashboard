@@ -448,23 +448,23 @@
     },
     customize: [
       /*{
-        language_code: "zh-tw",
-        use_tab_image: false,
-        use_square_image: false,
-        use_wide_image: false,
-        tab_image: "",
-        square_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
-        wide_image: ""
-      },
-      {
-        language_code: "en",
-        use_tab_image: false,
-        use_square_image: false,
-        use_wide_image: false,
-        tab_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
-        square_image: "",
-        wide_image: ""
-      }*/
+          language_code: "zh-tw",
+          use_tab_image: false,
+          use_square_image: false,
+          use_wide_image: false,
+          tab_image: "",
+          square_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
+          wide_image: ""
+        },
+        {
+          language_code: "en",
+          use_tab_image: false,
+          use_square_image: false,
+          use_wide_image: false,
+          tab_image: "https://api-devm-dev.gsiwl.com/uploads/agents/game/type/images/9_1_pc.png?v=1750754472",
+          square_image: "",
+          wide_image: ""
+        }*/
     ]
   })
 
@@ -523,27 +523,27 @@
     () => {
       if (selectedImgLanguage.value === "") {
         /*// 🔥 全語系套用
-        availableLanguages.value.forEach((lang) => {
-          const target = dialogData.customize.find((item) => item.lang === lang)
-          if (target) {
-            target.use_tab_image = dialogData.customImageForm.use_tab_image
-            target.use_square_image = dialogData.customImageForm.use_square_image
-            target.use_wide_image = dialogData.customImageForm.use_wide_image
-            target.tab_image = dialogData.customImageForm.tab_image
-            target.square_image = dialogData.customImageForm.square_image
-            target.wide_image = dialogData.customImageForm.wide_image
-          } else {
-            dialogData.customize.push({
-              lang,
-              use_tab_image: dialogData.customImageForm.use_tab_image,
-              use_square_image: dialogData.customImageForm.use_square_image,
-              use_wide_image: dialogData.customImageForm.use_wide_image,
-              tab_image: dialogData.customImageForm.tab_image,
-              square_image: dialogData.customImageForm.square_image,
-              wide_image: dialogData.customImageForm.wide_image
-            })
-          }
-        })*/
+          availableLanguages.value.forEach((lang) => {
+            const target = dialogData.customize.find((item) => item.lang === lang)
+            if (target) {
+              target.use_tab_image = dialogData.customImageForm.use_tab_image
+              target.use_square_image = dialogData.customImageForm.use_square_image
+              target.use_wide_image = dialogData.customImageForm.use_wide_image
+              target.tab_image = dialogData.customImageForm.tab_image
+              target.square_image = dialogData.customImageForm.square_image
+              target.wide_image = dialogData.customImageForm.wide_image
+            } else {
+              dialogData.customize.push({
+                lang,
+                use_tab_image: dialogData.customImageForm.use_tab_image,
+                use_square_image: dialogData.customImageForm.use_square_image,
+                use_wide_image: dialogData.customImageForm.use_wide_image,
+                tab_image: dialogData.customImageForm.tab_image,
+                square_image: dialogData.customImageForm.square_image,
+                wide_image: dialogData.customImageForm.wide_image
+              })
+            }
+          })*/
       } else {
         // 🔥 單一語系
         const target = dialogData.customize.find((item) => item.language_code === selectedImgLanguage.value)
@@ -658,16 +658,7 @@
       langOption.value.forEach((lang) => {
         const code = lang.value
         const existing: any = dialogData.customize.find((item) => item.language_code === code)
-        if (existing) {
-          // 若語系已存在，更新欄位
-          existing.use_tab_image = dialogData.customImageForm.use_tab_image
-          existing.use_square_image = dialogData.customImageForm.use_square_image
-          existing.use_wide_image = dialogData.customImageForm.use_wide_image
-          existing.tab_path = dialogData.customImageForm.tab_path
-          existing.square_path = dialogData.customImageForm.square_path
-          existing.wide_path = dialogData.customImageForm.wide_path
-        } else {
-          // 若語系不存在，新增一筆
+        if (!existing) {
           dialogData.customize.push({
             language_code: code,
             use_tab_image: dialogData.customImageForm.use_tab_image,
@@ -676,14 +667,53 @@
             tab_image: "",
             square_image: "",
             wide_image: "",
-            tab_path: dialogData.customImageForm.tab_path,
-            square_path: dialogData.customImageForm.square_path,
-            wide_path: dialogData.customImageForm.wide_path,
+            tab_path: undefined,
+            square_path: undefined,
+            wide_path: undefined,
             product_name: ""
           })
         }
+        const existing2: any = dialogData.customize.find((item) => item.language_code === code)
+        if (existing2 && dialogData.customImageForm.tab_path) {
+          existing.use_tab_image = dialogData.customImageForm.use_tab_image
+          existing.tab_path = dialogData.customImageForm.tab_path
+        }
+        if (existing2 && dialogData.customImageForm.square_path) {
+          existing.use_tab_image = dialogData.customImageForm.use_square_image
+          existing.square_path = dialogData.customImageForm.square_path
+        }
+        if (existing2 && dialogData.customImageForm.wide_path) {
+          existing.use_tab_image = dialogData.customImageForm.use_wide_image
+          existing.wide_path = dialogData.customImageForm.wide_path
+        }
+        /*if (existing) {
+            // 若語系已存在，更新欄位
+            existing.use_tab_image = dialogData.customImageForm.use_tab_image
+            existing.use_square_image = dialogData.customImageForm.use_square_image
+            existing.use_wide_image = dialogData.customImageForm.use_wide_image
+            existing.tab_path = dialogData.customImageForm.tab_path
+            existing.square_path = dialogData.customImageForm.square_path
+            existing.wide_path = dialogData.customImageForm.wide_path
+          } else {
+            // 若語系不存在，新增一筆
+            dialogData.customize.push({
+              language_code: code,
+              use_tab_image: dialogData.customImageForm.use_tab_image,
+              use_square_image: dialogData.customImageForm.use_square_image,
+              use_wide_image: dialogData.customImageForm.use_wide_image,
+              tab_image: "",
+              square_image: "",
+              wide_image: "",
+              tab_path: dialogData.customImageForm.tab_path,
+              square_path: dialogData.customImageForm.square_path,
+              wide_path: dialogData.customImageForm.wide_path,
+              product_name: ""
+            })
+          }*/
       })
     }
+    console.log(dialogData.customize)
+    console.log(dialogData.customImageForm)
 
     openEditLoading()
 
