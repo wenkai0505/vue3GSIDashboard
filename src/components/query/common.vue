@@ -2,7 +2,7 @@
   <div>
     <div class="row column q-mb-md custom-hide bg-white q-pa-md bg-shadow">
       <div style="z-index: 2" v-if="useVisibleBtn">
-        <div class="row items-center justify-between full-width q-mb-md">
+        <div class="row items-center justify-between full-width" :class="{ 'q-mb-md': visible }">
           <!-- 靠左 -->
           <div class="q-mb-none blod h2-bold grey">
             <p v-if="useVisibleTitle">{{ t(route.meta.breadcrumb[0].i18nKey) }}</p>
