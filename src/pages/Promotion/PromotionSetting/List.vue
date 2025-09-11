@@ -9,7 +9,7 @@
     >
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+          <q-btn color="main-color" @click="onAdd" v-if="permission.edit">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -59,14 +59,14 @@
               <td>
                 <q-toggle
                   v-model="item.enabled"
-                  color="green"
+                  color="blue"
                   @update:model-value="updatePromotionStatus($event, item.id)"
                   :disable="!permission.edit"
                 />
               </td>
               <td v-if="permission.edit">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
+                <q-btn flat round fab-mini color="blue" icon="edit" @click="onAction(item)"></q-btn>
+                <q-btn flat round fab-mini color="red" icon="delete" @click="onDelete(item)"></q-btn>
               </td>
             </tr>
           </VueDraggableNext>

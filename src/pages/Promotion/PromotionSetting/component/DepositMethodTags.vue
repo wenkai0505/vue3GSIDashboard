@@ -1,5 +1,9 @@
 <template>
-  <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+  <q-card-section
+    class="q-pa-md q-ma-md rounded-borders activity-info"
+    style="background-color: #fcf8ff"
+    v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus && (bankCardTags.length || electronicWalletTags.length || ExternalChannelTags.length || cryptoWalletTags.length || cryptoWalletThirdTags.length)"
+  >
     <!-- 入款方式 -->
     <SelectAllOptionGroup
       v-if="bankCardTags.length"
