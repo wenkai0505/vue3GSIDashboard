@@ -1,6 +1,12 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs">
+      <div class="row q-mb-md justify-end">
+        <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+          <q-icon size="xs" name="archive" />
+          {{ $t("btn.export") }}
+        </q-btn>
+      </div>
       <template v-slot:mainContent>
         <div :style="{ height: tableHeight }" class="table-container">
           <q-table
@@ -118,8 +124,7 @@
       useDatePicker: true,
       useTimePicker: true,
       useMemberTag: true,
-      useExcludeMemberTag: true,
-      useExport: permission.value.export
+      useExcludeMemberTag: true
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
@@ -310,5 +315,11 @@
 
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
+  }
+
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
   }
 </style>

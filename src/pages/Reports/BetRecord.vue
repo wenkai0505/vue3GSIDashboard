@@ -1,7 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <div :style="{ height: tableHeight }" class="table-container">
           <q-table
             square
@@ -121,7 +127,6 @@
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
-      useExport: permission.value.export,
       allowSameSubmit: true,
       submitOnLoaded: true,
       usePagination: true,
@@ -151,8 +156,9 @@
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetRecordList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
-
+  let catchQueryForm: GetBetRecordList
   async function onSubmit(queryForm: GetBetRecordList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
   onMounted(async () => {
@@ -348,3 +354,11 @@
     return `${Math.min(contentHeight, maxHeight)}px`
   })
 </script>
+
+<style lang="scss" scoped>
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
+  }
+</style>

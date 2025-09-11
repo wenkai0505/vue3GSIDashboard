@@ -19,6 +19,7 @@
             dense
             borderless
             square
+            outlined
             :options="generalOptions"
             @update:model-value="handleInput(lvKey, 'active_members')"
             @focus="clearIfZero(lvData, 'active_members')"
@@ -30,6 +31,7 @@
             dense
             borderless
             square
+            outlined
             :options="generalOptions"
             @update:model-value="handleInput(lvKey, 'commission_rate')"
             @focus="clearIfZero(lvData, 'commission_rate')"
@@ -51,6 +53,7 @@
             v-model="item.amount"
             dense
             borderless
+            outlined
             square
             :options="generalOptions"
             @update:model-value="handleInput2(lvKey, index, 'net_profit')"
@@ -73,6 +76,7 @@
             v-model="item.amount"
             dense
             borderless
+            outlined
             square
             :options="generalOptions"
             @update:model-value="handleInput2(lvKey, index, 'platform_fee')"
@@ -425,14 +429,13 @@
   .containers {
     width: 100%;
     background-color: white;
-    border: 1px solid #ddd;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
 
   .header {
     display: flex;
-    background-color: #652dcc; /* 紫色背景 */
-    color: white;
+    background-color: #DCEEFF; /* 紫色背景 */
+    color: #535252;
     padding: 10px;
     align-items: center;
   }
@@ -454,11 +457,9 @@
     flex: 1;
     padding: 10px;
     text-align: center;
-    border-right: 1px solid #ddd;
   }
 
   .row div:last-child {
-    border-right: none;
   }
   .first_row {
     display: flex;
@@ -467,29 +468,25 @@
   }
 
   .section-title {
-    background-color: #652dcc; /* 深紫色背景 */
-    color: white;
+    background-color: #DCEEFF; /* 深紫色背景 */
+    color: #535252;
     text-align: center;
     padding: 10px;
-    border-top: 1px solid #ddd;
   }
 
   .currency-row {
     display: flex;
-    background-color: #652dcc; /* 更深紫色 */
-    color: white;
-    border-top: 1px solid #ddd;
+    background-color: #DCEEFF; /* 更深紫色 */
+    color: #535252;
   }
 
   .currency-row div {
     flex: 1;
     padding: 10px;
     text-align: center;
-    border-right: 1px solid white;
   }
 
   .currency-row div:last-child {
-    border-right: none;
   }
 
   .currency-row-input {
@@ -503,7 +500,6 @@
     text-align: center;
     ::v-deep(.q-field__control) {
       &::before {
-        border: 0 !important;
       }
     }
   }

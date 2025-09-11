@@ -1,7 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -85,11 +91,10 @@
     useCurrency: true,
     useGameType: true,
     useAgentGameCode: true,
-    useDatePicker: true,
-    useExport: true
+    useDatePicker: true
   })
   const agent_id = ref(0)
-
+  let catchQueryForm: GetAgentBetReportList
   onMounted(async () => {
     getFirstAgent()
   })
@@ -98,6 +103,7 @@
 
   const router = useRouter()
   async function onSubmit(queryForm: GetAgentBetReportList) {
+    catchQueryForm = queryForm
     if (agent_id.value === 0) {
       await getFirstAgent()
       queryForm.agentAccount = agent_id.value
@@ -211,5 +217,10 @@
   }
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
+  }
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
   }
 </style>

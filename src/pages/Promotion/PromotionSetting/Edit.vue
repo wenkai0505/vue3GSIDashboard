@@ -7,10 +7,9 @@
       <q-form>
         <EventInfo>
           <template #title>
-            <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
+            <div class="text-h5 text-center text-bold text-grey-9">{{ $t("edit_form.promotion_edit_title") }}</div>
           </template>
         </EventInfo>
-        <q-separator class="q-my-md" />
         <!-- TODO:各種優惠不同介面，自行引入模塊 -->
         <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus && form.show_component">
           <BlockTags />

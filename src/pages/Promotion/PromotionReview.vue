@@ -9,14 +9,14 @@
     >
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
-          <q-btn outline color="main-color" class="q-mr-md" @click="onExport">
+          <q-btn color="green" class="btnCancel q-mr-md" @click="onDistributeAll()">
+            {{ $t("btn.distribute_all") }}
+          </q-btn>
+          <span style="align-items: end; font-size: 12px;" class="q-flex text-grey font-weight-bold"><q-icon class="q-mr-xs" color="grey" size="xs" name="info" /> {{ $t("common.sure_to_distribute_all_tip") }}</span>
+          <q-btn outline color="main-color" class="q-mr-md q-ml-auto" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
-          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll()">
-            {{ $t("btn.distribute_all") }}
-          </q-btn>
-          <span style="align-items: center" class="q-flex"> {{ $t("common.sure_to_distribute_all_tip") }}</span>
         </div>
 
         <q-table
@@ -71,6 +71,7 @@
                 <q-btn
                   :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
                   color="green"
+                  flat
                   class="q-mr-xs"
                   @click="onDistribute(props.row)"
                   >{{ $t("btn.distribute") }}</q-btn
@@ -78,6 +79,7 @@
                 <q-btn
                   color="red"
                   :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
+                  flat
                   @click="onReject(props.row)"
                   >{{ $t("btn.reject") }}</q-btn
                 >

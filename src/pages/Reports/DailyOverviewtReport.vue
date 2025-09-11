@@ -2,8 +2,8 @@
   <div class="q-pa-md">
     <query ref="queryRef" v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div v-if="permission.export" class="row q-mb-md justify-start q-gutter-md">
-          <q-btn outline color="main-color" :loading="spinShow">
+        <div v-if="permission.export" class="row q-mb-md justify-between q-gutter-md">
+          <q-btn color="main-color" :loading="spinShow">
             {{ $t("table_header.field_settings") }}
             <q-menu persistent @show="backupMenuValues">
               <q-card style="min-width: 350px">
@@ -527,6 +527,11 @@
       input {
         text-align: center;
       }
+    }
+  }
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
     }
   }
 </style>

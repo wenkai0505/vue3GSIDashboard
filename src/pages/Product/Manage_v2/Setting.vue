@@ -64,7 +64,7 @@
                 <q-toggle
                   v-model="props.row.hot"
                   :disable="!permission.edit"
-                  color="green"
+                  color="blue"
                   :false-value="false"
                   :true-value="true"
                   @update:model-value="updateProductHots(props.row)"
@@ -75,7 +75,7 @@
                 <q-toggle
                   v-model="props.row.newly"
                   :disable="!permission.edit"
-                  color="green"
+                  color="blue"
                   :false-value="false"
                   :true-value="true"
                   @update:model-value="updateProductNewlys(props.row)"
@@ -86,7 +86,7 @@
                 <q-toggle
                   v-model="props.row.status"
                   :disable="!permission.edit"
-                  color="green"
+                  color="blue"
                   :false-value="false"
                   :true-value="true"
                   @update:model-value="updateProductStatus(props.row)"

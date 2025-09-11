@@ -4,22 +4,25 @@
     <q-card-section v-if="!!slots['title']">
       <slot name="title"></slot>
     </q-card-section>
-    <q-card-section>
-      <q-separator />
-    </q-card-section>
 
     <!-- 前端資訊tabs -->
     <q-card-section class="q-pb-xs">
       <div class="row tab-container">
         <div class="col-6">
-          <q-tabs v-model="language.current" class="justify-start">
+          <q-tabs
+            v-model="language.current"
+            class="justify-start lang-tabs text-grey bg-transparent"
+            indicator-color="light-blue-1"
+            active-color="black"
+            dense
+          >
             <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.label" :label="lang.label" />
           </q-tabs>
         </div>
 
-        <div class="q-pl-lg col-6 row items-center q-col-gutter-md">
-          <span>{{ $t("edit_form.apply_to_other_languages") }}</span>
-          <div class="col-4">
+        <div class="q-pl-lg col-6 row items-center q-col-gutter-md justify-end">
+          <span class="q-pt-none">{{ $t("edit_form.apply_to_other_languages") }}</span>
+          <div class="q-pt-none">
             <q-select
               v-model="language.apply"
               :options="language.list"
@@ -31,12 +34,14 @@
               standout="bg-white text-black"
             />
           </div>
-          <div>
-            <q-btn color="primary" size="16px" outline @click="applyToOtherLanguage">{{ $t("btn.apply") }}</q-btn>
+          <div class="q-pt-none">
+            <q-btn class="apply-btn" color="primary" size="16px" @click="applyToOtherLanguage">{{
+              $t("btn.apply")
+            }}</q-btn>
           </div>
         </div>
       </div>
-      <q-tab-panels v-model="language.current" animated class="q-mt-md">
+      <q-tab-panels v-model="language.current" animated class="bg-edit-color q-pa-sm rounded-borders">
         <q-tab-panel v-for="item in form.content_settings" :name="item.lang" class="q-px-none">
           <div class="row q-col-gutter-xl">
             <div class="col-6">
@@ -71,11 +76,8 @@
         </q-tab-panel>
       </q-tab-panels>
     </q-card-section>
-    <q-card-section>
-      <q-separator />
-    </q-card-section>
     <!-- 活動資訊 -->
-    <q-card-section class="q-pt-s">
+    <q-card-section class="q-pa-md q-ma-md rounded-borders" style="background-color: #fcf8ff">
       <div class="row q-col-gutter-md">
         <!-- 活動日期 -->
         <!-- <div class="col-4">
@@ -97,8 +99,12 @@
           <q-btn-toggle
             v-model="form.basic_setting.show"
             toggle-color="primary"
-            text-color="primary"
+            text-color="grey"
+            color="white"
             size="16px"
+            no-caps
+            rounded
+            unelevated
             :options="[
               { label: $t('edit_form.show'), value: 1 },
               { label: $t('edit_form.do_not_show'), value: 0 }
@@ -111,8 +117,12 @@
           <q-btn-toggle
             v-model="form.basic_setting.rebate"
             toggle-color="primary"
-            text-color="primary"
+            text-color="grey"
+            color="white"
             size="16px"
+            no-caps
+            rounded
+            unelevated
             :options="[
               { label: $t('edit_form.include'), value: 1 },
               { label: $t('edit_form.exclude'), value: 0 }
@@ -531,24 +541,54 @@
 
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
-  .tab-container {
-    border-bottom: 0.0313rem solid #999;
+  // .tab-container {
+  //   border-bottom: 0.0313rem solid #999;
+  //   ::v-deep(.q-tabs__content) {
+  //     justify-content: flex-start;
+  //   }
+  //   .q-tab--active {
+  //     color: $mainColor;
+  //   }
+  // }
+  // .q-tab-panels {
+  //   background-color: transparent !important;
+  // }
+
+  .lang-tabs {
     ::v-deep(.q-tabs__content) {
       justify-content: flex-start;
-    }
-    .q-tab--active {
-      color: $mainColor;
+      padding-left: 0.5rem;
+      .q-tab {
+        padding-top: 0;
+        padding-bottom: 0;
+        border-radius: 10px 10px 0 0;
+        border-top: 1px solid #f0f2f5;
+        border-left: 1px solid #f0f2f5;
+        border-right: 1px solid #f0f2f5;
+        &--active {
+          border: none;
+        }
+      }
     }
   }
-  .q-tab-panels {
-    background-color: transparent !important;
-  }
+
   .edit-input {
     border: 0.0625rem solid #c2c2ca;
     border-radius: 0.25rem;
     padding: 0.0313rem 0.625rem;
     ::v-deep(.q-field__control) {
       box-shadow: none;
+      min-height: 32px;
+      height: 32px;
+    }
+    ::v-deep(.q-field__native) {
+      height: 32px;
+      min-height: 32px;
+    }
+
+    ::v-deep(.q-field__append) {
+      height: 32px;
+      min-height: 32px;
     }
   }
   .preview-image {
@@ -585,5 +625,16 @@
         text-align: center;
       }
     }
+  }
+
+  :deep(.q-tab--active) {
+    background-color: #eff7ff;
+  }
+  :deep(.q-tab__indicator) {
+    display: none;
+  }
+  .apply-btn {
+    min-height: 32px;
+    height: 32px;
   }
 </style>

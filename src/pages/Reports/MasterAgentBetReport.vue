@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
           square
@@ -200,6 +200,12 @@
   .button-area {
     span {
       padding-top: 0.2rem;
+    }
+  }
+
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
     }
   }
 </style>

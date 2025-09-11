@@ -1,7 +1,7 @@
 <template>
   <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
           square
