@@ -115,17 +115,15 @@
         <!-- 稽核倍數 -->
         <div class="col-2">
           <div>{{ $t("edit_form.audit_multiple") }}</div>
-          <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-            <q-btn size="md" square flat @click="subStep">-</q-btn>
+          <div class="row items-center no-wrap audit-multiple-container">
+            <q-btn size="md" square flat @click="subStep" class="q-left">-</q-btn>
             <q-number
               v-model="form.turnover_rate"
               :options="generalOptions"
-              dense
               borderless
-              square
-              class="audit-multiple"
+              class="default-input audit-multiple"
             />
-            <q-btn size="md" square flat @click="addStep">+</q-btn>
+            <q-btn size="md" square flat @click="addStep" class="q-right">+</q-btn>
           </div>
         </div>
       </div>
@@ -362,20 +360,5 @@
   }
   ::v-deep(.q-field__control) {
     background-color: transparent !important;
-  }
-  .audit-multiple-container {
-    border: 0.0625rem solid #999;
-    .q-btn {
-      height: 1.25rem;
-      background-color: #f3f4ff;
-      font-size: 0.625rem;
-    }
-    .audit-multiple {
-      border-left: 0.0625rem solid #999;
-      border-right: 0.0625rem solid #999;
-      ::v-deep(input.q-field__input) {
-        text-align: center;
-      }
-    }
   }
 </style>

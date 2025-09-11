@@ -43,6 +43,7 @@
                     outline
                     borderless
                     :placeholder="$t('common.please_enter_content')"
+                    class="default-input"
                   />
                 </td>
 
@@ -57,6 +58,7 @@
                     outline
                     borderless
                     :placeholder="$t('common.please_enter_content')"
+                    class="default-input"
                   />
                 </td>
 
@@ -71,6 +73,7 @@
                     outline
                     borderless
                     :placeholder="$t('common.no_statistics')"
+                    class="default-input"
                   />
                 </q-td>
 
@@ -85,6 +88,7 @@
                     outline
                     borderless
                     :placeholder="$t('common.no_statistics')"
+                    class="default-input"
                   />
                 </q-td>
               </tr>
@@ -177,6 +181,7 @@
                     outline
                     borderless
                     :placeholder="$t('common.please_enter_content')"
+                    class="default-input"
                   />
                 </td>
               </tr>
@@ -186,8 +191,8 @@
       </div>
     </q-card-section>
     <q-card-section align="center">
-      <q-btn color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
-      <q-btn class="q-ml-md" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn color="main-color" outline @click="nextPrevStep(false)" class="edit_btns">{{ $t("btn.prev_step") }}</q-btn>
+      <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>
 </template>
@@ -340,9 +345,4 @@
     }
   }
 </script>
-<style lang="scss" scoped>
-  ::v-deep(.q-table thead th) {
-    border-right: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
-    border-bottom: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
-  }
-</style>
+<style lang="scss" scoped></style>

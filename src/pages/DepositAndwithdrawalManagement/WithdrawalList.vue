@@ -308,7 +308,7 @@
 
           <!-- 查無資料 -->
           <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm column">
+            <div class="full-width row flex-center q-gutter-sm column no_data">
               <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
               <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
             </div>
