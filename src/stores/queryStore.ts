@@ -13,6 +13,7 @@ import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
 import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
 import { getIntegrationList, getProductGameTypeV2, getProductV2Dropdown } from "@/api/productV2"
+import { getVoiceBotList } from "@/api/AIVoiceBot"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -139,7 +140,8 @@ export const useQueryStore = defineStore("queryStore", {
       ] as DropdownType[],
       integration: [] as DropdownType[],
       gameTypeListV2: [] as DropdownType[],
-      cmsCategoryList: [] as DropdownType[]
+      cmsCategoryList: [] as DropdownType[],
+      voiceBotList: [] as Array<{ voice_type: string; example_voice_url: string }>
     }
   },
   actions: {
@@ -649,6 +651,20 @@ export const useQueryStore = defineStore("queryStore", {
           integrationId
         }
       })
+    },
+    async getVoiceBotList() {
+      if (this.voiceBotList.length) {
+        return
+      }
+      const { data } = await getVoiceBotList()
+      if (!data || !data.length) {
+        this.voiceBotList.length = 0
+        return
+      }
+      this.voiceBotList = data.map((e) => ({
+        voice_type: e.voice_type,
+        example_voice_url: e.example_voice_url
+      }))
     }
   },
   persist: false
