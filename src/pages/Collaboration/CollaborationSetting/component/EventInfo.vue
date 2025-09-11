@@ -11,7 +11,7 @@
         <div class="col-6">
           <q-tabs
             v-model="language.current"
-            class="justify-start lang-tabs text-grey bg-transparent "
+            class="justify-start lang-tabs text-grey bg-transparent"
             indicator-color="light-blue-1"
             active-color="black"
             dense
@@ -35,7 +35,9 @@
             />
           </div>
           <div class="q-pt-none">
-            <q-btn class="apply-btn" color="primary"  size="16px" @click="applyToOtherLanguage">{{ $t("btn.apply") }}</q-btn>
+            <q-btn class="apply-btn" color="primary" size="16px" @click="applyToOtherLanguage">{{
+              $t("btn.apply")
+            }}</q-btn>
           </div>
         </div>
       </div>
@@ -75,7 +77,7 @@
       </q-tab-panels>
     </q-card-section>
     <!-- 活動資訊 -->
-    <q-card-section class="q-pa-md q-ma-md rounded-borders" style="background-color: #FCF8FF;">
+    <q-card-section class="q-pa-md q-ma-md rounded-borders" style="background-color: #fcf8ff">
       <div class="row q-col-gutter-md">
         <!-- 活動日期 -->
         <!-- <div class="col-4">
@@ -626,7 +628,7 @@
   }
 
   :deep(.q-tab--active) {
-    background-color: #EFF7FF;
+    background-color: #eff7ff;
   }
   :deep(.q-tab__indicator) {
     display: none;
@@ -635,5 +637,4 @@
     min-height: 32px;
     height: 32px;
   }
-
 </style>
