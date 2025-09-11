@@ -18,5 +18,8 @@ export enum Enums {
   GIFT_QUOTA_DETAIL_SINGLE = "gift_quota_detail_single",
 
   /** 產品管理 */
-  PRODUCT_MANAGE = "product_manage"
+  PRODUCT_MANAGE = "product_manage",
+
+  /** 有新訊息 */
+  NEW_MESSAGE = "new_message"
 }
