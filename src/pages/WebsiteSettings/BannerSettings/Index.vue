@@ -1,27 +1,21 @@
 <template>
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #before>
-      <div v-if="!route.meta.disableTabs" class="q-px-md">
-        <q-tabs
-          v-model="tabs.selector"
-          class="q-pt-md text-grey bg-transparent tabsMenuWrapper"
-          content-class="tabsMenu"
-          indicator-color="transparent"
-          active-color="white"
-          active-bg-color="main-color"
-          align="left"
-        >
-          <q-route-tab
+      <div v-if="!route.meta.disableTabs" class="q-px-md q-mb-md">
+        <div class="q-pt-md tabsMenuWrapper">
+          <q-btn
             v-for="(tab, key) in tabs.list"
             :key="key"
             :to="{ name: tab.routerName }"
-            :label="$t(tab.i18nKey || 'common.unknow')"
-            :name="tab.routerName"
-            content-class="q-py-xs tabLabel"
-            class="tabItem q-mx-xs"
+            :color="$route.name === tab.routerName ? 'primary' : 'transparent'"
+            :text-color="$route.name === tab.routerName ? 'white' : 'grey'"
+            :flat="$route.name !== tab.routerName"
+            class="q-mx-xs q-py-xs tabLabel"
             :ripple="false"
-          />
-        </q-tabs>
+          >
+            {{ $t(tab.i18nKey || "common.unknow") }}
+          </q-btn>
+        </div>
       </div>
     </template>
 
