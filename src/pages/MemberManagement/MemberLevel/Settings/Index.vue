@@ -266,13 +266,14 @@
       <q-select
         class="q-mr-sm currency-select"
         v-model="levelSettings.currentCurrency"
-        :options="currencyTags"
+        :options="store.currencyList"
         dense
         outlined
         emit-value
         map-options
         color="primary"
         style="max-width: 10rem"
+        :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
         v-if="!siteStore.isCredit"
       />
 
