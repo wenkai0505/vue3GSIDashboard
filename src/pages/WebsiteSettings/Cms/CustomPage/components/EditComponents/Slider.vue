@@ -42,7 +42,7 @@
             />
           </div>
           <EntranceLink v-model="subEntrance.type" :entrance="subEntrance" :mainEntranceType="props.entrance.type" />
-          <div v-for="lang in Object.keys(subEntrance.lang)" :key="lang" class="entrance-title-row">
+          <!-- <div v-for="lang in Object.keys(subEntrance.lang)" :key="lang" class="entrance-title-row">
             <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
             <q-input
               v-model="subEntrance.lang[lang as LANGUAGE_TYPE.Enums]"
@@ -51,7 +51,7 @@
               class="cms-form-input"
               :placeholder="$t('common.please_enter_content')"
             ></q-input>
-          </div>
+          </div> -->
         </div>
         <!-- 新增自訂入口 -->
         <div class="card-entrance add-container">
@@ -67,7 +67,7 @@
   import { PropType, defineProps, ref } from "vue"
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
-  import { LANGUAGE_TYPE } from "src/utils/constants"
+  import { CMS_OPENING_METHOD } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
@@ -105,8 +105,9 @@
     }
   }
 
-  const handleAddEntrance = () => {
-    const entrance = initEntrance()
+  const handleAddEntrance = async () => {
+    const entrance = await initEntrance()
+    entrance.payload.opening_method = CMS_OPENING_METHOD.Enums.NEW_TAB
     props.entrance.payload.nested_entrance?.push(entrance)
   }
 </script>

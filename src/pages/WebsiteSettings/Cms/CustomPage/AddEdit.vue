@@ -95,15 +95,16 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, onMounted } from "vue"
+  import { reactive, computed, onMounted, ref } from "vue"
   import { useRoute } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { clone } from "ramda"
+  import { useCommon } from "src/hook/useCommon"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
   import { useDialog } from "@/hook/useDialog"
-  import { CMS_TYPE, CMS_PAGE_COMPONENT_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, CMS_PAGE_COMPONENT_TYPE, GAME_TYPE, CMS_OPENING_METHOD } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
@@ -116,10 +117,20 @@
   const route = useRoute()
   const { t } = useI18n()
   const $q = useQuasar()
+  const { numberEnumToArray } = useCommon()
   const Rules = useRule()
-  const { isLoading, cmsForm, pageComponets, handleGetCmsDetail, initCmsForm, handleEditCmsItem, handleAddCmsItem } =
-    useCms()
+  const {
+    isLoading,
+    cmsForm,
+    handleGetCmsDetail,
+    initCmsForm,
+    handleEditCmsItem,
+    handleAddCmsItem,
+    initEntrance,
+    pageLangObj
+  } = useCms()
 
+  const pageComponets = ref<{ type: CMS_PAGE_COMPONENT_TYPE.Enums; payload: Request.CmsEntranceItem["payload"] }[]>([])
   const backRouteName = "CmsCustomPageList"
   const cmsId = computed(() => Number(route.params.id) || 0)
   const isEditMode = computed(() => {
@@ -251,6 +262,47 @@
   // dialog
 
   onMounted(async () => {
+    const list = await Promise.all(
+      numberEnumToArray(CMS_PAGE_COMPONENT_TYPE.Enums).map(async (e) => {
+        const type = e as CMS_PAGE_COMPONENT_TYPE.Enums
+        let payload: Request.CmsEntranceItem["payload"] = {}
+
+        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER) {
+          payload = {
+            nested_entrance: [await initEntrance()]
+          }
+          if (payload.nested_entrance && payload.nested_entrance.length) {
+            payload.nested_entrance[0].payload.opening_method = CMS_OPENING_METHOD.Enums.NEW_TAB
+          }
+        }
+        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE) {
+          payload = {
+            row_show: 3,
+            nested_entrance: [await initEntrance()]
+          }
+          if (payload.nested_entrance && payload.nested_entrance.length) {
+            payload.nested_entrance[0].payload.opening_method = CMS_OPENING_METHOD.Enums.NEW_TAB
+          }
+        }
+        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT) {
+          payload = {
+            page: clone(pageLangObj.value)
+          }
+        }
+        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
+          payload = {
+            row_show: 3,
+            row_num: 3,
+            game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY
+          }
+        }
+
+        return { type, payload }
+      })
+    )
+
+    pageComponets.value = list
+
     if (isEditMode.value && cmsId.value) {
       await handleGetCmsDetail(cmsId.value, CMS_TYPE.Enums.CUSTOM_PAGE)
     } else {

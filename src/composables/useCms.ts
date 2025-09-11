@@ -148,53 +148,6 @@ export function useCms() {
     })
   )
 
-  // 自訂頁面元件
-  const pageComponets = computed(() =>
-    numberEnumToArray(CMS_PAGE_COMPONENT_TYPE.Enums).map((e) => {
-      const type = e as CMS_PAGE_COMPONENT_TYPE.Enums
-      let payload: Request.CmsEntranceItem["payload"] = {}
-
-      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER) {
-        payload = {
-          nested_entrance: [initEntrance()]
-        }
-      }
-      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE) {
-        payload = {
-          row_show: 3,
-          nested_entrance: [initEntrance()]
-        }
-      }
-      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT) {
-        payload = {
-          page: clone(pageLangObj.value)
-        }
-      }
-      if (type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
-        payload = {
-          row_show: 3,
-          row_num: 3,
-          game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY
-          // game_type_id: GAME_TYPE.Enums.LIVECASINO,
-          // title: "單一入口"
-        }
-        // payload = {
-        //   row_show: 3,
-        //   row_num: 3,
-        //   game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.GAME_LIST,
-        //   game_type_id: GAME_TYPE.Enums.SLOT,
-        //   title: "遊戲清單",
-        //   product_code: 1006,         // 差異欄位
-        //   product_integration_id: 1   // 差異欄位
-        // }
-      }
-      return {
-        type,
-        payload
-      }
-    })
-  )
-
   //遊戲類別
   const agent_code = siteStore.agent_code.toLocaleLowerCase()
   const gameTypeList = computed(() =>
@@ -401,15 +354,15 @@ export function useCms() {
     }
   }
 
-  function initEntrance() {
+  async function initEntrance() {
     const deepCloneEntrance = clone(emptyCmsEntrance.value)
-    handleEntranceType(deepCloneEntrance)
+    await handleEntranceType(deepCloneEntrance)
 
     return deepCloneEntrance
   }
 
-  function addCmsFormEntrance() {
-    const deepCloneEntrance = initEntrance()
+  async function addCmsFormEntrance() {
+    const deepCloneEntrance = await initEntrance()
     cmsForm.value.entrance.push(deepCloneEntrance)
     /*
     if (cmsForm.value.type === CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
@@ -1044,9 +997,6 @@ export function useCms() {
     /** 開啟連結方式 */
     openingMethodList,
 
-    /** 自訂頁面元件 */
-    pageComponets,
-
     /** 遊戲類別 */
     gameTypeList,
 
@@ -1122,6 +1072,7 @@ export function useCms() {
     productGameList,
 
     cateGoryList,
+    pageLangObj,
     setFile,
     getFile,
     removeFile,

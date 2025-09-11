@@ -37,6 +37,12 @@ export const AltTag: Record<Enums, boolean> = {
   [Enums.IMAGE]: true,
   [Enums.GAME_ENTRANCE]: false
 }
+export const OpeningMethod: Record<Enums, boolean> = {
+  [Enums.SLIDER]: true,
+  [Enums.TEXT]: false,
+  [Enums.IMAGE]: true,
+  [Enums.GAME_ENTRANCE]: false
+}
 export const DialogWidth: Record<Enums, string> = {
   [Enums.SLIDER]: "58rem",
   [Enums.TEXT]: "",

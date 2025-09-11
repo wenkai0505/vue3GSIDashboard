@@ -2,6 +2,23 @@
   <div v-if="CMS_PAGE_COMPONENT_TYPE.AltTag[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums]" class="entrance-link">
     <q-input v-model="entrance.payload.alt_tag" dense outlined class="cms-form-input" placeholder="ALT TAG"> </q-input>
   </div>
+  <div
+    v-if="CMS_PAGE_COMPONENT_TYPE.OpeningMethod[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums] && entrance.type !== CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK"
+    class="entrance-link"
+  >
+    <q-select
+      v-model="entrance.payload.opening_method"
+      :options="openingMethodList"
+      dense
+      options-dense
+      outlined
+      map-options
+      emit-value
+      class="cms-form-input"
+      :disable="props.cardDisabled"
+    >
+    </q-select>
+  </div>
   <div class="entrance-link">
     <q-select
       v-model="modelValue"
@@ -312,6 +329,11 @@
     }
   })
   const { t } = useI18n()
+  const customPageOpenMethod = computed(
+    () =>
+      CMS_PAGE_COMPONENT_TYPE.OpeningMethod[props.mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums] &&
+      props.entrance.type !== CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK
+  )
   const productKeyword = ref("")
   const productList = ref<DropdownType[]>([])
   const filterProductList = computed(() => {
