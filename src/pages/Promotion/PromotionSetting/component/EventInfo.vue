@@ -69,7 +69,7 @@
             />
           </div>
           <div class="q-pt-none">
-            <q-btn class="apply-btn" color="primary" size="16px" @click="applyToOtherLanguage">{{
+            <q-btn class="apply-btn" unelevated color="primary" size="16px" @click="applyToOtherLanguage">{{
               $t("btn.apply")
             }}</q-btn>
           </div>
@@ -1768,6 +1768,7 @@
   .apply-btn {
     min-height: 32px;
     height: 32px;
+    font-size: 12px !important;
   }
 
   .activity-info {

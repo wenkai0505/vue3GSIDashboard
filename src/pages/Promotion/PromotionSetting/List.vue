@@ -10,8 +10,8 @@
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn color="main-color" @click="onAdd" v-if="permission.edit">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
         <q-markup-table square>
@@ -398,6 +398,7 @@
     :deep(.q-field__native) {
       .q-field__input {
         text-align: center;
+        cursor: text !important;
       }
     }
   }

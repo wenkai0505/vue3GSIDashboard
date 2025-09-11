@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn color="green" @click="onAddTimes()">
+          <q-btn class="add-times-btn" unelevated color="green" @click="onAddTimes()">
             {{ $t("btn.add_times") }}
           </q-btn>
         </div>
@@ -279,3 +279,9 @@
     eventbus.emit("handleAddFreeRoundTimesShow", true)
   }
 </script>
+
+<style lang="scss" scoped>
+  .add-times-btn {
+    font-size: 14px;
+  }
+</style>

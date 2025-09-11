@@ -98,9 +98,9 @@
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.basic_setting.show"
+            class="btn_toggle_style"
             toggle-color="primary"
             text-color="grey"
-            color="white"
             size="16px"
             no-caps
             rounded
@@ -116,9 +116,9 @@
           <div class="q-pb-xs">{{ $t("edit_form.rebate_stats") }}</div>
           <q-btn-toggle
             v-model="form.basic_setting.rebate"
+            class="btn_toggle_style"
             toggle-color="primary"
             text-color="grey"
-            color="white"
             size="16px"
             no-caps
             rounded

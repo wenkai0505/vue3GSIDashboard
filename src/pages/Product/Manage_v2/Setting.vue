@@ -145,7 +145,7 @@
                 />
                 <img :src="getGameDefaultImg()" alt="" class="default-image" @error="setGameDefaultImg" />
               </div>
-              <div class="custom-image-col">
+              <div class="custom-image-col q-pr-sm">
                 <q-radio
                   v-model="dialogData.customImageForm.is_custom_image"
                   :val="true"

@@ -2,11 +2,11 @@
   <div class="globalSubPageWrapper">
     <div class="row q-col-gutter-md">
       <div class="col">
-        <q-btn flat color="grey-8" size="lg" @click="onBack" class="sub-btns">
+        <q-btn flat round color="grey-8" size="lg" @click="onBack" class="sub-btns">
           <q-icon name="arrow_left" size="md" class="q-mr-sm" />
           <div class="bold h3-bold">{{ $t((breadcrumbList[0] && breadcrumbList[0].name) || "btn.back_page") }}</div>
         </q-btn>
-        <q-btn flat color="blue" size="sm" @click="openDialog" v-if="dialogBtn">
+        <q-btn flat round color="blue" size="sm" @click="openDialog" v-if="dialogBtn">
           <q-icon name="help" size="sm" />
         </q-btn>
       </div>
