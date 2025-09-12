@@ -87,6 +87,7 @@
     :configs="dialogConfigs.customComponent"
     :loading="customComponentLoading"
     :max-width="CMS_PAGE_COMPONENT_TYPE.DialogWidth[dialogData.entrance?.type as  CMS_PAGE_COMPONENT_TYPE.Enums] || '' "
+    persistent
   >
     <template #mainContent>
       <EditComponents :entrance="dialogData.entrance" />
