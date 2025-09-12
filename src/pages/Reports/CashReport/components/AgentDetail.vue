@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
+  <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>

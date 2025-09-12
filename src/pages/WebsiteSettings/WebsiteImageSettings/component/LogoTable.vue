@@ -6,11 +6,9 @@
         <div class="drag-container">
           <q-list class="rounded-borders">
             <q-expansion-item
-              header-class="text-white"
               group="group1"
               expand-icon-toggle
               expand-separator
-              expand-icon-class="text-white"
               class="main-color q-mt-md"
               :default-opened="true"
             >
@@ -437,7 +435,7 @@
   }
 
   .main-color {
-    background: #6e39cb !important;
+    background: #EFF7FF !important;
   }
   .drag-container {
     opacity: 1 !important;
@@ -464,5 +462,9 @@
     height: 100%;
     z-index: 99;
     cursor: not-allowed;
+  }
+
+  :deep(.q-expansion-item__container) {
+    color: #086EFF !important;
   }
 </style>

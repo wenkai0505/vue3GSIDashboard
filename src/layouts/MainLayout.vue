@@ -161,7 +161,7 @@
             :key="child.path"
             :name="child.path"
             class="q-pa-none q-mr-lg"
-            :to="{ path: child.path }"
+            :to="{ name: child.name }"
             :ripple="false"
           >
             <!-- label slot -->
@@ -537,13 +537,30 @@
         if (logoUrl.value !== "") {
           webSiteLogo.value = logoUrl.value
         }
-        tabModel.value = route.path
+        // 初始化时也应用相同的逻辑
+        const currentPath = route.path
+        if (currentPath.includes("/WebsiteSettings/ProductEntranceMap")) {
+          tabModel.value = "/WebsiteSettings/ProductEntranceMap" // 默认选择第一个游戏类型
+        } else if (currentPath.includes("/WebsiteSettings/PopularGamesSort")) {
+          tabModel.value = "/WebsiteSettings/PopularGamesSort" // 默认选择第一个游戏类型
+        } else {
+          tabModel.value = currentPath
+        }
       })
 
       watch(
         () => route.path,
         (newPath) => {
-          tabModel.value = newPath
+          if (newPath.includes("/WebsiteSettings/ProductEntranceMap")) {
+            // 提取游戏类型，如果没有则默认为 slot
+            tabModel.value = `/WebsiteSettings/ProductEntranceMap`
+          } else if (newPath.includes("/WebsiteSettings/PopularGamesSort")) {
+            // 提取游戏类型，如果没有则默认为 slot
+            tabModel.value = `/WebsiteSettings/PopularGamesSort`
+          } else {
+            tabModel.value = newPath
+          }
+          console.log("Route changed:", newPath, "TabModel:", tabModel.value)
         }
       )
 
