@@ -40,6 +40,7 @@ import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { useEnv } from "src/hook/useEnv"
 import { usePermission } from "@/hook/usePermission"
+import { useImage } from "src/hook/useImage"
 
 export function useCms() {
   const $q = useQuasar()
@@ -56,6 +57,7 @@ export function useCms() {
   const { permission } = usePermission()
   const fileStore = useFileStore()
   const { setFile, getFile, removeFile, clearFiles } = fileStore
+  const { getGamePublicImg } = useImage()
 
   const isOld = siteStore.product_v2_agent
 
@@ -505,6 +507,11 @@ export function useCms() {
         sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
       })
 
+      const gameTypeString = queryStore.gameTypeIdMap[e.payload.game_type || 1]
+      const product_code = e.payload.product_code
+      const integration_id = e.payload.product_integration_id
+      const game_code = e.payload.game_code
+
       if (e.payload.nested_entrance) {
         e.payload.nested_entrance = e.payload.nested_entrance.map((subEntrance) => {
           const sortedSubEntranceLang: { [key: string]: string } = {}
@@ -512,21 +519,43 @@ export function useCms() {
             sortedSubEntranceLang[key] = subEntrance.lang[key as keyof typeof subEntrance.lang] || ""
           })
           subEntrance.lang = sortedSubEntranceLang
+          console.log(subEntrance.img_path)
+          console.log(subEntrance.payload.game_code)
+          console.log("====")
+          if (subEntrance.img_path === "" && subEntrance.payload.game_code) {
+            const gameTypeNested = queryStore.gameTypeIdMap[subEntrance.payload.game_type || 1]
+            subEntrance.img = getGamePublicImg(
+              subEntrance.payload.product_integration_id,
+              gameTypeNested,
+              subEntrance.payload.product_code,
+              subEntrance.payload.game_code
+            )
+          } else {
+            subEntrance.img = formatImg({
+              base64: subEntrance.img_base64,
+              path: subEntrance.img_path,
+              updatedTime: 0
+            })
+          }
 
-          subEntrance.img = formatImg({
-            base64: subEntrance.img_base64,
-            path: subEntrance.img_path,
-            updatedTime: 0
-          })
           return subEntrance
         })
       }
 
-      return {
-        type: e.type,
-        payload: e.payload,
-        lang: sortedLang,
-        img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+      if (e.img_path === "" && game_code) {
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: sortedLang,
+          img: getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
+        }
+      } else {
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: sortedLang,
+          img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+        }
       }
       /*if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
         const sortedLang: { [key: string]: string } = {}
@@ -709,6 +738,14 @@ export function useCms() {
           if (isBase64Image(item.img)) {
             item.img_base64 = item.img
           }
+          //如果是在產品管理自己傳的產品圖
+          if (item.img.includes("uploads/")) {
+            item.img_path = item.img
+          }
+          //如果是產品本身的預設圖
+          if (item.img.includes("publics/images/games")) {
+            item.img_path = ""
+          }
         }
 
         if (isSub) {
@@ -740,7 +777,11 @@ export function useCms() {
     if (payload.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
       payload.entrance = await processEntranceList(payload.entrance)
     }
-
+    //如果裡面有預設圖就不要存
+    payload.entrance = payload.entrance.map((item) => ({
+      ...item,
+      img: item.img.includes("publics/images/games") ? "" : item.img
+    }))
     await search(payload)
     isLoading.value = false
     if (status.value) {
@@ -770,7 +811,11 @@ export function useCms() {
     if (payload.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
       payload.entrance = await processEntranceList(payload.entrance)
     }
-
+    //如果裡面有預設圖就不要存
+    payload.entrance = payload.entrance.map((item) => ({
+      ...item,
+      img: item.img.includes("publics/images/games") ? "" : item.img
+    }))
     await search(payload)
     isLoading.value = false
     if (status.value) {

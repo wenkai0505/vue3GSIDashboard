@@ -561,6 +561,7 @@
   }
   async function handleGameCodeV2() {
     const game_type = props.entrance.payload.game_type
+    const gameTypeString = queryStore.gameTypeIdMap[game_type || 1]
     const product_code = props.entrance.payload.product_code
     const integration_id = props.entrance.payload.product_integration_id
     const game_code = props.entrance.payload.game_code
@@ -589,11 +590,11 @@
       if (targetCustomize.custom_image) {
         props.entrance.img = getImageFullPath(targetCustomize.custom_image)
       } else {
-        props.entrance.img = ""
+        props.entrance.img = getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
       }
       props.entrance.imgFileName = ""
     } else {
-      props.entrance.img = ""
+      props.entrance.img = getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
       props.entrance.imgFileName = ""
     }
   }
