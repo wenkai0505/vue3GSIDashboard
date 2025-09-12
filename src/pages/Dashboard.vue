@@ -895,7 +895,7 @@
   }
 
   .dash-btn {
-    width: 4.3125rem;
+    min-width: 4.3125rem;
     height: 2rem;
     font-size: 0.875rem;
   }

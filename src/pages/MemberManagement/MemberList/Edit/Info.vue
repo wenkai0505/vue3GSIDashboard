@@ -1199,7 +1199,7 @@
   .action-btns {
     background: #eff7ff;
     position: fixed;
-    bottom: 1.875rem;
+    bottom: 0;
     z-index: 1;
   }
   .editWrapper_v2 {
