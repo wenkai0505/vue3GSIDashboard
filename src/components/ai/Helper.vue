@@ -47,7 +47,7 @@
 
   onMounted(() => {
     iframeOrigin.value = "https://oi.aimate.am"
-    iframeUrl.value = "https://oi.aimate.am/widget/assistant.html"
+    iframeUrl.value = "https://oi.aimate.am/widget/assistant.html?user_id=f6e6a2c3-63aa-4328-8576-c3c2930bc280"
   })
 </script>
 
