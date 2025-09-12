@@ -21,5 +21,8 @@ export enum Enums {
   PRODUCT_MANAGE = "product_manage",
 
   /** 有新訊息 */
-  NEW_MESSAGE = "new_message"
+  NEW_MESSAGE = "new_message",
+
+  /** 優惠設定 */
+  PROMOTION_QUOTA_DETAIL = "promotion_quota_detail"
 }

@@ -2580,6 +2580,24 @@ export interface AICompleteGiftDetail {
   rate: string
 }
 
+export interface AICompletePromotionDetail {
+  detail: {
+    title: string
+    content: string
+  }[]
+  rewards: {
+    currency: string
+    condition: string
+    type: number
+    amount: string
+    limit: string
+  }[]
+  wallet_type: number
+  start_date: string
+  end_date: string
+  audit_rate: string
+}
+
 export type ShareholderProxyLevelItem = {
   level: number
   required_members: number

@@ -253,7 +253,7 @@
   import { RouteMeta } from "src/interface/common"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useCurrencyStore } from "src/stores/currencyStore"
-  import { computed, defineComponent, onMounted, ref, watch, provide, reactive } from "vue"
+  import { computed, defineComponent, onMounted, onBeforeUnmount, ref, watch, provide, reactive } from "vue"
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
   import { useEnvInfoStore } from "src/stores/envStore"
   import { useSiteStore } from "@/stores/siteStore"
@@ -270,6 +270,9 @@
   import AIHelper from "@/components/ai/Helper.vue"
   import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
   import { getWhiteIpAuthWithAgent } from "@/api/common"
+  import { injectStrict } from "@/utils/injectTyped"
+  import { EventBusKey } from "@/symbols"
+  import { usePromotionStore } from "@/stores/promotionStore"
 
   import EditInvitationRouletteTimes from "@/components/dialogs/EditInvitationRouletteTimes.vue"
 
@@ -319,6 +322,8 @@
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
       const { getMetaData, logoUrl } = useMetaData()
+      const eventbus = injectStrict(EventBusKey)
+      const promotionStore = usePromotionStore()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -546,6 +551,9 @@
         } else {
           tabModel.value = currentPath
         }
+
+        // 監聽 AI 優惠設定事件
+        eventbus.on("handleAIAddPromotionDetail", handleAIAddPromotionDetail)
       })
 
       watch(
@@ -567,6 +575,55 @@
       const goToRoute = (path: RouteLocationRaw) => {
         console.log(path)
         router.push(path)
+      }
+
+      // 處理 AI 優惠設定事件
+      const handleAIAddPromotionDetail = async (data: any) => {
+        try {
+          await promotionStore.initPromotionItem()
+          promotionStore.promotionItem.info = siteStore.langList.map((lang) => {
+            return {
+              lang: lang.label,
+              title: data.detail?.[0]?.title || "",
+              content: data.detail?.[0]?.content || "",
+              image: ""
+            }
+          })
+
+          if (data.rewards) {
+            promotionStore.promotionItem.reward = data.rewards.map((reward: any) => {
+              return {
+                currency: reward.currency,
+                condition: Number(reward.condition),
+                type: reward.type,
+                free_round_setting: [],
+                level: 0,
+                amount: Number(reward.amount),
+                limit: Number(reward.limit)
+              }
+            })
+          }
+
+          if (data.wallet_type) {
+            promotionStore.promotionItem.wallet_type = data.wallet_type
+          }
+          if (data.start_date) {
+            promotionStore.promotionItem.start_date = data.start_date
+          }
+          if (data.end_date) {
+            promotionStore.promotionItem.end_date = data.end_date
+          }
+          if (data.audit_rate) {
+            promotionStore.promotionItem.audit_rate = Number(data.audit_rate)
+          }
+
+          // 導航到優惠設定新增頁面
+          router.push({
+            name: "PromotionSettingAdd"
+          })
+        } catch (error) {
+          console.error("處理 AI 優惠設定事件失敗:", error)
+        }
       }
 
       // const userInfoStore = useUserInfoStore();
@@ -605,6 +662,11 @@
         return routePath === path
       }
       const changePasswordDialog = ref<InstanceType<typeof ChangePassword>>()
+
+      onBeforeUnmount(() => {
+        // 清理事件監聽器
+        eventbus.off("handleAIAddPromotionDetail", handleAIAddPromotionDetail)
+      })
 
       return {
         logoImg,

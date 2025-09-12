@@ -27,7 +27,8 @@ export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: num
     aiHelperNoGreetingsYet,
     aiHelperIframeRef,
     aiHelperEventRouteIndex,
-    isAIHelperNewMessage
+    isAIHelperNewMessage,
+    isAIHelperPromotionDetail
   } = storeToRefs(aiHelperStore)
 
   const maxRetry = options?.maxRetry ?? 10
@@ -136,6 +137,11 @@ export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: num
 
     if (data?.type === AI_HELPER_EVENT.Enums.GIFT_QUOTA_DETAIL_SINGLE) {
       eventbus.emit("handleAIAddGiftDetail", data.payload)
+    }
+
+    if (data?.type === AI_HELPER_EVENT.Enums.PROMOTION_QUOTA_DETAIL) {
+      isAIHelperPromotionDetail.value = true
+      eventbus.emit("handleAIAddPromotionDetail", data.payload)
     }
 
     // 判斷有新訊息時，要顯示紅點
