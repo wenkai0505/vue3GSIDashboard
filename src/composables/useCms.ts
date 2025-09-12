@@ -519,9 +519,7 @@ export function useCms() {
             sortedSubEntranceLang[key] = subEntrance.lang[key as keyof typeof subEntrance.lang] || ""
           })
           subEntrance.lang = sortedSubEntranceLang
-          console.log(subEntrance.img_path)
-          console.log(subEntrance.payload.game_code)
-          console.log("====")
+
           if (subEntrance.img_path === "" && subEntrance.payload.game_code) {
             const gameTypeNested = queryStore.gameTypeIdMap[subEntrance.payload.game_type || 1]
             subEntrance.img = getGamePublicImg(
@@ -708,7 +706,7 @@ export function useCms() {
     return Promise.all(
       list.map(async (item, index) => {
         item.sort = index + 1
-        console.log(item)
+        // console.log(item)
         if (item.imgFileName) {
           const file = getFile(item.imgFileName)
 
@@ -738,12 +736,14 @@ export function useCms() {
           if (isBase64Image(item.img)) {
             item.img_base64 = item.img
           }
+          console.log(item.img)
           //如果是在產品管理自己傳的產品圖
-          if (item.img.includes("uploads/")) {
+
+          if (item.img?.includes("uploads/")) {
             item.img_path = item.img
           }
-          //如果是產品本身的預設圖
-          if (item.img.includes("publics/images/games")) {
+          // 如果是產品本身的預設圖
+          else if (item.img?.includes("publics/images/games")) {
             item.img_path = ""
           }
         }
@@ -780,7 +780,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img.includes("publics/images/games") ? "" : item.img
+      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
@@ -814,7 +814,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img.includes("publics/images/games") ? "" : item.img
+      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
