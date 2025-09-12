@@ -283,6 +283,7 @@
 
   import type * as Request from "src/api/request.type"
   import { useEnv } from "src/hook/useEnv"
+  import { useImage } from "src/hook/useImage"
 
   const {
     entranceTypeList,
@@ -305,7 +306,7 @@
   const { envData } = useEnv()
   //const { VITE_APP_BASE_API } = envData()
   const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
-
+  const { getGamePublicImg } = useImage()
   const props = defineProps({
     entrance: {
       type: Object as PropType<Request.CmsEntranceItem>,
@@ -588,11 +589,11 @@
       if (targetCustomize.custom_image) {
         props.entrance.img = getImageFullPath(targetCustomize.custom_image)
       } else {
-        props.entrance.img = ""
+        props.entrance.img = getGamePublicImg(integration_id, game_type, product_code, game_code)
       }
       props.entrance.imgFileName = ""
     } else {
-      props.entrance.img = ""
+      props.entrance.img = getGamePublicImg(integration_id, game_type, product_code, game_code)
       props.entrance.imgFileName = ""
     }
   }

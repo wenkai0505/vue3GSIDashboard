@@ -679,7 +679,7 @@ export function useCms() {
     return Promise.all(
       list.map(async (item, index) => {
         item.sort = index + 1
-
+        console.log(item)
         if (item.imgFileName) {
           const file = getFile(item.imgFileName)
 
@@ -709,6 +709,10 @@ export function useCms() {
           if (isBase64Image(item.img)) {
             item.img_base64 = item.img
           }
+          //如果是預設圖
+          if (item.img.includes("uploads/")) {
+            item.img_path = item.img
+          }
         }
 
         if (isSub) {
@@ -717,6 +721,7 @@ export function useCms() {
 
         // 如果有子入口，遞迴處理
         if (item.payload?.nested_entrance?.length) {
+          console.log("子路口")
           item.payload.nested_entrance = await processEntranceList(item.payload.nested_entrance, true)
         }
 
