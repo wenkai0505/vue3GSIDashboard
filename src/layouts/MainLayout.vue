@@ -161,7 +161,7 @@
             :key="child.path"
             :name="child.path"
             class="q-pa-none q-mr-lg"
-            :to="{ name: child.name }"
+            :to="currentParentPath === '/WebsiteSettings' ? { name: child.name } : { path: child.path }"
             :ripple="false"
           >
             <!-- label slot -->
@@ -648,7 +648,8 @@
         PERMISSION,
         warningNotifyStore,
         avatarOpen,
-        currencyOpen
+        currencyOpen,
+        currentParentPath
       }
     }
   })

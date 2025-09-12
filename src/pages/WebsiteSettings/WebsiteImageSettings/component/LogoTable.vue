@@ -445,6 +445,7 @@
       align-items: center;
       width: 100%;
       font-size: 14px;
+      color: #086EFF;
       span {
         display: block;
       }
