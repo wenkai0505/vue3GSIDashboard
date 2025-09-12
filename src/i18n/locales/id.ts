@@ -386,6 +386,7 @@ export default {
     "above_limit": "Melebihi batas",
     "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Batas Isi Ulang",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "Pengaturan Metode Pembukaan",
+    "deposit_number_merchant": "Jumlah Deposit Merchant ID",
+    "withdrawal_number_merchant": "Jumlah Penarikan Merchant ID",
     "changePassword": {
       "original_password": "Kata sandi asli",
       "new_password": "Kata sandi baru",
@@ -1498,7 +1501,23 @@ export default {
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
     "product_category": "Kategori Produk",
-    "apply_language": "Terapkan Bahasa"
+    "apply_language": "Terapkan Bahasa",
+    "custom_page": "Halaman Kustom",
+    "slider": "Carousel",
+    "text": "Teks",
+    "image": "Gambar",
+    "game_entrance": "Pintu Masuk Game",
+    "title_text": "Teks Judul",
+    "page_title": "Judul Halaman",
+    "display_count": "Jumlah Tampilan",
+    "number_of_rows": "Jumlah Baris",
+    "items_per_row": "Jumlah per Baris",
+    "title": "Judul",
+    "display_mode": "Mode Tampilan",
+    "type": "Jenis",
+    "product": "Produk",
+    "supplier_entrance": "Pintu Masuk Pemasok",
+    "link_opening_method": "Cara Membuka Tautan"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2053,7 +2072,8 @@ export default {
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
     "realtime": "Waktu nyata",
-    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
+    "deposit_allowed": "Bisa deposit atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

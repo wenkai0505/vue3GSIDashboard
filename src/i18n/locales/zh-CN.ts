@@ -386,6 +386,7 @@ export default {
     "above_limit": "高于限额",
     "waring_below_tip": "当期额度低于<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "当期额度高于<span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "储值额度",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "确定拒绝付款？",
     "once_confirmed_not": "确认后将视为交易失败，无法恢复请确认尚未付款。",
     "opening_method": "开启方式设置",
+    "deposit_number_merchant": "存款笔数商户ID",
+    "withdrawal_number_merchant": "提款笔数商户ID",
     "changePassword": {
       "original_password": "原始密码",
       "new_password": "新密码",
@@ -1498,7 +1501,23 @@ export default {
     "add_category": "新增類別",
     "add_product": "新增產品",
     "product_category": "產品類別",
-    "apply_language": "套用語系"
+    "apply_language": "套用語系",
+    "custom_page": "自定义页",
+    "slider": "轮播图",
+    "text": "文字",
+    "image": "图片",
+    "game_entrance": "游戏入口",
+    "title_text": "标题文字",
+    "page_title": "页面标题",
+    "display_count": "显示数量",
+    "number_of_rows": "列数",
+    "items_per_row": "每列数量",
+    "title": "标题",
+    "display_mode": "呈现方式",
+    "type": "类型",
+    "product": "产品",
+    "supplier_entrance": "供应商入口",
+    "link_opening_method": "链接开启方式"
   },
   "action_type": {
     "deposit": "存款",
@@ -2053,7 +2072,8 @@ export default {
     "open_currency": "开放币别",
     "daily": "每日",
     "realtime": "即時",
-    "agent_commission_ratio_setting": "佔成比設定"
+    "agent_commission_ratio_setting": "佔成比設定",
+    "deposit_allowed": "可否存款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

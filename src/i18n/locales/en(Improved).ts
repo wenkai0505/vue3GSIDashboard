@@ -386,6 +386,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "",
+    "deposit_number_merchant": "",
+    "withdrawal_number_merchant": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -601,7 +604,8 @@ export default {
     "free_game": "",
     "alert_settings": "",
     "sort_settings": "",
-    "saba_page": ""
+    "saba_page": "",
+    "agent_commission_report": ""
   },
   "btn": {
     "query": "",
@@ -1497,7 +1501,23 @@ export default {
     "add_category": "",
     "add_product": "",
     "product_category": "",
-    "apply_language": ""
+    "apply_language": "",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "Game Portal",
+    "title_text": "",
+    "page_title": "Webpage Title",
+    "display_count": "Number to Show",
+    "number_of_rows": "Row Count",
+    "items_per_row": "Quantity per Row",
+    "title": "Heading",
+    "display_mode": "Presentation Style",
+    "type": "Category",
+    "product": "Item",
+    "supplier_entrance": "Vendor Portal",
+    "link_opening_method": "How to Open the Link"
   },
   "action_type": {
     "deposit": "",
@@ -2051,7 +2071,9 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "",
-    "realtime": ""
+    "realtime": "",
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

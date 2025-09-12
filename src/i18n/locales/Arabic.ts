@@ -381,6 +381,7 @@ export default {
     "above_limit": "أعلى من الحد",
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "حد الشحن",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -426,6 +427,8 @@ export default {
     "confirm_reject_payment": "تأكيد رفض الدفع؟",
     "once_confirmed_not": "",
     "opening_method": "إعداد طريقة الفتح",
+    "deposit_number_merchant": "عدد عمليات الإيداع معرف التاجر",
+    "withdrawal_number_merchant": "عدد عمليات السحب معرف التاجر",
     "changePassword": {
       "original_password": "كلمة المرور الأصلية",
       "new_password": "كلمة المرور الجديدة",
@@ -2034,7 +2037,8 @@ export default {
     "open_currency": "العملة المفتوحة",
     "daily": "နေ့စဉ်",
     "realtime": "ချက်ချင်း",
-    "agent_commission_ratio_setting": "إعداد نسبة العمولة"
+    "agent_commission_ratio_setting": "إعداد نسبة العمولة",
+    "deposit_allowed": "إمكانية الإيداع"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",

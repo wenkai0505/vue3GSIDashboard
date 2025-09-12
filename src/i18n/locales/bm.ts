@@ -383,6 +383,7 @@ export default {
     "above_limit": "Melebihi had",
     "waring_below_tip": "Batas semasa di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas semasa di atas <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Had Tambah Nilai",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -428,6 +429,8 @@ export default {
     "confirm_reject_payment": "Sahkan penolakan pembayaran?",
     "once_confirmed_not": "Setelah disahkan, transaksi akan dianggap gagal dan tidak boleh dipulihkan. Sila pastikan anda belum membuat pembayaran.",
     "opening_method": "Tetapan Kaedah Pembukaan",
+    "deposit_number_merchant": "Bilangan Deposit Merchant ID",
+    "withdrawal_number_merchant": "Bilangan Pengeluaran Merchant ID",
     "changePassword": {
       "original_password": "Kata Laluan Asal",
       "new_password": "Kata Laluan Baharu",
@@ -2036,7 +2039,8 @@ export default {
     "open_currency": "Mata Wang Terbuka",
     "daily": "Harian",
     "realtime": "Masa Nyata",
-    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
+    "deposit_allowed": "Boleh deposit atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

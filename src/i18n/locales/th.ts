@@ -386,6 +386,7 @@ export default {
     "above_limit": "สูงกว่าขีดจำกัด",
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "วงเงินเติมเงิน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "ยืนยันที่จะปฏิเสธการชำระเงินหรือไม่？",
     "once_confirmed_not": "เมื่อยืนยันแล้วจะถือว่าการทำรายการล้มเหลวและไม่สามารถย้อนกลับได้ โปรดยืนยันว่ายังไม่ได้ชำระเงิน",
     "opening_method": "การตั้งค่าวิธีการเปิด",
+    "deposit_number_merchant": "จำนวนการฝาก Merchant ID",
+    "withdrawal_number_merchant": "จำนวนการถอน Merchant ID",
     "changePassword": {
       "original_password": "รหัสผ่านเดิม",
       "new_password": "รหัสผ่านใหม่",
@@ -1498,7 +1501,23 @@ export default {
     "add_category": "เพิ่มหมวดหมู่",
     "add_product": "เพิ่มสินค้า",
     "product_category": "หมวดหมู่สินค้า",
-    "apply_language": "ใช้ภาษา"
+    "apply_language": "ใช้ภาษา",
+    "custom_page": "หน้าที่กำหนดเอง",
+    "slider": "ภาพสไลด์",
+    "text": "ข้อความ",
+    "image": "รูปภาพ",
+    "game_entrance": "ทางเข้าเกม",
+    "title_text": "ข้อความหัวเรื่อง",
+    "page_title": "ชื่อหน้า",
+    "display_count": "จำนวนที่แสดง",
+    "number_of_rows": "จำนวนแถว",
+    "items_per_row": "จำนวนต่อแถว",
+    "title": "หัวเรื่อง",
+    "display_mode": "วิธีการนำเสนอ",
+    "type": "ประเภท",
+    "product": "ผลิตภัณฑ์",
+    "supplier_entrance": "ทางเข้าผู้จัดหา",
+    "link_opening_method": "วิธีการเปิดลิงก์"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2053,7 +2072,8 @@ export default {
     "open_currency": "สกุลเงินที่เปิดใช้งานได้",
     "daily": "รายวัน",
     "realtime": "เรียลไทม์",
-    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น"
+    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
+    "deposit_allowed": "สามารถฝากได้หรือไม่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2150,7 +2170,7 @@ export default {
   },
   "send_type": {
     "auto": "อัตโนมัติ",
-    "manual": "คู่มือ"
+    "manual": "ดำเนินการด้วยตัวเอง"
   },
   "level_up_condition_since": {
     "from_beginning": "สะสมตั้งแต่วันลงทะเบียน",

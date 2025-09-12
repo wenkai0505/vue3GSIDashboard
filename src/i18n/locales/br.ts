@@ -386,6 +386,7 @@ export default {
     "above_limit": "Acima do limite",
     "waring_below_tip": "O limite atual está abaixo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "O limite atual está acima de <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Limite de recarga",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "Confirmar rejeição do pagamento?",
     "once_confirmed_not": "Após a confirmação, a transação será considerada como falha e não poderá ser revertida. Certifique-se de que o pagamento ainda não foi feito.",
     "opening_method": "Configuração do método de abertura",
+    "deposit_number_merchant": "Número de depósitos ID de comerciante",
+    "withdrawal_number_merchant": "Número de saques ID de comerciante",
     "changePassword": {
       "original_password": "senha original",
       "new_password": "Nova Senha",
@@ -1498,7 +1501,23 @@ export default {
     "add_category": "Adicionar categoria",
     "add_product": "Adicionar produto",
     "product_category": "Categoria de produto",
-    "apply_language": "Aplicar idioma"
+    "apply_language": "Aplicar idioma",
+    "custom_page": "Página personalizada",
+    "slider": "Carrossel",
+    "text": "Texto",
+    "image": "Imagem",
+    "game_entrance": "Entrada do jogo",
+    "title_text": "Texto do título",
+    "page_title": "Título da página",
+    "display_count": "Quantidade a mostrar",
+    "number_of_rows": "Número de linhas",
+    "items_per_row": "Quantidade por linha",
+    "title": "Título",
+    "display_mode": "Modo de apresentação",
+    "type": "Tipo",
+    "product": "Produto",
+    "supplier_entrance": "Entrada de fornecedores",
+    "link_opening_method": "Método de abertura de link"
   },
   "action_type": {
     "deposit": "depositar",
@@ -2053,7 +2072,8 @@ export default {
     "open_currency": "Moeda Aberta",
     "daily": "Diário",
     "realtime": "Tempo real",
-    "agent_commission_ratio_setting": "Configuração da proporção de comissão"
+    "agent_commission_ratio_setting": "Configuração da proporção de comissão",
+    "deposit_allowed": "Se pode depositar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

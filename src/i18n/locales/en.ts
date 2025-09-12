@@ -386,6 +386,7 @@ export default {
     "above_limit": "Above Limit",
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "stored value limit",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
     "opening_method": "Opening Method Setting",
+    "deposit_number_merchant": "Deposit Number Merchant ID",
+    "withdrawal_number_merchant": "Withdrawal Number Merchant ID",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -1498,7 +1501,23 @@ export default {
     "add_category": "Add Category",
     "add_product": "Add Product",
     "product_category": "Product Category",
-    "apply_language": "Apply Language"
+    "apply_language": "Apply Language",
+    "custom_page": "Custom Page",
+    "slider": "Slider",
+    "text": "Text",
+    "image": "Image",
+    "game_entrance": "Game Entrance",
+    "title_text": "Title Text",
+    "page_title": "Page Title",
+    "display_count": "Display Count",
+    "number_of_rows": "Number of Rows",
+    "items_per_row": "Items per Row",
+    "title": "Title",
+    "display_mode": "Display Mode",
+    "type": "Type",
+    "product": "Product",
+    "supplier_entrance": "Supplier Entrance",
+    "link_opening_method": "Link Opening Method"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2053,7 +2072,8 @@ export default {
     "open_currency": "Open Currency",
     "daily": "Daily",
     "realtime": "Real-time",
-    "agent_commission_ratio_setting": "Commission Ratio Setting"
+    "agent_commission_ratio_setting": "Commission Ratio Setting",
+    "deposit_allowed": "Deposit Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
