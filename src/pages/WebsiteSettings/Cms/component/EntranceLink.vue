@@ -589,11 +589,11 @@
       if (targetCustomize.custom_image) {
         props.entrance.img = getImageFullPath(targetCustomize.custom_image)
       } else {
-        props.entrance.img = getGamePublicImg(integration_id, game_type, product_code, game_code)
+        props.entrance.img = ""
       }
       props.entrance.imgFileName = ""
     } else {
-      props.entrance.img = getGamePublicImg(integration_id, game_type, product_code, game_code)
+      props.entrance.img = ""
       props.entrance.imgFileName = ""
     }
   }
