@@ -27,11 +27,7 @@
           class="q-px-none"
         >
           <div>
-            <Editor
-              :model-value="page.content"
-              @update:model-value="handelEditor"
-              toolbar="code | bold italic underline strikethrough |formatselect  fontsizeselect fontsize  fontfamily | image | forecolor backcolor | alignleft aligncenter alignright alignjustify|bullist numlist |outdent indent blockquote | undo redo | removeformat"
-            />
+            <Editor :model-value="page.content" @update:model-value="handelEditor" />
           </div>
         </q-tab-panel>
       </q-tab-panels>

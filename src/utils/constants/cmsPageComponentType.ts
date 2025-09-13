@@ -43,6 +43,12 @@ export const OpeningMethod: Record<Enums, boolean> = {
   [Enums.IMAGE]: true,
   [Enums.GAME_ENTRANCE]: false
 }
+export const UseFakeDialog: Record<Enums, boolean> = {
+  [Enums.SLIDER]: false,
+  [Enums.TEXT]: true,
+  [Enums.IMAGE]: false,
+  [Enums.GAME_ENTRANCE]: false
+}
 export const DialogWidth: Record<Enums, string> = {
   [Enums.SLIDER]: "58rem",
   [Enums.TEXT]: "",

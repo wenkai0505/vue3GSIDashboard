@@ -764,7 +764,7 @@ export function useCms() {
 
   async function handleAddCmsItem(routerName: string) {
     const { search, status } = useSearch(addCmsItem)
-    // isLoading.value = true
+    isLoading.value = true
 
     //暫時 待類別管理好了
     if (cmsForm.value.type !== 12) {
