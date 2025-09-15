@@ -386,6 +386,7 @@ export default {
     "above_limit": "সীমার উপরে",
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
+    "stored_value_limit": "রিচার্জ সীমা",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -2758,7 +2759,7 @@ export default {
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
@@ -2778,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "ব্যবহারকারীর পরিচয় যাচাইকরণ প্রয়োজন",
     "P_REFERRAL_CODE_NOT_EXIST": "রেফারেল কোড বিদ্যমান নেই",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "বারবার বিরতিতে সীমাবদ্ধতা রয়েছে",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "হিসেব করা কুলিং-অফ পিরিয়ড মূল সীমা শেষের সময়কে ছাড়িয়ে গেছে",
+    "TOTPNotEnabledErrorCode": "TOTP সক্ষম নয়৷",
+    "TOTPInvalidCodeErrorCode": "TOTP কোড ত্রুটি৷",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "সীমা ছুঁয়ে গেছে",
     "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
-    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น"
+    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น",
+    "P_INVALID_REQUEST_TYPE": "অবৈধ অনুরোধের ধরন",
+    "P_OTP_ALREADY_VERIFIED": "OTP যাচাই করা হয়েছে",
+    "P_OTP_NOT_FOUND": "OTP পাওয়া যায়নি",
+    "P_OTP_CODE_NOT_MATCH": "OTP কোড মেলে না",
+    "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
+    "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না"
   }
 };

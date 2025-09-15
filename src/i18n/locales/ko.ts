@@ -386,6 +386,7 @@ export default {
     "above_limit": "제한 초과",
     "waring_below_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 미만입니다",
     "waring_above_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 초과입니다",
+    "stored_value_limit": "충전 한도",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -2778,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "사용자 본인 확인이 필요합니다",
     "P_REFERRAL_CODE_NOT_EXIST": "추천 코드가 존재하지 않습니다",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "한도는 현재 누적 한도보다 낮을 수 없습니다.",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "반복 간격에는 제한이 있습니다",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "계산된 쿨링오프 기간이 원래 제한 종료 시간을 초과합니다.",
+    "TOTPNotEnabledErrorCode": "TOTP가 활성화되지 않았습니다",
+    "TOTPInvalidCodeErrorCode": "TOTP 코드 오류",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "한계에 도달했습니다",
     "start_time_cannot_be_greater_than_end_time": "Waktu mulai tidak boleh lebih besar dari atau sama dengan waktu akhir",
-    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih kecil dari atau sama dengan waktu mulai"
+    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih kecil dari atau sama dengan waktu mulai",
+    "P_INVALID_REQUEST_TYPE": "잘못된 요청 유형입니다",
+    "P_OTP_ALREADY_VERIFIED": "OTP 확인됨",
+    "P_OTP_NOT_FOUND": "OTP를 찾을 수 없습니다",
+    "P_OTP_CODE_NOT_MATCH": "OTP 코드가 일치하지 않습니다",
+    "CORE_SEARCH_RANGE_EXCEED": "검색 날짜 범위가 ?월 제한을 초과했습니다.",
+    "P_DEPOSIT_DISABLED": "회원은 입금이 불가능합니다"
   }
 };

@@ -386,6 +386,7 @@ export default {
     "above_limit": "Melebihi batas",
     "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Batas Isi Ulang",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -2778,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan",
     "P_REFERRAL_CODE_NOT_EXIST": "Kode rujukan tidak ada",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "Ada batasan pada interval yang berulang",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "Periode pendinginan yang dihitung melebihi batas waktu akhir asli",
+    "TOTPNotEnabledErrorCode": "TOTP tidak diaktifkan",
+    "TOTPInvalidCodeErrorCode": "Kesalahan Kode TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Batasnya telah tercapai",
     "start_time_cannot_be_greater_than_end_time": "El tiempo de inicio no puede ser mayor o igual al tiempo de finalización",
-    "end_time_cannot_be_less_than_start_time": "El tiempo de finalización no puede ser menor o igual al tiempo de inicio"
+    "end_time_cannot_be_less_than_start_time": "El tiempo de finalización no puede ser menor o igual al tiempo de inicio",
+    "P_INVALID_REQUEST_TYPE": "Jenis permintaan tidak valid",
+    "P_OTP_ALREADY_VERIFIED": "OTP terverifikasi",
+    "P_OTP_NOT_FOUND": "OTP tidak ditemukan",
+    "P_OTP_CODE_NOT_MATCH": "Kode OTP tidak cocok",
+    "CORE_SEARCH_RANGE_EXCEED": "Rentang tanggal pencarian melebihi batas ? bulan",
+    "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor"
   }
 };

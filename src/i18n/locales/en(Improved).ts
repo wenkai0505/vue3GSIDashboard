@@ -386,6 +386,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -2778,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "",
     "P_REFERRAL_CODE_NOT_EXIST": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "",
+    "TOTPNotEnabledErrorCode": "",
+    "TOTPInvalidCodeErrorCode": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot exceed the end time",
-    "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time"
+    "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time",
+    "P_INVALID_REQUEST_TYPE": "",
+    "P_OTP_ALREADY_VERIFIED": "",
+    "P_OTP_NOT_FOUND": "",
+    "P_OTP_CODE_NOT_MATCH": "",
+    "CORE_SEARCH_RANGE_EXCEED": "",
+    "P_DEPOSIT_DISABLED": ""
   }
 };

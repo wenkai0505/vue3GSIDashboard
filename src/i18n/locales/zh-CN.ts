@@ -386,6 +386,7 @@ export default {
     "above_limit": "高于限额",
     "waring_below_tip": "当期额度低于<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "当期额度高于<span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "储值额度",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -2778,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "用户需做身分验证",
     "P_REFERRAL_CODE_NOT_EXIST": "推荐码不存在",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制额度不可低于当前累积额度",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "有重复区间的限制存在",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "计算后冷静期超出原始限制结束时间",
+    "TOTPNotEnabledErrorCode": "TOTP 未启用",
+    "TOTPInvalidCodeErrorCode": "TOTP Code 错误",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "额度已达限制额度上限",
     "start_time_cannot_be_greater_than_end_time": "开始时间不能大于或等于结束时间",
-    "end_time_cannot_be_less_than_start_time": "结束时间不能小于或等于开始时间"
+    "end_time_cannot_be_less_than_start_time": "结束时间不能小于或等于开始时间",
+    "P_INVALID_REQUEST_TYPE": "请求类型无效",
+    "P_OTP_ALREADY_VERIFIED": "OTP 已验证",
+    "P_OTP_NOT_FOUND": "OTP 未找到",
+    "P_OTP_CODE_NOT_MATCH": "OTP 代码不符",
+    "CORE_SEARCH_RANGE_EXCEED": "搜寻日期区间超过?月限制",
+    "P_DEPOSIT_DISABLED": "会员不可入款"
   }
 };

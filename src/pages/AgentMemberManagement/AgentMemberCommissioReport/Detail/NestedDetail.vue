@@ -23,6 +23,7 @@
               >
                 {{ props.row.member_account }}
               </q-td>
+              <q-td v-else> {{ props.row.member_account }}</q-td>
               <q-td key="next_level_member_count" :props="props">
                 {{ props.row.next_level_member_count }}
               </q-td>

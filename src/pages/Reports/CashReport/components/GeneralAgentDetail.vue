@@ -146,12 +146,13 @@
   }
 
   function onBackTo() {
-    const { start, end, export: isExport } = route.query
+    const { start, end, agentAccount, export: isExport } = route.query
     router.push({
       name: "CashReportList",
       query: {
         start,
         end,
+        agentAccount,
         export: isExport
       }
     })

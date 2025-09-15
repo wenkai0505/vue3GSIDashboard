@@ -383,6 +383,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -2745,7 +2746,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "အသုံးပြုသူအထောက်အထားအတည်ပြုရန် လိုအပ်ပါသည်။",
     "P_REFERRAL_CODE_NOT_EXIST": "ရည်ညွှန်းကုဒ်မရှိပါ။",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "ကန့်သတ်ချက်သည် လက်ရှိစုဆောင်းထားသော ကန့်သတ်ချက်ထက် မနိမ့်နိုင်ပါ။",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "ထပ်ခါတလဲလဲ ကြားကာလများတွင် ကန့်သတ်ချက်များရှိသည်။",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "တွက်ချက်ထားသော အအေးခံချိန်သည် မူလကန့်သတ်ချက်ကုန်ဆုံးချိန်ထက် ကျော်လွန်နေပါသည်။",
+    "TOTPNotEnabledErrorCode": "TOTP ကို ​​ဖွင့်မထားပါ။",
+    "TOTPInvalidCodeErrorCode": "TOTP ကုဒ်အမှား",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "ကန့်သတ်ချက် ပြည့်သွားပါပြီ။",
     "start_time_cannot_be_greater_than_end_time": "Ang oras ng pagsisimula ay hindi maaaring lumampas o maging katumbas ng oras ng pagtatapos",
-    "end_time_cannot_be_less_than_start_time": "Ang oras ng pagtatapos ay hindi maaaring mas maaga kaysa sa oras ng pagsisimula"
+    "end_time_cannot_be_less_than_start_time": "Ang oras ng pagtatapos ay hindi maaaring mas maaga kaysa sa oras ng pagsisimula",
+    "P_INVALID_REQUEST_TYPE": "မမှန်ကန်သော တောင်းဆိုမှုအမျိုးအစား",
+    "P_OTP_ALREADY_VERIFIED": "OTP စစ်ဆေးပြီးပါပြီ။",
+    "P_OTP_NOT_FOUND": "OTP မတွေ့ပါ။",
+    "P_OTP_CODE_NOT_MATCH": "OTP ကုဒ် မကိုက်ညီပါ။",
+    "CORE_SEARCH_RANGE_EXCEED": "ရှာဖွေသည့်ရက်စွဲအပိုင်းအခြားသည် ? လကန့်သတ်ချက်",
+    "P_DEPOSIT_DISABLED": "အဖွဲ့ဝင်များသည် ငွေသွင်း၍မရပါ။"
   }
 };
