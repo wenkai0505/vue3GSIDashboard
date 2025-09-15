@@ -423,8 +423,13 @@
   }
 
   async function updateEntranceType(item: Request.CmsEntranceItem) {
+    const { opening_method } = item.payload
     await handleEntranceType(item)
     initGameLinkPayload()
+
+    if (CMS_PAGE_COMPONENT_TYPE.OpeningMethod[props.mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums]) {
+      props.entrance.payload.opening_method = opening_method
+    }
   }
 
   async function initGameLinkPayload() {
