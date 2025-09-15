@@ -28,4 +28,10 @@ export type Events = {
 
   /** 邀請輪盤次數編輯彈窗關閉 */
   handleEditInvitationRouletteTimesClose: (data: { closed: boolean }) => void
+
+  /** 免費旋轉次數新增彈窗 */
+  handleAddFreeRoundTimesShow: (show: boolean) => void
+
+  /** 免費旋轉次數新增完成 */
+  handleAddFreeRoundTimesFinish: () => void
 }

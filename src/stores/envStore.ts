@@ -7,6 +7,7 @@ interface stateType {
   version: string
   mode: ENV_MODE_ENUM
   VITE_IS_MOCK: boolean
+  dynamicResourceUrl: string
 }
 
 export enum ENV_MODE_ENUM {
@@ -36,6 +37,7 @@ export const useEnvInfoStore = defineStore("envInfo", () => {
     VITE_IS_MOCK: !!process.env.VITE_IS_MOCK,
     VITE_APP_MOCK_BASE_API_PATH: process.env.VITE_APP_MOCK_BASE_API_PATH || "",
     staticResourceUrl: "",
+    dynamicResourceUrl: "",
     agentCode: ENV_MODE_ENUM.AMUSEVIP
   })
 

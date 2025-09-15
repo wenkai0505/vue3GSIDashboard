@@ -38,7 +38,8 @@ import {
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
   INPUT_TYPE,
-  AI_HELPER_EVENT
+  AI_HELPER_EVENT,
+  PRIZE_TYPE
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -62,6 +63,23 @@ export type BaseResponse<T> = {
   }
   total?: unknown
   sub_total?: unknown
+  status: boolean
+}
+
+export type GetS3UploadUrl = {
+  upload_url: string
+  object_key: string
+  expires_at: string
+}
+
+export type UploadFileToS3 = {
+  status: boolean
+  data: {
+    file: File
+    objectKey: string
+    expiresAt: string
+  } | null
+  msg?: string | null
 }
 
 export type GetCurrencyList = {
@@ -1102,6 +1120,7 @@ export type ProductDropdown = {
   game_type: string
   currency: string
   game_type_id: number
+  integration_id: number
 }
 export type ProductDropdownList = ProductDropdown[]
 
@@ -1122,6 +1141,7 @@ export type ProductItem = {
   is_custom_image: boolean
   custom_image_path: string
   position: number
+  sort: number
   origin_position?: number
   tab_image: string
   square_image: string
@@ -1191,6 +1211,8 @@ export type productGameSettingItem = {
   provider_id: number
   is_custom_image: boolean
   custom_image: string
+  integration_id: number
+  product_code: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]
@@ -1420,6 +1442,9 @@ export type GatewatItemDetail = GatewayItem & {
 export type PaymentImage = {
   image_id: number
 }
+export type ProductImage = {
+  path: string
+}
 
 export type cashFlowItem = {
   id: number
@@ -1531,6 +1556,19 @@ export type PromotionDetail = {
   image: string
 }
 
+export type FreeRoundSettingItem = {
+  integration_id: number
+  currency_id: number
+  channel_code: string
+  product_code: number
+  game_code: string
+  bet_per_line: string
+  begin_date: number
+  end_date: number
+  rounds: number
+  remark: string
+}
+
 export type PromotionRewardItem = {
   promotions_id: number
   currency_id: number
@@ -1538,6 +1576,7 @@ export type PromotionRewardItem = {
   type: PROMOTION_REWARD_TYPE.Enums
   amount: string
   limit: string
+  free_round_setting: FreeRoundSettingItem[]
 }
 
 export type PromotionBlockLebel = {
@@ -1555,6 +1594,7 @@ export type GetPromotionDetail = {
   agent_id: number
   sorts: number
   type: EVENT_TYPE.Enums
+  prize_type: PRIZE_TYPE.Enums
   category: CATEGORY_TYPE.Enums
   offer_type: PROMO_TIME.Enums
   enabled: boolean
@@ -2347,6 +2387,12 @@ export type CmsSettingItem = {
     row_show_mob: number
     arrangement_pc_row: number
     arrangement_mob_row: number
+    arrangement_row_pc: number
+    arrangement_row_mob: number
+    product_entrance_type: number
+    product_integration_id: number
+    product_type: number
+    product_code: number
   }
   logo_sort: string[]
   updated_time: number
@@ -2365,10 +2411,11 @@ export type CmsEntranceItem = {
   payload: {
     product_code?: number
     game_code?: string
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_ENTRANCE_TYPE.Enums
+    cms_product_category_id?: number
   }
 }
 
@@ -2610,4 +2657,91 @@ export type GetRiskControl = {
     is_amount_threshold?: boolean
     withdrawal_amount_threshold?: number
   }[]
+}
+
+export type GetFreeRoundItem = {
+  begin_date?: number
+  bonus_code?: string
+  created_at?: number
+  currency_id?: number
+  end_date?: number
+  game_code?: string
+  member_account?: string
+  member_id?: number
+  product_code?: number
+  remark?: string
+  rounds?: number
+  rounds_played?: number
+  status?: number
+  update_at?: number
+  update_by?: string
+}
+
+export type GetFreeRound = {
+  list: GetFreeRoundItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type GetFreeRoundStatus = [
+  {
+    id: number
+    name: string
+  }
+]
+
+export type GetFreeRoundProductGameList = {
+  game_code: string
+  game_name: string
+}
+
+export type GetFreeRoundProductItem = {
+  game_list?: GetFreeRoundProductGameList[]
+  product_code?: number
+  product_name?: string
+}
+
+export type GetFreeRoundProduct = {
+  products: GetFreeRoundProductItem[]
+}
+
+export type GetFreeRoundGamesBetScales = {
+  betPerLineScales: number[]
+}
+
+export type GetFreeRoundChannelCode = {
+  integration_id: number
+  channel_code: string
+}
+
+export type getWarningList = {
+  id?: number
+  agent_id?: number
+  currency_id?: number
+  schedule_type?: number
+  schedule_trigger_time?: string
+  lower_limit?: number | string
+  upper_limit?: number | string
+  notification_message?: string
+  is_enabled?: boolean
+  last_executed_at: undefined | string
+  exclude_list: {
+    setting_id: number
+    member_id: number
+    member_account: string
+  }[]
+}
+export type getWarningDetail = {
+  id?: number
+  setting_id?: number
+  created_at?: string
+  member_account?: string
+  reason_type?: number
+  status?: number
+  payload: {
+    limit_value: string
+  }
 }

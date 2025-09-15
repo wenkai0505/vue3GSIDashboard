@@ -12,6 +12,7 @@ import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
 import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
+import { getIntegrationList, getProductGameTypeV2, getProductV2Dropdown } from "@/api/productV2"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -114,6 +115,7 @@ export const useQueryStore = defineStore("queryStore", {
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[],
       monitorTypeList: [] as Constants.MONITORING_TYPE.Enums[],
       productDropdown: [] as DropdownType[],
+      productDropdownV2: [] as DropdownType[],
       productCodeMap: {} as ProductDropdownMap,
       gameDropdown: [] as GameDropdownType[],
       gameIdMap: {} as GameDropdownMap,
@@ -123,18 +125,21 @@ export const useQueryStore = defineStore("queryStore", {
       memberTags: [] as Response.MemberTags[],
       reloadIntervalDropdown: [
         {
-          label: 'no_reload',
+          label: "no_reload",
           value: 0
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 15
         },
         {
-          label: 'x_second',
+          label: "x_second",
           value: 30
         }
-      ] as DropdownType[]
+      ] as DropdownType[],
+      integration: [] as DropdownType[],
+      gameTypeListV2: [] as DropdownType[],
+      cmsCategoryList: [] as DropdownType[]
     }
   },
   actions: {
@@ -551,6 +556,97 @@ export const useQueryStore = defineStore("queryStore", {
         return {
           label,
           value
+        }
+      })
+    },
+    async getIntegration() {
+      if (this.integration.length) {
+        return
+      }
+      const { data } = await getIntegrationList()
+      if (!data || !data.length) {
+        this.integration.length = 0
+        return
+      }
+
+      this.integration = data.map((e) => {
+        const label = e.name
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getGameTypeListV2() {
+      /*if (this.gameTypeListV2.length) {
+        return
+      }*/
+      const { data } = await getProductGameTypeV2()
+      if (!data || !data.length) {
+        this.gameTypeListV2.length = 0
+        return
+      }
+      if (data) {
+        this.gameTypeListV2.length = 0
+      }
+      console.log("getGameTypeListV2")
+      console.log(data)
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.gameTypeListV2 = sortedData.map((e) => {
+        const label = e.game_type
+        const value = e.game_type
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsCategory(lan: string) {
+      if (this.cmsCategoryList.length) {
+        return
+      }
+      const { data } = await getCmsList({ type: Constants.CMS_TYPE.Enums.CATEGORYMANAGEMENT })
+      if (!data || !data.length) {
+        this.cmsCategoryList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.cmsCategoryList = sortedData.map((e) => {
+        const label = e.title
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getProductV2DropdownList() {
+      // 防止api 沒資料報錯 但開發時如果 api 更新要隱藏這段清緩存
+      // if (this.productDropdown.length) {
+      //   return
+      // }
+
+      const { data } = await getProductV2Dropdown()
+      if (!data || !data.length) {
+        this.productDropdownV2.length = 0
+        return
+      }
+      if (data) {
+        this.productDropdownV2 = []
+      }
+      this.productDropdownV2 = data.map((e) => {
+        const label = e.product_name
+        const value = e.product_code
+        const gameTypeId = e.game_type_id
+        const integrationId = e.integration_id
+        return {
+          label,
+          value,
+          gameTypeId,
+          integrationId
         }
       })
     }

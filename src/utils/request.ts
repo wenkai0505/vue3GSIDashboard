@@ -53,11 +53,23 @@ instance.interceptors.request.use(
       config.baseURL += `${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     }
 
+    const { usePlatform = false, useLanguage = "" } = config
+
+    if (usePlatform) {
+      config.baseURL = config.baseURL?.replace(/(https:\/\/[^\/]+)(\/v1\/.*)/, "$1/platform$2")
+    }
+
     const { useFormData = false } = config
     if (useFormData) {
       config.headers["Content-Type"] = "multipart/form-data"
     }
 
+    // 加入 Accept-Language header
+    if (typeof useLanguage === "string" && useLanguage.trim() !== "") {
+      const lang = useLanguage.trim()
+      config.headers["Accept-Language"] = lang
+      console.log("Set Accept-Language:", lang)
+    }
     const { needToken = true } = config
     if (needToken) {
       const auth = `Bearer ${sessionStorage.getItem("publicToken")}`
@@ -87,6 +99,24 @@ instance.interceptors.request.use(
 instance.interceptors.response.use(
   async (response) => {
     const { status: httpStatusCode, data: httpResponseData, config, headers } = response
+
+    // 若請求為直接 call AWS 服務，則直接透過 http status code 來判斷是否成功
+    if (config.directCallAWS) {
+      if (httpStatusCode >= 200 && httpStatusCode < 300) {
+        return Promise.resolve({
+          status: true,
+          code: ERROR_CODE.Enums.SUCCESS,
+          msg: "success",
+          data: httpResponseData
+        })
+      }
+      return Promise.resolve({
+        status: false,
+        code: ERROR_CODE.Enums.CALL_S3_FAILED,
+        msg: "AWS request failed.",
+        data: httpResponseData
+      })
+    }
 
     if (!httpResponseData) {
       return Promise.resolve({
@@ -191,10 +221,13 @@ export const patch = async function <T>(url: string, data: any, config?: AxiosRe
 
 export const deleteData = async function <T>(
   url: string,
-  data: any,
+  data?: any,
   config?: AxiosRequestConfig
 ): Promise<BaseResponse<T>> {
-  return instance.delete(url, data)
+  return instance.delete(url, {
+    ...config,
+    data
+  })
 }
 
 export default instance
