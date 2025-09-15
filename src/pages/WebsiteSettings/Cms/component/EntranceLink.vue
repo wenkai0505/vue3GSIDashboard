@@ -453,7 +453,11 @@
       } else {
         handleGameTypeV2()
       }
-    } /*else if (
+    }
+    if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY) {
+      await handleAgentGameTypeList()
+    }
+    /*else if (
       props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK &&
       !props.entrance.payload.product_integration_id
     ) {
