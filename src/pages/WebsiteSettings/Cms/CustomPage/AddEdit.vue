@@ -311,7 +311,8 @@
           payload = {
             row_show: 3,
             row_num: 3,
-            game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY
+            game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY,
+            game_type_id: GAME_TYPE.Enums.LIVECASINO
           }
         }
 

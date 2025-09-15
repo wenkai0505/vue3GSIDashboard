@@ -225,6 +225,13 @@
     return productList.value
   })
   async function getProductListV2() {
+    if (props.entrance.payload.game_type_entrance_type === GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY) {
+      props.entrance.payload.product_integration_id = undefined
+      props.entrance.payload.product_code = undefined
+      productList.value.length = 0
+      return
+    }
+
     const game_type = props.entrance.payload.game_type_id
     const integration_id = props.entrance.payload.product_integration_id
 
@@ -249,7 +256,7 @@
       }
     })
 
-    if (!props.entrance.payload.product_code) {
+    if (!props.entrance.payload.product_code && fliterDate.length) {
       props.entrance.payload.product_code = fliterDate[0].product_code
     }
   }
@@ -270,8 +277,10 @@
     if (!queryStore.gameTypeListV2.length) {
       await queryStore.getGameTypeListV2()
     }
-
-    handleGameTypeEntranceTypeValue()
+    if (props.entrance.payload.game_type_entrance_type === GAME_TYPE.ENTRANCE_TYPE.GAME_LIST) {
+      await handleIntegrationList()
+      await getProductListV2()
+    }
   })
 </script>
 
