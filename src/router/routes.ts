@@ -1304,9 +1304,9 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/Cms",
             name: "Cms",
             component: () => import("pages/WebsiteSettings/Cms/Index.vue"),
-            redirect: "/WebsiteSettings/Cms/CustomPage/List",
+            redirect: "/WebsiteSettings/Cms/Home/List",
             meta: {
-              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/CustomPage" }],
+              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/Home" }],
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_CMS_SETTINGS]
             },
