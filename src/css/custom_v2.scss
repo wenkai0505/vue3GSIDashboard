@@ -1151,6 +1151,7 @@ div:has(.side-menu-icon) {
   }
 }
 
+
 .q-radio-style {
   .q-radio__inner {
     width: 14px;
@@ -1169,4 +1170,15 @@ div:has(.side-menu-icon) {
 
 .no_data {
   padding-bottom: 1.25rem;
+}
+
+.required-dot {
+  display: inline-block;
+  width: .375rem;
+  height: .375rem;
+  margin-left: .25rem;
+  border-radius: 50%;
+  background-color: rgba(245, 108, 108, 1);
+  position: relative;
+  top: -0.1875rem;
 }

@@ -368,7 +368,7 @@
         <!-- 類別 -->
         <div class="items-baseline q-mb-md">
           <div class="col-12 col-sm-3 dialog_title2">*{{ $t("query_params.withdraw_status") }}</div>
-          <div class="col-12 col-sm-9">
+          <div class="col-12 col-sm-12">
             <q-select
               v-model="dialogData.add.type"
               :options="typeDropdownList"
