@@ -386,6 +386,7 @@ export default {
     "above_limit": "Acima do limite",
     "waring_below_tip": "O limite atual está abaixo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "O limite atual está acima de <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Limite de recarga",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -1507,7 +1508,16 @@ export default {
     "image": "Imagem",
     "game_entrance": "Entrada do jogo",
     "title_text": "Texto do título",
-    "page_title": "Título da página"
+    "page_title": "Título da página",
+    "display_count": "Quantidade a mostrar",
+    "number_of_rows": "Número de linhas",
+    "items_per_row": "Quantidade por linha",
+    "title": "Título",
+    "display_mode": "Modo de apresentação",
+    "type": "Tipo",
+    "product": "Produto",
+    "supplier_entrance": "Entrada de fornecedores",
+    "link_opening_method": "Método de abertura de link"
   },
   "action_type": {
     "deposit": "depositar",
@@ -2769,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "A verificação da identidade do usuário é necessária",
     "P_REFERRAL_CODE_NOT_EXIST": "O código de referência não existe",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "O limite não pode ser inferior ao limite acumulado atual",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "Existem restrições em intervalos repetidos",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "O período de reflexão calculado excede o tempo limite original",
+    "TOTPNotEnabledErrorCode": "TOTP não habilitado",
+    "TOTPInvalidCodeErrorCode": "Erro de código TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "O limite foi atingido",
     "start_time_cannot_be_greater_than_end_time": "Waktu mula tidak boleh melebihi waktu akhir",
-    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih awal daripada waktu mula"
+    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih awal daripada waktu mula",
+    "P_INVALID_REQUEST_TYPE": "Tipo de solicitação inválido",
+    "P_OTP_ALREADY_VERIFIED": "OTP verificado",
+    "P_OTP_NOT_FOUND": "OTP não encontrado",
+    "P_OTP_CODE_NOT_MATCH": "O código OTP não corresponde",
+    "CORE_SEARCH_RANGE_EXCEED": "O intervalo de datas da pesquisa excede o limite de ? meses",
+    "P_DEPOSIT_DISABLED": "Os membros não podem depositar"
   }
 };

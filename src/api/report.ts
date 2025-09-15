@@ -50,6 +50,7 @@ export const getGeneralAgentCashReportDetail = async (params: Request.GetCashRep
   const payload = {
     date: params.date,
     currency_id: params.currencyId,
+    agent_id: params.agentAccount,
     offset: params.offset,
     size: params.size
   }

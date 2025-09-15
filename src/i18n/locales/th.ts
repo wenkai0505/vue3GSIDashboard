@@ -386,6 +386,7 @@ export default {
     "above_limit": "สูงกว่าขีดจำกัด",
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "วงเงินเติมเงิน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -1507,7 +1508,16 @@ export default {
     "image": "รูปภาพ",
     "game_entrance": "ทางเข้าเกม",
     "title_text": "ข้อความหัวเรื่อง",
-    "page_title": "ชื่อหน้า"
+    "page_title": "ชื่อหน้า",
+    "display_count": "จำนวนที่แสดง",
+    "number_of_rows": "จำนวนแถว",
+    "items_per_row": "จำนวนต่อแถว",
+    "title": "หัวเรื่อง",
+    "display_mode": "วิธีการนำเสนอ",
+    "type": "ประเภท",
+    "product": "ผลิตภัณฑ์",
+    "supplier_entrance": "ทางเข้าผู้จัดหา",
+    "link_opening_method": "วิธีการเปิดลิงก์"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2160,7 +2170,7 @@ export default {
   },
   "send_type": {
     "auto": "อัตโนมัติ",
-    "manual": "คู่มือ"
+    "manual": "ดำเนินการด้วยตัวเอง"
   },
   "level_up_condition_since": {
     "from_beginning": "สะสมตั้งแต่วันลงทะเบียน",
@@ -2769,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้",
     "P_REFERRAL_CODE_NOT_EXIST": "รหัสอ้างอิงไม่มีอยู่",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "วงเงินต้องไม่ต่ำกว่าวงเงินสะสมปัจจุบัน",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "มีข้อจำกัดในการทำซ้ำช่วงเวลา",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "ระยะเวลาพักเครื่องที่คำนวณได้เกินเวลาสิ้นสุดขีดจำกัดเดิม",
+    "TOTPNotEnabledErrorCode": "TOTP ไม่ได้เปิดใช้งาน",
+    "TOTPInvalidCodeErrorCode": "ข้อผิดพลาดรหัส TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "ถึงขีดจำกัดแล้ว",
     "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
-    "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu"
+    "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu",
+    "P_INVALID_REQUEST_TYPE": "ประเภทคำขอไม่ถูกต้อง",
+    "P_OTP_ALREADY_VERIFIED": "ยืนยัน OTP แล้ว",
+    "P_OTP_NOT_FOUND": "ไม่พบ OTP",
+    "P_OTP_CODE_NOT_MATCH": "รหัส OTP ไม่ตรงกัน",
+    "CORE_SEARCH_RANGE_EXCEED": "ช่วงวันที่ค้นหาเกินขีดจำกัด ? เดือน",
+    "P_DEPOSIT_DISABLED": "สมาชิกไม่สามารถฝากเงินได้"
   }
 };

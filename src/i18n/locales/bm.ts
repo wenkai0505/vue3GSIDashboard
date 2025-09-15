@@ -383,6 +383,7 @@ export default {
     "above_limit": "Melebihi had",
     "waring_below_tip": "Batas semasa di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas semasa di atas <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Had Tambah Nilai",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -2745,7 +2746,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "Pengesahan identiti pengguna diperlukan",
     "P_REFERRAL_CODE_NOT_EXIST": "Kod rujukan tidak wujud",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Had tidak boleh lebih rendah daripada had terkumpul semasa",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "Terdapat sekatan pada selang yang berulang",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "Tempoh bertenang yang dikira melebihi masa tamat had asal",
+    "TOTPNotEnabledErrorCode": "TOTP tidak didayakan",
+    "TOTPInvalidCodeErrorCode": "Ralat Kod TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Had telah dicapai",
     "start_time_cannot_be_greater_than_end_time": "শুরু সময় শেষ সময়ের চেয়ে বেশি হতে পারে না",
-    "end_time_cannot_be_less_than_start_time": "শেষ সময় শুরু সময়ের চেয়ে কম হতে পারে না"
+    "end_time_cannot_be_less_than_start_time": "শেষ সময় শুরু সময়ের চেয়ে কম হতে পারে না",
+    "P_INVALID_REQUEST_TYPE": "Jenis permintaan tidak sah",
+    "P_OTP_ALREADY_VERIFIED": "OTP disahkan",
+    "P_OTP_NOT_FOUND": "OTP tidak ditemui",
+    "P_OTP_CODE_NOT_MATCH": "Kod OTP tidak sepadan",
+    "CORE_SEARCH_RANGE_EXCEED": "Julat tarikh carian melebihi ? had bulan",
+    "P_DEPOSIT_DISABLED": "Ahli tidak boleh deposit"
   }
 };

@@ -386,6 +386,7 @@ export default {
     "above_limit": "Above Limit",
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "stored value limit",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -1507,7 +1508,16 @@ export default {
     "image": "Image",
     "game_entrance": "Game Entrance",
     "title_text": "Title Text",
-    "page_title": "Page Title"
+    "page_title": "Page Title",
+    "display_count": "Display Count",
+    "number_of_rows": "Number of Rows",
+    "items_per_row": "Items per Row",
+    "title": "Title",
+    "display_mode": "Display Mode",
+    "type": "Type",
+    "product": "Product",
+    "supplier_entrance": "Supplier Entrance",
+    "link_opening_method": "Link Opening Method"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2769,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "User identity verification is required",
     "P_REFERRAL_CODE_NOT_EXIST": "Referral code does not exist",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "The limit cannot be lower than the current accumulated limit",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "There are restrictions on repeated intervals",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "The calculated cooling-off period exceeds the original limit end time",
+    "TOTPNotEnabledErrorCode": "TOTP not enabled",
+    "TOTPInvalidCodeErrorCode": "TOTP Code Error",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "The limit has been reached",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot be greater than or equal to the end time",
-    "end_time_cannot_be_less_than_start_time": "The end time cannot be less than or equal to the start time"
+    "end_time_cannot_be_less_than_start_time": "The end time cannot be less than or equal to the start time",
+    "P_INVALID_REQUEST_TYPE": "Invalid request type",
+    "P_OTP_ALREADY_VERIFIED": "OTP verified",
+    "P_OTP_NOT_FOUND": "OTP not found",
+    "P_OTP_CODE_NOT_MATCH": "OTP code does not match",
+    "CORE_SEARCH_RANGE_EXCEED": "The search date range exceeds the ? month limit",
+    "P_DEPOSIT_DISABLED": "Members cannot deposit"
   }
 };

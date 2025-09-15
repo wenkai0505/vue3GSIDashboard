@@ -381,6 +381,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",

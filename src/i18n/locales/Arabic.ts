@@ -381,6 +381,7 @@ export default {
     "above_limit": "أعلى من الحد",
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "حد الشحن",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -2742,6 +2743,17 @@ export default {
     "P_PAYMENT_ERROR": "خطأ في الدفع",
     "P_USER_AUTH_REQUIRED": "مطلوب التحقق من هوية المستخدم",
     "P_REFERRAL_CODE_NOT_EXIST": "رمز الإحالة غير موجود",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "لا يمكن أن يكون الحد أقل من الحد المتراكم الحالي"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "لا يمكن أن يكون الحد أقل من الحد المتراكم الحالي",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "هناك قيود على الفواصل الزمنية المتكررة",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "تتجاوز فترة التبريد المحسوبة الحد الأقصى لوقت النهاية الأصلي",
+    "TOTPNotEnabledErrorCode": "لم يتم تمكين TOTP",
+    "TOTPInvalidCodeErrorCode": "خطأ رمز TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "لقد تم الوصول إلى الحد الأقصى",
+    "P_INVALID_REQUEST_TYPE": "نوع الطلب غير صالح",
+    "P_OTP_ALREADY_VERIFIED": "تم التحقق من OTP",
+    "P_OTP_NOT_FOUND": "لم يتم العثور على OTP",
+    "P_OTP_CODE_NOT_MATCH": "رمز OTP غير متطابق",
+    "CORE_SEARCH_RANGE_EXCEED": "يتجاوز نطاق تاريخ البحث الحد الأقصى للشهر",
+    "P_DEPOSIT_DISABLED": "لا يمكن للأعضاء الإيداع"
   }
 };

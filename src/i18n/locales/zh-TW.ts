@@ -386,6 +386,7 @@ export default {
     "above_limit": "高於限額",
     "waring_below_tip": "當前額度低於<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "當前額度高於<span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "儲值額度",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -1505,9 +1506,18 @@ export default {
     "slider": "輪播圖",
     "text": "文字",
     "image": "圖片",
-    "game_entrance": "遊戲路口",
+    "game_entrance": "遊戲入口",
     "title_text": "標題文字",
-    "page_title": "頁面標題"
+    "page_title": "頁面標題",
+    "display_count": "顯示數量",
+    "number_of_rows": "列數",
+    "items_per_row": "每列數量",
+    "title": "標題",
+    "display_mode": "呈現方式",
+    "type": "類型",
+    "product": "產品",
+    "supplier_entrance": "供應商入口",
+    "link_opening_method": "連結開啟方式"
   },
   "action_type": {
     "deposit": "存款",
@@ -2769,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "用戶需做身分驗證",
     "P_REFERRAL_CODE_NOT_EXIST": "推薦碼不存在",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制額度不可低於當前累積額度",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "有重複區間的限制存在",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "計算後冷靜期超出原始限制結束時間",
+    "TOTPNotEnabledErrorCode": "TOTP 未啟用",
+    "TOTPInvalidCodeErrorCode": "TOTP Code 錯誤",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "額度已達限制額度上限",
     "start_time_cannot_be_greater_than_end_time": "開始時間不能大於或等於結束時間",
-    "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間"
+    "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間",
+    "P_INVALID_REQUEST_TYPE": "請求類型無效",
+    "P_OTP_ALREADY_VERIFIED": "OTP 已驗證",
+    "P_OTP_NOT_FOUND": "OTP 未找到",
+    "P_OTP_CODE_NOT_MATCH": "OTP 代碼不符",
+    "CORE_SEARCH_RANGE_EXCEED": "搜尋日期區間超過?月限制",
+    "P_DEPOSIT_DISABLED": "會員不可入款"
   }
 };

@@ -383,6 +383,7 @@ export default {
     "above_limit": "সীমার উপরে",
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
+    "stored_value_limit": "রিচার্জ সীমা",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -2745,7 +2746,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "",
     "P_REFERRAL_CODE_NOT_EXIST": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "",
+    "TOTPNotEnabledErrorCode": "",
+    "TOTPInvalidCodeErrorCode": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
     "start_time_cannot_be_greater_than_end_time": "အစပိုင်းအချိန်သည် အဆုံးအချိန်ထက် ပိုကြီးမဟုတ်ရပါဘူး",
-    "end_time_cannot_be_less_than_start_time": "အဆုံးအချိန်သည် အစပိုင်းအချိန်ထက် ပိုလျော့မရပါဘူး"
+    "end_time_cannot_be_less_than_start_time": "အဆုံးအချိန်သည် အစပိုင်းအချိန်ထက် ပိုလျော့မရပါဘူး",
+    "P_INVALID_REQUEST_TYPE": "",
+    "P_OTP_ALREADY_VERIFIED": "",
+    "P_OTP_NOT_FOUND": "",
+    "P_OTP_CODE_NOT_MATCH": "",
+    "CORE_SEARCH_RANGE_EXCEED": "",
+    "P_DEPOSIT_DISABLED": ""
   }
 };
