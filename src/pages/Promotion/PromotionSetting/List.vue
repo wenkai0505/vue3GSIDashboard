@@ -9,7 +9,7 @@
     >
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn color="main-color" @click="onAdd" v-if="permission.edit">
+          <q-btn class="btns btn-blue" @click="onAdd" v-if="permission.edit">
             <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
           </q-btn>
