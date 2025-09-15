@@ -259,7 +259,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
-  import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE, CURRENCY_TYPE } from "src/utils/constants"
+  import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE, CURRENCY_TYPE, EVENT_TYPE } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { authWhiteIp } from "@/api/systemSettings"
   import { getSiteLogo, getCurrencyList } from "@/api/common"
@@ -591,15 +591,28 @@
           })
 
           if (data.rewards) {
-            promotionStore.promotionItem.reward = data.rewards.map((reward: any) => {
+            // 因AI是做投注優惠，所以要寫死為投注優惠
+            promotionStore.promotionItem.type = EVENT_TYPE.Enums.BetBonus
+
+            const { data: currencyData } = await getCurrencyList()
+            const allCurrencies = Object.keys(currencyData)
+
+            promotionStore.promotionItem.levelData = data.rewards.map((reward: any, index: number) => {
+              promotionStore.promotionItem.rewardType = reward.type
+
+              const currencies = allCurrencies.map((currency: string) => {
+                const matchingReward = data.rewards.find((r: any) => r.currency === currency)
+                return {
+                  currency: currency,
+                  currency_id: currencyData[currency],
+                  condition: matchingReward ? matchingReward.condition.toString() : "",
+                  amount: matchingReward ? matchingReward.amount.toString() : ""
+                }
+              })
+
               return {
-                currency: reward.currency,
-                condition: Number(reward.condition),
-                type: reward.type,
-                free_round_setting: [],
-                level: 0,
-                amount: Number(reward.amount),
-                limit: Number(reward.limit)
+                level: index + 1,
+                currency: currencies
               }
             })
           }
