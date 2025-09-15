@@ -386,6 +386,7 @@ export default {
     "above_limit": "Trên hạn mức",
     "waring_below_tip": "Hạn mức hiện tại dưới <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Hạn mức hiện tại trên <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Hạn mức nạp tiền",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "Xác nhận từ chối thanh toán?",
     "once_confirmed_not": "Sau khi xác nhận, giao dịch sẽ được coi là thất bại và không thể khôi phục. Vui lòng xác nhận bạn chưa thanh toán.",
     "opening_method": "Cài đặt phương thức mở",
+    "deposit_number_merchant": "Số lần nạp Merchant ID",
+    "withdrawal_number_merchant": "Số lần rút Merchant ID",
     "changePassword": {
       "original_password": "mật khẩu gốc",
       "new_password": "Mật khẩu mới",
@@ -1498,7 +1501,23 @@ export default {
     "add_category": "Thêm danh mục",
     "add_product": "Thêm sản phẩm",
     "product_category": "Danh mục sản phẩm",
-    "apply_language": "Áp dụng ngôn ngữ"
+    "apply_language": "Áp dụng ngôn ngữ",
+    "custom_page": "Trang tùy chỉnh",
+    "slider": "Hình ảnh xoay vòng",
+    "text": "Văn bản",
+    "image": "Hình ảnh",
+    "game_entrance": "Cổng trò chơi",
+    "title_text": "Văn bản tiêu đề",
+    "page_title": "Tiêu đề trang",
+    "display_count": "Số lượng hiển thị",
+    "number_of_rows": "Số hàng",
+    "items_per_row": "Số lượng mỗi hàng",
+    "title": "Tiêu đề",
+    "display_mode": "Cách trình bày",
+    "type": "Loại",
+    "product": "Sản phẩm",
+    "supplier_entrance": "Cổng nhà cung cấp",
+    "link_opening_method": "Cách mở liên kết"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2053,7 +2072,8 @@ export default {
     "open_currency": "Loại tiền tệ được mở",
     "daily": "Hàng ngày",
     "realtime": "Thời gian thực",
-    "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng"
+    "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
+    "deposit_allowed": "Có thể nạp không"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2759,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "Cần phải xác minh danh tính người dùng",
     "P_REFERRAL_CODE_NOT_EXIST": "Mã giới thiệu không tồn tại",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Giới hạn không thể thấp hơn giới hạn tích lũy hiện tại",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "Có những hạn chế về khoảng thời gian lặp lại",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "Thời gian nghỉ ngơi được tính toán vượt quá thời gian kết thúc giới hạn ban đầu",
+    "TOTPNotEnabledErrorCode": "TOTP không được kích hoạt",
+    "TOTPInvalidCodeErrorCode": "Lỗi mã TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Đã đạt đến giới hạn",
     "start_time_cannot_be_greater_than_end_time": "시작 시간은 종료 시간보다 클 수 없습니다",
-    "end_time_cannot_be_less_than_start_time": "종료 시간은 시작 시간보다 빠를 수 없습니다"
+    "end_time_cannot_be_less_than_start_time": "종료 시간은 시작 시간보다 빠를 수 없습니다",
+    "P_INVALID_REQUEST_TYPE": "Loại yêu cầu không hợp lệ",
+    "P_OTP_ALREADY_VERIFIED": "OTP đã được xác minh",
+    "P_OTP_NOT_FOUND": "Không tìm thấy OTP",
+    "P_OTP_CODE_NOT_MATCH": "Mã OTP không khớp",
+    "CORE_SEARCH_RANGE_EXCEED": "Phạm vi ngày tìm kiếm vượt quá giới hạn tháng ?",
+    "P_DEPOSIT_DISABLED": "Thành viên không thể gửi tiền"
   }
 };

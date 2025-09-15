@@ -386,6 +386,7 @@ export default {
     "above_limit": "限度超過",
     "waring_below_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}未満です",
     "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
+    "stored_value_limit": "チャージ上限",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "支払いを拒否しますか？",
     "once_confirmed_not": "確認後、取引は失敗と見なされ、元に戻すことはできません。支払いが完了していないことを確認してください。",
     "opening_method": "起動方法の設定",
+    "deposit_number_merchant": "入金件数マーチャントID",
+    "withdrawal_number_merchant": "出金件数マーチャントID",
     "changePassword": {
       "original_password": "元のパスワード",
       "new_password": "新しいパスワード",
@@ -1498,7 +1501,23 @@ export default {
     "add_category": "カテゴリを追加する",
     "add_product": "製品を追加する",
     "product_category": "製品カテゴリ",
-    "apply_language": "言語を適用する"
+    "apply_language": "言語を適用する",
+    "custom_page": "カスタムページ",
+    "slider": "カルーセル",
+    "text": "テキスト",
+    "image": "画像",
+    "game_entrance": "ゲーム入口",
+    "title_text": "タイトルテキスト",
+    "page_title": "ページタイトル",
+    "display_count": "表示数",
+    "number_of_rows": "行数",
+    "items_per_row": "各行の数量",
+    "title": "タイトル",
+    "display_mode": "表示方法",
+    "type": "種類",
+    "product": "製品",
+    "supplier_entrance": "サプライヤー入口",
+    "link_opening_method": "リンクの開き方"
   },
   "action_type": {
     "deposit": "入金",
@@ -2053,7 +2072,8 @@ export default {
     "open_currency": "オープン通貨",
     "daily": "毎日",
     "realtime": "リアルタイム",
-    "agent_commission_ratio_setting": "手数料比率設定"
+    "agent_commission_ratio_setting": "手数料比率設定",
+    "deposit_allowed": "入金可能か"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2759,7 +2779,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です",
     "P_REFERRAL_CODE_NOT_EXIST": "紹介コードが存在しません",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "繰り返し間隔には制限があります",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "計算されたクーリングオフ期間が当初の制限終了時間を超えている",
+    "TOTPNotEnabledErrorCode": "TOTPが有効になっていません",
+    "TOTPInvalidCodeErrorCode": "TOTPコードエラー",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "制限に達しました",
     "start_time_cannot_be_greater_than_end_time": "開始時間は終了時間を超えてはいけません",
-    "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません"
+    "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません",
+    "P_INVALID_REQUEST_TYPE": "無効なリクエストタイプ",
+    "P_OTP_ALREADY_VERIFIED": "OTPが検証されました",
+    "P_OTP_NOT_FOUND": "OTPが見つかりません",
+    "P_OTP_CODE_NOT_MATCH": "OTPコードが一致しません",
+    "CORE_SEARCH_RANGE_EXCEED": "検索期間が?か月の制限を超えています",
+    "P_DEPOSIT_DISABLED": "会員は入金できません"
   }
 };

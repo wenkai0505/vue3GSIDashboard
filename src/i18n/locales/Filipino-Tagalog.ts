@@ -381,6 +381,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -426,6 +427,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "",
+    "deposit_number_merchant": "",
+    "withdrawal_number_merchant": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -2033,7 +2036,9 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "",
-    "realtime": ""
+    "realtime": "",
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2738,6 +2743,17 @@ export default {
     "P_PAYMENT_ERROR": "Error sa Pagbabayad",
     "P_USER_AUTH_REQUIRED": "Kinakailangan ang pag-verify ng pagkakakilanlan ng user",
     "P_REFERRAL_CODE_NOT_EXIST": "Ang referral code ay hindi umiiral",
-    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Ang limitasyon ay hindi maaaring mas mababa kaysa sa kasalukuyang naipon na limitasyon"
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Ang limitasyon ay hindi maaaring mas mababa kaysa sa kasalukuyang naipon na limitasyon",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "May mga paghihigpit sa paulit-ulit na pagitan",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "Ang kinakalkula na panahon ng paglamig ay lumampas sa orihinal na limitasyon ng oras ng pagtatapos",
+    "TOTPNotEnabledErrorCode": "Hindi pinagana ang TOTP",
+    "TOTPInvalidCodeErrorCode": "Error sa TOTP Code",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Naabot na ang limitasyon",
+    "P_INVALID_REQUEST_TYPE": "Di-wastong uri ng kahilingan",
+    "P_OTP_ALREADY_VERIFIED": "Na-verify ang OTP",
+    "P_OTP_NOT_FOUND": "Hindi nakita ang OTP",
+    "P_OTP_CODE_NOT_MATCH": "Hindi tugma ang OTP code",
+    "CORE_SEARCH_RANGE_EXCEED": "Ang hanay ng petsa ng paghahanap ay lumampas sa ? limitasyon ng buwan",
+    "P_DEPOSIT_DISABLED": "Ang mga miyembro ay hindi maaaring magdeposito"
   }
 };
