@@ -421,8 +421,20 @@
         <!-- 異動原因 -->
         <div class="col-12">
           <q-select
+            v-if="dialogData.add.type === 'deposit'"
             v-model="dialogData.add.reason_id"
             :options="dropdownData.modifyReason"
+            :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+            emit-value
+            :label="`* ${$t('table_header.modify_reason')}`"
+            map-options
+            outlined
+            @update:model-value="changeReason"
+          />
+          <q-select
+            v-else
+            v-model="dialogData.add.reason_id"
+            :options="dropdownData.modifyReason.filter((item) => item.value !== 6)"
             :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
             emit-value
             :label="`* ${$t('table_header.modify_reason')}`"
