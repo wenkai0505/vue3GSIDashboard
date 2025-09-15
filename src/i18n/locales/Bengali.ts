@@ -386,6 +386,7 @@ export default {
     "above_limit": "সীমার উপরে",
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
+    "stored_value_limit": "রিচার্জ সীমা",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "পেমেন্ট প্রত্যাখ্যানের নিশ্চিতকরণ",
     "once_confirmed_not": "একবার নিশ্চিত করলে বাতিল করা যাবে না",
     "opening_method": "খোলার পদ্ধতি",
+    "deposit_number_merchant": "ডিপোজিট সংখ্যা মার্চেন্ট আইডি",
+    "withdrawal_number_merchant": "উত্তোলন সংখ্যা মার্চেন্ট আইডি",
     "changePassword": {
       "original_password": "মূল পাসওয়ার্ড",
       "new_password": "নতুন পাসওয়ার্ড",
@@ -602,7 +605,8 @@ export default {
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
     "saba_page": "সাবাহ জোন",
-    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
+    "seo_settings": "SEO সম্পর্কিত সেটিংস"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1371,6 +1375,13 @@ export default {
     "alarm_content": "সতর্কতার বিষয়বস্তু",
     "alarm_type": "সতর্কতার ধরন"
   },
+  "seo": {
+    "head": "হেড সেকশনে কাস্টম কোড",
+    "body_start": "বডি শুরুর কাস্টম কোড",
+    "body_end": "বডি শেষের কাস্টম কোড",
+    "event_homepage": "কনভার্সন ট্র্যাকিং কোড_হোমপেজ",
+    "event_deposit": "কনভার্সন ট্র্যাকিং কোড_জমা"
+  },
   "message": {
     "success": "সাফল্য",
     "edit_success": "সম্পাদনা সফল",
@@ -1498,7 +1509,23 @@ export default {
     "add_category": "বিভাগ যোগ করুন",
     "add_product": "পণ্য যোগ করুন",
     "product_category": "পণ্য বিভাগ",
-    "apply_language": "ভাষা প্রয়োগ করুন"
+    "apply_language": "ভাষা প্রয়োগ করুন",
+    "custom_page": "কাস্টম পৃষ্ঠা",
+    "slider": "ক্যারোসেল",
+    "text": "টেক্সট",
+    "image": "ছবি",
+    "game_entrance": "গেম প্রবেশদ্বার",
+    "title_text": "শিরোনামের টেক্সট",
+    "page_title": "পৃষ্ঠার শিরোনাম",
+    "display_count": "প্রদর্শনের সংখ্যা",
+    "number_of_rows": "সারির সংখ্যা",
+    "items_per_row": "প্রতি সারির সংখ্যা",
+    "title": "শিরোনাম",
+    "display_mode": "প্রদর্শনের ধরন",
+    "type": "ধরন",
+    "product": "পণ্য",
+    "supplier_entrance": "সরবরাহকারী প্রবেশদ্বার",
+    "link_opening_method": "লিঙ্ক খোলার পদ্ধতি"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2053,7 +2080,8 @@ export default {
     "open_currency": "মুদ্রা চালু করুন",
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
-    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2736,7 +2764,7 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
@@ -2759,7 +2787,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "ব্যবহারকারীর পরিচয় যাচাইকরণ প্রয়োজন",
     "P_REFERRAL_CODE_NOT_EXIST": "রেফারেল কোড বিদ্যমান নেই",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "বারবার বিরতিতে সীমাবদ্ধতা রয়েছে",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "হিসেব করা কুলিং-অফ পিরিয়ড মূল সীমা শেষের সময়কে ছাড়িয়ে গেছে",
+    "TOTPNotEnabledErrorCode": "TOTP সক্ষম নয়৷",
+    "TOTPInvalidCodeErrorCode": "TOTP কোড ত্রুটি৷",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "সীমা ছুঁয়ে গেছে",
     "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
-    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น"
+    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น",
+    "P_INVALID_REQUEST_TYPE": "অবৈধ অনুরোধের ধরন",
+    "P_OTP_ALREADY_VERIFIED": "OTP যাচাই করা হয়েছে",
+    "P_OTP_NOT_FOUND": "OTP পাওয়া যায়নি",
+    "P_OTP_CODE_NOT_MATCH": "OTP কোড মেলে না",
+    "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
+    "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না"
   }
 };

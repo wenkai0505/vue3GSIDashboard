@@ -386,6 +386,7 @@ export default {
     "above_limit": "제한 초과",
     "waring_below_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 미만입니다",
     "waring_above_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 초과입니다",
+    "stored_value_limit": "충전 한도",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "",
+    "deposit_number_merchant": "입금 건수 상점 ID",
+    "withdrawal_number_merchant": "출금 건수 상점 ID",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -602,7 +605,8 @@ export default {
     "alert_settings": "알림 설정",
     "sort_settings": "정렬 설정",
     "saba_page": "사바 지역",
-    "agent_commission_report": "대리점 수수료 보고서"
+    "agent_commission_report": "대리점 수수료 보고서",
+    "seo_settings": "SEO 관련 설정"
   },
   "btn": {
     "query": "",
@@ -1371,6 +1375,13 @@ export default {
     "alarm_content": "경고 내용",
     "alarm_type": "경고 유형"
   },
+  "seo": {
+    "head": "head 영역 사용자 지정 코드",
+    "body_start": "body 시작 부분 사용자 지정 코드",
+    "body_end": "body 끝 부분 사용자 지정 코드",
+    "event_homepage": "전환 추적 코드_홈",
+    "event_deposit": "전환 추적 코드_입금"
+  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1498,7 +1509,23 @@ export default {
     "add_category": "",
     "add_product": "",
     "product_category": "",
-    "apply_language": ""
+    "apply_language": "",
+    "custom_page": "사용자 정의 페이지",
+    "slider": "캐러셀",
+    "text": "텍스트",
+    "image": "이미지",
+    "game_entrance": "게임 입구",
+    "title_text": "제목 텍스트",
+    "page_title": "페이지 제목",
+    "display_count": "표시 수",
+    "number_of_rows": "행 수",
+    "items_per_row": "행당 수",
+    "title": "제목",
+    "display_mode": "표시 방식",
+    "type": "유형",
+    "product": "제품",
+    "supplier_entrance": "공급업체 입구",
+    "link_opening_method": "링크 열기 방식"
   },
   "action_type": {
     "deposit": "",
@@ -2053,7 +2080,8 @@ export default {
     "open_currency": "",
     "daily": "매일",
     "realtime": "실시간",
-    "agent_commission_ratio_setting": "커미션 비율 설정"
+    "agent_commission_ratio_setting": "커미션 비율 설정",
+    "deposit_allowed": "입금 가능 여부"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2742,7 +2770,7 @@ export default {
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
-    "CODE_DATABASE_ABNORMAL": "비정상적인 데이터",
+    "CODE_DATABASE_ABNORMAL": "비정상 데이터",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
     "P_EMAIL_NOT_EXIST": "회원 이메일이 존재하지 않습니다",
     "P_PHONE_NOT_EXIST": "회원 휴대폰 번호가 존재하지 않습니다.",
@@ -2759,7 +2787,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "사용자 본인 확인이 필요합니다",
     "P_REFERRAL_CODE_NOT_EXIST": "추천 코드가 존재하지 않습니다",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "한도는 현재 누적 한도보다 낮을 수 없습니다.",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "반복 간격에는 제한이 있습니다",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "계산된 쿨링오프 기간이 원래 제한 종료 시간을 초과합니다.",
+    "TOTPNotEnabledErrorCode": "TOTP가 활성화되지 않았습니다",
+    "TOTPInvalidCodeErrorCode": "TOTP 코드 오류",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "한계에 도달했습니다",
     "start_time_cannot_be_greater_than_end_time": "Waktu mulai tidak boleh lebih besar dari atau sama dengan waktu akhir",
-    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih kecil dari atau sama dengan waktu mulai"
+    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih kecil dari atau sama dengan waktu mulai",
+    "P_INVALID_REQUEST_TYPE": "잘못된 요청 유형입니다",
+    "P_OTP_ALREADY_VERIFIED": "OTP 확인됨",
+    "P_OTP_NOT_FOUND": "OTP를 찾을 수 없습니다",
+    "P_OTP_CODE_NOT_MATCH": "OTP 코드가 일치하지 않습니다",
+    "CORE_SEARCH_RANGE_EXCEED": "검색 날짜 범위가 ?월 제한을 초과했습니다.",
+    "P_DEPOSIT_DISABLED": "회원은 입금이 불가능합니다"
   }
 };

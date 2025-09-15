@@ -386,6 +386,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "",
     "once_confirmed_not": "",
     "opening_method": "",
+    "deposit_number_merchant": "",
+    "withdrawal_number_merchant": "",
     "changePassword": {
       "original_password": "",
       "new_password": "",
@@ -601,7 +604,9 @@ export default {
     "free_game": "",
     "alert_settings": "",
     "sort_settings": "",
-    "saba_page": ""
+    "saba_page": "",
+    "agent_commission_report": "",
+    "seo_settings": "SEO Configuration"
   },
   "btn": {
     "query": "",
@@ -1370,6 +1375,13 @@ export default {
     "alarm_content": "",
     "alarm_type": ""
   },
+  "seo": {
+    "head": "Custom Code for Head Block",
+    "body_start": "Custom Code for Body Start",
+    "body_end": "Custom Code for Body End",
+    "event_homepage": "Conversion Event Code for Homepage",
+    "event_deposit": "Conversion Event Code for Deposit"
+  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1497,7 +1509,23 @@ export default {
     "add_category": "",
     "add_product": "",
     "product_category": "",
-    "apply_language": ""
+    "apply_language": "",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "Game Portal",
+    "title_text": "",
+    "page_title": "Webpage Title",
+    "display_count": "Number to Show",
+    "number_of_rows": "Row Count",
+    "items_per_row": "Quantity per Row",
+    "title": "Heading",
+    "display_mode": "Presentation Style",
+    "type": "Category",
+    "product": "Item",
+    "supplier_entrance": "Vendor Portal",
+    "link_opening_method": "How to Open the Link"
   },
   "action_type": {
     "deposit": "",
@@ -2051,7 +2079,9 @@ export default {
     "do_not_accept": "",
     "open_currency": "",
     "daily": "",
-    "realtime": ""
+    "realtime": "",
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2757,7 +2787,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "",
     "P_REFERRAL_CODE_NOT_EXIST": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "",
+    "TOTPNotEnabledErrorCode": "",
+    "TOTPInvalidCodeErrorCode": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot exceed the end time",
-    "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time"
+    "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time",
+    "P_INVALID_REQUEST_TYPE": "",
+    "P_OTP_ALREADY_VERIFIED": "",
+    "P_OTP_NOT_FOUND": "",
+    "P_OTP_CODE_NOT_MATCH": "",
+    "CORE_SEARCH_RANGE_EXCEED": "",
+    "P_DEPOSIT_DISABLED": ""
   }
 };

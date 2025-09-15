@@ -16,6 +16,7 @@ import {
   CATEGORY_TYPE,
   PROMO_TIME,
   PROMOTION_REWARD_TYPE,
+  PIXEL_CODE_TYPE,
   MEMBER_TAG_TYPE,
   DISTRIBUTION_STATUS,
   GAME_TYPE,
@@ -84,6 +85,16 @@ export type UploadFileToS3 = {
 
 export type GetCurrencyList = {
   [key: string]: number
+}
+
+export type PixelCode = {
+  type: PIXEL_CODE_TYPE.Enums
+  content: string
+  is_enabled: boolean
+}
+
+export type GetPixelCodes = {
+  list: PixelCode[]
 }
 
 export type GetSettings = {

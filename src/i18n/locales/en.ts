@@ -386,6 +386,7 @@ export default {
     "above_limit": "Above Limit",
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "stored value limit",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -431,6 +432,8 @@ export default {
     "confirm_reject_payment": "Confirm to reject payment?",
     "once_confirmed_not": "Once confirmed, the transaction will be considered failed and cannot be undone. Please ensure the payment has not been made.",
     "opening_method": "Opening Method Setting",
+    "deposit_number_merchant": "Deposit Number Merchant ID",
+    "withdrawal_number_merchant": "Withdrawal Number Merchant ID",
     "changePassword": {
       "original_password": "original password",
       "new_password": "New Password",
@@ -602,7 +605,8 @@ export default {
     "alert_settings": "Alert Settings",
     "sort_settings": "Sort Settings",
     "saba_page": "Saba Page",
-    "agent_commission_report": "Agent Commission Report"
+    "agent_commission_report": "Agent Commission Report",
+    "seo_settings": "SEO Settings"
   },
   "btn": {
     "query": "params",
@@ -1371,6 +1375,13 @@ export default {
     "alarm_content": "Alarm Content",
     "alarm_type": "Alarm Type"
   },
+  "seo": {
+    "head": "Custom Code in Head Section",
+    "body_start": "Custom Code at Body Start",
+    "body_end": "Custom Code at Body End",
+    "event_homepage": "Conversion Tracking Code_Home",
+    "event_deposit": "Conversion Tracking Code_Deposit"
+  },
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
@@ -1498,7 +1509,23 @@ export default {
     "add_category": "Add Category",
     "add_product": "Add Product",
     "product_category": "Product Category",
-    "apply_language": "Apply Language"
+    "apply_language": "Apply Language",
+    "custom_page": "Custom Page",
+    "slider": "Slider",
+    "text": "Text",
+    "image": "Image",
+    "game_entrance": "Game Entrance",
+    "title_text": "Title Text",
+    "page_title": "Page Title",
+    "display_count": "Display Count",
+    "number_of_rows": "Number of Rows",
+    "items_per_row": "Items per Row",
+    "title": "Title",
+    "display_mode": "Display Mode",
+    "type": "Type",
+    "product": "Product",
+    "supplier_entrance": "Supplier Entrance",
+    "link_opening_method": "Link Opening Method"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2053,7 +2080,8 @@ export default {
     "open_currency": "Open Currency",
     "daily": "Daily",
     "realtime": "Real-time",
-    "agent_commission_ratio_setting": "Commission Ratio Setting"
+    "agent_commission_ratio_setting": "Commission Ratio Setting",
+    "deposit_allowed": "Deposit Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2759,7 +2787,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "User identity verification is required",
     "P_REFERRAL_CODE_NOT_EXIST": "Referral code does not exist",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "The limit cannot be lower than the current accumulated limit",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "There are restrictions on repeated intervals",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "The calculated cooling-off period exceeds the original limit end time",
+    "TOTPNotEnabledErrorCode": "TOTP not enabled",
+    "TOTPInvalidCodeErrorCode": "TOTP Code Error",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "The limit has been reached",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot be greater than or equal to the end time",
-    "end_time_cannot_be_less_than_start_time": "The end time cannot be less than or equal to the start time"
+    "end_time_cannot_be_less_than_start_time": "The end time cannot be less than or equal to the start time",
+    "P_INVALID_REQUEST_TYPE": "Invalid request type",
+    "P_OTP_ALREADY_VERIFIED": "OTP verified",
+    "P_OTP_NOT_FOUND": "OTP not found",
+    "P_OTP_CODE_NOT_MATCH": "OTP code does not match",
+    "CORE_SEARCH_RANGE_EXCEED": "The search date range exceeds the ? month limit",
+    "P_DEPOSIT_DISABLED": "Members cannot deposit"
   }
 };

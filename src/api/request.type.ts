@@ -13,6 +13,7 @@ import {
   GIFT_TYPE,
   RECEIVE_STATUS,
   COLLABORATION_REWARD_TYPE,
+  PIXEL_CODE_TYPE,
   S3_STORAGE_CATEGORY,
   GAME_TYPE,
   CUSTOMER_SERVICES,
@@ -1175,27 +1176,27 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
-    allow_same_ip?: boolean
-    audit_rate: number
-    auto_payout: boolean
-    block_label_ids: number[]
-    category: number
-    end_date: string
-    game_type?: number[]
-    info: PromotionInfo[]
-    member_levels: number[]
-    offer_type: number
-    payment_gateway: number[]
-    prize_type: number
-    product_code?: number[]
-    reward: PromotionRewardItem[]
-    settlement_target?: number
-    settlement_type?: number
-    settlement_week?: number
-    show: boolean
-    start_date: string
-    type: number
-    wallet_type: number
+  allow_same_ip?: boolean
+  audit_rate: number
+  auto_payout: boolean
+  block_label_ids: number[]
+  category: number
+  end_date: string
+  game_type?: number[]
+  info: PromotionInfo[]
+  member_levels: number[]
+  offer_type: number
+  payment_gateway: number[]
+  prize_type: number
+  product_code?: number[]
+  reward: PromotionRewardItem[]
+  settlement_target?: number
+  settlement_type?: number
+  settlement_week?: number
+  show: boolean
+  start_date: string
+  type: number
+  wallet_type: number
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -1914,6 +1915,19 @@ export type KycSetting = {
   lang: KycSettingLangItem[]
 }
 
+export type PutPixelCodes = {
+  pixel_codes: {
+    type: PIXEL_CODE_TYPE.Enums
+    content: string
+    is_enabled: boolean
+  }[]
+}
+
+export type PatchPixelCodes = {
+  type: PIXEL_CODE_TYPE.Enums
+  is_enabled: boolean
+}
+
 export type PutSettings = {
   // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
@@ -1938,6 +1952,7 @@ export type PutSettings = {
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   withdraw_kyc_verify: number
 }
+
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums
   product_code: number
