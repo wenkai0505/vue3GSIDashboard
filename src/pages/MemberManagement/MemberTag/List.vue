@@ -44,22 +44,24 @@
                 <q-td key="enabled" :props="props">
                   <q-toggle
                     v-model="props.row.enabled"
-                    color="green"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
                     :false-value="false"
                     :true-value="true"
                     keep-color
                     :disable="!permission.edit"
-                    @click="updateStatus(props.row)"
+                    @update:model-value="updateStatus(props.row)"
                   />
                 </q-td>
 
                 <!-- 功能 -->
                 <q-td key="actions" :props="props">
-                  <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
-                    {{ $t("btn.edit") }}
+                  <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                   </q-btn>
-                  <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
-                    {{ $t("btn.remove") }}
+                  <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
                   </q-btn>
                 </q-td>
               </q-tr>
