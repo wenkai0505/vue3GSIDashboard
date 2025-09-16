@@ -21,6 +21,16 @@
           <q-td key="title" :props="props">
             {{ props.row.title }}
           </q-td>
+          <q-td key="url" :props="props">
+            <a
+              :href="`https://gsi1.gsiwl.com/cmsCustomPage/${props.row.id}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-blue-600 underline"
+            >
+              {{ `https://gsi1.gsiwl.com/cmsCustomPage/${props.row.id}` }}
+            </a>
+          </q-td>
           <!-- 啟停用 -->
           <q-td key="enabled" :props="props">
             <q-toggle
@@ -83,6 +93,13 @@
         name: "title",
         label: t("table_header.title"),
         field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "url",
+        label: t("cms.page_url"),
+        field: "url",
         sortable: false,
         align: "center"
       },
