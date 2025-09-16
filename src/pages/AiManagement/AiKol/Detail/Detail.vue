@@ -186,6 +186,19 @@
       <div>{{ $t("table_header.delete_post") }}</div>
     </template>
   </dialog-comp>
+
+  <!-- 依老闆需求，檢視貼文改以右下角滑出的 iframe 區塊顯示 -->
+  <Transition name="iframe-slide">
+    <div v-if="showIframePanel" class="iframe-slide-panel">
+      <div class="iframe-panel-header">
+        <span class="iframe-panel-title">{{ $t("btn.view_post") }}</span>
+        <q-btn flat round dense icon="close" @click="closeIframePanel" class="iframe-panel-close" />
+      </div>
+      <div class="iframe-panel-content">
+        <iframe v-if="iframeUrl" :src="iframeUrl" frameborder="0" class="iframe-content" allowfullscreen></iframe>
+      </div>
+    </div>
+  </Transition>
 </template>
 
 <script lang="ts" setup>
@@ -212,6 +225,8 @@
   const { permission } = usePermission()
 
   const isLoading = ref(false)
+  const showIframePanel = ref(false)
+  const iframeUrl = ref("")
   const thumbStyle = {
     right: "0px",
     borderRadius: "5px",
@@ -332,21 +347,27 @@
   }
 
   async function onView(url: string) {
-    const popup = window.open(url, "_blank")
-    /*const res = await getKolPost(id)
-      if (res.code === 0) {
-        popup.location.href = res.data.post_url
-      } else {
-        if (popup) {
-          popup.close()
-        }
-        $q.notify({
-          type: "negative",
-          message: res.msg,
-          position: "top",
-          timeout: 1000
-        })
-      }*/
+    // const res = await getKolPost(id)
+    // if (res.code === 0) {
+    //   popup.location.href = res.data.post_url
+    // } else {
+    //   if (popup) {
+    //     popup.close()
+    //   }
+    //   $q.notify({
+    //     type: "negative",
+    //     message: res.msg,
+    //     position: "top",
+    //     timeout: 1000
+    //   })
+    // }
+    iframeUrl.value = url
+    showIframePanel.value = true
+  }
+
+  function closeIframePanel() {
+    showIframePanel.value = false
+    iframeUrl.value = ""
   }
   const {
     dialog: removeDialog,
@@ -437,4 +458,76 @@
 
 <style scoped>
   @import "@/css/ai.scss";
+
+  .iframe-slide-panel {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 37.5rem;
+    max-width: 100%;
+    height: 34.375rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+  }
+
+  /* Vue Transition 動畫 */
+  .iframe-slide-enter-active,
+  .iframe-slide-leave-active {
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .iframe-slide-enter-from {
+    transform: translateY(100%);
+  }
+
+  .iframe-slide-enter-to {
+    transform: translateY(0);
+  }
+
+  .iframe-slide-leave-from {
+    transform: translateY(0);
+  }
+
+  .iframe-slide-leave-to {
+    transform: translateY(100%);
+  }
+
+  .iframe-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #e0e0e0;
+    min-height: 48px;
+  }
+
+  .iframe-panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .iframe-panel-close {
+    color: #666;
+  }
+
+  .iframe-panel-close:hover {
+    background-color: #e0e0e0;
+  }
+
+  .iframe-panel-content {
+    height: calc(100% - 48px);
+    width: 100%;
+  }
+
+  .iframe-content {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
 </style>
