@@ -32,7 +32,13 @@
             :sort="false"
             class="page-componets"
           >
-            <DragComponents v-for="item in pageComponets" :key="item.type" :id="item.type" />
+            <DragComponents
+              v-for="item in pageComponets"
+              :key="item.type"
+              :id="item.type"
+              @click="handleEntranceAdd(item)"
+              class="cursor-pointer"
+            />
           </VueDraggableNext>
 
           <div class="custom-page">
@@ -161,6 +167,14 @@
     return {
       ...original
     }
+  }
+
+  const handleEntranceAdd = (item: {
+    type: CMS_PAGE_COMPONENT_TYPE.Enums
+    payload: Request.CmsEntranceItem["payload"]
+  }) => {
+    const clonedItem = cloneItem(item as Request.CmsEntranceItem)
+    cmsForm.value.entrance.push(clonedItem)
   }
 
   interface DragEndEvent {
