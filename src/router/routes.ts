@@ -615,7 +615,6 @@ export const routes: RouteRecordRaw[] = [
                 path: "Edit/:id",
                 name: "MemberTagListEdit",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/MemberManagement/MemberTag/Edit.vue")
                 },
                 meta: {}
@@ -624,7 +623,6 @@ export const routes: RouteRecordRaw[] = [
                 path: "Add",
                 name: "MemberTagListAdd",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/MemberManagement/MemberTag/Add.vue")
                 },
                 meta: {}

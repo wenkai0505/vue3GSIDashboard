@@ -1,65 +1,67 @@
 <template>
-  <div class="q-pa-md">
-    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md" style="width: 500px">
+  <div class="q-pl-md q-pr-md">
+    <SubPage action-label-i18n-key="btn.add" />
+  </div>
+  <div class="q-pa-md" style="padding-top: 0px">
+    <q-card class="editWrapper_v2 bg-white">
       <q-form>
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("common.add_tag") }}</div>
+          <div class="bold h1-bold text-center grey">{{ $t("common.add_tag") }}</div>
         </q-card-section>
-        <q-card-section class="q-py-none">
-          <q-separator />
-        </q-card-section>
-
-        <q-card-section>
-          <div class="col q-col-gutter-md">
-            <q-card class="my-card col-12 bg-transparent">
-              <q-card-section class="text-black q-pa-xs">
-                <div>{{ $t("table_header.status") }}</div>
-              </q-card-section>
-              <q-card-actions class="full-width" align="left" style="padding: 0">
-                <div class="enable">
-                  <q-toggle
-                    v-model="form.enableStatus"
-                    :color="form.enableStatus ? 'positive' : 'negative'"
-                    :false-value="false"
-                    :true-value="true"
-                    stack-label
-                    :label="form.enableStatus ? $t('common.enable') : $t('common.disable')"
-                  />
-                </div>
-              </q-card-actions>
-            </q-card>
-            <div class="col-12">
-              <q-select
-                v-model="form.memberTagType"
-                :label="$t('table_header.tag_category')"
-                outlined
-                stack-label
-                :options="dropdownData.memberTagTypeList"
-                map-options
-                emit-value
-              />
+        <q-card-section style="max-width: 63.75rem; margin: 0 auto">
+          <div class="row q-col-gutter-md">
+            <!-- 凍結 -->
+            <div class="col-6">
+              <span style="display: block">{{ $t("table_header.status") }}</span>
+              <div class="q-mt-sm">
+                <q-btn-toggle
+                  v-model="form.enableStatus"
+                  :hide-bottom-space="true"
+                  class="btn_toggle_style"
+                  toggle-color="primary"
+                  unelevated
+                  rounded
+                  map-options
+                  :options="[
+                    { label: $t('common.disable'), value: false },
+                    { label: $t('common.enable'), value: true }
+                  ]"
+                />
+              </div>
             </div>
-
-            <div class="col-12">
-              <q-input v-model="form.name" outlined type="text" stack-label :label="$t('table_header.name')" />
+            <div class="col-6">
+              <span>{{ $t("table_header.tag_category") }}</span>
+              <div class="q-mt-sm">
+                <q-select
+                  v-model="form.memberTagType"
+                  outlined
+                  stack-label
+                  :options="dropdownData.memberTagTypeList"
+                  map-options
+                  emit-value
+                  class="default-input"
+                />
+              </div>
             </div>
-
-
-
-            <div class="col-12">
-              <q-input v-model="form.remark" outlined stack-label :label="$t('table_header.remark')" />
+            <div class="col-6">
+              <span>{{ $t("table_header.name") }}</span>
+              <div class="q-mt-sm">
+                <q-input v-model="form.name" outlined type="text" stack-label class="default-input" />
+              </div>
+            </div>
+            <div class="col-6">
+              <span>{{ $t("table_header.remark") }}</span>
+              <div class="q-mt-sm">
+                <q-input v-model="form.remark" outlined stack-label class="default-input" />
+              </div>
             </div>
           </div>
         </q-card-section>
-
-        <q-card-actions class="q-py-md" align="center">
-          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-            {{ $t("btn.cancel") }}
-          </q-btn>
-          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
+        <q-card-section align="center">
+          <q-btn color="main-color" @click="onSubmit" :loading="isLoading" class="edit_btns">{{
             $t("btn.check")
           }}</q-btn>
-        </q-card-actions>
+        </q-card-section>
       </q-form>
     </q-card>
   </div>
@@ -74,6 +76,7 @@
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
   import type { GetMemberTagDetail } from "@/api/request.type"
   import { addMemberTag } from "@/api/member"
+  import SubPage from "layouts/SubPage/Index.vue"
 
   const store = useQueryStore()
   const route = useRoute()
@@ -165,16 +168,4 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
-
-  .bg-transparent {
-    box-shadow: none;
-    background-color: transparent;
-  }
-
-  .enable {
-    border: 1px solid #c2c2ca;
-    border-radius: 12px;
-    padding: 7px 25px 3px 0px;
-    width: 100%;
-  }
 </style>
