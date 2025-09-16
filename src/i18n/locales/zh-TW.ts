@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "每 01、04、07、10 月",
     "every_half_tip": "每 01、07 月",
+    "instagram_onload": "載入 Instagram 貼文中...",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員獲利達",
     "member_losses_amount": "產品虧損達",
@@ -150,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "請輸入內容",
+    "please_enter_the_image_url": "請輸入圖片網址",
     "please_enter_link": "請輸入連結:",
     "withdrawal_method": "取款方式設置",
     "bank": "銀行",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "高於限額",
     "waring_below_tip": "當前額度低於<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "當前額度高於<span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "儲值額度",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "告警設定",
     "sort_settings": "排序設定",
     "saba_page": "沙巴專區",
-    "agent_commission_report": "代理佣金報表"
+    "agent_commission_report": "代理佣金報表",
+    "seo_settings": "SEO相關設定",
+    "tracking_code_configuration": "追蹤代碼配置"
   },
   "btn": {
     "query": "篩選",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "告警內容",
     "alarm_type": "告警類型"
   },
+  "seo": {
+    "head": "head區塊自訂代碼",
+    "body_start": "body起始區塊自訂代碼",
+    "body_end": "body結尾區塊自訂代碼",
+    "event_homepage": "轉換追蹤事件碼_首頁",
+    "event_deposit": "轉換追蹤事件碼_存款",
+    "global": "全域自訂代碼",
+    "warning_text": "使用第三方腳本存在潛在風險，請站長自行驗證與確認腳本內容安全合規，若該三方腳本產生任何平台與玩家損失，GSI不承擔任何責任，若該三方腳本對平台系統產生了不穩定的情況，GSI有權關閉站台，並追討相關費用。",
+    "website_title": "網站標題",
+    "website_description": "網站描述",
+    "website_thumbnail": "網站縮圖",
+    "seo_configuration": "SEO配置",
+    "seo_configuration_reminder": "提醒：此操作會執行部署運作，需要時間生效。"
+  },
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
@@ -1505,9 +1524,21 @@ export default {
     "slider": "輪播圖",
     "text": "文字",
     "image": "圖片",
-    "game_entrance": "遊戲路口",
+    "game_entrance": "遊戲入口",
     "title_text": "標題文字",
-    "page_title": "頁面標題"
+    "page_title": "頁面標題",
+    "display_count": "顯示數量",
+    "number_of_rows": "列數",
+    "items_per_row": "每列數量",
+    "title": "標題",
+    "display_mode": "呈現方式",
+    "type": "類型",
+    "product": "產品",
+    "supplier_entrance": "供應商入口",
+    "link_opening_method": "連結開啟方式",
+    "add_block": "新增區塊",
+    "click_or_drag_to_add": "點擊或拖曳即可新增",
+    "text_editor": "文字編輯器"
   },
   "action_type": {
     "deposit": "存款",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "開放幣別",
     "daily": "每日",
     "realtime": "即時",
-    "agent_commission_ratio_setting": "佔成比設定"
+    "agent_commission_ratio_setting": "佔成比設定",
+    "deposit_allowed": "可否存款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "用戶需做身分驗證",
     "P_REFERRAL_CODE_NOT_EXIST": "推薦碼不存在",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制額度不可低於當前累積額度",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "有重複區間的限制存在",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "計算後冷靜期超出原始限制結束時間",
+    "TOTPNotEnabledErrorCode": "TOTP 未啟用",
+    "TOTPInvalidCodeErrorCode": "TOTP Code 錯誤",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "額度已達限制額度上限",
     "start_time_cannot_be_greater_than_end_time": "開始時間不能大於或等於結束時間",
-    "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間"
+    "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間",
+    "P_INVALID_REQUEST_TYPE": "請求類型無效",
+    "P_OTP_ALREADY_VERIFIED": "OTP 已驗證",
+    "P_OTP_NOT_FOUND": "OTP 未找到",
+    "P_OTP_CODE_NOT_MATCH": "OTP 代碼不符",
+    "CORE_SEARCH_RANGE_EXCEED": "搜尋日期區間超過?月限制",
+    "P_DEPOSIT_DISABLED": "會員不可入款"
   }
 };

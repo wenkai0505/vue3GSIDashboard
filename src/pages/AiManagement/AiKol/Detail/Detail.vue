@@ -205,7 +205,7 @@
           >
             <div class="loading-placeholder">
               <q-spinner-dots size="40px" color="primary" />
-              <p>載入 Instagram 貼文中...</p>
+              <p>{{ $t("common.instagram_onload") }}</p>
             </div>
           </blockquote>
         </div>

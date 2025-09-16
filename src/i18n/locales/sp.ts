@@ -121,6 +121,7 @@ export default {
     "day": "Día",
     "every_season_tip": "Cada Ene、Abr、Jul y Oct",
     "every_half_tip": "Cada Ene y Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Ajuste de la condición",
     "member_profit_reaches": "Alcances de Ganancias de Miembros",
     "member_losses_amount": "Producto Pérdidas Importe A",
@@ -150,6 +151,7 @@ export default {
     "mobile": "Móvil",
     "desktop": "Desktop",
     "please_enter_content": "Introduzca el contenido",
+    "please_enter_the_image_url": "Por favor ingrese la URL de la imagen",
     "please_enter_link": "Introduzca el enlace:",
     "withdrawal_method": "Método de retirada",
     "bank": "Banco",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "Por encima del límite",
     "waring_below_tip": "El límite actual está por debajo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "El límite actual está por encima de <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Límite de recarga",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "Configurar alertas",
     "sort_settings": "Configuración de orden",
     "saba_page": "Zona de Sabah",
-    "agent_commission_report": "Informe de comisión de agentes"
+    "agent_commission_report": "Informe de comisión de agentes",
+    "seo_settings": "Configuración relacionada con SEO",
+    "tracking_code_configuration": "Configuración del código de seguimiento"
   },
   "btn": {
     "query": "parámetros",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "Contenido de alarma",
     "alarm_type": "Tipo de alarma"
   },
+  "seo": {
+    "head": "Código personalizado en la sección head",
+    "body_start": "Código personalizado al inicio del body",
+    "body_end": "Código personalizado al final del body",
+    "event_homepage": "Código de seguimiento de conversión_Página principal",
+    "event_deposit": "Código de seguimiento de conversión_Depósito",
+    "global": "Código personalizado global",
+    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
+    "website_title": "Título del sitio web",
+    "website_description": "Descripción del sitio web",
+    "website_thumbnail": "Miniatura del sitio web",
+    "seo_configuration": "Configuración SEO",
+    "seo_configuration_reminder": "Advertencia: Esta operación ejecutará el despliegue y tardará en surtir efecto."
+  },
   "message": {
     "success": "Éxito",
     "edit_success": "Editar con éxito",
@@ -1507,7 +1526,19 @@ export default {
     "image": "Imagen",
     "game_entrance": "Entrada al juego",
     "title_text": "Texto del título",
-    "page_title": "Título de la página"
+    "page_title": "Título de la página",
+    "display_count": "Cantidad a mostrar",
+    "number_of_rows": "Número de filas",
+    "items_per_row": "Cantidad por fila",
+    "title": "Título",
+    "display_mode": "Modo de presentación",
+    "type": "Tipo",
+    "product": "Producto",
+    "supplier_entrance": "Entrada de proveedores",
+    "link_opening_method": "Método de apertura de enlace",
+    "add_block": "Añadir bloque",
+    "click_or_drag_to_add": "Haz clic o arrastra para añadir",
+    "text_editor": "Editor de texto"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "Moneda Abierta",
     "daily": "Diario",
     "realtime": "En tiempo real",
-    "agent_commission_ratio_setting": "Configuración de proporción de comisión"
+    "agent_commission_ratio_setting": "Configuración de proporción de comisión",
+    "deposit_allowed": "Si se puede depositar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "Se requiere verificación de identidad del usuario",
     "P_REFERRAL_CODE_NOT_EXIST": "El código de referencia no existe",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "El límite no puede ser inferior al límite acumulado actual",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "Existen restricciones sobre los intervalos repetidos.",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "El período de reflexión calculado excede el tiempo límite de finalización original",
+    "TOTPNotEnabledErrorCode": "TOTP no habilitado",
+    "TOTPInvalidCodeErrorCode": "Error de código TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Se ha alcanzado el límite",
     "start_time_cannot_be_greater_than_end_time": "O horário de início não pode ser maior ou igual ao horário de término",
-    "end_time_cannot_be_less_than_start_time": "O horário de término não pode ser menor ou igual ao horário de início"
+    "end_time_cannot_be_less_than_start_time": "O horário de término não pode ser menor ou igual ao horário de início",
+    "P_INVALID_REQUEST_TYPE": "Tipo de solicitud no válido",
+    "P_OTP_ALREADY_VERIFIED": "OTP verificado",
+    "P_OTP_NOT_FOUND": "OTP no encontrado",
+    "P_OTP_CODE_NOT_MATCH": "El código OTP no coincide",
+    "CORE_SEARCH_RANGE_EXCEED": "El rango de fechas de búsqueda excede el límite de ? meses",
+    "P_DEPOSIT_DISABLED": "Los miembros no pueden depositar"
   }
 };

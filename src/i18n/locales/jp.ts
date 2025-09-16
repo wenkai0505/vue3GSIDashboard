@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "01月、04月、07月、10月ごと",
     "every_half_tip": "01月、07月ごと",
+    "instagram_onload": "Instagramの投稿を読み込んでいます...",
     "condition_setting": "条件設定",
     "member_profit_reaches": "会員の収益達成",
     "member_losses_amount": "商品の損失達成",
@@ -150,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_the_image_url": "画像URLを入力してください",
     "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "限度超過",
     "waring_below_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}未満です",
     "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
+    "stored_value_limit": "チャージ上限",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
     "saba_page": "サバ特区",
-    "agent_commission_report": "代理手数料レポート"
+    "agent_commission_report": "代理手数料レポート",
+    "seo_settings": "SEO関連設定",
+    "tracking_code_configuration": "トラッキングコード設定"
   },
   "btn": {
     "query": "フィルター",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "警告内容",
     "alarm_type": "警告タイプ"
   },
+  "seo": {
+    "head": "headセクションのカスタムコード",
+    "body_start": "body開始部分のカスタムコード",
+    "body_end": "body終了部分のカスタムコード",
+    "event_homepage": "コンバージョントラッキングコード_ホーム",
+    "event_deposit": "コンバージョントラッキングコード_入金",
+    "global": "グローバルカスタムコード",
+    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。",
+    "website_title": "ウェブサイトのタイトル",
+    "website_description": "ウェブサイトの説明",
+    "website_thumbnail": "ウェブサイトのサムネイル",
+    "seo_configuration": "SEO設定",
+    "seo_configuration_reminder": "注意：この操作はデプロイを実行し、反映されるまでに時間がかかります。"
+  },
   "message": {
     "success": "成功",
     "edit_success": "変更が成功しました",
@@ -1507,7 +1526,19 @@ export default {
     "image": "画像",
     "game_entrance": "ゲーム入口",
     "title_text": "タイトルテキスト",
-    "page_title": "ページタイトル"
+    "page_title": "ページタイトル",
+    "display_count": "表示数",
+    "number_of_rows": "行数",
+    "items_per_row": "各行の数量",
+    "title": "タイトル",
+    "display_mode": "表示方法",
+    "type": "種類",
+    "product": "製品",
+    "supplier_entrance": "サプライヤー入口",
+    "link_opening_method": "リンクの開き方",
+    "add_block": "新しいブロックを追加",
+    "click_or_drag_to_add": "クリックまたはドラッグして追加",
+    "text_editor": "テキストエディタ"
   },
   "action_type": {
     "deposit": "入金",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "オープン通貨",
     "daily": "毎日",
     "realtime": "リアルタイム",
-    "agent_commission_ratio_setting": "手数料比率設定"
+    "agent_commission_ratio_setting": "手数料比率設定",
+    "deposit_allowed": "入金可能か"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "ユーザーの本人確認が必要です",
     "P_REFERRAL_CODE_NOT_EXIST": "紹介コードが存在しません",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限度額は現在の累積限度額より低く設定できません",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "繰り返し間隔には制限があります",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "計算されたクーリングオフ期間が当初の制限終了時間を超えている",
+    "TOTPNotEnabledErrorCode": "TOTPが有効になっていません",
+    "TOTPInvalidCodeErrorCode": "TOTPコードエラー",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "制限に達しました",
     "start_time_cannot_be_greater_than_end_time": "開始時間は終了時間を超えてはいけません",
-    "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません"
+    "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません",
+    "P_INVALID_REQUEST_TYPE": "無効なリクエストタイプ",
+    "P_OTP_ALREADY_VERIFIED": "OTPが検証されました",
+    "P_OTP_NOT_FOUND": "OTPが見つかりません",
+    "P_OTP_CODE_NOT_MATCH": "OTPコードが一致しません",
+    "CORE_SEARCH_RANGE_EXCEED": "検索期間が?か月の制限を超えています",
+    "P_DEPOSIT_DISABLED": "会員は入金できません"
   }
 };

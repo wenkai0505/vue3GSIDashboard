@@ -121,6 +121,7 @@ export default {
     "day": "",
     "every_season_tip": "",
     "every_half_tip": "",
+    "instagram_onload": "",
     "condition_setting": "",
     "member_profit_reaches": "",
     "member_losses_amount": "",
@@ -150,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_the_image_url": "Enter the image link",
     "please_enter_link": "",
     "withdrawal_method": "",
     "bank": "",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "",
     "sort_settings": "",
     "saba_page": "",
-    "agent_commission_report": ""
+    "agent_commission_report": "",
+    "seo_settings": "SEO Configuration",
+    "tracking_code_configuration": "Tracking Code Setup"
   },
   "btn": {
     "query": "",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "",
     "alarm_type": ""
   },
+  "seo": {
+    "head": "Custom Code for Head Block",
+    "body_start": "Custom Code for Body Beginning",
+    "body_end": "Custom Code for Body Ending",
+    "event_homepage": "Conversion Event Code for Homepage",
+    "event_deposit": "Conversion Event Code for Deposit",
+    "global": "Global Custom Script",
+    "warning_text": "There are potential risks in using third-party scripts. Site owners must verify and ensure the script content is safe and compliant. GSI bears no responsibility for any losses to the platform or players caused by such scripts. If the script creates instability in the system, GSI reserves the right to close the site and recover associated costs.",
+    "website_title": "Site Title",
+    "website_description": "Site Description",
+    "website_thumbnail": "Site Thumbnail",
+    "seo_configuration": "SEO Setup",
+    "seo_configuration_reminder": "Notice: This action triggers deployment and may take some time to be applied."
+  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1505,9 +1524,21 @@ export default {
     "slider": "",
     "text": "",
     "image": "",
-    "game_entrance": "",
+    "game_entrance": "Game Portal",
     "title_text": "",
-    "page_title": "Webpage Title"
+    "page_title": "Webpage Title",
+    "display_count": "Number to Show",
+    "number_of_rows": "Row Count",
+    "items_per_row": "Quantity per Row",
+    "title": "Heading",
+    "display_mode": "Presentation Style",
+    "type": "Category",
+    "product": "Item",
+    "supplier_entrance": "Vendor Portal",
+    "link_opening_method": "How to Open the Link",
+    "add_block": "Add a New Section",
+    "click_or_drag_to_add": "Click or drag to create",
+    "text_editor": "Rich Text Editor"
   },
   "action_type": {
     "deposit": "",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "",
     "daily": "",
     "realtime": "",
-    "agent_commission_ratio_setting": ""
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "",
     "P_REFERRAL_CODE_NOT_EXIST": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "",
+    "TOTPNotEnabledErrorCode": "",
+    "TOTPInvalidCodeErrorCode": "",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot exceed the end time",
-    "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time"
+    "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time",
+    "P_INVALID_REQUEST_TYPE": "",
+    "P_OTP_ALREADY_VERIFIED": "",
+    "P_OTP_NOT_FOUND": "",
+    "P_OTP_CODE_NOT_MATCH": "",
+    "CORE_SEARCH_RANGE_EXCEED": "",
+    "P_DEPOSIT_DISABLED": ""
   }
 };

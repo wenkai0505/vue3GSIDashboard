@@ -121,6 +121,7 @@ export default {
     "day": "วัน",
     "every_season_tip": "ทุกเดือนมกราคม、เม.ย.、ก.ค. และต.ค",
     "every_half_tip": "ทุกเดือน ม.ค. และ ก.ค",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "การตั้งค่าเงื่อนไข",
     "member_profit_reaches": "การเข้าถึงผลกำไรของสมาชิก",
     "member_losses_amount": "จำนวนสมาชิกเสีย",
@@ -150,6 +151,7 @@ export default {
     "mobile": "มือถือ",
     "desktop": "เดสก์ท็อป",
     "please_enter_content": "กรุณากรอกเนื้อหา",
+    "please_enter_the_image_url": "กรุณากรอก URL ของรูปภาพ",
     "please_enter_link": "กรุณาใส่ลิงค์:",
     "withdrawal_method": "วิธีการถอนเงิน",
     "bank": "ธนาคาร",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "สูงกว่าขีดจำกัด",
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "วงเงินเติมเงิน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
     "saba_page": "โซนซาบะฮ์",
-    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน"
+    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
+    "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
+    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "เนื้อหาการแจ้งเตือน",
     "alarm_type": "ประเภทการแจ้งเตือน"
   },
+  "seo": {
+    "head": "โค้ดกำหนดเองในส่วน head",
+    "body_start": "โค้ดกำหนดเองตอนเริ่ม body",
+    "body_end": "โค้ดกำหนดเองตอนท้าย body",
+    "event_homepage": "โค้ดติดตาม Conversion_หน้าแรก",
+    "event_deposit": "โค้ดติดตาม Conversion_การฝากเงิน",
+    "global": "โค้ดกำหนดเองแบบ Global",
+    "warning_text": "การใช้สคริปต์ของบุคคลที่สามมีความเสี่ยงแฝง โปรดให้ผู้ดูแลเว็บไซต์ตรวจสอบและยืนยันด้วยตนเองว่าข้อมูลของสคริปต์ปลอดภัยและเป็นไปตามข้อกำหนด หากสคริปต์นั้นก่อให้เกิดความเสียหายแก่แพลตฟอร์มหรือผู้เล่น GSI จะไม่รับผิดชอบใด ๆ หากสคริปต์ก่อให้เกิดความไม่เสถียรในระบบแพลตฟอร์ม GSI มีสิทธิ์ปิดเว็บไซต์และเรียกเก็บค่าใช้จ่ายที่เกี่ยวข้อง",
+    "website_title": "ชื่อเว็บไซต์",
+    "website_description": "คำอธิบายเว็บไซต์",
+    "website_thumbnail": "ภาพขนาดย่อเว็บไซต์",
+    "seo_configuration": "การตั้งค่า SEO",
+    "seo_configuration_reminder": "แจ้งเตือน: การดำเนินการนี้จะทำการดีพลอยและใช้เวลาสักระยะจึงจะมีผล"
+  },
   "message": {
     "success": "ความสำเร็จ",
     "edit_success": "แก้ไขความสำเร็จ",
@@ -1507,7 +1526,19 @@ export default {
     "image": "รูปภาพ",
     "game_entrance": "ทางเข้าเกม",
     "title_text": "ข้อความหัวเรื่อง",
-    "page_title": "ชื่อหน้า"
+    "page_title": "ชื่อหน้า",
+    "display_count": "จำนวนที่แสดง",
+    "number_of_rows": "จำนวนแถว",
+    "items_per_row": "จำนวนต่อแถว",
+    "title": "หัวเรื่อง",
+    "display_mode": "วิธีการนำเสนอ",
+    "type": "ประเภท",
+    "product": "ผลิตภัณฑ์",
+    "supplier_entrance": "ทางเข้าผู้จัดหา",
+    "link_opening_method": "วิธีการเปิดลิงก์",
+    "add_block": "เพิ่มบล็อก",
+    "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
+    "text_editor": "เครื่องมือแก้ไขข้อความ"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "สกุลเงินที่เปิดใช้งานได้",
     "daily": "รายวัน",
     "realtime": "เรียลไทม์",
-    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น"
+    "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
+    "deposit_allowed": "สามารถฝากได้หรือไม่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2159,7 +2191,7 @@ export default {
   },
   "send_type": {
     "auto": "อัตโนมัติ",
-    "manual": "คู่มือ"
+    "manual": "ดำเนินการด้วยตัวเอง"
   },
   "level_up_condition_since": {
     "from_beginning": "สะสมตั้งแต่วันลงทะเบียน",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "จำเป็นต้องมีการยืนยันตัวตนผู้ใช้",
     "P_REFERRAL_CODE_NOT_EXIST": "รหัสอ้างอิงไม่มีอยู่",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "วงเงินต้องไม่ต่ำกว่าวงเงินสะสมปัจจุบัน",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "มีข้อจำกัดในการทำซ้ำช่วงเวลา",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "ระยะเวลาพักเครื่องที่คำนวณได้เกินเวลาสิ้นสุดขีดจำกัดเดิม",
+    "TOTPNotEnabledErrorCode": "TOTP ไม่ได้เปิดใช้งาน",
+    "TOTPInvalidCodeErrorCode": "ข้อผิดพลาดรหัส TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "ถึงขีดจำกัดแล้ว",
     "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
-    "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu"
+    "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu",
+    "P_INVALID_REQUEST_TYPE": "ประเภทคำขอไม่ถูกต้อง",
+    "P_OTP_ALREADY_VERIFIED": "ยืนยัน OTP แล้ว",
+    "P_OTP_NOT_FOUND": "ไม่พบ OTP",
+    "P_OTP_CODE_NOT_MATCH": "รหัส OTP ไม่ตรงกัน",
+    "CORE_SEARCH_RANGE_EXCEED": "ช่วงวันที่ค้นหาเกินขีดจำกัด ? เดือน",
+    "P_DEPOSIT_DISABLED": "สมาชิกไม่สามารถฝากเงินได้"
   }
 };

@@ -121,6 +121,7 @@ export default {
     "day": "Hari",
     "every_season_tip": "Setiap Jan, Apr, Jul, dan Okt",
     "every_half_tip": "Setiap Jan dan Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Pengaturan Kondisi",
     "member_profit_reaches": "Keuntungan Anggota Mencapai",
     "member_losses_amount": "Kerugian Produk Mencapai",
@@ -150,6 +151,7 @@ export default {
     "mobile": "Seluler",
     "desktop": "Desktop",
     "please_enter_content": "Silakan Masukkan Konten",
+    "please_enter_the_image_url": "Masukkan URL gambar",
     "please_enter_link": "Silakan Masukkan Tautan",
     "withdrawal_method": "Metode Penarikan",
     "bank": "Bank",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "Melebihi batas",
     "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "Batas Isi Ulang",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
     "saba_page": "Zona Sabah",
-    "agent_commission_report": "Laporan Komisi Agen"
+    "agent_commission_report": "Laporan Komisi Agen",
+    "seo_settings": "Pengaturan SEO",
+    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
   },
   "btn": {
     "query": "parameter",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "Konten Alarm",
     "alarm_type": "Jenis Alarm"
   },
+  "seo": {
+    "head": "Kode Kustom di Bagian Head",
+    "body_start": "Kode Kustom di Awal Body",
+    "body_end": "Kode Kustom di Akhir Body",
+    "event_homepage": "Conversion Tracking Code_Beranda",
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Kode Kustom Global",
+    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
+    "website_title": "Judul Situs",
+    "website_description": "Deskripsi Situs",
+    "website_thumbnail": "Thumbnail Situs",
+    "seo_configuration": "Konfigurasi SEO",
+    "seo_configuration_reminder": "Peringatan: Tindakan ini akan mengeksekusi deployment dan membutuhkan waktu untuk berlaku."
+  },
   "message": {
     "success": "Sukses",
     "edit_success": "Edit sukses",
@@ -1507,7 +1526,19 @@ export default {
     "image": "Gambar",
     "game_entrance": "Pintu Masuk Game",
     "title_text": "Teks Judul",
-    "page_title": "Judul Halaman"
+    "page_title": "Judul Halaman",
+    "display_count": "Jumlah Tampilan",
+    "number_of_rows": "Jumlah Baris",
+    "items_per_row": "Jumlah per Baris",
+    "title": "Judul",
+    "display_mode": "Mode Tampilan",
+    "type": "Jenis",
+    "product": "Produk",
+    "supplier_entrance": "Pintu Masuk Pemasok",
+    "link_opening_method": "Cara Membuka Tautan",
+    "add_block": "Tambah Blok",
+    "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
+    "text_editor": "Editor Teks"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "Mata Uang yang Dibuka",
     "daily": "Harian",
     "realtime": "Waktu nyata",
-    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi"
+    "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
+    "deposit_allowed": "Bisa deposit atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "Verifikasi identitas pengguna diperlukan",
     "P_REFERRAL_CODE_NOT_EXIST": "Kode rujukan tidak ada",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "Batasnya tidak boleh lebih rendah dari batas akumulasi saat ini",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "Ada batasan pada interval yang berulang",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "Periode pendinginan yang dihitung melebihi batas waktu akhir asli",
+    "TOTPNotEnabledErrorCode": "TOTP tidak diaktifkan",
+    "TOTPInvalidCodeErrorCode": "Kesalahan Kode TOTP",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Batasnya telah tercapai",
     "start_time_cannot_be_greater_than_end_time": "El tiempo de inicio no puede ser mayor o igual al tiempo de finalización",
-    "end_time_cannot_be_less_than_start_time": "El tiempo de finalización no puede ser menor o igual al tiempo de inicio"
+    "end_time_cannot_be_less_than_start_time": "El tiempo de finalización no puede ser menor o igual al tiempo de inicio",
+    "P_INVALID_REQUEST_TYPE": "Jenis permintaan tidak valid",
+    "P_OTP_ALREADY_VERIFIED": "OTP terverifikasi",
+    "P_OTP_NOT_FOUND": "OTP tidak ditemukan",
+    "P_OTP_CODE_NOT_MATCH": "Kode OTP tidak cocok",
+    "CORE_SEARCH_RANGE_EXCEED": "Rentang tanggal pencarian melebihi batas ? bulan",
+    "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor"
   }
 };

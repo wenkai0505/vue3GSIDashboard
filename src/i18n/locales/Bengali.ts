@@ -121,6 +121,7 @@ export default {
     "day": "দিন",
     "every_season_tip": "প্রতি সিজনের টিপ",
     "every_half_tip": "প্রতি অর্ধেকের টিপ",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "শর্ত সেটিং",
     "member_profit_reaches": "সদস্যের মুনাফা পৌঁছালে",
     "member_losses_amount": "সদস্যের ক্ষতির পরিমাণ",
@@ -150,6 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_the_image_url": "অনুগ্রহ করে ছবির ইউআরএল লিখুন",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন",
     "withdrawal_method": "উত্তোলনের পদ্ধতি",
     "bank": "ব্যাংক",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "সীমার উপরে",
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
+    "stored_value_limit": "রিচার্জ সীমা",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
     "saba_page": "সাবাহ জোন",
-    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
+    "seo_settings": "SEO সম্পর্কিত সেটিংস",
+    "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "সতর্কতার বিষয়বস্তু",
     "alarm_type": "সতর্কতার ধরন"
   },
+  "seo": {
+    "head": "হেড সেকশনে কাস্টম কোড",
+    "body_start": "বডি শুরুর কাস্টম কোড",
+    "body_end": "বডি শেষের কাস্টম কোড",
+    "event_homepage": "কনভার্সন ট্র্যাকিং কোড_হোমপেজ",
+    "event_deposit": "কনভার্সন ট্র্যাকিং কোড_জমা",
+    "global": "গ্লোবাল কাস্টম কোড",
+    "warning_text": "তৃতীয় পক্ষের স্ক্রিপ্ট ব্যবহারে সম্ভাব্য ঝুঁকি রয়েছে। দয়া করে স্ক্রিপ্টের বিষয়বস্তু নিজে যাচাই ও নিশ্চিত করুন যে এটি নিরাপদ এবং সঙ্গতিপূর্ণ। যদি এই স্ক্রিপ্ট কোনো প্ল্যাটফর্ম বা খেলোয়াড়ের ক্ষতি করে, GSI কোনো দায় বহন করবে না। যদি এই স্ক্রিপ্ট প্ল্যাটফর্ম সিস্টেমে অস্থিতিশীলতা সৃষ্টি করে, GSI সাইট বন্ধ করার এবং সংশ্লিষ্ট খরচ পুনরুদ্ধারের অধিকার সংরক্ষণ করে।",
+    "website_title": "ওয়েবসাইট শিরোনাম",
+    "website_description": "ওয়েবসাইট বিবরণ",
+    "website_thumbnail": "ওয়েবসাইট থাম্বনেইল",
+    "seo_configuration": "SEO কনফিগারেশন",
+    "seo_configuration_reminder": "স্মরণ করিয়ে দিচ্ছি: এই ক্রিয়াটি ডিপ্লয়মেন্ট সম্পাদন করবে এবং প্রভাব ফেলতে কিছু সময় লাগতে পারে।"
+  },
   "message": {
     "success": "সাফল্য",
     "edit_success": "সম্পাদনা সফল",
@@ -1507,7 +1526,19 @@ export default {
     "image": "ছবি",
     "game_entrance": "গেম প্রবেশদ্বার",
     "title_text": "শিরোনামের টেক্সট",
-    "page_title": "পৃষ্ঠার শিরোনাম"
+    "page_title": "পৃষ্ঠার শিরোনাম",
+    "display_count": "প্রদর্শনের সংখ্যা",
+    "number_of_rows": "সারির সংখ্যা",
+    "items_per_row": "প্রতি সারির সংখ্যা",
+    "title": "শিরোনাম",
+    "display_mode": "প্রদর্শনের ধরন",
+    "type": "ধরন",
+    "product": "পণ্য",
+    "supplier_entrance": "সরবরাহকারী প্রবেশদ্বার",
+    "link_opening_method": "লিঙ্ক খোলার পদ্ধতি",
+    "add_block": "নতুন ব্লক যোগ করুন",
+    "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
+    "text_editor": "টেক্সট এডিটর"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "মুদ্রা চালু করুন",
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
-    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং"
+    "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2745,7 +2777,7 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "ব্যবহারকারীর পরিচয় যাচাইকরণ প্রয়োজন",
     "P_REFERRAL_CODE_NOT_EXIST": "রেফারেল কোড বিদ্যমান নেই",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "সীমা বর্তমান সঞ্চিত সীমার চেয়ে কম হতে পারে না",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "বারবার বিরতিতে সীমাবদ্ধতা রয়েছে",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "হিসেব করা কুলিং-অফ পিরিয়ড মূল সীমা শেষের সময়কে ছাড়িয়ে গেছে",
+    "TOTPNotEnabledErrorCode": "TOTP সক্ষম নয়৷",
+    "TOTPInvalidCodeErrorCode": "TOTP কোড ত্রুটি৷",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "সীমা ছুঁয়ে গেছে",
     "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
-    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น"
+    "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น",
+    "P_INVALID_REQUEST_TYPE": "অবৈধ অনুরোধের ধরন",
+    "P_OTP_ALREADY_VERIFIED": "OTP যাচাই করা হয়েছে",
+    "P_OTP_NOT_FOUND": "OTP পাওয়া যায়নি",
+    "P_OTP_CODE_NOT_MATCH": "OTP কোড মেলে না",
+    "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
+    "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না"
   }
 };

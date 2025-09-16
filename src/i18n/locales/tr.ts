@@ -121,6 +121,7 @@ export default {
     "day": "",
     "every_season_tip": "",
     "every_half_tip": "",
+    "instagram_onload": "",
     "condition_setting": "",
     "member_profit_reaches": "",
     "member_losses_amount": "",
@@ -381,6 +382,7 @@ export default {
     "above_limit": "",
     "waring_below_tip": "",
     "waring_above_tip": "",
+    "stored_value_limit": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1360,6 +1362,7 @@ export default {
     "alarm_content": "",
     "alarm_type": ""
   },
+  "seo": {},
   "message": {
     "success": "",
     "edit_success": "",
@@ -2035,7 +2038,8 @@ export default {
     "open_currency": "",
     "daily": "",
     "realtime": "",
-    "agent_commission_ratio_setting": ""
+    "agent_commission_ratio_setting": "",
+    "deposit_allowed": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

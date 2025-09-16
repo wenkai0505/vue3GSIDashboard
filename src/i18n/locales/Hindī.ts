@@ -121,6 +121,7 @@ export default {
     "day": "दिन",
     "every_season_tip": "प्रत्येक तिमाही सुझाव",
     "every_half_tip": "प्रत्येक छमाही सुझाव",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "शर्त सेटिंग",
     "member_profit_reaches": "सदस्य लाभ पहुंचता है",
     "member_losses_amount": "सदस्य की हानि राशि",
@@ -381,6 +382,7 @@ export default {
     "above_limit": "सीमा से अधिक",
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
+    "stored_value_limit": "रिचार्ज सीमा",
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",
@@ -1360,6 +1362,7 @@ export default {
     "alarm_content": "चेतावनी सामग्री",
     "alarm_type": "चेतावनी प्रकार"
   },
+  "seo": {},
   "message": {
     "success": "सफल",
     "edit_success": "संपादन सफल",
@@ -2035,7 +2038,8 @@ export default {
     "open_currency": "मुद्रा खोलें",
     "daily": "दैनिक",
     "realtime": "रीयल-टाइम",
-    "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग"
+    "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
+    "deposit_allowed": "जमा किया जा सकता है या नहीं"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",

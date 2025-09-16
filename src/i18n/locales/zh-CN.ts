@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "每 01、04、07、10 月",
     "every_half_tip": "每 01、07 月",
+    "instagram_onload": "载入 Instagram 贴文中...",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員盈利達",
     "member_losses_amount": "产品亏损达",
@@ -150,6 +151,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_the_image_url": "请输入图片网址",
     "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
@@ -386,6 +388,7 @@ export default {
     "above_limit": "高于限额",
     "waring_below_tip": "当期额度低于<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "当期额度高于<span class=\"red\">{limit}</span>{currency}",
+    "stored_value_limit": "储值额度",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -604,7 +607,9 @@ export default {
     "alert_settings": "告警設定",
     "sort_settings": "排序设置",
     "saba_page": "沙巴专区",
-    "agent_commission_report": "代理佣金报表"
+    "agent_commission_report": "代理佣金报表",
+    "seo_settings": "SEO相关设置",
+    "tracking_code_configuration": "追踪代码配置"
   },
   "btn": {
     "query": "筛选",
@@ -1373,6 +1378,20 @@ export default {
     "alarm_content": "告警内容",
     "alarm_type": "告警类型"
   },
+  "seo": {
+    "head": "head区块自定义代码",
+    "body_start": "body起始区块自定义代码",
+    "body_end": "body结尾区块自定义代码",
+    "event_homepage": "转换追踪事件码_首页",
+    "event_deposit": "转换追踪事件码_存款",
+    "global": "全域自定义代码",
+    "warning_text": "使用第三方脚本存在潜在风险，请站长自行验证与确认脚本内容安全合规，若该三方脚本产生任何平台与玩家损失，GSI不承担任何责任，若该三方脚本对平台系统产生了不稳定的情况，GSI有权关闭站台，并追讨相关费用。",
+    "website_title": "网站标题",
+    "website_description": "网站描述",
+    "website_thumbnail": "网站缩图",
+    "seo_configuration": "SEO配置",
+    "seo_configuration_reminder": "提醒：此操作会执行部署运作，需要时间生效。"
+  },
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
@@ -1505,9 +1524,21 @@ export default {
     "slider": "轮播图",
     "text": "文字",
     "image": "图片",
-    "game_entrance": "游戏路口",
+    "game_entrance": "游戏入口",
     "title_text": "标题文字",
-    "page_title": "页面标题"
+    "page_title": "页面标题",
+    "display_count": "显示数量",
+    "number_of_rows": "列数",
+    "items_per_row": "每列数量",
+    "title": "标题",
+    "display_mode": "呈现方式",
+    "type": "类型",
+    "product": "产品",
+    "supplier_entrance": "供应商入口",
+    "link_opening_method": "链接开启方式",
+    "add_block": "新增区块",
+    "click_or_drag_to_add": "点击或拖曳即可新增",
+    "text_editor": "文字编辑器"
   },
   "action_type": {
     "deposit": "存款",
@@ -2062,7 +2093,8 @@ export default {
     "open_currency": "开放币别",
     "daily": "每日",
     "realtime": "即時",
-    "agent_commission_ratio_setting": "佔成比設定"
+    "agent_commission_ratio_setting": "佔成比設定",
+    "deposit_allowed": "可否存款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2768,7 +2800,18 @@ export default {
     "P_USER_AUTH_REQUIRED": "用户需做身分验证",
     "P_REFERRAL_CODE_NOT_EXIST": "推荐码不存在",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_AMOUNT_LESSER_THAN_COLLECTION": "限制额度不可低于当前累积额度",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXIST_IN_SAME_TIME_RANGE": "有重复区间的限制存在",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_EXCEED_ORIGIN_TIME_SETTING": "计算后冷静期超出原始限制结束时间",
+    "TOTPNotEnabledErrorCode": "TOTP 未启用",
+    "TOTPInvalidCodeErrorCode": "TOTP Code 错误",
+    "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "额度已达限制额度上限",
     "start_time_cannot_be_greater_than_end_time": "开始时间不能大于或等于结束时间",
-    "end_time_cannot_be_less_than_start_time": "结束时间不能小于或等于开始时间"
+    "end_time_cannot_be_less_than_start_time": "结束时间不能小于或等于开始时间",
+    "P_INVALID_REQUEST_TYPE": "请求类型无效",
+    "P_OTP_ALREADY_VERIFIED": "OTP 已验证",
+    "P_OTP_NOT_FOUND": "OTP 未找到",
+    "P_OTP_CODE_NOT_MATCH": "OTP 代码不符",
+    "CORE_SEARCH_RANGE_EXCEED": "搜寻日期区间超过?月限制",
+    "P_DEPOSIT_DISABLED": "会员不可入款"
   }
 };
