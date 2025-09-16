@@ -2,7 +2,7 @@
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #after>
       <div class="msk" v-if="!permission.edit"></div>
-      <q-form class="form-container" @submit="handelSubmit">
+      <q-form class="form-container" @submit="handleSubmit">
         <q-card class="q-pa-md bg-transparent" flat>
           <q-card-section class="form-content">
             <template v-for="pixelCode in form.pixel_codes" :key="pixelCode.type">
@@ -112,7 +112,7 @@
         .sort((a: Response.PixelCode, b: Response.PixelCode) => enumOrder.indexOf(a.type) - enumOrder.indexOf(b.type))
     }
   }
-  async function handelSubmit() {
+  async function handleSubmit() {
     const { search, status } = useSearch(putPixelCodes)
     isLoading.value = true
     await search(form)

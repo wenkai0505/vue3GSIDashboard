@@ -2,6 +2,7 @@
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #after>
       <div class="msk" v-if="!permission.edit"></div>
+      <SEOConfig />
       <q-form class="form-container" @submit="setSettings">
         <q-card class="q-pa-md bg-transparent" flat>
           <q-card-section class="row q-gutter-xl q-pa-none">
@@ -226,7 +227,7 @@
             </div>
           </q-card-section>
 
-          <q-card-section class="q-pa-none q-mt-xl row justify-end">
+          <q-card-section class="q-pa-none q-mt-xl row justify-center">
             <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading">{{ $t("btn.save") }}</q-btn>
           </q-card-section>
         </q-card>
@@ -254,6 +255,7 @@
     BONUS_WALLET_TYPE
   } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
+  import SEOConfig from "./components/SEOConfig.vue"
 
   const $q = useQuasar()
   const { t } = useI18n()

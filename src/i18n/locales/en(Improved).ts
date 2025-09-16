@@ -150,6 +150,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_the_image_url": "Enter the image link",
     "please_enter_link": "",
     "withdrawal_method": "",
     "bank": "",
@@ -1383,7 +1384,12 @@ export default {
     "event_homepage": "Conversion Event Code for Homepage",
     "event_deposit": "Conversion Event Code for Deposit",
     "global": "Global Custom Script",
-    "warning_text": "There are potential risks in using third-party scripts. Site owners must verify and ensure the script content is safe and compliant. GSI bears no responsibility for any losses to the platform or players caused by such scripts. If the script creates instability in the system, GSI reserves the right to close the site and recover associated costs."
+    "warning_text": "There are potential risks in using third-party scripts. Site owners must verify and ensure the script content is safe and compliant. GSI bears no responsibility for any losses to the platform or players caused by such scripts. If the script creates instability in the system, GSI reserves the right to close the site and recover associated costs.",
+    "website_title": "Site Title",
+    "website_description": "Site Description",
+    "website_thumbnail": "Site Thumbnail",
+    "seo_configuration": "SEO Setup",
+    "seo_configuration_reminder": "Notice: This action triggers deployment and may take some time to be applied."
   },
   "message": {
     "success": "",

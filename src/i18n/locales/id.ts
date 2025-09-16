@@ -150,6 +150,7 @@ export default {
     "mobile": "Seluler",
     "desktop": "Desktop",
     "please_enter_content": "Silakan Masukkan Konten",
+    "please_enter_the_image_url": "Masukkan URL gambar",
     "please_enter_link": "Silakan Masukkan Tautan",
     "withdrawal_method": "Metode Penarikan",
     "bank": "Bank",
@@ -1383,7 +1384,12 @@ export default {
     "event_homepage": "Conversion Tracking Code_Beranda",
     "event_deposit": "Conversion Tracking Code_Deposit",
     "global": "Kode Kustom Global",
-    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait."
+    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
+    "website_title": "Judul Situs",
+    "website_description": "Deskripsi Situs",
+    "website_thumbnail": "Thumbnail Situs",
+    "seo_configuration": "Konfigurasi SEO",
+    "seo_configuration_reminder": "Peringatan: Tindakan ini akan mengeksekusi deployment dan membutuhkan waktu untuk berlaku."
   },
   "message": {
     "success": "Sukses",

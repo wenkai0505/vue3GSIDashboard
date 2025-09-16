@@ -150,6 +150,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_the_image_url": "请输入图片网址",
     "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
@@ -1383,7 +1384,12 @@ export default {
     "event_homepage": "转换追踪事件码_首页",
     "event_deposit": "转换追踪事件码_存款",
     "global": "全域自定义代码",
-    "warning_text": "使用第三方脚本存在潜在风险，请站长自行验证与确认脚本内容安全合规，若该三方脚本产生任何平台与玩家损失，GSI不承担任何责任，若该三方脚本对平台系统产生了不稳定的情况，GSI有权关闭站台，并追讨相关费用。"
+    "warning_text": "使用第三方脚本存在潜在风险，请站长自行验证与确认脚本内容安全合规，若该三方脚本产生任何平台与玩家损失，GSI不承担任何责任，若该三方脚本对平台系统产生了不稳定的情况，GSI有权关闭站台，并追讨相关费用。",
+    "website_title": "网站标题",
+    "website_description": "网站描述",
+    "website_thumbnail": "网站缩图",
+    "seo_configuration": "SEO配置",
+    "seo_configuration_reminder": "提醒：此操作会执行部署运作，需要时间生效。"
   },
   "message": {
     "success": "成功",

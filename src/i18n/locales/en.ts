@@ -150,6 +150,7 @@ export default {
     "mobile": "Mobile",
     "desktop": "Desktop",
     "please_enter_content": "Please Enter Content",
+    "please_enter_the_image_url": "Please enter the image URL",
     "please_enter_link": "Please enter the link:",
     "withdrawal_method": "Withdrawal Method",
     "bank": "Bank",
@@ -1383,7 +1384,12 @@ export default {
     "event_homepage": "Conversion Tracking Code_Home",
     "event_deposit": "Conversion Tracking Code_Deposit",
     "global": "Global Custom Code",
-    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs."
+    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
+    "website_title": "Website Title",
+    "website_description": "Website Description",
+    "website_thumbnail": "Website Thumbnail",
+    "seo_configuration": "SEO Configuration",
+    "seo_configuration_reminder": "Reminder: This operation will execute deployment and may take some time to take effect."
   },
   "message": {
     "success": "Success",

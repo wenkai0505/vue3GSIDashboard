@@ -150,6 +150,7 @@ export default {
     "mobile": "Móvil",
     "desktop": "Desktop",
     "please_enter_content": "Introduzca el contenido",
+    "please_enter_the_image_url": "Por favor ingrese la URL de la imagen",
     "please_enter_link": "Introduzca el enlace:",
     "withdrawal_method": "Método de retirada",
     "bank": "Banco",
@@ -1383,7 +1384,12 @@ export default {
     "event_homepage": "Código de seguimiento de conversión_Página principal",
     "event_deposit": "Código de seguimiento de conversión_Depósito",
     "global": "Código personalizado global",
-    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados."
+    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
+    "website_title": "Título del sitio web",
+    "website_description": "Descripción del sitio web",
+    "website_thumbnail": "Miniatura del sitio web",
+    "seo_configuration": "Configuración SEO",
+    "seo_configuration_reminder": "Advertencia: Esta operación ejecutará el despliegue y tardará en surtir efecto."
   },
   "message": {
     "success": "Éxito",

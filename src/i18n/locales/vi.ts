@@ -150,6 +150,7 @@ export default {
     "mobile": "bản điện thoại",
     "desktop": "bản pc",
     "please_enter_content": "Vui lòng nhập nội dung",
+    "please_enter_the_image_url": "Vui lòng nhập URL hình ảnh",
     "please_enter_link": "Vui lòng nhập liên kết:",
     "withdrawal_method": "cài đặt phương thức rút tiền",
     "bank": "Ngân hàng",
@@ -1383,7 +1384,12 @@ export default {
     "event_homepage": "Mã theo dõi chuyển đổi_Trang chủ",
     "event_deposit": "Mã theo dõi chuyển đổi_Gửi tiền",
     "global": "Mã tùy chỉnh toàn cục",
-    "warning_text": "Mã tùy chỉnh của bên thứ ba tiềm ẩn rủi ro. Quản trị viên cần tự xác minh và đảm bảo nội dung script an toàn, tuân thủ. Nếu script gây ra thiệt hại cho nền tảng hoặc người chơi, GSI không chịu trách nhiệm. Nếu script gây ra sự bất ổn cho hệ thống, GSI có quyền đóng trang web và truy thu chi phí liên quan."
+    "warning_text": "Mã tùy chỉnh của bên thứ ba tiềm ẩn rủi ro. Quản trị viên cần tự xác minh và đảm bảo nội dung script an toàn, tuân thủ. Nếu script gây ra thiệt hại cho nền tảng hoặc người chơi, GSI không chịu trách nhiệm. Nếu script gây ra sự bất ổn cho hệ thống, GSI có quyền đóng trang web và truy thu chi phí liên quan.",
+    "website_title": "Tiêu đề trang web",
+    "website_description": "Miêu tả trang web",
+    "website_thumbnail": "Hình thu nhỏ trang web",
+    "seo_configuration": "Cấu hình SEO",
+    "seo_configuration_reminder": "Một lưu ý: Hành động này sẽ thực hiện triển khai và mất một khoảng thời gian để có hiệu lực."
   },
   "message": {
     "success": "Thành công",

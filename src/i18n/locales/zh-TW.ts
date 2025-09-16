@@ -150,6 +150,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "請輸入內容",
+    "please_enter_the_image_url": "請輸入圖片網址",
     "please_enter_link": "請輸入連結:",
     "withdrawal_method": "取款方式設置",
     "bank": "銀行",
@@ -1383,7 +1384,12 @@ export default {
     "event_homepage": "轉換追蹤事件碼_首頁",
     "event_deposit": "轉換追蹤事件碼_存款",
     "global": "全域自訂代碼",
-    "warning_text": "使用第三方腳本存在潛在風險，請站長自行驗證與確認腳本內容安全合規，若該三方腳本產生任何平台與玩家損失，GSI不承擔任何責任，若該三方腳本對平台系統產生了不穩定的情況，GSI有權關閉站台，並追討相關費用。"
+    "warning_text": "使用第三方腳本存在潛在風險，請站長自行驗證與確認腳本內容安全合規，若該三方腳本產生任何平台與玩家損失，GSI不承擔任何責任，若該三方腳本對平台系統產生了不穩定的情況，GSI有權關閉站台，並追討相關費用。",
+    "website_title": "網站標題",
+    "website_description": "網站描述",
+    "website_thumbnail": "網站縮圖",
+    "seo_configuration": "SEO配置",
+    "seo_configuration_reminder": "提醒：此操作會執行部署運作，需要時間生效。"
   },
   "message": {
     "success": "成功",
