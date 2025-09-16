@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-  import { PropType, defineProps, computed, ref, watch } from "vue"
+  import { PropType, defineProps, computed, ref, watch, onMounted } from "vue"
   import { useImage } from "src/hook/useImage"
   import { useLanguage } from "src/composables/useLanguage"
   import { useEnv } from "src/hook/useEnv"
@@ -100,7 +100,7 @@
       game.game_name = langGameName && langGameName.trim() !== "" ? langGameName : game.name
 
       if (targetCustomize) {
-        if (targetCustomize.custom_image) {
+        if (targetCustomize.custom_image && targetCustomize.is_custom_image) {
           game.img = getImageFullPath(targetCustomize.custom_image)
         } else {
           game.img = getGamePublicImg(game.integration_id, gameTypeString, game.product_code, game.code)
@@ -209,6 +209,10 @@
     },
     { immediate: true }
   )
+
+  onMounted(() => {
+    queryStore.getGameTypeList()
+  })
 </script>
 
 <style scoped lang="scss">

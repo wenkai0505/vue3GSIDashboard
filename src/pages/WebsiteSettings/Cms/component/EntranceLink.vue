@@ -595,7 +595,7 @@
     const targetCustomize = data.customize.find(
       (item: { language_code: string; game_name: string }) => item.language_code === langKey
     )
-    if (targetCustomize) {
+    if (targetCustomize && targetCustomize.is_custom_image) {
       if (targetCustomize.custom_image) {
         props.entrance.img = getImageFullPath(targetCustomize.custom_image)
       } else {
