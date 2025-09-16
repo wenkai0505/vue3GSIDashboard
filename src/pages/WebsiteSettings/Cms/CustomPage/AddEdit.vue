@@ -21,7 +21,7 @@
         <!-- 頁面網址 -->
         <q-card-section v-if="isEditMode" class="cms-custom-page-header flex items-center gap-4">
           <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.page_url") }}</h3>
-          <div>cmspage/{{ cmsId }}</div>
+          <div>cmsCustomPage/{{ cmsId }}</div>
         </q-card-section>
         <!-- 自訂頁面 -->
         <q-card-section class="cms-custom-page-body">
