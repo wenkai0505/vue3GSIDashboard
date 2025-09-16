@@ -75,7 +75,7 @@
           </q-btn>
         </div>
         <!-- user info -->
-        <q-btn v-show="!$q.platform.is.mobile" :ripple="false" text square flat>
+        <q-btn :ripple="false" text square flat>
           <q-avatar>
             <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
           </q-avatar>
