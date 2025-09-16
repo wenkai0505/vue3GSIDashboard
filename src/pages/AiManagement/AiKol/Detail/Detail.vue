@@ -195,7 +195,22 @@
         <q-btn flat round dense icon="close" @click="closeIframePanel" class="iframe-panel-close" />
       </div>
       <div class="iframe-panel-content">
-        <iframe v-if="iframeUrl" :src="iframeUrl" frameborder="0" class="iframe-content" allowfullscreen></iframe>
+        <!-- Instagram 嵌入 -->
+        <div v-if="isInstagramPost" class="instagram-embed-wrapper">
+          <blockquote
+            class="instagram-media"
+            :data-instgrm-permalink="iframeUrl"
+            data-instgrm-version="14"
+            ref="instagramEmbed"
+          >
+            <div class="loading-placeholder">
+              <q-spinner-dots size="40px" color="primary" />
+              <p>載入 Instagram 貼文中...</p>
+            </div>
+          </blockquote>
+        </div>
+        <!-- 其他網站使用 iframe -->
+        <iframe v-else-if="iframeUrl" :src="iframeUrl" frameborder="0" class="iframe-content" allowfullscreen></iframe>
       </div>
     </div>
   </Transition>
@@ -227,6 +242,10 @@
   const isLoading = ref(false)
   const showIframePanel = ref(false)
   const iframeUrl = ref("")
+  const isInstagramPost = computed(() => {
+    return iframeUrl.value.includes("instagram.com")
+  })
+  const instagramEmbed = ref(null)
   const thumbStyle = {
     right: "0px",
     borderRadius: "5px",
@@ -363,11 +382,50 @@
     // }
     iframeUrl.value = url
     showIframePanel.value = true
+
+    // 如果是 Instagram 貼文，載入嵌入腳本
+    if (url.includes("instagram.com")) {
+      await loadInstagramEmbedScript()
+    }
   }
 
   function closeIframePanel() {
     showIframePanel.value = false
     iframeUrl.value = ""
+  }
+
+  // 載入 Instagram 嵌入腳本
+  async function loadInstagramEmbedScript() {
+    return new Promise((resolve) => {
+      // 檢查是否已經載入過腳本
+      if (window.instgrm) {
+        // 如果已經載入，重新處理嵌入
+        setTimeout(() => {
+          window.instgrm?.Embeds.process()
+          resolve(true)
+        }, 100)
+        return
+      }
+
+      // 如果腳本還沒載入，創建並載入
+      const existingScript = document.querySelector('script[src="https://www.instagram.com/embed.js"]')
+      if (!existingScript) {
+        const script = document.createElement("script")
+        script.src = "https://www.instagram.com/embed.js"
+        script.async = true
+        script.onload = () => {
+          setTimeout(() => {
+            if (window.instgrm) {
+              window.instgrm.Embeds.process()
+            }
+            resolve(true)
+          }, 100)
+        }
+        document.head.appendChild(script)
+      } else {
+        resolve(true)
+      }
+    })
   }
   const {
     dialog: removeDialog,
@@ -462,10 +520,7 @@
   .iframe-slide-panel {
     position: fixed;
     bottom: 1.25rem;
-    right: 1.25rem;
-    width: 37.5rem;
-    max-width: 100%;
-    height: 34.375rem;
+    right: 2.5rem;
     background: white;
     border-radius: 0.75rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -523,11 +578,37 @@
   .iframe-panel-content {
     height: calc(100% - 48px);
     width: 100%;
+    overflow-y: auto;
   }
 
   .iframe-content {
     width: 100%;
     height: 100%;
     border: none;
+  }
+
+  .instagram-embed-wrapper {
+    height: 100%;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .instagram-embed-wrapper .instagram-media {
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+
+  .loading-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    color: #666;
+  }
+
+  .loading-placeholder p {
+    margin-top: 12px;
+    font-size: 14px;
   }
 </style>
