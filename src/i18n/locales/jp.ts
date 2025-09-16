@@ -606,7 +606,8 @@ export default {
     "sort_settings": "並び替え設定",
     "saba_page": "サバ特区",
     "agent_commission_report": "代理手数料レポート",
-    "seo_settings": "SEO関連設定"
+    "seo_settings": "SEO関連設定",
+    "tracking_code_configuration": "トラッキングコード設定"
   },
   "btn": {
     "query": "フィルター",
@@ -1380,7 +1381,9 @@ export default {
     "body_start": "body開始部分のカスタムコード",
     "body_end": "body終了部分のカスタムコード",
     "event_homepage": "コンバージョントラッキングコード_ホーム",
-    "event_deposit": "コンバージョントラッキングコード_入金"
+    "event_deposit": "コンバージョントラッキングコード_入金",
+    "global": "グローバルカスタムコード",
+    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。"
   },
   "message": {
     "success": "成功",

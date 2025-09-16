@@ -606,7 +606,8 @@ export default {
     "sort_settings": "排序设置",
     "saba_page": "沙巴专区",
     "agent_commission_report": "代理佣金报表",
-    "seo_settings": "SEO相关设置"
+    "seo_settings": "SEO相关设置",
+    "tracking_code_configuration": "追踪代码配置"
   },
   "btn": {
     "query": "筛选",
@@ -1377,10 +1378,12 @@ export default {
   },
   "seo": {
     "head": "head区块自定义代码",
-    "body_start": "bofdy起始区块自定义代码",
-    "body_end": "bofdy结尾区块自定义代码",
+    "body_start": "body起始区块自定义代码",
+    "body_end": "body结尾区块自定义代码",
     "event_homepage": "转换追踪事件码_首页",
-    "event_deposit": "转换追踪事件码_存款"
+    "event_deposit": "转换追踪事件码_存款",
+    "global": "全域自定义代码",
+    "warning_text": "使用第三方脚本存在潜在风险，请站长自行验证与确认脚本内容安全合规，若该三方脚本产生任何平台与玩家损失，GSI不承担任何责任，若该三方脚本对平台系统产生了不稳定的情况，GSI有权关闭站台，并追讨相关费用。"
   },
   "message": {
     "success": "成功",

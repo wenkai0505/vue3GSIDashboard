@@ -6,18 +6,10 @@
         <q-card class="q-pa-md bg-transparent" flat>
           <q-card-section class="form-content">
             <template v-for="pixelCode in form.pixel_codes" :key="pixelCode.type">
-              <h3 class="form-title">{{ $t(PIXEL_CODE_TYPE.I18nKeys[pixelCode.type]) }}</h3>
-              <div class="form-value">
-                <q-input
-                  v-model="pixelCode.content"
-                  dense
-                  outlined
-                  class="form-input"
-                  :placeholder="$t('common.please_enter_content')"
-                  autogrow
-                ></q-input>
+              <div class="form-left">
+                <h3 class="form-title">{{ $t(PIXEL_CODE_TYPE.I18nKeys[pixelCode.type]) }}</h3>
                 <q-toggle
-                  v-if="PIXEL_CODE_TYPE.ShowEnabled[pixelCode.type]"
+                  v-if="ShowEnabled[pixelCode.type]"
                   v-model="pixelCode.is_enabled"
                   :color="pixelCode.is_enabled ? 'positive' : 'negative'"
                   :false-value="false"
@@ -27,11 +19,26 @@
                   :label="pixelCode.is_enabled ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
+
+              <div class="form-value">
+                <q-input
+                  v-model="pixelCode.content"
+                  dense
+                  outlined
+                  class="form-input"
+                  :placeholder="$t('common.please_enter_content')"
+                  :type="InputType[pixelCode.type] || 'text'"
+                  rows="3"
+                ></q-input>
+              </div>
             </template>
+          </q-card-section>
+          <q-card-section class="warning-content">
+            <q-img :src="svgImg('warning')" loading="lazy" class="icon-warning"></q-img>
+            <span class="warning-text"> {{ $t("seo.warning_text") }}</span>
           </q-card-section>
 
           <q-card-section class="flex items-center justify-center gap-4">
-            <q-btn color="primary" outline class="submit-btn" :loading="isLoading">{{ $t("btn.cancel") }}</q-btn>
             <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading" :disable="!permission.edit">{{
               $t("btn.check")
             }}</q-btn>
@@ -45,7 +52,8 @@
 <script lang="ts" setup>
   import { ref, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { useQuasar } from "quasar"
+  import { useQuasar, QInputProps } from "quasar"
+  import { useImage } from "@/hook/useImage"
   import { useSearch } from "@/hook/useSearch"
   import { getPixelCodes, putPixelCodes } from "src/api/pixelCodes"
   import * as Request from "src/api/request.type"
@@ -53,10 +61,37 @@
   import { PIXEL_CODE_TYPE } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
 
+  const ShowItem: Record<PIXEL_CODE_TYPE.Enums, boolean> = {
+    [PIXEL_CODE_TYPE.Enums.HEAD]: true,
+    [PIXEL_CODE_TYPE.Enums.BODY_START]: false,
+    [PIXEL_CODE_TYPE.Enums.BODY_END]: false,
+    [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true
+  }
+
+  const ShowEnabled: Record<PIXEL_CODE_TYPE.Enums, boolean> = {
+    [PIXEL_CODE_TYPE.Enums.HEAD]: false,
+    [PIXEL_CODE_TYPE.Enums.BODY_START]: false,
+    [PIXEL_CODE_TYPE.Enums.BODY_END]: false,
+    [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true
+  }
+
+  const InputType: Record<PIXEL_CODE_TYPE.Enums, QInputProps["type"]> = {
+    [PIXEL_CODE_TYPE.Enums.HEAD]: "textarea",
+    [PIXEL_CODE_TYPE.Enums.BODY_START]: "textarea",
+    [PIXEL_CODE_TYPE.Enums.BODY_END]: "textarea",
+    [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: "text",
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: "text"
+  }
+
+  const enumOrder = Object.values(PIXEL_CODE_TYPE.Enums)
+
   const $q = useQuasar()
   const { t } = useI18n()
 
   const { permission } = usePermission()
+  const { svgImg } = useImage()
   const isLoading = ref(false)
   const splitterModel = ref(100)
 
@@ -71,13 +106,10 @@
     isLoading.value = false
 
     if (status.value && tableData.value) {
-      form.pixel_codes = tableData.value.map((item: Response.PixelCode) => {
-        return {
-          type: item.type,
-          content: item.content,
-          is_enabled: item.is_enabled
-        }
-      })
+      form.pixel_codes = tableData.value
+        .map((item: Response.PixelCode) => item)
+        .filter((item: Response.PixelCode) => ShowItem[item.type])
+        .sort((a: Response.PixelCode, b: Response.PixelCode) => enumOrder.indexOf(a.type) - enumOrder.indexOf(b.type))
     }
   }
   async function handelSubmit() {
@@ -106,13 +138,17 @@
     max-width: 100%;
 
     .form-content {
-      @apply grid grid-cols-[auto_1fr] gap-4 items-center;
+      @apply grid grid-cols-[auto_1fr] gap-4 items-center mb-0;
+
+      .form-left {
+        @apply flex items-center;
+      }
       .form-title {
         @apply text-base font-bold;
       }
 
       .form-value {
-        @apply flex items-center gap-4;
+        @apply flex items-center;
         .form-input {
           width: 35.625rem;
           :deep(.q-field__control) {
@@ -131,6 +167,18 @@
             bottom: -1rem;
           }
         }
+      }
+    }
+
+    .warning-content {
+      max-width: 850px; /* 最長寬度限制 */
+      .icon-warning {
+        @apply w-6;
+      }
+
+      .warning-text {
+        @apply text-base font-semibold align-middle ml-2;
+        color: red;
       }
     }
 

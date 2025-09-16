@@ -606,7 +606,8 @@ export default {
     "sort_settings": "Pengaturan urutan",
     "saba_page": "Zona Sabah",
     "agent_commission_report": "Laporan Komisi Agen",
-    "seo_settings": "Pengaturan SEO"
+    "seo_settings": "Pengaturan SEO",
+    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
   },
   "btn": {
     "query": "parameter",
@@ -1380,7 +1381,9 @@ export default {
     "body_start": "Kode Kustom di Awal Body",
     "body_end": "Kode Kustom di Akhir Body",
     "event_homepage": "Conversion Tracking Code_Beranda",
-    "event_deposit": "Conversion Tracking Code_Deposit"
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Kode Kustom Global",
+    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait."
   },
   "message": {
     "success": "Sukses",

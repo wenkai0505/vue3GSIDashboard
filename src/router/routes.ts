@@ -1752,16 +1752,16 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
-            path: "/WebsiteSettings/SEO",
-            name: "WebsiteSEO",
-            component: () => import("pages/WebsiteSettings/SEO/Index.vue"),
-            redirect: "/WebsiteSettings/SEO/PixelCode",
+            path: "/WebsiteSettings/TrackingCodeConfig",
+            name: "WebsiteTrackingCodeConfig",
+            component: () => import("pages/WebsiteSettings/TrackingCodeConfig/Index.vue"),
+            redirect: "/WebsiteSettings/TrackingCodeConfig/PixelCode",
             meta: {
               breadcrumb: [
                 {
-                  name: "SEO相關設定",
-                  i18nKey: "SEO相關設定",
-                  link: "/WebsiteSettings/SEO/PixelCode"
+                  name: "追蹤代碼配置",
+                  i18nKey: "menu.tracking_code_configuration",
+                  link: "/WebsiteSettings/TrackingCodeConfig/PixelCode"
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"],
@@ -1771,7 +1771,7 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "PixelCode",
                 name: "WebsitePixelCode",
-                component: () => import("pages/WebsiteSettings/SEO/PixelCode.vue"),
+                component: () => import("pages/WebsiteSettings/TrackingCodeConfig/PixelCode.vue"),
                 meta: {}
               }
               // {

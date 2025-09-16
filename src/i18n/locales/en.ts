@@ -606,7 +606,8 @@ export default {
     "sort_settings": "Sort Settings",
     "saba_page": "Saba Page",
     "agent_commission_report": "Agent Commission Report",
-    "seo_settings": "SEO Settings"
+    "seo_settings": "SEO Settings",
+    "tracking_code_configuration": "Tracking Code Configuration"
   },
   "btn": {
     "query": "params",
@@ -1380,7 +1381,9 @@ export default {
     "body_start": "Custom Code at Body Start",
     "body_end": "Custom Code at Body End",
     "event_homepage": "Conversion Tracking Code_Home",
-    "event_deposit": "Conversion Tracking Code_Deposit"
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Global Custom Code",
+    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs."
   },
   "message": {
     "success": "Success",

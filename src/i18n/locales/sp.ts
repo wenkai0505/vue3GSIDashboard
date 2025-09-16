@@ -606,7 +606,8 @@ export default {
     "sort_settings": "Configuración de orden",
     "saba_page": "Zona de Sabah",
     "agent_commission_report": "Informe de comisión de agentes",
-    "seo_settings": "Configuración relacionada con SEO"
+    "seo_settings": "Configuración relacionada con SEO",
+    "tracking_code_configuration": "Configuración del código de seguimiento"
   },
   "btn": {
     "query": "parámetros",
@@ -1380,7 +1381,9 @@ export default {
     "body_start": "Código personalizado al inicio del body",
     "body_end": "Código personalizado al final del body",
     "event_homepage": "Código de seguimiento de conversión_Página principal",
-    "event_deposit": "Código de seguimiento de conversión_Depósito"
+    "event_deposit": "Código de seguimiento de conversión_Depósito",
+    "global": "Código personalizado global",
+    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados."
   },
   "message": {
     "success": "Éxito",

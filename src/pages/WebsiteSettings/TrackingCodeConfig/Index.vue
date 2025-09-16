@@ -4,7 +4,7 @@
       <div v-if="!route.meta.disableTabs" class="q-px-md">
         <q-tabs
           v-model="tabs.selector"
-          class="q-pt-md text-grey bg-transparent tabsMenuWrapper"
+          class="q-pt-md text-grey bg-transparent tabsMenuWrapper hidden"
           content-class="tabsMenu"
           indicator-color="transparent"
           active-color="white"
