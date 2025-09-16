@@ -73,6 +73,7 @@
         .q-btn {
           font-size: 8px !important;
           margin-bottom: 0;
+          color: #e5e5e5 !important;
         }
       }
     }
