@@ -1363,6 +1363,7 @@ export default {
     "alarm_content": "Kandungan Amaran",
     "alarm_type": "Jenis Amaran"
   },
+  "seo": {},
   "message": {
     "success": "Berjaya",
     "edit_success": "Edit Berjaya",

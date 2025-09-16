@@ -20,7 +20,7 @@
         <div class="text-h6">{{ $t(configs.dialogLabelI18nKey) }}</div>
         <q-icon
           v-if="props.configs.showLabelCloseBtn"
-          size="md"
+          size="sm"
           name="close"
           color="grey"
           @click="onCancel"
@@ -28,7 +28,7 @@
         />
       </q-card-section>
 
-      <q-separator v-if="props.configs.type !== DialogType.CONFIRM" />
+      <!-- <q-separator v-if="props.configs.type !== DialogType.CONFIRM" /> -->
 
       <!-- 內文 -->
       <template v-if="props.configs.type !== DialogType.CONFIRM">
@@ -38,7 +38,7 @@
           </q-form>
         </q-card-section>
 
-        <q-separator />
+        <!-- <q-separator /> -->
       </template>
 
       <q-card-section v-if="!!slots['customerContent']" class="scroll dialogMainWrapper">
@@ -48,7 +48,11 @@
       </q-card-section>
 
       <!-- 按鈕組 -->
-      <q-card-actions v-if="configs.useActions || props.configs.type === DialogType.CONFIRM" align="right">
+      <q-card-actions
+        v-if="configs.useActions || props.configs.type === DialogType.CONFIRM"
+        align="right"
+        class="dialogFooterWrapper"
+      >
         <q-btn v-close-popup outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
         <q-btn :label="$t('btn.check')" color="primary" :loading="loading" :disable="disable" @click="onSubmit" />
       </q-card-actions>
@@ -121,4 +125,25 @@
 
 <style lang="scss" scoped>
   @import "@/css/dialog.scss";
+
+  .dialogMainWrapper {
+    padding: 0.625rem 1.25rem;
+  }
+
+  .dialogFooterWrapper {
+    padding: 20px;
+
+    .q-btn {
+      padding: 0.4688rem 1.5625rem;
+
+      :deep(.q-btn__content) {
+        font-family: NotoSansTC;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 17px;
+        text-align: center;
+        text-transform: capitalize;
+      }
+    }
+  }
 </style>

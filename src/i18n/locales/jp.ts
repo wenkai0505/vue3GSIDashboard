@@ -150,6 +150,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_the_image_url": "画像URLを入力してください",
     "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
@@ -605,7 +606,9 @@ export default {
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
     "saba_page": "サバ特区",
-    "agent_commission_report": "代理手数料レポート"
+    "agent_commission_report": "代理手数料レポート",
+    "seo_settings": "SEO関連設定",
+    "tracking_code_configuration": "トラッキングコード設定"
   },
   "btn": {
     "query": "フィルター",
@@ -1374,6 +1377,20 @@ export default {
     "alarm_content": "警告内容",
     "alarm_type": "警告タイプ"
   },
+  "seo": {
+    "head": "headセクションのカスタムコード",
+    "body_start": "body開始部分のカスタムコード",
+    "body_end": "body終了部分のカスタムコード",
+    "event_homepage": "コンバージョントラッキングコード_ホーム",
+    "event_deposit": "コンバージョントラッキングコード_入金",
+    "global": "グローバルカスタムコード",
+    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。",
+    "website_title": "ウェブサイトのタイトル",
+    "website_description": "ウェブサイトの説明",
+    "website_thumbnail": "ウェブサイトのサムネイル",
+    "seo_configuration": "SEO設定",
+    "seo_configuration_reminder": "注意：この操作はデプロイを実行し、反映されるまでに時間がかかります。"
+  },
   "message": {
     "success": "成功",
     "edit_success": "変更が成功しました",
@@ -1517,7 +1534,10 @@ export default {
     "type": "種類",
     "product": "製品",
     "supplier_entrance": "サプライヤー入口",
-    "link_opening_method": "リンクの開き方"
+    "link_opening_method": "リンクの開き方",
+    "add_block": "新しいブロックを追加",
+    "click_or_drag_to_add": "クリックまたはドラッグして追加",
+    "text_editor": "テキストエディタ"
   },
   "action_type": {
     "deposit": "入金",

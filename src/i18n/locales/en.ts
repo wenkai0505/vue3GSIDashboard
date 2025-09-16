@@ -150,6 +150,7 @@ export default {
     "mobile": "Mobile",
     "desktop": "Desktop",
     "please_enter_content": "Please Enter Content",
+    "please_enter_the_image_url": "Please enter the image URL",
     "please_enter_link": "Please enter the link:",
     "withdrawal_method": "Withdrawal Method",
     "bank": "Bank",
@@ -605,7 +606,9 @@ export default {
     "alert_settings": "Alert Settings",
     "sort_settings": "Sort Settings",
     "saba_page": "Saba Page",
-    "agent_commission_report": "Agent Commission Report"
+    "agent_commission_report": "Agent Commission Report",
+    "seo_settings": "SEO Settings",
+    "tracking_code_configuration": "Tracking Code Configuration"
   },
   "btn": {
     "query": "params",
@@ -1374,6 +1377,20 @@ export default {
     "alarm_content": "Alarm Content",
     "alarm_type": "Alarm Type"
   },
+  "seo": {
+    "head": "Custom Code in Head Section",
+    "body_start": "Custom Code at Body Start",
+    "body_end": "Custom Code at Body End",
+    "event_homepage": "Conversion Tracking Code_Home",
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Global Custom Code",
+    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
+    "website_title": "Website Title",
+    "website_description": "Website Description",
+    "website_thumbnail": "Website Thumbnail",
+    "seo_configuration": "SEO Configuration",
+    "seo_configuration_reminder": "Reminder: This operation will execute deployment and may take some time to take effect."
+  },
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
@@ -1517,7 +1534,10 @@ export default {
     "type": "Type",
     "product": "Product",
     "supplier_entrance": "Supplier Entrance",
-    "link_opening_method": "Link Opening Method"
+    "link_opening_method": "Link Opening Method",
+    "add_block": "Add Block",
+    "click_or_drag_to_add": "Click or drag to add",
+    "text_editor": "Text Editor"
   },
   "action_type": {
     "deposit": "deposit",

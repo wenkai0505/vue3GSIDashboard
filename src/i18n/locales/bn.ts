@@ -1363,6 +1363,7 @@ export default {
     "alarm_content": "সতর্কবার্তার বিষয়বস্তু",
     "alarm_type": "সতর্কবার্তার ধরন"
   },
+  "seo": {},
   "message": {
     "success": "সফল হয়েছে",
     "edit_success": "সম্পাদনা সফল হয়েছে",

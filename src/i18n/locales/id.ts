@@ -150,6 +150,7 @@ export default {
     "mobile": "Seluler",
     "desktop": "Desktop",
     "please_enter_content": "Silakan Masukkan Konten",
+    "please_enter_the_image_url": "Masukkan URL gambar",
     "please_enter_link": "Silakan Masukkan Tautan",
     "withdrawal_method": "Metode Penarikan",
     "bank": "Bank",
@@ -605,7 +606,9 @@ export default {
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
     "saba_page": "Zona Sabah",
-    "agent_commission_report": "Laporan Komisi Agen"
+    "agent_commission_report": "Laporan Komisi Agen",
+    "seo_settings": "Pengaturan SEO",
+    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
   },
   "btn": {
     "query": "parameter",
@@ -1374,6 +1377,20 @@ export default {
     "alarm_content": "Konten Alarm",
     "alarm_type": "Jenis Alarm"
   },
+  "seo": {
+    "head": "Kode Kustom di Bagian Head",
+    "body_start": "Kode Kustom di Awal Body",
+    "body_end": "Kode Kustom di Akhir Body",
+    "event_homepage": "Conversion Tracking Code_Beranda",
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Kode Kustom Global",
+    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
+    "website_title": "Judul Situs",
+    "website_description": "Deskripsi Situs",
+    "website_thumbnail": "Thumbnail Situs",
+    "seo_configuration": "Konfigurasi SEO",
+    "seo_configuration_reminder": "Peringatan: Tindakan ini akan mengeksekusi deployment dan membutuhkan waktu untuk berlaku."
+  },
   "message": {
     "success": "Sukses",
     "edit_success": "Edit sukses",
@@ -1517,7 +1534,10 @@ export default {
     "type": "Jenis",
     "product": "Produk",
     "supplier_entrance": "Pintu Masuk Pemasok",
-    "link_opening_method": "Cara Membuka Tautan"
+    "link_opening_method": "Cara Membuka Tautan",
+    "add_block": "Tambah Blok",
+    "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
+    "text_editor": "Editor Teks"
   },
   "action_type": {
     "deposit": "deposit",

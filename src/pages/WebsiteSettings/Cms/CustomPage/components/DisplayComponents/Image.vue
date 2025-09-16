@@ -33,5 +33,10 @@
 <style scoped lang="scss">
   .custom-image-wrapper {
     @apply grid gap-4 cursor-pointer;
+
+    .q-img {
+      border-radius: 0.625rem;
+      box-shadow: 0px 0px 16px 0px #0000001a;
+    }
   }
 </style>

@@ -150,6 +150,7 @@ export default {
     "mobile": "Móvil",
     "desktop": "Desktop",
     "please_enter_content": "Introduzca el contenido",
+    "please_enter_the_image_url": "Por favor ingrese la URL de la imagen",
     "please_enter_link": "Introduzca el enlace:",
     "withdrawal_method": "Método de retirada",
     "bank": "Banco",
@@ -605,7 +606,9 @@ export default {
     "alert_settings": "Configurar alertas",
     "sort_settings": "Configuración de orden",
     "saba_page": "Zona de Sabah",
-    "agent_commission_report": "Informe de comisión de agentes"
+    "agent_commission_report": "Informe de comisión de agentes",
+    "seo_settings": "Configuración relacionada con SEO",
+    "tracking_code_configuration": "Configuración del código de seguimiento"
   },
   "btn": {
     "query": "parámetros",
@@ -1374,6 +1377,20 @@ export default {
     "alarm_content": "Contenido de alarma",
     "alarm_type": "Tipo de alarma"
   },
+  "seo": {
+    "head": "Código personalizado en la sección head",
+    "body_start": "Código personalizado al inicio del body",
+    "body_end": "Código personalizado al final del body",
+    "event_homepage": "Código de seguimiento de conversión_Página principal",
+    "event_deposit": "Código de seguimiento de conversión_Depósito",
+    "global": "Código personalizado global",
+    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
+    "website_title": "Título del sitio web",
+    "website_description": "Descripción del sitio web",
+    "website_thumbnail": "Miniatura del sitio web",
+    "seo_configuration": "Configuración SEO",
+    "seo_configuration_reminder": "Advertencia: Esta operación ejecutará el despliegue y tardará en surtir efecto."
+  },
   "message": {
     "success": "Éxito",
     "edit_success": "Editar con éxito",
@@ -1517,7 +1534,10 @@ export default {
     "type": "Tipo",
     "product": "Producto",
     "supplier_entrance": "Entrada de proveedores",
-    "link_opening_method": "Método de apertura de enlace"
+    "link_opening_method": "Método de apertura de enlace",
+    "add_block": "Añadir bloque",
+    "click_or_drag_to_add": "Haz clic o arrastra para añadir",
+    "text_editor": "Editor de texto"
   },
   "action_type": {
     "deposit": "Depósito",

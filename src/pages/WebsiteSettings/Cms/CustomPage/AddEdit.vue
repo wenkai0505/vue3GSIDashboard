@@ -4,42 +4,53 @@
 
     <q-form @submit="handleSubmit">
       <q-card flat class="cms-custom-page-wrapper">
-        <!-- 頁面標題 -->
-        <q-card-section class="cms-custom-page-header flex items-center gap-4">
-          <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.page_title") }}</h3>
-          <q-input
-            v-model="cmsForm.title"
-            dense
-            outlined
-            class="cms-form-input"
-            :placeholder="$t('common.please_enter_content')"
-            lazy-rules
-            :rules="[Rules.required()]"
-            hide-bottom-space
-          ></q-input>
+        <q-card-section class="cms-custom-page-header">
+          <!-- 頁面標題 -->
+          <div class="header-content">
+            <div class="header-title">{{ $t("cms.page_title") }}</div>
+            <q-input
+              v-model="cmsForm.title"
+              dense
+              outlined
+              class="cms-form-input"
+              :placeholder="$t('common.please_enter_content')"
+              lazy-rules
+              :rules="[Rules.required()]"
+              hide-bottom-space
+            ></q-input>
+          </div>
+          <!-- 頁面網址 -->
+          <div v-if="isEditMode" class="header-content">
+            <div class="header-title">{{ $t("cms.page_url") }}</div>
+            <div class="header-url">cmsCustomPage/{{ cmsId }}</div>
+          </div>
         </q-card-section>
-        <!-- 頁面網址 -->
-        <q-card-section v-if="isEditMode" class="cms-custom-page-header flex items-center gap-4">
-          <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("cms.page_url") }}</h3>
-          <div>cmsCustomPage/{{ cmsId }}</div>
-        </q-card-section>
+
         <!-- 自訂頁面 -->
         <q-card-section class="cms-custom-page-body">
-          <VueDraggableNext
-            v-model="pageComponets"
-            :group="{ name: 'shared', pull: 'clone', put: false }"
-            :clone="cloneItem"
-            :sort="false"
-            class="page-componets"
-          >
-            <DragComponents
-              v-for="item in pageComponets"
-              :key="item.type"
-              :id="item.type"
-              @click="handleEntranceAdd(item)"
-              class="cursor-pointer"
-            />
-          </VueDraggableNext>
+          <div class="page-componets">
+            <div class="page-components-header-content">
+              <div class="page-components-header-title">{{ $t("cms.add_block") }}</div>
+              <div class="page-components-header-tip">
+                <q-icon name="info"></q-icon> {{ $t("cms.click_or_drag_to_add") }}
+              </div>
+            </div>
+            <VueDraggableNext
+              v-model="pageComponets"
+              :group="{ name: 'shared', pull: 'clone', put: false }"
+              :clone="cloneItem"
+              :sort="false"
+              class="drag-componets"
+            >
+              <DragComponents
+                v-for="item in pageComponets"
+                :key="item.type"
+                :id="item.type"
+                @click="handleEntranceAdd(item)"
+                class="cursor-pointer"
+              />
+            </VueDraggableNext>
+          </div>
 
           <div class="custom-page">
             <div class="shared-wrapper">
@@ -57,18 +68,18 @@
           </div>
         </q-card-section>
         <!-- btns -->
-        <q-card-actions class="btns q-mt-xl q-py-md" align="center">
+        <q-card-actions class="submit-btns" align="center">
           <q-btn
             outline
             color="main-color"
-            class="q-mr-sm col-2"
+            class="submit-btn"
             size="md"
             :to="{ name: backRouteName }"
             :loading="isLoading"
           >
             {{ $t("btn.cancel") }}
           </q-btn>
-          <q-btn color="main-color" class="col-2" size="md" type="submit" :loading="isLoading">
+          <q-btn color="main-color" class="submit-btn" size="md" type="submit" :loading="isLoading">
             {{ $t("btn.save") }}
           </q-btn>
         </q-card-actions>
@@ -231,7 +242,8 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handleCustomComponent
+      submitFunction: handleCustomComponent,
+      showLabelCloseBtn: true
     }
   })
   const dialogData = reactive<{
@@ -309,7 +321,7 @@
         }
         if (type === CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE) {
           payload = {
-            row_show: 3,
+            row_show: 1,
             nested_entrance: [await initEntrance()]
           }
           if (payload.nested_entrance && payload.nested_entrance.length) {
@@ -350,14 +362,72 @@
   @import "../../../../css/dragTable.scss";
 
   .cms-custom-page-wrapper {
-    @apply p-8 bg-white rounded-lg;
+    @apply p-5 bg-white;
+    border-radius: 0.625rem;
+    box-shadow: 0px 0px 16px 0px #0000001a;
+
+    .cms-custom-page-header {
+      @apply p-5 flex gap-5;
+      border-radius: 0.625rem;
+      background-color: #fcf8ff;
+
+      .header-content {
+        @apply flex flex-col gap-[.375rem];
+        .header-title {
+          font-family: NotoSansTC;
+          font-weight: 400;
+          font-style: Regular;
+          font-size: 14px;
+          line-height: 17px;
+          color: #000000;
+        }
+
+        .header-url {
+          line-height: 2.5rem;
+          font-family: NotoSansTC;
+          font-weight: 500;
+          font-style: Medium;
+          font-size: 14px;
+          color: #535252;
+        }
+      }
+    }
+
     .cms-custom-page-body {
-      @apply py-8;
-      @apply flex gap-4;
-      border-top: 1px solid #888;
+      @apply py-[30px] px-0;
+      @apply flex gap-[1.875rem];
 
       .page-componets {
-        @apply flex flex-col gap-10 flex-[1] max-w-[300px] max-h-[900px] overflow-y-auto;
+        @apply flex flex-col gap-5;
+        padding: 1.25rem;
+        border-radius: 0.625rem;
+        background-color: #fcf8ff;
+        width: 382px;
+
+        .page-components-header-content {
+          @apply flex flex-col gap-1.5;
+          .page-components-header-title {
+            font-family: NotoSansTC;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 18px;
+            line-height: 22px;
+            color: #535252;
+          }
+          .page-components-header-tip {
+            @apply flex items-center gap-1;
+            font-family: Noto Sans TC;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 12px;
+            line-height: 14px;
+            color: #6b6b6b;
+          }
+        }
+
+        .drag-componets {
+          @apply flex flex-col gap-5 flex-[1] max-w-[382px];
+        }
       }
 
       .custom-page {
@@ -370,9 +440,24 @@
           background-size: contain;
 
           .shared-content {
-            @apply h-[672px] overflow-y-scroll flex flex-col gap-6 px-2 pt-4 pb-20;
+            @apply h-[672px] overflow-y-scroll flex flex-col gap-2.5 px-2 pt-4 pb-20;
           }
         }
+      }
+    }
+  }
+
+  .submit-btns {
+    .submit-btn {
+      padding: 7.5px 136px;
+
+      :deep(.q-btn__content) {
+        font-family: Noto Sans TC;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 17px;
+        text-align: center;
+        text-transform: capitalize;
       }
     }
   }

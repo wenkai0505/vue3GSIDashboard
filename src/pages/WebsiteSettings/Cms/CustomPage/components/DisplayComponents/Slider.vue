@@ -14,7 +14,7 @@
       v-for="(item, index) in props.entrance.payload.nested_entrance"
       :name="index"
       :img-src="
-        item.img ? item.img : cmsCustomPage(CMS_PAGE_COMPONENT_TYPE.ImageName[CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE])
+        item.img ? item.img : cmsCustomPage(CMS_PAGE_COMPONENT_TYPE.ImageName[CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER])
       "
     />
   </q-carousel>
@@ -53,4 +53,28 @@
   )
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+  .q-carousel {
+    height: 5.1875rem;
+    box-shadow: 0px 0px 16px 0px #0000001a;
+    border-radius: 10px;
+    :deep(.q-carousel__slides-container) {
+      height: auto;
+      box-shadow: 0px 0px 16px 0px #0000001a;
+      .q-carousel__slide {
+        height: 5.1875rem;
+      }
+    }
+
+    :deep(.q-carousel__control) {
+      bottom: 0;
+
+      .q-carousel__navigation-inner {
+        .q-btn {
+          font-size: 8px !important;
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+</style>

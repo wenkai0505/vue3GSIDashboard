@@ -1,6 +1,6 @@
 <template>
   <div v-if="pageContent" v-html="pageContent" class="custom-text-wrapper"></div>
-  <div v-else class="cursor-pointer">{{ $t("cms.title_text") }}</div>
+  <div v-else class="custom-text-wrapper">{{ $t("cms.title_text") }}</div>
 </template>
 
 <script setup lang="ts">
@@ -32,6 +32,12 @@
 <style scoped lang="scss">
   .custom-text-wrapper {
     cursor: pointer;
+    padding: 0.4063rem 0;
+    font-family: NotoSansTC;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14px;
+    line-height: 17px;
 
     :deep(a) {
       pointer-events: none;

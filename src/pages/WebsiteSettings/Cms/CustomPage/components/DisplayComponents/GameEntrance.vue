@@ -10,9 +10,14 @@
       <div class="product-grid" :style="{ 'grid-template-columns': `repeat(${payload.row_show ?? 2}, 1fr)` }">
         <div v-for="product in displayProductList" :key="product.product_code" class="product-item">
           <div class="img-container">
-            <img :src="product.img" :alt="product.product_name" class="product-img" @error="setDefaultProductImg" />
+            <img
+              :src="product.img"
+              :alt="product.product_name"
+              class="product-img"
+              @error="setCustomPageDefaultGameImg"
+            />
           </div>
-          <div class="product-name">{{ product.product_name }}</div>
+          <!-- <div class="product-name">{{ product.product_name }}</div> -->
         </div>
       </div>
     </div>
@@ -24,15 +29,18 @@
       <div class="game-grid" :style="{ 'grid-template-columns': `repeat(${payload.row_show ?? 2}, 1fr)` }">
         <div v-for="game in displayGamesList" :key="game.game_id" class="game-item">
           <div class="img-container">
-            <img :src="game.img" :alt="game.game_code" class="game-img" @error="setDefaultGameImg" />
+            <img :src="game.img" :alt="game.game_code" class="game-img" @error="setCustomPageDefaultGameImg" />
           </div>
-          <div class="game-name">{{ game.game_name }}</div>
+          <!-- <div class="game-name">{{ game.game_name }}</div> -->
         </div>
       </div>
     </div>
-    <div v-else>
+    <div v-else class="page-component-item-game-entrance">
       <q-img
+        v-for="item in 9"
+        :key="item"
         :src="cmsCustomPage(CMS_PAGE_COMPONENT_TYPE.ImageName[CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE])"
+        class="page-component-item-game-entrance-img"
       ></q-img>
     </div>
   </div>
@@ -60,7 +68,8 @@
   })
 
   const { getLanguage } = useLanguage()
-  const { cmsCustomPage, getGamePublicImg, setDefaultGameImg, getProductImg, setDefaultProductImg } = useImage()
+  const { cmsCustomPage, getGamePublicImg, setCustomPageDefaultGameImg, getProductImg, setDefaultProductImg } =
+    useImage()
   const queryStore = useQueryStore()
   const { envData } = useEnv()
   const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
@@ -205,8 +214,12 @@
 <style scoped lang="scss">
   .custom-game-entrance {
     .entrance-title {
-      @apply text-[1.25rem] font-bold mb-4;
-      color: var(--text-content, #2a354b);
+      font-family: NotoSansTC;
+      font-weight: 400;
+      font-style: Regular;
+      font-size: 14px;
+      line-height: 17px;
+      margin-bottom: 0.375rem;
     }
 
     .entrance-content {
@@ -215,16 +228,18 @@
 
     .game-grid,
     .product-grid {
-      @apply grid gap-4;
+      @apply grid gap-1.5;
 
       .game-item,
       .product-item {
-        @apply cursor-pointer rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg;
+        @apply cursor-pointer rounded-lg overflow-hidden transition-all duration-300;
+        border-radius: 0.625rem;
+        box-shadow: 0px 0px 16px 0px #0000001a;
 
-        &:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 0.5rem 1.5625rem rgba(0, 0, 0, 0.15);
-        }
+        // &:hover {
+        //   transform: translateY(-2px);
+        //   box-shadow: 0 0.5rem 1.5625rem rgba(0, 0, 0, 0.15);
+        // }
 
         .img-container {
           @apply w-full h-auto rounded-lg overflow-hidden;
@@ -245,6 +260,13 @@
           overflow: hidden;
         }
       }
+    }
+  }
+  .page-component-item-game-entrance {
+    @apply grid grid-cols-3 gap-1.5;
+
+    .page-component-item-game-entrance-img {
+      box-shadow: 0px 0px 16px 0px #0000001a;
     }
   }
 </style>

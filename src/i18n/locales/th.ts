@@ -150,6 +150,7 @@ export default {
     "mobile": "มือถือ",
     "desktop": "เดสก์ท็อป",
     "please_enter_content": "กรุณากรอกเนื้อหา",
+    "please_enter_the_image_url": "กรุณากรอก URL ของรูปภาพ",
     "please_enter_link": "กรุณาใส่ลิงค์:",
     "withdrawal_method": "วิธีการถอนเงิน",
     "bank": "ธนาคาร",
@@ -605,7 +606,9 @@ export default {
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
     "saba_page": "โซนซาบะฮ์",
-    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน"
+    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
+    "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
+    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1374,6 +1377,20 @@ export default {
     "alarm_content": "เนื้อหาการแจ้งเตือน",
     "alarm_type": "ประเภทการแจ้งเตือน"
   },
+  "seo": {
+    "head": "โค้ดกำหนดเองในส่วน head",
+    "body_start": "โค้ดกำหนดเองตอนเริ่ม body",
+    "body_end": "โค้ดกำหนดเองตอนท้าย body",
+    "event_homepage": "โค้ดติดตาม Conversion_หน้าแรก",
+    "event_deposit": "โค้ดติดตาม Conversion_การฝากเงิน",
+    "global": "โค้ดกำหนดเองแบบ Global",
+    "warning_text": "การใช้สคริปต์ของบุคคลที่สามมีความเสี่ยงแฝง โปรดให้ผู้ดูแลเว็บไซต์ตรวจสอบและยืนยันด้วยตนเองว่าข้อมูลของสคริปต์ปลอดภัยและเป็นไปตามข้อกำหนด หากสคริปต์นั้นก่อให้เกิดความเสียหายแก่แพลตฟอร์มหรือผู้เล่น GSI จะไม่รับผิดชอบใด ๆ หากสคริปต์ก่อให้เกิดความไม่เสถียรในระบบแพลตฟอร์ม GSI มีสิทธิ์ปิดเว็บไซต์และเรียกเก็บค่าใช้จ่ายที่เกี่ยวข้อง",
+    "website_title": "ชื่อเว็บไซต์",
+    "website_description": "คำอธิบายเว็บไซต์",
+    "website_thumbnail": "ภาพขนาดย่อเว็บไซต์",
+    "seo_configuration": "การตั้งค่า SEO",
+    "seo_configuration_reminder": "แจ้งเตือน: การดำเนินการนี้จะทำการดีพลอยและใช้เวลาสักระยะจึงจะมีผล"
+  },
   "message": {
     "success": "ความสำเร็จ",
     "edit_success": "แก้ไขความสำเร็จ",
@@ -1517,7 +1534,10 @@ export default {
     "type": "ประเภท",
     "product": "ผลิตภัณฑ์",
     "supplier_entrance": "ทางเข้าผู้จัดหา",
-    "link_opening_method": "วิธีการเปิดลิงก์"
+    "link_opening_method": "วิธีการเปิดลิงก์",
+    "add_block": "เพิ่มบล็อก",
+    "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
+    "text_editor": "เครื่องมือแก้ไขข้อความ"
   },
   "action_type": {
     "deposit": "เงินฝาก",

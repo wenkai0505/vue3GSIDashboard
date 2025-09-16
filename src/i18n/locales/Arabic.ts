@@ -1361,6 +1361,7 @@ export default {
     "alarm_content": "محتوى التنبيه",
     "alarm_type": "نوع التنبيه"
   },
+  "seo": {},
   "message": {
     "success": "تمت العملية بنجاح",
     "edit_success": "تم التعديل بنجاح",

@@ -1,6 +1,7 @@
 import { STATISTICS } from "@/utils/constants"
 import { ENV_MODE_ENUM, useEnv } from "src/hook/useEnv"
 import gameDefaultImg from "@/assets/images/default/game.png"
+import customPageGameDefaultImg from "@/assets/images/cms/custom-page/game-entrance.png"
 import productDefaultImg from "@/assets/images/default/product.png"
 
 export function useImage() {
@@ -133,6 +134,11 @@ export function useImage() {
     image.src = gameDefaultImg
   }
 
+  function setCustomPageDefaultGameImg(e: Event) {
+    const image = e.target as HTMLImageElement
+    image.src = customPageGameDefaultImg
+  }
+
   return {
     statisticsImg,
     logoImg,
@@ -177,6 +183,7 @@ export function useImage() {
     productDefaultImg,
 
     /** 設定遊戲預設圖 */
+    setCustomPageDefaultGameImg,
     setDefaultGameImg,
     gameDefaultImg
   }

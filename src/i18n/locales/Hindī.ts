@@ -1361,6 +1361,7 @@ export default {
     "alarm_content": "चेतावनी सामग्री",
     "alarm_type": "चेतावनी प्रकार"
   },
+  "seo": {},
   "message": {
     "success": "सफल",
     "edit_success": "संपादन सफल",

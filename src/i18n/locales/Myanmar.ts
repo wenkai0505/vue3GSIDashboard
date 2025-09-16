@@ -1363,6 +1363,7 @@ export default {
     "alarm_content": "",
     "alarm_type": ""
   },
+  "seo": {},
   "message": {
     "success": "",
     "edit_success": "",

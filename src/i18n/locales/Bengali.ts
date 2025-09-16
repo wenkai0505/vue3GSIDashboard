@@ -150,6 +150,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_the_image_url": "অনুগ্রহ করে ছবির ইউআরএল লিখুন",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন",
     "withdrawal_method": "উত্তোলনের পদ্ধতি",
     "bank": "ব্যাংক",
@@ -605,7 +606,9 @@ export default {
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
     "saba_page": "সাবাহ জোন",
-    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
+    "seo_settings": "SEO সম্পর্কিত সেটিংস",
+    "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1374,6 +1377,20 @@ export default {
     "alarm_content": "সতর্কতার বিষয়বস্তু",
     "alarm_type": "সতর্কতার ধরন"
   },
+  "seo": {
+    "head": "হেড সেকশনে কাস্টম কোড",
+    "body_start": "বডি শুরুর কাস্টম কোড",
+    "body_end": "বডি শেষের কাস্টম কোড",
+    "event_homepage": "কনভার্সন ট্র্যাকিং কোড_হোমপেজ",
+    "event_deposit": "কনভার্সন ট্র্যাকিং কোড_জমা",
+    "global": "গ্লোবাল কাস্টম কোড",
+    "warning_text": "তৃতীয় পক্ষের স্ক্রিপ্ট ব্যবহারে সম্ভাব্য ঝুঁকি রয়েছে। দয়া করে স্ক্রিপ্টের বিষয়বস্তু নিজে যাচাই ও নিশ্চিত করুন যে এটি নিরাপদ এবং সঙ্গতিপূর্ণ। যদি এই স্ক্রিপ্ট কোনো প্ল্যাটফর্ম বা খেলোয়াড়ের ক্ষতি করে, GSI কোনো দায় বহন করবে না। যদি এই স্ক্রিপ্ট প্ল্যাটফর্ম সিস্টেমে অস্থিতিশীলতা সৃষ্টি করে, GSI সাইট বন্ধ করার এবং সংশ্লিষ্ট খরচ পুনরুদ্ধারের অধিকার সংরক্ষণ করে।",
+    "website_title": "ওয়েবসাইট শিরোনাম",
+    "website_description": "ওয়েবসাইট বিবরণ",
+    "website_thumbnail": "ওয়েবসাইট থাম্বনেইল",
+    "seo_configuration": "SEO কনফিগারেশন",
+    "seo_configuration_reminder": "স্মরণ করিয়ে দিচ্ছি: এই ক্রিয়াটি ডিপ্লয়মেন্ট সম্পাদন করবে এবং প্রভাব ফেলতে কিছু সময় লাগতে পারে।"
+  },
   "message": {
     "success": "সাফল্য",
     "edit_success": "সম্পাদনা সফল",
@@ -1517,7 +1534,10 @@ export default {
     "type": "ধরন",
     "product": "পণ্য",
     "supplier_entrance": "সরবরাহকারী প্রবেশদ্বার",
-    "link_opening_method": "লিঙ্ক খোলার পদ্ধতি"
+    "link_opening_method": "লিঙ্ক খোলার পদ্ধতি",
+    "add_block": "নতুন ব্লক যোগ করুন",
+    "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
+    "text_editor": "টেক্সট এডিটর"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2756,10 +2776,10 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

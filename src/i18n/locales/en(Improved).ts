@@ -150,6 +150,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_the_image_url": "Enter the image link",
     "please_enter_link": "",
     "withdrawal_method": "",
     "bank": "",
@@ -605,7 +606,9 @@ export default {
     "alert_settings": "",
     "sort_settings": "",
     "saba_page": "",
-    "agent_commission_report": ""
+    "agent_commission_report": "",
+    "seo_settings": "SEO Configuration",
+    "tracking_code_configuration": "Tracking Code Setup"
   },
   "btn": {
     "query": "",
@@ -1374,6 +1377,20 @@ export default {
     "alarm_content": "",
     "alarm_type": ""
   },
+  "seo": {
+    "head": "Custom Code for Head Block",
+    "body_start": "Custom Code for Body Beginning",
+    "body_end": "Custom Code for Body Ending",
+    "event_homepage": "Conversion Event Code for Homepage",
+    "event_deposit": "Conversion Event Code for Deposit",
+    "global": "Global Custom Script",
+    "warning_text": "There are potential risks in using third-party scripts. Site owners must verify and ensure the script content is safe and compliant. GSI bears no responsibility for any losses to the platform or players caused by such scripts. If the script creates instability in the system, GSI reserves the right to close the site and recover associated costs.",
+    "website_title": "Site Title",
+    "website_description": "Site Description",
+    "website_thumbnail": "Site Thumbnail",
+    "seo_configuration": "SEO Setup",
+    "seo_configuration_reminder": "Notice: This action triggers deployment and may take some time to be applied."
+  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1517,7 +1534,10 @@ export default {
     "type": "Category",
     "product": "Item",
     "supplier_entrance": "Vendor Portal",
-    "link_opening_method": "How to Open the Link"
+    "link_opening_method": "How to Open the Link",
+    "add_block": "Add a New Section",
+    "click_or_drag_to_add": "Click or drag to create",
+    "text_editor": "Rich Text Editor"
   },
   "action_type": {
     "deposit": "",
