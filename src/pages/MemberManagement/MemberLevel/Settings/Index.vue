@@ -347,17 +347,10 @@
             <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onEdit(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="content_copy" class="copy q-mr-xs" @click="onCopy(props.row)">
+            <q-btn flat fab-mini icon="content_copy" class="copy" @click="onCopy(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
             </q-btn>
-            <q-btn
-              flat
-              fab-mini
-              icon="delete"
-              class="del q-mr-xs"
-              @click="onDelete(props.row)"
-              v-if="!props.row.is_default"
-            >
+            <q-btn flat fab-mini icon="delete" class="del" @click="onDelete(props.row)" v-if="!props.row.is_default">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
             </q-btn>
           </q-td>
@@ -402,17 +395,10 @@
             <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onEdit(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="content_copy" class="copy q-mr-xs" @click="onCopy(props.row)">
+            <q-btn flat fab-mini icon="content_copy" class="copy" @click="onCopy(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
             </q-btn>
-            <q-btn
-              flat
-              fab-mini
-              icon="delete"
-              class="del q-mr-xs"
-              @click="onDelete(props.row)"
-              v-if="!props.row.is_default"
-            >
+            <q-btn flat fab-mini icon="delete" class="del" @click="onDelete(props.row)" v-if="!props.row.is_default">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
             </q-btn>
           </q-td>

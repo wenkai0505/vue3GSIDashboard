@@ -275,4 +275,8 @@
       padding-top: 0.2rem;
     }
   }
+  ::v-deep(.q-table__container) {
+    border-top-left-radius: inherit !important;
+    border-top-right-radius: inherit !important;
+  }
 </style>

@@ -230,7 +230,7 @@
             />
           </div>
         </div>
-        <div class="q-mb-sm">
+        <div class="q-mb-sm q-mt-xl">
           <div class="edit_title">{{ $t("kyc_common.backend_kyc_upload") }}</div>
         </div>
         <div class="q-pt-md">

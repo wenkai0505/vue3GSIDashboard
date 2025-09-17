@@ -12,13 +12,11 @@
     </div>
 
     <q-table
-      square
       hide-pagination
       :rows-per-page-options="[0]"
       :rows="tableData.bank_transfer_list"
       :columns="bankTableColumn"
       row-key="id"
-      class="table_v2"
     >
       <template #body="props">
         <q-tr>
@@ -47,11 +45,12 @@
             <span v-else>- - -</span>
           </q-td> -->
           <q-td key="actions" :props="props">
-            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+
+            <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
@@ -74,7 +73,6 @@
       :rows="tableData.crypto_list"
       :columns="cryptoWalletTableColumn"
       row-key="id"
-      class="table_v2"
     >
       <template #body="props">
         <q-tr>
@@ -97,11 +95,12 @@
             {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
           </q-td>
           <q-td key="actions" :props="props">
-            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+
+            <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
@@ -124,7 +123,6 @@
       :rows="tableData.e_wallet_list"
       :columns="bankTableColumn"
       row-key="id"
-      class="table_v2"
     >
       <template #body="props">
         <q-tr>
@@ -153,11 +151,12 @@
             <span v-else>- - -</span>
           </q-td> -->
           <q-td key="actions" :props="props">
-            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+
+            <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
@@ -1263,3 +1262,10 @@
     dialogData.edit.bank_id = value
   }
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep(.q-table__container) {
+    border-top-left-radius: inherit !important;
+    border-top-right-radius: inherit !important;
+  }
+</style>

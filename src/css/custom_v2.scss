@@ -503,19 +503,21 @@ div:has(.side-menu-icon) {
 }
 
 .status_label {
-  padding: 0px 8px 0px 8px;
-  border-radius: 50px;
-
+  border-radius: 6.25rem;
+  padding-top: .3125rem;
+  padding-right: .75rem;
+  padding-bottom: .3125rem;
+  padding-left: .75rem;
 }
 
 .status_frozen {
-  background: #E9F8FC;
-  color: #1673D0;
+  background: #fff9e8;
+  color: #6b6b6b;
 }
 
 .status_unfrozen {
-  background: #3F3C440D;
-  color: #3F3C44;
+  background: #eff7ff;
+  color: #409eff;
 }
 
 .btnCancel,
@@ -869,7 +871,7 @@ div:has(.side-menu-icon) {
 }
 
 .default-input-sm {
-  width: 30%;
+  width: 34%;
   height: 28px;
 
   .q-field__control {
@@ -883,12 +885,15 @@ div:has(.side-menu-icon) {
 
   .q-field__marginal {
     height: 100%;
+    padding-left: 26px !important;
   }
 
   .q-field__native {
     min-height: 28px !important;
     line-height: 0 !important;
   }
+
+
 
   .disable_bg {
     .q-field__control {

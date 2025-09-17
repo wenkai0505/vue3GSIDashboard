@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pl-md q-pr-md">
+  <div class="">
     <SubPage action-label-i18n-key="btn.edit" />
   </div>
 
@@ -51,7 +51,7 @@
               </q-tab-panel>
             </q-tab-panels>
           </div>
-          <div class="col-12 col-sm-5 q-col-gutter-md avatarWrapper">
+          <div class="col-12 col-sm-4 q-col-gutter-md avatarWrapper">
             <div class="h7-bold">{{ $t("common.vip_avatar") }}</div>
             <div class="row q-pt-none" style="padding-top: 0.3125rem; align-items: center; display: flex">
               <div class="q-mr-md avatarImg">
@@ -108,7 +108,7 @@
         <q-separator />
       </q-card-section>
       <q-card-section>
-        <div class="row q-col-gutter-md">
+        <div class="row q-col-gutter-md" style="max-width: 63.75rem">
           <!-- 晉級設置 -->
           <div class="col-12 q-mb-md">
             <div class="h4-bold bold grey q-mb-sm">{{ $t("common.promotion_settings") }}</div>
@@ -272,15 +272,10 @@
       </q-card-section>
 
       <q-card-actions class="row q-gutter-md item-center justify-center">
-        <q-btn style="min-width: 12rem" outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
-        <q-btn
-          style="min-width: 12rem"
-          :label="$t('btn.check')"
-          color="primary"
-          :loading="loading"
-          class="q-ml-md"
-          @click="onSubmit"
-        />
+        <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
+          {{ $t("btn.cancel") }}
+        </q-btn>
+        <q-btn color="main-color" class="btnSubmit" :loading="loading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
       </q-card-actions>
     </q-card>
   </div>
