@@ -132,9 +132,64 @@ export function useS3Upload() {
     return await Promise.all(files.map((f) => uploadSingleFile(f)))
   }
 
+  /**
+   * 下載檔案
+   * @param params
+   *   - object_key: object_key (必填)
+   *   - expiration: upload url 過期時間 (秒/選填/預設:600)
+   *   - file_name: 檔名 (選填)
+   *
+   * 使用範例：
+   * const { status, data, msg } = await uploadSingleFile({
+   *  file_name: siteVerificationItem.file_name,
+   *  object_key: siteVerificationItem.storage_key
+   * });
+   */
+  async function postS3Download(
+    params: Request.PostS3Download
+  ): Promise<Response.BaseResponse<Response.PostS3Download | null>> {
+    const { file_name, object_key, expiration = 600 } = params
+
+    // object_key 必填
+    if (!object_key) {
+      console.warn("object_key is required")
+      return Promise.resolve({
+        status: false,
+        data: null,
+        msg: "object_key is required",
+        code: ERROR_CODE.Enums.PAYLOAD_NOT_ALLOW
+      })
+    }
+
+    try {
+      // 先從後端取得 S3 upload url
+      const res = await post<Response.PostS3Download>(
+        "/s3/download-url",
+        {
+          file_name,
+          object_key,
+          expiration
+        },
+        {
+          fixedApiPath: "/platform/v1/agent"
+        }
+      )
+
+      return res
+    } catch (err: any) {
+      return Promise.resolve({
+        status: false,
+        data: null,
+        msg: err.message || "Post S3 Download failed",
+        code: ERROR_CODE.Enums.SERVER_EXCEPTION
+      })
+    }
+  }
+
   return {
     S3_STORAGE_CATEGORY,
     uploadSingleFile,
-    uploadMultipleFiles
+    uploadMultipleFiles,
+    postS3Download
   }
 }

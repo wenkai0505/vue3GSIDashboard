@@ -83,6 +83,11 @@ export type UploadFileToS3 = {
   msg?: string | null
 }
 
+export type PostS3Download = {
+  download_url: string
+  expiresAt: string
+}
+
 export type GetCurrencyList = {
   [key: string]: number
 }
@@ -95,6 +100,16 @@ export type PixelCode = {
 
 export type GetPixelCodes = {
   list: PixelCode[]
+}
+
+export type SiteVerificationItem = {
+  file_name: string
+  id: number
+  storage_key: string
+  uploaded_at: string
+}
+export type GetSiteVerification = {
+  list: SiteVerificationItem[]
 }
 
 export type GetSettings = {

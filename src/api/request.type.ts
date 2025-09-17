@@ -49,6 +49,12 @@ export type UploadFileToS3 = {
   expiration?: number
 }
 
+export type PostS3Download = {
+  file_name?: string
+  object_key: string
+  expiration?: number
+}
+
 export type GetDashboard = {
   currency_id: number
   range: number
@@ -1926,6 +1932,15 @@ export type PutPixelCodes = {
 export type PatchPixelCodes = {
   type: PIXEL_CODE_TYPE.Enums
   is_enabled: boolean
+}
+
+export type PutSiteVerification = {
+  file_name: string
+  storage_key: string
+}
+
+export type DeleteSiteVerification = {
+  id: number
 }
 
 export type PutSettings = {

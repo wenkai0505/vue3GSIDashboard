@@ -42,7 +42,7 @@
     list: [
       {
         routerName: "WebsitePixelCode",
-        i18nKey: "參數代碼"
+        i18nKey: ""
       }
       // {
       //   routerName: "WebsiteFileUpload",

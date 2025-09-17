@@ -32,8 +32,15 @@
 
 <script setup lang="ts">
   import { ref, reactive, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
   import { usePermission } from "@/hook/usePermission"
+  import { useHtmlTag } from "src/composables/useHtmlTag"
   import { useS3Upload } from "src/composables/useS3Upload"
+  import { useSearch } from "@/hook/useSearch"
+  import { getSiteVerification, putSiteVerification } from "src/api/siteVerification"
+  import * as Request from "src/api/request.type"
+  import type * as Response from "src/api/response.type"
   import { SEO_CONFIG_TYPE } from "src/utils/constants"
 
   type SEOItem = {
@@ -45,33 +52,17 @@
     seoList: SEOItem[]
   }
 
+  const fileName = "custom_head_inject_extensions.html"
+  const { t } = useI18n()
+  const $q = useQuasar()
+  const { generateSEOHTMLMeta, parseSEOHTMLMeta } = useHtmlTag()
   const { permission } = usePermission()
-  const { S3_STORAGE_CATEGORY, uploadSingleFile } = useS3Upload()
+  const { S3_STORAGE_CATEGORY, uploadSingleFile, postS3Download } = useS3Upload()
   const isLoading = ref(false)
 
   const form = reactive<SEOForm>({
-    seoList: [
-      {
-        type: "title",
-        content: "好吃網"
-      },
-      {
-        type: "description",
-        content: "專注介紹各種美食"
-      },
-      {
-        type: "image",
-        content: "https://fastly.picsum.photos/id/962/500/300.jpg?hmac=u0s-ZaVFueyCDUeuFxtPjwO7EmtjcCxcVGoZ6N7V9wU"
-      }
-    ]
+    seoList: []
   })
-
-  const initSEOList = () => {
-    form.seoList = Object.values(SEO_CONFIG_TYPE.Enums).map((type) => ({
-      type,
-      content: ""
-    }))
-  }
 
   const generateMetaString = (seoList: SEOItem[]): string => {
     const map = seoList.reduce((acc, item) => {
@@ -79,61 +70,93 @@
       return acc
     }, {} as Record<string, string>)
 
-    const title = map.title || ""
-    const description = map.description || ""
-    const image = map.image || ""
-
-    return `
-    <title>${title}</title>
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="${title}">
-    <meta name="description" content="${description}">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="${title}">
-    <meta property="og:description" content="${description}">
-    <meta property="og:image" content="${image}">
-
-    <!-- Twitter -->
-    <meta name="twitter:title" content="${title}">
-    <meta name="twitter:description" content="${description}">
-    <meta name="twitter:image" content="${image}">
-    `
+    return generateSEOHTMLMeta(map)
   }
 
   const handleSubmit = async () => {
     const htmlContent = generateMetaString(form.seoList)
+
     const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" })
-    const file = new File([blob], "custom_head_inject_extensions.html", {
+    const file = new File([blob], fileName, {
       type: "text/html"
     })
 
     if (file) {
-      // TODO: 上傳檔案到 S3
-      return
-      const { status, data, msg } = await uploadSingleFile({
+      isLoading.value = true
+      const { status, data } = await uploadSingleFile({
         file,
         storage_category: S3_STORAGE_CATEGORY.Enums.site_verification
       })
 
-      console.log("status", status)
-      console.log("data", data)
-      console.log("stamsgtus", msg)
-    }
+      if (status && data?.objectKey && data.file.name) {
+        const payload: Request.PutSiteVerification = {
+          file_name: file.name,
+          storage_key: data.objectKey
+        }
+        const { search, status: putStatus } = useSearch(putSiteVerification)
+        await search(payload)
 
-    // // 生成下載連結
-    // const url = URL.createObjectURL(file)
-    // const a = document.createElement("a")
-    // a.href = url
-    // a.download = file.name
-    // document.body.appendChild(a)
-    // a.click()
-    // a.remove()
-    // URL.revokeObjectURL(url) // 釋放資源
+        if (putStatus.value) {
+          $q.notify({
+            type: "positive",
+            message: t("message.edit_success"),
+            position: "top",
+            timeout: 300
+          })
+        }
+      }
+      isLoading.value = false
+    }
   }
 
-  onMounted(() => {
-    // initSEOList()
+  const initSEOList = async () => {
+    form.seoList = Object.values(SEO_CONFIG_TYPE.Enums).map((type) => ({
+      type,
+      content: ""
+    }))
+    await handelGetSiteVerification()
+  }
+
+  const handelGetSiteVerification = async () => {
+    isLoading.value = true
+    const { search, tableData, status } = useSearch(getSiteVerification)
+    await search()
+
+    if (status.value && tableData.value.length) {
+      const siteVerificationItem = tableData.value.find(
+        (item: Response.SiteVerificationItem) => item.file_name === fileName
+      )
+
+      if (siteVerificationItem) {
+        const payload = {
+          file_name: siteVerificationItem.file_name,
+          object_key: siteVerificationItem.storage_key
+        }
+        const res = await postS3Download(payload)
+
+        if (res.status && res.data?.download_url) {
+          await getSEOData(res.data.download_url)
+        }
+      }
+    }
+    isLoading.value = false
+  }
+
+  const getSEOData = async (url: string) => {
+    fetch(url)
+      .then((res) => res.text())
+      .then((html) => {
+        const parsed = parseSEOHTMLMeta(html)
+        form.seoList = form.seoList.map((item) => ({
+          ...item,
+          content: parsed[item.type] ?? item.content // 沒有對應就保留原值
+        }))
+      })
+      .catch((err) => console.error(err))
+  }
+
+  onMounted(async () => {
+    await initSEOList()
   })
 </script>
 
