@@ -951,8 +951,8 @@
       kycs: formData.kycs,
       approval_status: formData.approval_status,
       self_exclusion_at: formData.self_exclusion_at,
-      is_member_agent: formData.is_member_agent
-      //member_exclusion_at: formData.member_exclusion_at
+      is_member_agent: formData.is_member_agent,
+      member_exclusion_at: formData.member_exclusion_at
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {

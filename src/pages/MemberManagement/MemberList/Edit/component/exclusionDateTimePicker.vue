@@ -74,6 +74,9 @@
   watch(
     () => props.exclusion_at,
     (val) => {
+      if (val === null) {
+        val = Date.now()
+      }
       const ms = val > 1e12 ? val : val * 1000
       const d = new Date(ms)
       selectedDate.value = date.formatDate(ms, "YYYY-MM-DD")
