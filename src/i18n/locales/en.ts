@@ -121,6 +121,7 @@ export default {
     "day": "Day",
     "every_season_tip": "Every Jan、Apr、Jul and Oct",
     "every_half_tip": "Every Jan and Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Condition Setting",
     "member_profit_reaches": "Member Profit Reaches",
     "member_losses_amount": "Product Losses Amount To",
@@ -387,7 +388,7 @@ export default {
     "above_limit": "Above Limit",
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "stored value limit",
+    "stored_value_limit": "Top Up Credit",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -1534,7 +1535,10 @@ export default {
     "type": "Type",
     "product": "Product",
     "supplier_entrance": "Supplier Entrance",
-    "link_opening_method": "Link Opening Method"
+    "link_opening_method": "Link Opening Method",
+    "add_block": "Add Block",
+    "click_or_drag_to_add": "Click or drag to add",
+    "text_editor": "Text Editor"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "No password specified",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "New password and confirm password are different",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Old password is not correct",
+    "A_JENKINS_BUILD_ERROR": "Deployment failed, please try again",
     "A_MEMBER_EXIST": "Member exists",
     "A_MEMBER_NOT_EXIST": "Member not exists",
     "A_MEMBER_MAIL_READED": "Member mail readed",

@@ -121,6 +121,7 @@ export default {
     "day": "দিন",
     "every_season_tip": "প্রতি জানুয়ারি, এপ্রিল, জুলাই এবং অক্টোবর",
     "every_half_tip": "প্রতি জানুয়ারি এবং জুলাই",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "শর্ত সেটিং",
     "member_profit_reaches": "সদস্য লাভ পৌঁছেছে",
     "member_losses_amount": "পণ্যের ক্ষতির পরিমাণ হয়েছে",

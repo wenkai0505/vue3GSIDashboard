@@ -121,6 +121,7 @@ export default {
     "day": "วัน",
     "every_season_tip": "ทุกเดือนมกราคม、เม.ย.、ก.ค. และต.ค",
     "every_half_tip": "ทุกเดือน ม.ค. และ ก.ค",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "การตั้งค่าเงื่อนไข",
     "member_profit_reaches": "การเข้าถึงผลกำไรของสมาชิก",
     "member_losses_amount": "จำนวนสมาชิกเสีย",
@@ -1534,7 +1535,10 @@ export default {
     "type": "ประเภท",
     "product": "ผลิตภัณฑ์",
     "supplier_entrance": "ทางเข้าผู้จัดหา",
-    "link_opening_method": "วิธีการเปิดลิงก์"
+    "link_opening_method": "วิธีการเปิดลิงก์",
+    "add_block": "เพิ่มบล็อก",
+    "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
+    "text_editor": "เครื่องมือแก้ไขข้อความ"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "ไม่ได้ระบุรหัสผ่าน",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "รหัสผ่านใหม่และยืนยันรหัสผ่านแตกต่างกัน",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "รหัสผ่านเดิมไม่ถูกต้อง",
+    "A_JENKINS_BUILD_ERROR": "การดีพลอยล้มเหลว กรุณาลองอีกครั้ง",
     "A_MEMBER_EXIST": "มีผู้ใช้อยู่แล้ว",
     "A_MEMBER_NOT_EXIST": "ผู้ใช้ไม่มีอยู่",
     "A_MEMBER_MAIL_READED": "ผู้ใช้ได้อ่านจดหมายแล้ว",

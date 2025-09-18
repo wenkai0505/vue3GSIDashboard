@@ -121,6 +121,7 @@ export default {
     "day": "Hari",
     "every_season_tip": "Setiap Jan, Apr, Jul, dan Okt",
     "every_half_tip": "Setiap Jan dan Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Pengaturan Kondisi",
     "member_profit_reaches": "Keuntungan Anggota Mencapai",
     "member_losses_amount": "Kerugian Produk Mencapai",
@@ -1534,7 +1535,10 @@ export default {
     "type": "Jenis",
     "product": "Produk",
     "supplier_entrance": "Pintu Masuk Pemasok",
-    "link_opening_method": "Cara Membuka Tautan"
+    "link_opening_method": "Cara Membuka Tautan",
+    "add_block": "Tambah Blok",
+    "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
+    "text_editor": "Editor Teks"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Kata sandi tidak ditentukan",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Kata sandi baru dan konfirmasi kata sandi berbeda",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Kata sandi lama salah",
+    "A_JENKINS_BUILD_ERROR": "Deploy gagal, silakan coba lagi",
     "A_MEMBER_EXIST": "Pengguna ada",
     "A_MEMBER_NOT_EXIST": "Pengguna tidak ada",
     "A_MEMBER_MAIL_READED": "Pengguna telah membaca surat tersebut",

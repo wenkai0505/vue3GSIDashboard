@@ -121,6 +121,7 @@ export default {
     "day": "दिन",
     "every_season_tip": "प्रत्येक तिमाही सुझाव",
     "every_half_tip": "प्रत्येक छमाही सुझाव",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "शर्त सेटिंग",
     "member_profit_reaches": "सदस्य लाभ पहुंचता है",
     "member_losses_amount": "सदस्य की हानि राशि",

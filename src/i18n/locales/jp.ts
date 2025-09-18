@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "01月、04月、07月、10月ごと",
     "every_half_tip": "01月、07月ごと",
+    "instagram_onload": "Instagramの投稿を読み込んでいます...",
     "condition_setting": "条件設定",
     "member_profit_reaches": "会員の収益達成",
     "member_losses_amount": "商品の損失達成",
@@ -1534,7 +1535,10 @@ export default {
     "type": "種類",
     "product": "製品",
     "supplier_entrance": "サプライヤー入口",
-    "link_opening_method": "リンクの開き方"
+    "link_opening_method": "リンクの開き方",
+    "add_block": "新しいブロックを追加",
+    "click_or_drag_to_add": "クリックまたはドラッグして追加",
+    "text_editor": "テキストエディタ"
   },
   "action_type": {
     "deposit": "入金",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "パスワードが指定されていません",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新しいパスワードと確認パスワードが異なります",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "古いパスワードが間違っています",
+    "A_JENKINS_BUILD_ERROR": "デプロイに失敗しました。再試行してください",
     "A_MEMBER_EXIST": "ユーザーが存在します",
     "A_MEMBER_NOT_EXIST": "ユーザーが存在しません",
     "A_MEMBER_MAIL_READED": "ユーザーはレターを読みました",
@@ -2772,7 +2777,7 @@ export default {
     "INVALID_PAYLOAD": "無効なペイロード",
     "RECORD_NOT_EXISTS": "レコードが存在しません",
     "INVALID_TOKEN": "無効なトークン",
-    "RESOURCE_LOCKED": "リソースがロックされています",
+    "RESOURCE_LOCKED": "リソースはロックされています",
     "INTERNAL_SERVER_ERROR": "内部サーバーエラー",
     "P_CHECK_DECIMAL_PLACES": "小数点第2位チェック",
     "P_MAX_IMAGE_QUANTITY": "最も多くの写真をアップロードする",

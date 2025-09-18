@@ -121,6 +121,7 @@ export default {
     "day": "",
     "every_season_tip": "",
     "every_half_tip": "",
+    "instagram_onload": "",
     "condition_setting": "",
     "member_profit_reaches": "",
     "member_losses_amount": "",
@@ -1534,7 +1535,10 @@ export default {
     "type": "유형",
     "product": "제품",
     "supplier_entrance": "공급업체 입구",
-    "link_opening_method": "링크 열기 방식"
+    "link_opening_method": "링크 열기 방식",
+    "add_block": "블록 추가",
+    "click_or_drag_to_add": "클릭하거나 드래그하여 추가",
+    "text_editor": "Văn bản 편집기"
   },
   "action_type": {
     "deposit": "",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "비밀번호가 지정되지 않았습니다.",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "새 비밀번호와 비밀번호 확인이 다릅니다.",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "이전 비밀번호가 올바르지 않습니다.",
+    "A_JENKINS_BUILD_ERROR": "배포 실패, 다시 시도해주세요",
     "A_MEMBER_EXIST": "사용자가 존재합니다.",
     "A_MEMBER_NOT_EXIST": "사용자가 존재하지 않습니다.",
     "A_MEMBER_MAIL_READED": "사용자가 편지를 읽었습니다.",
@@ -2779,7 +2784,7 @@ export default {
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
-    "CODE_DATABASE_ABNORMAL": "비정상 데이터",
+    "CODE_DATABASE_ABNORMAL": "비정상적인 데이터",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
     "P_EMAIL_NOT_EXIST": "회원 이메일이 존재하지 않습니다",
     "P_PHONE_NOT_EXIST": "회원 휴대폰 번호가 존재하지 않습니다.",

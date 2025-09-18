@@ -121,6 +121,7 @@ export default {
     "day": "Dia",
     "every_season_tip": "Cada jan, abr, jul e out",
     "every_half_tip": "Cada jan e jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Configuração da Condição",
     "member_profit_reaches": "Alcances do Lucro do Membro",
     "member_losses_amount": "As Perdas do Produtos chegam a",
@@ -1534,7 +1535,10 @@ export default {
     "type": "Tipo",
     "product": "Produto",
     "supplier_entrance": "Entrada de fornecedores",
-    "link_opening_method": "Método de abertura de link"
+    "link_opening_method": "Método de abertura de link",
+    "add_block": "Adicionar bloco",
+    "click_or_drag_to_add": "Clique ou arraste para adicionar",
+    "text_editor": "Editor de texto"
   },
   "action_type": {
     "deposit": "depositar",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Senha não especificada",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "A nova senha e a senha de confirmação são diferentes",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "A senha antiga está incorreta",
+    "A_JENKINS_BUILD_ERROR": "A implantação falhou, tente novamente",
     "A_MEMBER_EXIST": "Usuário existe",
     "A_MEMBER_NOT_EXIST": "Usuário inexistente",
     "A_MEMBER_MAIL_READED": "Usuário leu a carta",

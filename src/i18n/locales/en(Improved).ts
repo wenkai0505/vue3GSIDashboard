@@ -121,6 +121,7 @@ export default {
     "day": "",
     "every_season_tip": "",
     "every_half_tip": "",
+    "instagram_onload": "",
     "condition_setting": "",
     "member_profit_reaches": "",
     "member_losses_amount": "",
@@ -1534,7 +1535,10 @@ export default {
     "type": "Category",
     "product": "Item",
     "supplier_entrance": "Vendor Portal",
-    "link_opening_method": "How to Open the Link"
+    "link_opening_method": "How to Open the Link",
+    "add_block": "Add a New Section",
+    "click_or_drag_to_add": "Click or drag to create",
+    "text_editor": "Rich Text Editor"
   },
   "action_type": {
     "deposit": "",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "",
+    "A_JENKINS_BUILD_ERROR": "Deployment was unsuccessful, please retry",
     "A_MEMBER_EXIST": "",
     "A_MEMBER_NOT_EXIST": "",
     "A_MEMBER_MAIL_READED": "",

@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "每 01、04、07、10 月",
     "every_half_tip": "每 01、07 月",
+    "instagram_onload": "載入 Instagram 貼文中...",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員獲利達",
     "member_losses_amount": "產品虧損達",
@@ -1534,7 +1535,10 @@ export default {
     "type": "類型",
     "product": "產品",
     "supplier_entrance": "供應商入口",
-    "link_opening_method": "連結開啟方式"
+    "link_opening_method": "連結開啟方式",
+    "add_block": "新增區塊",
+    "click_or_drag_to_add": "點擊或拖曳即可新增",
+    "text_editor": "文字編輯器"
   },
   "action_type": {
     "deposit": "存款",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "未指定密碼",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新密碼和確認密碼不同",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "舊密碼不正確",
+    "A_JENKINS_BUILD_ERROR": "部署失敗，請重新嘗試",
     "A_MEMBER_EXIST": "用戶存在",
     "A_MEMBER_NOT_EXIST": "用戶不存在",
     "A_MEMBER_MAIL_READED": "用戶已讀信件",

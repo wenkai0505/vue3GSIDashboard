@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "每 01、04、07、10 月",
     "every_half_tip": "每 01、07 月",
+    "instagram_onload": "载入 Instagram 贴文中...",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員盈利達",
     "member_losses_amount": "产品亏损达",
@@ -1534,7 +1535,10 @@ export default {
     "type": "类型",
     "product": "产品",
     "supplier_entrance": "供应商入口",
-    "link_opening_method": "链接开启方式"
+    "link_opening_method": "链接开启方式",
+    "add_block": "新增区块",
+    "click_or_drag_to_add": "点击或拖曳即可新增",
+    "text_editor": "文字编辑器"
   },
   "action_type": {
     "deposit": "存款",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "未指定密码",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新密码和确认密码不同",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "旧密码不正确",
+    "A_JENKINS_BUILD_ERROR": "部署失败，请重新尝试",
     "A_MEMBER_EXIST": "用户存在",
     "A_MEMBER_NOT_EXIST": "用户不存在",
     "A_MEMBER_MAIL_READED": "用户已读信件",

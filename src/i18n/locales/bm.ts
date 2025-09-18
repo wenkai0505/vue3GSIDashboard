@@ -121,6 +121,7 @@ export default {
     "day": "Hari",
     "every_season_tip": "Setiap Jan, Apr, Jul dan Okt",
     "every_half_tip": "Setiap Jan dan Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Tetapan Syarat",
     "member_profit_reaches": "Keuntungan Ahli Mencapai",
     "member_losses_amount": "Kerugian Produk Mencapai",

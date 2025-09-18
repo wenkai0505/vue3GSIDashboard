@@ -121,6 +121,7 @@ export default {
     "day": "Ngày",
     "every_season_tip": "Tháng 1, tháng 4, tháng 7 và tháng 10 hàng năm",
     "every_half_tip": "Tháng Giêng và tháng Bảy hàng năm",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Cài đặt điều kiện",
     "member_profit_reaches": "Lợi nhuận của thành viên đạt được",
     "member_losses_amount": "tổn thất sản phẩm đạt",
@@ -1534,7 +1535,10 @@ export default {
     "type": "Loại",
     "product": "Sản phẩm",
     "supplier_entrance": "Cổng nhà cung cấp",
-    "link_opening_method": "Cách mở liên kết"
+    "link_opening_method": "Cách mở liên kết",
+    "add_block": "Thêm khối mới",
+    "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
+    "text_editor": "Trình chỉnh sửa văn bản"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Không nhập mật khẩu",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Mật khẩu mới và mật khẩu xác nhận khác nhau",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Mật khẩu cũ không đúng",
+    "A_JENKINS_BUILD_ERROR": "Việc triển khai thất bại, vui lòng thử lại",
     "A_MEMBER_EXIST": "Người dùng tồn tại",
     "A_MEMBER_NOT_EXIST": "Người dùng không tồn tại",
     "A_MEMBER_MAIL_READED": "Người dùng đã đọc thư",

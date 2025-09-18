@@ -121,6 +121,7 @@ export default {
     "day": "يوم",
     "every_season_tip": "كل يناير وأبريل ويوليو وأكتوبر",
     "every_half_tip": "كل يناير ويوليو",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "إعداد الشروط",
     "member_profit_reaches": "أرباح العضو تصل إلى",
     "member_losses_amount": "خسائر المنتج تصل إلى",

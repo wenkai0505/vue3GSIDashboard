@@ -121,6 +121,7 @@ export default {
     "day": "দিন",
     "every_season_tip": "প্রতি সিজনের টিপ",
     "every_half_tip": "প্রতি অর্ধেকের টিপ",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "শর্ত সেটিং",
     "member_profit_reaches": "সদস্যের মুনাফা পৌঁছালে",
     "member_losses_amount": "সদস্যের ক্ষতির পরিমাণ",
@@ -1534,7 +1535,10 @@ export default {
     "type": "ধরন",
     "product": "পণ্য",
     "supplier_entrance": "সরবরাহকারী প্রবেশদ্বার",
-    "link_opening_method": "লিঙ্ক খোলার পদ্ধতি"
+    "link_opening_method": "লিঙ্ক খোলার পদ্ধতি",
+    "add_block": "নতুন ব্লক যোগ করুন",
+    "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
+    "text_editor": "টেক্সট এডিটর"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2665,6 +2669,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "কোনও পাসওয়ার্ড নির্দিষ্ট করা হয়নি",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "নতুন পাসওয়ার্ড এবং নিশ্চিত পাসওয়ার্ড আলাদা",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "পুরানো পাসওয়ার্ড ভুল",
+    "A_JENKINS_BUILD_ERROR": "ডিপ্লয়মেন্ট ব্যর্থ হয়েছে, অনুগ্রহ করে পুনরায় চেষ্টা করুন",
     "A_MEMBER_EXIST": "ব্যবহারকারী বিদ্যমান",
     "A_MEMBER_NOT_EXIST": "ব্যবহারকারী বিদ্যমান নেই",
     "A_MEMBER_MAIL_READED": "ব্যবহারকারী চিঠিটি পড়েছেন",
@@ -2773,7 +2778,7 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
