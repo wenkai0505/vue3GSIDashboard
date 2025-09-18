@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "01月、04月、07月、10月ごと",
     "every_half_tip": "01月、07月ごと",
+    "instagram_onload": "Instagramの投稿を読み込んでいます...",
     "condition_setting": "条件設定",
     "member_profit_reaches": "会員の収益達成",
     "member_losses_amount": "商品の損失達成",
@@ -150,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_the_image_url": "画像URLを入力してください",
     "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "アラート設定",
     "sort_settings": "並び替え設定",
     "saba_page": "サバ特区",
-    "agent_commission_report": "代理手数料レポート"
+    "agent_commission_report": "代理手数料レポート",
+    "seo_settings": "SEO関連設定",
+    "tracking_code_configuration": "トラッキングコード設定"
   },
   "btn": {
     "query": "フィルター",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "警告内容",
     "alarm_type": "警告タイプ"
   },
+  "seo": {
+    "head": "headセクションのカスタムコード",
+    "body_start": "body開始部分のカスタムコード",
+    "body_end": "body終了部分のカスタムコード",
+    "event_homepage": "コンバージョントラッキングコード_ホーム",
+    "event_deposit": "コンバージョントラッキングコード_入金",
+    "global": "グローバルカスタムコード",
+    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。",
+    "website_title": "ウェブサイトのタイトル",
+    "website_description": "ウェブサイトの説明",
+    "website_thumbnail": "ウェブサイトのサムネイル",
+    "seo_configuration": "SEO設定",
+    "seo_configuration_reminder": "注意：この操作はデプロイを実行し、反映されるまでに時間がかかります。"
+  },
   "message": {
     "success": "成功",
     "edit_success": "変更が成功しました",
@@ -1517,7 +1535,10 @@ export default {
     "type": "種類",
     "product": "製品",
     "supplier_entrance": "サプライヤー入口",
-    "link_opening_method": "リンクの開き方"
+    "link_opening_method": "リンクの開き方",
+    "add_block": "新しいブロックを追加",
+    "click_or_drag_to_add": "クリックまたはドラッグして追加",
+    "text_editor": "テキストエディタ"
   },
   "action_type": {
     "deposit": "入金",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "収入源の詳細",
     "member_as_agents": "会員登録で自動的に代理になります",
     "cpf": "CPF",
-    "registered_ip": "登録IP"
+    "registered_ip": "登録IP",
+    "cert_expiry_date": "証明書の有効期間"
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "パスワードが指定されていません",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新しいパスワードと確認パスワードが異なります",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "古いパスワードが間違っています",
+    "A_JENKINS_BUILD_ERROR": "デプロイに失敗しました。再試行してください",
     "A_MEMBER_EXIST": "ユーザーが存在します",
     "A_MEMBER_NOT_EXIST": "ユーザーが存在しません",
     "A_MEMBER_MAIL_READED": "ユーザーはレターを読みました",
@@ -2755,7 +2778,7 @@ export default {
     "INVALID_PAYLOAD": "無効なペイロード",
     "RECORD_NOT_EXISTS": "レコードが存在しません",
     "INVALID_TOKEN": "無効なトークン",
-    "RESOURCE_LOCKED": "リソースがロックされています",
+    "RESOURCE_LOCKED": "リソースはロックされています",
     "INTERNAL_SERVER_ERROR": "内部サーバーエラー",
     "P_CHECK_DECIMAL_PLACES": "小数点第2位チェック",
     "P_MAX_IMAGE_QUANTITY": "最も多くの写真をアップロードする",

@@ -121,6 +121,7 @@ export default {
     "day": "Day",
     "every_season_tip": "Every Jan、Apr、Jul and Oct",
     "every_half_tip": "Every Jan and Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Condition Setting",
     "member_profit_reaches": "Member Profit Reaches",
     "member_losses_amount": "Product Losses Amount To",
@@ -150,6 +151,7 @@ export default {
     "mobile": "Mobile",
     "desktop": "Desktop",
     "please_enter_content": "Please Enter Content",
+    "please_enter_the_image_url": "Please enter the image URL",
     "please_enter_link": "Please enter the link:",
     "withdrawal_method": "Withdrawal Method",
     "bank": "Bank",
@@ -386,7 +388,7 @@ export default {
     "above_limit": "Above Limit",
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "stored value limit",
+    "stored_value_limit": "Top Up Credit",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "Alert Settings",
     "sort_settings": "Sort Settings",
     "saba_page": "Saba Page",
-    "agent_commission_report": "Agent Commission Report"
+    "agent_commission_report": "Agent Commission Report",
+    "seo_settings": "SEO Settings",
+    "tracking_code_configuration": "Tracking Code Configuration"
   },
   "btn": {
     "query": "params",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "Alarm Content",
     "alarm_type": "Alarm Type"
   },
+  "seo": {
+    "head": "Custom Code in Head Section",
+    "body_start": "Custom Code at Body Start",
+    "body_end": "Custom Code at Body End",
+    "event_homepage": "Conversion Tracking Code_Home",
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Global Custom Code",
+    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
+    "website_title": "Website Title",
+    "website_description": "Website Description",
+    "website_thumbnail": "Website Thumbnail",
+    "seo_configuration": "SEO Configuration",
+    "seo_configuration_reminder": "Reminder: This operation will execute deployment and may take some time to take effect."
+  },
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
@@ -1517,7 +1535,10 @@ export default {
     "type": "Type",
     "product": "Product",
     "supplier_entrance": "Supplier Entrance",
-    "link_opening_method": "Link Opening Method"
+    "link_opening_method": "Link Opening Method",
+    "add_block": "Add Block",
+    "click_or_drag_to_add": "Click or drag to add",
+    "text_editor": "Text Editor"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "Income Source Details",
     "member_as_agents": "Members are automatically registered as agents",
     "cpf": "CPF",
-    "registered_ip": "Registered IP"
+    "registered_ip": "Registered IP",
+    "cert_expiry_date": "Validity period of certificate"
   },
   "member_customize_column": {
     "male": "Male",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "No password specified",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "New password and confirm password are different",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Old password is not correct",
+    "A_JENKINS_BUILD_ERROR": "Deployment failed, please try again",
     "A_MEMBER_EXIST": "Member exists",
     "A_MEMBER_NOT_EXIST": "Member not exists",
     "A_MEMBER_MAIL_READED": "Member mail readed",

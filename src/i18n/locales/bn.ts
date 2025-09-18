@@ -121,6 +121,7 @@ export default {
     "day": "দিন",
     "every_season_tip": "প্রতি জানুয়ারি, এপ্রিল, জুলাই এবং অক্টোবর",
     "every_half_tip": "প্রতি জানুয়ারি এবং জুলাই",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "শর্ত সেটিং",
     "member_profit_reaches": "সদস্য লাভ পৌঁছেছে",
     "member_losses_amount": "পণ্যের ক্ষতির পরিমাণ হয়েছে",
@@ -1363,6 +1364,7 @@ export default {
     "alarm_content": "সতর্কবার্তার বিষয়বস্তু",
     "alarm_type": "সতর্কবার্তার ধরন"
   },
+  "seo": {},
   "message": {
     "success": "সফল হয়েছে",
     "edit_success": "সম্পাদনা সফল হয়েছে",
@@ -2430,7 +2432,8 @@ export default {
     "income_source_details": "আয়ের উৎসের বিস্তারিত",
     "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়",
     "cpf": "CPF",
-    "registered_ip": "নিবন্ধিত আইপি"
+    "registered_ip": "নিবন্ধিত আইপি",
+    "cert_expiry_date": ""
   },
   "member_customize_column": {
     "male": "পুরুষ",

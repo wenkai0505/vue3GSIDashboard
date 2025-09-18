@@ -121,6 +121,7 @@ export default {
     "day": "",
     "every_season_tip": "",
     "every_half_tip": "",
+    "instagram_onload": "",
     "condition_setting": "",
     "member_profit_reaches": "",
     "member_losses_amount": "",
@@ -1361,6 +1362,7 @@ export default {
     "alarm_content": "",
     "alarm_type": ""
   },
+  "seo": {},
   "message": {
     "success": "",
     "edit_success": "",

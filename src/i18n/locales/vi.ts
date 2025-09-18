@@ -121,6 +121,7 @@ export default {
     "day": "Ngày",
     "every_season_tip": "Tháng 1, tháng 4, tháng 7 và tháng 10 hàng năm",
     "every_half_tip": "Tháng Giêng và tháng Bảy hàng năm",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Cài đặt điều kiện",
     "member_profit_reaches": "Lợi nhuận của thành viên đạt được",
     "member_losses_amount": "tổn thất sản phẩm đạt",
@@ -150,6 +151,7 @@ export default {
     "mobile": "bản điện thoại",
     "desktop": "bản pc",
     "please_enter_content": "Vui lòng nhập nội dung",
+    "please_enter_the_image_url": "Vui lòng nhập URL hình ảnh",
     "please_enter_link": "Vui lòng nhập liên kết:",
     "withdrawal_method": "cài đặt phương thức rút tiền",
     "bank": "Ngân hàng",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "Cài đặt cảnh báo",
     "sort_settings": "Cài đặt sắp xếp",
     "saba_page": "Khu vực Sabah",
-    "agent_commission_report": "Báo cáo hoa hồng đại lý"
+    "agent_commission_report": "Báo cáo hoa hồng đại lý",
+    "seo_settings": "Cài đặt liên quan đến SEO",
+    "tracking_code_configuration": "Cấu hình mã theo dõi"
   },
   "btn": {
     "query": "thông số",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "Nội dung cảnh báo",
     "alarm_type": "Loại cảnh báo"
   },
+  "seo": {
+    "head": "Mã tùy chỉnh trong phần head",
+    "body_start": "Mã tùy chỉnh ở phần đầu body",
+    "body_end": "Mã tùy chỉnh ở phần cuối body",
+    "event_homepage": "Mã theo dõi chuyển đổi_Trang chủ",
+    "event_deposit": "Mã theo dõi chuyển đổi_Gửi tiền",
+    "global": "Mã tùy chỉnh toàn cục",
+    "warning_text": "Mã tùy chỉnh của bên thứ ba tiềm ẩn rủi ro. Quản trị viên cần tự xác minh và đảm bảo nội dung script an toàn, tuân thủ. Nếu script gây ra thiệt hại cho nền tảng hoặc người chơi, GSI không chịu trách nhiệm. Nếu script gây ra sự bất ổn cho hệ thống, GSI có quyền đóng trang web và truy thu chi phí liên quan.",
+    "website_title": "Tiêu đề trang web",
+    "website_description": "Miêu tả trang web",
+    "website_thumbnail": "Hình thu nhỏ trang web",
+    "seo_configuration": "Cấu hình SEO",
+    "seo_configuration_reminder": "Một lưu ý: Hành động này sẽ thực hiện triển khai và mất một khoảng thời gian để có hiệu lực."
+  },
   "message": {
     "success": "Thành công",
     "edit_success": "Chỉnh sửa thành công",
@@ -1517,7 +1535,10 @@ export default {
     "type": "Loại",
     "product": "Sản phẩm",
     "supplier_entrance": "Cổng nhà cung cấp",
-    "link_opening_method": "Cách mở liên kết"
+    "link_opening_method": "Cách mở liên kết",
+    "add_block": "Thêm khối mới",
+    "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
+    "text_editor": "Trình chỉnh sửa văn bản"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "Chi tiết nguồn thu nhập",
     "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý",
     "cpf": "CPF",
-    "registered_ip": "Địa chỉ IP đã đăng ký"
+    "registered_ip": "Địa chỉ IP đã đăng ký",
+    "cert_expiry_date": "Thời hạn hiệu lực của chứng chỉ"
   },
   "member_customize_column": {
     "male": "giới",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Không nhập mật khẩu",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Mật khẩu mới và mật khẩu xác nhận khác nhau",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Mật khẩu cũ không đúng",
+    "A_JENKINS_BUILD_ERROR": "Việc triển khai thất bại, vui lòng thử lại",
     "A_MEMBER_EXIST": "Người dùng tồn tại",
     "A_MEMBER_NOT_EXIST": "Người dùng không tồn tại",
     "A_MEMBER_MAIL_READED": "Người dùng đã đọc thư",
