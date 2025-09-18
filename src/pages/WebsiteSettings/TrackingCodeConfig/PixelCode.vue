@@ -29,6 +29,7 @@
                   :placeholder="$t('common.please_enter_content')"
                   :type="InputType[pixelCode.type] || 'text'"
                   rows="3"
+                  autogrow
                 ></q-input>
               </div>
             </template>
