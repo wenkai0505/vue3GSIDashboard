@@ -221,7 +221,7 @@
       </q-list>
     </q-drawer>
 
-    <q-page-container class="bg-main-grey-color custom-bg">
+    <q-page-container class="custom-bg">
       <q-page>
         <router-view v-if="isLoading" />
       </q-page>
@@ -957,5 +957,9 @@
       display: flex;
       overflow: unset;
     }
+  }
+
+  .custom-bg {
+    background: linear-gradient(91.83deg, #F1F7FF 0.57%, #FFF6FF 50.28%, #F3F3FE 100%);
   }
 </style>
