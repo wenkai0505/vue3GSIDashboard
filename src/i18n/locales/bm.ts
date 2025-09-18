@@ -2433,7 +2433,7 @@ export default {
     "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik",
     "cpf": "CPF",
     "registered_ip": "IP Didaftarkan",
-    "cert_expiry_date": "လက်မှတ်၏သက်တမ်း"
+    "cert_expiry_date": "Tempoh Sah Dokumen"
   },
   "member_customize_column": {
     "male": "Lelaki",

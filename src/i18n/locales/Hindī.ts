@@ -2429,7 +2429,8 @@ export default {
     "income_source_details": "आय स्रोत विवरण",
     "member_as_agents": "सदस्य एजेंट के रूप में",
     "cpf": "सीपीएफ",
-    "registered_ip": "पंजीकृत आईपी"
+    "registered_ip": "पंजीकृत आईपी",
+    "cert_expiry_date": "दस्तावेज़ की समाप्ति"
   },
   "member_customize_column": {
     "male": "पुरुष",

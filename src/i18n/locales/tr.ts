@@ -2429,7 +2429,8 @@ export default {
     "income_source_details": "",
     "member_as_agents": "",
     "cpf": "",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": ""
   },
   "member_customize_column": {
     "male": "",

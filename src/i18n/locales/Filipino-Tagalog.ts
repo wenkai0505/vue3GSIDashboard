@@ -2431,7 +2431,7 @@ export default {
     "member_as_agents": "",
     "cpf": "",
     "registered_ip": "Nakarehistrong IP",
-    "cert_expiry_date": ""
+    "cert_expiry_date": "Bisa ng Pag-expire ng Dokumento"
   },
   "member_customize_column": {
     "male": "",
