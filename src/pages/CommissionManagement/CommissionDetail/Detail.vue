@@ -302,6 +302,7 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handlebatch
     }
   })

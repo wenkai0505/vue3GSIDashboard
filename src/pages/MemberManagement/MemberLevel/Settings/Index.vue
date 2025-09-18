@@ -839,6 +839,7 @@
       dialogLabelI18nKey: "common.sure_to_delete_member_level",
       type: DialogType.CONFIRM,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleDelete
     }
   })

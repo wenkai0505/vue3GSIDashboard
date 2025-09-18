@@ -12,15 +12,23 @@
       </q-card-section>
 
       <!-- 標頭 -->
-      <div v-if="!!slots['label']">
+      <div v-if="!!slots['label']" class="row justify-between">
         <slot name="label" />
+        <q-icon
+          size="sm"
+          name="close"
+          color="grey"
+          @click="onCancel"
+          class="cursor-pointer"
+          style="padding-right: 1rem; padding-top: 1rem"
+        />
       </div>
 
       <q-card-section v-else-if="configs.dialogLabelI18nKey" class="row justify-between">
         <div class="bold h4-bold grey">{{ $t(configs.dialogLabelI18nKey) }}</div>
         <q-icon
           v-if="props.configs.showLabelCloseBtn"
-          size="md"
+          size="sm"
           name="close"
           color="grey"
           @click="onCancel"

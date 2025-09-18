@@ -50,7 +50,7 @@
             </q-btn>
 
             <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.remove") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
@@ -100,7 +100,7 @@
             </q-btn>
 
             <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.remove") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
@@ -156,7 +156,7 @@
             </q-btn>
 
             <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.remove") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
@@ -786,17 +786,20 @@
     edit: {
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleEdit
     },
     add: {
       type: DialogType.ADD,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleAdd
     },
     remove: {
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleRemove
     }
   })

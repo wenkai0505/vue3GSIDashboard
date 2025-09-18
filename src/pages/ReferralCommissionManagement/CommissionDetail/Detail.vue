@@ -1,6 +1,6 @@
 <template>
   <SubPage :action-label-i18n-key="'common.detail'" class="q-pt-xs" :custom-back-func="onBackTo" />
-  <div class="q-pa-md">
+  <div class="q-pa-md" style="padding-top: 0">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div
@@ -443,6 +443,7 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleDistribution
     }
   })

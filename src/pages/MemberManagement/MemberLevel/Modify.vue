@@ -363,6 +363,7 @@
       dialogLabelI18nKey: "btn.batch_edit",
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleBatchEdit
     },
     singleEdit: {

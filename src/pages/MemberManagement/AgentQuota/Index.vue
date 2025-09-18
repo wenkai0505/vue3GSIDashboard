@@ -297,7 +297,8 @@
       },
       type: DialogType.EDIT,
       submitFunction: handleSubmit,
-      useActions: true
+      useActions: true,
+      showLabelCloseBtn: true
     }
   })
 
