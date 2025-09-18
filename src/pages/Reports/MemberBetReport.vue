@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <div class="row q-mb-md justify-end">
         <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
           <q-icon size="xs" name="archive" />
@@ -319,7 +319,7 @@
 
   :deep(.table-total) {
     &.q-tr {
-      background-color: #FFF9E8 !important;
+      background-color: #fff9e8 !important;
     }
   }
 </style>
