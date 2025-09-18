@@ -3,10 +3,10 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md">
-          <q-btn class="btns btn-green" @click="handleOpenDialog(1)">
+          <q-btn class="btns btn-green q-mr-sm" @click="handleOpenDialog(1)">
             {{ $t("btn.add_quota") }}
           </q-btn>
-          <q-btn class="q-ml-md btns btn-pink" @click="handleOpenDialog(2)">
+          <q-btn class="btns btn-pink" @click="handleOpenDialog(2)">
             {{ $t("btn.remove_quota") }}
           </q-btn>
 

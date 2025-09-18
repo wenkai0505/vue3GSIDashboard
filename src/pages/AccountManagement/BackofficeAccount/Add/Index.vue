@@ -1,5 +1,7 @@
 <template>
-  <SubPage action-label-i18n-key="btn.add" />
+  <div class="q-pl-md q-pr-md">
+    <SubPage action-label-i18n-key="btn.add" />
+  </div>
 
   <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
     <q-card-section>

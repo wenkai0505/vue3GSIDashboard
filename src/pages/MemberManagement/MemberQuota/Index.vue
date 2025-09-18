@@ -3,11 +3,11 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template v-slot:mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn @click="onAdd('deposit')" v-if="permission.edit" class="btns btn-green">
+          <q-btn @click="onAdd('deposit')" v-if="permission.edit" class="btns btn-green q-mr-sm">
             <q-icon class="q-mr-xs" size="xs" name="savings" />
             {{ $t("btn.manual_deposit") }}
           </q-btn>
-          <q-btn @click="onAdd('Withdraw')" v-if="permission.edit" class="q-ml-md btns btn-pink">
+          <q-btn @click="onAdd('Withdraw')" v-if="permission.edit" class="btns btn-pink">
             <q-icon class="q-mr-xs" size="xs" name="money_off" />
             {{ $t("btn.manual_withdraw") }}
           </q-btn>

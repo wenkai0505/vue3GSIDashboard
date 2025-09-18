@@ -1,6 +1,6 @@
 <template>
   <!-- 今日投注排行 -->
-  <q-card style="min-height: 406px">
+  <q-card class="full-height column">
     <q-card-section class="q-pb-none">
       <div class="text-grey-8 text-bold row items-center dash-title">
         <span>{{ datas && datas.label ? $t(datas.label) : $t("common.unknow") }}</span>
@@ -44,7 +44,7 @@
 
           <!-- 查無資料 -->
           <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm column">
+            <div class="full-width row flex-center q-gutter-sm column no_data" style="margin-top: 1.875rem">
               <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
               <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
             </div>

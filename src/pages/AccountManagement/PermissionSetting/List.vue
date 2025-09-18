@@ -3,72 +3,79 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="id" :props="props">
-                {{ props.row.id }}
-              </q-td>
-              <!--名稱-->
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
-              </q-td>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="id" :props="props">
+                  {{ props.row.id }}
+                </q-td>
+                <!--名稱-->
+                <q-td key="name" :props="props">
+                  {{ props.row.name }}
+                </q-td>
 
-              <!--備註-->
-              <q-td class="remark" key="remark" :props="props">
-                {{ props.row.remark }}
-              </q-td>
-              <!--權限內容-->
-              <q-td key="perm_count" :props="props">
-                <q-btn class="q-mr-xs btn-purple count-btn" outline @click="openPermissionDialog(props.row)">{{
-                  props.row.perm_count
-                }}</q-btn>
-              </q-td>
-              <!-- 啟/停用 -->
-              <q-td key="status" :props="props">
-                <q-toggle
-                  v-model="props.row.status"
-                  color="green"
-                  :false-value="0"
-                  :true-value="1"
-                  :disable="!permission.edit"
-                  keep-color
-                  @click="updateStatus(props.row)"
-                />
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
-                  {{ $t("btn.edit") }}
-                </q-btn>
-                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
-                  {{ $t("btn.remove") }}
-                </q-btn>
-                <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
-                  {{ $t("btn.copy") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!--備註-->
+                <q-td class="remark" key="remark" :props="props">
+                  {{ props.row.remark }}
+                </q-td>
+                <!--權限內容-->
+                <q-td key="perm_count" :props="props">
+                  <q-btn class="q-mr-xs color_blue count-btn" outline @click="openPermissionDialog(props.row)">{{
+                    props.row.perm_count
+                  }}</q-btn>
+                </q-td>
+                <!-- 啟/停用 -->
+                <q-td key="status" :props="props">
+                  <q-toggle
+                    v-model="props.row.status"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
+                    :false-value="0"
+                    :true-value="1"
+                    keep-color
+                    :disable="!permission.edit"
+                    @update:model-value="updateStatus(props.row)"
+                  />
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props" v-if="permission.edit">
+                  <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onEdit(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn flat fab-mini icon="content_copy" class="copy" @click="onCopy(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn flat fab-mini icon="delete" class="del" @click="onRemove(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -76,13 +83,15 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_permission_content") }}</div>
+      <div class="text-red q-mb-lg">{{ $t("table_header.delete_permission_content") }}</div>
     </template>
   </dialog-comp>
   <!-- 彈窗 -->
   <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading" max-width="62rem">
     <template #label>
-      <div>{{ $t("table_header.permission_content") }}</div>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("table_header.permission_content") }}</div>
+      </div>
     </template>
     <template #mainContent>
       <q-card class="custom-modal">
@@ -93,14 +102,20 @@
               v-for="(item, index) in dialogData.view.permissionList"
               :key="item.id"
             >
-              <div class="custom-box-label">
-                {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+              <div class="flex-column-top">
+                <div class="custom-box">
+                  <div class="custom-box-label h4-bold bold q-mb-sm">
+                    {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+                  </div>
+                </div>
               </div>
 
               <div class="flex-column">
-                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id">
-                  {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
-                  <div class="custom-edit">
+                <div class="custom-box2" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id">
+                  <span class="h6-bold">{{
+                    $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow")
+                  }}</span>
+                  <div class="custom-edit grey">
                     <template v-if="menu.actions.edit !== undefined">
                       <span class="btn_green" v-if="menu.actions.edit">{{ $t("common.editable") }}</span
                       ><span class="btn_red" v-else>{{ $t("common.not_editable") }}</span>
@@ -288,6 +303,7 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleRemove
     }
   })
@@ -418,35 +434,41 @@
   .flex-column {
     display: flex;
     flex-direction: column;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
-  }
-
-  .custom-label {
-    color: black;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
   }
 
   .custom-box-label {
-    font-family: Noto Sans TC;
-    font-size: 14px;
-    font-weight: 500;
     line-height: 20px;
     letter-spacing: 0em;
     text-align: left;
+    color: #086eff;
   }
 
   .custom-box {
     border: none;
     border-radius: 0px;
-    margin-bottom: 4px;
-    padding: 2px 8px;
     text-align: left;
-    padding-top: 7px;
-    padding-bottom: 7px;
-    padding-left: 15px;
-    border-bottom: 1px solid #c2c2ca;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
   }
-  .custom-box:last-child {
+
+  .custom-box2 {
+    border: none;
+    border-radius: 0px;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px;
+  }
+
+  .custom-box:last-child,
+  .custom-box2:last-child {
     border-bottom: none;
   }
   .custom-edit {
@@ -457,7 +479,7 @@
     }
   }
   .btn_green {
-    color: #26bf94;
+    color: #00bf95;
   }
   .btn_red {
     color: #ff4343;
@@ -466,7 +488,7 @@
     display: grid;
     align-items: start;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 20px;
   }
 
   .remark {

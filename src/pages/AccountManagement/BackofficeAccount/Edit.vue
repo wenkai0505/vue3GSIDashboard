@@ -1,246 +1,208 @@
 <template>
-  <div class="q-pa-md">
-    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
-      <q-form>
-        <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("common.edit_account") }}</div>
+  <div class="q-pa-md" style="padding-top: 0">
+    <q-card class="editWrapper_v2 bg-white">
+      <q-form style="padding-left: 6%; padding-right: 6%; max-width: 73rem" class="q-mx-auto">
+        <q-card-section class="q-pt-lg">
+          <div class="bold h1-bold text-center grey">{{ $t("common.edit_account") }}</div>
         </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
-        </q-card-section>
-        <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md">
-            <div class="col-6">
+        <div class="row q-col-gutter-md edit_area_style1 q-mb-md">
+          <q-card-section class="q-pb-sm col-12">
+            <div class="h4-bold bold grey flex justify-center">{{ $t("common.account_info") }}</div>
+          </q-card-section>
+          <q-card class="col-6 bg-transparent q-mb-sm">
+            <p class="h7-bold input-title">{{ $t("table_header.account") }}</p>
+
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
               <q-input
                 v-model="form.account"
                 outlined
                 readonly
                 stack-label
-                :label="$t('table_header.account')"
+                class="default-input"
                 :placeholder="$t('common.please_enter_content')"
               />
-            </div>
-            <div class="col-6">
+            </q-card-actions>
+          </q-card>
+          <q-card class="col-6 bg-transparent q-mb-sm">
+            <p class="h7-bold input-title">{{ $t("common.change_password") }}</p>
+
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
               <q-input
                 v-model="form.password"
                 outlined
                 type="password"
                 stack-label
                 :loading="spinShow"
-                :label="$t('common.change_password')"
+                class="default-input"
                 :placeholder="$t('common.please_enter_content')"
               />
-            </div>
-            <div class="col-4">
+            </q-card-actions>
+          </q-card>
+          <q-card class="col-6 bg-transparent q-mb-sm">
+            <p class="h7-bold input-title">{{ $t("table_header.name") }}</p>
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
               <q-input
                 v-model="form.name"
                 outlined
                 stack-label
                 :loading="spinShow"
-                :label="$t('table_header.name')"
+                class="default-input"
                 :placeholder="$t('common.please_enter_content')"
               />
-            </div>
-            <div class="col-4">
+            </q-card-actions>
+          </q-card>
+          <q-card class="col-6 bg-transparent q-mb-sm">
+            <p class="h7-bold input-title">{{ $t("table_header.phone_number") }}</p>
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
               <q-input
                 v-model="form.phone"
                 outlined
                 stack-label
                 :loading="spinShow"
-                :label="$t('table_header.phone_number')"
+                class="default-input"
                 :placeholder="$t('common.please_enter_content')"
               />
-            </div>
-            <div class="col-4">
+            </q-card-actions>
+          </q-card>
+          <q-card class="col-6 bg-transparent q-mb-sm">
+            <p class="h7-bold input-title">{{ $t("table_header.email") }}</p>
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
               <q-input
                 v-model="form.email"
                 outlined
                 stack-label
                 :loading="spinShow"
-                :label="$t('table_header.email')"
+                class="default-input"
                 :placeholder="$t('common.please_enter_content')"
               />
-            </div>
-            <div class="col-12">
+            </q-card-actions>
+          </q-card>
+          <q-card class="col-12 bg-transparent q-mb-sm">
+            <p class="h7-bold input-title">{{ $t("table_header.remark") }}</p>
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
               <q-input
                 v-model="form.remark"
                 outlined
                 stack-label
                 :loading="spinShow"
                 type="textarea"
-                :label="$t('table_header.remark')"
                 :placeholder="$t('common.please_enter_content')"
+                style="width: 100%"
               />
-            </div>
+            </q-card-actions>
+          </q-card>
+          <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+            <p class="h7-bold input-title">{{ $t("table_header.status") }}</p>
 
-            <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-              <q-card-section class="text-black q-pa-sm">
-                <div>{{ $t("table_header.status") }}</div>
-              </q-card-section>
-
-              <q-card-actions align="left">
-                <!--<q-btn-toggle
-                  v-model="form.enable_or_disable"
-                  toggle-color="main-color"
-                  :options="[
-                    {
-                      label: t('common.enable'),
-                      value: 0
-                    },
-                    { label: t('common.disable'), value: 1 }
-                  ]"
-                />-->
-                <div class="enable">
-                  <q-toggle
-                    v-model="form.enabled"
-                    :color="form.enabled ? 'positive' : 'negative'"
-                    :false-value="false"
-                    :true-value="true"
-                    stack-label
-                    :loading="spinShow"
-                    :label="form.enabled ? $t('common.enable') : $t('common.disable')"
-                  />
-                </div>
-              </q-card-actions>
-            </q-card>
-            <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-              <q-card-section class="text-black q-pa-sm">
-                <div>{{ $t("query_params.account_status") }}</div>
-              </q-card-section>
-
-              <q-card-actions align="left">
-                <q-btn-toggle
-                  v-model="form.is_ban"
-                  toggle-color="main-color"
-                  :options="[
-                    { label: $t('common.un_frozen'), value: false },
-                    { label: $t('common.frozen'), value: true }
-                  ]"
-                />
-              </q-card-actions>
-            </q-card>
-            <!-- <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-              <q-card-section class="text-black q-pa-sm">
-                <div>{{ $t("common.verify_binding") }}</div>
-              </q-card-section>
-
-              <q-card-actions align="left">
-                <q-btn-toggle
-                  v-model="form.verify_binding"
-                  toggle-color="main-color"
-                  :options="[
-                    { label: t('common.binding'), value: true },
-                    { label: t('common.unbind'), value: false }
-                  ]"
-                />
-              </q-card-actions>
-              <q-btn
-                color="primary"
-                :label="$t('common.unbind')"
-                @click="onUnbind"
-                :disable="!form.ga_binded"
-                class="q-mt-sm"
-              />
-            </q-card> -->
-
-            <!-- <div class="col-6 col-md-3 col-lg-auto">
-              <q-toggle
-                v-model="form.enable_or_disable"
-                :color="form.enable_or_disable ? 'positive' : 'negative'"
-                :false-value="0"
-                :true-value="1"
-
-                stack-label
-                :loading="spinShow"
-                :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
-              />
-            </div>-->
-          </div>
-        </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">{{ $t("common.permission_information") }}</div>
-        </q-card-section>
-        <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md">
-            <div class="col-4 p_select">
-              <span>{{ $t("query_params.permission_level") }}</span>
-              <q-select
-                v-model="form.role_id"
-                outlined
-                emit-value
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
+              <q-btn-toggle
+                v-model="form.enabled"
+                class="btn_toggle_style"
+                toggle-color="primary"
+                unelevated
+                rounded
                 map-options
-                :options="dropdownData.permissionLevelList"
-                @update:model-value="updateLevel"
+                :options="[
+                  { label: $t('common.enable'), value: true },
+                  { label: $t('common.disable'), value: false }
+                ]"
               />
-            </div>
-          </div>
-        </q-card-section>
+            </q-card-actions>
+          </q-card>
+          <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+            <p class="h7-bold input-title">{{ $t("query_params.account_status") }}</p>
 
-        <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md">
-            <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6">
-              <div class="flex-column-top">
-                <div class="custom-box">
-                  <div class="custom-box-label">
-                    {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
-                  </div>
-                </div>
-              </div>
-              <div class="flex-column">
-                <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
-                  <div class="custom-box-label2">
-                    {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
-                  </div>
-                  <div class="custom-edit">
-                    <!--<span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{
-                      $t("common.edit")
-                    }}</span>
-
-                    <span class="btn_green q-mr-md" v-if="menu.actions.view !== undefined">{{
-                      $t("common.check")
-                    }}</span>
-
-                    <span class="btn_green q-mr-md" v-if="menu.actions.export !== undefined">{{
-                      $t("common.export")
-                    }}</span>-->
-                    <q-checkbox
-                      v-if="menu.actions.edit !== undefined"
-                      v-model="menu.actions.edit"
-                      :label="$t('common.edit')"
-                      color="main-color"
-                      :disable="true"
-                    />
-                    <q-checkbox
-                      v-if="menu.actions.view !== undefined"
-                      v-model="menu.actions.view"
-                      :label="$t('common.check')"
-                      color="main-color"
-                      :disable="true"
-                    />
-                    <q-checkbox
-                      v-if="menu.actions.export !== undefined"
-                      v-model="menu.actions.export"
-                      :label="$t('common.export')"
-                      color="main-color"
-                      :disable="true"
-                    />
-                  </div>
-                </div>
+            <q-card-actions class="q-px-none q-py-none h7-bold grey">
+              <q-btn-toggle
+                v-model="form.is_ban"
+                class="btn_toggle_style"
+                toggle-color="primary"
+                unelevated
+                rounded
+                map-options
+                :options="[
+                  { label: $t('common.un_frozen'), value: false },
+                  { label: $t('common.frozen'), value: true }
+                ]"
+              />
+            </q-card-actions>
+          </q-card>
+        </div>
+        <div class="row q-col-gutter-md q-mb-md edit_area_style1">
+          <q-card-section class="q-pb-sm col-12">
+            <div class="h4-bold bold grey flex justify-center">{{ $t("common.permission_information") }}</div>
+          </q-card-section>
+          <div style="width: 97%">
+            <div class="row">
+              <div class="col-6 p_select column">
+                <span class="h7-bold q-mb-xs">{{ $t("query_params.permission_level") }}</span>
+                <q-select
+                  v-model="form.role_id"
+                  outlined
+                  emit-value
+                  map-options
+                  :options="dropdownData.permissionLevelList"
+                  @update:model-value="updateLevel"
+                  class="default-input"
+                />
               </div>
             </div>
           </div>
-        </q-card-section>
+          <q-card-section class="q-pt-xs q-mt-lg" style="padding-right: 0px">
+            <div class="row q-col-gutter-md">
+              <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6 q-mb-md">
+                <div class="flex-column-top">
+                  <div class="custom-box">
+                    <div class="custom-box-label h4-bold bold q-mb-sm">
+                      {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-column ckeckbox-style">
+                  <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box2">
+                    <span class="h6-bold">{{
+                      $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow")
+                    }}</span>
+                    <div class="custom-edit grey">
+                      <!--<span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{ $t("common.edit") }}</span>
 
+                <span class="btn_green q-mr-md" v-if="menu.actions.view !== undefined">{{ $t("common.check") }}</span>
+
+                <span class="btn_green q-mr-md" v-if="menu.actions.export !== undefined">{{
+                  $t("common.export")
+                }}</span>-->
+                      <q-checkbox
+                        v-if="menu.actions.edit !== undefined"
+                        v-model="menu.actions.edit"
+                        :label="$t('common.edit')"
+                        color="main-color"
+                        :disable="true"
+                        class="q-mr-sm"
+                      />
+                      <q-checkbox
+                        v-if="menu.actions.view !== undefined"
+                        v-model="menu.actions.view"
+                        :label="$t('common.check')"
+                        color="main-color"
+                        :disable="true"
+                        class="q-mr-sm"
+                      />
+                      <q-checkbox
+                        v-if="menu.actions.export !== undefined"
+                        v-model="menu.actions.export"
+                        :label="$t('common.export')"
+                        color="main-color"
+                        :disable="true"
+                        class="q-mr-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </q-card-section>
+        </div>
         <q-card-actions class="q-py-md" align="center">
-          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-            {{ $t("btn.cancel") }}
-          </q-btn>
           <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
@@ -248,6 +210,7 @@
       </q-form>
     </q-card>
   </div>
+
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="unbindDialog" :configs="dialogConfigs.unbind" :loading="unbindLoading">
     <template #mainContent>
@@ -499,27 +462,6 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
-  .p_select {
-    display: flex;
-    span {
-      align-items: center;
-      display: flex;
-      margin-right: 15px;
-    }
-    ::v-deep(.q-select) {
-      width: 55%;
-    }
-  }
-  ::v-deep(.q-textarea .q-field__control) {
-    height: 56px;
-  }
-  ::v-deep(.q-select .q-field__control) {
-    height: 56px;
-  }
-
-  ::v-deep(.q-checkbox.disabled) {
-    opacity: 1 !important;
-  }
 
   .bg-transparent {
     box-shadow: none;
@@ -529,36 +471,41 @@
   .flex-column {
     display: flex;
     flex-direction: column;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
   }
 
   .custom-box-label {
-    font-family: Noto Sans TC;
-    font-size: 14px;
-    font-weight: 500;
     line-height: 20px;
     letter-spacing: 0em;
     text-align: left;
-    margin-bottom: 12px;
+    color: #086eff;
   }
 
   .custom-box {
     border: none;
     border-radius: 0px;
-    margin-bottom: 4px;
-    padding: 2px 8px;
     text-align: left;
-    cursor: pointer;
-    padding-top: 7px;
-    padding-bottom: 7px;
-    padding-left: 15px;
-    border-bottom: 1px solid #c2c2ca;
+    border-bottom: 1px solid #e5e5e5;
     align-items: center;
     display: flex;
     justify-content: space-between;
   }
-  .custom-box:last-child {
+
+  .custom-box2 {
+    border: none;
+    border-radius: 0px;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px;
+  }
+
+  .custom-box:last-child,
+  .custom-box2:last-child {
     border-bottom: none;
   }
   .enable {

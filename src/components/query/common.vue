@@ -9,7 +9,7 @@
           </div>
 
           <!-- 靠右 -->
-          <q-btn fab-mini flat color="dark" size="xs" class="q-px-md" @click="store.toggleVisible">
+          <q-btn fab-mini flat size="xs" class="q-px-md visible_btn" @click="store.toggleVisible">
             {{ $t(`btn.${visible ? "hide" : "show"}`) }}
             <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
           </q-btn>
@@ -1002,5 +1002,8 @@
       width: auto;
       //min-width: 370px;
     }
+  }
+  .visible_btn {
+    color: #858585;
   }
 </style>

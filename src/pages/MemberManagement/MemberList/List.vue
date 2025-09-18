@@ -10,25 +10,25 @@
             dense
             emit-value
             map-options
-            class="q-mr-md currency-select"
+            class="q-mr-sm currency-select"
             style="min-width: 4.6875rem"
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="handleCurrency"
             :loading="spinShow"
           />
-          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue">
+          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue q-mr-sm">
             <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
           </q-btn>
           <q-btn
             :label="$t('btn.batch_enable')"
-            class="q-ml-md btns btn-green"
+            class="q-mr-sm btns btn-green"
             v-if="permission.edit"
             @click="onBatch(1)"
           />
           <q-btn
             :label="$t('btn.batch_disable')"
-            class="q-ml-md btns btn-pink"
+            class="q-mr-sm btns btn-pink"
             v-if="permission.edit"
             @click="onBatch(2)"
           />

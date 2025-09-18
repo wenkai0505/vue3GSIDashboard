@@ -21,7 +21,7 @@
           <q-btn :ripple="false" unelevated text-color="white" size="md" class="country">
             <!--<img :src="useGetFlagImg(selectedLanguage)" width="24" class="flag" />-->
             <img src="~assets/images/common/earth.svg" />
-            <q-menu class="dropdownWrapper" anchor="bottom middle" self="top middle">
+            <q-menu class="dropdownWrapper dropdownTop" anchor="bottom middle" self="top middle">
               <q-list>
                 <q-item
                   v-for="lang in availableLanguages"
@@ -909,6 +909,9 @@
       }
     }
   }
+  .dropdownTop {
+    top: 3.125rem !important;
+  }
 
   .language-select > div {
     box-shadow: none;
@@ -940,7 +943,7 @@
         overflow-x: scroll;
       }
       .q-tab {
-        color: #9e9e9e; // 預設灰色
+        color: #858585; // 預設灰色
       }
       .q-tab--active {
         color: #086eff !important; // 選中藍色

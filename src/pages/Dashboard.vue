@@ -10,7 +10,7 @@
   <div class="q-pa-md" v-else>
     <div
       v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
-      class="row q-col-gutter-lg"
+      class="row q-col-gutter-lg items-stretch"
     >
       <div class="col-12 col-md-6 column">
         <!-- 今日存提款統計板 -->
@@ -76,8 +76,8 @@
         </q-card>
       </div>
       <!-- 右側：表格 -->
-      <div class="col-12 col-md-6">
-        <q-card class="q-mb-md rankCard q-mr-auto">
+      <div class="col-12 col-md-6 flex">
+        <q-card class="q-mb-md rankCard q-mr-auto" style="width: 100%">
           <!-- 今日熱門供應商 -->
           <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
             <Supplier :datas="rankTableData[RankEnum.Supplier]" />
@@ -121,8 +121,8 @@
         </q-card-section>
 
         <!-- 圖表 e-chart -->
-        <q-card-section class="q-pa-md">
-          <div class="q-px-xl">
+        <q-card-section class="q-pa-md" style="padding-bottom: 0px">
+          <div>
             <q-btn
               v-for="(range, key) in statisticsRangeList"
               :key="key"

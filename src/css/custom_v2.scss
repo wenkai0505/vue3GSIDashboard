@@ -388,9 +388,11 @@ div:has(.side-menu-icon) {
       border-radius: 5px;
 
       &:before {
-        border: 1px solid rgba(0, 0, 0, 0.24);
+        border: 1px solid #e5e5e5;
         transition: border-color 0.36s cubic-bezier(0.4, 0, 0.2, 1);
       }
+
+      &:after {}
 
       &:hover:before {}
     }
@@ -502,6 +504,10 @@ div:has(.side-menu-icon) {
   border-radius: 4px;
 }
 
+.mr-10 {
+  margin-right: 10px;
+}
+
 .status_label {
   border-radius: 6.25rem;
   padding-top: .3125rem;
@@ -583,6 +589,7 @@ div:has(.side-menu-icon) {
   font-size: 0.875rem;
   min-height: unset;
   line-height: 0;
+  border-radius: 4px;
   background: rgba(239, 247, 255, 1) !important;
 }
 
@@ -1179,6 +1186,10 @@ div:has(.side-menu-icon) {
 
 .no_data {
   padding-bottom: 1.25rem;
+
+  p {
+    color: #858585;
+  }
 }
 
 .required-dot {
