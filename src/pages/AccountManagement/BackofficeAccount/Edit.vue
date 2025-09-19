@@ -148,7 +148,7 @@
               </div>
             </div>
           </div>
-          <q-card-section class="q-pt-xs q-mt-lg" style="padding-right: 0px">
+          <q-card-section class="q-pt-xs q-mt-lg" style="padding-right: 0px; width: 100%">
             <div class="row q-col-gutter-md">
               <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6 q-mb-md">
                 <div class="flex-column-top">
@@ -508,14 +508,7 @@
   .custom-box2:last-child {
     border-bottom: none;
   }
-  .enable {
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
-    padding-right: 20px;
-  }
-  ::v-deep(.q-checkbox__inner) {
-    font-size: 36px;
-  }
+
   .custom-edit {
     width: 60%;
     display: flex;
