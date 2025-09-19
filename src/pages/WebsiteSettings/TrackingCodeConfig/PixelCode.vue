@@ -97,7 +97,9 @@
   const splitterModel = ref(100)
 
   const form = reactive<Request.PutPixelCodes>({
-    pixel_codes: []
+    pixel_codes: enumOrder
+      .map((type) => ({ type, content: "", is_enabled: false }))
+      .filter((item: Response.PixelCode) => ShowItem[item.type])
   })
 
   const handelGetPixelCodes = async () => {
