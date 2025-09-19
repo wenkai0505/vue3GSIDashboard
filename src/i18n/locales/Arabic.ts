@@ -121,6 +121,7 @@ export default {
     "day": "يوم",
     "every_season_tip": "كل يناير وأبريل ويوليو وأكتوبر",
     "every_half_tip": "كل يناير ويوليو",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "إعداد الشروط",
     "member_profit_reaches": "أرباح العضو تصل إلى",
     "member_losses_amount": "خسائر المنتج تصل إلى",
@@ -381,7 +382,7 @@ export default {
     "above_limit": "أعلى من الحد",
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "حد الشحن",
+    "stored_value_limit": "حد القيمة المخزنة",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -1361,6 +1362,7 @@ export default {
     "alarm_content": "محتوى التنبيه",
     "alarm_type": "نوع التنبيه"
   },
+  "seo": {},
   "message": {
     "success": "تمت العملية بنجاح",
     "edit_success": "تم التعديل بنجاح",
@@ -2428,7 +2430,8 @@ export default {
     "income_source_details": "تفاصيل مصدر الدخل",
     "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
     "cpf": "CPF",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": "مدة صلاحية الشهادة"
   },
   "member_customize_column": {
     "male": "ذكر",

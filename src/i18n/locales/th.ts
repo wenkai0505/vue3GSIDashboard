@@ -121,6 +121,7 @@ export default {
     "day": "วัน",
     "every_season_tip": "ทุกเดือนมกราคม、เม.ย.、ก.ค. และต.ค",
     "every_half_tip": "ทุกเดือน ม.ค. และ ก.ค",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "การตั้งค่าเงื่อนไข",
     "member_profit_reaches": "การเข้าถึงผลกำไรของสมาชิก",
     "member_losses_amount": "จำนวนสมาชิกเสีย",
@@ -150,6 +151,7 @@ export default {
     "mobile": "มือถือ",
     "desktop": "เดสก์ท็อป",
     "please_enter_content": "กรุณากรอกเนื้อหา",
+    "please_enter_the_image_url": "กรุณากรอก URL ของรูปภาพ",
     "please_enter_link": "กรุณาใส่ลิงค์:",
     "withdrawal_method": "วิธีการถอนเงิน",
     "bank": "ธนาคาร",
@@ -386,7 +388,7 @@ export default {
     "above_limit": "สูงกว่าขีดจำกัด",
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "วงเงินเติมเงิน",
+    "stored_value_limit": "ขีดจำกัดมูลค่าที่จัดเก็บ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "การตั้งค่าการแจ้งเตือน",
     "sort_settings": "Cài đặt sắp xếp",
     "saba_page": "โซนซาบะฮ์",
-    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน"
+    "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
+    "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
+    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "เนื้อหาการแจ้งเตือน",
     "alarm_type": "ประเภทการแจ้งเตือน"
   },
+  "seo": {
+    "head": "โค้ดกำหนดเองในส่วน head",
+    "body_start": "โค้ดกำหนดเองตอนเริ่ม body",
+    "body_end": "โค้ดกำหนดเองตอนท้าย body",
+    "event_homepage": "โค้ดติดตาม Conversion_หน้าแรก",
+    "event_deposit": "โค้ดติดตาม Conversion_การฝากเงิน",
+    "global": "โค้ดกำหนดเองแบบ Global",
+    "warning_text": "การใช้สคริปต์ของบุคคลที่สามมีความเสี่ยงแฝง โปรดให้ผู้ดูแลเว็บไซต์ตรวจสอบและยืนยันด้วยตนเองว่าข้อมูลของสคริปต์ปลอดภัยและเป็นไปตามข้อกำหนด หากสคริปต์นั้นก่อให้เกิดความเสียหายแก่แพลตฟอร์มหรือผู้เล่น GSI จะไม่รับผิดชอบใด ๆ หากสคริปต์ก่อให้เกิดความไม่เสถียรในระบบแพลตฟอร์ม GSI มีสิทธิ์ปิดเว็บไซต์และเรียกเก็บค่าใช้จ่ายที่เกี่ยวข้อง",
+    "website_title": "ชื่อเว็บไซต์",
+    "website_description": "คำอธิบายเว็บไซต์",
+    "website_thumbnail": "ภาพขนาดย่อเว็บไซต์",
+    "seo_configuration": "การตั้งค่า SEO",
+    "seo_configuration_reminder": "แจ้งเตือน: การดำเนินการนี้จะทำการดีพลอยและใช้เวลาสักระยะจึงจะมีผล"
+  },
   "message": {
     "success": "ความสำเร็จ",
     "edit_success": "แก้ไขความสำเร็จ",
@@ -1517,7 +1535,10 @@ export default {
     "type": "ประเภท",
     "product": "ผลิตภัณฑ์",
     "supplier_entrance": "ทางเข้าผู้จัดหา",
-    "link_opening_method": "วิธีการเปิดลิงก์"
+    "link_opening_method": "วิธีการเปิดลิงก์",
+    "add_block": "เพิ่มบล็อก",
+    "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
+    "text_editor": "เครื่องมือแก้ไขข้อความ"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "รายละเอียดแหล่งรายได้",
     "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ",
     "cpf": "CPF",
-    "registered_ip": "IP ที่ลงทะเบียน"
+    "registered_ip": "IP ที่ลงทะเบียน",
+    "cert_expiry_date": "ระยะเวลาที่ใบรับรองมีผลใช้บังคับ"
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "ไม่ได้ระบุรหัสผ่าน",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "รหัสผ่านใหม่และยืนยันรหัสผ่านแตกต่างกัน",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "รหัสผ่านเดิมไม่ถูกต้อง",
+    "A_JENKINS_BUILD_ERROR": "การดีพลอยล้มเหลว กรุณาลองอีกครั้ง",
     "A_MEMBER_EXIST": "มีผู้ใช้อยู่แล้ว",
     "A_MEMBER_NOT_EXIST": "ผู้ใช้ไม่มีอยู่",
     "A_MEMBER_MAIL_READED": "ผู้ใช้ได้อ่านจดหมายแล้ว",

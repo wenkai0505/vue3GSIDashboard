@@ -121,6 +121,7 @@ export default {
     "day": "दिन",
     "every_season_tip": "प्रत्येक तिमाही सुझाव",
     "every_half_tip": "प्रत्येक छमाही सुझाव",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "शर्त सेटिंग",
     "member_profit_reaches": "सदस्य लाभ पहुंचता है",
     "member_losses_amount": "सदस्य की हानि राशि",
@@ -381,7 +382,7 @@ export default {
     "above_limit": "सीमा से अधिक",
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
-    "stored_value_limit": "रिचार्ज सीमा",
+    "stored_value_limit": "संग्रहीत मान सीमा",
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",
@@ -1361,6 +1362,7 @@ export default {
     "alarm_content": "चेतावनी सामग्री",
     "alarm_type": "चेतावनी प्रकार"
   },
+  "seo": {},
   "message": {
     "success": "सफल",
     "edit_success": "संपादन सफल",
@@ -2427,7 +2429,8 @@ export default {
     "income_source_details": "आय स्रोत विवरण",
     "member_as_agents": "सदस्य एजेंट के रूप में",
     "cpf": "सीपीएफ",
-    "registered_ip": "पंजीकृत आईपी"
+    "registered_ip": "पंजीकृत आईपी",
+    "cert_expiry_date": "दस्तावेज़ की समाप्ति"
   },
   "member_customize_column": {
     "male": "पुरुष",

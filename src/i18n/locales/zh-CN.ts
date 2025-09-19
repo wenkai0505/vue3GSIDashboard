@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "每 01、04、07、10 月",
     "every_half_tip": "每 01、07 月",
+    "instagram_onload": "载入 Instagram 贴文中...",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員盈利達",
     "member_losses_amount": "产品亏损达",
@@ -150,6 +151,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_the_image_url": "请输入图片网址",
     "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "告警設定",
     "sort_settings": "排序设置",
     "saba_page": "沙巴专区",
-    "agent_commission_report": "代理佣金报表"
+    "agent_commission_report": "代理佣金报表",
+    "seo_settings": "SEO相关设置",
+    "tracking_code_configuration": "追踪代码配置"
   },
   "btn": {
     "query": "筛选",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "告警内容",
     "alarm_type": "告警类型"
   },
+  "seo": {
+    "head": "head区块自定义代码",
+    "body_start": "body起始区块自定义代码",
+    "body_end": "body结尾区块自定义代码",
+    "event_homepage": "转换追踪事件码_首页",
+    "event_deposit": "转换追踪事件码_存款",
+    "global": "全域自定义代码",
+    "warning_text": "使用第三方脚本存在潜在风险，请站长自行验证与确认脚本内容安全合规，若该三方脚本产生任何平台与玩家损失，GSI不承担任何责任，若该三方脚本对平台系统产生了不稳定的情况，GSI有权关闭站台，并追讨相关费用。",
+    "website_title": "网站标题",
+    "website_description": "网站描述",
+    "website_thumbnail": "网站缩图",
+    "seo_configuration": "SEO配置",
+    "seo_configuration_reminder": "提醒：此操作会执行部署运作，需要时间生效。"
+  },
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
@@ -1517,7 +1535,10 @@ export default {
     "type": "类型",
     "product": "产品",
     "supplier_entrance": "供应商入口",
-    "link_opening_method": "链接开启方式"
+    "link_opening_method": "链接开启方式",
+    "add_block": "新增区块",
+    "click_or_drag_to_add": "点击或拖曳即可新增",
+    "text_editor": "文字编辑器"
   },
   "action_type": {
     "deposit": "存款",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "收入来源详情",
     "member_as_agents": "會員註冊自動成為代理",
     "cpf": "CPF",
-    "registered_ip": "注册 IP"
+    "registered_ip": "注册 IP",
+    "cert_expiry_date": "证件效期"
   },
   "member_customize_column": {
     "male": "男",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "未指定密码",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新密码和确认密码不同",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "旧密码不正确",
+    "A_JENKINS_BUILD_ERROR": "部署失败，请重新尝试",
     "A_MEMBER_EXIST": "用户存在",
     "A_MEMBER_NOT_EXIST": "用户不存在",
     "A_MEMBER_MAIL_READED": "用户已读信件",

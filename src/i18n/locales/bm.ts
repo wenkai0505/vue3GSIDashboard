@@ -121,6 +121,7 @@ export default {
     "day": "Hari",
     "every_season_tip": "Setiap Jan, Apr, Jul dan Okt",
     "every_half_tip": "Setiap Jan dan Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Tetapan Syarat",
     "member_profit_reaches": "Keuntungan Ahli Mencapai",
     "member_losses_amount": "Kerugian Produk Mencapai",
@@ -383,7 +384,7 @@ export default {
     "above_limit": "Melebihi had",
     "waring_below_tip": "Batas semasa di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas semasa di atas <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "Had Tambah Nilai",
+    "stored_value_limit": "Had nilai tersimpan",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -1363,6 +1364,7 @@ export default {
     "alarm_content": "Kandungan Amaran",
     "alarm_type": "Jenis Amaran"
   },
+  "seo": {},
   "message": {
     "success": "Berjaya",
     "edit_success": "Edit Berjaya",
@@ -2430,7 +2432,8 @@ export default {
     "income_source_details": "Butiran Sumber Pendapatan",
     "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik",
     "cpf": "CPF",
-    "registered_ip": "IP Didaftarkan"
+    "registered_ip": "IP Didaftarkan",
+    "cert_expiry_date": "Tempoh Sah Dokumen"
   },
   "member_customize_column": {
     "male": "Lelaki",

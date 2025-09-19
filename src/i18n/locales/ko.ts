@@ -121,6 +121,7 @@ export default {
     "day": "",
     "every_season_tip": "",
     "every_half_tip": "",
+    "instagram_onload": "",
     "condition_setting": "",
     "member_profit_reaches": "",
     "member_losses_amount": "",
@@ -150,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_the_image_url": "이미지 URL을 입력하세요",
     "please_enter_link": "",
     "withdrawal_method": "",
     "bank": "",
@@ -386,7 +388,7 @@ export default {
     "above_limit": "제한 초과",
     "waring_below_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 미만입니다",
     "waring_above_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 초과입니다",
-    "stored_value_limit": "충전 한도",
+    "stored_value_limit": "저장 값 제한",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "알림 설정",
     "sort_settings": "정렬 설정",
     "saba_page": "사바 지역",
-    "agent_commission_report": "대리점 수수료 보고서"
+    "agent_commission_report": "대리점 수수료 보고서",
+    "seo_settings": "SEO 관련 설정",
+    "tracking_code_configuration": "추적 코드 구성"
   },
   "btn": {
     "query": "",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "경고 내용",
     "alarm_type": "경고 유형"
   },
+  "seo": {
+    "head": "head 영역 사용자 지정 코드",
+    "body_start": "body 시작 부분 사용자 지정 코드",
+    "body_end": "body 끝 부분 사용자 지정 코드",
+    "event_homepage": "전환 추적 코드_홈",
+    "event_deposit": "전환 추적 코드_입금",
+    "global": "전역 사용자 지정 코드",
+    "warning_text": "서드파티 스크립트를 사용하는 것은 잠재적인 위험이 있습니다. 사이트 관리자는 스크립트 내용이 안전하고 규정을 준수하는지 직접 확인해야 합니다. 해당 스크립트로 인해 플랫폼이나 플레이어에게 손실이 발생하더라도 GSI는 어떠한 책임도 지지 않습니다. 스크립트가 플랫폼 시스템의 불안정을 초래할 경우, GSI는 사이트를 종료하고 관련 비용을 청구할 권리가 있습니다.",
+    "website_title": "웹사이트 제목",
+    "website_description": "웹사이트 설명",
+    "website_thumbnail": "웹사이트 썸네일",
+    "seo_configuration": "SEO 구성",
+    "seo_configuration_reminder": "알림: 이 작업은 배포를 실행하며 적용되기까지 시간이 걸릴 수 있습니다."
+  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1517,7 +1535,10 @@ export default {
     "type": "유형",
     "product": "제품",
     "supplier_entrance": "공급업체 입구",
-    "link_opening_method": "링크 열기 방식"
+    "link_opening_method": "링크 열기 방식",
+    "add_block": "블록 추가",
+    "click_or_drag_to_add": "클릭하거나 드래그하여 추가",
+    "text_editor": "Văn bản 편집기"
   },
   "action_type": {
     "deposit": "",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "소득원 세부사항",
     "member_as_agents": "",
     "cpf": "CPF",
-    "registered_ip": "등록된 IP"
+    "registered_ip": "등록된 IP",
+    "cert_expiry_date": "증명서 유효기간"
   },
   "member_customize_column": {
     "male": "남성",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "비밀번호가 지정되지 않았습니다.",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "새 비밀번호와 비밀번호 확인이 다릅니다.",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "이전 비밀번호가 올바르지 않습니다.",
+    "A_JENKINS_BUILD_ERROR": "배포 실패, 다시 시도해주세요",
     "A_MEMBER_EXIST": "사용자가 존재합니다.",
     "A_MEMBER_NOT_EXIST": "사용자가 존재하지 않습니다.",
     "A_MEMBER_MAIL_READED": "사용자가 편지를 읽었습니다.",
@@ -2762,7 +2785,7 @@ export default {
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
-    "CODE_DATABASE_ABNORMAL": "비정상 데이터",
+    "CODE_DATABASE_ABNORMAL": "비정상적인 데이터",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
     "P_EMAIL_NOT_EXIST": "회원 이메일이 존재하지 않습니다",
     "P_PHONE_NOT_EXIST": "회원 휴대폰 번호가 존재하지 않습니다.",

@@ -121,6 +121,7 @@ export default {
     "day": "Dia",
     "every_season_tip": "Cada jan, abr, jul e out",
     "every_half_tip": "Cada jan e jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Configuração da Condição",
     "member_profit_reaches": "Alcances do Lucro do Membro",
     "member_losses_amount": "As Perdas do Produtos chegam a",
@@ -150,6 +151,7 @@ export default {
     "mobile": "Móvel",
     "desktop": "Desktop",
     "please_enter_content": "Por favor, insira o Conteúdo",
+    "please_enter_the_image_url": "Por favor insira a URL da imagem",
     "please_enter_link": "Por favor, insira o link:",
     "withdrawal_method": "Método de Retirada",
     "bank": "Banco",
@@ -386,7 +388,7 @@ export default {
     "above_limit": "Acima do limite",
     "waring_below_tip": "O limite atual está abaixo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "O limite atual está acima de <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "Limite de recarga",
+    "stored_value_limit": "Limite de valor armazenado",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "Configurações de alerta",
     "sort_settings": "Configurações de ordenação",
     "saba_page": "Zona de Sabah",
-    "agent_commission_report": "Relatório de comissão de agentes"
+    "agent_commission_report": "Relatório de comissão de agentes",
+    "seo_settings": "Configurações relacionadas ao SEO",
+    "tracking_code_configuration": "Configuração do código de rastreamento"
   },
   "btn": {
     "query": "parâmetros",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "Conteúdo do Alarme",
     "alarm_type": "Tipo de Alarme"
   },
+  "seo": {
+    "head": "Código personalizado na seção head",
+    "body_start": "Código personalizado no início do body",
+    "body_end": "Código personalizado no final do body",
+    "event_homepage": "Código de rastreamento de conversão_Página inicial",
+    "event_deposit": "Código de rastreamento de conversão_Depósito",
+    "global": "Código personalizado global",
+    "warning_text": "O uso de scripts de terceiros envolve riscos potenciais. O administrador do site deve verificar e confirmar por conta própria que o conteúdo do script seja seguro e esteja em conformidade. Se o script causar qualquer prejuízo à plataforma ou aos jogadores, a GSI não assume nenhuma responsabilidade. Caso o script cause instabilidade no sistema da plataforma, a GSI se reserva o direito de encerrar o site e recuperar os custos associados.",
+    "website_title": "Título do site",
+    "website_description": "Descrição do site",
+    "website_thumbnail": "Miniatura do site",
+    "seo_configuration": "Configuração de SEO",
+    "seo_configuration_reminder": "Aviso: Esta operação executará o deployment e levará algum tempo para ter efeito."
+  },
   "message": {
     "success": "Sucesso",
     "edit_success": "Editado com sucesso",
@@ -1517,7 +1535,10 @@ export default {
     "type": "Tipo",
     "product": "Produto",
     "supplier_entrance": "Entrada de fornecedores",
-    "link_opening_method": "Método de abertura de link"
+    "link_opening_method": "Método de abertura de link",
+    "add_block": "Adicionar bloco",
+    "click_or_drag_to_add": "Clique ou arraste para adicionar",
+    "text_editor": "Editor de texto"
   },
   "action_type": {
     "deposit": "depositar",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "Detalhes da Fonte de Renda",
     "member_as_agents": "Membros são automaticamente registrados como agentes",
     "cpf": "CPF",
-    "registered_ip": "IP Registrado"
+    "registered_ip": "IP Registrado",
+    "cert_expiry_date": "Período de validade do certificado"
   },
   "member_customize_column": {
     "male": "Masculino",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Senha não especificada",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "A nova senha e a senha de confirmação são diferentes",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "A senha antiga está incorreta",
+    "A_JENKINS_BUILD_ERROR": "A implantação falhou, tente novamente",
     "A_MEMBER_EXIST": "Usuário existe",
     "A_MEMBER_NOT_EXIST": "Usuário inexistente",
     "A_MEMBER_MAIL_READED": "Usuário leu a carta",

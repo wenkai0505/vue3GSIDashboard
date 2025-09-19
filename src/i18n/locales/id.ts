@@ -121,6 +121,7 @@ export default {
     "day": "Hari",
     "every_season_tip": "Setiap Jan, Apr, Jul, dan Okt",
     "every_half_tip": "Setiap Jan dan Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Pengaturan Kondisi",
     "member_profit_reaches": "Keuntungan Anggota Mencapai",
     "member_losses_amount": "Kerugian Produk Mencapai",
@@ -150,6 +151,7 @@ export default {
     "mobile": "Seluler",
     "desktop": "Desktop",
     "please_enter_content": "Silakan Masukkan Konten",
+    "please_enter_the_image_url": "Masukkan URL gambar",
     "please_enter_link": "Silakan Masukkan Tautan",
     "withdrawal_method": "Metode Penarikan",
     "bank": "Bank",
@@ -386,7 +388,7 @@ export default {
     "above_limit": "Melebihi batas",
     "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "Batas Isi Ulang",
+    "stored_value_limit": "Batas nilai tersimpan",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -605,7 +607,9 @@ export default {
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
     "saba_page": "Zona Sabah",
-    "agent_commission_report": "Laporan Komisi Agen"
+    "agent_commission_report": "Laporan Komisi Agen",
+    "seo_settings": "Pengaturan SEO",
+    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
   },
   "btn": {
     "query": "parameter",
@@ -1374,6 +1378,20 @@ export default {
     "alarm_content": "Konten Alarm",
     "alarm_type": "Jenis Alarm"
   },
+  "seo": {
+    "head": "Kode Kustom di Bagian Head",
+    "body_start": "Kode Kustom di Awal Body",
+    "body_end": "Kode Kustom di Akhir Body",
+    "event_homepage": "Conversion Tracking Code_Beranda",
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Kode Kustom Global",
+    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
+    "website_title": "Judul Situs",
+    "website_description": "Deskripsi Situs",
+    "website_thumbnail": "Thumbnail Situs",
+    "seo_configuration": "Konfigurasi SEO",
+    "seo_configuration_reminder": "Peringatan: Tindakan ini akan mengeksekusi deployment dan membutuhkan waktu untuk berlaku."
+  },
   "message": {
     "success": "Sukses",
     "edit_success": "Edit sukses",
@@ -1517,7 +1535,10 @@ export default {
     "type": "Jenis",
     "product": "Produk",
     "supplier_entrance": "Pintu Masuk Pemasok",
-    "link_opening_method": "Cara Membuka Tautan"
+    "link_opening_method": "Cara Membuka Tautan",
+    "add_block": "Tambah Blok",
+    "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
+    "text_editor": "Editor Teks"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2463,7 +2484,8 @@ export default {
     "income_source_details": "Rincian Sumber Penghasilan",
     "member_as_agents": "Anggota yang mendaftar akan otomatis menjadi agen",
     "cpf": "CPF",
-    "registered_ip": "IP Terdaftar"
+    "registered_ip": "IP Terdaftar",
+    "cert_expiry_date": "Masa berlaku sertifikat"
   },
   "member_customize_column": {
     "male": "Laki-laki",
@@ -2648,6 +2670,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Kata sandi tidak ditentukan",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Kata sandi baru dan konfirmasi kata sandi berbeda",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Kata sandi lama salah",
+    "A_JENKINS_BUILD_ERROR": "Deploy gagal, silakan coba lagi",
     "A_MEMBER_EXIST": "Pengguna ada",
     "A_MEMBER_NOT_EXIST": "Pengguna tidak ada",
     "A_MEMBER_MAIL_READED": "Pengguna telah membaca surat tersebut",
