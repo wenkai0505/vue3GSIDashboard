@@ -80,6 +80,7 @@
                     :disable="props.row.status !== 0"
                     class="q-mr-md btns"
                     @click="onMandatoryDistribution(props.row)"
+                    :loading="isLoading"
                   >
                     {{ $t("btn.force_send") }}
                   </q-btn>
@@ -142,6 +143,7 @@
   const router = useRouter()
   const { t } = useI18n()
   const { dispatch_type } = route.query
+  const isLoading = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -242,8 +244,11 @@
     const payload: postCommssionDistributeAll = {
       id: firstEventId
     }
-    try {
-      await postCommssionDetailDistributeAll(payload)
+    const { search, status } = useSearch(postCommssionDetailDistributeAll)
+    openbatchLoading()
+    await search(payload)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.distributed_success"),
@@ -253,13 +258,6 @@
       onSubmit(catchQueryForm)
       closebatchLoading()
       closebatch()
-    } catch {
-      $q.notify({
-        type: "negative",
-        message: t("message.distributed_failed"),
-        position: "top",
-        timeout: 300
-      })
     }
   }
   async function onMandatoryDistribution(row: GetCommissionDetailDetail) {
@@ -267,8 +265,11 @@
       event_id: row.event_id,
       entry_id: row.id
     }
-    try {
-      await postCommssionDetailMandatoryDistribution(payload)
+    const { search, status } = useSearch(postCommssionDetailMandatoryDistribution)
+    isLoading.value = true
+    await search(payload)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.distributed_success"),
@@ -276,14 +277,8 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-    } catch {
-      $q.notify({
-        type: "negative",
-        message: t("message.distributed_failed"),
-        position: "top",
-        timeout: 300
-      })
     }
+    isLoading.value = false
   }
   function onBackTo() {
     const { start, end } = route.query

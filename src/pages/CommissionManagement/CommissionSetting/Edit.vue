@@ -225,7 +225,7 @@
               </q-card-actions>
             </q-card>
 
-            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md" v-if="isLoading">
               <div>
                 <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
               </div>
@@ -237,7 +237,7 @@
                 />
               </q-card-actions>
             </q-card>
-            <q-card class="col-4 bg-transparent q-pt-md">
+            <q-card class="col-4 bg-transparent q-pt-md" v-if="isLoading">
               <div>
                 <p class="h7-bold">{{ $t("table_header.member_tag") }}</p>
               </div>
@@ -471,7 +471,9 @@
         </q-card-section>
         <q-card-actions class="q-py-md" align="center">
           <q-btn color="main-color" outline @click="onCancel" class="edit_btns">{{ $t("btn.cancel") }}</q-btn>
-          <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+          <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit" :loading="submitLoading">{{
+            $t("btn.check")
+          }}</q-btn>
         </q-card-actions>
       </q-form>
     </q-card>
@@ -526,6 +528,7 @@
   const selectedSetCurrency = ref(0)
   const $q = useQuasar()
   const isLoading = ref(false)
+  const submitLoading = ref(false)
   const auditMultipleStep = 0.5
   const generalOptions = {
     min: 0,
@@ -760,7 +763,6 @@
         if (!isSuccess.value) {
           goBack()
         } else {
-          isLoading.value = true
           // 語系設定
           const result = siteStore.langList
           // formData.titles = result
@@ -796,6 +798,7 @@
 
           formData.wallet_type = walletSwitch.value ? tableData.value.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
           formData.calculate_type = tableData.value.calculate_type
+          isLoading.value = true
         }
       })
       .catch((e: any) => {
@@ -1000,9 +1003,10 @@
     // Add other required fields
     formData.id = route.params.id as string
 
-    try {
-      const response = await updateCommssionSetting(formData)
-
+    const { search, status } = useSearch(updateCommssionSetting)
+    submitLoading.value = true
+    await search(formData)
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -1011,11 +1015,9 @@
       })
       setTimeout(() => {
         router.push({ name: "CommissionSettingList" })
-        isLoading.value = false
       }, 500)
-    } catch (error) {
-      // Log the error response
-      console.log("Error Response:", error)
+    } else {
+      submitLoading.value = false
     }
   }
 

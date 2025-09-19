@@ -337,7 +337,7 @@
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
-
+    openEditLoading()
     const sendData = {
       member_account: editData.value.member_account,
       currency_id: editData.value.currency_id as number,
@@ -370,6 +370,7 @@
       }
       memberAgentQuota.value = null
     }
+    closeEditLoading()
   }
 
   const handleReset = () => {

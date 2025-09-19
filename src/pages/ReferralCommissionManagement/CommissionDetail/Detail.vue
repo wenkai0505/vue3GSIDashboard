@@ -85,6 +85,7 @@
                     :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                     class="q-mr-md btns"
                     @click="onDistributionSingle(props.row)"
+                    :loading="isLoading"
                   >
                     {{ $t("btn.distribute") }}
                   </q-btn>
@@ -93,6 +94,7 @@
                     :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                     class="q-mr-md btns"
                     @click="onCancel(props.row)"
+                    :loading="isLoading"
                   >
                     {{ $t("btn.cancel") }}
                   </q-btn>
@@ -163,6 +165,8 @@
   const { t } = useI18n()
   const { dispatch_type } = route.query
   const isBatch = ref(false)
+  const isLoading = ref(false)
+
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -273,6 +277,7 @@
       id: firstEventId
     }
     try {
+      openbatchLoading()
       const response = await postReferralCommssionDetailDistAll(payload)
 
       if (response?.code === 0) {
@@ -283,7 +288,7 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
-        closebatchLoading()
+
         closebatch()
       } else {
         $q.notify({
@@ -301,6 +306,7 @@
         timeout: 300
       })
     }
+    closebatchLoading()
   }
 
   //一般派發
@@ -311,6 +317,7 @@
       force: false
     }
     try {
+      isLoading.value = true
       const response = await postReferralCommssionDetailMandatoryDist(payload)
 
       if (response?.code === 0) {
@@ -321,8 +328,6 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
-        closebatchLoading()
-        closebatch()
       } else if (response?.code === 309010) {
         $q.notify({
           type: "negative",
@@ -331,8 +336,6 @@
           timeout: 2000
         })
         onSubmit(catchQueryForm)
-        closebatchLoading()
-        closebatch()
       } else {
         $q.notify({
           type: "negative",
@@ -340,8 +343,8 @@
           position: "top",
           timeout: 300
         })
-        closebatchLoading()
       }
+      isLoading.value = false
     } catch {
       $q.notify({
         type: "negative",
@@ -349,6 +352,7 @@
         position: "top",
         timeout: 300
       })
+      isLoading.value = false
     }
   }
 
@@ -360,6 +364,7 @@
       force: true
     }
     try {
+      openbatchLoading()
       const response = await postReferralCommssionDetailMandatoryDist(payload)
 
       if (response?.code === 0) {
@@ -370,7 +375,6 @@
           timeout: 300
         })
         onSubmit(catchQueryForm)
-        closebatchLoading()
         closebatch()
       } else {
         $q.notify({
@@ -379,8 +383,8 @@
           position: "top",
           timeout: 300
         })
-        closebatchLoading()
       }
+      closebatchLoading()
     } catch {
       $q.notify({
         type: "negative",
@@ -388,6 +392,7 @@
         position: "top",
         timeout: 300
       })
+      closebatchLoading()
     }
   }
 
@@ -398,6 +403,7 @@
       entry_id: row?.id
     }
     try {
+      isLoading.value = true
       const response = await referralCommssionDetailCancel(payload)
 
       if (response?.code === 0) {
@@ -416,6 +422,7 @@
           timeout: 300
         })
       }
+      isLoading.value = false
     } catch {
       $q.notify({
         type: "negative",
@@ -423,6 +430,7 @@
         position: "top",
         timeout: 300
       })
+      isLoading.value = false
     }
   }
 

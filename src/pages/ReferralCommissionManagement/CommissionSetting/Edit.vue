@@ -394,7 +394,9 @@
         </q-card-section>
 
         <q-card-actions class="q-py-md" align="center">
-          <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+          <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit" :loading="submitLoading">{{
+            $t("btn.check")
+          }}</q-btn>
         </q-card-actions>
       </q-form>
     </q-card>
@@ -446,6 +448,8 @@
   const selectedSetCurrency = ref<number[]>([])
   const $q = useQuasar()
   const isLoading = ref(false)
+  const submitLoading = ref(false)
+
   const auditMultipleStep = 0.5
   const generalOptions = {
     min: 0,
@@ -909,32 +913,22 @@
 
     formData.rebate_rate_config = formatResult
     console.log(formatResult)
-
-    try {
-      const response = await updateReferralCommssionSetting(formData)
-
-      if (response?.code === 0) {
-        $q.notify({
-          type: "positive",
-          message: t("message.edit_success"),
-          position: "top",
-          timeout: 300
-        })
-        setTimeout(() => {
-          location.reload()
-          isLoading.value = false
-        }, 500)
-      } else {
-        $q.notify({
-          type: "negative",
-          message: response.msg,
-          position: "top",
-          timeout: 300
-        })
-      }
-    } catch (error) {
-      // Log the error response
-      console.log("Error Response:", error)
+    const { search, status } = useSearch(updateReferralCommssionSetting)
+    submitLoading.value = true
+    await search(formData)
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      setTimeout(() => {
+        location.reload()
+        isLoading.value = false
+      }, 500)
+    } else {
+      submitLoading.value = false
     }
   }
 
