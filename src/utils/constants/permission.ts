@@ -565,7 +565,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_WEB_SETTINGS]: "menu.website_settings",
   [Enums.A_F_WEBIMAGE_SETTINGS]: "menu.website_image_settings",
   [Enums.A_F_CMS_SETTINGS]: "menu.cms",
-  [Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]: "menu.seo_settings",
+  [Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]: "menu.tracking_code_configuration",
 
   [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
   [Enums.M_M_PRODUCT_MANAGEMENT]: "menu.product",
