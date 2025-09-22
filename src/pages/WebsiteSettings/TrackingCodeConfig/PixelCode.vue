@@ -29,7 +29,7 @@
                   :placeholder="$t('common.please_enter_content')"
                   :type="InputType[pixelCode.type] || 'text'"
                   rows="3"
-                  autogrow
+                  :autogrow="isAutoGrow[pixelCode.type]"
                 ></q-input>
               </div>
             </template>
@@ -84,6 +84,14 @@
     [PIXEL_CODE_TYPE.Enums.BODY_END]: "textarea",
     [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: "text",
     [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: "text"
+  }
+
+  const isAutoGrow: Record<PIXEL_CODE_TYPE.Enums, boolean> = {
+    [PIXEL_CODE_TYPE.Enums.HEAD]: false,
+    [PIXEL_CODE_TYPE.Enums.BODY_START]: false,
+    [PIXEL_CODE_TYPE.Enums.BODY_END]: false,
+    [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true
   }
 
   const enumOrder = Object.values(PIXEL_CODE_TYPE.Enums)
