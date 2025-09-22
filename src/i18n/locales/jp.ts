@@ -609,7 +609,8 @@ export default {
     "saba_page": "サバ特区",
     "agent_commission_report": "代理手数料レポート",
     "seo_settings": "SEO関連設定",
-    "tracking_code_configuration": "トラッキングコード設定"
+    "tracking_code_configuration": "トラッキングコード設定",
+    "kyc_verification": "KYC認証"
   },
   "btn": {
     "query": "フィルター",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "凍結",
     "alarm_time": "警告時間",
     "alarm_content": "警告内容",
-    "alarm_type": "警告タイプ"
+    "alarm_type": "警告タイプ",
+    "id_type": "IDタイプ",
+    "lock_time": "ロック時間",
+    "locked_account": "ロックされたアカウント"
   },
   "seo": {
     "head": "headセクションのカスタムコード",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "レビュー中",
     "verified": "確認済み",
     "rejected": "却下",
-    "unsubmitted": "未提出"
+    "unsubmitted": "未提出",
+    "pending _review": "審査待ち",
+    "approved": "承認済み",
+    "rejecteds": "却下"
   },
   "kyc_common": {
     "title": "タイトル",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "フロントエンドで非表示",
     "member_kyc_review": "会員KYC審査",
     "backend_kyc_upload": "管理画面KYCアップロード",
-    "not_passed": "不合格です"
+    "not_passed": "不合格です",
+    "receipt_seq": "番号",
+    "phone_no": "電話番号",
+    "current_address": "現住所",
+    "permanent_address": "本籍住所",
+    "full_name": "氏名",
+    "first_name": "名",
+    "middle_name": "ミドルネーム",
+    "last_name": "姓",
+    "nationality": "国籍",
+    "date_of_birth": "生年月日",
+    "place_birth": "出生地",
+    "id_type": "ID種類",
+    "id_number": "ID番号",
+    "id_expired_date": "ID有効期限",
+    "source_of_income": "収入源",
+    "nature_work": "職業の性質",
+    "KYC_profile": "KYCプロファイル",
+    "KYC_remark": "KYC備考",
+    "remark_for_member": "会員への備考",
+    "KYC_review": "KYC審査"
   },
   "website_settings_reg": {
     "account": "アカウント",

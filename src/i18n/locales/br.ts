@@ -609,7 +609,8 @@ export default {
     "saba_page": "Zona de Sabah",
     "agent_commission_report": "Relatório de comissão de agentes",
     "seo_settings": "Configurações relacionadas ao SEO",
-    "tracking_code_configuration": "Configuração do código de rastreamento"
+    "tracking_code_configuration": "Configuração do código de rastreamento",
+    "kyc_verification": "Verificação KYC"
   },
   "btn": {
     "query": "parâmetros",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "Congelar",
     "alarm_time": "Hora de Alarme",
     "alarm_content": "Conteúdo do Alarme",
-    "alarm_type": "Tipo de Alarme"
+    "alarm_type": "Tipo de Alarme",
+    "id_type": "Tipo de ID",
+    "lock_time": "Hora de bloqueio",
+    "locked_account": "Conta bloqueada"
   },
   "seo": {
     "head": "Código personalizado na seção head",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "Revisando",
     "verified": "Verificando",
     "rejected": "Rejeitado",
-    "unsubmitted": "Não enviado"
+    "unsubmitted": "Não enviado",
+    "pending _review": "Pendente de revisão",
+    "approved": "Aprovado",
+    "rejecteds": "Rejeitado"
   },
   "kyc_common": {
     "title": "Título",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "Ocultar no frontend",
     "member_kyc_review": "Revisão de KYC do Membro",
     "backend_kyc_upload": "Upload de KYC no Painel Administrativo",
-    "not_passed": "Não aprovado"
+    "not_passed": "Não aprovado",
+    "receipt_seq": "Número",
+    "phone_no": "Número de telefone",
+    "current_address": "Endereço atual",
+    "permanent_address": "Endereço permanente",
+    "full_name": "Nome completo",
+    "first_name": "Primeiro nome",
+    "middle_name": "Nome do meio",
+    "last_name": "Sobrenome",
+    "nationality": "Nacionalidade",
+    "date_of_birth": "Data de nascimento",
+    "place_birth": "Local de nascimento",
+    "id_type": "Tipo de identificação",
+    "id_number": "Número de identificação",
+    "id_expired_date": "Data de validade",
+    "source_of_income": "Fonte de renda",
+    "nature_work": "Natureza do trabalho",
+    "KYC_profile": "Perfil KYC",
+    "KYC_remark": "Observação KYC",
+    "remark_for_member": "Observação para o membro",
+    "KYC_review": "Revisão KYC"
   },
   "website_settings_reg": {
     "account": "Conta",

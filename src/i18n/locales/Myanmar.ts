@@ -602,7 +602,8 @@ export default {
     "alert_settings": "",
     "sort_settings": "စဉ်စာရင်း ဆက်တင် Mga setting ng pag-uuri",
     "saba_page": "ဆာဘားဇုန်",
-    "agent_commission_report": ""
+    "agent_commission_report": "",
+    "kyc_verification": ""
   },
   "btn": {
     "query": "",
@@ -1362,7 +1363,10 @@ export default {
     "freeze": "",
     "alarm_time": "",
     "alarm_content": "",
-    "alarm_type": ""
+    "alarm_type": "",
+    "id_type": "",
+    "lock_time": "",
+    "locked_account": ""
   },
   "seo": {},
   "message": {
@@ -2368,7 +2372,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "",
+    "approved": "",
+    "rejecteds": ""
   },
   "kyc_common": {
     "title": "",
@@ -2381,7 +2388,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "",
+    "phone_no": "",
+    "current_address": "",
+    "permanent_address": "",
+    "full_name": "",
+    "first_name": "",
+    "middle_name": "",
+    "last_name": "",
+    "nationality": "",
+    "date_of_birth": "",
+    "place_birth": "",
+    "id_type": "",
+    "id_number": "",
+    "id_expired_date": "",
+    "source_of_income": "",
+    "nature_work": "",
+    "KYC_profile": "",
+    "KYC_remark": "",
+    "remark_for_member": "",
+    "KYC_review": ""
   },
   "website_settings_reg": {
     "account": "",

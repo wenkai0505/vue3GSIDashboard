@@ -609,7 +609,8 @@ export default {
     "saba_page": "沙巴专区",
     "agent_commission_report": "代理佣金报表",
     "seo_settings": "SEO相关设置",
-    "tracking_code_configuration": "追踪代码配置"
+    "tracking_code_configuration": "追踪代码配置",
+    "kyc_verification": "KYC验证"
   },
   "btn": {
     "query": "筛选",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "冻结",
     "alarm_time": "告警时间",
     "alarm_content": "告警内容",
-    "alarm_type": "告警类型"
+    "alarm_type": "告警类型",
+    "id_type": "ID类型",
+    "lock_time": "锁定时间",
+    "locked_account": "锁定帐号"
   },
   "seo": {
     "head": "head区块自定义代码",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "审核中",
     "verified": "已验证",
     "rejected": "已拒绝",
-    "unsubmitted": "未提交"
+    "unsubmitted": "未提交",
+    "pending _review": "待审核",
+    "approved": "审核通过",
+    "rejecteds": "审核拒绝"
   },
   "kyc_common": {
     "title": "标题",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "在前台隐藏",
     "member_kyc_review": "会员KYC审核",
     "backend_kyc_upload": "后台KYC上传",
-    "not_passed": "未通过"
+    "not_passed": "未通过",
+    "receipt_seq": "序号",
+    "phone_no": "电话号码",
+    "current_address": "现住址",
+    "permanent_address": "永久地址",
+    "full_name": "全名",
+    "first_name": "名",
+    "middle_name": "中间名",
+    "last_name": "姓",
+    "nationality": "国籍",
+    "date_of_birth": "出生日期",
+    "place_birth": "出生地",
+    "id_type": "证件类型",
+    "id_number": "证件号码",
+    "id_expired_date": "证件到期日",
+    "source_of_income": "收入来源",
+    "nature_work": "工作性质",
+    "KYC_profile": "KYC档案",
+    "KYC_remark": "KYC备注",
+    "remark_for_member": "给会员的备注",
+    "KYC_review": "KYC审核"
   },
   "website_settings_reg": {
     "account": "帐号",

@@ -609,7 +609,8 @@ export default {
     "saba_page": "사바 지역",
     "agent_commission_report": "대리점 수수료 보고서",
     "seo_settings": "SEO 관련 설정",
-    "tracking_code_configuration": "추적 코드 구성"
+    "tracking_code_configuration": "추적 코드 구성",
+    "kyc_verification": "KYC 인증"
   },
   "btn": {
     "query": "",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "동결",
     "alarm_time": "경고 시간",
     "alarm_content": "경고 내용",
-    "alarm_type": "경고 유형"
+    "alarm_type": "경고 유형",
+    "id_type": "ID 유형",
+    "lock_time": "잠금 시간",
+    "locked_account": "잠긴 계정"
   },
   "seo": {
     "head": "head 영역 사용자 지정 코드",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "검토 대기 중",
+    "approved": "승인됨",
+    "rejecteds": "거부됨"
   },
   "kyc_common": {
     "title": "",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "",
+    "phone_no": "전화번호",
+    "current_address": "현재 주소",
+    "permanent_address": "영구 주소",
+    "full_name": "전체 이름",
+    "first_name": "이름",
+    "middle_name": "가운데 이름",
+    "last_name": "성",
+    "nationality": "국적",
+    "date_of_birth": "생년월일",
+    "place_birth": "출생지",
+    "id_type": "신분증 종류",
+    "id_number": "신분증 번호",
+    "id_expired_date": "신분증 만료일",
+    "source_of_income": "소득원",
+    "nature_work": "업무 성격",
+    "KYC_profile": "KYC 프로필",
+    "KYC_remark": "KYC 비고",
+    "remark_for_member": "회원용 비고",
+    "KYC_review": "KYC 검토"
   },
   "website_settings_reg": {
     "account": "",

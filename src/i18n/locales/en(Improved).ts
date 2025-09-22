@@ -609,7 +609,8 @@ export default {
     "saba_page": "",
     "agent_commission_report": "",
     "seo_settings": "SEO Configuration",
-    "tracking_code_configuration": "Tracking Code Setup"
+    "tracking_code_configuration": "Tracking Code Setup",
+    "kyc_verification": ""
   },
   "btn": {
     "query": "",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "",
     "alarm_time": "",
     "alarm_content": "",
-    "alarm_type": ""
+    "alarm_type": "",
+    "id_type": "",
+    "lock_time": "",
+    "locked_account": ""
   },
   "seo": {
     "head": "Custom Code for Head Block",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "",
+    "approved": "",
+    "rejecteds": ""
   },
   "kyc_common": {
     "title": "",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "",
+    "phone_no": "",
+    "current_address": "",
+    "permanent_address": "",
+    "full_name": "",
+    "first_name": "",
+    "middle_name": "",
+    "last_name": "",
+    "nationality": "",
+    "date_of_birth": "",
+    "place_birth": "",
+    "id_type": "",
+    "id_number": "",
+    "id_expired_date": "",
+    "source_of_income": "",
+    "nature_work": "",
+    "KYC_profile": "",
+    "KYC_remark": "",
+    "remark_for_member": "",
+    "KYC_review": ""
   },
   "website_settings_reg": {
     "account": "",

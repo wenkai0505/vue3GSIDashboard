@@ -224,7 +224,8 @@
               map-options
               :options="[
                 { label: `${t('kyc_common.unverified')}`, value: 0 },
-                { label: `${t('kyc_common.verified')}`, value: 1 }
+                { label: `${t('kyc_common.verified')}`, value: 1 },
+                { label: `${t('kyc_common.not_passed')}`, value: 2 }
               ]"
             />
           </div>

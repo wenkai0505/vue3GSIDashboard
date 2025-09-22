@@ -609,7 +609,8 @@ export default {
     "saba_page": "Khu vực Sabah",
     "agent_commission_report": "Báo cáo hoa hồng đại lý",
     "seo_settings": "Cài đặt liên quan đến SEO",
-    "tracking_code_configuration": "Cấu hình mã theo dõi"
+    "tracking_code_configuration": "Cấu hình mã theo dõi",
+    "kyc_verification": "Xác minh KYC"
   },
   "btn": {
     "query": "thông số",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "Đóng băng",
     "alarm_time": "Thời gian cảnh báo",
     "alarm_content": "Nội dung cảnh báo",
-    "alarm_type": "Loại cảnh báo"
+    "alarm_type": "Loại cảnh báo",
+    "id_type": "Loại ID",
+    "lock_time": "Thời gian khóa",
+    "locked_account": "Tài khoản bị khóa"
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "Đang xem xét",
     "verified": "Đã xác minh",
     "rejected": "Vật bị loại bỏ",
-    "unsubmitted": "Chưa gửi"
+    "unsubmitted": "Chưa gửi",
+    "pending _review": "Đang chờ duyệt",
+    "approved": "Đã duyệt",
+    "rejecteds": "Bị từ chối"
   },
   "kyc_common": {
     "title": "Tiêu đề",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "Ẩn trên giao diện người dùng",
     "member_kyc_review": "Member KYC Review",
     "backend_kyc_upload": "Backend KYC Upload",
-    "not_passed": "Không đạt"
+    "not_passed": "Không đạt",
+    "receipt_seq": "Con số",
+    "phone_no": "Số điện thoại",
+    "current_address": "Địa chỉ hiện tại",
+    "permanent_address": "Địa chỉ thường trú",
+    "full_name": "Họ và tên",
+    "first_name": "Tên",
+    "middle_name": "Tên đệm",
+    "last_name": "Họ",
+    "nationality": "Quốc tịch",
+    "date_of_birth": "Ngày sinh",
+    "place_birth": "Nơi sinh",
+    "id_type": "Loại giấy tờ",
+    "id_number": "Số giấy tờ",
+    "id_expired_date": "Ngày hết hạn giấy tờ",
+    "source_of_income": "Nguồn thu nhập",
+    "nature_work": "Tính chất công việc",
+    "KYC_profile": "Hồ sơ KYC",
+    "KYC_remark": "Ghi chú KYC",
+    "remark_for_member": "Ghi chú cho thành viên",
+    "KYC_review": "Đánh giá KYC"
   },
   "website_settings_reg": {
     "account": "Tài khoản",

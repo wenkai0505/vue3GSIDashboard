@@ -1362,7 +1362,10 @@ export default {
     "freeze": "Beku",
     "alarm_time": "Waktu Amaran",
     "alarm_content": "Kandungan Amaran",
-    "alarm_type": "Jenis Amaran"
+    "alarm_type": "Jenis Amaran",
+    "id_type": "Jenis ID",
+    "lock_time": "Waktu Kunci",
+    "locked_account": "Akaun Terkunci"
   },
   "seo": {},
   "message": {
@@ -2368,7 +2371,10 @@ export default {
     "reviewing": "Sedang Disemak",
     "verified": "Disahkan",
     "rejected": "Ditolak",
-    "unsubmitted": "Belum Dihantar"
+    "unsubmitted": "Belum Dihantar",
+    "pending _review": "Menunggu Semakan",
+    "approved": "Diluluskan",
+    "rejecteds": "Ditolak"
   },
   "kyc_common": {
     "title": "Tajuk",
@@ -2381,7 +2387,27 @@ export default {
     "frontend_hidden": "Sembunyi di Hadapan",
     "member_kyc_review": "Semakan KYC Ahli",
     "backend_kyc_upload": "Muat Naik KYC Backend",
-    "not_passed": "Tidak lulus"
+    "not_passed": "Tidak lulus",
+    "receipt_seq": "Nombor",
+    "phone_no": "Nombor Telefon",
+    "current_address": "Alamat Semasa",
+    "permanent_address": "Alamat Tetap",
+    "full_name": "Nama Penuh",
+    "first_name": "Nama Pertama",
+    "middle_name": "Nama Tengah",
+    "last_name": "Nama Belakang",
+    "nationality": "Kewarganegaraan",
+    "date_of_birth": "Tarikh Lahir",
+    "place_birth": "Tempat Lahir",
+    "id_type": "Jenis ID",
+    "id_number": "Nombor ID",
+    "id_expired_date": "Tarikh Luput ID",
+    "source_of_income": "Sumber Pendapatan",
+    "nature_work": "Sifat Pekerjaan",
+    "KYC_profile": "Profil KYC",
+    "KYC_remark": "Nota KYC",
+    "remark_for_member": "Nota untuk Ahli",
+    "KYC_review": "Semakan KYC"
   },
   "website_settings_reg": {
     "account": "Akaun",

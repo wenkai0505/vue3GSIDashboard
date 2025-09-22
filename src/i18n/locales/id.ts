@@ -609,7 +609,8 @@ export default {
     "saba_page": "Zona Sabah",
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
-    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
+    "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
+    "kyc_verification": "Verifikasi KYC"
   },
   "btn": {
     "query": "parameter",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "Beku",
     "alarm_time": "Waktu Alarm",
     "alarm_content": "Konten Alarm",
-    "alarm_type": "Jenis Alarm"
+    "alarm_type": "Jenis Alarm",
+    "id_type": "Jenis ID",
+    "lock_time": "Waktu Kunci",
+    "locked_account": "Akun Terkunci"
   },
   "seo": {
     "head": "Kode Kustom di Bagian Head",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "Sedang Ditinjau",
     "verified": "Terverifikasi",
     "rejected": "Ditolak",
-    "unsubmitted": "Belum Dikirim"
+    "unsubmitted": "Belum Dikirim",
+    "pending _review": "Menunggu Tinjauan",
+    "approved": "Disetujui",
+    "rejecteds": "Ditolak"
   },
   "kyc_common": {
     "title": "Judul",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "Sembunyikan di frontend",
     "member_kyc_review": "Tinjauan KYC Anggota",
     "backend_kyc_upload": "Unggah KYC Backend",
-    "not_passed": "Tidak Lulus"
+    "not_passed": "Tidak Lulus",
+    "receipt_seq": "Nomor",
+    "phone_no": "Nomor Telepon",
+    "current_address": "Alamat Saat Ini",
+    "permanent_address": "Alamat Tetap",
+    "full_name": "Nama Lengkap",
+    "first_name": "Nama Depan",
+    "middle_name": "Nama Tengah",
+    "last_name": "Nama Belakang",
+    "nationality": "Kebangsaan",
+    "date_of_birth": "Tanggal Lahir",
+    "place_birth": "Tempat Lahir",
+    "id_type": "Jenis ID",
+    "id_number": "Nomor ID",
+    "id_expired_date": "Tanggal Kedaluwarsa ID",
+    "source_of_income": "Sumber Pendapatan",
+    "nature_work": "Sifat Pekerjaan",
+    "KYC_profile": "Profil KYC",
+    "KYC_remark": "Catatan KYC",
+    "remark_for_member": "Catatan untuk Anggota",
+    "KYC_review": "Tinjauan KYC"
   },
   "website_settings_reg": {
     "account": "Akun",

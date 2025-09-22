@@ -609,7 +609,8 @@ export default {
     "saba_page": "Saba Page",
     "agent_commission_report": "Agent Commission Report",
     "seo_settings": "SEO Settings",
-    "tracking_code_configuration": "Tracking Code Configuration"
+    "tracking_code_configuration": "Tracking Code Configuration",
+    "kyc_verification": "KYC Verification"
   },
   "btn": {
     "query": "params",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "Freeze",
     "alarm_time": "Alarm Time",
     "alarm_content": "Alarm Content",
-    "alarm_type": "Alarm Type"
+    "alarm_type": "Alarm Type",
+    "id_type": "ID Type",
+    "lock_time": "Lock Time",
+    "locked_account": "Locked Account"
   },
   "seo": {
     "head": "Custom Code in Head Section",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "Reviewing",
     "verified": "Verified",
     "rejected": "Rejected",
-    "unsubmitted": "Unsubmitted"
+    "unsubmitted": "Unsubmitted",
+    "pending _review": "Pending Review",
+    "approved": "Approved",
+    "rejecteds": "Rejected"
   },
   "kyc_common": {
     "title": "Title",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "Hide on the frontend",
     "member_kyc_review": "Member KYC Review",
     "backend_kyc_upload": "Backend KYC Upload",
-    "not_passed": "Not Passed"
+    "not_passed": "Not Passed",
+    "receipt_seq": "Receipt Seq",
+    "phone_no": "Phone No.",
+    "current_address": "Current Address",
+    "permanent_address": "Permanent Address",
+    "full_name": "Full Name",
+    "first_name": "First Name",
+    "middle_name": "Middle Name",
+    "last_name": "Last Name",
+    "nationality": "Nationality",
+    "date_of_birth": "Date of Birth",
+    "place_birth": "Place Of Birth",
+    "id_type": "ID Type",
+    "id_number": "ID Number",
+    "id_expired_date": "ID Expired Date",
+    "source_of_income": "Source Of Income",
+    "nature_work": "Nature Of Work",
+    "KYC_profile": "KYC Profile",
+    "KYC_remark": "KYC Remark",
+    "remark_for_member": "Remark for Member",
+    "KYC_review": "KYC Review"
   },
   "website_settings_reg": {
     "account": "Account",

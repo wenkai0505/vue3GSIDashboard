@@ -609,7 +609,8 @@ export default {
     "saba_page": "โซนซาบะฮ์",
     "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
-    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม"
+    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
+    "kyc_verification": "การยืนยัน KYC"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1376,7 +1377,10 @@ export default {
     "freeze": "ระงับ",
     "alarm_time": "เวลาแจ้งเตือน",
     "alarm_content": "เนื้อหาการแจ้งเตือน",
-    "alarm_type": "ประเภทการแจ้งเตือน"
+    "alarm_type": "ประเภทการแจ้งเตือน",
+    "id_type": "ประเภท ID",
+    "lock_time": "เวลาล็อก",
+    "locked_account": "บัญชีที่ล็อก"
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",
@@ -1423,7 +1427,7 @@ export default {
   },
   "reward_type": {
     "auto": "อัตโนมัติ",
-    "manual": "ดำเนินการด้วยตัวเอง ",
+    "manual": "สร้างเอง",
     "today_bet": "วันนี้เดิมพัน",
     "today_winlose": "วันนี้ ชนะ/แพ้",
     "yesterday_bet": "เดิมพันเมื่อวานนี้",
@@ -2420,7 +2424,10 @@ export default {
     "reviewing": "กำลังตรวจสอบ",
     "verified": "ยืนยันแล้ว",
     "rejected": "ปฏิเสธแล้ว",
-    "unsubmitted": "ยังไม่ได้ส่ง"
+    "unsubmitted": "ยังไม่ได้ส่ง",
+    "pending _review": "รอการตรวจสอบ",
+    "approved": "อนุมัติแล้ว",
+    "rejecteds": "ถูกปฏิเสธ"
   },
   "kyc_common": {
     "title": "ชื่อเรื่อง",
@@ -2433,7 +2440,27 @@ export default {
     "frontend_hidden": "ซ่อนในหน้าเว็บ",
     "member_kyc_review": "การตรวจสอบ KYC ของสมาชิก",
     "backend_kyc_upload": "การอัปโหลด KYC ในระบบหลังบ้าน",
-    "not_passed": "ไม่ผ่าน"
+    "not_passed": "ไม่ผ่าน",
+    "receipt_seq": "ตัวเลข",
+    "phone_no": "หมายเลขโทรศัพท์",
+    "current_address": "ที่อยู่ปัจจุบัน",
+    "permanent_address": "ที่อยู่ถาวร",
+    "full_name": "ชื่อเต็ม",
+    "first_name": "ชื่อจริง",
+    "middle_name": "ชื่อกลาง",
+    "last_name": "นามสกุล",
+    "nationality": "สัญชาติ",
+    "date_of_birth": "วันเกิด",
+    "place_birth": "สถานที่เกิด",
+    "id_type": "ประเภทบัตร",
+    "id_number": "หมายเลขบัตร",
+    "id_expired_date": "วันหมดอายุบัตร",
+    "source_of_income": "แหล่งที่มาของรายได้",
+    "nature_work": "ลักษณะงาน",
+    "KYC_profile": "โปรไฟล์ KYC",
+    "KYC_remark": "หมายเหตุ KYC",
+    "remark_for_member": "หมายเหตุสำหรับสมาชิก",
+    "KYC_review": "การตรวจสอบ KYC"
   },
   "website_settings_reg": {
     "account": "บัญชี",
