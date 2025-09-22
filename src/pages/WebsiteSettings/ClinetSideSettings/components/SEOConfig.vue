@@ -57,7 +57,7 @@
   const $q = useQuasar()
   const { generateSEOHTMLMeta, parseSEOHTMLMeta } = useHtmlTag()
   const { permission } = usePermission()
-  const { S3_STORAGE_CATEGORY, uploadSingleFile, postS3Download } = useS3Upload()
+  const { S3_STORAGE_CATEGORY, uploadSingleFile, handlePostS3Download } = useS3Upload()
   const isLoading = ref(false)
 
   const form = reactive<SEOForm>({
@@ -132,7 +132,7 @@
           file_name: siteVerificationItem.file_name,
           object_key: siteVerificationItem.storage_key
         }
-        const res = await postS3Download(payload)
+        const res = await handlePostS3Download(payload)
 
         if (res.status && res.data?.download_url) {
           await getSEOData(res.data.download_url)
