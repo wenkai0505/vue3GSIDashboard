@@ -61,7 +61,7 @@
       <AIVoiceBot ref="AIVoiceBotRef" name="AIVoiceBot" :rules="[rules.required()]" v-model="voice_bot" />
       <audio ref="audioExample" :src="voice_bot?.example_voice_url" preload="metadata" />
       <q-btn
-        color="success"
+        color="main-color"
         class="full-width full-height q-mt-sm q-mb-md"
         :loading="playSpinShow"
         icon="arrow_right"

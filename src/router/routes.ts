@@ -124,6 +124,7 @@ export const routes: RouteRecordRaw[] = [
           {
             path: "/AiManagement/AiVoiceBot/",
             component: () => import("pages/AiManagement/AiVoiceBot/Index.vue"),
+            redirect: "/AiManagement/AiVoiceBot/TaskList",
             meta: {
               breadcrumb: [{ name: "AI語音助手", i18nKey: "menu.ai_voice_bot", link: "/" }],
               icon: "robot",

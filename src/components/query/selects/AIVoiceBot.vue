@@ -13,7 +13,7 @@
     outlined
     standout="bg-white"
     :label="$t('table_header.voice_bot_name')"
-    :list="store.voiceBotList"
+    :list="store.voiceBotList.map((item) => ({ label: item.voice_type, value: item }))"
   />
 </template>
 
@@ -39,8 +39,10 @@
 
   const model = defineModel<{ voice_type: string; example_voice_url: string }>()
 
+
   onMounted(async () => {
     await store.getVoiceBotList()
+    console.log(store.voiceBotList)
   })
 
   defineExpose({
