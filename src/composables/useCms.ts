@@ -772,7 +772,8 @@ export function useCms() {
       cmsForm.value.setting.product_integration_id = 0
     }
 
-    let payload: Request.CmsForm = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    // let payload: Request.CmsForm = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    let payload: Request.CmsForm = clone(cmsForm.value)
 
     if (payload.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
       payload.entrance = await processEntranceList(payload.entrance)
@@ -803,8 +804,9 @@ export function useCms() {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
 
-    let payload: Request.CmsForm = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
-    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
+    let payload: Request.CmsForm = clone(cmsForm.value)
+    // let payload: Request.CmsForm = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    // payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
     /*
     payload = removePrefixDeep(payload, `gsi/dev/devm/`)*/
 

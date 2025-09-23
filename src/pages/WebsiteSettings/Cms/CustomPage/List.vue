@@ -23,6 +23,7 @@
           </q-td>
           <q-td key="url" :props="props">
             <a
+              v-if="isGSI1"
               :href="`https://gsi1.gsiwl.com/cmsCustomPage/${props.row.id}`"
               target="_blank"
               rel="noopener noreferrer"
@@ -30,6 +31,7 @@
             >
               {{ `https://gsi1.gsiwl.com/cmsCustomPage/${props.row.id}` }}
             </a>
+            <span v-else> {{ `cmsCustomPage/${props.row.id}` }}</span>
           </q-td>
           <!-- 啟停用 -->
           <q-td key="enabled" :props="props">
@@ -82,10 +84,12 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import { usePermission } from "@/hook/usePermission"
+  import { useUserInfo } from "@/hook/useUserInfo"
 
   const { t } = useI18n()
   const { isLoading, cmsList, handleGetCmsList, handleCmsItemStatus, handleDelCmsList } = useCms()
   const { permission } = usePermission()
+  const { isGSI1 } = useUserInfo()
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
