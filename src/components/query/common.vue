@@ -553,7 +553,7 @@
     "prizeType",
     "warningStatus",
     "warningType",
-    "agentGameCode"
+    "agentGameCode",
   ]
 
   // 映射配置和相應的name值

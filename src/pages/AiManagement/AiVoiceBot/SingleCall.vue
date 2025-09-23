@@ -2,12 +2,12 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <!-- <div class="row q-mb-md justify-end">
+        <div class="row q-mb-md justify-end">
           <q-btn outline color="main-color" @click="openCallDialog">
             {{ $t("btn.call") }}
             <q-icon class="q-ml-xs" size="xs" name="call" />
           </q-btn>
-        </div> -->
+        </div>
 
         <q-table
           square

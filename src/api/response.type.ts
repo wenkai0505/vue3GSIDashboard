@@ -2848,3 +2848,31 @@ export type getWarningDetail = {
     limit_value: string
   }
 }
+export type VoiceBotInfoItem = {
+  voice_type: string
+  language: string
+  audio_url: string
+  text_url: { [key: string]: string }
+  to_number: string
+  call_id: string
+  start_time: string
+  end_time: string
+  call_duration: string
+  intent: string
+}
+
+export type GetAIVoiceBotList = VoiceBotInfoItem[]
+
+export type VoiceBotItem = {
+  voice_type: string
+  example_voice_url: string
+}
+
+export type GetVoiceBotList = VoiceBotItem[]
+
+export type VoiceBotLanguageItem = {
+  name: number
+  code: string
+}
+
+export type GetVoiceBotLanguageList = VoiceBotLanguageItem[]

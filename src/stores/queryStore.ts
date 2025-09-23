@@ -122,7 +122,7 @@ export const useQueryStore = defineStore("queryStore", {
       gameIdMap: {} as GameDropdownMap,
       gameSiteDropdown: [] as DropdownType[],
       permissionList: {} as PermissionList,
-      accountFlowType: [] as Array<{ label: string; value: number }>,
+      accountFlowType: [] as Array<{ label: string; value: string }>,
       memberTags: [] as Response.MemberTags[],
       reloadIntervalDropdown: [
         {
@@ -256,6 +256,27 @@ export const useQueryStore = defineStore("queryStore", {
         }
         this.currencyList.push(newItem as never)
       }
+    },
+
+    async getVoiceBotList() {
+      const { data } = await getVoiceBotList()
+      if (!data || Object.keys(data).length === 0) {
+        this.voiceBotList.length = 0
+        return
+      }
+      if (data) {
+        this.voiceBotList = []
+      }
+
+      data.forEach((item) => {
+        this.voiceBotList.push({
+          label: item.voice_type,
+          value: {
+            voice_type: item.voice_type,
+            example_voice_url: item.example_voice_url
+          }
+        })
+      })
     },
 
     getActionTypeList() {

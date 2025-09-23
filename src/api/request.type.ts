@@ -2232,3 +2232,15 @@ export type getWarningDetail = BaseRequest & {
   status?: number
   start?: number | string
 }
+
+export type GetAIVoiceBotList = BaseRequest & {
+  start: string
+  end: string
+  intent: number
+  enable: boolean
+}
+
+export type DialOut = BaseRequest & {
+  voice_type: string
+  to_number: string
+}
