@@ -377,7 +377,10 @@
   }
 
   async function initGameLinkPayload() {
-    if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
+    if (
+      props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK ||
+      props.entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY
+    ) {
       if (!props.entrance.payload.product_integration_id) {
         //舊資料沒有product_integration_id 預設給1
         props.entrance.payload.product_integration_id = 1
