@@ -42,6 +42,27 @@
           </q-card-actions>
         </q-card>
 
+        <!-- 可否存款 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm q-px-none">
+            <div>{{ $t("edit_form.deposit_allowed") }}</div>
+          </q-card-section>
+          <q-card-actions class="q-px-none" align="left">
+            <div class="enable">
+              <q-toggle
+                v-model="formData.deposit_enabled"
+                :color="formData.deposit_enabled ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                stack-label
+                map-options
+                :loading="spinShow"
+                :label="formData.deposit_enabled ? $t('common.enable') : $t('common.disable')"
+              />
+            </div>
+          </q-card-actions>
+        </q-card>
+
         <!-- 凍結 -->
         <q-card class="my-card q-mt-sm bg-transparent">
           <q-card-section class="text-black q-py-sm q-px-none">
@@ -203,7 +224,8 @@
               map-options
               :options="[
                 { label: `${t('kyc_common.unverified')}`, value: 0 },
-                { label: `${t('kyc_common.verified')}`, value: 1 }
+                { label: `${t('kyc_common.verified')}`, value: 1 },
+                { label: `${t('kyc_common.not_passed')}`, value: 2 }
               ]"
             />
           </div>
@@ -565,7 +587,8 @@
       has_withdrawal_pass: false,
       kycs: [],
       approval_status: 0,
-      is_member_agent: 0
+      is_member_agent: 0,
+      deposit_enabled: false
     }
   ])
 
@@ -732,6 +755,7 @@
         // kyc 相關
         formData.kycs = data.kycs
         formData.approval_status = data.approval_status
+        formData.deposit_enabled = data.deposit_enabled
 
         //圖片相關
         formData.img =
@@ -930,7 +954,8 @@
       kycs: formData.kycs,
       approval_status: formData.approval_status,
       self_exclusion_at: formData.self_exclusion_at,
-      is_member_agent: formData.is_member_agent
+      is_member_agent: formData.is_member_agent,
+      deposit_enabled: formData.deposit_enabled
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {

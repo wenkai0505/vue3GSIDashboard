@@ -343,6 +343,7 @@ export type GetCashReportDetail = BaseRequest & {
   id: number
   currencyId: number
   memberId: number
+  agentAccount?: string
   date: string
   offset: number
   size: number

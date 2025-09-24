@@ -423,10 +423,10 @@
     cmsForm.value.setting.pop_up_img = cmsForm.value.setting.pop_up_img.filter((item) => item !== "")
     cmsForm.value.setting.product_entrance_type = 0
     cmsForm.value.setting.product_integration_id = 0
-    let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
-    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
+    /*let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)*/
 
-    await Promise.all([putSettings(form), editCmsItem(payload)])
+    await Promise.all([putSettings(form), editCmsItem(cmsForm.value)])
       .then(([webSiteRes, cmsRes]) => {
         if (webSiteRes.code === 0 && cmsRes.code === 0) {
           $q.notify({

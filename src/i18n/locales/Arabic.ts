@@ -382,7 +382,11 @@ export default {
     "above_limit": "أعلى من الحد",
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
+<<<<<<< HEAD
     "stored_value_limit": "حد الشحن",
+=======
+    "stored_value_limit": "حد القيمة المخزنة",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -600,7 +604,8 @@ export default {
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
     "saba_page": "منطقة صباح",
-    "agent_commission_report": "تقرير عمولة الوكيل"
+    "agent_commission_report": "تقرير عمولة الوكيل",
+    "kyc_verification": "تحقق KYC"
   },
   "btn": {
     "query": "المعلمات",
@@ -1360,7 +1365,10 @@ export default {
     "freeze": "تجميد",
     "alarm_time": "وقت التنبيه",
     "alarm_content": "محتوى التنبيه",
-    "alarm_type": "نوع التنبيه"
+    "alarm_type": "نوع التنبيه",
+    "id_type": "نوع الهوية",
+    "lock_time": "وقت القفل",
+    "locked_account": "الحساب المقفل"
   },
   "seo": {},
   "message": {
@@ -2366,7 +2374,10 @@ export default {
     "reviewing": "قيد المراجعة",
     "verified": "تم التحقق",
     "rejected": "مرفوض",
-    "unsubmitted": "غير مُقدَّم"
+    "unsubmitted": "غير مُقدَّم",
+    "pending _review": "قيد المراجعة",
+    "approved": "تمت الموافقة",
+    "rejecteds": "تم الرفض"
   },
   "kyc_common": {
     "title": "العنوان",
@@ -2379,7 +2390,27 @@ export default {
     "frontend_hidden": "إخفاء من الواجهة الأمامية",
     "member_kyc_review": "مراجعة KYC للعضو",
     "backend_kyc_upload": "رفع مستندات KYC من الخلفية",
-    "not_passed": "غير ناجح"
+    "not_passed": "غير ناجح",
+    "receipt_seq": "الرقم",
+    "phone_no": "رقم الهاتف",
+    "current_address": "العنوان الحالي",
+    "permanent_address": "العنوان الدائم",
+    "full_name": "الاسم الكامل",
+    "first_name": "الاسم الأول",
+    "middle_name": "الاسم الأوسط",
+    "last_name": "اسم العائلة",
+    "nationality": "الجنسية",
+    "date_of_birth": "تاريخ الميلاد",
+    "place_birth": "مكان الميلاد",
+    "id_type": "نوع الهوية",
+    "id_number": "رقم الهوية",
+    "id_expired_date": "تاريخ انتهاء الهوية",
+    "source_of_income": "مصدر الدخل",
+    "nature_work": "طبيعة العمل",
+    "KYC_profile": "ملف KYC",
+    "KYC_remark": "ملاحظة KYC",
+    "remark_for_member": "ملاحظة للعضو",
+    "KYC_review": "مراجعة KYC"
   },
   "website_settings_reg": {
     "account": "الحساب",
@@ -2430,7 +2461,8 @@ export default {
     "income_source_details": "تفاصيل مصدر الدخل",
     "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
     "cpf": "CPF",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": "مدة صلاحية الشهادة"
   },
   "member_customize_column": {
     "male": "ذكر",

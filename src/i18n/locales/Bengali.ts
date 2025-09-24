@@ -388,7 +388,11 @@ export default {
     "above_limit": "সীমার উপরে",
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
+<<<<<<< HEAD
     "stored_value_limit": "রিচার্জ সীমা",
+=======
+    "stored_value_limit": "সঞ্চিত মানের সীমা",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -609,7 +613,12 @@ export default {
     "saba_page": "সাবাহ জোন",
     "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
+<<<<<<< HEAD
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন"
+=======
+    "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
+    "kyc_verification": "KYC যাচাই"
+>>>>>>> main
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1376,7 +1385,24 @@ export default {
     "freeze": "ফ্রিজ",
     "alarm_time": "সতর্কতার সময়",
     "alarm_content": "সতর্কতার বিষয়বস্তু",
-    "alarm_type": "সতর্কতার ধরন"
+    "alarm_type": "সতর্কতার ধরন",
+    "id_type": "আইডি প্রকার",
+    "lock_time": "লক সময়",
+    "locked_account": "লক করা অ্যাকাউন্ট"
+  },
+  "seo": {
+    "head": "হেড সেকশনে কাস্টম কোড",
+    "body_start": "বডি শুরুর কাস্টম কোড",
+    "body_end": "বডি শেষের কাস্টম কোড",
+    "event_homepage": "কনভার্সন ট্র্যাকিং কোড_হোমপেজ",
+    "event_deposit": "কনভার্সন ট্র্যাকিং কোড_জমা",
+    "global": "গ্লোবাল কাস্টম কোড",
+    "warning_text": "তৃতীয় পক্ষের স্ক্রিপ্ট ব্যবহারে সম্ভাব্য ঝুঁকি রয়েছে। দয়া করে স্ক্রিপ্টের বিষয়বস্তু নিজে যাচাই ও নিশ্চিত করুন যে এটি নিরাপদ এবং সঙ্গতিপূর্ণ। যদি এই স্ক্রিপ্ট কোনো প্ল্যাটফর্ম বা খেলোয়াড়ের ক্ষতি করে, GSI কোনো দায় বহন করবে না। যদি এই স্ক্রিপ্ট প্ল্যাটফর্ম সিস্টেমে অস্থিতিশীলতা সৃষ্টি করে, GSI সাইট বন্ধ করার এবং সংশ্লিষ্ট খরচ পুনরুদ্ধারের অধিকার সংরক্ষণ করে।",
+    "website_title": "ওয়েবসাইট শিরোনাম",
+    "website_description": "ওয়েবসাইট বিবরণ",
+    "website_thumbnail": "ওয়েবসাইট থাম্বনেইল",
+    "seo_configuration": "SEO কনফিগারেশন",
+    "seo_configuration_reminder": "স্মরণ করিয়ে দিচ্ছি: এই ক্রিয়াটি ডিপ্লয়মেন্ট সম্পাদন করবে এবং প্রভাব ফেলতে কিছু সময় লাগতে পারে।"
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",
@@ -2420,7 +2446,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "পর্যালোচনার অপেক্ষায়",
+    "approved": "অনুমোদিত",
+    "rejecteds": "প্রত্যাখ্যাত"
   },
   "kyc_common": {
     "title": "",
@@ -2433,7 +2462,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "সংখ্যা",
+    "phone_no": "ফোন নম্বর",
+    "current_address": "বর্তমান ঠিকানা",
+    "permanent_address": "স্থায়ী ঠিকানা",
+    "full_name": "পূর্ণ নাম",
+    "first_name": "প্রথম নাম",
+    "middle_name": "মধ্য নাম",
+    "last_name": "শেষ নাম",
+    "nationality": "জাতীয়তা",
+    "date_of_birth": "জন্ম তারিখ",
+    "place_birth": "জন্মস্থান",
+    "id_type": "পরিচয়পত্রের ধরন",
+    "id_number": "পরিচয়পত্র নম্বর",
+    "id_expired_date": "পরিচয়পত্রের মেয়াদ শেষ",
+    "source_of_income": "আয়ের উৎস",
+    "nature_work": "কাজের ধরন",
+    "KYC_profile": "KYC প্রোফাইল",
+    "KYC_remark": "KYC মন্তব্য",
+    "remark_for_member": "সদস্যদের জন্য মন্তব্য",
+    "KYC_review": "KYC পর্যালোচনা"
   },
   "website_settings_reg": {
     "account": "",
@@ -2484,7 +2533,8 @@ export default {
     "income_source_details": "",
     "member_as_agents": "",
     "cpf": "",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": "সার্টিফিকেটের বৈধতা সময়কাল"
   },
   "member_customize_column": {
     "male": "",

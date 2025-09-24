@@ -600,7 +600,8 @@ export default {
     "alert_settings": "Mga Setting ng Babala",
     "sort_settings": "Sıralama Ayarları",
     "saba_page": "Sabah Zone",
-    "agent_commission_report": ""
+    "agent_commission_report": "",
+    "kyc_verification": ""
   },
   "btn": {
     "query": "",
@@ -1360,7 +1361,10 @@ export default {
     "freeze": "",
     "alarm_time": "",
     "alarm_content": "",
-    "alarm_type": ""
+    "alarm_type": "",
+    "id_type": "Uri ng ID",
+    "lock_time": "Oras ng Pag-lock",
+    "locked_account": "Nakalock na Account"
   },
   "seo": {},
   "message": {
@@ -2366,7 +2370,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "Naka-pending na Pagsusuri",
+    "approved": "Naaprubahan",
+    "rejecteds": "Tinanggihan"
   },
   "kyc_common": {
     "title": "",
@@ -2379,7 +2386,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "",
+    "phone_no": "",
+    "current_address": "",
+    "permanent_address": "",
+    "full_name": "",
+    "first_name": "",
+    "middle_name": "",
+    "last_name": "",
+    "nationality": "",
+    "date_of_birth": "",
+    "place_birth": "",
+    "id_type": "",
+    "id_number": "",
+    "id_expired_date": "",
+    "source_of_income": "",
+    "nature_work": "",
+    "KYC_profile": "",
+    "KYC_remark": "",
+    "remark_for_member": "",
+    "KYC_review": ""
   },
   "website_settings_reg": {
     "account": "",
@@ -2430,7 +2457,8 @@ export default {
     "income_source_details": "",
     "member_as_agents": "",
     "cpf": "",
-    "registered_ip": "Nakarehistrong IP"
+    "registered_ip": "Nakarehistrong IP",
+    "cert_expiry_date": "Bisa ng Pag-expire ng Dokumento"
   },
   "member_customize_column": {
     "male": "",

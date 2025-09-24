@@ -609,7 +609,12 @@ export default {
     "saba_page": "",
     "agent_commission_report": "",
     "seo_settings": "SEO Configuration",
+<<<<<<< HEAD
     "tracking_code_configuration": "Tracking Code Setup"
+=======
+    "tracking_code_configuration": "Tracking Code Setup",
+    "kyc_verification": ""
+>>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1376,7 +1381,24 @@ export default {
     "freeze": "",
     "alarm_time": "",
     "alarm_content": "",
-    "alarm_type": ""
+    "alarm_type": "",
+    "id_type": "",
+    "lock_time": "",
+    "locked_account": ""
+  },
+  "seo": {
+    "head": "Custom Code for Head Block",
+    "body_start": "Custom Code for Body Beginning",
+    "body_end": "Custom Code for Body Ending",
+    "event_homepage": "Conversion Event Code for Homepage",
+    "event_deposit": "Conversion Event Code for Deposit",
+    "global": "Global Custom Script",
+    "warning_text": "There are potential risks in using third-party scripts. Site owners must verify and ensure the script content is safe and compliant. GSI bears no responsibility for any losses to the platform or players caused by such scripts. If the script creates instability in the system, GSI reserves the right to close the site and recover associated costs.",
+    "website_title": "Site Title",
+    "website_description": "Site Description",
+    "website_thumbnail": "Site Thumbnail",
+    "seo_configuration": "SEO Setup",
+    "seo_configuration_reminder": "Notice: This action triggers deployment and may take some time to be applied."
   },
   "seo": {
     "head": "Custom Code for Head Block",
@@ -2420,7 +2442,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "",
+    "approved": "",
+    "rejecteds": ""
   },
   "kyc_common": {
     "title": "",
@@ -2433,7 +2458,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "",
+    "phone_no": "",
+    "current_address": "",
+    "permanent_address": "",
+    "full_name": "",
+    "first_name": "",
+    "middle_name": "",
+    "last_name": "",
+    "nationality": "",
+    "date_of_birth": "",
+    "place_birth": "",
+    "id_type": "",
+    "id_number": "",
+    "id_expired_date": "",
+    "source_of_income": "",
+    "nature_work": "",
+    "KYC_profile": "",
+    "KYC_remark": "",
+    "remark_for_member": "",
+    "KYC_review": ""
   },
   "website_settings_reg": {
     "account": "",
@@ -2484,7 +2529,8 @@ export default {
     "income_source_details": "",
     "member_as_agents": "",
     "cpf": "",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": ""
   },
   "member_customize_column": {
     "male": "",

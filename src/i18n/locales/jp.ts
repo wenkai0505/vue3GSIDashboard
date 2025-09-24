@@ -388,7 +388,11 @@ export default {
     "above_limit": "限度超過",
     "waring_below_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}未満です",
     "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
+<<<<<<< HEAD
     "stored_value_limit": "チャージ上限",
+=======
+    "stored_value_limit": "保存価値の制限",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -609,7 +613,12 @@ export default {
     "saba_page": "サバ特区",
     "agent_commission_report": "代理手数料レポート",
     "seo_settings": "SEO関連設定",
+<<<<<<< HEAD
     "tracking_code_configuration": "トラッキングコード設定"
+=======
+    "tracking_code_configuration": "トラッキングコード設定",
+    "kyc_verification": "KYC認証"
+>>>>>>> main
   },
   "btn": {
     "query": "フィルター",
@@ -1376,7 +1385,24 @@ export default {
     "freeze": "凍結",
     "alarm_time": "警告時間",
     "alarm_content": "警告内容",
-    "alarm_type": "警告タイプ"
+    "alarm_type": "警告タイプ",
+    "id_type": "IDタイプ",
+    "lock_time": "ロック時間",
+    "locked_account": "ロックされたアカウント"
+  },
+  "seo": {
+    "head": "headセクションのカスタムコード",
+    "body_start": "body開始部分のカスタムコード",
+    "body_end": "body終了部分のカスタムコード",
+    "event_homepage": "コンバージョントラッキングコード_ホーム",
+    "event_deposit": "コンバージョントラッキングコード_入金",
+    "global": "グローバルカスタムコード",
+    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。",
+    "website_title": "ウェブサイトのタイトル",
+    "website_description": "ウェブサイトの説明",
+    "website_thumbnail": "ウェブサイトのサムネイル",
+    "seo_configuration": "SEO設定",
+    "seo_configuration_reminder": "注意：この操作はデプロイを実行し、反映されるまでに時間がかかります。"
   },
   "seo": {
     "head": "headセクションのカスタムコード",
@@ -2420,7 +2446,10 @@ export default {
     "reviewing": "レビュー中",
     "verified": "確認済み",
     "rejected": "却下",
-    "unsubmitted": "未提出"
+    "unsubmitted": "未提出",
+    "pending _review": "審査待ち",
+    "approved": "承認済み",
+    "rejecteds": "却下"
   },
   "kyc_common": {
     "title": "タイトル",
@@ -2433,7 +2462,27 @@ export default {
     "frontend_hidden": "フロントエンドで非表示",
     "member_kyc_review": "会員KYC審査",
     "backend_kyc_upload": "管理画面KYCアップロード",
-    "not_passed": "不合格です"
+    "not_passed": "不合格です",
+    "receipt_seq": "番号",
+    "phone_no": "電話番号",
+    "current_address": "現住所",
+    "permanent_address": "本籍住所",
+    "full_name": "氏名",
+    "first_name": "名",
+    "middle_name": "ミドルネーム",
+    "last_name": "姓",
+    "nationality": "国籍",
+    "date_of_birth": "生年月日",
+    "place_birth": "出生地",
+    "id_type": "ID種類",
+    "id_number": "ID番号",
+    "id_expired_date": "ID有効期限",
+    "source_of_income": "収入源",
+    "nature_work": "職業の性質",
+    "KYC_profile": "KYCプロファイル",
+    "KYC_remark": "KYC備考",
+    "remark_for_member": "会員への備考",
+    "KYC_review": "KYC審査"
   },
   "website_settings_reg": {
     "account": "アカウント",
@@ -2484,7 +2533,8 @@ export default {
     "income_source_details": "収入源の詳細",
     "member_as_agents": "会員登録で自動的に代理になります",
     "cpf": "CPF",
-    "registered_ip": "登録IP"
+    "registered_ip": "登録IP",
+    "cert_expiry_date": "証明書の有効期間"
   },
   "member_customize_column": {
     "male": "だんせい",

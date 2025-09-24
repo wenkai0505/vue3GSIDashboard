@@ -112,6 +112,9 @@
             level: item.level,
             type: form.value.rewardType as PROMOTION_REWARD_TYPE.Enums
           }
+          if (!currency.condition || !currency.amount) {
+            return
+          }
           form.value.reward.push(
             rewardItem as {
               currency: string

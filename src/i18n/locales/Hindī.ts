@@ -382,7 +382,11 @@ export default {
     "above_limit": "सीमा से अधिक",
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
+<<<<<<< HEAD
     "stored_value_limit": "रिचार्ज सीमा",
+=======
+    "stored_value_limit": "संग्रहीत मान सीमा",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",
@@ -600,7 +604,8 @@ export default {
     "alert_settings": "चेतावनी सेटिंग्स",
     "sort_settings": "क्रम सेटिंग",
     "saba_page": "सबा क्षेत्र",
-    "agent_commission_report": "एजेंट कमीशन रिपोर्ट"
+    "agent_commission_report": "एजेंट कमीशन रिपोर्ट",
+    "kyc_verification": "KYC सत्यापन"
   },
   "btn": {
     "query": "क्वेरी",
@@ -1360,7 +1365,10 @@ export default {
     "freeze": "जमाना",
     "alarm_time": "चेतावनी समय",
     "alarm_content": "चेतावनी सामग्री",
-    "alarm_type": "चेतावनी प्रकार"
+    "alarm_type": "चेतावनी प्रकार",
+    "id_type": "आईडी प्रकार",
+    "lock_time": "लॉक समय",
+    "locked_account": "लॉक किया गया खाता"
   },
   "seo": {},
   "message": {
@@ -2365,7 +2373,10 @@ export default {
     "reviewing": "समीक्षा कर रहे हैं",
     "verified": "सत्यापित",
     "rejected": "अस्वीकृत",
-    "unsubmitted": "अपलोड नहीं किया गया"
+    "unsubmitted": "अपलोड नहीं किया गया",
+    "pending _review": "समीक्षा लंबित",
+    "approved": "स्वीकृत",
+    "rejecteds": "अस्वीकृत"
   },
   "kyc_common": {
     "title": "शीर्षक",
@@ -2378,7 +2389,27 @@ export default {
     "frontend_hidden": "अग्रिम अंत छुपा हुआ",
     "member_kyc_review": "सदस्य केवाईसी समीक्षा",
     "backend_kyc_upload": "बैकेंड केवाईसी अपलोड",
-    "not_passed": "अस्वीकृत"
+    "not_passed": "अस्वीकृत",
+    "receipt_seq": "संख्या",
+    "phone_no": "फोन नंबर",
+    "current_address": "वर्तमान पता",
+    "permanent_address": "स्थायी पता",
+    "full_name": "पूरा नाम",
+    "first_name": "पहला नाम",
+    "middle_name": "मध्य नाम",
+    "last_name": "उपनाम",
+    "nationality": "राष्ट्रीयता",
+    "date_of_birth": "जन्म तिथि",
+    "place_birth": "जन्म स्थान",
+    "id_type": "आईडी प्रकार",
+    "id_number": "आईडी नंबर",
+    "id_expired_date": "आईडी समाप्ति तिथि",
+    "source_of_income": "आय का स्रोत",
+    "nature_work": "कार्य की प्रकृति",
+    "KYC_profile": "KYC प्रोफ़ाइल",
+    "KYC_remark": "KYC टिप्पणी",
+    "remark_for_member": "सदस्य के लिए टिप्पणी",
+    "KYC_review": "KYC समीक्षा"
   },
   "website_settings_reg": {
     "account": "खाता",
@@ -2429,7 +2460,8 @@ export default {
     "income_source_details": "आय स्रोत विवरण",
     "member_as_agents": "सदस्य एजेंट के रूप में",
     "cpf": "सीपीएफ",
-    "registered_ip": "पंजीकृत आईपी"
+    "registered_ip": "पंजीकृत आईपी",
+    "cert_expiry_date": "दस्तावेज़ की समाप्ति"
   },
   "member_customize_column": {
     "male": "पुरुष",

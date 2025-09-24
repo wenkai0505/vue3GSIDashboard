@@ -609,7 +609,12 @@ export default {
     "saba_page": "Saba Page",
     "agent_commission_report": "Agent Commission Report",
     "seo_settings": "SEO Settings",
+<<<<<<< HEAD
     "tracking_code_configuration": "Tracking Code Configuration"
+=======
+    "tracking_code_configuration": "Tracking Code Configuration",
+    "kyc_verification": "KYC Verification"
+>>>>>>> main
   },
   "btn": {
     "query": "params",
@@ -1376,7 +1381,24 @@ export default {
     "freeze": "Freeze",
     "alarm_time": "Alarm Time",
     "alarm_content": "Alarm Content",
-    "alarm_type": "Alarm Type"
+    "alarm_type": "Alarm Type",
+    "id_type": "ID Type",
+    "lock_time": "Lock Time",
+    "locked_account": "Locked Account"
+  },
+  "seo": {
+    "head": "Custom Code in Head Section",
+    "body_start": "Custom Code at Body Start",
+    "body_end": "Custom Code at Body End",
+    "event_homepage": "Conversion Tracking Code_Home",
+    "event_deposit": "Conversion Tracking Code_Deposit",
+    "global": "Global Custom Code",
+    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
+    "website_title": "Website Title",
+    "website_description": "Website Description",
+    "website_thumbnail": "Website Thumbnail",
+    "seo_configuration": "SEO Configuration",
+    "seo_configuration_reminder": "Reminder: This operation will execute deployment and may take some time to take effect."
   },
   "seo": {
     "head": "Custom Code in Head Section",
@@ -2420,7 +2442,10 @@ export default {
     "reviewing": "Reviewing",
     "verified": "Verified",
     "rejected": "Rejected",
-    "unsubmitted": "Unsubmitted"
+    "unsubmitted": "Unsubmitted",
+    "pending _review": "Pending Review",
+    "approved": "Approved",
+    "rejecteds": "Rejected"
   },
   "kyc_common": {
     "title": "Title",
@@ -2433,7 +2458,27 @@ export default {
     "frontend_hidden": "Hide on the frontend",
     "member_kyc_review": "Member KYC Review",
     "backend_kyc_upload": "Backend KYC Upload",
-    "not_passed": "Not Passed"
+    "not_passed": "Not Passed",
+    "receipt_seq": "Receipt Seq",
+    "phone_no": "Phone No.",
+    "current_address": "Current Address",
+    "permanent_address": "Permanent Address",
+    "full_name": "Full Name",
+    "first_name": "First Name",
+    "middle_name": "Middle Name",
+    "last_name": "Last Name",
+    "nationality": "Nationality",
+    "date_of_birth": "Date of Birth",
+    "place_birth": "Place Of Birth",
+    "id_type": "ID Type",
+    "id_number": "ID Number",
+    "id_expired_date": "ID Expired Date",
+    "source_of_income": "Source Of Income",
+    "nature_work": "Nature Of Work",
+    "KYC_profile": "KYC Profile",
+    "KYC_remark": "KYC Remark",
+    "remark_for_member": "Remark for Member",
+    "KYC_review": "KYC Review"
   },
   "website_settings_reg": {
     "account": "Account",
@@ -2484,7 +2529,8 @@ export default {
     "income_source_details": "Income Source Details",
     "member_as_agents": "Members are automatically registered as agents",
     "cpf": "CPF",
-    "registered_ip": "Registered IP"
+    "registered_ip": "Registered IP",
+    "cert_expiry_date": "Validity period of certificate"
   },
   "member_customize_column": {
     "male": "Male",

@@ -602,7 +602,8 @@ export default {
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সর্ট সেটিংস",
     "saba_page": "সাবাহ জোন",
-    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট"
+    "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
+    "kyc_verification": "KYC যাচাই"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1362,7 +1363,10 @@ export default {
     "freeze": "ফ্রিজ",
     "alarm_time": "সতর্কবার্তার সময়",
     "alarm_content": "সতর্কবার্তার বিষয়বস্তু",
-    "alarm_type": "সতর্কবার্তার ধরন"
+    "alarm_type": "সতর্কবার্তার ধরন",
+    "id_type": "আইডির ধরন",
+    "lock_time": "লক সময়",
+    "locked_account": "লক করা অ্যাকাউন্ট"
   },
   "seo": {},
   "message": {
@@ -2368,7 +2372,10 @@ export default {
     "reviewing": "পর্যালোচনাধীন",
     "verified": "যাচাইকৃত",
     "rejected": "প্রত্যাখ্যাত",
-    "unsubmitted": "জমা দেওয়া হয়নি"
+    "unsubmitted": "জমা দেওয়া হয়নি",
+    "pending _review": "পর্যালোচনার অপেক্ষায়",
+    "approved": "অনুমোদিত",
+    "rejecteds": "প্রত্যাখ্যাত"
   },
   "kyc_common": {
     "title": "টাইম",
@@ -2381,7 +2388,27 @@ export default {
     "frontend_hidden": "ফ্রন্টএন্ডে লুকান",
     "member_kyc_review": "সদস্য KYC পর্যালোচনা",
     "backend_kyc_upload": "ব্যাকএন্ডে KYC আপলোড",
-    "not_passed": "অবস্থান পাস হয়নি"
+    "not_passed": "অবস্থান পাস হয়নি",
+    "receipt_seq": "নম্বর",
+    "phone_no": "ফোন নম্বর",
+    "current_address": "বর্তমান ঠিকানা",
+    "permanent_address": "স্থায়ী ঠিকানা",
+    "full_name": "পূর্ণ নাম",
+    "first_name": "প্রথম নাম",
+    "middle_name": "মধ্য নাম",
+    "last_name": "শেষ নাম",
+    "nationality": "জাতীয়তা",
+    "date_of_birth": "জন্ম তারিখ",
+    "place_birth": "জন্মস্থান",
+    "id_type": "পরিচয়পত্রের ধরন",
+    "id_number": "পরিচয়পত্র নম্বর",
+    "id_expired_date": "পরিচয়পত্রের মেয়াদ শেষ",
+    "source_of_income": "আয়ের উৎস",
+    "nature_work": "কাজের ধরন",
+    "KYC_profile": "KYC প্রোফাইল",
+    "KYC_remark": "KYC মন্তব্য",
+    "remark_for_member": "সদস্যদের জন্য মন্তব্য",
+    "KYC_review": "KYC পর্যালোচনা"
   },
   "website_settings_reg": {
     "account": "অ্যাকাউন্ট",
@@ -2432,7 +2459,8 @@ export default {
     "income_source_details": "আয়ের উৎসের বিস্তারিত",
     "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়",
     "cpf": "CPF",
-    "registered_ip": "নিবন্ধিত আইপি"
+    "registered_ip": "নিবন্ধিত আইপি",
+    "cert_expiry_date": "নথির মেয়াদ"
   },
   "member_customize_column": {
     "male": "পুরুষ",

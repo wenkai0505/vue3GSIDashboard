@@ -388,7 +388,11 @@ export default {
     "above_limit": "Por encima del límite",
     "waring_below_tip": "El límite actual está por debajo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "El límite actual está por encima de <span class=\"red\">{limit}</span>{currency}",
+<<<<<<< HEAD
     "stored_value_limit": "Límite de recarga",
+=======
+    "stored_value_limit": "Límite de valor almacenado",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -609,7 +613,12 @@ export default {
     "saba_page": "Zona de Sabah",
     "agent_commission_report": "Informe de comisión de agentes",
     "seo_settings": "Configuración relacionada con SEO",
+<<<<<<< HEAD
     "tracking_code_configuration": "Configuración del código de seguimiento"
+=======
+    "tracking_code_configuration": "Configuración del código de seguimiento",
+    "kyc_verification": "Verificación KYC"
+>>>>>>> main
   },
   "btn": {
     "query": "parámetros",
@@ -1376,7 +1385,24 @@ export default {
     "freeze": "Congelar",
     "alarm_time": "Hora de alarma",
     "alarm_content": "Contenido de alarma",
-    "alarm_type": "Tipo de alarma"
+    "alarm_type": "Tipo de alarma",
+    "id_type": "Tipo de ID",
+    "lock_time": "Hora de bloqueo",
+    "locked_account": "Cuenta bloqueada"
+  },
+  "seo": {
+    "head": "Código personalizado en la sección head",
+    "body_start": "Código personalizado al inicio del body",
+    "body_end": "Código personalizado al final del body",
+    "event_homepage": "Código de seguimiento de conversión_Página principal",
+    "event_deposit": "Código de seguimiento de conversión_Depósito",
+    "global": "Código personalizado global",
+    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
+    "website_title": "Título del sitio web",
+    "website_description": "Descripción del sitio web",
+    "website_thumbnail": "Miniatura del sitio web",
+    "seo_configuration": "Configuración SEO",
+    "seo_configuration_reminder": "Advertencia: Esta operación ejecutará el despliegue y tardará en surtir efecto."
   },
   "seo": {
     "head": "Código personalizado en la sección head",
@@ -2420,7 +2446,10 @@ export default {
     "reviewing": "Revisando",
     "verified": "Verificado",
     "rejected": "Rechazado",
-    "unsubmitted": "Sin enviar"
+    "unsubmitted": "Sin enviar",
+    "pending _review": "Pendiente de revisión",
+    "approved": "Aprobado",
+    "rejecteds": "Rechazado"
   },
   "kyc_common": {
     "title": "Título",
@@ -2433,7 +2462,27 @@ export default {
     "frontend_hidden": "Ocultar en la interfaz",
     "member_kyc_review": "Revisión KYC de Miembro",
     "backend_kyc_upload": "Carga de KYC en el Panel de Administración",
-    "not_passed": "No aprobado"
+    "not_passed": "No aprobado",
+    "receipt_seq": "Número",
+    "phone_no": "Número de teléfono",
+    "current_address": "Dirección actual",
+    "permanent_address": "Dirección permanente",
+    "full_name": "Nombre completo",
+    "first_name": "Nombre de pila",
+    "middle_name": "Segundo nombre",
+    "last_name": "Apellido",
+    "nationality": "Nacionalidad",
+    "date_of_birth": "Fecha de nacimiento",
+    "place_birth": "Lugar de nacimiento",
+    "id_type": "Tipo de identificación",
+    "id_number": "Número de identificación",
+    "id_expired_date": "Fecha de vencimiento",
+    "source_of_income": "Fuente de ingresos",
+    "nature_work": "Naturaleza del trabajo",
+    "KYC_profile": "Perfil KYC",
+    "KYC_remark": "Nota KYC",
+    "remark_for_member": "Nota para el miembro",
+    "KYC_review": "Revisión KYC"
   },
   "website_settings_reg": {
     "account": "Cuenta",
@@ -2484,7 +2533,8 @@ export default {
     "income_source_details": "Detalles de la Fuente de Ingresos",
     "member_as_agents": "Los miembros se registran automáticamente como agentes",
     "cpf": "CPF",
-    "registered_ip": "IP Registrado"
+    "registered_ip": "IP Registrado",
+    "cert_expiry_date": "Periodo de validez del certificado"
   },
   "member_customize_column": {
     "male": "Masculino",

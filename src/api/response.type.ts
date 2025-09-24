@@ -2206,6 +2206,7 @@ export type generalAgentItem = {
   agent_code?: string
   parent_id?: number
   display_name?: string
+  user_account?: string
   layer_id?: number
   title?: string
   contact?: string
