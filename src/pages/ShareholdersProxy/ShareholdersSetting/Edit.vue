@@ -1,28 +1,23 @@
 <template>
   <div class="q-pa-md">
-    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
-      <div class="msk" v-if="!permission.edit"></div>
-      <q-form v-if="isLoading">
+    <q-card class="editWrapper_v2 bg-white">
+      <q-form style="padding-left: 6%; padding-right: 6%; max-width: 63.75rem" class="q-mx-auto" v-if="isLoading">
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("menu.commission_rate_setting") }}</div>
+          <div class="bold h1-bold text-center grey">{{ $t("menu.commission_rate_setting") }}</div>
         </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-        <q-card-section>
+        <q-card-section style="padding-top: 0">
           <EventInfo>
             <template #title>
               <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
             </template>
           </EventInfo>
         </q-card-section>
-
-        <q-separator class="q-my-md" />
         <DepositAmount />
         <ActiveSetting />
-
         <q-card-actions class="q-py-md" align="center">
-          <q-btn color="main-color" class="btnSubmit" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
+            $t("btn.check")
+          }}</q-btn>
         </q-card-actions>
       </q-form>
     </q-card>
@@ -263,3 +258,7 @@
     }
   }
 </script>
+<style lang="scss" scoped>
+  @import "@/css/subPage.scss";
+  @import "@/css/setting.scss";
+</style>

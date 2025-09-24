@@ -5,12 +5,14 @@
       <div class="row q-col-gutter-md">
         <!-- 結算開關-->
         <div class="col-3">
-          <div class="q-pb-xs">{{ $t("edit_form.settlement_switch") }}</div>
+          <div class="q-pb-xs h7-bold">{{ $t("edit_form.settlement_switch") }}</div>
+
           <q-btn-toggle
             v-model="form.settlement_enabled"
             toggle-color="primary"
-            text-color="primary"
-            size="16px"
+            unelevated
+            rounded
+            class="btn_toggle_style"
             :false-value="false"
             :true-value="true"
             :options="[
@@ -21,12 +23,13 @@
         </div>
         <!-- 代理詳情路口-->
         <div class="col-3">
-          <div class="q-pb-xs">{{ $t("edit_form.agent_details_entry") }}</div>
+          <div class="q-pb-xs h7-bold">{{ $t("edit_form.agent_details_entry") }}</div>
           <q-btn-toggle
             v-model="form.show_agent_details"
             toggle-color="primary"
-            text-color="primary"
-            size="16px"
+            unelevated
+            rounded
+            class="btn_toggle_style"
             :false-value="false"
             :true-value="true"
             :options="[
@@ -38,44 +41,58 @@
 
         <!-- 流水倍數 -->
         <div class="col-3">
-          <div>{{ $t("table_header.turnover") }}</div>
+          <div class="h7-bold">{{ $t("table_header.turnover") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-            <q-btn size="md" square flat @click="subStep">-</q-btn>
+            <q-btn size="md" square flat @click="subStep" class="q-left">-</q-btn>
             <q-number
               v-model="form.turnover_rate"
               :options="generalOptions"
               dense
               borderless
               square
-              class="audit-multiple"
+              class="default-input audit-multiple"
             />
-            <q-btn size="md" square flat @click="addStep">+</q-btn>
+            <q-btn size="md" square flat @click="addStep" class="q-right">+</q-btn>
           </div>
         </div>
       </div>
     </q-card-section>
 
     <q-card-section class="q-pb-xs">
-      <div class="row q-col-gutter-md">
-        <div class="col-11">
-          <div class="tab-container" style="width: 50%">
-            <q-tabs v-model="language.current" class="justify-start">
-              <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.label" :label="lang.label" />
-            </q-tabs>
-          </div>
-          <q-tab-panels v-model="language.current" animated class="q-mt-md">
-            <q-tab-panel v-for="item in form.i18n" :name="item.language" class="q-px-none">
-              <div class="row q-col-gutter-xl">
-                <div class="col-12">
-                  <div>{{ $t("edit_form.detailed_description_page") }}</div>
-                  <div>
-                    <Editor :model-value="item.description_page" @update:model-value="handelEditor($event, item)" />
-                  </div>
+      <div>
+        <p class="bold h4-bold grey q-pb-sm">{{ $t("edit_form.detailed_description_page") }}</p>
+      </div>
+      <div class="row languageTabsWrapper">
+        <div class="col-12">
+          <q-tabs
+            v-model="language.current"
+            dense
+            class="bg-transparent text-grey-8"
+            active-color="main-color"
+            content-class="languageTab"
+            outside-arrows
+          >
+            <q-tab
+              v-for="(lang, key) in language.list"
+              :key="key"
+              :name="lang.label"
+              :label="lang.label"
+              class="q-px-none q-mr-md"
+              content-class="languageTabItem"
+            />
+          </q-tabs>
+        </div>
+        <q-tab-panels v-model="language.current" animated>
+          <q-tab-panel v-for="item in form.i18n" :name="item.language" class="q-px-none">
+            <div class="row q-col-gutter-xl">
+              <div class="col-12">
+                <div>
+                  <Editor :model-value="item.description_page" @update:model-value="handelEditor($event, item)" />
                 </div>
               </div>
-            </q-tab-panel>
-          </q-tab-panels>
-        </div>
+            </div>
+          </q-tab-panel>
+        </q-tab-panels>
       </div>
     </q-card-section>
   </div>
