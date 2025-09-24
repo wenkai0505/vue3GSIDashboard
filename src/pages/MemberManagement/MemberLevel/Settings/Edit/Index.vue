@@ -83,7 +83,7 @@
             <div class="col">
               <div class="row items-center no-wrap audit-multiple-container">
                 <q-btn size="md" square flat @click="addRatio(-1)" class="q-left">-</q-btn>
-                <q-number v-model="form.withdraw_count" borderless class="default-input audit-multiple" />
+                <q-input v-model.number="form.withdraw_count" borderless class="default-input audit-multiple" />
                 <q-btn size="md" square flat @click="addRatio(1)" class="q-right">+</q-btn>
               </div>
             </div>
@@ -604,5 +604,10 @@
   .avatarImg {
     background: #fff !important;
     max-width: 50px;
+  }
+  .audit-multiple {
+    ::v-deep(.q-field__native) {
+      text-align: center !important;
+    }
   }
 </style>
