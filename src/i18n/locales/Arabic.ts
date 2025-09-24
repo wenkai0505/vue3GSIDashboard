@@ -382,11 +382,7 @@ export default {
     "above_limit": "أعلى من الحد",
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
-<<<<<<< HEAD
-    "stored_value_limit": "حد الشحن",
-=======
     "stored_value_limit": "حد القيمة المخزنة",
->>>>>>> main
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",

@@ -388,11 +388,7 @@ export default {
     "above_limit": "Trên hạn mức",
     "waring_below_tip": "Hạn mức hiện tại dưới <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Hạn mức hiện tại trên <span class=\"red\">{limit}</span>{currency}",
-<<<<<<< HEAD
-    "stored_value_limit": "Hạn mức nạp tiền",
-=======
     "stored_value_limit": "Giới hạn giá trị được lưu trữ",
->>>>>>> main
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -613,12 +609,8 @@ export default {
     "saba_page": "Khu vực Sabah",
     "agent_commission_report": "Báo cáo hoa hồng đại lý",
     "seo_settings": "Cài đặt liên quan đến SEO",
-<<<<<<< HEAD
-    "tracking_code_configuration": "Cấu hình mã theo dõi"
-=======
     "tracking_code_configuration": "Cấu hình mã theo dõi",
     "kyc_verification": "Xác minh KYC"
->>>>>>> main
   },
   "btn": {
     "query": "thông số",
@@ -1389,20 +1381,6 @@ export default {
     "id_type": "Loại ID",
     "lock_time": "Thời gian khóa",
     "locked_account": "Tài khoản bị khóa"
-  },
-  "seo": {
-    "head": "Mã tùy chỉnh trong phần head",
-    "body_start": "Mã tùy chỉnh ở phần đầu body",
-    "body_end": "Mã tùy chỉnh ở phần cuối body",
-    "event_homepage": "Mã theo dõi chuyển đổi_Trang chủ",
-    "event_deposit": "Mã theo dõi chuyển đổi_Gửi tiền",
-    "global": "Mã tùy chỉnh toàn cục",
-    "warning_text": "Mã tùy chỉnh của bên thứ ba tiềm ẩn rủi ro. Quản trị viên cần tự xác minh và đảm bảo nội dung script an toàn, tuân thủ. Nếu script gây ra thiệt hại cho nền tảng hoặc người chơi, GSI không chịu trách nhiệm. Nếu script gây ra sự bất ổn cho hệ thống, GSI có quyền đóng trang web và truy thu chi phí liên quan.",
-    "website_title": "Tiêu đề trang web",
-    "website_description": "Miêu tả trang web",
-    "website_thumbnail": "Hình thu nhỏ trang web",
-    "seo_configuration": "Cấu hình SEO",
-    "seo_configuration_reminder": "Một lưu ý: Hành động này sẽ thực hiện triển khai và mất một khoảng thời gian để có hiệu lực."
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",

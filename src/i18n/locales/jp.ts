@@ -388,11 +388,7 @@ export default {
     "above_limit": "限度超過",
     "waring_below_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}未満です",
     "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
-<<<<<<< HEAD
-    "stored_value_limit": "チャージ上限",
-=======
     "stored_value_limit": "保存価値の制限",
->>>>>>> main
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -613,12 +609,8 @@ export default {
     "saba_page": "サバ特区",
     "agent_commission_report": "代理手数料レポート",
     "seo_settings": "SEO関連設定",
-<<<<<<< HEAD
-    "tracking_code_configuration": "トラッキングコード設定"
-=======
     "tracking_code_configuration": "トラッキングコード設定",
     "kyc_verification": "KYC認証"
->>>>>>> main
   },
   "btn": {
     "query": "フィルター",
@@ -1389,20 +1381,6 @@ export default {
     "id_type": "IDタイプ",
     "lock_time": "ロック時間",
     "locked_account": "ロックされたアカウント"
-  },
-  "seo": {
-    "head": "headセクションのカスタムコード",
-    "body_start": "body開始部分のカスタムコード",
-    "body_end": "body終了部分のカスタムコード",
-    "event_homepage": "コンバージョントラッキングコード_ホーム",
-    "event_deposit": "コンバージョントラッキングコード_入金",
-    "global": "グローバルカスタムコード",
-    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。",
-    "website_title": "ウェブサイトのタイトル",
-    "website_description": "ウェブサイトの説明",
-    "website_thumbnail": "ウェブサイトのサムネイル",
-    "seo_configuration": "SEO設定",
-    "seo_configuration_reminder": "注意：この操作はデプロイを実行し、反映されるまでに時間がかかります。"
   },
   "seo": {
     "head": "headセクションのカスタムコード",

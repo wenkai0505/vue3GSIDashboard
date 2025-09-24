@@ -388,11 +388,7 @@ export default {
     "above_limit": "Acima do limite",
     "waring_below_tip": "O limite atual está abaixo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "O limite atual está acima de <span class=\"red\">{limit}</span>{currency}",
-<<<<<<< HEAD
-    "stored_value_limit": "Limite de recarga",
-=======
     "stored_value_limit": "Limite de valor armazenado",
->>>>>>> main
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -613,12 +609,8 @@ export default {
     "saba_page": "Zona de Sabah",
     "agent_commission_report": "Relatório de comissão de agentes",
     "seo_settings": "Configurações relacionadas ao SEO",
-<<<<<<< HEAD
-    "tracking_code_configuration": "Configuração do código de rastreamento"
-=======
     "tracking_code_configuration": "Configuração do código de rastreamento",
     "kyc_verification": "Verificação KYC"
->>>>>>> main
   },
   "btn": {
     "query": "parâmetros",
@@ -1389,20 +1381,6 @@ export default {
     "id_type": "Tipo de ID",
     "lock_time": "Hora de bloqueio",
     "locked_account": "Conta bloqueada"
-  },
-  "seo": {
-    "head": "Código personalizado na seção head",
-    "body_start": "Código personalizado no início do body",
-    "body_end": "Código personalizado no final do body",
-    "event_homepage": "Código de rastreamento de conversão_Página inicial",
-    "event_deposit": "Código de rastreamento de conversão_Depósito",
-    "global": "Código personalizado global",
-    "warning_text": "O uso de scripts de terceiros envolve riscos potenciais. O administrador do site deve verificar e confirmar por conta própria que o conteúdo do script seja seguro e esteja em conformidade. Se o script causar qualquer prejuízo à plataforma ou aos jogadores, a GSI não assume nenhuma responsabilidade. Caso o script cause instabilidade no sistema da plataforma, a GSI se reserva o direito de encerrar o site e recuperar os custos associados.",
-    "website_title": "Título do site",
-    "website_description": "Descrição do site",
-    "website_thumbnail": "Miniatura do site",
-    "seo_configuration": "Configuração de SEO",
-    "seo_configuration_reminder": "Aviso: Esta operação executará o deployment e levará algum tempo para ter efeito."
   },
   "seo": {
     "head": "Código personalizado na seção head",

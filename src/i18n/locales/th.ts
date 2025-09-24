@@ -388,11 +388,7 @@ export default {
     "above_limit": "สูงกว่าขีดจำกัด",
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
-<<<<<<< HEAD
-    "stored_value_limit": "วงเงินเติมเงิน",
-=======
     "stored_value_limit": "ขีดจำกัดมูลค่าที่จัดเก็บ",
->>>>>>> main
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -613,12 +609,8 @@ export default {
     "saba_page": "โซนซาบะฮ์",
     "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
-<<<<<<< HEAD
-    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม"
-=======
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
     "kyc_verification": "การยืนยัน KYC"
->>>>>>> main
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1389,20 +1381,6 @@ export default {
     "id_type": "ประเภท ID",
     "lock_time": "เวลาล็อก",
     "locked_account": "บัญชีที่ล็อก"
-  },
-  "seo": {
-    "head": "โค้ดกำหนดเองในส่วน head",
-    "body_start": "โค้ดกำหนดเองตอนเริ่ม body",
-    "body_end": "โค้ดกำหนดเองตอนท้าย body",
-    "event_homepage": "โค้ดติดตาม Conversion_หน้าแรก",
-    "event_deposit": "โค้ดติดตาม Conversion_การฝากเงิน",
-    "global": "โค้ดกำหนดเองแบบ Global",
-    "warning_text": "การใช้สคริปต์ของบุคคลที่สามมีความเสี่ยงแฝง โปรดให้ผู้ดูแลเว็บไซต์ตรวจสอบและยืนยันด้วยตนเองว่าข้อมูลของสคริปต์ปลอดภัยและเป็นไปตามข้อกำหนด หากสคริปต์นั้นก่อให้เกิดความเสียหายแก่แพลตฟอร์มหรือผู้เล่น GSI จะไม่รับผิดชอบใด ๆ หากสคริปต์ก่อให้เกิดความไม่เสถียรในระบบแพลตฟอร์ม GSI มีสิทธิ์ปิดเว็บไซต์และเรียกเก็บค่าใช้จ่ายที่เกี่ยวข้อง",
-    "website_title": "ชื่อเว็บไซต์",
-    "website_description": "คำอธิบายเว็บไซต์",
-    "website_thumbnail": "ภาพขนาดย่อเว็บไซต์",
-    "seo_configuration": "การตั้งค่า SEO",
-    "seo_configuration_reminder": "แจ้งเตือน: การดำเนินการนี้จะทำการดีพลอยและใช้เวลาสักระยะจึงจะมีผล"
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",
@@ -2216,8 +2194,8 @@ export default {
     "half_year": "การตั้งถิ่นฐานครึ่งปี"
   },
   "send_type": {
-    "auto": "อัตโนมัติ",
-    "manual": "ดำเนินการด้วยตัวเอง"
+    "auto": "สร้างอัตโนมัติ",
+    "manual": "สร้างเอง"
   },
   "level_up_condition_since": {
     "from_beginning": "สะสมตั้งแต่วันลงทะเบียน",

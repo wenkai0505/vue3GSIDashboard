@@ -384,11 +384,7 @@ export default {
     "above_limit": "Melebihi had",
     "waring_below_tip": "Batas semasa di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas semasa di atas <span class=\"red\">{limit}</span>{currency}",
-<<<<<<< HEAD
-    "stored_value_limit": "Had Tambah Nilai",
-=======
     "stored_value_limit": "Had nilai tersimpan",
->>>>>>> main
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -606,7 +602,8 @@ export default {
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
     "saba_page": "Zon Sabah",
-    "agent_commission_report": "Laporan Komisi Ejen"
+    "agent_commission_report": "Laporan Komisi Ejen",
+    "kyc_verification": "Pengesahan KYC"
   },
   "btn": {
     "query": "Parameter",

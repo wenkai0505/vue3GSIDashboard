@@ -382,11 +382,7 @@ export default {
     "above_limit": "सीमा से अधिक",
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
-<<<<<<< HEAD
-    "stored_value_limit": "रिचार्ज सीमा",
-=======
     "stored_value_limit": "संग्रहीत मान सीमा",
->>>>>>> main
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",

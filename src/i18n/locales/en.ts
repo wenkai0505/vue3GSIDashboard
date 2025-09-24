@@ -609,12 +609,8 @@ export default {
     "saba_page": "Saba Page",
     "agent_commission_report": "Agent Commission Report",
     "seo_settings": "SEO Settings",
-<<<<<<< HEAD
-    "tracking_code_configuration": "Tracking Code Configuration"
-=======
     "tracking_code_configuration": "Tracking Code Configuration",
     "kyc_verification": "KYC Verification"
->>>>>>> main
   },
   "btn": {
     "query": "params",
@@ -1385,20 +1381,6 @@ export default {
     "id_type": "ID Type",
     "lock_time": "Lock Time",
     "locked_account": "Locked Account"
-  },
-  "seo": {
-    "head": "Custom Code in Head Section",
-    "body_start": "Custom Code at Body Start",
-    "body_end": "Custom Code at Body End",
-    "event_homepage": "Conversion Tracking Code_Home",
-    "event_deposit": "Conversion Tracking Code_Deposit",
-    "global": "Global Custom Code",
-    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
-    "website_title": "Website Title",
-    "website_description": "Website Description",
-    "website_thumbnail": "Website Thumbnail",
-    "seo_configuration": "SEO Configuration",
-    "seo_configuration_reminder": "Reminder: This operation will execute deployment and may take some time to take effect."
   },
   "seo": {
     "head": "Custom Code in Head Section",

@@ -388,11 +388,7 @@ export default {
     "above_limit": "Melebihi batas",
     "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
-<<<<<<< HEAD
-    "stored_value_limit": "Batas Isi Ulang",
-=======
     "stored_value_limit": "Batas nilai tersimpan",
->>>>>>> main
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -613,12 +609,8 @@ export default {
     "saba_page": "Zona Sabah",
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
-<<<<<<< HEAD
-    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
-=======
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
     "kyc_verification": "Verifikasi KYC"
->>>>>>> main
   },
   "btn": {
     "query": "parameter",
@@ -1389,20 +1381,6 @@ export default {
     "id_type": "Jenis ID",
     "lock_time": "Waktu Kunci",
     "locked_account": "Akun Terkunci"
-  },
-  "seo": {
-    "head": "Kode Kustom di Bagian Head",
-    "body_start": "Kode Kustom di Awal Body",
-    "body_end": "Kode Kustom di Akhir Body",
-    "event_homepage": "Conversion Tracking Code_Beranda",
-    "event_deposit": "Conversion Tracking Code_Deposit",
-    "global": "Kode Kustom Global",
-    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
-    "website_title": "Judul Situs",
-    "website_description": "Deskripsi Situs",
-    "website_thumbnail": "Thumbnail Situs",
-    "seo_configuration": "Konfigurasi SEO",
-    "seo_configuration_reminder": "Peringatan: Tindakan ini akan mengeksekusi deployment dan membutuhkan waktu untuk berlaku."
   },
   "seo": {
     "head": "Kode Kustom di Bagian Head",
