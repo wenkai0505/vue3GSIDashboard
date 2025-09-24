@@ -1,4 +1,6 @@
 import { post, put } from "@/utils/request"
+import { getS3UploadUrl, postS3Download } from "@/api/s3Upload"
+import { useSearch } from "@/hook/useSearch"
 import { ERROR_CODE, S3_STORAGE_CATEGORY } from "@/utils/constants"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
@@ -53,25 +55,21 @@ export function useS3Upload() {
 
     try {
       // 先從後端取得 S3 upload url
-      const res = await post<Response.GetS3UploadUrl>(
-        "/s3/upload-url",
-        {
-          storage_category,
-          file_name: file.name.replace(/\.[^/.]+$/, ""),
-          extension: file.name.split(".").pop(),
-          content_type: file.type,
-          expiration
-        },
-        {
-          fixedApiPath: "/platform/v1/agent"
-        }
-      )
+      const { search, tableData, status, message } = useSearch(getS3UploadUrl)
+      const payload = {
+        storage_category,
+        file_name: file.name.replace(/\.[^/.]+$/, ""),
+        extension: file.name.split(".").pop(),
+        content_type: file.type,
+        expiration
+      }
+      await search(payload)
 
-      if (res.code !== ERROR_CODE.Enums.SUCCESS || !res.data) {
-        return { status: false, data: null, msg: res.msg || "Get upload URL failed" }
+      if (!status) {
+        return { status, data: null, msg: message.value || "Get upload URL failed" }
       }
 
-      const { upload_url, object_key, expires_at } = res.data
+      const { upload_url, object_key, expires_at } = tableData.value
 
       // 透過 upload url 上傳到 S3
       const {
@@ -89,7 +87,7 @@ export function useS3Upload() {
           status: uploadStatus,
           code: uploadCode,
           data: { file, objectKey: object_key, expiresAt: expires_at },
-          msg: uploadMsg || res.msg || "Upload to S3 failed"
+          msg: uploadMsg || message.value || "Upload to S3 failed"
         })
       }
 
@@ -132,9 +130,64 @@ export function useS3Upload() {
     return await Promise.all(files.map((f) => uploadSingleFile(f)))
   }
 
+  /**
+   * 下載檔案
+   * @param params
+   *   - object_key: object_key (必填)
+   *   - expiration: upload url 過期時間 (秒/選填/預設:600)
+   *   - file_name: 檔名 (選填)
+   *
+   * 使用範例：
+   * const { status, data, msg } = await uploadSingleFile({
+   *  file_name: siteVerificationItem.file_name,
+   *  object_key: siteVerificationItem.storage_key
+   * });
+   */
+  async function handlePostS3Download(
+    params: Request.PostS3Download
+  ): Promise<Response.BaseResponse<Response.PostS3Download | null>> {
+    const { file_name, object_key, expiration = 600 } = params
+
+    // object_key 必填
+    if (!object_key) {
+      console.warn("object_key is required")
+      return Promise.resolve({
+        status: false,
+        data: null,
+        msg: "object_key is required",
+        code: ERROR_CODE.Enums.PAYLOAD_NOT_ALLOW
+      })
+    }
+
+    try {
+      const { search, tableData, status, message, resCode } = useSearch(postS3Download)
+      const payload = {
+        file_name,
+        object_key,
+        expiration
+      }
+      await search(payload)
+
+      return {
+        status: status.value,
+        msg: message.value,
+        data: tableData.value,
+        code: resCode.value
+      }
+    } catch (err: any) {
+      return Promise.resolve({
+        status: false,
+        data: null,
+        msg: err.message || "Post S3 Download failed",
+        code: ERROR_CODE.Enums.SERVER_EXCEPTION
+      })
+    }
+  }
+
   return {
     S3_STORAGE_CATEGORY,
     uploadSingleFile,
-    uploadMultipleFiles
+    uploadMultipleFiles,
+    handlePostS3Download
   }
 }

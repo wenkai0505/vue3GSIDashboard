@@ -2194,8 +2194,8 @@ export default {
     "half_year": "การตั้งถิ่นฐานครึ่งปี"
   },
   "send_type": {
-    "auto": "อัตโนมัติ",
-    "manual": "ดำเนินการด้วยตัวเอง"
+    "auto": "สร้างอัตโนมัติ",
+    "manual": "สร้างเอง"
   },
   "level_up_condition_since": {
     "from_beginning": "สะสมตั้งแต่วันลงทะเบียน",

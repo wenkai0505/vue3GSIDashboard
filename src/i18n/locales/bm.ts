@@ -602,7 +602,8 @@ export default {
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
     "saba_page": "Zon Sabah",
-    "agent_commission_report": "Laporan Komisi Ejen"
+    "agent_commission_report": "Laporan Komisi Ejen",
+    "kyc_verification": "Pengesahan KYC"
   },
   "btn": {
     "query": "Parameter",
