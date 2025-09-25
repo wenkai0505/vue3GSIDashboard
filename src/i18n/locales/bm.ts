@@ -1819,7 +1819,9 @@ export default {
     "the_upper_alarm_limit": "Had atas amaran tidak boleh lebih rendah daripada had bawah",
     "the_upper_alarm_equal": "Had bawah amaran tidak boleh sama dengan had atas",
     "can_enter_characters": "Anda hanya boleh memasukkan maksimum {count} aksara!",
-    "start_date_cannot_than_today": "Tarikh mula tidak boleh lebih awal daripada hari ini"
+    "start_date_cannot_than_today": "Tarikh mula tidak boleh lebih awal daripada hari ini",
+    "please_enter_id": "",
+    "please_enter_expiry_date": ""
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -2613,7 +2615,13 @@ export default {
     "published": "Telah diterbitkan",
     "processing": "Sedang diproses",
     "success": "Berjaya",
-    "failed": "Gagal"
+    "failed": "Gagal",
+    "approved": "Diluluskan",
+    "rejected": "Ditolak",
+    "verification_expired": "Pengesahan Tamat Tempoh",
+    "locked": "Dikunci",
+    "suspended": "Digantung",
+    "expired": "Tamat Tempoh"
   },
   "progress_status": {
     "not_started": "Belum Bermula",

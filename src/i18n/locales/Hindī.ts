@@ -1816,7 +1816,9 @@ export default {
     "the_upper_alarm_limit": "चेतावनी की ऊपरी सीमा निचली सीमा से कम नहीं हो सकती",
     "the_upper_alarm_equal": "चेतावनी की निचली सीमा ऊपरी सीमा के बराबर नहीं हो सकती",
     "can_enter_characters": "आप अधिकतम {count} अक्षर ही दर्ज कर सकते हैं!",
-    "start_date_cannot_than_today": "प्रारंभ तिथि आज से पहले नहीं हो सकती"
+    "start_date_cannot_than_today": "प्रारंभ तिथि आज से पहले नहीं हो सकती",
+    "please_enter_id": "कृपया आईडी नंबर दर्ज करें",
+    "please_enter_expiry_date": "कृपया आईडी समाप्ति तिथि दर्ज करें"
   },
   "page_log_type": {
     "general_agent_management": "सामान्य एजेंट प्रबंधन",
@@ -2610,7 +2612,12 @@ export default {
     "published": "प्रकाशित",
     "processing": "प्रसंस्करण",
     "success": "सफलता",
-    "failed": "विफल"
+    "failed": "विफल",
+    "approved": "स्वीकृत",
+    "rejected": "अस्वीकृत",
+    "locked": "सत्यापन की अवधि समाप्त",
+    "suspended": "अस्वीकृत",
+    "expired": "निलंबित"
   },
   "progress_status": {
     "not_started": "प्रारंभ नहीं हुआ",

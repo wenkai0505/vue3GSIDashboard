@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "Código de rastreamento de conversão_Página inicial",
     "event_deposit": "Código de rastreamento de conversão_Depósito",
     "global": "Código personalizado global",
-    "warning_text": "O uso de scripts de terceiros envolve riscos potenciais. O administrador do site deve verificar e confirmar por conta própria que o conteúdo do script seja seguro e esteja em conformidade. Se o script causar qualquer prejuízo à plataforma ou aos jogadores, a GSI não assume nenhuma responsabilidade. Caso o script cause instabilidade no sistema da plataforma, a GSI se reserva o direito de encerrar o site e recuperar os custos associados.",
+    "warning_text": "O uso de scripts de terceiros envolve riscos potenciais. O administrador do site deve verificar e confirmar por conta própria que o conteúdo do script seja seguro e esteja em conformidade. Se o script causar qualquer prejuízo à plataforma ou aos jogadores, o provedor da plataforma não assume nenhuma responsabilidade. Caso o script cause instabilidade no sistema da plataforma, o provedor se reserva o direito de encerrar o site e recuperar os custos associados.",
     "website_title": "Título do site",
     "website_description": "Descrição do site",
     "website_thumbnail": "Miniatura do site",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "O limite superior do alarme não pode ser menor que o limite inferior",
     "the_upper_alarm_equal": "O limite inferior do alarme não pode ser igual ao limite superior",
     "can_enter_characters": "Você só pode inserir até {count} caracteres!",
-    "start_date_cannot_than_today": "A data de início não pode ser anterior a hoje"
+    "start_date_cannot_than_today": "A data de início não pode ser anterior a hoje",
+    "please_enter_id": "Por favor insira o número de identificação",
+    "please_enter_expiry_date": "Por favor insira a data de validade do documento"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -2665,7 +2667,13 @@ export default {
     "published": "Publicado",
     "processing": "Processando",
     "success": "Sucesso",
-    "failed": "Falha"
+    "failed": "Falha",
+    "approved": "Aprovado",
+    "rejected": "Rejeitado",
+    "verification_expired": "Verificação expirada",
+    "locked": "Bloqueado",
+    "suspended": "Suspenso",
+    "expired": "Expirado"
   },
   "progress_status": {
     "not_started": "Ainda não iniciado",

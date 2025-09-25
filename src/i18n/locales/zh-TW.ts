@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "轉換追蹤事件碼_首頁",
     "event_deposit": "轉換追蹤事件碼_存款",
     "global": "全域自訂代碼",
-    "warning_text": "使用第三方腳本存在潛在風險，請站長自行驗證與確認腳本內容安全合規，若該三方腳本產生任何平台與玩家損失，GSI不承擔任何責任，若該三方腳本對平台系統產生了不穩定的情況，GSI有權關閉站台，並追討相關費用。",
+    "warning_text": "使用第三方腳本存在潛在風險，請站長自行驗證與確認腳本內容安全合規，若該三方腳本產生任何平台與玩家損失，平台服務商不承擔任何責任，若該三方腳本對平台系統產生了不穩定的情況，平台服務商有權關閉站台，並追討相關費用。",
     "website_title": "網站標題",
     "website_description": "網站描述",
     "website_thumbnail": "網站縮圖",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "告警上限不可低於告警下限",
     "the_upper_alarm_equal": "告警下限不可等於告警上限",
     "can_enter_characters": "最多只能輸入 {count} 個字！",
-    "start_date_cannot_than_today": "開始日期不可小於今天"
+    "start_date_cannot_than_today": "開始日期不可小於今天",
+    "please_enter_id": "請輸入證件號碼",
+    "please_enter_expiry_date": "請輸入證件到期日"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2665,7 +2667,13 @@ export default {
     "published": "已發佈",
     "processing": "處理中",
     "success": "處理成功",
-    "failed": "處理失敗"
+    "failed": "處理失敗",
+    "approved": "審核通過",
+    "rejected": "審核拒絕",
+    "verification_expired": "驗證過期",
+    "locked": "已鎖定",
+    "suspended": "已暫停",
+    "expired": "已過期"
   },
   "progress_status": {
     "not_started": "未開始",

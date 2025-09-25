@@ -1819,7 +1819,9 @@ export default {
     "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
     "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
     "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
-    "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না"
+    "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না",
+    "please_enter_id": "Sila masukkan nombor ID",
+    "please_enter_expiry_date": "Sila masukkan tarikh luput ID"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -2613,7 +2615,13 @@ export default {
     "published": "প্রকাশিত হয়েছে",
     "processing": "প্রক্রিয়াধীন",
     "success": "সফলভাবে সম্পন্ন",
-    "failed": "ব্যর্থ হয়েছে"
+    "failed": "ব্যর্থ হয়েছে",
+    "approved": "অনুমোদিত",
+    "rejected": "প্রত্যাখ্যাত",
+    "verification_expired": "যাচাইকরণ মেয়াদোত্তীর্ণ",
+    "locked": "লক করা হয়েছে",
+    "suspended": "স্থগিত",
+    "expired": "মেয়াদোত্তীর্ণ"
   },
   "progress_status": {
     "not_started": "এখনো শুরু হয়নি",

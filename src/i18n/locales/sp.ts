@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "Código de seguimiento de conversión_Página principal",
     "event_deposit": "Código de seguimiento de conversión_Depósito",
     "global": "Código personalizado global",
-    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
+    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, el proveedor de la plataforma no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, el proveedor se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
     "website_title": "Título del sitio web",
     "website_description": "Descripción del sitio web",
     "website_thumbnail": "Miniatura del sitio web",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "El límite superior de la alarma no puede ser menor que el límite inferior",
     "the_upper_alarm_equal": "El límite inferior de la alarma no puede ser igual al límite superior",
     "can_enter_characters": "¡Solo puedes ingresar hasta {count} caracteres!",
-    "start_date_cannot_than_today": "La fecha de inicio no puede ser anterior a hoy"
+    "start_date_cannot_than_today": "La fecha de inicio no puede ser anterior a hoy",
+    "please_enter_id": "Por favor ingrese el número de identificación",
+    "please_enter_expiry_date": "Por favor ingrese la fecha de vencimiento de la identificación"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -2665,7 +2667,13 @@ export default {
     "published": "Publicado",
     "processing": "Procesando",
     "success": "Éxito",
-    "failed": "Fallido"
+    "failed": "Fallido",
+    "approved": "Aprobado",
+    "rejected": "Rechazado",
+    "verification_expired": "Verificación caducada",
+    "locked": "Bloqueado",
+    "suspended": "Suspendido",
+    "expired": "Caducado"
   },
   "progress_status": {
     "not_started": "No iniciado",

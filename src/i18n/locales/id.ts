@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "Conversion Tracking Code_Beranda",
     "event_deposit": "Conversion Tracking Code_Deposit",
     "global": "Kode Kustom Global",
-    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
+    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, penyedia platform tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem, penyedia berhak menutup situs dan menagih biaya terkait.",
     "website_title": "Judul Situs",
     "website_description": "Deskripsi Situs",
     "website_thumbnail": "Thumbnail Situs",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "Batas atas alarm tidak boleh lebih rendah dari batas bawah",
     "the_upper_alarm_equal": "Batas bawah alarm tidak boleh sama dengan batas atas",
     "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!",
-    "start_date_cannot_than_today": "Tanggal mulai tidak boleh lebih awal dari hari ini"
+    "start_date_cannot_than_today": "Tanggal mulai tidak boleh lebih awal dari hari ini",
+    "please_enter_id": "Harap masukkan nomor ID",
+    "please_enter_expiry_date": "Harap masukkan tanggal kedaluwarsa ID"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2665,7 +2667,13 @@ export default {
     "published": "Publikasi berhasil",
     "processing": "Sedang diproses",
     "success": "Berhasil",
-    "failed": "Gagal"
+    "failed": "Gagal",
+    "approved": "Disetujui",
+    "rejected": "Ditolak",
+    "verification_expired": "Verifikasi Kedaluwarsa",
+    "locked": "Terkunci",
+    "suspended": "Ditangguhkan",
+    "expired": "Kedaluwarsa"
   },
   "progress_status": {
     "not_started": "Belum Dimulai",
