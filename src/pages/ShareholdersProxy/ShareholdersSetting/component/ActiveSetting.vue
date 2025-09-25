@@ -1,57 +1,61 @@
 <template>
-  <q-card-section class="q-pb-xs">
-    <div class="row q-col-gutter-md">
-      <div class="col-6 q-mb-md">
-        <div class="q-mt-md q-mb-md d-flex">
-          <div style="padding-top: 0.625rem">{{ $t("edit_form.active_commission_setting") }}</div>
-        </div>
-        <q-markup-table square separator="none" v-for="(lvData, lvKey) in form.levelData" :key="lvKey" class="q-mt-md">
-          <thead class="bg-success">
-            <tr>
-              <th>
-                {{ $t("edit_form.active_level") }}
-              </th>
-              <th>
-                {{ $t("edit_form.total_active_members") }}
-              </th>
-              <th>
-                {{ $t("edit_form.maximum_commission_rate") }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td align="right" style="padding-right: 5px">Lv{{ lvKey + 1 }}</td>
-              <td>
-                <q-number
-                  v-model.number="lvData.required_members"
-                  dense
-                  borderless
-                  square
-                  :options="optionsParcent"
-                  @update:model-value="handleInput(lvKey, 'required_members')"
-                  @focus="clearIfZero(lvData, 'required_members')"
-                />
-              </td>
-              <td class="input_parcent">
-                <q-number
-                  v-model="lvData.rate"
-                  dense
-                  borderless
-                  square
-                  :options="optionsParcent"
-                  @blur="handleInput(lvKey, 'rate')"
-                  @focus="clearIfZero(lvData, 'rate')"
-                  style="width: 70%"
-                />
-                <span> / {{ form.rate_base }}</span>
-              </td>
-            </tr>
-          </tbody>
-        </q-markup-table>
-        <div class="d-flex q-pt-md q-pb-lg" style="justify-content: center">
-          <q-btn outline color="main-color" icon="add" align="center" class="q-mr-md add_btn" @click="addLv"> </q-btn>
-          <q-btn outline color="main-color" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
+  <q-card-section class="q-pb-xs q-pt-none">
+    <div class="row">
+      <div class="col-12">
+        <div class="bold h4-bold grey q-pb-sm">{{ $t("edit_form.active_commission_setting") }}</div>
+        <div class="edit_area_bg p-3">
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th>
+                  {{ $t("edit_form.active_level") }}
+                </th>
+                <th>
+                  {{ $t("edit_form.total_active_members") }}
+                </th>
+                <th>
+                  {{ $t("edit_form.maximum_commission_rate") }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(lvData, lvKey) in form.levelData" :key="lvKey">
+                <td align="right" style="padding-right: 5px">Lv{{ lvKey + 1 }}</td>
+                <td>
+                  <div class="input_parcent">
+                    <q-number
+                      v-model.number="lvData.required_members"
+                      dense
+                      borderless
+                      square
+                      :options="optionsParcent"
+                      @update:model-value="handleInput(lvKey, 'required_members')"
+                      @focus="clearIfZero(lvData, 'required_members')"
+                    />
+                  </div>
+                </td>
+                <td>
+                  <div class="input_parcent">
+                    <q-number
+                      v-model="lvData.rate"
+                      dense
+                      borderless
+                      square
+                      :options="optionsParcent"
+                      @blur="handleInput(lvKey, 'rate')"
+                      @focus="clearIfZero(lvData, 'rate')"
+                      style="width: 70%"
+                    />
+                    <span> / {{ form.rate_base }}</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
+          <div class="d-flex q-pt-md q-pb-sm" style="justify-content: center">
+            <q-btn outline color="main-color" icon="add" align="center" class="q-mr-md add_btn" @click="addLv"> </q-btn>
+            <q-btn outline color="red" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
+          </div>
         </div>
       </div>
     </div>

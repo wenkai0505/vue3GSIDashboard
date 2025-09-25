@@ -5,7 +5,7 @@
         <q-card-section>
           <div class="bold h1-bold text-center grey">{{ $t("menu.commission_rate_setting") }}</div>
         </q-card-section>
-        <q-card-section style="padding-top: 0">
+        <q-card-section style="padding-top: 0" class="q-pb-sm">
           <EventInfo>
             <template #title>
               <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
@@ -15,7 +15,7 @@
         <DepositAmount />
         <ActiveSetting />
         <q-card-actions class="q-py-md" align="center">
-          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
+          <q-btn color="main-color" class="btnSubmit" :loading="submitLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
         </q-card-actions>
@@ -62,6 +62,7 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
+  const submitLoading = ref(false)
 
   type CurrencyRate = {
     rate: number
@@ -230,7 +231,7 @@
       }
     }
     form.value.active_levels = form.value.levelData
-
+    submitLoading.value = true
     try {
       const response = await updateShareholdersSetting(form.value)
 
@@ -252,6 +253,7 @@
           timeout: 300
         })
       }
+      submitLoading.value = false
     } catch (error) {
       // Log the error response
       console.log("Error Response:", error)

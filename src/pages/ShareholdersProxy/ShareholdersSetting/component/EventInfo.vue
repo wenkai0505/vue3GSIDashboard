@@ -1,100 +1,95 @@
 <template>
   <div>
-    <!-- 前端資訊tabs -->
-    <q-card-section>
-      <div class="row q-col-gutter-md">
-        <!-- 結算開關-->
-        <div class="col-3">
-          <div class="q-pb-xs h7-bold">{{ $t("edit_form.settlement_switch") }}</div>
+    <div class="row q-col-gutter-md">
+      <!-- 結算開關-->
+      <div class="col-3">
+        <div class="q-pb-xs h7-bold">{{ $t("edit_form.settlement_switch") }}</div>
 
-          <q-btn-toggle
-            v-model="form.settlement_enabled"
-            toggle-color="primary"
-            unelevated
-            rounded
-            class="btn_toggle_style"
-            :false-value="false"
-            :true-value="true"
-            :options="[
-              { label: $t('common.enable'), value: true },
-              { label: $t('common.disable'), value: false }
-            ]"
-          />
-        </div>
-        <!-- 代理詳情路口-->
-        <div class="col-3">
-          <div class="q-pb-xs h7-bold">{{ $t("edit_form.agent_details_entry") }}</div>
-          <q-btn-toggle
-            v-model="form.show_agent_details"
-            toggle-color="primary"
-            unelevated
-            rounded
-            class="btn_toggle_style"
-            :false-value="false"
-            :true-value="true"
-            :options="[
-              { label: $t('edit_form.show'), value: true },
-              { label: $t('edit_form.do_not_show'), value: false }
-            ]"
-          />
-        </div>
-
-        <!-- 流水倍數 -->
-        <div class="col-3">
-          <div class="h7-bold">{{ $t("table_header.turnover") }}</div>
-          <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-            <q-btn size="md" square flat @click="subStep" class="q-left">-</q-btn>
-            <q-number
-              v-model="form.turnover_rate"
-              :options="generalOptions"
-              dense
-              borderless
-              square
-              class="default-input audit-multiple"
-            />
-            <q-btn size="md" square flat @click="addStep" class="q-right">+</q-btn>
-          </div>
-        </div>
+        <q-btn-toggle
+          v-model="form.settlement_enabled"
+          toggle-color="primary"
+          unelevated
+          rounded
+          class="btn_toggle_style"
+          :false-value="false"
+          :true-value="true"
+          :options="[
+            { label: $t('common.enable'), value: true },
+            { label: $t('common.disable'), value: false }
+          ]"
+        />
       </div>
-    </q-card-section>
-
-    <q-card-section class="q-pb-xs">
-      <div>
-        <p class="bold h4-bold grey q-pb-sm">{{ $t("edit_form.detailed_description_page") }}</p>
+      <!-- 代理詳情路口-->
+      <div class="col-3">
+        <div class="q-pb-xs h7-bold">{{ $t("edit_form.agent_details_entry") }}</div>
+        <q-btn-toggle
+          v-model="form.show_agent_details"
+          toggle-color="primary"
+          unelevated
+          rounded
+          class="btn_toggle_style"
+          :false-value="false"
+          :true-value="true"
+          :options="[
+            { label: $t('edit_form.show'), value: true },
+            { label: $t('edit_form.do_not_show'), value: false }
+          ]"
+        />
       </div>
-      <div class="row languageTabsWrapper">
-        <div class="col-12">
-          <q-tabs
-            v-model="language.current"
+
+      <!-- 流水倍數 -->
+      <div class="col-3">
+        <div class="h7-bold">{{ $t("table_header.turnover") }}</div>
+        <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+          <q-btn size="md" square flat @click="subStep" class="q-left">-</q-btn>
+          <q-number
+            v-model="form.turnover_rate"
+            :options="generalOptions"
             dense
-            class="bg-transparent text-grey-8"
-            active-color="main-color"
-            content-class="languageTab"
-            outside-arrows
-          >
-            <q-tab
-              v-for="(lang, key) in language.list"
-              :key="key"
-              :name="lang.label"
-              :label="lang.label"
-              class="q-px-none q-mr-md"
-              content-class="languageTabItem"
-            />
-          </q-tabs>
+            borderless
+            square
+            class="default-input audit-multiple"
+          />
+          <q-btn size="md" square flat @click="addStep" class="q-right">+</q-btn>
         </div>
-        <q-tab-panels v-model="language.current" animated>
-          <q-tab-panel v-for="item in form.i18n" :name="item.language" class="q-px-none">
-            <div class="row q-col-gutter-xl">
-              <div class="col-12">
-                <div>
-                  <Editor :model-value="item.description_page" @update:model-value="handelEditor($event, item)" />
-                </div>
+      </div>
+    </div>
+
+    <div class="q-mt-md">
+      <p class="bold h4-bold grey q-pb-sm">{{ $t("edit_form.detailed_description_page") }}</p>
+    </div>
+    <div class="row languageTabsWrapper">
+      <div class="col-12">
+        <q-tabs
+          v-model="language.current"
+          dense
+          class="bg-transparent text-grey-8"
+          active-color="main-color"
+          content-class="languageTab"
+          outside-arrows
+        >
+          <q-tab
+            v-for="(lang, key) in language.list"
+            :key="key"
+            :name="lang.label"
+            :label="lang.label"
+            class="q-px-none q-mr-md"
+            content-class="languageTabItem"
+          />
+        </q-tabs>
+      </div>
+      <q-tab-panels v-model="language.current" animated style="width: 100%">
+        <q-tab-panel v-for="item in form.i18n" :name="item.language" class="q-px-none">
+          <div class="row q-col-gutter-xl">
+            <div class="col-12">
+              <div>
+                <Editor :model-value="item.description_page" @update:model-value="handelEditor($event, item)" />
               </div>
             </div>
-          </q-tab-panel>
-        </q-tab-panels>
-      </div>
-    </q-card-section>
+          </div>
+        </q-tab-panel>
+      </q-tab-panels>
+    </div>
   </div>
 </template>
 
