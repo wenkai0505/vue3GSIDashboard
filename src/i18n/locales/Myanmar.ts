@@ -1819,7 +1819,9 @@ export default {
     "the_upper_alarm_limit": "",
     "the_upper_alarm_equal": "",
     "can_enter_characters": "",
-    "start_date_cannot_than_today": ""
+    "start_date_cannot_than_today": "",
+    "please_enter_id": "অনুগ্রহ করে আইডি নম্বর লিখুন",
+    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন"
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2613,7 +2615,12 @@ export default {
     "published": "",
     "processing": "",
     "success": "",
-    "failed": ""
+    "failed": "",
+    "approved": "",
+    "rejected": "",
+    "locked": "",
+    "suspended": "",
+    "expired": ""
   },
   "progress_status": {
     "not_started": "",

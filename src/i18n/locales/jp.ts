@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "コンバージョントラッキングコード_ホーム",
     "event_deposit": "コンバージョントラッキングコード_入金",
     "global": "グローバルカスタムコード",
-    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。",
+    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。そのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、プラットフォームサービス提供者は一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、提供者はサイトを閉鎖し、関連費用を請求する権利を有します。",
     "website_title": "ウェブサイトのタイトル",
     "website_description": "ウェブサイトの説明",
     "website_thumbnail": "ウェブサイトのサムネイル",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "アラームの上限は下限を下回ることはできません",
     "the_upper_alarm_equal": "アラームの下限は上限と同じにはできません",
     "can_enter_characters": "最大 {count} 文字まで入力できます！",
-    "start_date_cannot_than_today": "開始日は今日より前にできません"
+    "start_date_cannot_than_today": "開始日は今日より前にできません",
+    "please_enter_id": "身分証番号を入力してください",
+    "please_enter_expiry_date": "身分証の有効期限を入力してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2665,7 +2667,13 @@ export default {
     "published": "公開済み",
     "processing": "処理中",
     "success": "成功",
-    "failed": "失敗"
+    "failed": "失敗",
+    "approved": "承認済み",
+    "rejected": "却下",
+    "verification_expired": "検証期限切れ",
+    "locked": "ロック済み",
+    "suspended": "一時停止",
+    "expired": "期限切れ"
   },
   "progress_status": {
     "not_started": "未開始",

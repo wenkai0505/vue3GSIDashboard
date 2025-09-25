@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "Mã theo dõi chuyển đổi_Trang chủ",
     "event_deposit": "Mã theo dõi chuyển đổi_Gửi tiền",
     "global": "Mã tùy chỉnh toàn cục",
-    "warning_text": "Mã tùy chỉnh của bên thứ ba tiềm ẩn rủi ro. Quản trị viên cần tự xác minh và đảm bảo nội dung script an toàn, tuân thủ. Nếu script gây ra thiệt hại cho nền tảng hoặc người chơi, GSI không chịu trách nhiệm. Nếu script gây ra sự bất ổn cho hệ thống, GSI có quyền đóng trang web và truy thu chi phí liên quan.",
+    "warning_text": "Việc sử dụng script bên thứ ba tiềm ẩn rủi ro. Quản trị viên cần tự xác minh và đảm bảo nội dung script an toàn, tuân thủ. Nếu script gây ra thiệt hại cho nền tảng hoặc người chơi, nhà cung cấp nền tảng sẽ không chịu trách nhiệm. Nếu script gây ra sự bất ổn cho hệ thống, nhà cung cấp có quyền đóng trang web và truy thu chi phí liên quan.",
     "website_title": "Tiêu đề trang web",
     "website_description": "Miêu tả trang web",
     "website_thumbnail": "Hình thu nhỏ trang web",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "Giới hạn trên cảnh báo không thể nhỏ hơn giới hạn dưới",
     "the_upper_alarm_equal": "Giới hạn dưới cảnh báo không thể bằng với giới hạn trên",
     "can_enter_characters": "Chỉ được nhập tối đa {count} ký tự!",
-    "start_date_cannot_than_today": "Ngày bắt đầu không được nhỏ hơn hôm nay"
+    "start_date_cannot_than_today": "Ngày bắt đầu không được nhỏ hơn hôm nay",
+    "please_enter_id": "Vui lòng nhập số CMND",
+    "please_enter_expiry_date": "Vui lòng nhập ngày hết hạn CMND"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2665,7 +2667,13 @@ export default {
     "published": "Đã đăng",
     "processing": "Đang xử lý",
     "success": "Thành công",
-    "failed": "Thất bại"
+    "failed": "Thất bại",
+    "approved": "Đã duyệt",
+    "rejected": "Bị từ chối",
+    "verification_expired": "Xác minh đã hết hạn",
+    "locked": "Đã khóa",
+    "suspended": "Bị tạm dừng",
+    "expired": "Hết hạn"
   },
   "progress_status": {
     "not_started": "Chưa bắt đầu",

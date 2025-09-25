@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "Conversion Tracking Code_Home",
     "event_deposit": "Conversion Tracking Code_Deposit",
     "global": "Global Custom Code",
-    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
+    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the script content is safe and compliant. If the script causes any losses to the platform or players, the platform provider assumes no responsibility. If the script causes instability in the platform system, the provider reserves the right to shut down the site and pursue related costs.",
     "website_title": "Website Title",
     "website_description": "Website Description",
     "website_thumbnail": "Website Thumbnail",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "The upper alarm limit cannot be lower than the lower alarm limit",
     "the_upper_alarm_equal": "The lower alarm limit cannot be equal to the upper alarm limit",
     "can_enter_characters": "You can enter up to {count} characters only!",
-    "start_date_cannot_than_today": "Start date cannot be earlier than today"
+    "start_date_cannot_than_today": "Start date cannot be earlier than today",
+    "please_enter_id": "Please enter ID number",
+    "please_enter_expiry_date": "Please enter ID expiry date"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2665,7 +2667,13 @@ export default {
     "published": "Published",
     "processing": "Processing",
     "success": "Success",
-    "failed": "Failed"
+    "failed": "Failed",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "verification_expired": "Verification Expired",
+    "locked": "Locked",
+    "suspended": "Suspended",
+    "expired": "Expired"
   },
   "progress_status": {
     "not_started": "Not Started",

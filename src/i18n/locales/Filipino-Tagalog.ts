@@ -1817,7 +1817,9 @@ export default {
     "the_upper_alarm_limit": "",
     "the_upper_alarm_equal": "",
     "can_enter_characters": "",
-    "start_date_cannot_than_today": ""
+    "start_date_cannot_than_today": "",
+    "please_enter_id": "",
+    "please_enter_expiry_date": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2611,7 +2613,12 @@ export default {
     "published": "",
     "processing": "",
     "success": "",
-    "failed": ""
+    "failed": "",
+    "approved": "Naaprubahan",
+    "rejected": "Tinanggihan",
+    "locked": "Pag-expire ng Pag-verify",
+    "suspended": "Tinanggihan",
+    "expired": "Sinuspinde"
   },
   "progress_status": {
     "not_started": "",

@@ -1389,7 +1389,7 @@ export default {
     "event_homepage": "Conversion Event Code for Homepage",
     "event_deposit": "Conversion Event Code for Deposit",
     "global": "Global Custom Script",
-    "warning_text": "There are potential risks in using third-party scripts. Site owners must verify and ensure the script content is safe and compliant. GSI bears no responsibility for any losses to the platform or players caused by such scripts. If the script creates instability in the system, GSI reserves the right to close the site and recover associated costs.",
+    "warning_text": "There are potential risks in using third-party scripts. Site owners must verify that the script content is safe and compliant. The platform provider will not be liable for any losses to the platform or players. If the script causes instability in the system, the provider has the right to close the site and recover associated costs.",
     "website_title": "Site Title",
     "website_description": "Site Description",
     "website_thumbnail": "Site Thumbnail",
@@ -1871,7 +1871,9 @@ export default {
     "the_upper_alarm_limit": "",
     "the_upper_alarm_equal": "",
     "can_enter_characters": "",
-    "start_date_cannot_than_today": ""
+    "start_date_cannot_than_today": "",
+    "please_enter_id": "",
+    "please_enter_expiry_date": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2665,7 +2667,13 @@ export default {
     "published": "",
     "processing": "",
     "success": "",
-    "failed": ""
+    "failed": "",
+    "approved": "",
+    "rejected": "",
+    "verification_expired": "",
+    "locked": "",
+    "suspended": "",
+    "expired": ""
   },
   "progress_status": {
     "not_started": "",

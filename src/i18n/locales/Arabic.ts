@@ -1817,7 +1817,9 @@ export default {
     "the_upper_alarm_limit": "لا يمكن أن يكون الحد الأقصى للتنبيه أقل من الحد الأدنى للتنبيه",
     "the_upper_alarm_equal": "لا يمكن أن يكون الحد الأدنى للتنبيه مساوياً للحد الأقصى للتنبيه",
     "can_enter_characters": "لا يمكنك إدخال أكثر من {count} حرفًا!",
-    "start_date_cannot_than_today": "لا يمكن أن يكون تاريخ البدء قبل اليوم"
+    "start_date_cannot_than_today": "لا يمكن أن يكون تاريخ البدء قبل اليوم",
+    "please_enter_id": "الرجاء إدخال رقم الهوية",
+    "please_enter_expiry_date": "الرجاء إدخال تاريخ انتهاء الهوية"
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -2611,7 +2613,12 @@ export default {
     "published": "تم النشر",
     "processing": "قيد المعالجة",
     "success": "نجاح",
-    "failed": "فشل"
+    "failed": "فشل",
+    "approved": "تمت الموافقة",
+    "rejected": "تم الرفض",
+    "locked": "التحقق منتهي الصلاحية",
+    "suspended": "مرفوض",
+    "expired": "معلق"
   },
   "progress_status": {
     "not_started": "",
