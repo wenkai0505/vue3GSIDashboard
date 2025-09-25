@@ -710,6 +710,8 @@
 
         // 過濾掉 column_name 為 "registered_ip" 的項目
         form.value = form.value.filter((item) => item.column_name !== "registered_ip")
+        // 過濾掉 column_name 為 "member_uid" 的項目
+        form.value = form.value.filter((item) => item.column_name !== "member_uid")
 
         const validLanguagesSet = new Set(langList.value.map((item) => item.label))
 
