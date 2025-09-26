@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "খেলোয়াড়ের বাজি অবস্থা",
     "betting_amount_per_line": "প্রতি লাইনে বাজির পরিমাণ",
     "end_time": "শেষ সময়",
-    "start_time": "শুরু সময়"
+    "start_time": "শুরু সময়",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
     "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না",
     "please_enter_id": "অনুগ্রহ করে আইডি নম্বর লিখুন",
-    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন"
+    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন",
+    "image_upload_failed": "ছবি আপলোড ব্যর্থ হয়েছে"
   },
   "page_log_type": {
     "general_agent_management": "সাধারণ এজেন্ট ব্যবস্থাপনা",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "",
     "cpf": "",
     "registered_ip": "",
-    "cert_expiry_date": "সার্টিফিকেটের বৈধতা সময়কাল"
+    "cert_expiry_date": "সার্টিফিকেটের বৈধতা সময়কাল",
+    "member_uid": "UID"
   },
   "member_customize_column": {
     "male": "",
@@ -2814,7 +2817,7 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",

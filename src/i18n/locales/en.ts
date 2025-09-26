@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "Player Self-Betting Limit Status",
     "betting_amount_per_line": "Betting Amount Per Line",
     "end_time": "End Time",
-    "start_time": "Start Time"
+    "start_time": "Start Time",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "You can enter up to {count} characters only!",
     "start_date_cannot_than_today": "Start date cannot be earlier than today",
     "please_enter_id": "Please enter ID number",
-    "please_enter_expiry_date": "Please enter ID expiry date"
+    "please_enter_expiry_date": "Please enter ID expiry date",
+    "image_upload_failed": "Image upload failed"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "Members are automatically registered as agents",
     "cpf": "CPF",
     "registered_ip": "Registered IP",
-    "cert_expiry_date": "Validity period of certificate"
+    "cert_expiry_date": "Validity period of certificate",
+    "member_uid": "UID"
   },
   "member_customize_column": {
     "male": "Male",

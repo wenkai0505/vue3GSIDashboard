@@ -873,7 +873,8 @@ export default {
     "product_game_code": "उत्पाद गेम कोड",
     "product_game_name": "उत्पाद गेम नाम",
     "issue": "समस्या / मुद्दा",
-    "player_betting_status": "खिलाड़ी सट्टा स्थिति"
+    "player_betting_status": "खिलाड़ी सट्टा स्थिति",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "भुगतान गेटवे",
@@ -1818,7 +1819,8 @@ export default {
     "can_enter_characters": "आप अधिकतम {count} अक्षर ही दर्ज कर सकते हैं!",
     "start_date_cannot_than_today": "प्रारंभ तिथि आज से पहले नहीं हो सकती",
     "please_enter_id": "कृपया आईडी नंबर दर्ज करें",
-    "please_enter_expiry_date": "कृपया आईडी समाप्ति तिथि दर्ज करें"
+    "please_enter_expiry_date": "कृपया आईडी समाप्ति तिथि दर्ज करें",
+    "image_upload_failed": "छवि अपलोड विफल रही"
   },
   "page_log_type": {
     "general_agent_management": "सामान्य एजेंट प्रबंधन",
@@ -2459,7 +2461,8 @@ export default {
     "member_as_agents": "सदस्य एजेंट के रूप में",
     "cpf": "सीपीएफ",
     "registered_ip": "पंजीकृत आईपी",
-    "cert_expiry_date": "दस्तावेज़ की समाप्ति"
+    "cert_expiry_date": "दस्तावेज़ की समाप्ति",
+    "member_uid": "UID"
   },
   "member_customize_column": {
     "male": "पुरुष",

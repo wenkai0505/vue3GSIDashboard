@@ -875,7 +875,8 @@ export default {
     "product_game_code": "গেম কোড",
     "product_game_name": "গেমের নাম",
     "issue": "ইস্যু",
-    "player_betting_status": "খেলোয়াড়ের স্ব-শর্ত বাজি সীমা অবস্থা"
+    "player_betting_status": "খেলোয়াড়ের স্ব-শর্ত বাজি সীমা অবস্থা",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1821,7 +1822,8 @@ export default {
     "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
     "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না",
     "please_enter_id": "Sila masukkan nombor ID",
-    "please_enter_expiry_date": "Sila masukkan tarikh luput ID"
+    "please_enter_expiry_date": "Sila masukkan tarikh luput ID",
+    "image_upload_failed": "ছবি আপলোড ব্যর্থ হয়েছে"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -2462,7 +2464,8 @@ export default {
     "member_as_agents": "সদস্য নিবন্ধনের মাধ্যমে স্বয়ংক্রিয়ভাবে代理 হয়",
     "cpf": "CPF",
     "registered_ip": "নিবন্ধিত আইপি",
-    "cert_expiry_date": "নথির মেয়াদ"
+    "cert_expiry_date": "নথির মেয়াদ",
+    "member_uid": "UID"
   },
   "member_customize_column": {
     "male": "পুরুষ",

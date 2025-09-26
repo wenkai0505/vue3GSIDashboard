@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador",
     "betting_amount_per_line": "Jumlah pertaruhan setiap baris",
     "end_time": "Waktu akhir",
-    "start_time": "Waktu mula"
+    "start_time": "Waktu mula",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "Você só pode inserir até {count} caracteres!",
     "start_date_cannot_than_today": "A data de início não pode ser anterior a hoje",
     "please_enter_id": "Por favor insira o número de identificação",
-    "please_enter_expiry_date": "Por favor insira a data de validade do documento"
+    "please_enter_expiry_date": "Por favor insira a data de validade do documento",
+    "image_upload_failed": "Falha no upload da imagem"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "Membros são automaticamente registrados como agentes",
     "cpf": "CPF",
     "registered_ip": "IP Registrado",
-    "cert_expiry_date": "Período de validade do certificado"
+    "cert_expiry_date": "Período de validade do certificado",
+    "member_uid": "UID"
   },
   "member_customize_column": {
     "male": "Masculino",

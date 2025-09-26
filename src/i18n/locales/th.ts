@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น",
     "betting_amount_per_line": "Số tiền cược mỗi dòng",
     "end_time": "Thời gian kết thúc",
-    "start_time": "Thời gian bắt đầu"
+    "start_time": "Thời gian bắt đầu",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "สามารถกรอกได้สูงสุด {count} ตัวอักษรเท่านั้น!",
     "start_date_cannot_than_today": "วันเริ่มต้นต้องไม่ก่อนวันนี้",
     "please_enter_id": "กรุณากรอกหมายเลขบัตรประจำตัว",
-    "please_enter_expiry_date": "กรุณากรอกวันหมดอายุของบัตรประจำตัว"
+    "please_enter_expiry_date": "กรุณากรอกวันหมดอายุของบัตรประจำตัว",
+    "image_upload_failed": "การอัปโหลดรูปภาพล้มเหลว"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ",
     "cpf": "CPF",
     "registered_ip": "IP ที่ลงทะเบียน",
-    "cert_expiry_date": "ระยะเวลาที่ใบรับรองมีผลใช้บังคับ"
+    "cert_expiry_date": "ระยะเวลาที่ใบรับรองมีผลใช้บังคับ",
+    "member_uid": "UID"
   },
   "member_customize_column": {
     "male": "ชาย",

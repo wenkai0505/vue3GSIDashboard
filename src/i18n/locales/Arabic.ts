@@ -873,7 +873,8 @@ export default {
     "product_game_code": "رمز اللعبة",
     "product_game_name": "اسم اللعبة",
     "issue": "",
-    "player_betting_status": "حالة حد المراهنة الذاتي للاعب"
+    "player_betting_status": "حالة حد المراهنة الذاتي للاعب",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "بوابة الدفع",
@@ -1819,7 +1820,8 @@ export default {
     "can_enter_characters": "لا يمكنك إدخال أكثر من {count} حرفًا!",
     "start_date_cannot_than_today": "لا يمكن أن يكون تاريخ البدء قبل اليوم",
     "please_enter_id": "الرجاء إدخال رقم الهوية",
-    "please_enter_expiry_date": "الرجاء إدخال تاريخ انتهاء الهوية"
+    "please_enter_expiry_date": "الرجاء إدخال تاريخ انتهاء الهوية",
+    "image_upload_failed": "فشل تحميل الصورة"
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -2460,7 +2462,8 @@ export default {
     "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
     "cpf": "CPF",
     "registered_ip": "",
-    "cert_expiry_date": "مدة صلاحية الشهادة"
+    "cert_expiry_date": "مدة صلاحية الشهادة",
+    "member_uid": "UID"
   },
   "member_customize_column": {
     "male": "ذكر",
