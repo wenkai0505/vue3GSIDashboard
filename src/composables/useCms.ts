@@ -6,7 +6,10 @@ import { useQuasar, QTableProps } from "quasar"
 import { clone } from "ramda"
 import { useSearch } from "@/hook/useSearch"
 import { useCommon } from "src/hook/useCommon"
+import { useLanguage } from "src/composables/useLanguage"
+import { useS3Upload } from "src/composables/useS3Upload"
 import { useSiteStore } from "src/stores/siteStore"
+import { useFileStore } from "src/stores/fileStore"
 import { useQueryStore } from "src/stores/queryStore"
 import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 import {
@@ -18,6 +21,7 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   CMS_VIEW_SHOW,
+  CMS_PAGE_COMPONENT_TYPE,
   LANGUAGE_TYPE,
   GAME_TYPE,
   ENTRANCE_TYPE
@@ -36,6 +40,7 @@ import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { useEnv } from "src/hook/useEnv"
 import { usePermission } from "@/hook/usePermission"
+import { useImage } from "src/hook/useImage"
 
 export function useCms() {
   const $q = useQuasar()
@@ -44,10 +49,15 @@ export function useCms() {
   const siteStore = useSiteStore()
   const queryStore = useQueryStore()
   const { langList } = storeToRefs(siteStore)
-  const { numberEnumToArray } = useCommon()
+  const { numberEnumToArray, isBase64Image } = useCommon()
+  const { S3_STORAGE_CATEGORY, uploadSingleFile } = useS3Upload()
+  const { getLanguage } = useLanguage()
   const { envData, removePrefixDeep } = useEnv()
   const { VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
   const { permission } = usePermission()
+  const fileStore = useFileStore()
+  const { setFile, getFile, removeFile, clearFiles } = fileStore
+  const { getGamePublicImg } = useImage()
 
   const isOld = siteStore.product_v2_agent
 
@@ -124,6 +134,17 @@ export function useCms() {
       const value = e as CMS_OPENING_METHOD.Enums
       return {
         label: t(CMS_OPENING_METHOD.I18nKeys[value]),
+        value
+      }
+    })
+  )
+
+  // 遊戲入口類型
+  const gameTypeEntranceTypeList = computed(() =>
+    numberEnumToArray(GAME_TYPE.ENTRANCE_TYPE).map((e) => {
+      const value = e as GAME_TYPE.ENTRANCE_TYPE
+      return {
+        label: t(GAME_TYPE.EntranceTypeI18nKeys[value]),
         value
       }
     })
@@ -226,6 +247,16 @@ export function useCms() {
     return langObj
   })
 
+  const pageLangObj = computed(() => {
+    return langList.value.map((e) => {
+      return {
+        lang: e.label,
+        title: "",
+        content: ""
+      }
+    })
+  })
+
   const emptyCmsEntrance = computed<Request.CmsEntranceItem>(() => {
     return {
       type: CMS_ENTRANCE_TYPE.Enums.GAME_LINK,
@@ -325,9 +356,15 @@ export function useCms() {
     }
   }
 
-  async function addCmsFormEntrance() {
+  async function initEntrance() {
     const deepCloneEntrance = clone(emptyCmsEntrance.value)
     await handleEntranceType(deepCloneEntrance)
+
+    return deepCloneEntrance
+  }
+
+  async function addCmsFormEntrance() {
+    const deepCloneEntrance = await initEntrance()
     cmsForm.value.entrance.push(deepCloneEntrance)
     /*
     if (cmsForm.value.type === CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
@@ -384,6 +421,7 @@ export function useCms() {
     if (status.value) {
       await queryStore.getGameTypeList()
       await queryStore.getCmsHomeList()
+      await queryStore.getCmsCustomPageList()
       await queryStore.getCustomerServiceLinkList()
       await queryStore.getCmsInternaslList()
 
@@ -468,11 +506,54 @@ export function useCms() {
       Object.keys(titleLangObj.value).forEach((key: string) => {
         sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
       })
-      return {
-        type: e.type,
-        payload: e.payload,
-        lang: sortedLang,
-        img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+
+      const gameTypeString = queryStore.gameTypeIdMap[e.payload.game_type || 1]
+      const product_code = e.payload.product_code
+      const integration_id = e.payload.product_integration_id
+      const game_code = e.payload.game_code
+
+      if (e.payload.nested_entrance) {
+        e.payload.nested_entrance = e.payload.nested_entrance.map((subEntrance) => {
+          const sortedSubEntranceLang: { [key: string]: string } = {}
+          Object.keys(titleLangObj.value).forEach((key: string) => {
+            sortedSubEntranceLang[key] = subEntrance.lang[key as keyof typeof subEntrance.lang] || ""
+          })
+          subEntrance.lang = sortedSubEntranceLang
+
+          if (subEntrance.img_path === "" && subEntrance.payload.game_code) {
+            const gameTypeNested = queryStore.gameTypeIdMap[subEntrance.payload.game_type || 1]
+            subEntrance.img = getGamePublicImg(
+              subEntrance.payload.product_integration_id,
+              gameTypeNested,
+              subEntrance.payload.product_code,
+              subEntrance.payload.game_code
+            )
+          } else {
+            subEntrance.img = formatImg({
+              base64: subEntrance.img_base64,
+              path: subEntrance.img_path,
+              updatedTime: 0
+            })
+          }
+
+          return subEntrance
+        })
+      }
+
+      if (e.img_path === "" && game_code) {
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: sortedLang,
+          img: getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
+        }
+      } else {
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: sortedLang,
+          img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+        }
       }
       /*if (cmsForm.value.type !== CMS_TYPE.Enums.CATEGORYMANAGEMENT) {
         const sortedLang: { [key: string]: string } = {}
@@ -571,6 +652,22 @@ export function useCms() {
     })
   }
 
+  function parsePage(pages?: Request.CmsPageItem[]) {
+    if (pages && pages.length) {
+      let page = pages[0]
+      const langPage = pages.find((e) => e.lang === getLanguage())
+
+      if (langPage) {
+        page = langPage
+      }
+      page.content = page.content.replaceAll(VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL)
+
+      return page
+    }
+
+    return null
+  }
+
   async function handleCmsItemSort(params: Request.UpdateCmsItemSort) {
     const { search, status } = useSearch(updateCmsItemSort)
     isLoading.value = true
@@ -602,6 +699,69 @@ export function useCms() {
     }
   }
 
+  async function processEntranceList(
+    list: Request.CmsEntranceItem[],
+    isSub = false
+  ): Promise<Request.CmsEntranceItem[]> {
+    return Promise.all(
+      list.map(async (item, index) => {
+        item.sort = index + 1
+        // console.log(item)
+        if (item.imgFileName) {
+          const file = getFile(item.imgFileName)
+
+          if (file) {
+            const { status, data, msg } = await uploadSingleFile({
+              file,
+              storage_category: S3_STORAGE_CATEGORY.Enums.cms
+            })
+            // 上傳成功才有s3圖片
+            if (status && data) {
+              item.img_path = data.objectKey
+            } else {
+              // 上傳失敗存base64
+              if (isBase64Image(item.img)) {
+                item.img_base64 = item.img
+              }
+            }
+            delete item.imgFileName
+          } else {
+            // 如果沒有圖檔則保存base64
+            if (isBase64Image(item.img)) {
+              item.img_base64 = item.img
+            }
+          }
+        } else {
+          // 如果沒有圖檔則保存base64
+          if (isBase64Image(item.img)) {
+            item.img_base64 = item.img
+          }
+          console.log(item.img)
+          //如果是在產品管理自己傳的產品圖
+
+          if (item.img?.includes("uploads/")) {
+            item.img_path = item.img
+          }
+          // 如果是產品本身的預設圖
+          else if (item.img?.includes("publics/images/games")) {
+            item.img_path = ""
+          }
+        }
+
+        if (isSub) {
+          item.img = ""
+        }
+
+        // 如果有子入口，遞迴處理
+        if (item.payload?.nested_entrance?.length) {
+          item.payload.nested_entrance = await processEntranceList(item.payload.nested_entrance, true)
+        }
+
+        return item
+      })
+    )
+  }
+
   async function handleAddCmsItem(routerName: string) {
     const { search, status } = useSearch(addCmsItem)
     isLoading.value = true
@@ -611,9 +771,19 @@ export function useCms() {
       cmsForm.value.setting.product_entrance_type = 0
       cmsForm.value.setting.product_integration_id = 0
     }
-    //let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
 
-    await search(cmsForm.value)
+    // let payload: Request.CmsForm = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    let payload: Request.CmsForm = clone(cmsForm.value)
+
+    if (payload.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
+      payload.entrance = await processEntranceList(payload.entrance)
+    }
+    //如果裡面有預設圖就不要存
+    payload.entrance = payload.entrance.map((item) => ({
+      ...item,
+      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+    }))
+    await search(payload)
     isLoading.value = false
     if (status.value) {
       $q.notify({
@@ -623,6 +793,7 @@ export function useCms() {
         timeout: 300
       })
       if (routerName) {
+        clearFiles()
         router.push({ name: routerName })
         return
       }
@@ -632,10 +803,22 @@ export function useCms() {
   async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
-    /*let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
-    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)*/
 
-    await search(cmsForm.value)
+    let payload: Request.CmsForm = clone(cmsForm.value)
+    // let payload: Request.CmsForm = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    // payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
+    /*
+    payload = removePrefixDeep(payload, `gsi/dev/devm/`)*/
+
+    if (payload.type === CMS_TYPE.Enums.CUSTOM_PAGE) {
+      payload.entrance = await processEntranceList(payload.entrance)
+    }
+    //如果裡面有預設圖就不要存
+    payload.entrance = payload.entrance.map((item) => ({
+      ...item,
+      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+    }))
+    await search(payload)
     isLoading.value = false
     if (status.value) {
       $q.notify({
@@ -745,7 +928,6 @@ export function useCms() {
     })
   }
   async function handleEntranceType(item: Request.CmsEntranceItem) {
-    // TODO: 內部頁面
     switch (item.type) {
       case CMS_ENTRANCE_TYPE.Enums.GAME_LINK:
         /*舊版
@@ -819,6 +1001,13 @@ export function useCms() {
           did: queryStore.customerServiceLinkList.length ? queryStore.customerServiceLinkList[0].label : ""
         }
         break
+      case CMS_ENTRANCE_TYPE.Enums.CUSTOM_PAGE:
+        await queryStore.getCmsCustomPageList()
+        item.payload = {
+          link_id: queryStore.cmsCustomPageList.length ? (queryStore.cmsCustomPageList[0].value as number) : 0,
+          did: queryStore.cmsCustomPageList.length ? queryStore.cmsCustomPageList[0].label : ""
+        }
+        break
 
       default:
         break
@@ -845,6 +1034,9 @@ export function useCms() {
 
     /** 顯示裝置 */
     displayDeviceList,
+
+    /** 呈現方式 */
+    gameTypeEntranceTypeList,
 
     /** 顯示View all */
     viewAllList,
@@ -873,6 +1065,9 @@ export function useCms() {
     /** 初始化cme detail */
     initCmsForm,
 
+    /** 初始化entrance */
+    initEntrance,
+
     /** 新增自訂入口 */
     addCmsFormEntrance,
 
@@ -884,6 +1079,9 @@ export function useCms() {
 
     /** 調整cms排序 */
     handleCmsItemSort,
+
+    /** 解析page 格式 */
+    parsePage,
 
     /** 調整cms啟停用 */
     handleCmsItemStatus,
@@ -920,6 +1118,11 @@ export function useCms() {
 
     productGameList,
 
-    cateGoryList
+    cateGoryList,
+    pageLangObj,
+    setFile,
+    getFile,
+    removeFile,
+    clearFiles
   }
 }

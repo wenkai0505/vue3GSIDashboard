@@ -11,7 +11,7 @@ import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
-import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
+import { getCmsList, getCmsCustomPages, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
 import { getIntegrationList, getProductGameTypeV2, getProductV2Dropdown } from "@/api/productV2"
 /**
  * 暫時用來產假 enum 資料
@@ -103,6 +103,7 @@ export const useQueryStore = defineStore("queryStore", {
       gameTypeList: [] as DropdownType[],
       customerServiceLinkList: [] as DropdownType[],
       cmsHomeList: [] as DropdownType[],
+      cmsCustomPageList: [] as DropdownType[],
       cmsInternalList: [] as DropdownType[],
       cmsWebIntroductionList: [] as DropdownType[],
       gameTypeIdMap: {} as GameTypeIdMap,
@@ -331,6 +332,26 @@ export const useQueryStore = defineStore("queryStore", {
       const sortedData = data.sort((a, b) => a.id - b.id)
 
       this.cmsHomeList = sortedData.map((e) => {
+        const label = e.title
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsCustomPageList() {
+      if (this.cmsCustomPageList.length) {
+        return
+      }
+      const { data } = await getCmsCustomPages()
+      if (!data || !data.length) {
+        this.cmsCustomPageList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.cmsCustomPageList = sortedData.map((e) => {
         const label = e.title
         const value = e.id
         return {

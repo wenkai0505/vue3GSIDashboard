@@ -21,6 +21,7 @@ import {
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
   CMS_ENTRANCE_TYPE,
+  CMS_PAGE_COMPONENT_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
@@ -664,7 +665,7 @@ export type GetProductListV2 = BaseRequest & {
   code?: string
   title?: string
   keyword?: string
-  lan: string
+  lan?: string
   integration_id: number | string
   product_code: number | string
 }
@@ -673,7 +674,7 @@ export type GetProductGameList = BaseRequest & {
   name?: string
   game_type?: number
   status?: boolean
-  lan: string
+  lan?: string
   integration_id?: number
   product_code?: string
   keyword?: string
@@ -740,7 +741,7 @@ export type GetEntranceMapList = BaseRequest & {
   product_name?: string
   code?: string
   game_type?: number
-  lan: string
+  lan?: string
 }
 
 export type ProductSort = BaseRequest & {
@@ -1873,8 +1874,17 @@ export type CmsSettingItem = {
 }
 
 export type CmsEntranceItem = {
-  type: CMS_ENTRANCE_TYPE.Enums
+  type: CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums
   payload: {
+    sort?: number // 排序由小到大
+    nested_entrance?: CmsEntranceItem[] // 嵌套 entrance
+    page?: CmsPageItem[] // 嵌套 page
+    row_show?: number // 每列數量
+    row_num?: number // 列數
+    alt_tag?: string
+    title?: string
+    game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
+    game_type_id?: GAME_TYPE.Enums | number
     product_code?: number
     game_type?: GAME_TYPE.Enums | number
     game_code?: string
@@ -1887,7 +1897,10 @@ export type CmsEntranceItem = {
     product_integration_id?: number | string
   }
   lang: CmsLangTitle
+  imgFileName?: string
   img: string
+  img_path?: string
+  img_base64?: string
   is_editable: boolean
   sort: number
 }

@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi",
     "betting_amount_per_line": "라인당 베팅 금액",
     "end_time": "종료 시간",
-    "start_time": "시작 시간"
+    "start_time": "시작 시간",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Phương thức thanh toán",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "Chỉ được nhập tối đa {count} ký tự!",
     "start_date_cannot_than_today": "Ngày bắt đầu không được nhỏ hơn hôm nay",
     "please_enter_id": "Vui lòng nhập số CMND",
-    "please_enter_expiry_date": "Vui lòng nhập ngày hết hạn CMND"
+    "please_enter_expiry_date": "Vui lòng nhập ngày hết hạn CMND",
+    "image_upload_failed": "Tải ảnh thất bại"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý",
     "cpf": "CPF",
     "registered_ip": "Địa chỉ IP đã đăng ký",
-    "cert_expiry_date": "Thời hạn hiệu lực của chứng chỉ"
+    "cert_expiry_date": "Thời hạn hiệu lực của chứng chỉ",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "giới",

@@ -87,8 +87,8 @@ export const getDashboard = (params: Request.GetDashboard) =>
     name: "getDashboard"
   })
 
-export const addEditImg = async (params: { image: string }) => {
-  return post(`/images`, params, { name: "addEditImg" })
+export const addEditImg = async (params: { image: string | ArrayBuffer | null }) => {
+  return post<Response.AddEditImg>(`/images`, params, { name: "addEditImg" })
 }
 
 export const getExportExcel = async (params: { uuid: string }) => {

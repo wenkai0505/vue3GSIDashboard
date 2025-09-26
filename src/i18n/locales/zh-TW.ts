@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "玩家自我投注限制狀態",
     "betting_amount_per_line": "每線投注金額",
     "end_time": "結束時間",
-    "start_time": "開始時間"
+    "start_time": "開始時間",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "最多只能輸入 {count} 個字！",
     "start_date_cannot_than_today": "開始日期不可小於今天",
     "please_enter_id": "請輸入證件號碼",
-    "please_enter_expiry_date": "請輸入證件到期日"
+    "please_enter_expiry_date": "請輸入證件到期日",
+    "image_upload_failed": "圖片上傳失敗"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "会员注册自动成为代理",
     "cpf": "CPF",
     "registered_ip": "註冊 IP",
-    "cert_expiry_date": "證件效期"
+    "cert_expiry_date": "證件效期",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "男",

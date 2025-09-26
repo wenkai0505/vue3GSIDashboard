@@ -38,9 +38,11 @@
   import { QFile, useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useImage } from "@/hook/useImage"
+
   const $q = useQuasar()
   const { t } = useI18n()
   const { addQrcodeDefault } = useImage()
+
   const props = defineProps({
     parentImage: {
       type: String,
