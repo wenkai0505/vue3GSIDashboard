@@ -2463,7 +2463,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "",
     "cert_expiry_date": "مدة صلاحية الشهادة",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "ذكر",

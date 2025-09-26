@@ -2462,7 +2462,7 @@ export default {
     "cpf": "सीपीएफ",
     "registered_ip": "पंजीकृत आईपी",
     "cert_expiry_date": "दस्तावेज़ की समाप्ति",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "पुरुष",

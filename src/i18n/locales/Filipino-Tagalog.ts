@@ -2463,7 +2463,7 @@ export default {
     "cpf": "",
     "registered_ip": "Nakarehistrong IP",
     "cert_expiry_date": "Bisa ng Pag-expire ng Dokumento",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "",

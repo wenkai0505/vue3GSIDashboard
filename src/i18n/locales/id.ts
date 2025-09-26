@@ -2517,7 +2517,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "IP Terdaftar",
     "cert_expiry_date": "Masa berlaku sertifikat",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Laki-laki",

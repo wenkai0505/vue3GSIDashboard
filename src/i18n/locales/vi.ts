@@ -2517,7 +2517,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "Địa chỉ IP đã đăng ký",
     "cert_expiry_date": "Thời hạn hiệu lực của chứng chỉ",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "giới",

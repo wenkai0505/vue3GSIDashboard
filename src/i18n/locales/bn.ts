@@ -2465,7 +2465,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "নিবন্ধিত আইপি",
     "cert_expiry_date": "নথির মেয়াদ",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "পুরুষ",

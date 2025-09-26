@@ -2517,7 +2517,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "IP Registrado",
     "cert_expiry_date": "Periodo de validez del certificado",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Masculino",

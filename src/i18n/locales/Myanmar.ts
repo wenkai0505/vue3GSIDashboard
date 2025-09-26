@@ -2465,7 +2465,7 @@ export default {
     "cpf": "",
     "registered_ip": "",
     "cert_expiry_date": "",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "",

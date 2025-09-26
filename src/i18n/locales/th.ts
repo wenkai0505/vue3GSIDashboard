@@ -2517,7 +2517,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "IP ที่ลงทะเบียน",
     "cert_expiry_date": "ระยะเวลาที่ใบรับรองมีผลใช้บังคับ",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "ชาย",

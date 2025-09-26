@@ -2517,7 +2517,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "등록된 IP",
     "cert_expiry_date": "증명서 유효기간",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "남성",

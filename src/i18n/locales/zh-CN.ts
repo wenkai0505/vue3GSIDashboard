@@ -2517,7 +2517,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "注册 IP",
     "cert_expiry_date": "证件效期",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "男",

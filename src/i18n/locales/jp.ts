@@ -2517,7 +2517,7 @@ export default {
     "cpf": "CPF",
     "registered_ip": "登録IP",
     "cert_expiry_date": "証明書の有効期間",
-    "member_uid": "UID"
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "だんせい",
