@@ -1,76 +1,86 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="rate" :props="props"> {{ props.row.rate }} / {{ rate_base }} </q-td>
-              <q-td key="tier" :props="props">
-                {{ props.row.tier }}
-              </q-td>
-              <!-- 註冊時間 -->
-              <q-td key="registration_time" :props="props">
-                {{ genTimeFormat(props.row.registration_time, "yyyy-MM-dd HH:mm:ss") }}
-              </q-td>
-              <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn color="primary" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.settings") }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="row q-mb-md justify-start q-gutter-xs">
+          <q-space />
+          <q-btn @click="onExport" class="q-ml-md btns btn-export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="rate" :props="props"> {{ props.row.rate }} / {{ rate_base }} </q-td>
+                <q-td key="tier" :props="props">
+                  {{ props.row.tier }}
+                </q-td>
+                <!-- 註冊時間 -->
+                <q-td key="registration_time" :props="props">
+                  {{ genTimeFormat(props.row.registration_time, "yyyy-MM-dd HH:mm:ss") }}
+                </q-td>
+                <!-- 明細 -->
+                <q-td key="actions" :props="props">
+                  <q-btn color="primary" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.settings") }}</q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
   <!-- 編輯彈窗 -->
   <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
-    <template #label>
-      <div>{{ $t("edit_form.edit_shareholder") }}</div>
-    </template>
     <template #mainContent>
-      <!-- 帳號 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("query_params.shareholder_account") }}</div>
-        <div class="col-12 col-sm-9">
-          {{ dialogData.edit.account }}
+      <q-form class="q-gutter-md">
+        <!-- 會員帳號 -->
+        <div class="items-baseline q-mb-md">
+          <div class="col-12 col-sm-3 dialog_title2">
+            {{ $t("query_params.shareholder_account") }}
+          </div>
+          <div class="col-12 col-sm-12">
+            {{ dialogData.edit.account }}
+          </div>
         </div>
-      </div>
-
-      <!-- 佔成 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("table_header.capped_commission") }}</div>
-        <div class="col-12 col-sm-6 rate">
-          <!--<q-input v-model="dialogData.edit.rate" outlined type="number">
-            <template v-slot:append> / {{ rate_base }} </template>
-          </q-input>-->
-          <q-input
-            v-model="dialogData.edit.rate"
-            outlined
-            type="text"
-            @keypress="onlyAllowNumbers"
-            @blur="handleInput()"
-            class="custom-rate-input"
-          />
-          <span>/ {{ rate_base }}</span>
+        <div class="items-baseline q-mb-md">
+          <div class="col-12 col-sm-3 dialog_title2">
+            {{ $t("table_header.capped_commission") }}
+          </div>
+          <div class="col-6 col-sm-6 rate">
+            <q-input
+              v-model="dialogData.edit.rate"
+              outlined
+              type="text"
+              @keypress="onlyAllowNumbers"
+              @blur="handleInput()"
+              class="custom-rate-input"
+            />
+            <span>/ {{ rate_base }}</span>
+          </div>
         </div>
-      </div>
+      </q-form>
     </template>
   </dialog-comp>
 </template>
@@ -107,8 +117,7 @@
     useDatePicker: true,
     // useTimePicker: true,
     useShareholderLevel: true,
-    inputPlaceholder: "common.numbers_only",
-    useExport: true
+    inputPlaceholder: "common.numbers_only"
   })
   let { search, tableData, totalSize } = useSearch(getShareholdersAccountSetting)
   const { genTimeFormat, moneyFormat } = useCommon()
@@ -171,9 +180,11 @@
 
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     edit: {
+      dialogLabelI18nKey: t("edit_form.edit_shareholder"),
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handleEdit
+      submitFunction: handleEdit,
+      showLabelCloseBtn: true
     }
   })
   const dialogData = reactive<{
@@ -243,7 +254,8 @@
 
   // 匯出
   const { getExportPath } = useExport()
-  const onExport = async (params: getShareholdersAccountSettings) => {
+  const onExport = async () => {
+    const params: getShareholdersAccountSettings = catchQueryForm
     const { search, status, tableData } = useSearch(shareholdersAccountExport)
     await search(params)
     if (status.value) {

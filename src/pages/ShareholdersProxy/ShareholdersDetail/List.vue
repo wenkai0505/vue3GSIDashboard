@@ -2,55 +2,59 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="period" :props="props">
-                {{ props.row.period }}
-              </q-td>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="period" :props="props">
+                  {{ props.row.period }}
+                </q-td>
 
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
-              </q-td>
-              <q-td key="status" :props="props">
-                <template v-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED">
-                  {{ $t("common.published") }}
-                </template>
-                <template v-else>
-                  {{ $t("common.unpublished") }}
-                </template>
-              </q-td>
-              <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn color="light-blue" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-                <q-btn
-                  color="green"
-                  v-if="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED"
-                  class="q-mr-xs"
-                  @click="onPost(props.row)"
-                  :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
-                  >{{ $t("btn.publish") }}</q-btn
-                >
-                <q-btn color="red" v-else class="q-mr-xs" @click="onCancelPost(props.row)">{{
-                  $t("btn.unpublish")
-                }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
+                </q-td>
+                <q-td key="status" :props="props">
+                  <template v-if="props.row.status === PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED">
+                    {{ $t("common.published") }}
+                  </template>
+                  <template v-else>
+                    {{ $t("common.unpublished") }}
+                  </template>
+                </q-td>
+                <!-- 明細 -->
+                <q-td key="actions" :props="props">
+                  <q-btn color="light-blue" class="q-mr-xs btns" @click="onAction(props.row)">{{
+                    $t("common.detail")
+                  }}</q-btn>
+                  <q-btn
+                    color="green"
+                    v-if="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_RELEASED"
+                    class="q-mr-xs btns"
+                    @click="onPost(props.row)"
+                    :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
+                    >{{ $t("btn.publish") }}</q-btn
+                  >
+                  <q-btn color="red" v-else class="q-mr-xs btns" @click="onCancelPost(props.row)">{{
+                    $t("btn.unpublish")
+                  }}</q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
