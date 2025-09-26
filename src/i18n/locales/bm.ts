@@ -875,7 +875,8 @@ export default {
     "product_game_code": "Kod Permainan",
     "product_game_name": "Nama Permainan",
     "issue": "Masalah",
-    "player_betting_status": "Status Had Pertaruhan Kendiri Pemain"
+    "player_betting_status": "Status Had Pertaruhan Kendiri Pemain",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Gerbang Pembayaran",
@@ -1821,7 +1822,8 @@ export default {
     "can_enter_characters": "Anda hanya boleh memasukkan maksimum {count} aksara!",
     "start_date_cannot_than_today": "Tarikh mula tidak boleh lebih awal daripada hari ini",
     "please_enter_id": "",
-    "please_enter_expiry_date": ""
+    "please_enter_expiry_date": "",
+    "image_upload_failed": "Gagal memuat naik gambar"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -2462,7 +2464,8 @@ export default {
     "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik",
     "cpf": "CPF",
     "registered_ip": "IP Didaftarkan",
-    "cert_expiry_date": "Tempoh Sah Dokumen"
+    "cert_expiry_date": "Tempoh Sah Dokumen",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Lelaki",

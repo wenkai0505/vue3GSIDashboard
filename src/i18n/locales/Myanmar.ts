@@ -875,7 +875,8 @@ export default {
     "product_game_code": "",
     "product_game_name": "",
     "issue": "",
-    "player_betting_status": ""
+    "player_betting_status": "",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1821,7 +1822,8 @@ export default {
     "can_enter_characters": "",
     "start_date_cannot_than_today": "",
     "please_enter_id": "অনুগ্রহ করে আইডি নম্বর লিখুন",
-    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন"
+    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন",
+    "image_upload_failed": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2462,7 +2464,8 @@ export default {
     "member_as_agents": "",
     "cpf": "",
     "registered_ip": "",
-    "cert_expiry_date": ""
+    "cert_expiry_date": "",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "",

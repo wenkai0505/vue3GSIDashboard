@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "",
     "betting_amount_per_line": "",
     "end_time": "",
-    "start_time": ""
+    "start_time": "",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "",
     "start_date_cannot_than_today": "",
     "please_enter_id": "",
-    "please_enter_expiry_date": ""
+    "please_enter_expiry_date": "",
+    "image_upload_failed": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "",
     "cpf": "",
     "registered_ip": "",
-    "cert_expiry_date": ""
+    "cert_expiry_date": "",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "",

@@ -873,7 +873,8 @@ export default {
     "product_game_code": "",
     "product_game_name": "",
     "issue": "Isyu",
-    "player_betting_status": ""
+    "player_betting_status": "",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1819,7 +1820,8 @@ export default {
     "can_enter_characters": "",
     "start_date_cannot_than_today": "",
     "please_enter_id": "",
-    "please_enter_expiry_date": ""
+    "please_enter_expiry_date": "Nabigong i-upload ang larawan",
+    "image_upload_failed": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2460,7 +2462,8 @@ export default {
     "member_as_agents": "",
     "cpf": "",
     "registered_ip": "Nakarehistrong IP",
-    "cert_expiry_date": "Bisa ng Pag-expire ng Dokumento"
+    "cert_expiry_date": "Bisa ng Pag-expire ng Dokumento",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "",

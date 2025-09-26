@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "プレイヤー自己ベッティング制限状況",
     "betting_amount_per_line": "1ラインあたりの賭け金額",
     "end_time": "終了時間",
-    "start_time": "開始時間"
+    "start_time": "開始時間",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "最大 {count} 文字まで入力できます！",
     "start_date_cannot_than_today": "開始日は今日より前にできません",
     "please_enter_id": "身分証番号を入力してください",
-    "please_enter_expiry_date": "身分証の有効期限を入力してください"
+    "please_enter_expiry_date": "身分証の有効期限を入力してください",
+    "image_upload_failed": "画像のアップロードに失敗しました"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "会員登録で自動的に代理になります",
     "cpf": "CPF",
     "registered_ip": "登録IP",
-    "cert_expiry_date": "証明書の有効期間"
+    "cert_expiry_date": "証明書の有効期間",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "だんせい",

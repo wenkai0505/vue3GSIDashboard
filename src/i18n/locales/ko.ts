@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "",
     "betting_amount_per_line": "Jumlah taruhan per garis",
     "end_time": "Waktu berakhir",
-    "start_time": "Waktu mulai"
+    "start_time": "Waktu mulai",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "최대 {count}자까지만 입력할 수 있습니다!",
     "start_date_cannot_than_today": "시작 날짜는 오늘보다 이를 수 없습니다",
     "please_enter_id": "신분증 번호를 입력하세요",
-    "please_enter_expiry_date": "신분증 만료일을 입력하세요"
+    "please_enter_expiry_date": "신분증 만료일을 입력하세요",
+    "image_upload_failed": "이미지 업로드 실패"
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "",
     "cpf": "CPF",
     "registered_ip": "등록된 IP",
-    "cert_expiry_date": "증명서 유효기간"
+    "cert_expiry_date": "증명서 유효기간",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "남성",

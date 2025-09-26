@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "Estado del límite de apuestas autoimpuesto del jugador",
     "betting_amount_per_line": "Valor da aposta por linha",
     "end_time": "Hora de término",
-    "start_time": "Hora de início"
+    "start_time": "Hora de início",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1873,7 +1874,8 @@ export default {
     "can_enter_characters": "¡Solo puedes ingresar hasta {count} caracteres!",
     "start_date_cannot_than_today": "La fecha de inicio no puede ser anterior a hoy",
     "please_enter_id": "Por favor ingrese el número de identificación",
-    "please_enter_expiry_date": "Por favor ingrese la fecha de vencimiento de la identificación"
+    "please_enter_expiry_date": "Por favor ingrese la fecha de vencimiento de la identificación",
+    "image_upload_failed": "Error al subir la imagen"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -2514,7 +2516,8 @@ export default {
     "member_as_agents": "Los miembros se registran automáticamente como agentes",
     "cpf": "CPF",
     "registered_ip": "IP Registrado",
-    "cert_expiry_date": "Periodo de validez del certificado"
+    "cert_expiry_date": "Periodo de validez del certificado",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Masculino",
