@@ -74,7 +74,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .q-expansion-item--expanded .q-expansion-item__content {
-  color: #409eff;
+  color: $mainColor;
   font-size: 12px;
 }
 
@@ -90,7 +90,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 .q-field__control {
   background: white;
-  color: #409eff !important;
+  color: $mainColor !important;
 }
 
 .q-breadcrumbs {
@@ -206,7 +206,7 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 
 .q-expansion-item--expanded {
   background: #f3f4ff !important;
-  color: #409eff;
+  color: $mainColor;
   font-size: 12px;
 }
 
@@ -283,7 +283,7 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 }
 
 .q-date__header {
-  background-color: #409EFF !important;
+  background-color: $mainColor !important;
 }
 
 div:has(.side-menu-icon) {
@@ -410,7 +410,7 @@ div:has(.side-menu-icon) {
 //========== replace color ==========
 
 .text-success {
-  color: #409eff !important;
+  color: $mainColor !important;
 
 }
 
@@ -419,15 +419,15 @@ div:has(.side-menu-icon) {
 }
 
 .bg-success2 {
-  background: #409eff !important;
+  background: $mainColor !important;
 }
 
 .text-purple {
-  color: #409eff !important;
+  color: $mainColor !important;
 }
 
 .bg-purple {
-  background: #409eff !important;
+  background: $mainColor !important;
 }
 
 .bg-main-color {
@@ -523,7 +523,7 @@ div:has(.side-menu-icon) {
 
 .status_unfrozen {
   background: #eff7ff;
-  color: #409eff;
+  color: $mainColor;
 }
 
 .btnCancel,
@@ -633,7 +633,7 @@ div:has(.side-menu-icon) {
     background-color: #dceeff !important;
 
     th {
-      color: #535252 !important;
+      color: $textGreyColor !important;
       font-size: .875rem;
       font-weight: bold;
     }
@@ -922,7 +922,7 @@ div:has(.side-menu-icon) {
   font-weight: 700;
   font-style: Bold;
   font-size: 1.125rem;
-  color: rgba(83, 82, 82, 1);
+  color: $textGreyColor;
 }
 
 .dialog_title2 {
@@ -936,12 +936,9 @@ div:has(.side-menu-icon) {
 
   .edit_title {
     font-weight: 700;
-    font-style: Bold;
     font-size: 18px;
     line-height: 100%;
-    letter-spacing: 0px;
-    text-transform: capitalize;
-    color: #535252;
+    color: $textGreyColor;
   }
 
 
@@ -1005,7 +1002,7 @@ div:has(.side-menu-icon) {
 
   .text-main-color {
     color: black;
-    background-color: rgba(239, 247, 255, 1);
+    background-color: #eff7ff;
   }
 
   .max-w {
@@ -1016,7 +1013,7 @@ div:has(.side-menu-icon) {
     height: 60;
     border-radius: 10px;
     padding: 0 10px 0 10px;
-    background-color: rgba(239, 247, 255, 1);
+    background-color: #eff7ff;
   }
 }
 

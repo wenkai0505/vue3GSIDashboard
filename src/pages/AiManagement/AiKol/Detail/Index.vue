@@ -12,7 +12,7 @@
             <q-btn
               outline
               :label="$t('btn.view_details')"
-              class="text-purple q-ml-sm"
+              class="text-success q-ml-sm"
               @click="onAction(item.account)"
             />
           </div>
