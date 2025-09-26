@@ -609,12 +609,8 @@ export default {
     "saba_page": "사바 지역",
     "agent_commission_report": "대리점 수수료 보고서",
     "seo_settings": "SEO 관련 설정",
-<<<<<<< HEAD
-    "tracking_code_configuration": "추적 코드 구성"
-=======
     "tracking_code_configuration": "추적 코드 구성",
     "kyc_verification": "KYC 인증"
->>>>>>> main
   },
   "btn": {
     "query": "",
@@ -889,7 +885,8 @@ export default {
     "player_betting_status": "",
     "betting_amount_per_line": "Jumlah taruhan per garis",
     "end_time": "Waktu berakhir",
-    "start_time": "Waktu mulai"
+    "start_time": "Waktu mulai",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1400,20 +1397,6 @@ export default {
     "seo_configuration": "SEO 구성",
     "seo_configuration_reminder": "알림: 이 작업은 배포를 실행하며 적용되기까지 시간이 걸릴 수 있습니다."
   },
-  "seo": {
-    "head": "head 영역 사용자 지정 코드",
-    "body_start": "body 시작 부분 사용자 지정 코드",
-    "body_end": "body 끝 부분 사용자 지정 코드",
-    "event_homepage": "전환 추적 코드_홈",
-    "event_deposit": "전환 추적 코드_입금",
-    "global": "전역 사용자 지정 코드",
-    "warning_text": "서드파티 스크립트를 사용하는 것은 잠재적인 위험이 있습니다. 사이트 관리자는 스크립트 내용이 안전하고 규정을 준수하는지 직접 확인해야 합니다. 해당 스크립트로 인해 플랫폼이나 플레이어에게 손실이 발생하더라도 GSI는 어떠한 책임도 지지 않습니다. 스크립트가 플랫폼 시스템의 불안정을 초래할 경우, GSI는 사이트를 종료하고 관련 비용을 청구할 권리가 있습니다.",
-    "website_title": "웹사이트 제목",
-    "website_description": "웹사이트 설명",
-    "website_thumbnail": "웹사이트 썸네일",
-    "seo_configuration": "SEO 구성",
-    "seo_configuration_reminder": "알림: 이 작업은 배포를 실행하며 적용되기까지 시간이 걸릴 수 있습니다."
-  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1891,7 +1874,8 @@ export default {
     "can_enter_characters": "최대 {count}자까지만 입력할 수 있습니다!",
     "start_date_cannot_than_today": "시작 날짜는 오늘보다 이를 수 없습니다",
     "please_enter_id": "신분증 번호를 입력하세요",
-    "please_enter_expiry_date": "신분증 만료일을 입력하세요"
+    "please_enter_expiry_date": "신분증 만료일을 입력하세요",
+    "image_upload_failed": "이미지 업로드 실패"
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2532,7 +2516,8 @@ export default {
     "member_as_agents": "",
     "cpf": "CPF",
     "registered_ip": "등록된 IP",
-    "cert_expiry_date": "증명서 유효기간"
+    "cert_expiry_date": "증명서 유효기간",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "남성",

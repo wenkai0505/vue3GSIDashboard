@@ -609,12 +609,8 @@ export default {
     "saba_page": "Zona de Sabah",
     "agent_commission_report": "Informe de comisión de agentes",
     "seo_settings": "Configuración relacionada con SEO",
-<<<<<<< HEAD
-    "tracking_code_configuration": "Configuración del código de seguimiento"
-=======
     "tracking_code_configuration": "Configuración del código de seguimiento",
     "kyc_verification": "Verificación KYC"
->>>>>>> main
   },
   "btn": {
     "query": "parámetros",
@@ -889,7 +885,8 @@ export default {
     "player_betting_status": "Estado del límite de apuestas autoimpuesto del jugador",
     "betting_amount_per_line": "Valor da aposta por linha",
     "end_time": "Hora de término",
-    "start_time": "Hora de início"
+    "start_time": "Hora de início",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Método de Pago",
@@ -1400,20 +1397,6 @@ export default {
     "seo_configuration": "Configuración SEO",
     "seo_configuration_reminder": "Advertencia: Esta operación ejecutará el despliegue y tardará en surtir efecto."
   },
-  "seo": {
-    "head": "Código personalizado en la sección head",
-    "body_start": "Código personalizado al inicio del body",
-    "body_end": "Código personalizado al final del body",
-    "event_homepage": "Código de seguimiento de conversión_Página principal",
-    "event_deposit": "Código de seguimiento de conversión_Depósito",
-    "global": "Código personalizado global",
-    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar por sí mismo que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, GSI no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, GSI se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
-    "website_title": "Título del sitio web",
-    "website_description": "Descripción del sitio web",
-    "website_thumbnail": "Miniatura del sitio web",
-    "seo_configuration": "Configuración SEO",
-    "seo_configuration_reminder": "Advertencia: Esta operación ejecutará el despliegue y tardará en surtir efecto."
-  },
   "message": {
     "success": "Éxito",
     "edit_success": "Editar con éxito",
@@ -1891,7 +1874,8 @@ export default {
     "can_enter_characters": "¡Solo puedes ingresar hasta {count} caracteres!",
     "start_date_cannot_than_today": "La fecha de inicio no puede ser anterior a hoy",
     "please_enter_id": "Por favor ingrese el número de identificación",
-    "please_enter_expiry_date": "Por favor ingrese la fecha de vencimiento de la identificación"
+    "please_enter_expiry_date": "Por favor ingrese la fecha de vencimiento de la identificación",
+    "image_upload_failed": "Error al subir la imagen"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -2532,7 +2516,8 @@ export default {
     "member_as_agents": "Los miembros se registran automáticamente como agentes",
     "cpf": "CPF",
     "registered_ip": "IP Registrado",
-    "cert_expiry_date": "Periodo de validez del certificado"
+    "cert_expiry_date": "Periodo de validez del certificado",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Masculino",

@@ -609,12 +609,8 @@ export default {
     "saba_page": "サバ特区",
     "agent_commission_report": "代理手数料レポート",
     "seo_settings": "SEO関連設定",
-<<<<<<< HEAD
-    "tracking_code_configuration": "トラッキングコード設定"
-=======
     "tracking_code_configuration": "トラッキングコード設定",
     "kyc_verification": "KYC認証"
->>>>>>> main
   },
   "btn": {
     "query": "フィルター",
@@ -889,7 +885,8 @@ export default {
     "player_betting_status": "プレイヤー自己ベッティング制限状況",
     "betting_amount_per_line": "1ラインあたりの賭け金額",
     "end_time": "終了時間",
-    "start_time": "開始時間"
+    "start_time": "開始時間",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "支払い方法",
@@ -1400,20 +1397,6 @@ export default {
     "seo_configuration": "SEO設定",
     "seo_configuration_reminder": "注意：この操作はデプロイを実行し、反映されるまでに時間がかかります。"
   },
-  "seo": {
-    "head": "headセクションのカスタムコード",
-    "body_start": "body開始部分のカスタムコード",
-    "body_end": "body終了部分のカスタムコード",
-    "event_homepage": "コンバージョントラッキングコード_ホーム",
-    "event_deposit": "コンバージョントラッキングコード_入金",
-    "global": "グローバルカスタムコード",
-    "warning_text": "サードパーティのスクリプトを使用することには潜在的なリスクがあります。サイト管理者はスクリプトの内容が安全で準拠していることを確認してください。もしそのスクリプトがプラットフォームやプレイヤーに損失を与えた場合、GSIは一切の責任を負いません。そのスクリプトがプラットフォームシステムに不安定さを引き起こした場合、GSIはサイトを閉鎖し、関連費用を請求する権利を有します。",
-    "website_title": "ウェブサイトのタイトル",
-    "website_description": "ウェブサイトの説明",
-    "website_thumbnail": "ウェブサイトのサムネイル",
-    "seo_configuration": "SEO設定",
-    "seo_configuration_reminder": "注意：この操作はデプロイを実行し、反映されるまでに時間がかかります。"
-  },
   "message": {
     "success": "成功",
     "edit_success": "変更が成功しました",
@@ -1891,7 +1874,8 @@ export default {
     "can_enter_characters": "最大 {count} 文字まで入力できます！",
     "start_date_cannot_than_today": "開始日は今日より前にできません",
     "please_enter_id": "身分証番号を入力してください",
-    "please_enter_expiry_date": "身分証の有効期限を入力してください"
+    "please_enter_expiry_date": "身分証の有効期限を入力してください",
+    "image_upload_failed": "画像のアップロードに失敗しました"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -2532,7 +2516,8 @@ export default {
     "member_as_agents": "会員登録で自動的に代理になります",
     "cpf": "CPF",
     "registered_ip": "登録IP",
-    "cert_expiry_date": "証明書の有効期間"
+    "cert_expiry_date": "証明書の有効期間",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "だんせい",

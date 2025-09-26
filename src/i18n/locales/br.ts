@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "Status de Limite de Aposta Autodefinido do Jogador",
     "betting_amount_per_line": "Jumlah pertaruhan setiap baris",
     "end_time": "Waktu akhir",
-    "start_time": "Waktu mula"
+    "start_time": "Waktu mula",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Método de Pagamento",
@@ -1396,20 +1397,6 @@ export default {
     "seo_configuration": "Configuração de SEO",
     "seo_configuration_reminder": "Aviso: Esta operação executará o deployment e levará algum tempo para ter efeito."
   },
-  "seo": {
-    "head": "Código personalizado na seção head",
-    "body_start": "Código personalizado no início do body",
-    "body_end": "Código personalizado no final do body",
-    "event_homepage": "Código de rastreamento de conversão_Página inicial",
-    "event_deposit": "Código de rastreamento de conversão_Depósito",
-    "global": "Código personalizado global",
-    "warning_text": "O uso de scripts de terceiros envolve riscos potenciais. O administrador do site deve verificar e confirmar por conta própria que o conteúdo do script seja seguro e esteja em conformidade. Se o script causar qualquer prejuízo à plataforma ou aos jogadores, a GSI não assume nenhuma responsabilidade. Caso o script cause instabilidade no sistema da plataforma, a GSI se reserva o direito de encerrar o site e recuperar os custos associados.",
-    "website_title": "Título do site",
-    "website_description": "Descrição do site",
-    "website_thumbnail": "Miniatura do site",
-    "seo_configuration": "Configuração de SEO",
-    "seo_configuration_reminder": "Aviso: Esta operação executará o deployment e levará algum tempo para ter efeito."
-  },
   "message": {
     "success": "Sucesso",
     "edit_success": "Editado com sucesso",
@@ -1887,7 +1874,8 @@ export default {
     "can_enter_characters": "Você só pode inserir até {count} caracteres!",
     "start_date_cannot_than_today": "A data de início não pode ser anterior a hoje",
     "please_enter_id": "Por favor insira o número de identificação",
-    "please_enter_expiry_date": "Por favor insira a data de validade do documento"
+    "please_enter_expiry_date": "Por favor insira a data de validade do documento",
+    "image_upload_failed": "Falha no upload da imagem"
   },
   "page_log_type": {
     "general_agent_management": "Gerenciamento de contas de agentes gerais",
@@ -2528,7 +2516,8 @@ export default {
     "member_as_agents": "Membros são automaticamente registrados como agentes",
     "cpf": "CPF",
     "registered_ip": "IP Registrado",
-    "cert_expiry_date": "Período de validade do certificado"
+    "cert_expiry_date": "Período de validade do certificado",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Masculino",

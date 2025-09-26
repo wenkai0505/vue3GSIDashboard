@@ -609,12 +609,8 @@ export default {
     "saba_page": "沙巴专区",
     "agent_commission_report": "代理佣金报表",
     "seo_settings": "SEO相关设置",
-<<<<<<< HEAD
-    "tracking_code_configuration": "追踪代码配置"
-=======
     "tracking_code_configuration": "追踪代码配置",
     "kyc_verification": "KYC验证"
->>>>>>> main
   },
   "btn": {
     "query": "筛选",
@@ -889,7 +885,8 @@ export default {
     "player_betting_status": "玩家自我投注限制状态",
     "betting_amount_per_line": "每线投注金额",
     "end_time": "结束时间",
-    "start_time": "开始时间"
+    "start_time": "开始时间",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1400,20 +1397,6 @@ export default {
     "seo_configuration": "SEO配置",
     "seo_configuration_reminder": "提醒：此操作会执行部署运作，需要时间生效。"
   },
-  "seo": {
-    "head": "head区块自定义代码",
-    "body_start": "body起始区块自定义代码",
-    "body_end": "body结尾区块自定义代码",
-    "event_homepage": "转换追踪事件码_首页",
-    "event_deposit": "转换追踪事件码_存款",
-    "global": "全域自定义代码",
-    "warning_text": "使用第三方脚本存在潜在风险，请站长自行验证与确认脚本内容安全合规，若该三方脚本产生任何平台与玩家损失，GSI不承担任何责任，若该三方脚本对平台系统产生了不稳定的情况，GSI有权关闭站台，并追讨相关费用。",
-    "website_title": "网站标题",
-    "website_description": "网站描述",
-    "website_thumbnail": "网站缩图",
-    "seo_configuration": "SEO配置",
-    "seo_configuration_reminder": "提醒：此操作会执行部署运作，需要时间生效。"
-  },
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
@@ -1891,7 +1874,8 @@ export default {
     "can_enter_characters": "最多只能輸入 {count} 個字！",
     "start_date_cannot_than_today": "开始日期不可小于今天",
     "please_enter_id": "请输入证件号码",
-    "please_enter_expiry_date": "请输入证件到期日"
+    "please_enter_expiry_date": "请输入证件到期日",
+    "image_upload_failed": "图片上传失败"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -2532,7 +2516,8 @@ export default {
     "member_as_agents": "會員註冊自動成為代理",
     "cpf": "CPF",
     "registered_ip": "注册 IP",
-    "cert_expiry_date": "证件效期"
+    "cert_expiry_date": "证件效期",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "男",

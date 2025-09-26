@@ -609,12 +609,8 @@ export default {
     "saba_page": "โซนซาบะฮ์",
     "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
-<<<<<<< HEAD
-    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม"
-=======
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
     "kyc_verification": "การยืนยัน KYC"
->>>>>>> main
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -889,7 +885,8 @@ export default {
     "player_betting_status": "สถานะการจำกัดการเดิมพันด้วยตนเองของผู้เล่น",
     "betting_amount_per_line": "Số tiền cược mỗi dòng",
     "end_time": "Thời gian kết thúc",
-    "start_time": "Thời gian bắt đầu"
+    "start_time": "Thời gian bắt đầu",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "วิธีการชำระเงิน",
@@ -1400,20 +1397,6 @@ export default {
     "seo_configuration": "การตั้งค่า SEO",
     "seo_configuration_reminder": "แจ้งเตือน: การดำเนินการนี้จะทำการดีพลอยและใช้เวลาสักระยะจึงจะมีผล"
   },
-  "seo": {
-    "head": "โค้ดกำหนดเองในส่วน head",
-    "body_start": "โค้ดกำหนดเองตอนเริ่ม body",
-    "body_end": "โค้ดกำหนดเองตอนท้าย body",
-    "event_homepage": "โค้ดติดตาม Conversion_หน้าแรก",
-    "event_deposit": "โค้ดติดตาม Conversion_การฝากเงิน",
-    "global": "โค้ดกำหนดเองแบบ Global",
-    "warning_text": "การใช้สคริปต์ของบุคคลที่สามมีความเสี่ยงแฝง โปรดให้ผู้ดูแลเว็บไซต์ตรวจสอบและยืนยันด้วยตนเองว่าข้อมูลของสคริปต์ปลอดภัยและเป็นไปตามข้อกำหนด หากสคริปต์นั้นก่อให้เกิดความเสียหายแก่แพลตฟอร์มหรือผู้เล่น GSI จะไม่รับผิดชอบใด ๆ หากสคริปต์ก่อให้เกิดความไม่เสถียรในระบบแพลตฟอร์ม GSI มีสิทธิ์ปิดเว็บไซต์และเรียกเก็บค่าใช้จ่ายที่เกี่ยวข้อง",
-    "website_title": "ชื่อเว็บไซต์",
-    "website_description": "คำอธิบายเว็บไซต์",
-    "website_thumbnail": "ภาพขนาดย่อเว็บไซต์",
-    "seo_configuration": "การตั้งค่า SEO",
-    "seo_configuration_reminder": "แจ้งเตือน: การดำเนินการนี้จะทำการดีพลอยและใช้เวลาสักระยะจึงจะมีผล"
-  },
   "message": {
     "success": "ความสำเร็จ",
     "edit_success": "แก้ไขความสำเร็จ",
@@ -1891,7 +1874,8 @@ export default {
     "can_enter_characters": "สามารถกรอกได้สูงสุด {count} ตัวอักษรเท่านั้น!",
     "start_date_cannot_than_today": "วันเริ่มต้นต้องไม่ก่อนวันนี้",
     "please_enter_id": "กรุณากรอกหมายเลขบัตรประจำตัว",
-    "please_enter_expiry_date": "กรุณากรอกวันหมดอายุของบัตรประจำตัว"
+    "please_enter_expiry_date": "กรุณากรอกวันหมดอายุของบัตรประจำตัว",
+    "image_upload_failed": "การอัปโหลดรูปภาพล้มเหลว"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -2532,7 +2516,8 @@ export default {
     "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ",
     "cpf": "CPF",
     "registered_ip": "IP ที่ลงทะเบียน",
-    "cert_expiry_date": "ระยะเวลาที่ใบรับรองมีผลใช้บังคับ"
+    "cert_expiry_date": "ระยะเวลาที่ใบรับรองมีผลใช้บังคับ",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "ชาย",

@@ -609,12 +609,8 @@ export default {
     "saba_page": "Zona Sabah",
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
-<<<<<<< HEAD
-    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
-=======
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
     "kyc_verification": "Verifikasi KYC"
->>>>>>> main
   },
   "btn": {
     "query": "parameter",
@@ -889,7 +885,8 @@ export default {
     "player_betting_status": "Status Batas Taruhan Mandiri Pemain",
     "betting_amount_per_line": "Monto de apuesta por línea",
     "end_time": "Hora de finalización",
-    "start_time": "Hora de inicio"
+    "start_time": "Hora de inicio",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1400,20 +1397,6 @@ export default {
     "seo_configuration": "Konfigurasi SEO",
     "seo_configuration_reminder": "Peringatan: Tindakan ini akan mengeksekusi deployment dan membutuhkan waktu untuk berlaku."
   },
-  "seo": {
-    "head": "Kode Kustom di Bagian Head",
-    "body_start": "Kode Kustom di Awal Body",
-    "body_end": "Kode Kustom di Akhir Body",
-    "event_homepage": "Conversion Tracking Code_Beranda",
-    "event_deposit": "Conversion Tracking Code_Deposit",
-    "global": "Kode Kustom Global",
-    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
-    "website_title": "Judul Situs",
-    "website_description": "Deskripsi Situs",
-    "website_thumbnail": "Thumbnail Situs",
-    "seo_configuration": "Konfigurasi SEO",
-    "seo_configuration_reminder": "Peringatan: Tindakan ini akan mengeksekusi deployment dan membutuhkan waktu untuk berlaku."
-  },
   "message": {
     "success": "Sukses",
     "edit_success": "Edit sukses",
@@ -1891,7 +1874,8 @@ export default {
     "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!",
     "start_date_cannot_than_today": "Tanggal mulai tidak boleh lebih awal dari hari ini",
     "please_enter_id": "Harap masukkan nomor ID",
-    "please_enter_expiry_date": "Harap masukkan tanggal kedaluwarsa ID"
+    "please_enter_expiry_date": "Harap masukkan tanggal kedaluwarsa ID",
+    "image_upload_failed": "Unggah gambar gagal"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2532,7 +2516,8 @@ export default {
     "member_as_agents": "Anggota yang mendaftar akan otomatis menjadi agen",
     "cpf": "CPF",
     "registered_ip": "IP Terdaftar",
-    "cert_expiry_date": "Masa berlaku sertifikat"
+    "cert_expiry_date": "Masa berlaku sertifikat",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Laki-laki",

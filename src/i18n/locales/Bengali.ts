@@ -885,7 +885,8 @@ export default {
     "player_betting_status": "খেলোয়াড়ের বাজি অবস্থা",
     "betting_amount_per_line": "প্রতি লাইনে বাজির পরিমাণ",
     "end_time": "শেষ সময়",
-    "start_time": "শুরু সময়"
+    "start_time": "শুরু সময়",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "পেমেন্ট গেটওয়ে",
@@ -1396,20 +1397,6 @@ export default {
     "seo_configuration": "SEO কনফিগারেশন",
     "seo_configuration_reminder": "স্মরণ করিয়ে দিচ্ছি: এই ক্রিয়াটি ডিপ্লয়মেন্ট সম্পাদন করবে এবং প্রভাব ফেলতে কিছু সময় লাগতে পারে।"
   },
-  "seo": {
-    "head": "হেড সেকশনে কাস্টম কোড",
-    "body_start": "বডি শুরুর কাস্টম কোড",
-    "body_end": "বডি শেষের কাস্টম কোড",
-    "event_homepage": "কনভার্সন ট্র্যাকিং কোড_হোমপেজ",
-    "event_deposit": "কনভার্সন ট্র্যাকিং কোড_জমা",
-    "global": "গ্লোবাল কাস্টম কোড",
-    "warning_text": "তৃতীয় পক্ষের স্ক্রিপ্ট ব্যবহারে সম্ভাব্য ঝুঁকি রয়েছে। দয়া করে স্ক্রিপ্টের বিষয়বস্তু নিজে যাচাই ও নিশ্চিত করুন যে এটি নিরাপদ এবং সঙ্গতিপূর্ণ। যদি এই স্ক্রিপ্ট কোনো প্ল্যাটফর্ম বা খেলোয়াড়ের ক্ষতি করে, GSI কোনো দায় বহন করবে না। যদি এই স্ক্রিপ্ট প্ল্যাটফর্ম সিস্টেমে অস্থিতিশীলতা সৃষ্টি করে, GSI সাইট বন্ধ করার এবং সংশ্লিষ্ট খরচ পুনরুদ্ধারের অধিকার সংরক্ষণ করে।",
-    "website_title": "ওয়েবসাইট শিরোনাম",
-    "website_description": "ওয়েবসাইট বিবরণ",
-    "website_thumbnail": "ওয়েবসাইট থাম্বনেইল",
-    "seo_configuration": "SEO কনফিগারেশন",
-    "seo_configuration_reminder": "স্মরণ করিয়ে দিচ্ছি: এই ক্রিয়াটি ডিপ্লয়মেন্ট সম্পাদন করবে এবং প্রভাব ফেলতে কিছু সময় লাগতে পারে।"
-  },
   "message": {
     "success": "সাফল্য",
     "edit_success": "সম্পাদনা সফল",
@@ -1887,7 +1874,8 @@ export default {
     "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
     "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না",
     "please_enter_id": "অনুগ্রহ করে আইডি নম্বর লিখুন",
-    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন"
+    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন",
+    "image_upload_failed": "ছবি আপলোড ব্যর্থ হয়েছে"
   },
   "page_log_type": {
     "general_agent_management": "সাধারণ এজেন্ট ব্যবস্থাপনা",
@@ -2528,7 +2516,8 @@ export default {
     "member_as_agents": "",
     "cpf": "",
     "registered_ip": "",
-    "cert_expiry_date": "সার্টিফিকেটের বৈধতা সময়কাল"
+    "cert_expiry_date": "সার্টিফিকেটের বৈধতা সময়কাল",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "",
@@ -2831,7 +2820,7 @@ export default {
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

@@ -609,12 +609,8 @@ export default {
     "saba_page": "Saba Page",
     "agent_commission_report": "Agent Commission Report",
     "seo_settings": "SEO Settings",
-<<<<<<< HEAD
-    "tracking_code_configuration": "Tracking Code Configuration"
-=======
     "tracking_code_configuration": "Tracking Code Configuration",
     "kyc_verification": "KYC Verification"
->>>>>>> main
   },
   "btn": {
     "query": "params",
@@ -889,7 +885,8 @@ export default {
     "player_betting_status": "Player Self-Betting Limit Status",
     "betting_amount_per_line": "Betting Amount Per Line",
     "end_time": "End Time",
-    "start_time": "Start Time"
+    "start_time": "Start Time",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1400,20 +1397,6 @@ export default {
     "seo_configuration": "SEO Configuration",
     "seo_configuration_reminder": "Reminder: This operation will execute deployment and may take some time to take effect."
   },
-  "seo": {
-    "head": "Custom Code in Head Section",
-    "body_start": "Custom Code at Body Start",
-    "body_end": "Custom Code at Body End",
-    "event_homepage": "Conversion Tracking Code_Home",
-    "event_deposit": "Conversion Tracking Code_Deposit",
-    "global": "Global Custom Code",
-    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
-    "website_title": "Website Title",
-    "website_description": "Website Description",
-    "website_thumbnail": "Website Thumbnail",
-    "seo_configuration": "SEO Configuration",
-    "seo_configuration_reminder": "Reminder: This operation will execute deployment and may take some time to take effect."
-  },
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
@@ -1891,7 +1874,8 @@ export default {
     "can_enter_characters": "You can enter up to {count} characters only!",
     "start_date_cannot_than_today": "Start date cannot be earlier than today",
     "please_enter_id": "Please enter ID number",
-    "please_enter_expiry_date": "Please enter ID expiry date"
+    "please_enter_expiry_date": "Please enter ID expiry date",
+    "image_upload_failed": "Image upload failed"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2532,7 +2516,8 @@ export default {
     "member_as_agents": "Members are automatically registered as agents",
     "cpf": "CPF",
     "registered_ip": "Registered IP",
-    "cert_expiry_date": "Validity period of certificate"
+    "cert_expiry_date": "Validity period of certificate",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Male",
