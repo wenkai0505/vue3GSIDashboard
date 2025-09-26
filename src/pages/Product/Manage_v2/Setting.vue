@@ -640,19 +640,12 @@
   const imageFullPath = computed(() => getImageFullPath(dialogData.customImageForm.custom_image))
 
   async function handleEdit() {
-    console.log(dialogData.customize)
-    console.log(dialogData.customImageForm)
     //如果全語系圖片沒有圖檔就不要執行以下
     if (selectedImgLanguage.value === "" && dialogData.customImageForm.custom_image !== "") {
       langOption.value.forEach((lang) => {
         const code = lang.value
         const existing: any = dialogData.customize.find((item) => item.language_code === code)
-        console.log(existing)
-        if (existing) {
-          // 若語系已存在，更新欄位
-          existing.is_custom_image = dialogData.customImageForm.is_custom_image
-          existing.path = dialogData.customImageForm.path
-        } else {
+        if (!existing) {
           // 若語系不存在，新增一筆
           dialogData.customize.push({
             language_code: code,
@@ -662,12 +655,20 @@
             game_name: ""
           })
         }
+        if (existing) {
+          existing.is_custom_image = dialogData.customImageForm.is_custom_image
+          existing.path = dialogData.customImageForm.path
+        }
       })
     }
 
     openEditLoading()
 
-    await uploadAllImages()
+    const success = await uploadAllImages()
+    if (!success) {
+      closeEditLoading()
+      return
+    }
     const customize = dialogData.customize
       .map((item) => ({
         ...item,
@@ -718,18 +719,39 @@
           image: item.path
         }
 
-        const { search, tableData } = useSearch(uploadProductImage)
+        /*const { search, tableData, status } = useSearch(uploadProductImage)
         await search(payload)
+        if (!status.value) {
+          target.path = ""
+          return false
+        }*/
+        const res = await uploadProductImage(payload)
+        const target = dialogData.customize.find((innerItem) => innerItem.language_code === item.language_code)
+        if (res.code === 0) {
+          if (target) {
+            console.log(res.data.path)
+            target.path = res.data.path
+          }
+        } else {
+          /*target.path = ""
+          dialogData.customImageForm.custom_image = ""
+          dialogData.customImageForm.path = undefined*/
+          $q.notify({
+            type: "negative",
+            message: t("error_msg.image_upload_failed"),
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
 
         // 只更新對應語系那筆資料的 path
-        const target = dialogData.customize.find((innerItem) => innerItem.language_code === item.language_code)
-        if (target) {
-          target.path = tableData.value.path
-        }
       } catch (error) {
         console.error(`API error for ${item.language_code}`, error)
+        return false
       }
     }
+    return true
   }
   onMounted(async () => {
     // selectedLanguage.value = langOption.value[0].value
