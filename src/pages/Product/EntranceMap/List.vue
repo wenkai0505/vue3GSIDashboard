@@ -717,7 +717,11 @@
 
     openEditLoading()
 
-    await uploadAllImages()
+    const success = await uploadAllImages()
+    if (!success) {
+      closeEditLoading()
+      return
+    }
     const customize = dialogData.customize.map((item) => ({
       ...item,
       tab_image: item.tab_path ?? item.tab_image,
@@ -771,17 +775,36 @@
             image: imagePath
           }
 
-          const { search, tableData } = useSearch(uploadEntranceMapImage)
-          await search(payload)
+          /*const { search, tableData } = useSearch(uploadEntranceMapImage)
+          await search(payload)*/
+          const res = await uploadEntranceMapImage(payload)
           const target = dialogData.customize.find((inner) => inner.language_code === item.language_code)
-          if (target) {
-            ;(target as any)[key] = tableData.value.path
+          if (res.code === 0) {
+            if (target) {
+              ;(target as any)[key] = res.data.path
+            }
+          } else {
+            /*dialogData.customImageForm.tab_image = ""
+            dialogData.customImageForm.square_image = ""
+            dialogData.customImageForm.wide_image = ""
+            dialogData.customImageForm.tab_path = undefined
+            dialogData.customImageForm.square_path = undefined
+            dialogData.customImageForm.wide_path = undefined*/
+            $q.notify({
+              type: "negative",
+              message: t("error_msg.image_upload_failed"),
+              position: "top",
+              timeout: 1000
+            })
+            return false
           }
         }
       } catch (error) {
         console.error(`API error for ${item.language_code}`, error)
+        return false
       }
     }
+    return true
   }
 
   onMounted(async () => {
