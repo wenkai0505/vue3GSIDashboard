@@ -246,12 +246,12 @@
     }
     cmsForm.value.setting.product_entrance_type = 0
     cmsForm.value.setting.product_integration_id = 0
-    let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
-    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)
+    /*let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)*/
 
     const { search, status } = useSearch(api)
     isLoading.value = true
-    await search(payload)
+    await search(cmsForm.value)
     isLoading.value = false
     if (status.value) {
       $q.notify({

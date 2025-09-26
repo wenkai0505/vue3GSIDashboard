@@ -121,6 +121,7 @@ export default {
     "day": "วัน",
     "every_season_tip": "ทุกเดือนมกราคม、เม.ย.、ก.ค. และต.ค",
     "every_half_tip": "ทุกเดือน ม.ค. และ ก.ค",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "การตั้งค่าเงื่อนไข",
     "member_profit_reaches": "การเข้าถึงผลกำไรของสมาชิก",
     "member_losses_amount": "จำนวนสมาชิกเสีย",
@@ -387,7 +388,7 @@ export default {
     "above_limit": "สูงกว่าขีดจำกัด",
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "วงเงินเติมเงิน",
+    "stored_value_limit": "ขีดจำกัดมูลค่าที่จัดเก็บ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -608,7 +609,12 @@ export default {
     "saba_page": "โซนซาบะฮ์",
     "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
+<<<<<<< HEAD
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม"
+=======
+    "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
+    "kyc_verification": "การยืนยัน KYC"
+>>>>>>> main
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1375,7 +1381,24 @@ export default {
     "freeze": "ระงับ",
     "alarm_time": "เวลาแจ้งเตือน",
     "alarm_content": "เนื้อหาการแจ้งเตือน",
-    "alarm_type": "ประเภทการแจ้งเตือน"
+    "alarm_type": "ประเภทการแจ้งเตือน",
+    "id_type": "ประเภท ID",
+    "lock_time": "เวลาล็อก",
+    "locked_account": "บัญชีที่ล็อก"
+  },
+  "seo": {
+    "head": "โค้ดกำหนดเองในส่วน head",
+    "body_start": "โค้ดกำหนดเองตอนเริ่ม body",
+    "body_end": "โค้ดกำหนดเองตอนท้าย body",
+    "event_homepage": "โค้ดติดตาม Conversion_หน้าแรก",
+    "event_deposit": "โค้ดติดตาม Conversion_การฝากเงิน",
+    "global": "โค้ดกำหนดเองแบบ Global",
+    "warning_text": "การใช้สคริปต์ของบุคคลที่สามมีความเสี่ยงแฝง โปรดให้ผู้ดูแลเว็บไซต์ตรวจสอบและยืนยันด้วยตนเองว่าข้อมูลของสคริปต์ปลอดภัยและเป็นไปตามข้อกำหนด หากสคริปต์นั้นก่อให้เกิดความเสียหายแก่แพลตฟอร์มหรือผู้เล่น ผู้ให้บริการแพลตฟอร์มจะไม่รับผิดชอบใด ๆ หากสครিপต์ก่อให้เกิดความไม่เสถียรในระบบแพลตฟอร์ม ผู้ให้บริการมีสิทธิ์ปิดเว็บไซต์และเรียกเก็บค่าใช้จ่ายที่เกี่ยวข้อง",
+    "website_title": "ชื่อเว็บไซต์",
+    "website_description": "คำอธิบายเว็บไซต์",
+    "website_thumbnail": "ภาพขนาดย่อเว็บไซต์",
+    "seo_configuration": "การตั้งค่า SEO",
+    "seo_configuration_reminder": "แจ้งเตือน: การดำเนินการนี้จะทำการดีพลอยและใช้เวลาสักระยะจึงจะมีผล"
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",
@@ -1422,7 +1445,7 @@ export default {
   },
   "reward_type": {
     "auto": "อัตโนมัติ",
-    "manual": "ดำเนินการด้วยตัวเอง ",
+    "manual": "สร้างเอง",
     "today_bet": "วันนี้เดิมพัน",
     "today_winlose": "วันนี้ ชนะ/แพ้",
     "yesterday_bet": "เดิมพันเมื่อวานนี้",
@@ -1866,7 +1889,9 @@ export default {
     "the_upper_alarm_limit": "ขีดจำกัดบนของการแจ้งเตือนต้องไม่ต่ำกว่าขีดจำกัดล่าง",
     "the_upper_alarm_equal": "ขีดจำกัดล่างของการแจ้งเตือนไม่สามารถเท่ากับขีดจำกัดบนได้",
     "can_enter_characters": "สามารถกรอกได้สูงสุด {count} ตัวอักษรเท่านั้น!",
-    "start_date_cannot_than_today": "วันเริ่มต้นต้องไม่ก่อนวันนี้"
+    "start_date_cannot_than_today": "วันเริ่มต้นต้องไม่ก่อนวันนี้",
+    "please_enter_id": "กรุณากรอกหมายเลขบัตรประจำตัว",
+    "please_enter_expiry_date": "กรุณากรอกวันหมดอายุของบัตรประจำตัว"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -2189,8 +2214,8 @@ export default {
     "half_year": "การตั้งถิ่นฐานครึ่งปี"
   },
   "send_type": {
-    "auto": "อัตโนมัติ",
-    "manual": "ดำเนินการด้วยตัวเอง"
+    "auto": "สร้างอัตโนมัติ",
+    "manual": "สร้างเอง"
   },
   "level_up_condition_since": {
     "from_beginning": "สะสมตั้งแต่วันลงทะเบียน",
@@ -2419,7 +2444,10 @@ export default {
     "reviewing": "กำลังตรวจสอบ",
     "verified": "ยืนยันแล้ว",
     "rejected": "ปฏิเสธแล้ว",
-    "unsubmitted": "ยังไม่ได้ส่ง"
+    "unsubmitted": "ยังไม่ได้ส่ง",
+    "pending _review": "รอการตรวจสอบ",
+    "approved": "อนุมัติแล้ว",
+    "rejecteds": "ถูกปฏิเสธ"
   },
   "kyc_common": {
     "title": "ชื่อเรื่อง",
@@ -2432,7 +2460,27 @@ export default {
     "frontend_hidden": "ซ่อนในหน้าเว็บ",
     "member_kyc_review": "การตรวจสอบ KYC ของสมาชิก",
     "backend_kyc_upload": "การอัปโหลด KYC ในระบบหลังบ้าน",
-    "not_passed": "ไม่ผ่าน"
+    "not_passed": "ไม่ผ่าน",
+    "receipt_seq": "ตัวเลข",
+    "phone_no": "หมายเลขโทรศัพท์",
+    "current_address": "ที่อยู่ปัจจุบัน",
+    "permanent_address": "ที่อยู่ถาวร",
+    "full_name": "ชื่อเต็ม",
+    "first_name": "ชื่อจริง",
+    "middle_name": "ชื่อกลาง",
+    "last_name": "นามสกุล",
+    "nationality": "สัญชาติ",
+    "date_of_birth": "วันเกิด",
+    "place_birth": "สถานที่เกิด",
+    "id_type": "ประเภทบัตร",
+    "id_number": "หมายเลขบัตร",
+    "id_expired_date": "วันหมดอายุบัตร",
+    "source_of_income": "แหล่งที่มาของรายได้",
+    "nature_work": "ลักษณะงาน",
+    "KYC_profile": "โปรไฟล์ KYC",
+    "KYC_remark": "หมายเหตุ KYC",
+    "remark_for_member": "หมายเหตุสำหรับสมาชิก",
+    "KYC_review": "การตรวจสอบ KYC"
   },
   "website_settings_reg": {
     "account": "บัญชี",
@@ -2483,7 +2531,8 @@ export default {
     "income_source_details": "รายละเอียดแหล่งรายได้",
     "member_as_agents": "สมัครสมาชิกจะกลายเป็นตัวแทนโดยอัตโนมัติ",
     "cpf": "CPF",
-    "registered_ip": "IP ที่ลงทะเบียน"
+    "registered_ip": "IP ที่ลงทะเบียน",
+    "cert_expiry_date": "ระยะเวลาที่ใบรับรองมีผลใช้บังคับ"
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -2636,7 +2685,13 @@ export default {
     "published": "เผยแพร่แล้ว",
     "processing": "กำลังดำเนินการ",
     "success": "ดำเนินการสำเร็จ",
-    "failed": "ล้มเหลว"
+    "failed": "ล้มเหลว",
+    "approved": "อนุมัติแล้ว",
+    "rejected": "ถูกปฏิเสธ",
+    "verification_expired": "การยืนยันหมดอายุ",
+    "locked": "ถูกล็อก",
+    "suspended": "ถูกระงับ",
+    "expired": "หมดอายุแล้ว"
   },
   "progress_status": {
     "not_started": "ยังไม่เริ่ม",
@@ -2668,6 +2723,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "ไม่ได้ระบุรหัสผ่าน",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "รหัสผ่านใหม่และยืนยันรหัสผ่านแตกต่างกัน",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "รหัสผ่านเดิมไม่ถูกต้อง",
+    "A_JENKINS_BUILD_ERROR": "การดีพลอยล้มเหลว กรุณาลองอีกครั้ง",
     "A_MEMBER_EXIST": "มีผู้ใช้อยู่แล้ว",
     "A_MEMBER_NOT_EXIST": "ผู้ใช้ไม่มีอยู่",
     "A_MEMBER_MAIL_READED": "ผู้ใช้ได้อ่านจดหมายแล้ว",

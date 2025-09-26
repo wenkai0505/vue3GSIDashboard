@@ -121,6 +121,7 @@ export default {
     "day": "দিন",
     "every_season_tip": "প্রতি সিজনের টিপ",
     "every_half_tip": "প্রতি অর্ধেকের টিপ",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "শর্ত সেটিং",
     "member_profit_reaches": "সদস্যের মুনাফা পৌঁছালে",
     "member_losses_amount": "সদস্যের ক্ষতির পরিমাণ",
@@ -387,7 +388,7 @@ export default {
     "above_limit": "সীমার উপরে",
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
-    "stored_value_limit": "রিচার্জ সীমা",
+    "stored_value_limit": "সঞ্চিত মানের সীমা",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -608,7 +609,8 @@ export default {
     "saba_page": "সাবাহ জোন",
     "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
-    "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন"
+    "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
+    "kyc_verification": "KYC যাচাই"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1375,7 +1377,24 @@ export default {
     "freeze": "ফ্রিজ",
     "alarm_time": "সতর্কতার সময়",
     "alarm_content": "সতর্কতার বিষয়বস্তু",
-    "alarm_type": "সতর্কতার ধরন"
+    "alarm_type": "সতর্কতার ধরন",
+    "id_type": "আইডি প্রকার",
+    "lock_time": "লক সময়",
+    "locked_account": "লক করা অ্যাকাউন্ট"
+  },
+  "seo": {
+    "head": "হেড সেকশনে কাস্টম কোড",
+    "body_start": "বডি শুরুর কাস্টম কোড",
+    "body_end": "বডি শেষের কাস্টম কোড",
+    "event_homepage": "কনভার্সন ট্র্যাকিং কোড_হোমপেজ",
+    "event_deposit": "কনভার্সন ট্র্যাকিং কোড_জমা",
+    "global": "গ্লোবাল কাস্টম কোড",
+    "warning_text": "তৃতীয় পক্ষের স্ক্রিপ্ট ব্যবহারে সম্ভাব্য ঝুঁকি রয়েছে। দয়া করে স্ক্রিপ্টের বিষয়বস্তু নিজে যাচাই ও নিশ্চিত করুন যে এটি নিরাপদ এবং সঙ্গতিপূর্ণ। যদি এই স্ক্রিপ্ট কোনো প্ল্যাটফর্ম বা খেলোয়াড়ের ক্ষতি করে, প্ল্যাটফর্ম প্রদানকারী কোনো দায় বহন করবে না। যদি এই স্ক্রিপ্ট প্ল্যাটফর্ম সিস্টেমে অস্থিতিশীলতা সৃষ্টি করে, প্রদানকারী সাইট বন্ধ করার এবং সংশ্লিষ্ট খরচ পুনরুদ্ধারের অধিকার সংরক্ষণ করে।",
+    "website_title": "ওয়েবসাইট শিরোনাম",
+    "website_description": "ওয়েবসাইট বিবরণ",
+    "website_thumbnail": "ওয়েবসাইট থাম্বনেইল",
+    "seo_configuration": "SEO কনফিগারেশন",
+    "seo_configuration_reminder": "স্মরণ করিয়ে দিচ্ছি: এই ক্রিয়াটি ডিপ্লয়মেন্ট সম্পাদন করবে এবং প্রভাব ফেলতে কিছু সময় লাগতে পারে।"
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",
@@ -1866,7 +1885,9 @@ export default {
     "the_upper_alarm_limit": "সতর্কতার সর্বোচ্চ সীমা ন্যূনতম সীমার চেয়ে কম হতে পারবে না",
     "the_upper_alarm_equal": "সতর্কতার ন্যূনতম সীমা সর্বোচ্চ সীমার সমান হতে পারবে না",
     "can_enter_characters": "সর্বাধিক {count} অক্ষরই প্রবেশ করানো যাবে!",
-    "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না"
+    "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না",
+    "please_enter_id": "অনুগ্রহ করে আইডি নম্বর লিখুন",
+    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন"
   },
   "page_log_type": {
     "general_agent_management": "সাধারণ এজেন্ট ব্যবস্থাপনা",
@@ -2419,7 +2440,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "পর্যালোচনার অপেক্ষায়",
+    "approved": "অনুমোদিত",
+    "rejecteds": "প্রত্যাখ্যাত"
   },
   "kyc_common": {
     "title": "",
@@ -2432,7 +2456,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "সংখ্যা",
+    "phone_no": "ফোন নম্বর",
+    "current_address": "বর্তমান ঠিকানা",
+    "permanent_address": "স্থায়ী ঠিকানা",
+    "full_name": "পূর্ণ নাম",
+    "first_name": "প্রথম নাম",
+    "middle_name": "মধ্য নাম",
+    "last_name": "শেষ নাম",
+    "nationality": "জাতীয়তা",
+    "date_of_birth": "জন্ম তারিখ",
+    "place_birth": "জন্মস্থান",
+    "id_type": "পরিচয়পত্রের ধরন",
+    "id_number": "পরিচয়পত্র নম্বর",
+    "id_expired_date": "পরিচয়পত্রের মেয়াদ শেষ",
+    "source_of_income": "আয়ের উৎস",
+    "nature_work": "কাজের ধরন",
+    "KYC_profile": "KYC প্রোফাইল",
+    "KYC_remark": "KYC মন্তব্য",
+    "remark_for_member": "সদস্যদের জন্য মন্তব্য",
+    "KYC_review": "KYC পর্যালোচনা"
   },
   "website_settings_reg": {
     "account": "",
@@ -2483,7 +2527,8 @@ export default {
     "income_source_details": "",
     "member_as_agents": "",
     "cpf": "",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": "সার্টিফিকেটের বৈধতা সময়কাল"
   },
   "member_customize_column": {
     "male": "",
@@ -2636,7 +2681,13 @@ export default {
     "published": "",
     "processing": "",
     "success": "",
-    "failed": ""
+    "failed": "",
+    "approved": "অনুমোদিত",
+    "rejected": "প্রত্যাখ্যাত",
+    "verification_expired": "যাচাই মেয়াদোত্তীর্ণ",
+    "locked": "লক করা হয়েছে",
+    "suspended": "স্থগিত",
+    "expired": "মেয়াদোত্তীর্ণ"
   },
   "progress_status": {
     "not_started": "",
@@ -2668,6 +2719,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "কোনও পাসওয়ার্ড নির্দিষ্ট করা হয়নি",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "নতুন পাসওয়ার্ড এবং নিশ্চিত পাসওয়ার্ড আলাদা",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "পুরানো পাসওয়ার্ড ভুল",
+    "A_JENKINS_BUILD_ERROR": "ডিপ্লয়মেন্ট ব্যর্থ হয়েছে, অনুগ্রহ করে পুনরায় চেষ্টা করুন",
     "A_MEMBER_EXIST": "ব্যবহারকারী বিদ্যমান",
     "A_MEMBER_NOT_EXIST": "ব্যবহারকারী বিদ্যমান নেই",
     "A_MEMBER_MAIL_READED": "ব্যবহারকারী চিঠিটি পড়েছেন",

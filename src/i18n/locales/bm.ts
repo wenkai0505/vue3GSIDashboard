@@ -121,6 +121,7 @@ export default {
     "day": "Hari",
     "every_season_tip": "Setiap Jan, Apr, Jul dan Okt",
     "every_half_tip": "Setiap Jan dan Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Tetapan Syarat",
     "member_profit_reaches": "Keuntungan Ahli Mencapai",
     "member_losses_amount": "Kerugian Produk Mencapai",
@@ -383,7 +384,7 @@ export default {
     "above_limit": "Melebihi had",
     "waring_below_tip": "Batas semasa di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas semasa di atas <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "Had Tambah Nilai",
+    "stored_value_limit": "Had nilai tersimpan",
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -601,7 +602,8 @@ export default {
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
     "saba_page": "Zon Sabah",
-    "agent_commission_report": "Laporan Komisi Ejen"
+    "agent_commission_report": "Laporan Komisi Ejen",
+    "kyc_verification": "Pengesahan KYC"
   },
   "btn": {
     "query": "Parameter",
@@ -1361,7 +1363,10 @@ export default {
     "freeze": "Beku",
     "alarm_time": "Waktu Amaran",
     "alarm_content": "Kandungan Amaran",
-    "alarm_type": "Jenis Amaran"
+    "alarm_type": "Jenis Amaran",
+    "id_type": "Jenis ID",
+    "lock_time": "Waktu Kunci",
+    "locked_account": "Akaun Terkunci"
   },
   "seo": {},
   "message": {
@@ -1814,7 +1819,9 @@ export default {
     "the_upper_alarm_limit": "Had atas amaran tidak boleh lebih rendah daripada had bawah",
     "the_upper_alarm_equal": "Had bawah amaran tidak boleh sama dengan had atas",
     "can_enter_characters": "Anda hanya boleh memasukkan maksimum {count} aksara!",
-    "start_date_cannot_than_today": "Tarikh mula tidak boleh lebih awal daripada hari ini"
+    "start_date_cannot_than_today": "Tarikh mula tidak boleh lebih awal daripada hari ini",
+    "please_enter_id": "",
+    "please_enter_expiry_date": ""
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -2367,7 +2374,10 @@ export default {
     "reviewing": "Sedang Disemak",
     "verified": "Disahkan",
     "rejected": "Ditolak",
-    "unsubmitted": "Belum Dihantar"
+    "unsubmitted": "Belum Dihantar",
+    "pending _review": "Menunggu Semakan",
+    "approved": "Diluluskan",
+    "rejecteds": "Ditolak"
   },
   "kyc_common": {
     "title": "Tajuk",
@@ -2380,7 +2390,27 @@ export default {
     "frontend_hidden": "Sembunyi di Hadapan",
     "member_kyc_review": "Semakan KYC Ahli",
     "backend_kyc_upload": "Muat Naik KYC Backend",
-    "not_passed": "Tidak lulus"
+    "not_passed": "Tidak lulus",
+    "receipt_seq": "Nombor",
+    "phone_no": "Nombor Telefon",
+    "current_address": "Alamat Semasa",
+    "permanent_address": "Alamat Tetap",
+    "full_name": "Nama Penuh",
+    "first_name": "Nama Pertama",
+    "middle_name": "Nama Tengah",
+    "last_name": "Nama Belakang",
+    "nationality": "Kewarganegaraan",
+    "date_of_birth": "Tarikh Lahir",
+    "place_birth": "Tempat Lahir",
+    "id_type": "Jenis ID",
+    "id_number": "Nombor ID",
+    "id_expired_date": "Tarikh Luput ID",
+    "source_of_income": "Sumber Pendapatan",
+    "nature_work": "Sifat Pekerjaan",
+    "KYC_profile": "Profil KYC",
+    "KYC_remark": "Nota KYC",
+    "remark_for_member": "Nota untuk Ahli",
+    "KYC_review": "Semakan KYC"
   },
   "website_settings_reg": {
     "account": "Akaun",
@@ -2431,7 +2461,8 @@ export default {
     "income_source_details": "Butiran Sumber Pendapatan",
     "member_as_agents": "Ahli yang mendaftar akan menjadi ejen secara automatik",
     "cpf": "CPF",
-    "registered_ip": "IP Didaftarkan"
+    "registered_ip": "IP Didaftarkan",
+    "cert_expiry_date": "Tempoh Sah Dokumen"
   },
   "member_customize_column": {
     "male": "Lelaki",
@@ -2584,7 +2615,13 @@ export default {
     "published": "Telah diterbitkan",
     "processing": "Sedang diproses",
     "success": "Berjaya",
-    "failed": "Gagal"
+    "failed": "Gagal",
+    "approved": "Diluluskan",
+    "rejected": "Ditolak",
+    "verification_expired": "Pengesahan Tamat Tempoh",
+    "locked": "Dikunci",
+    "suspended": "Digantung",
+    "expired": "Tamat Tempoh"
   },
   "progress_status": {
     "not_started": "Belum Bermula",

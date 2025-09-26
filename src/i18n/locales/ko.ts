@@ -121,6 +121,7 @@ export default {
     "day": "",
     "every_season_tip": "",
     "every_half_tip": "",
+    "instagram_onload": "",
     "condition_setting": "",
     "member_profit_reaches": "",
     "member_losses_amount": "",
@@ -387,7 +388,7 @@ export default {
     "above_limit": "제한 초과",
     "waring_below_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 미만입니다",
     "waring_above_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 초과입니다",
-    "stored_value_limit": "충전 한도",
+    "stored_value_limit": "저장 값 제한",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -608,7 +609,12 @@ export default {
     "saba_page": "사바 지역",
     "agent_commission_report": "대리점 수수료 보고서",
     "seo_settings": "SEO 관련 설정",
+<<<<<<< HEAD
     "tracking_code_configuration": "추적 코드 구성"
+=======
+    "tracking_code_configuration": "추적 코드 구성",
+    "kyc_verification": "KYC 인증"
+>>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1375,7 +1381,24 @@ export default {
     "freeze": "동결",
     "alarm_time": "경고 시간",
     "alarm_content": "경고 내용",
-    "alarm_type": "경고 유형"
+    "alarm_type": "경고 유형",
+    "id_type": "ID 유형",
+    "lock_time": "잠금 시간",
+    "locked_account": "잠긴 계정"
+  },
+  "seo": {
+    "head": "head 영역 사용자 지정 코드",
+    "body_start": "body 시작 부분 사용자 지정 코드",
+    "body_end": "body 끝 부분 사용자 지정 코드",
+    "event_homepage": "전환 추적 코드_홈",
+    "event_deposit": "전환 추적 코드_입금",
+    "global": "전역 사용자 지정 코드",
+    "warning_text": "서드파티 스크립트를 사용하는 것은 잠재적인 위험이 있습니다. 사이트 관리자는 스크립트 내용이 안전하고 규정을 준수하는지 직접 확인해야 합니다. 해당 스크립트로 인해 플랫폼이나 플레이어에게 손실이 발생하더라도 플랫폼 제공업체는 어떠한 책임도 지지 않습니다. 스크립트가 플랫폼 시스템의 불안정을 초래할 경우, 제공업체는 사이트를 종료하고 관련 비용을 청구할 권리가 있습니다.",
+    "website_title": "웹사이트 제목",
+    "website_description": "웹사이트 설명",
+    "website_thumbnail": "웹사이트 썸네일",
+    "seo_configuration": "SEO 구성",
+    "seo_configuration_reminder": "알림: 이 작업은 배포를 실행하며 적용되기까지 시간이 걸릴 수 있습니다."
   },
   "seo": {
     "head": "head 영역 사용자 지정 코드",
@@ -1866,7 +1889,9 @@ export default {
     "the_upper_alarm_limit": "경고 상한은 하한보다 작을 수 없습니다",
     "the_upper_alarm_equal": "경고 하한은 상한과 같을 수 없습니다",
     "can_enter_characters": "최대 {count}자까지만 입력할 수 있습니다!",
-    "start_date_cannot_than_today": "시작 날짜는 오늘보다 이를 수 없습니다"
+    "start_date_cannot_than_today": "시작 날짜는 오늘보다 이를 수 없습니다",
+    "please_enter_id": "신분증 번호를 입력하세요",
+    "please_enter_expiry_date": "신분증 만료일을 입력하세요"
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2419,7 +2444,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "검토 대기 중",
+    "approved": "승인됨",
+    "rejecteds": "거부됨"
   },
   "kyc_common": {
     "title": "",
@@ -2432,7 +2460,27 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "",
+    "phone_no": "전화번호",
+    "current_address": "현재 주소",
+    "permanent_address": "영구 주소",
+    "full_name": "전체 이름",
+    "first_name": "이름",
+    "middle_name": "가운데 이름",
+    "last_name": "성",
+    "nationality": "국적",
+    "date_of_birth": "생년월일",
+    "place_birth": "출생지",
+    "id_type": "신분증 종류",
+    "id_number": "신분증 번호",
+    "id_expired_date": "신분증 만료일",
+    "source_of_income": "소득원",
+    "nature_work": "업무 성격",
+    "KYC_profile": "KYC 프로필",
+    "KYC_remark": "KYC 비고",
+    "remark_for_member": "회원용 비고",
+    "KYC_review": "KYC 검토"
   },
   "website_settings_reg": {
     "account": "",
@@ -2483,7 +2531,8 @@ export default {
     "income_source_details": "소득원 세부사항",
     "member_as_agents": "",
     "cpf": "CPF",
-    "registered_ip": "등록된 IP"
+    "registered_ip": "등록된 IP",
+    "cert_expiry_date": "증명서 유효기간"
   },
   "member_customize_column": {
     "male": "남성",
@@ -2636,7 +2685,13 @@ export default {
     "published": "",
     "processing": "",
     "success": "",
-    "failed": ""
+    "failed": "",
+    "approved": "승인됨",
+    "rejected": "거부됨",
+    "verification_expired": "인증 만료",
+    "locked": "잠김",
+    "suspended": "일시 중단됨",
+    "expired": "만료됨"
   },
   "progress_status": {
     "not_started": "",
@@ -2668,6 +2723,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "비밀번호가 지정되지 않았습니다.",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "새 비밀번호와 비밀번호 확인이 다릅니다.",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "이전 비밀번호가 올바르지 않습니다.",
+    "A_JENKINS_BUILD_ERROR": "배포 실패, 다시 시도해주세요",
     "A_MEMBER_EXIST": "사용자가 존재합니다.",
     "A_MEMBER_NOT_EXIST": "사용자가 존재하지 않습니다.",
     "A_MEMBER_MAIL_READED": "사용자가 편지를 읽었습니다.",
@@ -2782,7 +2838,7 @@ export default {
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "회원 검토 및 코딩이 부족합니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
-    "CODE_DATABASE_ABNORMAL": "비정상 데이터",
+    "CODE_DATABASE_ABNORMAL": "비정상적인 데이터",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
     "P_EMAIL_NOT_EXIST": "회원 이메일이 존재하지 않습니다",
     "P_PHONE_NOT_EXIST": "회원 휴대폰 번호가 존재하지 않습니다.",

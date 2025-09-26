@@ -121,6 +121,7 @@ export default {
     "day": "Día",
     "every_season_tip": "Cada Ene、Abr、Jul y Oct",
     "every_half_tip": "Cada Ene y Jul",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Ajuste de la condición",
     "member_profit_reaches": "Alcances de Ganancias de Miembros",
     "member_losses_amount": "Producto Pérdidas Importe A",
@@ -387,7 +388,7 @@ export default {
     "above_limit": "Por encima del límite",
     "waring_below_tip": "El límite actual está por debajo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "El límite actual está por encima de <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "Límite de recarga",
+    "stored_value_limit": "Límite de valor almacenado",
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -608,7 +609,12 @@ export default {
     "saba_page": "Zona de Sabah",
     "agent_commission_report": "Informe de comisión de agentes",
     "seo_settings": "Configuración relacionada con SEO",
+<<<<<<< HEAD
     "tracking_code_configuration": "Configuración del código de seguimiento"
+=======
+    "tracking_code_configuration": "Configuración del código de seguimiento",
+    "kyc_verification": "Verificación KYC"
+>>>>>>> main
   },
   "btn": {
     "query": "parámetros",
@@ -1375,7 +1381,24 @@ export default {
     "freeze": "Congelar",
     "alarm_time": "Hora de alarma",
     "alarm_content": "Contenido de alarma",
-    "alarm_type": "Tipo de alarma"
+    "alarm_type": "Tipo de alarma",
+    "id_type": "Tipo de ID",
+    "lock_time": "Hora de bloqueo",
+    "locked_account": "Cuenta bloqueada"
+  },
+  "seo": {
+    "head": "Código personalizado en la sección head",
+    "body_start": "Código personalizado al inicio del body",
+    "body_end": "Código personalizado al final del body",
+    "event_homepage": "Código de seguimiento de conversión_Página principal",
+    "event_deposit": "Código de seguimiento de conversión_Depósito",
+    "global": "Código personalizado global",
+    "warning_text": "El uso de scripts de terceros conlleva riesgos potenciales. El administrador del sitio debe verificar y confirmar que el contenido del script sea seguro y cumpla con las normas. Si el script causa pérdidas en la plataforma o en los jugadores, el proveedor de la plataforma no asumirá ninguna responsabilidad. Si el script genera inestabilidad en el sistema de la plataforma, el proveedor se reserva el derecho de cerrar el sitio y reclamar los costos relacionados.",
+    "website_title": "Título del sitio web",
+    "website_description": "Descripción del sitio web",
+    "website_thumbnail": "Miniatura del sitio web",
+    "seo_configuration": "Configuración SEO",
+    "seo_configuration_reminder": "Advertencia: Esta operación ejecutará el despliegue y tardará en surtir efecto."
   },
   "seo": {
     "head": "Código personalizado en la sección head",
@@ -1866,7 +1889,9 @@ export default {
     "the_upper_alarm_limit": "El límite superior de la alarma no puede ser menor que el límite inferior",
     "the_upper_alarm_equal": "El límite inferior de la alarma no puede ser igual al límite superior",
     "can_enter_characters": "¡Solo puedes ingresar hasta {count} caracteres!",
-    "start_date_cannot_than_today": "La fecha de inicio no puede ser anterior a hoy"
+    "start_date_cannot_than_today": "La fecha de inicio no puede ser anterior a hoy",
+    "please_enter_id": "Por favor ingrese el número de identificación",
+    "please_enter_expiry_date": "Por favor ingrese la fecha de vencimiento de la identificación"
   },
   "page_log_type": {
     "general_agent_management": "Gestión general de cuentas de agente",
@@ -2419,7 +2444,10 @@ export default {
     "reviewing": "Revisando",
     "verified": "Verificado",
     "rejected": "Rechazado",
-    "unsubmitted": "Sin enviar"
+    "unsubmitted": "Sin enviar",
+    "pending _review": "Pendiente de revisión",
+    "approved": "Aprobado",
+    "rejecteds": "Rechazado"
   },
   "kyc_common": {
     "title": "Título",
@@ -2432,7 +2460,27 @@ export default {
     "frontend_hidden": "Ocultar en la interfaz",
     "member_kyc_review": "Revisión KYC de Miembro",
     "backend_kyc_upload": "Carga de KYC en el Panel de Administración",
-    "not_passed": "No aprobado"
+    "not_passed": "No aprobado",
+    "receipt_seq": "Número",
+    "phone_no": "Número de teléfono",
+    "current_address": "Dirección actual",
+    "permanent_address": "Dirección permanente",
+    "full_name": "Nombre completo",
+    "first_name": "Nombre de pila",
+    "middle_name": "Segundo nombre",
+    "last_name": "Apellido",
+    "nationality": "Nacionalidad",
+    "date_of_birth": "Fecha de nacimiento",
+    "place_birth": "Lugar de nacimiento",
+    "id_type": "Tipo de identificación",
+    "id_number": "Número de identificación",
+    "id_expired_date": "Fecha de vencimiento",
+    "source_of_income": "Fuente de ingresos",
+    "nature_work": "Naturaleza del trabajo",
+    "KYC_profile": "Perfil KYC",
+    "KYC_remark": "Nota KYC",
+    "remark_for_member": "Nota para el miembro",
+    "KYC_review": "Revisión KYC"
   },
   "website_settings_reg": {
     "account": "Cuenta",
@@ -2483,7 +2531,8 @@ export default {
     "income_source_details": "Detalles de la Fuente de Ingresos",
     "member_as_agents": "Los miembros se registran automáticamente como agentes",
     "cpf": "CPF",
-    "registered_ip": "IP Registrado"
+    "registered_ip": "IP Registrado",
+    "cert_expiry_date": "Periodo de validez del certificado"
   },
   "member_customize_column": {
     "male": "Masculino",
@@ -2636,7 +2685,13 @@ export default {
     "published": "Publicado",
     "processing": "Procesando",
     "success": "Éxito",
-    "failed": "Fallido"
+    "failed": "Fallido",
+    "approved": "Aprobado",
+    "rejected": "Rechazado",
+    "verification_expired": "Verificación caducada",
+    "locked": "Bloqueado",
+    "suspended": "Suspendido",
+    "expired": "Caducado"
   },
   "progress_status": {
     "not_started": "No iniciado",
@@ -2668,6 +2723,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "No se especificó ninguna contraseña",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "La nueva contraseña y la contraseña de confirmación son diferentes",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "La contraseña anterior es incorrecta",
+    "A_JENKINS_BUILD_ERROR": "La implementación falló, inténtalo de nuevo",
     "A_MEMBER_EXIST": "El usuario existe",
     "A_MEMBER_NOT_EXIST": "El usuario no existe",
     "A_MEMBER_MAIL_READED": "El usuario ha leído la carta",

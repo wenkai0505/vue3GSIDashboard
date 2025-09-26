@@ -1754,8 +1754,8 @@ export const routes: RouteRecordRaw[] = [
                   link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
                 }
               ],
-              menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
-              permission: [PERMISSION.Enums.A_F_WEB_SETTINGS] //TODO
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_WEB_SETTINGS]
             },
             children: [
               {
@@ -1776,6 +1776,37 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteRegSettings.vue"),
                 meta: {}
               }
+            ]
+          },
+          {
+            path: "/WebsiteSettings/TrackingCodeConfig",
+            name: "WebsiteTrackingCodeConfig",
+            component: () => import("pages/WebsiteSettings/TrackingCodeConfig/Index.vue"),
+            redirect: "/WebsiteSettings/TrackingCodeConfig/PixelCode",
+            meta: {
+              breadcrumb: [
+                {
+                  name: "追蹤代碼配置",
+                  i18nKey: "menu.tracking_code_configuration",
+                  link: "/WebsiteSettings/TrackingCodeConfig/PixelCode"
+                }
+              ],
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]
+            },
+            children: [
+              {
+                path: "PixelCode",
+                name: "WebsitePixelCode",
+                component: () => import("pages/WebsiteSettings/TrackingCodeConfig/PixelCode.vue"),
+                meta: {}
+              }
+              // {
+              //   path: "FileUpload",
+              //   name: "WebsiteFileUpload",
+              //   component: () => import("pages/WebsiteSettings/SEO/FileUpload.vue"),
+              //   meta: {}
+              // }
             ]
           }
         ]

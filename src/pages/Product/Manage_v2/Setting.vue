@@ -642,7 +642,8 @@
   async function handleEdit() {
     console.log(dialogData.customize)
     console.log(dialogData.customImageForm)
-    if (selectedImgLanguage.value === "") {
+    //如果全語系圖片沒有圖檔就不要執行以下
+    if (selectedImgLanguage.value === "" && dialogData.customImageForm.custom_image !== "") {
       langOption.value.forEach((lang) => {
         const code = lang.value
         const existing: any = dialogData.customize.find((item) => item.language_code === code)
@@ -663,6 +664,7 @@
         }
       })
     }
+
     openEditLoading()
 
     await uploadAllImages()

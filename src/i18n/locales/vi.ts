@@ -121,6 +121,7 @@ export default {
     "day": "Ngày",
     "every_season_tip": "Tháng 1, tháng 4, tháng 7 và tháng 10 hàng năm",
     "every_half_tip": "Tháng Giêng và tháng Bảy hàng năm",
+    "instagram_onload": "Loading Instagram post...",
     "condition_setting": "Cài đặt điều kiện",
     "member_profit_reaches": "Lợi nhuận của thành viên đạt được",
     "member_losses_amount": "tổn thất sản phẩm đạt",
@@ -387,7 +388,7 @@ export default {
     "above_limit": "Trên hạn mức",
     "waring_below_tip": "Hạn mức hiện tại dưới <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Hạn mức hiện tại trên <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "Hạn mức nạp tiền",
+    "stored_value_limit": "Giới hạn giá trị được lưu trữ",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -608,7 +609,12 @@ export default {
     "saba_page": "Khu vực Sabah",
     "agent_commission_report": "Báo cáo hoa hồng đại lý",
     "seo_settings": "Cài đặt liên quan đến SEO",
+<<<<<<< HEAD
     "tracking_code_configuration": "Cấu hình mã theo dõi"
+=======
+    "tracking_code_configuration": "Cấu hình mã theo dõi",
+    "kyc_verification": "Xác minh KYC"
+>>>>>>> main
   },
   "btn": {
     "query": "thông số",
@@ -1375,7 +1381,24 @@ export default {
     "freeze": "Đóng băng",
     "alarm_time": "Thời gian cảnh báo",
     "alarm_content": "Nội dung cảnh báo",
-    "alarm_type": "Loại cảnh báo"
+    "alarm_type": "Loại cảnh báo",
+    "id_type": "Loại ID",
+    "lock_time": "Thời gian khóa",
+    "locked_account": "Tài khoản bị khóa"
+  },
+  "seo": {
+    "head": "Mã tùy chỉnh trong phần head",
+    "body_start": "Mã tùy chỉnh ở phần đầu body",
+    "body_end": "Mã tùy chỉnh ở phần cuối body",
+    "event_homepage": "Mã theo dõi chuyển đổi_Trang chủ",
+    "event_deposit": "Mã theo dõi chuyển đổi_Gửi tiền",
+    "global": "Mã tùy chỉnh toàn cục",
+    "warning_text": "Việc sử dụng script bên thứ ba tiềm ẩn rủi ro. Quản trị viên cần tự xác minh và đảm bảo nội dung script an toàn, tuân thủ. Nếu script gây ra thiệt hại cho nền tảng hoặc người chơi, nhà cung cấp nền tảng sẽ không chịu trách nhiệm. Nếu script gây ra sự bất ổn cho hệ thống, nhà cung cấp có quyền đóng trang web và truy thu chi phí liên quan.",
+    "website_title": "Tiêu đề trang web",
+    "website_description": "Miêu tả trang web",
+    "website_thumbnail": "Hình thu nhỏ trang web",
+    "seo_configuration": "Cấu hình SEO",
+    "seo_configuration_reminder": "Một lưu ý: Hành động này sẽ thực hiện triển khai và mất một khoảng thời gian để có hiệu lực."
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",
@@ -1866,7 +1889,9 @@ export default {
     "the_upper_alarm_limit": "Giới hạn trên cảnh báo không thể nhỏ hơn giới hạn dưới",
     "the_upper_alarm_equal": "Giới hạn dưới cảnh báo không thể bằng với giới hạn trên",
     "can_enter_characters": "Chỉ được nhập tối đa {count} ký tự!",
-    "start_date_cannot_than_today": "Ngày bắt đầu không được nhỏ hơn hôm nay"
+    "start_date_cannot_than_today": "Ngày bắt đầu không được nhỏ hơn hôm nay",
+    "please_enter_id": "Vui lòng nhập số CMND",
+    "please_enter_expiry_date": "Vui lòng nhập ngày hết hạn CMND"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2419,7 +2444,10 @@ export default {
     "reviewing": "Đang xem xét",
     "verified": "Đã xác minh",
     "rejected": "Vật bị loại bỏ",
-    "unsubmitted": "Chưa gửi"
+    "unsubmitted": "Chưa gửi",
+    "pending _review": "Đang chờ duyệt",
+    "approved": "Đã duyệt",
+    "rejecteds": "Bị từ chối"
   },
   "kyc_common": {
     "title": "Tiêu đề",
@@ -2432,7 +2460,27 @@ export default {
     "frontend_hidden": "Ẩn trên giao diện người dùng",
     "member_kyc_review": "Member KYC Review",
     "backend_kyc_upload": "Backend KYC Upload",
-    "not_passed": "Không đạt"
+    "not_passed": "Không đạt",
+    "receipt_seq": "Con số",
+    "phone_no": "Số điện thoại",
+    "current_address": "Địa chỉ hiện tại",
+    "permanent_address": "Địa chỉ thường trú",
+    "full_name": "Họ và tên",
+    "first_name": "Tên",
+    "middle_name": "Tên đệm",
+    "last_name": "Họ",
+    "nationality": "Quốc tịch",
+    "date_of_birth": "Ngày sinh",
+    "place_birth": "Nơi sinh",
+    "id_type": "Loại giấy tờ",
+    "id_number": "Số giấy tờ",
+    "id_expired_date": "Ngày hết hạn giấy tờ",
+    "source_of_income": "Nguồn thu nhập",
+    "nature_work": "Tính chất công việc",
+    "KYC_profile": "Hồ sơ KYC",
+    "KYC_remark": "Ghi chú KYC",
+    "remark_for_member": "Ghi chú cho thành viên",
+    "KYC_review": "Đánh giá KYC"
   },
   "website_settings_reg": {
     "account": "Tài khoản",
@@ -2483,7 +2531,8 @@ export default {
     "income_source_details": "Chi tiết nguồn thu nhập",
     "member_as_agents": "Thành viên đăng ký sẽ tự động trở thành đại lý",
     "cpf": "CPF",
-    "registered_ip": "Địa chỉ IP đã đăng ký"
+    "registered_ip": "Địa chỉ IP đã đăng ký",
+    "cert_expiry_date": "Thời hạn hiệu lực của chứng chỉ"
   },
   "member_customize_column": {
     "male": "giới",
@@ -2636,7 +2685,13 @@ export default {
     "published": "Đã đăng",
     "processing": "Đang xử lý",
     "success": "Thành công",
-    "failed": "Thất bại"
+    "failed": "Thất bại",
+    "approved": "Đã duyệt",
+    "rejected": "Bị từ chối",
+    "verification_expired": "Xác minh đã hết hạn",
+    "locked": "Đã khóa",
+    "suspended": "Bị tạm dừng",
+    "expired": "Hết hạn"
   },
   "progress_status": {
     "not_started": "Chưa bắt đầu",
@@ -2668,6 +2723,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Không nhập mật khẩu",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Mật khẩu mới và mật khẩu xác nhận khác nhau",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Mật khẩu cũ không đúng",
+    "A_JENKINS_BUILD_ERROR": "Việc triển khai thất bại, vui lòng thử lại",
     "A_MEMBER_EXIST": "Người dùng tồn tại",
     "A_MEMBER_NOT_EXIST": "Người dùng không tồn tại",
     "A_MEMBER_MAIL_READED": "Người dùng đã đọc thư",

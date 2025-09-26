@@ -121,6 +121,7 @@ export default {
     "day": "日",
     "every_season_tip": "每 01、04、07、10 月",
     "every_half_tip": "每 01、07 月",
+    "instagram_onload": "载入 Instagram 贴文中...",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員盈利達",
     "member_losses_amount": "产品亏损达",
@@ -608,7 +609,12 @@ export default {
     "saba_page": "沙巴专区",
     "agent_commission_report": "代理佣金报表",
     "seo_settings": "SEO相关设置",
+<<<<<<< HEAD
     "tracking_code_configuration": "追踪代码配置"
+=======
+    "tracking_code_configuration": "追踪代码配置",
+    "kyc_verification": "KYC验证"
+>>>>>>> main
   },
   "btn": {
     "query": "筛选",
@@ -1375,7 +1381,24 @@ export default {
     "freeze": "冻结",
     "alarm_time": "告警时间",
     "alarm_content": "告警内容",
-    "alarm_type": "告警类型"
+    "alarm_type": "告警类型",
+    "id_type": "ID类型",
+    "lock_time": "锁定时间",
+    "locked_account": "锁定帐号"
+  },
+  "seo": {
+    "head": "head区块自定义代码",
+    "body_start": "body起始区块自定义代码",
+    "body_end": "body结尾区块自定义代码",
+    "event_homepage": "转换追踪事件码_首页",
+    "event_deposit": "转换追踪事件码_存款",
+    "global": "全域自定义代码",
+    "warning_text": "使用第三方脚本存在潜在风险，请站长自行验证与确认脚本内容安全合规，若该三方脚本产生任何平台与玩家损失，平台服务商不承担任何责任，若该三方脚本对平台系统产生了不稳定的情况，平台服务商有权关闭站台，并追讨相关费用。",
+    "website_title": "网站标题",
+    "website_description": "网站描述",
+    "website_thumbnail": "网站缩图",
+    "seo_configuration": "SEO配置",
+    "seo_configuration_reminder": "提醒：此操作会执行部署运作，需要时间生效。"
   },
   "seo": {
     "head": "head区块自定义代码",
@@ -1866,7 +1889,9 @@ export default {
     "the_upper_alarm_limit": "告警上限不可低於告警下限",
     "the_upper_alarm_equal": "告警下限不可等於告警上限",
     "can_enter_characters": "最多只能輸入 {count} 個字！",
-    "start_date_cannot_than_today": "开始日期不可小于今天"
+    "start_date_cannot_than_today": "开始日期不可小于今天",
+    "please_enter_id": "请输入证件号码",
+    "please_enter_expiry_date": "请输入证件到期日"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -2419,7 +2444,10 @@ export default {
     "reviewing": "审核中",
     "verified": "已验证",
     "rejected": "已拒绝",
-    "unsubmitted": "未提交"
+    "unsubmitted": "未提交",
+    "pending _review": "待审核",
+    "approved": "审核通过",
+    "rejecteds": "审核拒绝"
   },
   "kyc_common": {
     "title": "标题",
@@ -2432,7 +2460,27 @@ export default {
     "frontend_hidden": "在前台隐藏",
     "member_kyc_review": "会员KYC审核",
     "backend_kyc_upload": "后台KYC上传",
-    "not_passed": "未通过"
+    "not_passed": "未通过",
+    "receipt_seq": "序号",
+    "phone_no": "电话号码",
+    "current_address": "现住址",
+    "permanent_address": "永久地址",
+    "full_name": "全名",
+    "first_name": "名",
+    "middle_name": "中间名",
+    "last_name": "姓",
+    "nationality": "国籍",
+    "date_of_birth": "出生日期",
+    "place_birth": "出生地",
+    "id_type": "证件类型",
+    "id_number": "证件号码",
+    "id_expired_date": "证件到期日",
+    "source_of_income": "收入来源",
+    "nature_work": "工作性质",
+    "KYC_profile": "KYC档案",
+    "KYC_remark": "KYC备注",
+    "remark_for_member": "给会员的备注",
+    "KYC_review": "KYC审核"
   },
   "website_settings_reg": {
     "account": "帐号",
@@ -2483,7 +2531,8 @@ export default {
     "income_source_details": "收入来源详情",
     "member_as_agents": "會員註冊自動成為代理",
     "cpf": "CPF",
-    "registered_ip": "注册 IP"
+    "registered_ip": "注册 IP",
+    "cert_expiry_date": "证件效期"
   },
   "member_customize_column": {
     "male": "男",
@@ -2636,7 +2685,13 @@ export default {
     "published": "已发布",
     "processing": "处理中",
     "success": "处理成功",
-    "failed": "处理失败"
+    "failed": "处理失败",
+    "approved": "审核通过",
+    "rejected": "审核拒绝",
+    "verification_expired": "验证过期",
+    "locked": "已锁定",
+    "suspended": "已暂停",
+    "expired": "已过期"
   },
   "progress_status": {
     "not_started": "未开始",
@@ -2668,6 +2723,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "未指定密码",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新密码和确认密码不同",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "旧密码不正确",
+    "A_JENKINS_BUILD_ERROR": "部署失败，请重新尝试",
     "A_MEMBER_EXIST": "用户存在",
     "A_MEMBER_NOT_EXIST": "用户不存在",
     "A_MEMBER_MAIL_READED": "用户已读信件",

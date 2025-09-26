@@ -13,6 +13,7 @@ import {
   GIFT_TYPE,
   RECEIVE_STATUS,
   COLLABORATION_REWARD_TYPE,
+  PIXEL_CODE_TYPE,
   S3_STORAGE_CATEGORY,
   GAME_TYPE,
   CUSTOMER_SERVICES,
@@ -46,6 +47,12 @@ export type BaseRequest = {
 export type UploadFileToS3 = {
   file: File
   storage_category: S3_STORAGE_CATEGORY.Enums
+  expiration?: number
+}
+
+export type PostS3Download = {
+  file_name?: string
+  object_key: string
   expiration?: number
 }
 
@@ -1928,6 +1935,28 @@ export type KycSetting = {
   lang: KycSettingLangItem[]
 }
 
+export type PutPixelCodes = {
+  pixel_codes: {
+    type: PIXEL_CODE_TYPE.Enums
+    content: string
+    is_enabled: boolean
+  }[]
+}
+
+export type PatchPixelCodes = {
+  type: PIXEL_CODE_TYPE.Enums
+  is_enabled: boolean
+}
+
+export type PutSiteVerification = {
+  file_name: string
+  storage_key: string
+}
+
+export type DeleteSiteVerification = {
+  id: number
+}
+
 export type PutSettings = {
   // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
@@ -1952,6 +1981,7 @@ export type PutSettings = {
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   withdraw_kyc_verify: number
 }
+
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums
   product_code: number
