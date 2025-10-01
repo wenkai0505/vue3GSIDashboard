@@ -1206,6 +1206,7 @@
   const audit_turnover = ref(0)
   const setAccount = async (value: string) => {
     const member = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
+
     if (member !== undefined) {
       getMemberBalance(member["value"], dialogData.add.currency_id)
       const sendData = {
@@ -1344,6 +1345,8 @@
     const sendData = {
       id: id
     }
+    getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)
+
     const res = await getMemberDetail(sendData)
     Object.assign(memberData, res.data)
     dialogMemberData[0].id = memberData.id
