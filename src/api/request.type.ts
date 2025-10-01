@@ -1081,6 +1081,8 @@ export type GatewayConfig = {
   fee_amount: string
   fee_rate: string
   usdt_rate?: string | number
+  first_deposit_min?: string
+  enable_first_deposit_check?: boolean
 }
 
 export type GatewayExtraContent = {
@@ -1841,6 +1843,11 @@ export type UpdateCmsItemStatus = {
   id: number
   enabled: boolean
   type: CMS_TYPE.Enums
+}
+
+export type UpdateCmsItemPopup = {
+  type: number
+  popup: boolean
 }
 
 export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
