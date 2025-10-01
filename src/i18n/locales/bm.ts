@@ -2412,7 +2412,12 @@ export default {
     "KYC_profile": "Profil KYC",
     "KYC_remark": "Nota KYC",
     "remark_for_member": "Nota untuk Ahli",
-    "KYC_review": "Semakan KYC"
+    "KYC_review": "Semakan KYC",
+    "not_submitted": "Belum dihantar",
+    "pending_review": "Menunggu disemak",
+    "under_review": "Sedang disemak",
+    "approved": "Diluluskan",
+    "rejected": "Ditolak"
   },
   "website_settings_reg": {
     "account": "Akaun",

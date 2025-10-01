@@ -2409,7 +2409,12 @@ export default {
     "KYC_profile": "KYC प्रोफ़ाइल",
     "KYC_remark": "KYC टिप्पणी",
     "remark_for_member": "सदस्य के लिए टिप्पणी",
-    "KYC_review": "KYC समीक्षा"
+    "KYC_review": "KYC समीक्षा",
+    "not_submitted": "प्रस्तुत नहीं किया गया",
+    "pending_review": "समीक्षा लंबित",
+    "under_review": "समीक्षा में",
+    "approved": "स्वीकृत",
+    "rejected": "अस्वीकृत"
   },
   "website_settings_reg": {
     "account": "खाता",

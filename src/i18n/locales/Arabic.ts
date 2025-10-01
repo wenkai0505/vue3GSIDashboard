@@ -2410,7 +2410,12 @@ export default {
     "KYC_profile": "ملف KYC",
     "KYC_remark": "ملاحظة KYC",
     "remark_for_member": "ملاحظة للعضو",
-    "KYC_review": "مراجعة KYC"
+    "KYC_review": "مراجعة KYC",
+    "not_submitted": "لم يتم الإرسال",
+    "pending_review": "في انتظار المراجعة",
+    "under_review": "قيد المراجعة",
+    "approved": "تم القبول",
+    "rejected": "مرفوض"
   },
   "website_settings_reg": {
     "account": "الحساب",
