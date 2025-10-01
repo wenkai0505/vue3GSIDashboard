@@ -713,6 +713,7 @@ export function useCms() {
         timeout: 300
       })
     }
+  }
   async function processEntranceList(
     list: Request.CmsEntranceItem[],
     isSub = false
