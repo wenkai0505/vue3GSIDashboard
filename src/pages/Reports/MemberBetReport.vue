@@ -1,13 +1,18 @@
 <template>
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <div class="row q-mb-md justify-end">
-        <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
-          <q-icon size="xs" name="archive" />
-          {{ $t("btn.export") }}
-        </q-btn>
-      </div>
       <template v-slot:mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn
+            v-if="!isAdminMode && permission.export"
+            class="btns q-ml-xs btn-export ml-auto"
+            :loading="Loading"
+            @click="() => onExport(catchQueryForm)"
+          >
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <div :style="{ height: tableHeight }" class="table-container">
           <q-table
             square
@@ -88,7 +93,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps, Notify } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { getMemberBetReportList, getMemberBetReportExport } from "@/api/report"
@@ -103,6 +108,7 @@
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
   import { useTableSort } from "@/hook/useTableSort"
+  import { useEnv } from "src/hook/useEnv"
   import TableHeaderSort from "@/components/tables/TableHeaderSort.vue"
   import { useUserInfo } from "@/hook/useUserInfo"
 
@@ -114,6 +120,7 @@
   const { orderType, sortType, handleSort, resetSort } = useTableSort()
   const { isAnibetAgent } = useUserInfo()
 
+  const { isAdminMode, isGeneralAgentMode } = useEnv()
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -285,12 +292,15 @@
   }
 
   const { getExportPath } = useExport()
+  const Loading = ref(false)
   const onExport = async (params: Resquest.GetMemberBetReportList) => {
+    Loading.value = true
     const { search, status, tableData } = useSearch(getMemberBetReportExport)
     await search(params)
     if (status.value) {
       getExportPath(tableData.value.export_uuid)
     }
+    Loading.value = false
   }
   const tableHeight = computed(() => {
     const rowHeight = 48
