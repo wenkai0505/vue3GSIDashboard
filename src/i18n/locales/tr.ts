@@ -2409,7 +2409,12 @@ export default {
     "KYC_profile": "",
     "KYC_remark": "",
     "remark_for_member": "",
-    "KYC_review": ""
+    "KYC_review": "",
+    "not_submitted": "",
+    "pending_review": "",
+    "under_review": "",
+    "approved": "",
+    "rejected": ""
   },
   "website_settings_reg": {
     "account": "",

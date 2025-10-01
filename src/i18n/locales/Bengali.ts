@@ -2464,7 +2464,12 @@ export default {
     "KYC_profile": "KYC প্রোফাইল",
     "KYC_remark": "KYC মন্তব্য",
     "remark_for_member": "সদস্যদের জন্য মন্তব্য",
-    "KYC_review": "KYC পর্যালোচনা"
+    "KYC_review": "KYC পর্যালোচনা",
+    "not_submitted": "জমা দেওয়া হয়নি",
+    "pending_review": "পর্যালোচনার অপেক্ষায়",
+    "under_review": "পর্যালোচনা চলছে",
+    "approved": "অনুমোদিত",
+    "rejected": "প্রত্যাখ্যাত"
   },
   "website_settings_reg": {
     "account": "",
@@ -2820,7 +2825,7 @@ export default {
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
