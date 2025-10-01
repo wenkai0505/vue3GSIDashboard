@@ -122,7 +122,9 @@
                           <span>{{ $t("website_settings_reg.view") }}</span>
                         </div>
                       </div>
+                      <!-- 會員註冊頁  -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 會員註冊頁 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.player_register_required"
@@ -131,13 +133,17 @@
                             :true-value="true"
                             keep-color
                             :disable="item.disable"
-                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
+                            v-if="
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
+                            "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_register_display', value)
                             "
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 會員註冊頁 - 顯示 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.player_register_display"
@@ -146,7 +152,10 @@
                             :true-value="true"
                             keep-color
                             :disable="item.disable"
-                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
+                            v-if="
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
+                            "
                             @update:model-value="
                               (value) =>
                                 updateDisplayStatus(item.id, 'player_register_required', value, item.column_name)
@@ -169,7 +178,9 @@
                           <span>{{ $t("website_settings_reg.editable") }}</span>
                         </div>
                       </div>
+                      <!-- 會員中心 -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 會員中心 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.player_center_required"
@@ -186,7 +197,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
-                              item.column_name !== 'cpf'
+                              item.column_name !== 'cpf' &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_center_display', value)
@@ -194,6 +206,7 @@
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 會員中心 - 顯示 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.player_center_display"
@@ -216,6 +229,7 @@
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 會員中心 - 可編輯 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.player_center_edit"
@@ -232,7 +246,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
-                              item.column_name !== 'cpf'
+                              item.column_name !== 'cpf' &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                           />
                           <span v-else>-</span>
@@ -250,7 +265,9 @@
                           <span>{{ $t("website_settings_reg.view") }}</span>
                         </div>
                       </div>
+                      <!-- 後台新增會員 -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 後台新增會員 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.agent_create_required"
@@ -261,12 +278,14 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_create_display', value)"
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 後台新增會員 - 顯示 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.agent_create_display"
@@ -277,7 +296,8 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'agent_create_required', value, item.column_name)
@@ -301,7 +321,9 @@
                           <span>{{ $t("website_settings_reg.editable") }}</span>
                         </div>
                       </div>
+                      <!-- 後台編輯會員 -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 後台編輯會員 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.agent_edit_required"
@@ -316,12 +338,14 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_edit_display', value)"
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 後台編輯會員 - 顯示 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.agent_edit_display"
@@ -341,6 +365,7 @@
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 後台編輯會員 - 可編輯 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.agent_edit_edit"
@@ -356,7 +381,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
-                              item.column_name !== 'cpf'
+                              item.column_name !== 'cpf' &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                           />
                           <span v-else>-</span>
@@ -710,8 +736,6 @@
 
         // 過濾掉 column_name 為 "registered_ip" 的項目
         form.value = form.value.filter((item) => item.column_name !== "registered_ip")
-        // 過濾掉 column_name 為 "member_uid" 的項目
-        form.value = form.value.filter((item) => item.column_name !== "member_uid")
 
         const validLanguagesSet = new Set(langList.value.map((item) => item.label))
 

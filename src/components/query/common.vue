@@ -570,6 +570,7 @@
     useQuotaModifyReason: "quotaModifyReason",
     useName: "name",
     usePhone: "phone",
+    useUid: "uid",
     usePermissionLevel: "permissionLevel",
     usePageLog: "pageLog",
     useKeyword: "keyword",
