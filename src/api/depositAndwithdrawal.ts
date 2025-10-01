@@ -19,8 +19,8 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
     status: params.saveStatus,
     operator: params.operator,
     ref_trans_code: params.ref_trans_code,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     date_type: params.dateType ? params.dateType : 1,
     offset: params.offset,
     size: params.size
@@ -53,8 +53,8 @@ export const exportDepositList = async (params: Request.GetDepositAndWithdrawalL
     status: params.saveStatus,
     operator: params.operator,
     ref_trans_code: params.ref_trans_code,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     date_type: params.dateType ? params.dateType : 1,
     offset: params.offset,
     size: params.size
@@ -88,6 +88,15 @@ export const getWithdrawDetail = (params: Request.GetDepositAndWithdrawalDetail)
       name: "getWithdrawDetail"
     }
   )
+/*鎖單*/
+export const WithdrawLlocked = (params: Request.GetDepositAndWithdrawalDetail) =>
+  put<Response.DepositAndWithdrawalDetailItem>(
+    `/withdraw_entry/${params.id}/seize`,
+    {},
+    {
+      name: "WithdrawLlocked"
+    }
+  )
 
 export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) => {
   const { genTimeFormat } = useCommon()
@@ -103,8 +112,8 @@ export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) =>
     status: params.saveStatus,
     operator: params.operator,
     ref_trans_code: params.ref_trans_code,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     date_type: params.dateType ? params.dateType : 1,
     offset: params.offset,
     size: params.size
@@ -137,8 +146,8 @@ export const exportWithdrawalList = async (params: Request.GetDepositAndWithdraw
     failure_message: params.remark,
     operator: params.operator,
     ref_trans_code: params.ref_trans_code,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     date_type: params.dateType ? params.dateType : 1,
     offset: params.offset,
     size: params.size
@@ -201,3 +210,23 @@ export const updateCheckTag = (params: { labels: Tag[] }) =>
   put<Response.GetMemberTagList>(`/deposit_entry/labels`, params, {
     name: "updateCheckTag"
   })
+
+//風控鎖單
+export const riskLocked = (id: number) =>
+  put<Response.GetMemberTagList>(
+    `/withdraw_entry/risk/${id}/seize`,
+    {},
+    {
+      name: "riskLocked"
+    }
+  )
+
+//風控通過
+export const riskConfirm = (id: number) =>
+  put<Response.GetMemberTagList>(
+    `/withdraw_entry/risk/${id}/confirm`,
+    {},
+    {
+      name: "riskConfirm"
+    }
+  )

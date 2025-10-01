@@ -146,12 +146,13 @@
   }
 
   function onBackTo() {
-    const { start, end, export: isExport } = route.query
+    const { start, end, agentAccount, export: isExport } = route.query
     router.push({
       name: "CashReportList",
       query: {
         start,
         end,
+        agentAccount,
         export: isExport
       }
     })
@@ -159,16 +160,8 @@
 
   // 匯出
   const onExport = async (params: GetCashReportDetail) => {
-    const response: any = await getGeneralAgentCashReportAgentExport(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(getGeneralAgentCashReportAgentExport)
+    await search(params)
   }
 </script>
 

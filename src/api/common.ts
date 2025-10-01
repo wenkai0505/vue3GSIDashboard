@@ -87,8 +87,8 @@ export const getDashboard = (params: Request.GetDashboard) =>
     name: "getDashboard"
   })
 
-export const addEditImg = async (params: { image: string }) => {
-  return post(`/images`, params, { name: "addEditImg" })
+export const addEditImg = async (params: { image: string | ArrayBuffer | null }) => {
+  return post<Response.AddEditImg>(`/images`, params, { name: "addEditImg" })
 }
 
 export const getExportExcel = async (params: { uuid: string }) => {
@@ -99,6 +99,15 @@ export const getExportExcel = async (params: { uuid: string }) => {
       name: "getExportExcel"
     }
   )
+}
+//總代
+export const getAgentExportExcel = async (params: { uuid: string }) => {
+  const payload = {
+    export_id: params.uuid
+  }
+  return await get<Response.exportItem>(`/export/status`, payload, {
+    usePlatform: true
+  })
 }
 
 /*代理取得後台LOGO*/
@@ -121,6 +130,14 @@ export const getSiteLogo = async () => {
 export const getPendingTransactions = () =>
   get<Response.GetPendingTransactions>("/dashboard/pending_transactions", undefined, {
     name: "getPendingTransactions"
+  })
+
+export const getWhiteIpAuthWithAgent = () =>
+  get("/white_ip/auth_with_agent", undefined, {
+    name: "getWhiteIpAuthWithAgent",
+    headers: {
+      Origin: window.location.origin
+    }
   })
 
 // 代理端 dashboard 假資料

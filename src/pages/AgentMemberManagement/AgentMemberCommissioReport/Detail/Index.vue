@@ -23,6 +23,8 @@
               >
                 {{ props.row.member_account }}
               </q-td>
+              <q-td v-else> {{ props.row.member_account }}</q-td>
+
               <q-td key="next_level_member_count" :props="props">
                 {{ props.row.next_level_member_count }}
               </q-td>
@@ -103,7 +105,7 @@
   const commission = ref("")
   let detailApi
 
-  const { start, end } = route.query
+  const { start, end, currency } = route.query
   const { commission_id } = route.params
 
   if (!isNaN(Number(commission_id))) {
@@ -217,7 +219,8 @@
       payload = {
         account: commission_id,
         start: start,
-        end: end
+        end: end,
+        currency: currency
       }
     }
     Promise.all([search(payload)]).then(() => {
@@ -238,7 +241,7 @@
     router.push({
       name: "AgentMemberCommissioReportNestedDetail",
       params: {
-        commission_id: commission_id,
+        commission_id: row.commission_id,
         member_id: row.member_id
         //grand_parent_account: row.parent_account
       },

@@ -113,6 +113,7 @@
   } from "@/api/adminAccount"
   import { PERMISSION } from "@/utils/constants"
   import type { adminAccountPermissionItem } from "@/api/response.type"
+  import { useSearch } from "@/hook/useSearch"
 
   const store = useQueryStore()
   const route = useRoute()
@@ -356,14 +357,10 @@
       permission: permission
     }
 
-    let res
-    if (type === "edit") {
-      res = await updateAdminAccountPermissionDetail(sendData)
-    } else {
-      res = await addAdminAccountPermission(sendData)
-    }
-
-    if (res.code === 0) {
+    const apiFunc = type === "edit" ? updateAdminAccountPermissionDetail : addAdminAccountPermission
+    const { search, status } = useSearch(apiFunc)
+    await search(sendData)
+    if (status.value) {
       router.push({ name: "PermissionSettingList" })
 
       if (type === "edit") {
@@ -384,8 +381,6 @@
       setTimeout(() => {
         history.go(0)
       }, 2000)
-    } else {
-      errorMsg(res.msg)
     }
 
     isLoading.value = false

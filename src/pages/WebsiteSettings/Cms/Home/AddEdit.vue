@@ -76,18 +76,30 @@
               <!-- 入口排序 -->
               <div>
                 <span>{{ $t("cms.entrance_sorting") }}</span>
-                <q-select
-                  v-model="cmsForm.setting.arrangement"
-                  :options="arrangementList"
-                  dense
-                  options-dense
-                  outlined
-                  map-options
-                  emit-value
-                  class="cms-form-input"
-                  @update:model-value="changeArrangement()"
-                >
-                </q-select>
+                <div class="row items-center">
+                  <q-radio
+                    v-model="cmsForm.setting.arrangement"
+                    :val="0"
+                    :label="$t('cms.multiple_rows_scroll')"
+                    size="md"
+                  />
+                  <div class="row items-center no-wrap audit-multiple-container">
+                    <q-btn size="md" square flat @click="multiReduceRow('pc')">-</q-btn>
+                    <q-number
+                      v-model.number="cmsForm.setting.arrangement_row_pc"
+                      dense
+                      borderless
+                      square
+                      :options="generalOptions"
+                      class="audit-multiple"
+                      style="width: 50%"
+                      @blur="changeMultiArrangement()"
+                    />
+                    <q-btn size="md" square flat @click="multiRowAdd('pc')">+</q-btn>
+                  </div>
+                </div>
+
+                <q-radio v-model="cmsForm.setting.arrangement" :val="1" :label="$t('cms.multiple_columns')" size="md" />
               </div>
               <!-- 每列顯示數量 -->
               <div>
@@ -162,6 +174,8 @@
                   class="drag-container row items-start q-gutter-md"
                   :move="checkMove"
                   item-key="id"
+                  @start="onDragStart"
+                  @end="onDragEnd"
                 >
                   <div
                     v-for="(entrance, entranceIndex) in cmsForm.entrance"
@@ -171,7 +185,7 @@
                     <!--前三筆不可編輯-->
                     <div
                       class="mk"
-                      v-if="!cmsForm.is_editable && isEditMode && cmsForm.entrance.length > 3 && entranceIndex <= 2"
+                      v-if="!cmsForm.is_editable && isEditMode && cmsForm.entrance.length > 3 && entranceIndex == 1"
                     ></div>
                     <!-- header -->
                     <div class="entrance-header">
@@ -186,11 +200,12 @@
                         />
                         <span class="text-weight-bold">{{ $t("table_header.order") }}{{ entranceIndex + 1 }}</span>
                       </div>
-                      <img :src="btnTrash()" alt="delete-button" @click="cmsForm.entrance.splice(entranceIndex, 1)" />
+                      <img :src="btnTrash()" alt="delete-button" @click="removeEntrance(entranceIndex)" />
                     </div>
                     <!-- img -->
                     <div class="row justify-center items-center">
                       <PreviewImage
+                        v-if="!isCardDisabled(entranceIndex)"
                         :parentImage="entrance.img"
                         :defaultImage="cmsIconUploadDefault()"
                         :aspectRatio="'1/1'"
@@ -198,9 +213,19 @@
                         @update:modelValue="updateEntranceImgUrl($event, entrance)"
                         imageToBase64
                       />
+                      <img
+                        v-else
+                        :src="entrance.img || cmsIconUploadDefault()"
+                        :style="{ maxWidth: '10rem', aspectRatio: '1/1', objectFit: 'contain' }"
+                        alt="locked-image"
+                      />
                     </div>
-                    <EntranceLink v-model="entrance.type" :entrance="entrance" />
-                    <div v-for="lang in Object.keys(entrance.lang).sort()" :key="lang" class="entrance-title-row">
+                    <EntranceLink
+                      v-model="entrance.type"
+                      :entrance="entrance"
+                      :cardDisabled="isCardDisabled(entranceIndex)"
+                    />
+                    <div v-for="lang in Object.keys(entrance.lang)" :key="lang" class="entrance-title-row">
                       <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
                       <q-input
                         v-model="entrance.lang[lang as LANGUAGE_TYPE.Enums]"
@@ -208,6 +233,7 @@
                         outlined
                         class="cms-form-input"
                         :placeholder="$t('common.please_enter_content')"
+                        :disable="isCardDisabled(entranceIndex)"
                       ></q-input>
                     </div>
                   </div>
@@ -251,7 +277,7 @@
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
   import { useSiteStore } from "@/stores/siteStore"
-  import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, LANGUAGE_TYPE, CMS_ARRANGEMENT } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
@@ -264,6 +290,12 @@
   const route = useRoute()
   const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
   const Rules = useRule()
+
+  const generalOptions = {
+    min: 1,
+    minimumFractionDigits: "0",
+    nullValue: 0
+  }
   const {
     isLoading,
     cmsForm,
@@ -294,29 +326,49 @@
   }
 
   const auditStep = ref(1)
-  const updateRowValue = (mode: string, operation: "add" | "reduce") => {
-    const key = mode === "pc" ? "row_show_pc" : "row_show_mob"
+  const auditMutliStep = ref(1)
+  const updateRowValue = (mode: string, operation: "add" | "reduce", columns: string) => {
+    auditStep.value = cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL ? 0.1 : 1
+    console.log("x")
+    // 取得 key
+    let key =
+      columns === "arrangement_row"
+        ? mode === "pc"
+          ? "arrangement_row_pc"
+          : "arrangement_row_mob"
+        : mode === "pc"
+        ? "row_show_pc"
+        : "row_show_mob"
 
-    const currentValue =
-      typeof cmsForm.value.setting[key] === "string"
-        ? parseFloat(cmsForm.value.setting[key] as string) || 0
-        : (cmsForm.value.setting[key] as number)
-    const changeValue = operation === "add" ? auditStep.value : -auditStep.value
+    const rawValue = cmsForm.value.setting[key]
+    const currentValue = typeof rawValue === "string" ? parseFloat(rawValue) || 0 : (rawValue as number)
 
-    cmsForm.value.setting[key] = normalizeNumber(currentValue + changeValue)
+    const changeValue =
+      columns === "arrangement_row"
+        ? operation === "add"
+          ? auditMutliStep.value
+          : -auditMutliStep.value
+        : operation === "add"
+        ? auditStep.value
+        : -auditStep.value
 
-    if (cmsForm.value.setting[key] <= 0) {
-      cmsForm.value.setting[key] = 0
+    const newValue = normalizeNumber(currentValue + changeValue)
+
+    cmsForm.value.setting[key] = newValue <= 0 ? (columns === "arrangement_row" ? 1 : 0) : newValue
+
+    if (cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_COLUMNS) {
+      cmsForm.value.setting.row_show_pc = Math.floor(cmsForm.value.setting.row_show_pc)
+      cmsForm.value.setting.row_show_mob = Math.floor(cmsForm.value.setting.row_show_mob)
     }
   }
 
-  const rowReduce = (mode: string) => updateRowValue(mode, "reduce")
-  const rowAdd = (mode: string) => updateRowValue(mode, "add")
+  const rowReduce = (mode: string) => updateRowValue(mode, "reduce", "row")
+  const rowAdd = (mode: string) => updateRowValue(mode, "add", "row")
 
   const normalizeNumber = (num: number) => Math.round(num * 10) / 10
 
   const changeArrangement = () => {
-    if (cmsForm.value.setting.arrangement === 1) {
+    if (cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_COLUMNS) {
       // 將 row_show_pc 和 row_show_mob 變整數
       cmsForm.value.setting.row_show_pc = Math.floor(cmsForm.value.setting.row_show_pc)
       cmsForm.value.setting.row_show_mob = Math.floor(cmsForm.value.setting.row_show_mob)
@@ -328,9 +380,21 @@
     if (cmsForm.value.setting.row_show_mob < 1) {
       cmsForm.value.setting.row_show_mob = 1
     }
-    auditStep.value = cmsForm.value.setting.arrangement === 0 ? 0.1 : 1
+    auditStep.value = cmsForm.value.setting.arrangement === CMS_ARRANGEMENT.Enums.MULTIPLE_ROWS_SCROLL ? 0.1 : 1
   }
 
+  const multiReduceRow = (mode: string) => updateRowValue(mode, "reduce", "arrangement_row")
+  const multiRowAdd = (mode: string) => updateRowValue(mode, "add", "arrangement_row")
+  const changeMultiArrangement = () => {
+    if (cmsForm.value.setting.arrangement_row_pc < 1) {
+      cmsForm.value.setting.arrangement_row_pc = 1
+    }
+    if (cmsForm.value.setting.arrangement_row_mob < 1) {
+      cmsForm.value.setting.arrangement_row_mob = 1
+    }
+    cmsForm.value.setting.arrangement_row_pc = Math.floor(cmsForm.value.setting.arrangement_row_pc)
+    cmsForm.value.setting.arrangement_row_mob = Math.floor(cmsForm.value.setting.arrangement_row_mob)
+  }
   const handleSubmit = () => {
     if (!cmsForm.value.entrance.length) {
       $q.notify({
@@ -383,32 +447,76 @@
       const toIndex = event.relatedContext.index
       const fromIndex = event.draggedContext.index
 
-      if (fromIndex <= 2) {
+      if (fromIndex === 1) {
         return false
       }
 
-      if (toIndex <= 2) {
+      if (toIndex === 1) {
         return false
       }
     }
 
     return true
     /*const draggedItem = cmsForm.value.entrance[event.draggedContext.index]
-    console.log(draggedItem.is_editable)
-    return draggedItem.is_editable*/
+      console.log(draggedItem.is_editable)
+      return draggedItem.is_editable*/
 
     /*if (isEditMode.value && cmsId.value) {
-      const toIndex = cmsForm.value.entrance[event.relatedContext.index]
-      const fromIndex = cmsForm.value.entrance[event.draggedContext.index]
+        const toIndex = cmsForm.value.entrance[event.relatedContext.index]
+        const fromIndex = cmsForm.value.entrance[event.draggedContext.index]
 
-      if (!fromIndex.is_editable) {
-        return false
+        if (!fromIndex.is_editable) {
+          return false
+        }
+        if (!toIndex.is_editable) {
+          return false
+        }
       }
-      if (!toIndex.is_editable) {
-        return false
-      }
+      return true*/
+  }
+  let dragFromIndex: number | null = null
+  let dragToIndex: number | null = null
+  let backupList: any[] = []
+
+  function onDragStart(evt: any) {
+    dragFromIndex = evt.oldIndex
+    backupList = JSON.parse(JSON.stringify(cmsForm.value.entrance))
+  }
+
+  function onDragEnd(evt: any) {
+    if (cmsForm.value.is_editable) {
+      return true
     }
-    return true*/
+    dragToIndex = evt.newIndex
+    if (dragFromIndex === null || dragToIndex === null) return
+
+    const frozenIndex = 1 // 永遠固定排序2
+
+    if (dragFromIndex === frozenIndex || dragToIndex === frozenIndex) {
+      // 用原始備份強制還原整份資料
+      cmsForm.value.entrance = JSON.parse(JSON.stringify(backupList))
+      return
+    }
+
+    const newList = JSON.parse(JSON.stringify(backupList))
+
+    const temp = newList[dragFromIndex]
+    newList[dragFromIndex] = newList[dragToIndex]
+    newList[dragToIndex] = temp
+
+    newList[frozenIndex] = JSON.parse(JSON.stringify(backupList[frozenIndex]))
+
+    cmsForm.value.entrance = newList
+  }
+
+  const removeEntrance = (index: number) => {
+    if (isCardDisabled(index)) {
+      return
+    }
+    cmsForm.value.entrance.splice(index, 1)
+  }
+  const isCardDisabled = (index: number) => {
+    return !cmsForm.value.is_editable && isEditMode.value && index === 1
   }
 </script>
 

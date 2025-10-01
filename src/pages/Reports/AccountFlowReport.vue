@@ -55,8 +55,12 @@
                     {{ promotionTitleFormat(props.row.promotion_id) }}
                   </div>
                   <div v-if="transactionTypes.includes(props.row.wallet_trans_type_id)">
-                    <div>
+                    <div v-if="props.row.wallet_trans_type_id !== ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS">
                       {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
+                    </div>
+                    <div v-else>
+                      {{ store.productCodeMap[props.row.product_code]?.product_name
+                      }}{{ gameNameFormat(props.row.product_code, props.row.game_code) }}
                     </div>
                     <div v-if="transCodeTypes.includes(props.row.wallet_trans_type_id)">
                       [
@@ -71,17 +75,8 @@
                       ]
                     </div>
                   </div>
-                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.AFFILIATE_AGENT_REBATE">
-                    <!--合營反佣-->
-                    {{ $t("menu.collaboration_management") }}
-                  </div>
-                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.REFERRAL_REBATE">
-                    <!--上級返佣-->
-                    {{ $t("account_flow_type.referral_rebate") }}
-                  </div>
-                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.BONUS_GIFT">
-                    <!--禮金-->
-                    {{ props.row.metadata.gift_event_name }}
+                  <div v-if="getSimpleWalletText(props.row)">
+                    {{ getSimpleWalletText(props.row) }}
                   </div>
                 </q-td>
                 <q-td key="amount" :props="props">
@@ -274,14 +269,16 @@
     ACCOUNT_FLOW_TYPE.Enums.COMMISSION,
     ACCOUNT_FLOW_TYPE.Enums.BONUS_WALLET_TRANSFER,
     ACCOUNT_FLOW_TYPE.Enums.VIP_BONUS,
-    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS
+    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS,
+    ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS
   ]
   const transCodeTypes = [
     ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,
     ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL,
     ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT,
     ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL,
-    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED
+    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED,
+    ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS
   ]
   //顯示trans_code
   const transCodeShow = [
@@ -289,6 +286,23 @@
     ACCOUNT_FLOW_TYPE.Enums.VIP_BONUS,
     ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS
   ]
+
+  const getSimpleWalletText = (row: { wallet_trans_type_id: number; metadata: any }) => {
+    const type = row.wallet_trans_type_id
+
+    switch (type) {
+      case ACCOUNT_FLOW_TYPE.Enums.AFFILIATE_AGENT_REBATE:
+        return t("menu.collaboration_management")
+      case ACCOUNT_FLOW_TYPE.Enums.REFERRAL_REBATE:
+        return t("account_flow_type.referral_rebate")
+      case ACCOUNT_FLOW_TYPE.Enums.BONUS_GIFT:
+        return row.metadata?.gift_event_name ?? ""
+      case ACCOUNT_FLOW_TYPE.Enums.SHAREHOLDERS_SETTING:
+        return t("account_flow_type.profit_sharing_commission")
+      default:
+        return ""
+    }
+  }
 
   const selectedLanguage = ref(languageStore.currentLanguage)
   const onAction = (column: string, row: accountFlowItem) => {
@@ -345,6 +359,15 @@
             query: {
               orderNumber: row.trans_code,
               quotaType: QUOTA_TYPE.Enums.ManualWithdraw
+            }
+          })
+          break
+        }
+        if (row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.FREE_ROUND_BETTING_RECORDS) {
+          router.push({
+            name: "FreeGameReport",
+            query: {
+              memberAccount: row.member_account
             }
           })
           break

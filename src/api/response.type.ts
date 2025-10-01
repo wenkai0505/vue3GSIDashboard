@@ -16,6 +16,7 @@ import {
   CATEGORY_TYPE,
   PROMO_TIME,
   PROMOTION_REWARD_TYPE,
+  PIXEL_CODE_TYPE,
   MEMBER_TAG_TYPE,
   DISTRIBUTION_STATUS,
   GAME_TYPE,
@@ -26,6 +27,7 @@ import {
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
   CMS_ENTRANCE_TYPE,
+  CMS_PAGE_COMPONENT_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
@@ -37,7 +39,9 @@ import {
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
-  INPUT_TYPE
+  INPUT_TYPE,
+  AI_HELPER_EVENT,
+  PRIZE_TYPE
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -61,10 +65,52 @@ export type BaseResponse<T> = {
   }
   total?: unknown
   sub_total?: unknown
+  status: boolean
+}
+
+export type GetS3UploadUrl = {
+  upload_url: string
+  object_key: string
+  expires_at: string
+}
+
+export type UploadFileToS3 = {
+  status: boolean
+  data: {
+    file: File
+    objectKey: string
+    expiresAt: string
+  } | null
+  msg?: string | null
+}
+
+export type PostS3Download = {
+  download_url: string
+  expiresAt: string
 }
 
 export type GetCurrencyList = {
   [key: string]: number
+}
+
+export type PixelCode = {
+  type: PIXEL_CODE_TYPE.Enums
+  content: string
+  is_enabled: boolean
+}
+
+export type GetPixelCodes = {
+  list: PixelCode[]
+}
+
+export type SiteVerificationItem = {
+  file_name: string
+  id: number
+  storage_key: string
+  uploaded_at: string
+}
+export type GetSiteVerification = {
+  list: SiteVerificationItem[]
 }
 
 export type GetSettings = {
@@ -87,6 +133,8 @@ export type GetSettings = {
   withdraw_kyc_verify: number
   is_bulk_data: number
   agent_code: string
+  bo_ai_helper: number
+  auto_be_shareholder: number
 }
 
 export type GetLanSettings = {
@@ -184,6 +232,10 @@ export type GetDashboard = {
   cash_rank: CashRankItem[]
   bet_rank: BetRankItem[]
   product_rank: ProductRankItem[]
+}
+
+export type AddEditImg = {
+  image: string
 }
 
 export type GetPendingTransactions = {
@@ -340,6 +392,12 @@ export type DepositAndWithdrawalItem = {
   trans_code: string
   remark_template: number
   remark: string | number
+  payment_type_id: number
+  images: {
+    base64: string
+    path: string
+    upload_at: string
+  }[]
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
@@ -375,6 +433,11 @@ export type DepositAndWithdrawalDetailItem = {
     chain: string
     wallet_address: string
   }
+  images: {
+    base64: string
+    path: string
+    upload_at: string
+  }[]
 }
 
 export type MemberLevelModifyItem = {
@@ -1088,6 +1151,7 @@ export type ProductDropdown = {
   game_type: string
   currency: string
   game_type_id: number
+  integration_id: number
 }
 export type ProductDropdownList = ProductDropdown[]
 
@@ -1108,6 +1172,7 @@ export type ProductItem = {
   is_custom_image: boolean
   custom_image_path: string
   position: number
+  sort: number
   origin_position?: number
   tab_image: string
   square_image: string
@@ -1177,6 +1242,8 @@ export type productGameSettingItem = {
   provider_id: number
   is_custom_image: boolean
   custom_image: string
+  integration_id: number
+  product_code: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]
@@ -1406,6 +1473,9 @@ export type GatewatItemDetail = GatewayItem & {
 export type PaymentImage = {
   image_id: number
 }
+export type ProductImage = {
+  path: string
+}
 
 export type cashFlowItem = {
   id: number
@@ -1517,6 +1587,19 @@ export type PromotionDetail = {
   image: string
 }
 
+export type FreeRoundSettingItem = {
+  integration_id: number
+  currency_id: number
+  channel_code: string
+  product_code: number
+  game_code: string
+  bet_per_line: string
+  begin_date: number
+  end_date: number
+  rounds: number
+  remark: string
+}
+
 export type PromotionRewardItem = {
   promotions_id: number
   currency_id: number
@@ -1524,6 +1607,7 @@ export type PromotionRewardItem = {
   type: PROMOTION_REWARD_TYPE.Enums
   amount: string
   limit: string
+  free_round_setting: FreeRoundSettingItem[]
 }
 
 export type PromotionBlockLebel = {
@@ -1541,6 +1625,7 @@ export type GetPromotionDetail = {
   agent_id: number
   sorts: number
   type: EVENT_TYPE.Enums
+  prize_type: PRIZE_TYPE.Enums
   category: CATEGORY_TYPE.Enums
   offer_type: PROMO_TIME.Enums
   enabled: boolean
@@ -1592,6 +1677,37 @@ export type GetPromotionReviewItem = {
 }
 
 export type GetPromotionReviewList = GetPromotionReviewItem[]
+
+export type GetInvitationBonus = {
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  payout_method: number
+  turnover_rate: number
+  i18n: I18nTab<EventInfo>
+  labels: number[]
+  levels: {
+    level_name: string
+    level: number
+    active_member_count: number | string
+    rewards: {
+      currency_id: number
+      reward_amount: number | string
+    }[]
+  }[]
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type GetInvitationBonusDetail = {
+  campaign_id: number
+  event_id: number
+  id: number
+  blocked_count: number
+}
 
 export type monitoringSettingItem = {
   id: number
@@ -1748,6 +1864,13 @@ export type agencyManagementListItem = {
 }
 
 export type GetAgencyManagementList = agencyManagementListItem[]
+
+export type GetAuroraAgentList = {
+  agent_code: string
+  agent_name: string
+  private_key: string
+  created_at: string
+}
 
 export type MemberLevelDetail = {
   level_name: {
@@ -2088,6 +2211,7 @@ export type generalAgentItem = {
   agent_code?: string
   parent_id?: number
   display_name?: string
+  user_account?: string
   layer_id?: number
   title?: string
   contact?: string
@@ -2294,6 +2418,14 @@ export type CmsSettingItem = {
     opening_method: CMS_OPENING_METHOD.Enums
     row_show_pc: number
     row_show_mob: number
+    arrangement_pc_row: number
+    arrangement_mob_row: number
+    arrangement_row_pc: number
+    arrangement_row_mob: number
+    product_entrance_type: number
+    product_integration_id: number
+    product_type: number
+    product_code: number
   }
   logo_sort: string[]
   updated_time: number
@@ -2305,17 +2437,26 @@ export type CmsSettingItem = {
 
 export type CmsEntranceItem = {
   lang: CmsLangTitle
+  img?: string
   img_path: string
   img_base64: string
-  type: CMS_ENTRANCE_TYPE.Enums
+  type: CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums
   updated_time: number
   payload: {
+    nested_entrance?: CmsEntranceItem[] // 嵌套 entrance
+    page?: CmsPageItem[] // 嵌套 page
+    row_show?: number // 每列數量
+    row_num?: number // 列數
+    alt_tag?: string
+    title?: string
+    game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
     product_code?: number
     game_code?: string
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_ENTRANCE_TYPE.Enums
+    cms_product_category_id?: number
   }
 }
 
@@ -2380,5 +2521,268 @@ export type GiftQuota = {
     from: string
     fromHms: string
     dateTime: string
+  }
+}
+
+export interface AIHelperEvent {
+  [key: string]: any
+  event: AI_HELPER_EVENT.Enums
+}
+
+export interface AICompleteGiftDetail {
+  account: string
+  name: string
+  amount: string
+  rate: string
+}
+
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  total_deposit: number
+  total_valid_bet: number
+  commission_cap: number
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+}
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}
+
+export type GetAuroraOverviewReportItem = {
+  date: string
+  agent_code: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: string
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: string
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: string
+  bettors_amount: number
+  bet_count: number
+  bet_amount: string
+  payout_amount: string
+  ggr: string
+  promo_spend: string
+}
+
+export type GetAuroraOverviewReportList = GetAuroraOverviewReportItem[]
+
+export type GetMemberStatisticsItem = {
+  currency_id: CURRENCY_TYPE.Enums
+  total_deposit: string
+  total_profit: string
+  total_withdraw: string
+}
+
+export type GetMemberStatistics = GetMemberStatisticsItem[]
+export type GetMemberAgentQuotaItem = {
+  code: string
+  member_id: number
+  member_account: string
+  currency_id: number
+  currency_code: string
+  amount: string
+  type: number
+  created_at: string
+  created_by: number
+  created_by_account: string
+}
+
+export type GetMemberAgentQuotaList = GetMemberAgentQuotaItem[]
+export type GetReferralWheel = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type ExportReferralWheel = {
+  export_uuid: string
+}
+
+export type GetReferralWheelSpinCountLogItem = {
+  member_account: string
+  action: number
+  referral_wheel_id: number
+  start_time: string
+  end_time: string
+  spin_count_before: number
+  spin_count: number
+  spin_count_after: number
+  remark: string
+  created_at: string
+  created_by: string
+}
+
+export type GetReferralWheelSpinCountLog = {
+  list: GetReferralWheelSpinCountLogItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type GetReferralWheelListItem = {
+  referral_wheel_id: number
+  start_time: string
+  end_time: string
+}
+
+export type GetReferralWheelList = GetReferralWheelListItem[]
+
+export type current_wheelItem = {
+  id: number
+  agent_id: number
+  start_time: string
+  end_time: string
+  timezone: number
+  status: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type referralWheelMemberData = {
+  member_account: string
+  member_id: number
+  max_spin_count: number
+  used_spin_count: number
+}
+
+export type GetReferralWheelMember = {
+  current_wheel: current_wheelItem
+  data: referralWheelMemberData[]
+}
+export type GetRiskControl = {
+  settings: {
+    currency_id: number
+    is_enabled: boolean
+    is_first_withdrawal?: boolean
+    is_bonus_before?: boolean
+    is_withdrawal_gt_deposit?: boolean
+    is_amount_threshold?: boolean
+    withdrawal_amount_threshold?: number
+  }[]
+}
+
+export type GetFreeRoundItem = {
+  begin_date?: number
+  bonus_code?: string
+  created_at?: number
+  currency_id?: number
+  end_date?: number
+  game_code?: string
+  member_account?: string
+  member_id?: number
+  product_code?: number
+  remark?: string
+  rounds?: number
+  rounds_played?: number
+  status?: number
+  update_at?: number
+  update_by?: string
+}
+
+export type GetFreeRound = {
+  list: GetFreeRoundItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type GetFreeRoundStatus = [
+  {
+    id: number
+    name: string
+  }
+]
+
+export type GetFreeRoundProductGameList = {
+  game_code: string
+  game_name: string
+}
+
+export type GetFreeRoundProductItem = {
+  game_list?: GetFreeRoundProductGameList[]
+  product_code?: number
+  product_name?: string
+}
+
+export type GetFreeRoundProduct = {
+  products: GetFreeRoundProductItem[]
+}
+
+export type GetFreeRoundGamesBetScales = {
+  betPerLineScales: number[]
+}
+
+export type GetFreeRoundChannelCode = {
+  integration_id: number
+  channel_code: string
+}
+
+export type getWarningList = {
+  id?: number
+  agent_id?: number
+  currency_id?: number
+  schedule_type?: number
+  schedule_trigger_time?: string
+  lower_limit?: number | string
+  upper_limit?: number | string
+  notification_message?: string
+  is_enabled?: boolean
+  last_executed_at: undefined | string
+  exclude_list: {
+    setting_id: number
+    member_id: number
+    member_account: string
+  }[]
+}
+export type getWarningDetail = {
+  id?: number
+  setting_id?: number
+  created_at?: string
+  member_account?: string
+  reason_type?: number
+  status?: number
+  payload: {
+    limit_value: string
   }
 }

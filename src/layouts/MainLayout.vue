@@ -17,7 +17,7 @@
 
         <div class="q-gutter-md row items-center">
           <!-- user info -->
-          <q-btn v-show="!$q.platform.is.mobile" :ripple="false" text square flat>
+          <q-btn :ripple="false" text square flat>
             <q-avatar>
               <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
             </q-avatar>
@@ -150,11 +150,25 @@
             v-for="child in childRoutes"
             :key="child.path"
             :name="child.path"
-            :label="getChildRouteLabel(child)"
             class="q-pa-none q-mr-lg"
             :to="{ path: child.path }"
             :ripple="false"
-          />
+          >
+            <!-- label slot -->
+            <template v-slot:default>
+              <q-icon
+                name="error"
+                color="red"
+                size="20px"
+                class="q-ml-xs"
+                v-if="
+                  child.meta.permission[0] === PERMISSION.Enums.A_F_WARNING_SETTINGS &&
+                  warningNotifyStore.warningStatus.length > 0
+                "
+              />
+              {{ getChildRouteLabel(child) }}
+            </template>
+          </q-route-tab>
         </q-tabs>
       </div>
     </q-header>
@@ -162,13 +176,16 @@
     <!-- menu -->
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-main-light-color" :width="270">
       <q-item class="divLogo">
-        <div class="logo-style logo-custom" v-if="isLoading">
+        <div class="logo-style logo-custom" v-if="isLoading && appModes !== ENV_MODE_ENUM.ADMIN">
           <img :src="logoImg()" v-if="webSiteLogo === ''" />
           <img :src="webSiteLogo" v-else />
         </div>
+        <div class="logo-style logo-custom" v-else-if="isLoading">
+          <img :src="adminLogo()" />
+        </div>
       </q-item>
       <q-list class="menu-style menu-list">
-        <template v-for="menuItem in menuItems" :key="menuItem.label">
+        <template v-for="menuItem in menuItems" :key="menuItem.permission">
           <q-item
             v-if="menuItem.menuShow"
             v-ripple
@@ -196,14 +213,18 @@
         <router-view v-if="isLoading" />
       </q-page>
     </q-page-container>
+    <AIHelper />
   </q-layout>
   <ChangePassword ref="changePasswordDialog" />
+  <AddGiftDdetails />
+  <EditInvitationRouletteTimes />
 </template>
 
 <script lang="ts">
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
   import SoundNotify from "@/components/SoundNotify.vue"
+  import WarningNotify from "@/components/WarningNotify.vue"
   import Clock from "@/components/clocks/Index.vue"
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
   import { useI18n } from "vue-i18n"
@@ -232,6 +253,12 @@
   import { useLanguage } from "src/composables/useLanguage"
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
+  import { useWarningNotifyStore } from "@/stores/warningNotifyStore"
+  import AIHelper from "@/components/ai/Helper.vue"
+  import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
+  import { getWhiteIpAuthWithAgent } from "@/api/common"
+
+  import EditInvitationRouletteTimes from "@/components/dialogs/EditInvitationRouletteTimes.vue"
 
   export default defineComponent({
     name: "MainLayout",
@@ -240,13 +267,17 @@
       BreadcrumbBar,
       Clock,
       ChangePassword,
-      SoundNotify
+      SoundNotify,
+      AIHelper,
+      AddGiftDdetails,
+      EditInvitationRouletteTimes,
+      WarningNotify
       // EssentialLink,
       // Messages
     },
 
     setup() {
-      const { logoImg } = useImage()
+      const { logoImg, adminLogo, adminFav } = useImage()
       // 教學
       // const { name, doubleCount } = store
       // 不起作用，因為破壞了響應, 裡面是reactive結構
@@ -255,7 +286,7 @@
       const { getAgentSetting, availableLanguages } = useLanguage()
 
       // In the parent component
-
+      const warningNotifyStore = useWarningNotifyStore()
       const username = sessionStorage.getItem("account")
 
       const leftDrawerOpen = ref(false)
@@ -271,7 +302,7 @@
 
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
-      const { getMetaData } = useMetaData()
+      const { getMetaData, logoUrl } = useMetaData()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -296,22 +327,16 @@
       })
       const webSiteLogo = ref("")
       const isLoading = ref(false)
-      onMounted(async () => {
-        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo(), getCurrencyList()])
-          .then(([permissionListRes, agentSettingRes, siteLogoRes, currencyData]) => {
-            if (siteLogoRes.code === 0) {
-              const { bo_logo, bo_ico, updated_time } = siteLogoRes.data
-              if (bo_logo !== "") {
-                webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
-              }
-              if (bo_ico !== "") {
-                useFavicon(`/${bo_ico}?updateTime=${updated_time}`, {
-                  baseUrl: envData().VITE_APP_BASE_API,
-                  rel: "icon"
-                })
-              }
-            }
+      const appModes = envData().VITE_APP_MODE
 
+      if (appModes === ENV_MODE_ENUM.ADMIN) {
+        useFavicon(adminFav, {
+          rel: "icon"
+        })
+      }
+      onMounted(async () => {
+        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getCurrencyList()])
+          .then(([permissionListRes, agentSettingRes, currencyData]) => {
             if (!currencyData.data || !Object.keys(currencyData.data).length) {
               return
             }
@@ -343,14 +368,18 @@
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
           let appMode = envData().VITE_APP_MODE
-
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           let menuShows = route.meta.menuShow.includes(appMode)
 
+          //信用版強制隱藏
+          if (route.meta.menuShow.includes("credit") && siteStore.isCredit) {
+            menuShows = false
+          }
+
           //權限管理-主選單,總控暫時不判斷
-          if (route.meta.permission && menuShows && appMode !== ENV_MODE_ENUM.ADMIN && route.path !== "/Home") {
+          if (route.meta.permission && menuShows && route.path !== "/Home") {
             const permission = route.meta.permission
             menuShows = permission.some((permissionId: number) => {
               if (permissionStore.permission.hasOwnProperty(permissionId)) {
@@ -370,6 +399,7 @@
 
           return {
             label: label,
+            permission: route.meta.permission,
             icon: route.meta.icon || "default_icon",
             to: route.path,
             menuShow: menuShows,
@@ -412,6 +442,8 @@
       })
 
       const childRoutes = computed(() => {
+        const allowedAgents = siteStore.product_v2_agent
+        const agent_code = siteStore.agent_code.toLocaleLowerCase()
         const parentRoute = routes[0].children?.find((r) => r.path === currentParentPath.value)
         const filteredChildren = parentRoute?.children?.filter((child: any) => {
           if (child.meta?.menuShow) {
@@ -424,7 +456,7 @@
             let menushow = child.meta.menuShow.includes(appMode)
 
             //權限功能,總控暫時不判斷
-            if (child.meta.permission && menushow && appMode !== ENV_MODE_ENUM.ADMIN) {
+            if (child.meta.permission && menushow) {
               const permissionNames = child.meta.permission
 
               let foundViewPermission = false
@@ -475,8 +507,20 @@
       const tabModel = ref("")
 
       onMounted(async () => {
+        try {
+          const response = await getWhiteIpAuthWithAgent()
+          if (!response.data) {
+            window.location.href = "https://www.agoda.com/"
+          }
+        } catch (error) {
+          console.error(error)
+        }
+
         await authWhiteIp()
         await getMetaData()
+        if (logoUrl.value !== "") {
+          webSiteLogo.value = logoUrl.value
+        }
         tabModel.value = route.path
       })
 
@@ -528,6 +572,7 @@
         return routePath === path
       }
       const changePasswordDialog = ref<InstanceType<typeof ChangePassword>>()
+
       return {
         logoImg,
         $q,
@@ -564,7 +609,11 @@
         webSiteLogo,
         selectedCurrency,
         updateCurrency,
-        dropdownData
+        dropdownData,
+        appModes,
+        adminLogo,
+        PERMISSION,
+        warningNotifyStore
       }
     }
   })

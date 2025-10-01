@@ -1,19 +1,18 @@
-import { ref } from "vue"
-import type * as Response from "src/api/response.type"
-import { getSettings } from "src/api/common"
-import { useSearch } from "@/hook/useSearch"
+import { ref, watch } from "vue"
+import { useSiteStore } from "src/stores/siteStore"
 
 export function useWalletBouns() {
-  const walletSwitch = ref<Response.GetSettings>({} as Response.GetSettings)
-  const { search, tableData, status } = useSearch(getSettings)
+  const siteStore = useSiteStore()
 
-  const fetchSettings = async () => {
-    await search()
-    if (status) {
-      walletSwitch.value = tableData.value.wallet_type_bonus_flag
-    }
-  }
+  const walletSwitch = ref(siteStore.wallet_type_bonus_flag)
 
-  fetchSettings()
+  watch(
+    () => siteStore.wallet_type_bonus_flag,
+    (newVal) => {
+      walletSwitch.value = newVal
+    },
+    { immediate: true }
+  )
+
   return { walletSwitch }
 }

@@ -117,6 +117,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import { useEnv } from "src/hook/useEnv"
+  import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
   const $q = useQuasar()
@@ -236,14 +237,19 @@
   //多筆
   async function handlebatch() {
     try {
-      await updateGiftDetailStatusBatch(event_id)
-      $q.notify({
-        type: "positive",
-        message: t("message.cancellation_successful"),
-        position: "top",
-        timeout: 300
-      })
-      onSubmit(catchQueryForm)
+      const { search, status } = useSearch(updateGiftDetailStatusBatch)
+      await search(event_id)
+
+      if (status.value) {
+        $q.notify({
+          type: "positive",
+          message: t("message.cancellation_successful"),
+          position: "top",
+          timeout: 300
+        })
+
+        onSubmit(catchQueryForm)
+      }
       closebatchLoading()
       closebatch()
     } catch {
@@ -260,14 +266,17 @@
   async function onMandatoryDistribution(row: { id: number }) {
     Loading.value = true
     try {
-      await updateGiftDetailStatus(row.id)
-      $q.notify({
-        type: "positive",
-        message: t("message.cancellation_successful"),
-        position: "top",
-        timeout: 300
-      })
-      onSubmit(catchQueryForm)
+      const { search, status } = useSearch(updateGiftDetailStatus)
+      await search(row.id)
+      if (status.value) {
+        $q.notify({
+          type: "positive",
+          message: t("message.cancellation_successful"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+      }
       Loading.value = false
     } catch {
       $q.notify({
@@ -337,7 +346,7 @@
       })
     }
   }*/
-
+  const { getExportPath } = useExport()
   const onExport = async () => {
     const sendData = {
       memberAccount: memberAccount,
@@ -346,46 +355,14 @@
       receiveStatus: receiveStatus,
       start: start,
       end: end,
-      dateType: dateType
+      dateType: dateType,
+      event_id: event_id
     }
-    const res = await giftDetailExport(event_id, sendData)
+    const { search, status, tableData } = useSearch(giftDetailExport)
+    await search(sendData)
 
-    if (res?.code === 0) {
-      getExport(res.data.export_uuid)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
-  const getExport = async (uuid: string) => {
-    const sendData = {
-      uuid: uuid
-    }
-    const res = await getExportExcel(sendData)
-    if (res?.code === 0) {
-      const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
-      // 生成一個隱藏的 <a> 標籤
-      const a = document.createElement("a")
-      a.href = fileUrl
-      a.style.display = "none"
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-    } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
-      setTimeout(() => {
-        getExport(uuid)
-      }, 3000)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 </script>

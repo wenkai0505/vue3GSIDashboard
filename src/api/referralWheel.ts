@@ -1,0 +1,45 @@
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+
+import { get, post, put, deleteData } from "@/utils/request"
+import { format } from "date-fns"
+
+export const getReferralWheel = (params: any) => {
+  const payload = {
+    date: params.start ? format(new Date(parseInt(params.start)), "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") : ""
+  }
+
+  return get<Response.GetReferralWheel>("/referral_wheel/", payload, {
+    name: "getReferralWheel"
+  })
+}
+
+export const exportReferralWheel = (id: number) => {
+  return get<Response.ExportReferralWheel>(`referral_wheel/report/${id}`, {}, {
+    name: "exportReferralWheel"
+  })
+}
+
+export const getReferralWheelSpinCountLog = (params: Request.GetReferralWheelSpinCountLog) => {
+  return get<Response.GetReferralWheelSpinCountLog>(`referral_wheel/spin_count/log`, params, {
+    name: "getReferralWheelSpinCountLog"
+  })
+}
+
+export const putReferralWheelMemberSpinCount = (member_id: number, params: Request.PutReferralWheelMemberSpinCount) => {
+  return put(`referral_wheel/member/${member_id}/spin_count`, params, {
+    name: "putReferralWheelMemberSpinCount"
+  })
+}
+
+export const getReferralWheelList = () => {
+  return get<Response.GetReferralWheelList>("/referral_wheel/list", { size: '10' }, {
+    name: "getReferralWheelList"
+  })
+}
+
+export const getReferralWheelMember = (params: Request.GetReferralWheelMember) => {
+  return get<Response.GetReferralWheelMember>("/referral_wheel/member", params, {
+    name: "getReferralWheelMember"
+  })
+}

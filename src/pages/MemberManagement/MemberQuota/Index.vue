@@ -25,7 +25,6 @@
         >
           <template #body="props">
             <q-tr>
-
               <!-- 調整類型 -->
               <q-td key="action_type" :props="props">
                 {{ t(QUOTA_TYPE.I18nKeys[props.row.action_type as QUOTA_TYPE.Enums]) }}
@@ -58,7 +57,7 @@
               </q-td>
 
               <!-- 稽核 -->
-              <q-td key="audit_amount" :props="props">
+              <q-td key="audit_amount" :props="props" v-if="!siteStore.isCredit">
                 {{ moneyFormat(props.row.audit_amount) }}
               </q-td>
 
@@ -95,7 +94,7 @@
   </div>
 
   <!-- 編輯彈窗 -->
-  <dialog-comp  v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+  <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
     <template #mainContent>
       <div class="row q-col-gutter-md">
         <div class="col-12 q-mb-sm">
@@ -347,7 +346,7 @@
             map-options
             hide-selected
             fill-input
-            input-debounce="0"
+            input-debounce="600"
             @filter="filterAccount"
             @input-value="setAccount"
             @update:model-value="getMemberInfo('add')"
@@ -422,8 +421,20 @@
         <!-- 異動原因 -->
         <div class="col-12">
           <q-select
+            v-if="dialogData.add.type === 'deposit'"
             v-model="dialogData.add.reason_id"
             :options="dropdownData.modifyReason"
+            :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+            emit-value
+            :label="`* ${$t('table_header.modify_reason')}`"
+            map-options
+            outlined
+            @update:model-value="changeReason"
+          />
+          <q-select
+            v-else
+            v-model="dialogData.add.reason_id"
+            :options="dropdownData.modifyReason.filter((item) => item.value !== 6)"
             :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
             emit-value
             :label="`* ${$t('table_header.modify_reason')}`"
@@ -445,7 +456,7 @@
         </div>
 
         <!-- 稽核倍數 -->
-        <div class="col-12" v-if="dialogData.add.type === 'deposit'">
+        <div class="col-12" v-if="dialogData.add.type === 'deposit' && !siteStore.isCredit">
           <q-input
             v-model.trim="dialogModifyData[0].audit_multiple"
             type="text"
@@ -504,10 +515,12 @@
               <q-tr>
                 <q-td key="deposit_project" :props="props"> {{ props.row.deposit_project }} </q-td>
                 <q-td key="deposits" :props="props"> {{ props.row.deposits }} </q-td>
-                <q-td key="audit_multiple" :props="props">
+                <q-td key="audit_multiple" :props="props" v-if="!siteStore.isCredit">
                   {{ props.row.audit_multiple === "" ? 0 : props.row.audit_multiple }}
                 </q-td>
-                <q-td key="audit" :props="props"> {{ moneyFormat(props.row.audit, 2) }} </q-td>
+                <q-td key="audit" :props="props" v-if="!siteStore.isCredit">
+                  {{ moneyFormat(props.row.audit, 2) }}
+                </q-td>
               </q-tr>
             </template>
             <template #bottom-row="props">
@@ -631,19 +644,12 @@
       member_level: 0,
       enable: 0,
       member_tag: [] as Tag[],
-      fullname: '',
+      fullname: "",
       wallets: []
     }
   ])
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const baseColumns: CustomQTableProps["columns"] = [
-      // {
-      //   name: "trans_code",
-      //   label: t("table_header.order_number"),
-      //   field: "trans_code",
-      //   sortable: false,
-      //   align: "center"
-      // },
       {
         name: "action_type",
         label: t("table_header.quota_type"),
@@ -716,7 +722,17 @@
       }
     ]
 
-    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
+    let filteredColumns = baseColumns
+
+    if (!walletSwitch.value) {
+      filteredColumns = filteredColumns.filter((column) => column.name !== "wallet_type")
+    }
+
+    if (siteStore.isCredit) {
+      filteredColumns = filteredColumns.filter((column) => column.name !== "audit_amount")
+    }
+
+    return filteredColumns
   })
 
   const dialogAccountColumn = computed<QTableProps["columns"]>(() => [
@@ -749,36 +765,46 @@
       align: "center"
     }
   ])
-  const dialogModifyColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "deposit_project",
-      label: t("table_header.deposit_project"),
-      field: "deposit_project",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "deposits",
-      label: t("table_header.deposits"),
-      field: "deposits",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "audit_multiple",
-      label: t("edit_form.audit_multiple"),
-      field: "audit_multiple",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "audit",
-      label: t("table_header.audit"),
-      field: "audit",
-      sortable: false,
-      align: "center"
+
+  const dialogModifyColumn = computed<QTableProps["columns"]>(() => {
+    const baseColumns: QTableProps["columns"] = [
+      {
+        name: "deposit_project",
+        label: t("table_header.deposit_project"),
+        field: "deposit_project",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "deposits",
+        label: t("table_header.deposits"),
+        field: "deposits",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "audit_multiple",
+        label: t("edit_form.audit_multiple"),
+        field: "audit_multiple",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "audit",
+        label: t("table_header.audit"),
+        field: "audit",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    if (siteStore.isCredit) {
+      return baseColumns.filter((column) => column.name !== "audit_multiple" && column.name !== "audit")
     }
-  ])
+
+    return baseColumns
+  })
+
   const csvColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "member_account",
@@ -1026,7 +1052,7 @@
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
-    let res
+    /*let res
     if (quotaModes.value === "single") {
       res = dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
     } else {
@@ -1034,8 +1060,19 @@
         dialogData.add.type === "deposit"
           ? await MemberQuotaDepositBatch(sendData)
           : await MemberQuotaWithdrawBatch(sendData)
-    }
-    if (res?.code === 0) {
+    }*/
+    const { search, status, resCode, message } = useSearch(
+      quotaModes.value === "single"
+        ? dialogData.add.type === "deposit"
+          ? MemberQuotaDeposit
+          : MemberQuotaWithdraw
+        : dialogData.add.type === "deposit"
+        ? MemberQuotaDepositBatch
+        : MemberQuotaWithdrawBatch
+    )
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
@@ -1046,22 +1083,14 @@
       closeAddLoading()
       closeAddDialog()
     } else {
-      if (res?.code === ERROR_CODE.Enums.INSUFFICIENT_BALANCE) {
+      if (resCode.value === ERROR_CODE.Enums.A_INSUFFICIENT_BALANCE) {
         $q.notify({
           type: "negative",
-          message: `${t(res.msg.split(":")[0])}${t("error_msg.insufficient_balance")}`,
+          message: `${t(message.value.split(":")[0])}${t("error_msg.insufficient_balance")}`,
           position: "top",
-          timeout: 300
-        })
-      } else {
-        $q.notify({
-          type: "negative",
-          message: res.msg,
-          position: "top",
-          timeout: 300
+          timeout: 3000
         })
       }
-
       closeAddLoading()
     }
   }
@@ -1117,34 +1146,39 @@
   const accountOption = ref([])
   //const stringOptions = ref([])
 
-  const filterAccount = (val: string, update: Function, abort: Function) => {
-    update(() => {
-      const needle = val.toLowerCase()
-      getMember(needle)
-      //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
-    })
-  }
-  //搜尋會員
-  const getMember = async (name: string | "") => {
+  const getMember = async (name: string) => {
     const sendData = {
       type: 1,
       account: name + "%",
       offset: 0,
       size: 100
     }
+
     const { data } = await getMemberQuotaMemberSearch(sendData)
-    if (!data || !Object.keys(data).length) {
-      accountOption.value.length = 0
-      return
-    }
+
     accountOption.value.length = 0
+
+    if (!data || !Object.keys(data).length || !data.list) return
+
     data.list.forEach((item: any) => {
       const newItem = {
         label: item.account,
         value: item.id
       }
-      // 将新对象添加到 accountOption 数组中
       accountOption.value.push(newItem as never)
+    })
+  }
+
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    const needle = val.trim().toLowerCase()
+
+    if (needle === "") {
+      accountOption.value.length = 0
+      return
+    }
+
+    update(() => {
+      getMember(needle)
     })
   }
 
@@ -1161,7 +1195,10 @@
         label: QUOTA_MODIFY_REASON.I18nKeys[value.id as keyof typeof QUOTA_MODIFY_REASON.value.id] ?? value.desc,
         value: value.id
       }
-      dropdownData.modifyReason.push(newItem as never)
+
+      if (value.id !== QUOTA_MODIFY_REASON.Enums.AgentQuotaAdjustment) {
+        dropdownData.modifyReason.push(newItem as never)
+      }
     }
   }
 
@@ -1291,7 +1328,7 @@
   }
 
   //取得該會員的詳細
-  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [], fullname: '' })
+  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [], fullname: "" })
   interface Tag {
     id: number
   }
@@ -1336,16 +1373,8 @@
 
   // 匯出
   const onExport = async (params: MemberQuotaList) => {
-    const response: any = await getQuotaExport(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
+    const { search } = useSearch(getQuotaExport)
+    await search(params)
   }
   function getLevel(memberLevel: number) {
     for (const item of store.memberLevel) {

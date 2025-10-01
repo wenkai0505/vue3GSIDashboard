@@ -774,8 +774,9 @@
     payload.promotion_condition = adjustPromotionCondition(payload.promotion_condition)
 
     try {
-      const { code, msg } = await updateMemberLevelDefaultSettings(payload)
-      if (code === 0) {
+      const { search, status } = useSearch(updateMemberLevelDefaultSettings)
+      await search(payload)
+      if (status.value) {
         $q.notify({
           type: "positive",
           message: t("message.edit_success"),
@@ -784,13 +785,6 @@
         })
         getLevelSettingsList()
         allowEdit.value = false
-      } else {
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 300
-        })
       }
     } catch (error) {
       $q.notify({
@@ -985,20 +979,13 @@
   async function handleDelete() {
     openDeleteLoading()
 
-    const { code, msg } = await deleteMemberLevelSettings(dialogData.delete.id)
-
-    if (code === 0) {
+    const { search, status } = useSearch(deleteMemberLevelSettings)
+    await search(dialogData.delete.id)
+    if (status.value) {
       getLevelSettingsList()
       $q.notify({
         type: "positive",
         message: t("message.delete_success"),
-        position: "top",
-        timeout: 300
-      })
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
         position: "top",
         timeout: 300
       })

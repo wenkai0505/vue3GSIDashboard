@@ -7,6 +7,7 @@ import { usePromotionStore } from "@/stores/promotionStore"
 import { useLanguageStore } from "src/stores/languageStore"
 import type { I18nTab } from "@/api/response.type"
 import { format } from "date-fns"
+import { clone } from "ramda"
 
 type i18nKeys = keyof I18nTab<undefined>
 const store = usePromotionStore()
@@ -14,7 +15,7 @@ const languageStore = useLanguageStore()
 const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
 
 export const getCmsList = async (params: Request.GetCmsList) => {
-  return get<Response.CmsList>("cms/list", params, { name: "getCmsList" })
+  return get<Response.CmsList>("cms/list", params, { name: "getCmsList", useLanguage: params?.lan })
 }
 
 export const getCmsDetail = async (id: number) => {
@@ -51,4 +52,8 @@ export const getCmsWebIntroductionList = async () => {
 
 export const delCmsItem = async (id: number) => {
   return deleteData<Response.GetPromotionDetail>(`cms/${id}`, null, { name: "delCmsItem" })
+}
+
+export const getCmsCustomPages = async () => {
+  return get<Response.CmsList>("custom_page/dropdown", {}, { name: "getCmsCustomPageList" })
 }

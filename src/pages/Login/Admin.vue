@@ -63,16 +63,16 @@
               </div>
 
               <p class="text-center q-mb-none text-grey-6 copyright">
-                Copyright &copy;{{ nowYear }} GamingSoft. All rights reserved.
+                Copyright &copy;{{ nowYear }} Aurora. All rights reserved.
               </p>
               <p class="text-center q-mb-xl text-grey-6 copyright">
-                {{ $t("common.copy_right") }} &copy;{{ nowYear }} GamingSoft.
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} Aurora.
               </p>
             </div>
           </div>
           <div class="col-12 col-md-6">
             <div class="flex items-center justify-center q-pa-xl logoWrapper">
-              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" />
+              <q-img class="logo" :src="adminLogo()" />
             </div>
           </div>
         </div>
@@ -91,6 +91,9 @@
   import { login, LoginData } from "@/api/login"
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
+  import { useFavicon } from "@vueuse/core"
+  import { useSearch } from "@/hook/useSearch"
+
   const { t } = useI18n()
 
   const { genTimeFormat } = useCommon()
@@ -130,7 +133,7 @@
     // recaptcha: "a"
   })
 
-  const { loginLogoImg } = useImage()
+  const { adminLogo, adminFav } = useImage()
 
   const loading = ref(false)
 
@@ -158,22 +161,15 @@
     }
 
     loading.value = true
-    const res = await login(sendData)
+    const { search, status, tableData } = useSearch(login)
+    await search(sendData)
     loading.value = false
 
-    if (res.code === 0) {
-      sessionStorage.setItem("publicToken", res.data.accessToken)
+    if (status.value) {
+      sessionStorage.setItem("publicToken", tableData.value.accessToken)
       sessionStorage.setItem("account", formData.account)
-      sessionStorage.setItem("userID", res.data.userID)
+      sessionStorage.setItem("userID", tableData.value.userID)
       router.push({ name: "Dashboard" })
-    } else {
-      $q.notify({
-        color: "red-5",
-        textColor: "white",
-        icon: "warning",
-        message: res.msg,
-        position: "top"
-      })
     }
 
     // 登入後帶入的使用者基本資料, 先塞假資料
@@ -196,7 +192,11 @@
     recaptchaRef.value.resetValidation()
   }
 
-  onMounted(() => {})
+  onMounted(() => {
+    useFavicon(adminFav, {
+      rel: "icon"
+    })
+  })
 </script>
 
 <style lang="scss" scoped>

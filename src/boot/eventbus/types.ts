@@ -1,3 +1,5 @@
+import * as Response from "src/api/response.type"
+
 export type Events = {
   /** 顯示/隱藏篩選器 */
   toggleVisibles: () => void
@@ -8,4 +10,28 @@ export type Events = {
    * @returns
    */
   nextPrevSteps: (arrow: boolean) => void
+
+  /** 禮金明細新增彈窗 */
+  handleAddGiftDetailShow: (show: boolean) => void
+
+  /** 禮金明細新增完成 */
+  handleAddGiftDetailFinish: () => void
+
+  /** AI銷售助手事件 */
+  handleAIHelperEvent: (data: Response.AIHelperEvent) => void
+
+  /** AI事件 - 完成禮金明細 */
+  handleAIAddGiftDetail: (data: Response.AICompleteGiftDetail) => void
+
+  /** 邀請輪盤次數編輯彈窗 */
+  handleEditInvitationRouletteTimesShow: (data: { show: boolean; type: "add" | "remove" }) => void
+
+  /** 邀請輪盤次數編輯彈窗關閉 */
+  handleEditInvitationRouletteTimesClose: (data: { closed: boolean }) => void
+
+  /** 免費旋轉次數新增彈窗 */
+  handleAddFreeRoundTimesShow: (show: boolean) => void
+
+  /** 免費旋轉次數新增完成 */
+  handleAddFreeRoundTimesFinish: () => void
 }

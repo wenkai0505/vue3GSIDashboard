@@ -221,15 +221,22 @@ export const GetAgentMemberCommissionDetailDetail = async (params: Request.GetAg
   )
 }
 // 會員代理明細-帳號搜尋
-export const GetAgentMemberCommissionDetailDetailAccount = (params: { member_account: string }) => {
+export const GetAgentMemberCommissionDetailDetailAccount = (params: {
+  member_account: string
+  start: number
+  end: number
+  name: string
+}) => {
+  const payload = {
+    account: params.member_account,
+    start_time: format(Number(params.start), "yyyy-MM-dd"),
+    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    name: params.name
+  }
   //如果列表搜尋帳號有輸入
-  return get<Response.GetAgentMemberCommissionSetting>(
-    `/commissions/statements/${params.member_account}`,
-    {},
-    {
-      name: "GetAgentMemberCommissionDetailDetailAccount"
-    }
-  )
+  return get<Response.GetAgentMemberCommissionSetting>(`/commissions/statements/${params.member_account}`, payload, {
+    name: "GetAgentMemberCommissionDetailDetailAccount"
+  })
 }
 
 // 會員代理明細 N級
@@ -285,12 +292,18 @@ export const GetAgentMemberCommissioReportNestedDetail = async (
 }
 
 // 會員代理-傭金報表 帳號搜尋
-export const GetAgentMemberCommissioReportDetailAccount = (params: { account: string; start: string; end: string }) => {
+export const GetAgentMemberCommissioReportDetailAccount = (params: {
+  account: string
+  start: string
+  end: string
+  currency: number
+}) => {
   //如果列表搜尋帳號有輸入
   const payload = {
     account: params.account,
     start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd")
+    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    currency_ids: [params.currency]
   }
   return get<Response.GetAgentMemberCommissionReport>(`/commissions/report/0`, payload, {
     name: "GetAgentMemberCommissioReportDetailAccount"

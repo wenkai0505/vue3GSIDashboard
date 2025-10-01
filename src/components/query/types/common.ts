@@ -162,6 +162,13 @@ export type IQueryConfig = {
   /** 是否啟用「代理」 */
   useAgent?: boolean
 
+  /** 是否啟用「代理ID」 */
+  useAgentId?: boolean
+
+  /** 是否啟用「代理帳號」 */
+
+  useAgentAccountInput?: boolean
+
   /** 是否啟用「前端狀態」 */
   useFrontendStatus?: boolean
 
@@ -215,6 +222,9 @@ export type IQueryConfig = {
 
   /** 是否啟用「總代」 */
   useAdminAgentAccount?: boolean
+
+  /** 是否啟用「Aurora 總代」 */
+  useAuroraAdminAgentAccount?: boolean
 
   /** 是否啟用「傭金名稱」 */
   useCommissionName?: boolean
@@ -293,6 +303,63 @@ export type IQueryConfig = {
 
   /*啟用可否投注 */
   useBettingStatus?: boolean
+
+  /*啟用活動結算狀態 */
+  useProgressStatus?: boolean
+
+  /** 是否啟用股東帳號 */
+  useShareholderAccount?: boolean
+
+  /** 是否啟用股東級數 */
+  useShareholderLevel?: boolean
+
+  /** 是否啟用集成名稱 */
+  useIntegration?: boolean
+
+  /** 是否啟用產品代碼 */
+  useProductCode?: boolean
+
+  /** 是否啟用遊戲名稱 */
+  useProductGameName?: boolean
+
+  /** 是否啟用遊戲代碼 */
+  useProductGameCode?: boolean
+
+  /** 是否啟用產品名稱 */
+  useProductNames?: boolean
+
+  /** 是否啟用集成開關狀態 */
+  useIntegrationStatus?: boolean
+
+  /** 是否啟用產品開關狀態 */
+  useProductStatus?: boolean
+
+  /** 是否啟用產品類別 */
+  useGameTypeV2?: boolean
+
+  /** 是否啟用產品 */
+  useProductCodeV2?: boolean
+
+  /** 是否啟用「免費旋轉狀態」 */
+  useFreeRoundStatus?: boolean
+
+  /** 是否啟用「免費旋轉產品」 */
+  useFreeRoundProduct?: boolean
+
+  /** 是否啟用「免費旋轉遊戲」 */
+  useFreeRoundGame?: boolean
+
+  /** 是否啟用「派獎類型」 */
+  usePrizeType?: boolean
+
+  /** 是否啟用「告警狀態」 */
+  useWarningStatus?: boolean
+
+  /** 是否啟用「告警類別」 */
+  useWarningType?: boolean
+
+  /**總代產品*/
+  useAgentGameCode?: boolean
 
   [key: string]:
     | boolean
@@ -386,6 +453,19 @@ export type IQueryParams = {
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
   bettingStatus?: CONSTANTS.STATUS.Enums
+  progressStatus?: number
+  shareholderAccount?: string
+  shareholderLevel?: number
+  integration?: number
+  productCode?: string
+  productGameName?: string
+  productGameCode?: string
+  gameTypeV2?: string
+  productCodeV2?: number
+  freeRoundStatus?: number
+  prizeType?: number
+  warningStatus?: number
+  warningType?: number
   [key: string]:
     | string
     | string[]

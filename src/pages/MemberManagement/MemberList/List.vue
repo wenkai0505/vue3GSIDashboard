@@ -192,6 +192,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useTableSort } from "@/hook/useTableSort"
   import TableHeaderSort from "@/components/tables/TableHeaderSort.vue"
+  import { useExport } from "@/hook/useExport"
 
   const $q = useQuasar()
   const { envData } = useEnv()
@@ -304,8 +305,16 @@
       baseConfig.useActiveStatus = true
       baseConfig.useGamingSite = true
     }
+
+    if (siteStore.is_bulk_data === 1) {
+      baseConfig.submitOnLoaded = false
+      baseConfig.dateTimeIsUnnecessary = false
+      baseConfig.initialDateRange = 7
+    }
+
     baseConfig.useDatePicker = true
     baseConfig.usePhone = true
+    baseConfig.useUid = true
 
     return baseConfig
   })
@@ -347,10 +356,10 @@
   }
 
   /*
-  const catchQueryForms = (params: GetMemberList) => {
-    catchQueryForm = params
-  }
-*/
+    const catchQueryForms = (params: GetMemberList) => {
+      catchQueryForm = params
+    }
+  */
 
   const allColumnsMap: Record<string, QTableProps["columns"][number]> = {
     account: {
@@ -493,50 +502,16 @@
     }
     return "-"
   }
-
+  const { getExportPath } = useExport()
   const onExport = async () => {
     const params: GetMemberList = catchQueryForm
-
-    const res = await getMemberListExport(params)
-
-    if (res?.code === 0) {
-      getExport(res.data.export_uuid)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
+    const { search, status, tableData } = useSearch(getMemberListExport)
+    await search(params)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
-  const getExport = async (uuid: string) => {
-    const sendData = {
-      uuid: uuid
-    }
-    const res = await getExportExcel(sendData)
-    if (res?.code === 0) {
-      const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
-      // 生成一個隱藏的 <a> 標籤
-      const a = document.createElement("a")
-      a.href = fileUrl
-      a.style.display = "none"
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-    } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
-      setTimeout(() => {
-        getExport(uuid)
-      }, 3000)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
+
   watch(
     () => languageStore.currentLanguageOption.backendKey,
     (val) => {

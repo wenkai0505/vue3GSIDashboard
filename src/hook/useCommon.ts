@@ -487,7 +487,18 @@ export function useCommon() {
     const minutes = String(date.getMinutes()).padStart(2, "0")
     const seconds = String(date.getSeconds()).padStart(2, "0")
 
-    return `${year}/${month}/${day} ${hours}:${minutes}:${seconds}`
+    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
+  }
+
+  function isBase64Image(str: string): boolean {
+    if (!str) return false
+    // 帶有 data:image 前綴的
+    if (/^data:image\/[a-zA-Z]+;base64,/.test(str)) return true
+
+    // 純 base64 編碼
+    if (str.length % 4 === 0 && /^[A-Za-z0-9+/=]+$/.test(str)) return true
+
+    return false
   }
 
   return {
@@ -512,6 +523,7 @@ export function useCommon() {
     convertToTimestamp,
     isValidDateFormat,
     formatDate,
-    parseDate
+    parseDate,
+    isBase64Image
   }
 }

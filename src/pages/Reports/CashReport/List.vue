@@ -14,7 +14,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
-                {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
+                {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
               </q-td>
               <q-td key="wallet_type" :props="props" v-if="walletSwitch">
                 {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
@@ -179,7 +179,7 @@
 
   const goDetail = async (item: cashReportItemDetail) => {
     store.getCurrencyList()
-    const { start, end } = route.query
+    const { start, end, agentAccount } = route.query
 
     router.push({
       name: "CashReportDetail",
@@ -190,6 +190,7 @@
       query: {
         start,
         end,
+        agentAccount,
         export: permission.value.export === true ? "true" : "false"
       }
     })
@@ -197,17 +198,10 @@
   // 匯出
   const { getExportPath } = useExport()
   const onExport = async (params: GetCashReportList) => {
-    const response: any = await getCashReportExport(params)
-    if (response?.code === 0) {
-      getExportPath(response.data.export_uuid)
-    } else {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
+    const { search, status, tableData } = useSearch(getCashReportExport)
+    await search(params)
+    if (status.value) {
+      getExportPath(tableData.value.export_uuid)
     }
   }
 </script>

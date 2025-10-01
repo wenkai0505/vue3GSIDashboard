@@ -145,6 +145,20 @@
                   <span>{{ genTimeFormat(props.row.verified_date) }}</span>
                 </div>
               </q-td>
+              <!--供應商狀況-->
+              <q-td key="third_party_status" :props="props">
+                {{
+                  props.row.third_party_status === 0
+                    ? ""
+                    : $t(
+                        SAVE_STATUS_TYPE.I18nKeys[props.row.third_party_status as SAVE_STATUS_TYPE.Enums] ||
+                          "common.unknow"
+                      )
+                }}
+              </q-td>
+              <q-td key="third_party_updated_date" :props="props">
+                {{ props.row.third_party_updated_date ? genTimeFormat(props.row.third_party_updated_date) : "" }}
+              </q-td>
               <q-td key="operator" :props="props">
                 {{ props.row.operator }}
               </q-td>
@@ -411,8 +425,22 @@
           <div class="q-mb-md">
             {{ $t("common.detailed_upload") }}
           </div>
-          <div class="q-mb-md">
-            <img v-for="(item, index) in dialogData.remark.images" :src="item" style="width: 100%" />
+          <div class="q-mb-md column items-center">
+            <div
+              v-if="dialogData.remark?.images?.length > 0"
+              class="items-center column"
+              v-for="(item, index) in dialogData.remark.images"
+              :key="`${item.upload_at}-${index}`"
+            >
+              <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
+              <q-img
+                class="cursor-pointer"
+                loading="lazy"
+                width="300px"
+                :src="`${item.path}?t=${Date.now()}`"
+                @click="onZoomIn(item)"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -425,6 +453,16 @@
       </div>
     </template>
   </dialog-comp>
+
+  <q-dialog style="background-color: rgba(0, 0, 0, 0.5)" v-model="zoomInDialog">
+    <div class="column items-center no-wrap">
+      <span class="q-mb-md text-white">{{ genTimeFormat(zoomInImage.upload_at) }}</span>
+      <q-img class="q-mb-md" width="500px" loading="lazy" :src="zoomInImage.path" />
+      <q-btn color="primary" @click="downloadImage">
+        {{ $t("btn.download_images") }}
+      </q-btn>
+    </div>
+  </q-dialog>
 </template>
 
 <script lang="ts" setup>
@@ -618,6 +656,20 @@
         align: "center"
       },
       {
+        name: "third_party_status",
+        label: t("table_header.supplier_status"),
+        field: "third_party_status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "third_party_updated_date",
+        label: t("table_header.supplier_update_time"),
+        field: "third_party_updated_date",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "operator",
         label: t("table_header.operator"),
         field: "operator",
@@ -672,7 +724,11 @@
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
     edit: {},
-    remark: {} as { trans_code: string; contents: { title: string; content: string }[]; images: string[] }
+    remark: {} as {
+      trans_code: string
+      contents: { title: string; content: string }[]
+      images: { path: string; base64: string; upload_at: string }[]
+    }
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -757,7 +813,11 @@
     if (data) {
       dialogData.remark.contents = data.content
       dialogData.remark.images = data.images.map((image) => {
-        return `${VITE_APP_BASE_API}/${image}`
+        return {
+          path: `${VITE_APP_BASE_API}/${image.path}`,
+          base64: image.base64,
+          upload_at: image.upload_at
+        }
       })
       dialogData.remark.trans_code = trans_code
     }
@@ -962,9 +1022,13 @@
       })
       onSubmit(catchQueryForm)
     } else {
+      let errorMsg = res.msg
+      if (res.code === 400) {
+        errorMsg = t("error_msg.cannot_be_approved")
+      }
       $q.notify({
         type: "negative",
-        message: res.msg,
+        message: errorMsg,
         position: "top",
         timeout: 300
       })
@@ -984,9 +1048,13 @@
       })
       onSubmit(catchQueryForm)
     } else {
+      let errorMsg = res.msg
+      if (res.code === 400) {
+        errorMsg = t("error_msg.cannot_be_rejected")
+      }
       $q.notify({
         type: "negative",
-        message: res.msg,
+        message: errorMsg,
         position: "top",
         timeout: 300
       })
@@ -1013,15 +1081,33 @@
 
     // 匯出所有搜尋結果
     params.size = totalSize.value
+    const { search } = useSearch(exportDepositList)
+    await search(params)
+  }
 
-    const response: any = await exportDepositList(params)
-    if (!response?.status) {
-      Notify.create({
+  const zoomInDialog = ref(false)
+  const zoomInImage = ref({ path: "", upload_at: "", base64: "" })
+  const onZoomIn = (image: { path: string; upload_at: string; base64: string }) => {
+    zoomInImage.value = image
+    zoomInDialog.value = true
+  }
+  const downloadImage = async () => {
+    try {
+      const link = document.createElement("a")
+      link.style.display = "none"
+      link.href = zoomInImage.value.base64
+      link.download = zoomInImage.value.path.split("/").pop() || "image"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      zoomInDialog.value = false
+    } catch (error) {
+      console.error("下載圖片失敗:", error)
+      $q.notify({
         type: "negative",
+        message: t("error_msg.download_failed"),
         position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
+        timeout: 300
       })
     }
   }

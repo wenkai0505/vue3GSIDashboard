@@ -122,7 +122,11 @@
                     class="text-bold"
                     :class="{
                       'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success,
-                      'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail
+                      'text-negative':
+                        props.row.status === SAVE_STATUS_TYPE.Enums.Fail ||
+                        props.row.status === SAVE_STATUS_TYPE.Enums.RISKCONTROLPROGRESS ||
+                        props.row.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED ||
+                        props.row.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK
                     }"
                     >{{
                       $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow")
@@ -133,6 +137,12 @@
                   >
                 </div>
               </q-td>
+              <q-td key="risk_result" :props="props">
+                <div v-for="reason in props.row.risk_result" :key="reason">
+                  {{ $t(riskReasonMap[reason]) }}
+                </div>
+              </q-td>
+
               <!-- 審核日期 -->
               <q-td key="verified_date" :props="props">
                 <div class="column">
@@ -140,17 +150,157 @@
                   <span>{{ genTimeFormat(props.row.verified_date) }}</span>
                 </div>
               </q-td>
+              <!--供應商狀況-->
+              <q-td key="third_party_status" :props="props">
+                {{
+                  props.row.third_party_status === 0
+                    ? ""
+                    : $t(
+                        SAVE_STATUS_TYPE.I18nKeys[props.row.third_party_status as SAVE_STATUS_TYPE.Enums] ||
+                          "common.unknow"
+                      )
+                }}
+              </q-td>
+              <q-td key="third_party_updated_date" :props="props">
+                {{ props.row.third_party_updated_date ? genTimeFormat(props.row.third_party_updated_date) : "" }}
+              </q-td>
               <q-td key="operator" :props="props">
                 {{ props.row.operator }}
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn v-if="props.row.status === 1" color="green" class="q-mr-xs" @click="onConfirm(props.row.id)">{{
-                  $t("btn.pass")
-                }}</q-btn>
-                <q-btn v-if="props.row.status === 1" color="red" @click="onReject(props.row.id)">{{
-                  $t("btn.reject")
-                }}</q-btn>
+                <template
+                  v-if="
+                    props.row.status === SAVE_STATUS_TYPE.Enums.RISKCONTROLPROGRESS ||
+                    props.row.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED ||
+                    props.row.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK
+                  "
+                >
+                  <template v-if="props.row.status === SAVE_STATUS_TYPE.Enums.RISKCONTROLPROGRESS">
+                    <q-btn color="green" class="q-mr-xs" @click="riskLock(props.row.id)">{{
+                      $t("btn.risk_control_lock")
+                    }}</q-btn>
+                  </template>
+                  <template v-else-if="props.row.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED">
+                    <q-btn color="green" class="q-mr-xs" @click="riskAgree(props.row.id)">{{ $t("btn.pass") }}</q-btn>
+                    <q-btn color="red" @click="riskDisagree(props.row.id)">{{ $t("btn.reject") }}</q-btn>
+                  </template>
+
+                  <template v-else-if="props.row.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK">
+                    <q-btn color="green" class="q-mr-xs" @click="onConfirm(props.row.id)">{{ $t("btn.pass") }}</q-btn>
+                    <q-btn color="red" @click="onReject(props.row.id)">{{ $t("btn.reject") }}</q-btn>
+                  </template>
+                </template>
+                <template v-else>
+                  <template
+                    v-if="
+                      props.row.payment_type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
+                      props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWalletThird ||
+                      props.row.payment_type === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+                    "
+                  >
+                    <q-btn
+                      v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                      color="green"
+                      :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      class="q-mr-xs"
+                      @click="onConfirm(props.row.id)"
+                      >{{ $t("btn.pass") }}</q-btn
+                    >
+                    <q-btn
+                      v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                      color="red"
+                      :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      @click="onReject(props.row.id)"
+                      >{{ $t("btn.reject") }}</q-btn
+                    >
+                  </template>
+
+                  <template
+                    v-else-if="
+                      props.row.payment_type === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
+                      props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWallet
+                    "
+                  >
+                    <!--如果已通過或取消或標籤拒絕-->
+                    <template
+                      v-if="
+                        props.row.status === SAVE_STATUS_TYPE.Enums.Success ||
+                        props.row.status === SAVE_STATUS_TYPE.Enums.Fail ||
+                        props.row.status === SAVE_STATUS_TYPE.Enums.FailedTagBlocking
+                      "
+                    >
+                      <q-btn
+                        v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                        color="green"
+                        :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                        class="q-mr-xs"
+                        @click="onConfirm(props.row.id)"
+                      >
+                        {{ $t("btn.pass") }}
+                      </q-btn>
+                      <q-btn
+                        v-if="props.row.status === SAVE_STATUS_TYPE.Enums.UnderReview"
+                        color="red"
+                        :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                        @click="onReject(props.row.id)"
+                      >
+                        {{ $t("btn.reject") }}
+                      </q-btn>
+                    </template>
+                    <!-- 鎖單且當前操作者等於之前操作者 -->
+                    <template
+                      v-else-if="
+                        props.row.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                        props.row.operator?.toLowerCase() === username?.toLowerCase()
+                      "
+                    >
+                      <q-btn
+                        color="green"
+                        :disable="
+                          props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview &&
+                          props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET
+                        "
+                        class="q-mr-xs"
+                        @click="onConfirm(props.row.id)"
+                      >
+                        {{ $t("btn.pass") }}
+                      </q-btn>
+                      <q-btn
+                        color="red"
+                        :disable="
+                          props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview &&
+                          props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET
+                        "
+                        @click="onReject(props.row.id)"
+                      >
+                        {{ $t("btn.reject") }}
+                      </q-btn>
+                    </template>
+                    <!-- 已鎖單且之前操作者不等於當前操作者 -->
+                    <template
+                      v-else-if="
+                        props.row.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                        props.row.operator?.toLowerCase() !== username?.toLowerCase()
+                      "
+                    >
+                      <q-btn color="orange" class="q-mr-xs" @click="openCheckLocked(props.row.id)">
+                        {{ $t("btn.has_locked") }}
+                      </q-btn>
+                    </template>
+                    <!-- 非鎖單狀態且還未通過跟拒絕 -->
+                    <template v-else-if="props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
+                      <q-btn
+                        color="orange"
+                        class="q-mr-xs"
+                        @click="onLocked(props.row.id)"
+                        :disable="props.row.status === SAVE_STATUS_TYPE.Enums.MEMBERCANCELL"
+                      >
+                        {{ $t("btn.locked") }}
+                      </q-btn>
+                    </template>
+                  </template> </template
+                ><!--end-->
               </q-td>
             </q-tr>
           </template>
@@ -384,7 +534,17 @@
               </q-tr>
             </template>
           </q-table>
-
+          <div class="q-my-md">
+            {{ $t("table_header.withdrawal_info") }}
+          </div>
+          <div
+            v-for="(item, index) in dialogData.detail.images"
+            :key="`${item.upload_at}-${index}`"
+            class="column items-center q-mb-lg"
+          >
+            <span class="q-mb-sm">{{ genTimeFormat(item.upload_at) }}</span>
+            <q-img :src="`${item.path}?t=${Date.now()}`" alt="withdrawal_info" width="300px" />
+          </div>
           <div class="q-my-md">
             {{ $t("table_header.private_remark") }}
           </div>
@@ -419,25 +579,193 @@
               <q-btn outline color="primary" @click="closeDetailDialog">
                 {{ $t("btn.cancel") }}
               </q-btn>
-              <q-btn
-                color="green"
-                :disable="dialogData.detail.status !== 1"
-                @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
-                class="q-ml-sm"
+              <!--風控-->
+              <template
+                v-if="
+                  dialogData.detail.status === SAVE_STATUS_TYPE.Enums.RISKCONTROLPROGRESS ||
+                  dialogData.detail.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED ||
+                  dialogData.detail.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK
+                "
               >
-                {{ $t("btn.pass") }}
-              </q-btn>
-              <q-btn
-                color="red"
-                :disable="dialogData.detail.status !== 1"
-                @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
-                class="q-ml-sm"
-              >
-                {{ $t("btn.reject") }}
-              </q-btn>
+                <template v-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.RISKCONTROLPROGRESS">
+                  <q-btn color="green" class="q-ml-sm" @click="riskLock(dialogData.detail.id)">{{
+                    $t("btn.risk_control_lock")
+                  }}</q-btn>
+                </template>
+                <template v-else-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.RISKLOCKED">
+                  <q-btn color="green" class="q-mr-xs q-ml-xs" @click="riskAgree(dialogData.detail.id)">{{
+                    $t("btn.pass")
+                  }}</q-btn>
+                  <q-btn color="red" @click="riskDisagree(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
+                </template>
+                <template v-else-if="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.WAITINGFORBACK">
+                  <q-btn color="green" class="q-mr-xs q-ml-xs" @click="onConfirm(dialogData.detail.id)">{{
+                    $t("btn.pass")
+                  }}</q-btn>
+                  <q-btn color="red" @click="onReject(dialogData.detail.id)">{{ $t("btn.reject") }}</q-btn>
+                </template>
+              </template>
+              <template v-else>
+                <template
+                  v-if="
+                    dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
+                    dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.CryptoWalletThird ||
+                    dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+                  "
+                >
+                  <q-btn
+                    color="green"
+                    :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.pass") }}
+                  </q-btn>
+                  <q-btn
+                    color="red"
+                    :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.reject") }}
+                  </q-btn>
+                </template>
+                <template
+                  v-else-if="
+                    dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
+                    dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.CryptoWallet
+                  "
+                >
+                  <!--如果已通過或取消或標籤拒絕-->
+                  <template
+                    v-if="
+                      dialogData.detail.status === SAVE_STATUS_TYPE.Enums.Success ||
+                      dialogData.detail.status === SAVE_STATUS_TYPE.Enums.Fail ||
+                      dialogData.detail.status === SAVE_STATUS_TYPE.Enums.FailedTagBlocking
+                    "
+                  >
+                    <q-btn
+                      color="green"
+                      :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                      class="q-ml-sm"
+                    >
+                      {{ $t("btn.pass") }}
+                    </q-btn>
+                    <q-btn
+                      color="red"
+                      :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                      class="q-ml-sm"
+                    >
+                      {{ $t("btn.reject") }}
+                    </q-btn>
+                  </template>
+                  <!-- 鎖單且當前操作者等於之前操作者 -->
+                  <template
+                    v-else-if="
+                      dialogData.detail.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                      dialogData.detail.operator?.toLowerCase() === username?.toLowerCase()
+                    "
+                  >
+                    <q-btn
+                      color="green"
+                      :disable="
+                        ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
+                          dialogData.detail.status
+                        )
+                      "
+                      @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                      class="q-ml-sm"
+                    >
+                      {{ $t("btn.pass") }}
+                    </q-btn>
+                    <q-btn
+                      color="red"
+                      :disable="
+                        ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
+                          dialogData.detail.status
+                        )
+                      "
+                      @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                      class="q-ml-sm"
+                    >
+                      {{ $t("btn.reject") }}
+                    </q-btn>
+                  </template>
+                  <!-- 已鎖單且之前操作者不等於當前操作者 -->
+                  <template
+                    v-else-if="
+                      dialogData.detail.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                      dialogData.detail.operator?.toLowerCase() !== username?.toLowerCase()
+                    "
+                  >
+                    <q-btn color="orange" class="q-ml-sm" @click="openCheckLocked(dialogData.detail.id)">
+                      {{ $t("btn.has_locked") }}
+                    </q-btn>
+                  </template>
+                  <!-- 非鎖單狀態且還未通過跟拒絕 -->
+                  <template v-else-if="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
+                    <q-btn
+                      color="orange"
+                      class="q-ml-sm"
+                      @click="onLocked(dialogData.detail.id)"
+                      :disable="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.MEMBERCANCELL"
+                    >
+                      {{ $t("btn.locked") }}
+                    </q-btn>
+                  </template>
+                </template>
+              </template>
             </div>
           </div>
         </div>
+      </div>
+    </template>
+  </dialog-comp>
+  <!-- lock彈窗 -->
+  <dialog-comp v-model="lockedDialog" :configs="dialogConfigs.locked" :loading="lockedLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_lock") }}</div>
+    </template>
+  </dialog-comp>
+
+  <!-- 風控同意 -->
+  <dialog-comp
+    v-model="riskAgreeDialog"
+    :configs="dialogConfigs.riskAgree"
+    :loading="riskAgreeLoading"
+    max-width="30rem"
+  >
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div class="q-pb-md q-pt-md">{{ $t("dialog.confirm_proceed_payment") }}</div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+        <div>{{ $t("dialog.no_response_paid") }}</div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 風控取消 -->
+  <dialog-comp
+    v-model="riskDisagreeDialog"
+    :configs="dialogConfigs.riskDisagree"
+    :loading="riskDisagreeLoading"
+    max-width="30rem"
+  >
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div class="q-pb-md q-pt-md">{{ $t("dialog.confirm_reject_payment") }}</div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+        <div>{{ $t("dialog.once_confirmed_not") }}</div>
       </div>
     </template>
   </dialog-comp>
@@ -464,7 +792,10 @@
     withdrawReject,
     getCheckTag,
     updateCheckTag,
-    exportWithdrawalList
+    exportWithdrawalList,
+    WithdrawLlocked,
+    riskLocked,
+    riskConfirm
   } from "@/api/depositAndwithdrawal"
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
@@ -474,6 +805,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useNotifyStore } from "@/stores/notifyStore"
   import { useIntervalFn } from "@vueuse/core"
+  import { useEnv } from "src/hook/useEnv"
 
   const reloadInterval = shallowRef(0)
   const queryStore = useQueryStore()
@@ -481,6 +813,8 @@
   const queryRef = ref(null)
   const reloadIntervalMillisecond = computed(() => reloadInterval.value * 1000)
 
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const { pause, resume, isActive } = useIntervalFn(() => {
     queryRef.value?.onSubmit()
     closeEditDialog()
@@ -508,6 +842,7 @@
   }
 
   const { permission } = usePermission()
+  const username = sessionStorage.getItem("account")
   const { t } = useI18n()
   const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
@@ -611,9 +946,30 @@
         align: "center"
       },
       {
+        name: "risk_result",
+        label: t("table_header.risk_control_reason"),
+        field: "risk_result",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "verified_date",
         label: t("table_header.review_date"),
         field: "verified_date",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "third_party_status",
+        label: t("table_header.supplier_status"),
+        field: "third_party_status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "third_party_updated_date",
+        label: t("table_header.supplier_update_time"),
+        field: "third_party_updated_date",
         sortable: false,
         align: "center"
       },
@@ -671,7 +1027,10 @@
   ])
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
-    edit: {}
+    edit: {},
+    locked: {},
+    riskAgree: { id: 0, content: "" } as { id: number; content: string | number },
+    riskDisagree: { id: 0, content: "" } as { id: number; content: string | number }
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -687,6 +1046,24 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleEdit
+    },
+    locked: {
+      dialogLabelI18nKey: "btn.locked",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleLocked
+    },
+    riskAgree: {
+      dialogLabelI18nKey: "",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRiskAgree
+    },
+    riskDisagree: {
+      dialogLabelI18nKey: "",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRiskDisagree
     }
   })
   const {
@@ -736,11 +1113,10 @@
     closeDialog: closeDetailDialog
   } = useDialog()
 
-  function onOpenDetail(row: DepositAndWithdrawalItem) {
+  async function onOpenDetail(row: DepositAndWithdrawalItem) {
     dialogData.detail.id = row.id
     dialogData.detail.member_id = 0
-
-    getWithdrawInfo(row.id)
+    await getWithdrawInfo(row.id)
 
     openDetailDialog()
   }
@@ -776,16 +1152,24 @@
 
     dialogData.detail.member_id = data.member_id
     dialogData.detail.trans_code = data.trans_code
+    dialogData.detail.images = data.images.map((image) => {
+      return {
+        path: `${VITE_APP_BASE_API}/${image.path}`,
+        base64: image.base64,
+        upload_at: image.upload_at
+      }
+    })
 
     dialogData.detail.status = data.status
     dialogData.detail.remark = data.status === 1 ? "" : data.remark
-
+    dialogData.detail.payment_type_id = data.payment_type
+    dialogData.detail.operator = data.operator
     //紀錄存款時的層級
     dialogMemberData[0].member_level = data.level_id
 
     //彈窗-金流明細
     /* const currencyLabel = currencyList?.find((item) => item.value === parseInt(data.currency))
-      console.log(data.currency)*/
+        console.log(data.currency)*/
     dialogBankData[0].currency = data.currency
     dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as FUND_METHOD_TYPE.Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
@@ -921,17 +1305,145 @@
     tagLabel = value
   }
   const onConfirm = async (id: number, content: string | number = "") => {
+    dialogData.riskAgree.id = id
+    dialogData.riskAgree.content = content
+    openRiskAgreeDialog()
     //取得該會員的標籤
     /*await getMemberInfo(row.member_id)
-      //核對是否有彈窗設定的標籤 有的話要跳出警告
-      const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
-      if (memberTags.length > 0) {
-      }*/
-    let sendData = {
-      id: id,
-      remark: content
-    }
+        //核對是否有彈窗設定的標籤 有的話要跳出警告
+        const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
+        if (memberTags.length > 0) {
+        }*/
+  }
+  const onReject = async (id: number, content: string | number = "") => {
+    dialogData.riskDisagree.id = id
+    dialogData.riskDisagree.content = content
+    openRiskDisagreeDialog()
+  }
 
+  const onExport = async () => {
+    const params: GetDepositAndWithdrawalList = catchQueryForm
+
+    // 匯出所有搜尋結果
+    params.size = totalSize.value
+    const { search } = useSearch(exportWithdrawalList)
+    await search(params)
+  }
+
+  //取得目前有勾選哪些tag
+  const getDialogTag = async () => {
+    const res = await getCheckTag({})
+    if (res.code === 0) {
+      tagLabel = res.data.labels !== null ? res.data.labels : []
+      checkLabel = res.data.labels !== null ? res.data.labels : []
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  //鎖單
+  const {
+    dialog: lockedDialog,
+    openDialog: openlockedDialog,
+    closeDialog: closlockedDialog,
+    loading: lockedLoading,
+    openLoading: openlockedLoading,
+    closeLoading: closelockedLoading
+  } = useDialog()
+  const lockId = ref(0)
+  function openCheckLocked(id: number) {
+    lockId.value = id
+    openlockedDialog()
+  }
+
+  async function handleLocked() {
+    onLocked(lockId.value)
+    openlockedDialog()
+  }
+
+  async function onLocked(id: number) {
+    let sendData = {
+      id: id
+    }
+    const res = await WithdrawLlocked(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      if (dialogData.detail.id) {
+        getWithdrawInfo(dialogData.detail.id)
+      }
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closelockedLoading()
+    closlockedDialog()
+  }
+  function getLevel(memberLevel: number) {
+    for (const item of queryStore.memberLevel) {
+      if (item.value === memberLevel) {
+        return item.label
+      }
+    }
+    return ""
+  }
+
+  //風控
+  const riskReasonMap: Record<number, string> = {
+    1: "risk_control_settings.first_withdrawal",
+    2: "risk_control_settings.withdrawal_amount_than_set",
+    3: "risk_control_settings.bonus_claimed",
+    4: "risk_control_settings.total_withdrawal"
+  }
+  const {
+    dialog: riskAgreeDialog,
+    openDialog: openRiskAgreeDialog,
+    loading: riskAgreeLoading,
+    openLoading: openRiskAgreeLoading,
+    closeLoading: closeRiskAgreeLoading,
+    closeDialog: closeRiskAgreeDialog
+  } = useDialog()
+
+  async function riskAgree(id: number) {
+    const res = await riskConfirm(id)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  async function handleRiskAgree() {
+    openRiskAgreeLoading()
+    let sendData = {
+      id: dialogData.riskAgree.id,
+      remark: dialogData.riskAgree.content
+    }
     const res = await withdrawConfirm(sendData)
     if (res.code === 0) {
       $q.notify({
@@ -950,11 +1462,50 @@
         timeout: 300
       })
     }
+    closeRiskAgreeDialog()
+    closeRiskAgreeLoading()
+    closeDetailDialog()
   }
-  const onReject = async (id: number, content: string | number = "") => {
+
+  const {
+    dialog: riskDisagreeDialog,
+    openDialog: openRiskDisagreeDialog,
+    loading: riskDisagreeLoading,
+    openLoading: openDisagreeLoading,
+    closeLoading: closeDisagreeLoading,
+    closeDialog: closeDisagreeDialog
+  } = useDialog()
+
+  async function riskDisagree(id: number) {
     let sendData = {
       id: id,
-      remark: content
+      remark: ""
+    }
+    const res = await withdrawReject(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.success"),
+        position: "top",
+        timeout: 300
+      })
+
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  async function handleRiskDisagree() {
+    openDisagreeLoading()
+    let sendData = {
+      id: dialogData.riskDisagree.id,
+      remark: dialogData.riskDisagree.content
     }
 
     const res = await withdrawReject(sendData)
@@ -975,32 +1526,21 @@
         timeout: 300
       })
     }
+    closeDisagreeDialog()
+    closeDisagreeLoading()
+    closeDetailDialog()
   }
-
-  const onExport = async () => {
-    const params: GetDepositAndWithdrawalList = catchQueryForm
-
-    // 匯出所有搜尋結果
-    params.size = totalSize.value
-
-    const response: any = await exportWithdrawalList(params)
-    if (!response?.status) {
-      Notify.create({
-        type: "negative",
-        position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
-      })
-    }
-  }
-
-  //取得目前有勾選哪些tag
-  const getDialogTag = async () => {
-    const res = await getCheckTag({})
+  //風控鎖單
+  async function riskLock(id: number) {
+    const res = await riskLocked(id)
     if (res.code === 0) {
-      tagLabel = res.data.labels !== null ? res.data.labels : []
-      checkLabel = res.data.labels !== null ? res.data.labels : []
+      $q.notify({
+        type: "positive",
+        message: t("message.order_locked_successfully"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
     } else {
       $q.notify({
         type: "negative",
@@ -1009,14 +1549,7 @@
         timeout: 300
       })
     }
-  }
-  function getLevel(memberLevel: number) {
-    for (const item of queryStore.memberLevel) {
-      if (item.value === memberLevel) {
-        return item.label
-      }
-    }
-    return ""
+    closeDetailDialog()
   }
 </script>
 

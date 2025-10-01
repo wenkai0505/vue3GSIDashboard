@@ -1,7 +1,8 @@
 {
   "mode": "agent",
   "baseApi": "https://api-devm-dev.gsiwl.com",
-  "staticResourceUrl": "/statics/staging",
+  "staticResourceUrl": "https://agent-dobt-dev.gsiwl.com/statics/staging",
+  "dynamicResourceUrl": "https://wowdata.gpsriowdl.com/gsi/dev/devm",
   "apiPath": "/v1/agent",
   "version": "1.0.0"
 }

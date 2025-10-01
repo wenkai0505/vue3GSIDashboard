@@ -61,8 +61,11 @@
 
   const ProductCodeSearch = reactive<GameType[]>([])
   let fliterProduct = reactive<GameType[]>([])
+  console.log("form", form.value)
 
   onMounted(async () => {
+
+    console.log("form", form.value)
     Promise.all([getProductGameType(), getProductDropdown({ only_actived: true })])
       .then(([pType, pCode]) => {
         pType.data.forEach((item) => {
@@ -99,18 +102,22 @@
         isLoading.value = true
       })
       .catch((e: any) => {})
+
+    console.log("form", form.value)
   })
   const handelproductType = (value: []) => {
     form.value.game_type = value
     if (form.value.game_type.length > 0) {
       form.value.choice_game_type = 1
     }
+    console.log("form", form.value)
   }
   const handelproductCode = (value: []) => {
     form.value.product_code = value
     if (form.value.product_code.length > 0) {
       form.value.choice_game_type = 2
     }
+    console.log("form", form.value)
   }
 
   watch(
@@ -121,6 +128,7 @@
       } else {
         form.value.game_type = []
       }
+      console.log("form", form.value)
     },
     { immediate: false }
   )
@@ -133,6 +141,8 @@
     } else {
       ProductCodeSearch.push(...fliterProduct.filter((item) => item.label.toLowerCase().startsWith(keyword)))
     }
+
+    console.log("form", form.value)
   }
 </script>
 

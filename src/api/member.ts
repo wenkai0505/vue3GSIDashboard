@@ -41,7 +41,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     order_type: params.order_type,
     sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : TABLE_SORT_TYPE.Enums.ASC,
     currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined,
-    phone: params.phone
+    phone: params.phone,
+    uid: params.uid
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -1030,6 +1031,73 @@ export const getGameSiteList = (displayAllOption = false) => {
 
   return get<Response.GetGameSiteList[]>("/member/gaming_site/dropdown", payload, {
     name: "getGameSiteList",
+    needToken: true
+  })
+}
+
+export const getMemberStatistics = (id: number) => {
+  return get<Response.GetMemberStatistics>(`/member/${id}/statistics`, {
+    name: "getMemberStatistics",
+    needToken: true
+  })
+}
+
+// 代理額度調整
+
+export const getMemberAgentQuotaList = (params: Request.GetMemberAgentQuotaList) => {
+  const payload = {
+    code: params.code,
+    member_account: params.account,
+    currency_id: params.currency_id,
+    type: params.type,
+    str_time: params.start,
+    end_time: params.end,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberAgentQuotaList>("/member_agent_quota/list", payload, {
+    name: "getMemberAgentQuotaList",
+    needToken: true
+  })
+}
+
+export const getMemberAgentQuotaListExport = (params: Request.GetMemberAgentQuotaList) => {
+  const payload = {
+    code: params.code,
+    member_account: params.account,
+    currency_id: params.currency_id,
+    type: params.type,
+    str_time: params.start,
+    end_time: params.end,
+    offset: params.offset,
+    size: params.size
+  }
+  return get("/member_agent_quota/list/export", payload, {
+    name: "getMemberAgentQuotaList",
+    needToken: true
+  })
+}
+
+export const getMemberAgentQuota = (params: Request.GetMemberAgentQuota) => {
+  const payload = {
+    member_account: params.member_account,
+    currency_id: params.currency_id
+  }
+  return get("/member_agent_quota", payload, {
+    name: "getMemberAgentQuota",
+    needToken: true
+  })
+}
+
+export const editMemberAgentQuota = (params: Request.EditMemberAgentQuota) => {
+  const payload = {
+    member_account: params.member_account,
+    currency_id: params.currency_id,
+    type: params.type,
+    amount: params.amount
+  }
+  return post("/member_agent_quota", payload, {
+    name: "editMemberAgentQuota",
     needToken: true
   })
 }

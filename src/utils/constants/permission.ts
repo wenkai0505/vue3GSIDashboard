@@ -200,6 +200,11 @@ export const enum Enums {
   A_A_CMS_SETTINGS_VIEW = 3120801,
   A_A_CMS_SETTINGS_EDIT = 3120802,
 
+  /** seo相關設定 */
+  A_M_WEBSITE_ANALYTICS_MANAGEMENT = 3120900,
+  A_M_WEBSITE_ANALYTICS_VIEW = 3120901,
+  A_M_WEBSITE_ANALYTICS_EDIT = 3120902,
+
   /** 產品熱門遊戲排序 */
   A_F_POPULAR_GAME_SORT = 3120300,
   A_A_POPULAR_GAME_SORT_VIEW = 3120301,
@@ -280,6 +285,11 @@ export const enum Enums {
   A_A_CASH_FLOW_VIEW = 3080101,
   A_A_CASH_FLOW_EDIT = 3080102,
 
+  /** 會員出款風控 */
+  A_F_WITHDRAWAL_RISK = 3080200,
+  A_A_WITHDRAWAL_RISK_VIEW = 3080201,
+  A_A_WITHDRAWAL_RISK_EDIT = 3080202,
+
   /** 公告管理 */
   S_M_ANNOUCEMENT_MANAGEMENT = 1030000,
   M_M_ANNOUCEMENT_MANAGEMENT = 2030000,
@@ -339,6 +349,12 @@ export const enum Enums {
   M_A_AGENT_BET_REPORT_EDIT = 2040302,
   M_A_AGENT_BET_REPORT_EXPORT = 2040303,
 
+  /** 代理佣金報表功能 */
+  M_F_AGENT_COMMISSION_REPORT = 2090300,
+  M_A_AGENT_COMMISSION_REPORT_VIEW = 2090301,
+  M_A_AGENT_COMMISSION_EDIT = 2090303,
+  M_A_AGENT_COMMISSION_REPORT_EXPORT = 2090302,
+
   /** 用戶報表功能 */
   S_F_USER_REPORT = 1040400,
   S_A_USER_REPORT_VIEW = 1040401,
@@ -395,6 +411,12 @@ export const enum Enums {
   A_A_OVERVIEW_REPORT_EDIT = 3041002, // Action 每日綜合報表_EDIT
   A_A_OVERVIEW_REPORT_EXPORT = 3041003, // Action 每日綜合報表_EXPORT
 
+  /**免費遊戲報表 */
+  A_F_FREE_ROUND_REPORT = 3041200, // Function 每日綜合報表
+  A_A_FREE_ROUND_REPORT_VIEW = 3041201, // Action 每日綜合報表_VIEW
+  A_A_FREE_ROUND_REPORT_EDIT = 3041202, // Action 每日綜合報表_EDIT
+  A_A_FREE_ROUND_REPORT_EXPORT = 3041203, // Action 每日綜合報表_EXPORT
+
   /** 訊息中心 */
   A_M_MESSAGE_CENTER = 3130000,
   A_F_NEWEST_ANNOUCEMENT = 3130100,
@@ -409,7 +431,9 @@ export const enum Enums {
   A_F_NOTIFICATION_RECORD = 3130400,
   A_A_NOTIFICATION_RECORD_VIEW = 3130401,
   A_A_NOTIFICATION_RECORD_EDIT = 3130402,
-
+  A_F_WARNING_SETTINGS = 3130500,
+  A_A_WARNING_SETTINGS_VIEW = 3130501,
+  A_A_WARNING_SETTINGS_EDIT = 3130502,
   /** 文檔下載 */
   S_M_FILE_MANAGEMENT = 1050000,
   S_F_DOCUMENT_DOWNLOAD = 1050100,
@@ -440,10 +464,52 @@ export const enum Enums {
   A_A_REFERRAL_REBATE_SETUP_EDIT = 3190102, // Action 上級佣金設定_EDIT
   A_F_REFERRAL_REBATE_DETAIL = 3190200, // Function 上級佣金明細
   A_A_REFERRAL_REBATE_DETAIL_VIEW = 3190201, // Action 上級佣金明細_VIEW
-  A_A_REFERRAL_REBATE_DETAIL_EDIT = 3190202 // Action 上級佣金明細_EDIT
+  A_A_REFERRAL_REBATE_DETAIL_EDIT = 3190202, // Action 上級佣金明細_EDIT
+
+  A_M_SHAREHOLDER_MANAGEMENT = 3220000, // Menu 股東盤佣金管理
+  A_F_SHAREHOLDER_SETUP = 3220100, // Function 股東盤佣金設定
+  A_A_SHAREHOLDER_SETUP_VIEW = 3220101, // Action 股東盤佣金設定_VIEW
+  A_A_SHAREHOLDER_SETUP_EDIT = 3220102, // Action 股東盤佣金設定_EDIT
+  A_F_SHAREHOLDER_DETAIL = 3220200, // Function 股東盤佣金明細
+  A_A_SHAREHOLDER_DETAIL_VIEW = 3220201, // Action 股東盤佣金明細_VIEW
+  A_A_SHAREHOLDER_DETAIL_EDIT = 3220202, // Action 股東盤佣金明細_EDIT
+  A_F_SHAREHOLDER_PARTICIPANT = 3220300, // Function 股東盤參與者
+  A_A_SHAREHOLDER_PARTICIPANT_VIEW = 3220301, // Action 股東盤參與者_VIEW
+  A_A_SHAREHOLDER_PARTICIPANT_EDIT = 3220302, // Action 股東盤參與者_EDIT
+
+  S_F_AURORA_OVERVIEW_REPORT = 1040500,
+  S_A_AURORA_OVERVIEW_REPORT_VIEW = 1040501, // Action Aurora代理報表_VIEW
+  S_A_AURORA_OVERVIEW_REPORT_EDIT = 1040502, // Action Aurora代理報表_EDIT
+  S_A_AURORA_OVERVIEW_REPORT_EXPORT = 1040503, // Action Aurora代理報表_EXPORT
+
+  S_M_AURORA_AGENT_MANAGEMENT = 1090000, // Menu AURORA代理管理
+  S_F_AURORA_AGENT_MANAGEMENT = 1090100, // Function AURORA代理管理
+  S_A_AURORA_AGENT_MANAGEMENT_VIEW = 1090101, // Action AURORA代理管理_VIEW
+  S_A_AURORA_AGENT_MANAGEMENT_EDIT = 1090102, // Action AURORA代理管理_EDIT
+
+  A_M_REFERRAL_SIGNUP_MANAGEMENT = 3240000, // Menu 推薦註冊管理
+  A_F_REFERRAL_SIGNUP_SETTING = 3240100,
+  A_A_REFERRAL_SIGNUP_SETTING_VIEW = 3240101,
+  A_A_REFERRAL_SIGNUP_SETTING_EDIT = 3240102,
+  A_F_REFERRAL_SIGNUP_DETAIL = 3240200,
+  A_A_REFERRAL_SIGNUP_DETAIL_VIEW = 3240201,
+  A_A_REFERRAL_SIGNUP_DETAIL_EDIT = 3240202,
+
+  A_F_MEMBER_AGENT_QUOTA = 3100600, // Function 會員代理額度調整
+  A_A_MEMBER_AGENT_QUOTA_VIEW = 3100601, // Action 會員代理額度調整_VIEW
+  A_A_MEMBER_AGENT_QUOTA_EDIT = 3100602, // Action 會員代理額度調整_EDIT
+  A_M_REFERRAL_WHEEL_MANAGEMENT = 3230000, // Menu 轉盤管理
+  A_F_REFERRAL_WHEEL_SETTINGS = 3230100, // Function 轉盤設定
+  A_A_REFERRAL_WHEEL_SETTINGS_VIEW = 3230101, // Action 轉盤設定_VIEW
+  A_A_REFERRAL_WHEEL_SETTINGS_EDIT = 3230102, // Action 轉盤設定_EDIT
+
+  A_M_FREE_ROUND_MANAGEMENT = 3250000, // Menu 免費旋轉管理
+  A_F_FREE_ROUND_SETTING = 3250100, // Function 免費旋轉設定
+  A_A_FREE_ROUND_SETTING_VIEW = 3250101, // Action 免費旋轉設定_VIEW
+  A_A_FREE_ROUND_SETTING_EDIT = 3250102 // Action 免費旋轉設定_EDIT
 }
 
-export const I18nKeys: Record<Enums | 0, string> = {
+export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.S_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
   [Enums.M_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
   [Enums.A_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
@@ -499,6 +565,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_WEB_SETTINGS]: "menu.website_settings",
   [Enums.A_F_WEBIMAGE_SETTINGS]: "menu.website_image_settings",
   [Enums.A_F_CMS_SETTINGS]: "menu.cms",
+  [Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]: "menu.tracking_code_configuration",
 
   [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
   [Enums.M_M_PRODUCT_MANAGEMENT]: "menu.product",
@@ -524,6 +591,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.S_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.M_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.A_F_CASH_FLOW]: "menu.cash_flow",
+  [Enums.A_F_WITHDRAWAL_RISK]: "menu.risk_control_settings",
 
   [Enums.S_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
   [Enums.M_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
@@ -541,6 +609,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_PRODUCT_BET_REPORT]: "account_management.product_bet_report",
   [Enums.S_F_MASTER_BET_REPORT]: "account_management.master_bet_report",
   [Enums.M_F_AGENT_BET_REPORT]: "account_management.agent_bet_report",
+  [Enums.M_F_AGENT_COMMISSION_REPORT]: "menu.agent_commission_report",
   [Enums.S_F_USER_REPORT]: "account_management.user_report",
   [Enums.M_F_USER_REPORT]: "account_management.user_report",
   [Enums.A_F_USER_REPORT]: "account_management.user_report",
@@ -551,12 +620,14 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_BET_RECORD_INQUIRY]: "account_management.bet_record_inquiry",
   [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
   [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
+  [Enums.A_F_FREE_ROUND_REPORT]: "menu.free_game",
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
   [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.member_announcement",
   [Enums.A_F_MONITORING_SETTINGS]: "menu.monitoring_settings",
   [Enums.A_F_NOTIFICATION_RECORD]: "menu.notification_record",
+  [Enums.A_F_WARNING_SETTINGS]: "menu.alert_settings",
 
   [Enums.S_M_FILE_MANAGEMENT]: "account_management.file_management",
   [Enums.S_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
@@ -575,5 +646,27 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail",
 
   [Enums.A_M_HOME_MANAGEMENT]: "menu.home",
-  [Enums.A_F_HOME_SETTING]: "menu.dashboard"
+  [Enums.A_F_HOME_SETTING]: "menu.dashboard",
+
+  [Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT]: "menu.invitation_bonus",
+  [Enums.A_F_REFERRAL_SIGNUP_SETTING]: "menu.invitation_bonus_settings",
+  [Enums.A_F_REFERRAL_SIGNUP_DETAIL]: "menu.send_rewards_list",
+
+  [Enums.A_F_MEMBER_AGENT_QUOTA]: "menu.agent_quota",
+  [Enums.A_A_MEMBER_AGENT_QUOTA_VIEW]: "menu.agent_quota",
+  [Enums.A_A_MEMBER_AGENT_QUOTA_EDIT]: "menu.agent_quota",
+  [Enums.A_M_SHAREHOLDER_MANAGEMENT]: "menu.shareholder_proxy",
+  [Enums.A_F_SHAREHOLDER_SETUP]: "menu.commission_rate_setting",
+  [Enums.A_F_SHAREHOLDER_DETAIL]: "menu.commission_details",
+  [Enums.A_F_SHAREHOLDER_PARTICIPANT]: "menu.account_settings",
+
+  [Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]: "menu.invitation_roulette",
+  [Enums.A_F_REFERRAL_WHEEL_SETTINGS]: "menu.invitation_roulette",
+  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_VIEW]: "menu.invitation_roulette",
+  [Enums.A_A_REFERRAL_WHEEL_SETTINGS_EDIT]: "menu.invitation_roulette",
+
+  [Enums.A_M_FREE_ROUND_MANAGEMENT]: "menu.free_round",
+  [Enums.A_F_FREE_ROUND_SETTING]: "menu.free_round",
+  [Enums.A_A_FREE_ROUND_SETTING_VIEW]: "menu.free_round",
+  [Enums.A_A_FREE_ROUND_SETTING_EDIT]: "menu.free_round"
 }

@@ -1,6 +1,12 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query
+      ref="queryComponent"
+      v-model:total="totalSize"
+      :configs="queryConfigs"
+      @query-update="onSubmit"
+      @query-field-change="onQueryFieldChange"
+    >
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -23,21 +29,28 @@
             @end="onDragEnd"
           >
             <tr v-for="item in tableData">
+              <!-- NO. -->
               <td>
-                {{ item.id }}
-                <!-- TODO: 事件判斷drag status -->
-                <!-- <q-icon
-                  name="menu"
-                  class="drag-icon"
-                  @mouseenter="disabledDrag = false"
-                  @mouseleave="disabledDrag = true"
-                  @touchstart="disabledDrag = false"
-                  @touchend="disabledDrag = true"
-                /> -->
+                <q-number
+                  v-model="item.sorts"
+                  :options="{
+                    min: 1,
+                    minimumFractionDigits: '0',
+                    precision: '0',
+                    nullValue: '',
+                    separator: ''
+                  }"
+                  dense
+                  outlined
+                  class="sort-input"
+                  @blur="handlePositionInput(item)"
+                  placeholder=""
+                />
               </td>
               <td>{{ getDynamicLangValue(item.title) }}</td>
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
               <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
+              <td>{{ item.prize_type ? $t(PRIZE_TYPE.I18nKeys[item.prize_type as PRIZE_TYPE.Enums]) : "-" }}</td>
               <td>
                 {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
                 {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
@@ -82,10 +95,10 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { getPromotionList, updatePromotionItemStatus, deletePromotionItem } from "@/api/promotion"
+  import { getPromotionList, updatePromotionItemStatus, deletePromotionItem, promotionSort } from "@/api/promotion"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE, BONUS_WALLET_TYPE, PRIZE_TYPE } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useSiteStore } from "@/stores/siteStore"
@@ -152,6 +165,13 @@
         align: "center"
       },
       {
+        name: "prize_type",
+        label: t("table_header.prize_distribution_type"),
+        field: "prize_type",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "event_time",
         label: t("query_params.event_time"),
         field: "event_time",
@@ -185,7 +205,14 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
+  // 跟踪当前的 PrizeType 值
+  const currentPrizeType = ref<number | undefined>(undefined)
+
+  // 引用 query 组件
+  const queryComponent = ref()
+
   const queryConfigs = computed<IQueryConfig>(() => {
+    console.log("currentPrizeType", currentPrizeType.value)
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
@@ -194,9 +221,12 @@
       useEventType: true,
       useEnableStatus: true,
       customDateTimeLabelI18nKey: "query_params.event_time",
-      dateTimeIsUnnecessary: true
+      dateTimeIsUnnecessary: true,
+      usePrizeType: true,
+      currentPrizeType: currentPrizeType.value
     }
-    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+    // 只有当 PrizeType 的值为 1（现金类型）时，才启用 useWalletType
+    if ((Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) && currentPrizeType.value === 1) {
       baseConfig.useWalletType = true
     }
     baseConfig.useDatePicker = true
@@ -208,8 +238,30 @@
   async function onSubmit(queryForm: Request.GetPromotionList) {
     catchQueryForm = queryForm
     await search(queryForm)
+    tableData.value = tableData.value.map((e) => {
+      e.origin_sort = e.sorts
+      return e
+    })
   }
 
+  // 监听查询字段变化事件
+  function onQueryFieldChange(eventData: { queryForm: Record<string, any>; rawQueryForm: any }) {
+    console.log("查询字段发生变化:", eventData, queryComponent.value.queryForm.wallet_type)
+
+    // 检查 PrizeType 是否发生变化
+    const newPrizeType = eventData.queryForm.prizeType
+    const oldPrizeType = currentPrizeType.value
+
+    console.log("PrizeType 变化:", { oldPrizeType, newPrizeType })
+
+    // 更新当前的 PrizeType 值
+    currentPrizeType.value = newPrizeType
+
+    // 当 PrizeType 的值发生变化时，初始化 WalletType 的值
+    if (newPrizeType !== oldPrizeType) {
+      queryComponent.value.queryForm.wallet_type = null
+    }
+  }
   function onAction(row: Response.generalPromotionListItem) {
     router.push({
       name: "PromotionSettingEdit",
@@ -247,19 +299,12 @@
     }
     $q.loading.show()
     try {
-      const { code, msg } = await updatePromotionItemStatus(payload)
-      if (code === 0) {
+      const { search, status } = useSearch(updatePromotionItemStatus)
+      await search(payload)
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
-          position: "top",
-          timeout: 1000
-        })
-      } else {
-        onSubmit(catchQueryForm)
-        $q.notify({
-          type: "negative",
-          message: msg,
           position: "top",
           timeout: 1000
         })
@@ -296,19 +341,14 @@
   async function handleDelete() {
     openDeleteLoading()
     try {
-      const { code, msg } = await deletePromotionItem(dialogDataId.value)
-      if (code === 0) {
+      const { search, status } = useSearch(deletePromotionItem)
+      await search(dialogDataId.value)
+
+      if (status.value) {
         onSubmit(catchQueryForm)
         $q.notify({
           type: "positive",
           message: t("message.delete_success"),
-          position: "top",
-          timeout: 300
-        })
-      } else {
-        $q.notify({
-          type: "negative",
-          message: msg,
           position: "top",
           timeout: 300
         })
@@ -319,8 +359,46 @@
     closeDeleteLoading()
     closDeleteDialog()
   }
+
+  const handlePositionInput = async (item: { sorts: number; id: number; origin_sort: number }) => {
+    const position = item.sorts * 1
+    if (position === item.origin_sort) return
+
+    $q.loading.show()
+    try {
+      const { search, status } = useSearch(promotionSort)
+      const payload: { sort_number: number; id: number } = {
+        sort_number: Number(item.sorts),
+        id: item.id
+      }
+      await search(payload)
+      if (status.value) {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
 </script>
 
 <style lang="scss" scoped>
   @import "@/css/dragTable.scss";
+  .sort-input {
+    width: 4.6875rem;
+    margin: 0 auto;
+
+    :deep(.q-field__native) {
+      .q-field__input {
+        text-align: center;
+      }
+    }
+  }
 </style>

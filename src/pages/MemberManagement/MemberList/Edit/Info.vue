@@ -1,5 +1,5 @@
 <template>
-  <q-card ref="observedElement" class=" q-pt-sm no-shadow editWrapper">
+  <q-card ref="observedElement" class="q-pt-sm no-shadow editWrapper">
     <q-form @submit="onSubmit" @reset="onCancel">
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
@@ -37,6 +37,27 @@
                 map-options
                 :loading="spinShow"
                 :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
+              />
+            </div>
+          </q-card-actions>
+        </q-card>
+
+        <!-- 可否存款 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm q-px-none">
+            <div>{{ $t("edit_form.deposit_allowed") }}</div>
+          </q-card-section>
+          <q-card-actions class="q-px-none" align="left">
+            <div class="enable">
+              <q-toggle
+                v-model="formData.deposit_enabled"
+                :color="formData.deposit_enabled ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                stack-label
+                map-options
+                :loading="spinShow"
+                :label="formData.deposit_enabled ? $t('common.enable') : $t('common.disable')"
               />
             </div>
           </q-card-actions>
@@ -101,6 +122,26 @@
                   { label: $t('common.self_active'), value: false },
                   { label: $t('common.self_excluded'), value: true }
                 ]"
+              />
+            </div>
+          </q-card-actions>
+        </q-card>
+        <!-- 代理身分 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm q-px-none">
+            <div>{{ $t("edit_form.agent_identity") }}</div>
+          </q-card-section>
+          <q-card-actions class="q-px-none" align="left">
+            <div class="enable">
+              <q-toggle
+                v-model="formData.is_member_agent"
+                :color="formData.is_member_agent ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                stack-label
+                map-options
+                :loading="spinShow"
+                :label="formData.is_member_agent ? $t('common.enable') : $t('common.disable')"
               />
             </div>
           </q-card-actions>
@@ -183,7 +224,8 @@
               map-options
               :options="[
                 { label: `${t('kyc_common.unverified')}`, value: 0 },
-                { label: `${t('kyc_common.verified')}`, value: 1 }
+                { label: `${t('kyc_common.verified')}`, value: 1 },
+                { label: `${t('kyc_common.not_passed')}`, value: 2 }
               ]"
             />
           </div>
@@ -293,6 +335,32 @@
         </template>
       </q-table>
 
+      <!-- 首存表單 -->
+      <q-table
+        class="q-mt-md"
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="firstDeposit"
+        :columns="firstDepositTableColumn"
+        row-key="id"
+        table-header-class="bg-success"
+      >
+        <template #body="props">
+          <q-tr>
+            <q-td key="currency_id" :props="props">
+              {{ CURRENCY_TYPE.Enums[props.row.currency_id as CURRENCY_TYPE.Enums] }}
+            </q-td>
+            <q-td key="first_deposit_at" :props="props">
+              {{ genTimeFormat(props.row.first_deposit_at, "yyyy-MM-dd HH:mm:ss") }}
+            </q-td>
+            <q-td key="actual_amount" :props="props">
+              {{ props.row.actual_amount }}
+            </q-td>
+          </q-tr>
+        </template>
+      </q-table>
+
       <!-- 當前餘額 -->
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.current_balance") }}</div>
@@ -309,7 +377,7 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -332,7 +400,29 @@
         <template #body="props">
           <q-tr :props="props">
             <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ props.row[col.name] }}
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+            </q-td>
+          </q-tr>
+        </template>
+      </q-table>
+
+      <!-- 代理額度 -->
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("common.agent_quota") }}</div>
+      </q-card-section>
+      <q-table
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="agentQuota"
+        :columns="balanceTableColumn"
+        row-key="currency"
+        table-header-class="bg-success"
+      >
+        <template #body="props">
+          <q-tr :props="props">
+            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -435,6 +525,9 @@
   import DateColumn from "src/pages/MemberManagement/MemberList/components/DateColumn.vue"
   import RefAccountColumn from "src/pages/MemberManagement/MemberList/components/RefAccountColumn.vue"
   import MemberLevel from "src/pages/MemberManagement/MemberList/components/MemberLevel.vue"
+  import { useUserInfo } from "src/hook/useUserInfo"
+
+  import { CURRENCY_TYPE } from "@/utils/constants"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -493,7 +586,9 @@
       self_exclusion_at: 0,
       has_withdrawal_pass: false,
       kycs: [],
-      approval_status: 0
+      approval_status: 0,
+      is_member_agent: 0,
+      deposit_enabled: false
     }
   ])
 
@@ -539,9 +634,10 @@
     showFullscreenImage.value = true
   }
   const onHide = () => (showFullscreenImage.value = false)
-
   const currency: Ref<CurrencyBalances[]> = ref([])
+  const firstDeposit = ref([])
   const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([])
+  const agentQuota: Ref<CurrencyBalances[]> = ref([])
 
   function goBack() {
     router.back()
@@ -571,9 +667,9 @@
           goBack()
         }
         let data = tableData.value
-
+        console.log(data.first_deposit)
         activeStatus.value = data.active_status
-
+        firstDeposit.value = data.first_deposit
         memberColumnList.value.forEach((e) => {
           accountInfoForm[e.column_name] = data[e.column_name]
         })
@@ -602,10 +698,17 @@
 
         formData.referral_code = data?.referral_code ?? ""
         formData.label = data.labels ? data.labels : []
+        formData.is_member_agent = data.is_member_agent ? data.is_member_agent : false
 
         const addedCurrencies = new Set<string>()
         data.wallets.forEach(
-          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string }) => {
+          (wallet: {
+            wallet_type: number
+            currency: string
+            balance: string
+            remaining_turnover: string
+            remaining_agent_quota: string
+          }) => {
             if (!addedCurrencies.has(wallet.currency)) {
               // 如果沒有，則添加到 balanceTableColumn
               balanceTableColumn.value?.push({
@@ -634,9 +737,17 @@
                     "common.unknow"
                 }
               }
+              if (!agentQuota.value[wallet.wallet_type]) {
+                agentQuota.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
+              }
               // 將當前錢包的 balance 值寫入對應的貨幣
               currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
               currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
+              agentQuota.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_agent_quota)
             }
           }
         )
@@ -644,6 +755,7 @@
         // kyc 相關
         formData.kycs = data.kycs
         formData.approval_status = data.approval_status
+        formData.deposit_enabled = data.deposit_enabled
 
         //圖片相關
         formData.img =
@@ -763,6 +875,31 @@
       align: "center"
     }
   ])
+
+  const firstDepositTableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "currency_id",
+      label: t("table_header.currency"),
+      field: "currency_id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "first_deposit_at",
+      label: t("table_header.first_deposit_at"),
+      field: "first_deposit_at",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actual_amount",
+      label: t("table_header.first_deposit_amount"),
+      field: "actual_amount",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
   const optColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "send_time",
@@ -816,15 +953,19 @@
       del_img_ids: filteredDelArr,
       kycs: formData.kycs,
       approval_status: formData.approval_status,
-      self_exclusion_at: formData.self_exclusion_at
+      self_exclusion_at: formData.self_exclusion_at,
+      is_member_agent: formData.is_member_agent,
+      deposit_enabled: formData.deposit_enabled
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
         delete sendData.dob
       }*/
 
-    const res = await updateMemberInfo(sendData)
-    if (res.code === 0) {
+    const { search, status } = useSearch(updateMemberInfo)
+    await search(sendData)
+
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -834,12 +975,6 @@
       router.push({ name: "MemberList" })
       isLoading.value = false
     } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
       isLoading.value = false
     }
   }
@@ -868,20 +1003,14 @@
 
   //移除取款密碼
   const removeWithdrawalPw = async () => {
-    const res = await updateMemberRestWithdrawalPw(parseInt(route.params.id as string))
+    const { search, status } = useSearch(updateMemberRestWithdrawalPw)
+    await search(parseInt(route.params.id as string))
 
-    if (res?.code === 0) {
+    if (status.value) {
       formData.has_withdrawal_pass = false
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
-    } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
         position: "top",
         timeout: 300
       })

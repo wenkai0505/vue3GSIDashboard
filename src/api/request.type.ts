@@ -13,12 +13,15 @@ import {
   GIFT_TYPE,
   RECEIVE_STATUS,
   COLLABORATION_REWARD_TYPE,
+  PIXEL_CODE_TYPE,
+  S3_STORAGE_CATEGORY,
   GAME_TYPE,
   CUSTOMER_SERVICES,
   CMS_TYPE,
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
   CMS_ENTRANCE_TYPE,
+  CMS_PAGE_COMPONENT_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
@@ -29,14 +32,28 @@ import {
   KYC_TYPE,
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
-  ACTIVE_STATUS_TYPE
+  ACTIVE_STATUS_TYPE,
+  PRIZE_TYPE
 } from "@/utils/constants"
+import { subDays } from "date-fns"
 
 export type BaseRequest = {
   sort?: string
   sort_by?: SORT_BY.Enums
   offset?: number
   size?: number
+}
+
+export type UploadFileToS3 = {
+  file: File
+  storage_category: S3_STORAGE_CATEGORY.Enums
+  expiration?: number
+}
+
+export type PostS3Download = {
+  file_name?: string
+  object_key: string
+  expiration?: number
 }
 
 export type GetDashboard = {
@@ -62,6 +79,7 @@ export type GetMemberList = BaseRequest & {
   sort_type?: number
   currency_id?: number
   phone?: string
+  uid?: string
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -327,6 +345,7 @@ export type GetCashReportDetail = BaseRequest & {
   id: number
   currencyId: number
   memberId: number
+  agentAccount?: string
   date: string
   offset: number
   size: number
@@ -464,6 +483,7 @@ export type GetAgentBetReportList = BaseRequest & {
   agent_account?: string
   game_type?: string
   code?: number
+  product_code?: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -540,6 +560,17 @@ export type AddAdminAccount = {
   verify_binding: boolean
   role_id: number
 }
+
+export type AddAuroraAgent = {
+  agent_code: string
+  agent_name: string
+}
+
+export type AddAdminProxy = {
+  agent_code: string
+  name: string
+}
+
 export type GetAdminAccountPermission = {
   name?: string
 }
@@ -575,6 +606,7 @@ export type GetProductList = BaseRequest & {
   code?: string
   title?: string
   keyword?: string
+  lan: string
 }
 
 export type SetProductStatus = {
@@ -616,6 +648,117 @@ export type GetGameList = BaseRequest & {
   product_code?: number
   game_type?: number
   code?: number
+}
+
+export type GetGameListV2 = BaseRequest & {
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  game_type?: number
+  currency_id?: number
+  currency?: number
+  integration_status?: number
+  status?: boolean
+  lan: string
+}
+export type GetProductListV2 = BaseRequest & {
+  game_type?: number
+  code?: string
+  title?: string
+  keyword?: string
+  lan?: string
+  integration_id: number | string
+  product_code: number | string
+}
+export type GetProductGameList = BaseRequest & {
+  code?: string
+  name?: string
+  game_type?: number
+  status?: boolean
+  lan?: string
+  integration_id?: number
+  product_code?: string
+  keyword?: string
+}
+
+export type ProductCustomImageFormV2 = {
+  is_custom_image: any
+  custom_image: string
+  path?: File | string
+  game_name: string
+}
+
+export type ProductCustomFormV2 = {
+  integration_id: string | number
+  product_code: string | number
+  game_type?: string | number
+  game_code: string | number
+  customize: {
+    language_code: string
+    is_custom_image: boolean
+    custom_image: string
+    path?: File | string
+  }[]
+}
+
+export type UploadProductImages = {
+  integration_id: string | number
+  product_code: string | number
+  game_type?: string | number
+  language_code: string
+  image: File
+}
+
+export type SetGameTypeFormV2 = {
+  use_tab_image: boolean
+  use_square_image: boolean
+  use_wide_image: boolean
+  tab_image?: string
+  square_image?: string
+  wide_image?: string
+  tab_path?: File | string
+  square_path?: File | string
+  wide_path?: File | string
+  product_name: string
+}
+
+export type GetAgentProductListV2 = BaseRequest & {
+  agent_id?: number
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  game_type?: number
+  currency_id?: number
+  currency?: number
+  integration_status?: number
+  status?: boolean
+  is_active?: boolean
+  lan: string
+}
+
+export type GetEntranceMapList = BaseRequest & {
+  integration_id?: number
+  product_code?: string
+  product_name?: string
+  code?: string
+  game_type?: number
+  lan?: string
+}
+
+export type ProductSort = BaseRequest & {
+  game_type?: GAME_TYPE.Enums
+  product_name?: string
+  keyword?: string
+  lan: string
+  product_code?: number
+  integration_id?: number
+}
+
+export type SetGameTypeV2 = {
+  game_type: number
+  integration_id: number
+  product_code: number
+  position: number
 }
 
 export type SetGameStatus = {
@@ -994,6 +1137,7 @@ export type GetPromotionList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  prizeType?: PRIZE_TYPE.Enums
   start?: number
   end?: number
   status?: string
@@ -1007,12 +1151,30 @@ export type PromotionInfo = {
 }
 
 export type PromotionRewardItem = {
+  amount: number
+  condition: number
   currency: string
-  condition: number | string
-  type: PROMOTION_REWARD_TYPE.Enums
-  amount: number | string
-  limit?: number | string
+  free_round_setting: FreeRoundSettingItem[]
+  level: number
+  limit: number
+  negative_profit_condition?: number
+  negative_profit_type?: number
+  type: number
 }
+
+export type FreeRoundSettingItem = {
+  begin_date: number
+  bet_per_line: string
+  channel_code: string
+  currency_id: number
+  end_date: number
+  game_code: string
+  integration_id: number
+  product_code: number
+  remark?: string
+  rounds: number
+}
+
 export type PromotionLevelItem = {
   level: number
   currency: { currency: string; currency_id: number; condition: string | number; amount: string | number }[]
@@ -1025,38 +1187,27 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
-  content_setting: PromotionInfo[]
-  mode: string
-  type: EVENT_TYPE.Enums
-  category: CATEGORY_TYPE.Enums
-  offer_type: PROMO_TIME.Enums
+  allow_same_ip?: boolean
+  audit_rate: number
+  auto_payout: boolean
+  block_label_ids: number[]
+  category: number
+  end_date: string
+  game_type?: number[]
+  info: PromotionInfo[]
+  member_levels: number[]
+  offer_type: number
+  payment_gateway: number[]
+  prize_type: number
+  product_code?: number[]
+  reward: PromotionRewardItem[]
+  settlement_target?: number
+  settlement_type?: number
+  settlement_week?: number
   show: boolean
   start_date: string
-  end_date: string
-  allow_same_ip: boolean
-  auto_payout: boolean
-  audit_rate: number
-  info: PromotionInfo[]
-  block_label_ids: number[]
-  member_levels: number[]
-  reward: PromotionRewardItem[]
-  rewardType?: PROMOTION_REWARD_TYPE.Enums
-  settlement_type?: SETTLEMENT_CYCLE.Enums
-  settlement_week?: number
-  game_type?: number[]
-  product_code?: number[]
-  levelData: PromotionLevelItem[]
-  choice_game_type: number
-  show_component: boolean
-  bankCardTags?: number[]
-  electronicWallet?: number[]
-  ExternalChannelTags?: number[]
-  cryptoWalletTags?: number[]
-  cryptoWalletThirdTags?: number[]
-  thirdPayment?: number[]
-  filteredGatewayList?: promotionGatewayItem[]
-  payment_gateway?: number[]
-  wallet_type?: BONUS_WALLET_TYPE.Enums
+  type: number
+  wallet_type: number
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -1077,6 +1228,7 @@ export type GetPromotionReviewList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  prizeType?: PRIZE_TYPE.Enums
   memberAccount: string
   start?: number
   end?: number
@@ -1084,6 +1236,71 @@ export type GetPromotionReviewList = BaseRequest & {
 
 export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
+}
+
+export type InvitationBonusInfo = {
+  language: LANGUAGE_TYPE.Enums
+  title: string
+  description_page: string
+  images: string
+}
+export type InvitationBonusLevel = {
+  level_name: string
+  level: number
+  active_member_count: number | string
+  rewards: {
+    currency_id: number
+    reward_amount: number | string
+  }[]
+}[]
+export type AddInvitationBonusItem = {
+  content_setting: PromotionInfo[]
+  settlement_enabled: boolean
+  start_date: string
+  end_date: string
+  period_start_at: string
+  period_end_at: string
+  payout_method: number
+  turnover_rate: number
+  i18n: InvitationBonusInfo[]
+  labels: number[]
+  levelData: InvitationBonusLevel
+  levels: InvitationBonusLevel
+  metrics: {
+    currency_id: number
+    valid_bet: number | string
+    deposit: number | string
+  }[]
+}
+
+export type UpdateInvitationBonusItem = AddInvitationBonusItem & {
+  id?: number
+}
+
+export type GetInvitationBonusList = BaseRequest & {
+  settlement_enabled?: boolean | number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+
+export type GetInvitationBonusEventList = BaseRequest & {
+  payout_method?: number
+  rewardType?: number
+  start_time?: number | string
+  end_time?: number | string
+  start?: number | string
+  end?: number | string
+  status?: string
+}
+export type GetInvitationBonusDetail = BaseRequest & {
+  campaign_id: number
+  event_id: number
+  entry_id: number
+  parent_id: number
+  active_member_count: number
 }
 
 export type CollaborationContent = {
@@ -1255,7 +1472,7 @@ export type GetMemberBettingReport = BaseRequest & {
 
 export type GetAgencyManagementList = BaseRequest & {
   id: number
-  agent: string
+  agentId: string
   agentAccount: string
   agentName: string
   contact_person: string
@@ -1281,6 +1498,10 @@ export type GetAgencyManagementDetail = {
   is_ban: boolean
   unbind_2fa: boolean
   currency_ids: number[]
+}
+
+export type GetAuroraAgentList = BaseRequest & {
+  auroraAdminAgentAccount: string
 }
 
 export type GetMemberLevelDetail = {
@@ -1473,6 +1694,7 @@ export type GetCommissionDetailList = BaseRequest & {
   currency?: string
   rewardType?: number
   wallet_type: BONUS_WALLET_TYPE.Enums
+  calculate_type?: number
   start: number
   end: number
 }
@@ -1520,6 +1742,10 @@ export type GetCommissionSettingList = BaseRequest & {
   start_at?: string
   end_at?: string
   wallet_type: BONUS_WALLET_TYPE.Enums
+  calculate_type: number
+  lang?: string
+  start: number
+  end: number
 }
 
 export type GetReferralCommissionSettingList = BaseRequest & {
@@ -1536,6 +1762,7 @@ export type GetReferralCommissionSettingList = BaseRequest & {
   rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
   level: number
   calculate_type: number
+  wallet_type: number
 }
 
 export type TypeNewBannerForm = {
@@ -1646,22 +1873,44 @@ export type CmsSettingItem = {
   comfirm_button_lang: CmsLangTitle
   reject_button_lang: CmsLangTitle
   pop_up_content: string
+  arrangement_row_pc: number
+  arrangement_row_mob: number
+  product_entrance_type: number | string
+  product_integration_id: number | string
+  product_type: number | string
+  product_code: number | string
 }
 
 export type CmsEntranceItem = {
-  type: CMS_ENTRANCE_TYPE.Enums
+  type: CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums
   payload: {
+    sort?: number // 排序由小到大
+    nested_entrance?: CmsEntranceItem[] // 嵌套 entrance
+    page?: CmsPageItem[] // 嵌套 page
+    row_show?: number // 每列數量
+    row_num?: number // 列數
+    alt_tag?: string
+    title?: string
+    game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
+    game_type_id?: GAME_TYPE.Enums | number
     product_code?: number
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     game_code?: string
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_INTERNALPAGE.Enums
     did?: string
+    cms_product_category_id?: number
+    product_entrance_type?: number | string
+    product_integration_id?: number | string
   }
   lang: CmsLangTitle
+  imgFileName?: string
   img: string
+  img_path?: string
+  img_base64?: string
   is_editable: boolean
+  sort: number
 }
 
 export type CmsPageItem = {
@@ -1694,6 +1943,28 @@ export type KycSetting = {
   lang: KycSettingLangItem[]
 }
 
+export type PutPixelCodes = {
+  pixel_codes: {
+    type: PIXEL_CODE_TYPE.Enums
+    content: string
+    is_enabled: boolean
+  }[]
+}
+
+export type PatchPixelCodes = {
+  type: PIXEL_CODE_TYPE.Enums
+  is_enabled: boolean
+}
+
+export type PutSiteVerification = {
+  file_name: string
+  storage_key: string
+}
+
+export type DeleteSiteVerification = {
+  id: number
+}
+
 export type PutSettings = {
   // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
@@ -1718,10 +1989,12 @@ export type PutSettings = {
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   withdraw_kyc_verify: number
 }
+
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums
   product_code: number
   keyword: string
+  lan: string
 }
 
 export type webSiteLanguageSetting = BaseRequest & {
@@ -1753,10 +2026,240 @@ export type webSiteRegSetting = BaseRequest & {
   sort: number
   disable: boolean
 }
+export type webSiteRegSettingRule = BaseRequest & {
+  id: number
+  column_rule: {
+    enabled: boolean
+    maxLength: number
+    minLength: number
+    requireNumber: boolean
+    requireUpperLowerCase: boolean
+    requireSpecialChar: boolean
+  }
+}
 
 export type GetCollaborationDomain = BaseRequest & {
   member_id: number
   title: string
   offset: number
   size: number
+}
+
+export type ShareholderProxyLevelItem = {
+  level: number
+  required_members: number | string
+  rate: number | string
+}
+
+export type ShareholderCurrencySetting = {
+  currency_id: number
+  currency_code: string
+  total_deposit: number | string
+  total_valid_bet: number | string
+  commission_cap: number | string
+}
+export type ShareholderInfo = {
+  language: LANGUAGE_TYPE.Enums
+  description_page: string
+}
+export type AddShareholderProxyItem = {
+  settlement_enabled: boolean
+  show_agent_details: boolean
+  payout_method: number
+  turnover_rate: number
+  i18n: ShareholderInfo[]
+  settlement_cycle?: SETTLEMENT_CYCLE.Enums
+  settlement_day?: number
+  levelData: ShareholderProxyLevelItem[]
+  metrics: ShareholderCurrencySetting[]
+  base_rate: number
+  rate_decay: number
+  active_levels: ShareholderProxyLevelItem[]
+  rate_base: number
+}
+
+export type UpdateShareholderProxyItem = AddShareholderProxyItem & {
+  id?: number
+}
+
+export type getShareholdersAccountSettings = BaseRequest & {
+  account?: string
+  member_id?: number
+  tier?: number
+  start_time?: string
+  end_time?: string
+  start?: number
+  end?: number
+  status?: string
+}
+
+export type GetShareholdersDetailList = BaseRequest & {
+  memberAccount?: string
+  currency?: string
+  start: number
+  end: number
+}
+
+export type GetShareholdersDetails = BaseRequest & {
+  id?: number | string
+  group_name?: string
+  currency?: string
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
+export type ShareholdersCancell = BaseRequest & {
+  id?: string
+  currency_id?: string
+  dispatch_type?: string
+}
+
+export type ShareholdersDistribution = BaseRequest & {
+  id?: number
+  event_id?: number | string
+  entry_id?: number | string
+  force?: boolean
+}
+export type GetShareholderNested = BaseRequest & {
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
+
+export type GetShareholderStatistics = {
+  currency_id?: number
+  game_type?: number
+  valid_bet?: number | string
+  prize_amount: number | string
+  profit: number | string
+}
+
+export type GetAuroraOverviewReportList = BaseRequest & {
+  auroraAdminAgentAccount: string
+  start: number
+  end: number
+}
+
+export type GetMemberAgentQuotaList = BaseRequest & {
+  code: string
+  account: string
+  currency_id: number
+  type: number
+  start: number
+  end: number
+}
+
+export type GetMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+}
+
+export type EditMemberAgentQuota = BaseRequest & {
+  member_account: string
+  currency_id: number
+  type: number
+  amount: number
+}
+export type GetReferralWheel = {
+  date?: string
+}
+
+export type GetReferralWheelSpinCountLog = {
+  member_account?: string
+  action?: string
+  referral_wheel_id?: string
+  start_time?: string
+  end_time?: string
+}
+
+export type PutReferralWheelMemberSpinCount = {
+  spin_count: number
+  referral_wheel_id: number
+  remark: string
+}
+
+export type GetReferralWheelMember = {
+  member_account?: string
+  size?: string
+  page?: string
+}
+export type GetAgentWagerGameHistory = BaseRequest & {
+  code: string
+  productCode: number
+}
+
+export type GetRiskControl = {
+  settings: {
+    currency_id: number
+    is_enabled: boolean
+    is_first_withdrawal?: boolean
+    is_bonus_before?: boolean
+    is_withdrawal_gt_deposit?: boolean
+    is_amount_threshold?: boolean
+    withdrawal_amount_threshold?: number
+  }[]
+}
+
+export type GetFreeRound = {
+  begin_date?: number
+  currency_id?: number
+  end_date?: number
+  game_code?: string
+  member_account?: string
+  offset?: number
+  product_code?: string
+  size?: number
+  status?: number
+}
+
+export type GetFreeRoundGamesBetScales = {
+  currency_id: number
+  game_code: string
+  product_code: number
+  channel_code: string
+}
+
+export type AddFreeRound = {
+  begin_date: number
+  bet_per_line: string
+  currency_id: number
+  end_date: number
+  game_code: string
+  member_id: number
+  product_code: number
+  remark: string
+  rounds: number
+}
+
+export type getWarningList = BaseRequest & {
+  id?: number
+  setting_id?: number
+  agent_id?: number
+  currency_id?: number
+  schedule_type?: number
+  schedule_trigger_time?: string
+  alert_interval_hour?: string
+  alert_interval_min?: string
+  lower_limit?: number | string
+  upper_limit?: number | string
+  notification_message?: string
+  is_enabled?: boolean
+  last_executed_at: undefined | string
+  exclude_list: {
+    setting_id: number
+    member_id: number
+    member_account: string
+  }[]
+}
+export type getWarningDetail = BaseRequest & {
+  id: number
+  setting_id: number
+  created_at?: string
+  member_account?: string
+  memberAccount?: string
+  reason_type?: number
+  status?: number
+  start?: number | string
 }

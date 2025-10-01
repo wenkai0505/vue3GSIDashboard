@@ -334,6 +334,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { useEnv } from "src/hook/useEnv"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -357,6 +358,8 @@
   const { permission } = usePermission()
   const isLoading = ref(false)
   const splitterModel = ref(100)
+  const { envData, removePrefixDeep } = useEnv()
+  const { VITE_APP_BASE_API, VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
 
   const languageList = computed(() => {
     const languageList = siteStore.langList
@@ -418,6 +421,10 @@
 
   async function setSettings() {
     cmsForm.value.setting.pop_up_img = cmsForm.value.setting.pop_up_img.filter((item) => item !== "")
+    cmsForm.value.setting.product_entrance_type = 0
+    cmsForm.value.setting.product_integration_id = 0
+    /*let payload = removePrefixDeep(cmsForm.value, `${VITE_APP_DYNAMIC_RESOURCE_URL}/`)
+    payload = removePrefixDeep(payload, `${VITE_APP_BASE_API}/`)*/
 
     await Promise.all([putSettings(form), editCmsItem(cmsForm.value)])
       .then(([webSiteRes, cmsRes]) => {
@@ -471,6 +478,8 @@
           img: ""
         }
       ]
+      cmsForm.value.setting.product_entrance_type = 0
+      cmsForm.value.setting.product_integration_id = 0
       await search(cmsForm.value)
       if (!status.value) {
         $q.notify({
@@ -699,8 +708,8 @@
       }
     }
     .enable {
-      width: 8.5rem;
-      height: 3.0625rem;
+      width: fit-content;
+      height: fit-content;
       border: 1px solid #c2c2ca;
       border-radius: 6px;
       padding-right: 45px;

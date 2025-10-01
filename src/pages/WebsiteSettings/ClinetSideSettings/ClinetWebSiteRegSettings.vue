@@ -20,7 +20,7 @@
               />
             </div>
           </q-card-section>
-          <q-card-section class="row q-mb-md">
+          <q-card-section class="row">
             <div class="custom-select-box">
               <div class="q-mr-md">{{ $t("website_settings_reg.register_card") }}</div>
 
@@ -33,12 +33,25 @@
               />
             </div>
           </q-card-section>
-          <q-card-section class="row q-mb-md">
+          <q-card-section class="row">
             <div class="custom-select-box">
               <div class="q-mr-md">{{ $t("website_settings_reg.bank_card_cannot_edited") }}</div>
 
               <q-toggle
                 v-model="settingForm.member_bank_edit"
+                color="green"
+                :false-value="1"
+                :true-value="0"
+                keep-color
+              />
+            </div>
+          </q-card-section>
+
+          <q-card-section class="row q-mb-lg">
+            <div class="custom-select-box">
+              <div class="q-mr-md">{{ $t("website_settings_reg.member_as_agents") }}</div>
+              <q-toggle
+                v-model="settingForm.auto_be_member_agent"
                 color="green"
                 :false-value="0"
                 :true-value="1"
@@ -79,6 +92,16 @@
                           </div>
                           <div class="lines title" style="width: 150px">
                             {{ $t(`website_settings_reg.${item.column_name}`) }}
+                            <q-btn
+                              v-if="item.column_name === 'account' || item.column_name === 'password'"
+                              flat
+                              fab-mini
+                              icon="settings"
+                              color="secondary"
+                              @click="onSetetingRule(item.column_name, item.id)"
+                            >
+                              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                            </q-btn>
                           </div>
                           <div class="lines title" v-for="(value, key) in item.lang" :key="key" style="width: 120px">
                             <span>
@@ -99,7 +122,9 @@
                           <span>{{ $t("website_settings_reg.view") }}</span>
                         </div>
                       </div>
+                      <!-- 會員註冊頁  -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 會員註冊頁 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.player_register_required"
@@ -108,13 +133,17 @@
                             :true-value="true"
                             keep-color
                             :disable="item.disable"
-                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
+                            v-if="
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
+                            "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_register_display', value)
                             "
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 會員註冊頁 - 顯示 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.player_register_display"
@@ -123,7 +152,10 @@
                             :true-value="true"
                             keep-color
                             :disable="item.disable"
-                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
+                            v-if="
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
+                            "
                             @update:model-value="
                               (value) =>
                                 updateDisplayStatus(item.id, 'player_register_required', value, item.column_name)
@@ -146,7 +178,9 @@
                           <span>{{ $t("website_settings_reg.editable") }}</span>
                         </div>
                       </div>
+                      <!-- 會員中心 -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 會員中心 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.player_center_required"
@@ -162,7 +196,9 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf' &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_center_display', value)
@@ -170,6 +206,7 @@
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 會員中心 - 顯示 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.player_center_display"
@@ -183,7 +220,8 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf'
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'player_center_required', value, item.column_name)
@@ -191,6 +229,7 @@
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 會員中心 - 可編輯 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.player_center_edit"
@@ -206,7 +245,9 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf' &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                           />
                           <span v-else>-</span>
@@ -224,7 +265,9 @@
                           <span>{{ $t("website_settings_reg.view") }}</span>
                         </div>
                       </div>
+                      <!-- 後台新增會員 -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 後台新增會員 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.agent_create_required"
@@ -235,12 +278,14 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_create_display', value)"
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 後台新增會員 - 顯示 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.agent_create_display"
@@ -251,7 +296,8 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'agent_create_required', value, item.column_name)
@@ -275,7 +321,9 @@
                           <span>{{ $t("website_settings_reg.editable") }}</span>
                         </div>
                       </div>
+                      <!-- 後台編輯會員 -->
                       <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <!-- 後台編輯會員 - 必填 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.agent_edit_required"
@@ -290,12 +338,14 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_edit_display', value)"
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 後台編輯會員 - 顯示 -->
                         <div class="radios lines">
                           <q-toggle
                             v-model="item.agent_edit_display"
@@ -315,6 +365,7 @@
                           />
                           <span v-else>-</span>
                         </div>
+                        <!-- 後台編輯會員 - 可編輯 -->
                         <div class="radios">
                           <q-toggle
                             v-model="item.agent_edit_edit"
@@ -329,7 +380,9 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP &&
+                              item.column_name !== 'cpf' &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.UID
                             "
                           />
                           <span v-else>-</span>
@@ -350,6 +403,87 @@
       </q-form>
     </template>
   </q-splitter>
+  <!-- 設定彈窗 -->
+  <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="24.5rem">
+    <template #label>
+      <div v-if="dialogData.edit.colum === 'account'">{{ $t("website_settings.account_composition_settings") }}</div>
+      <div v-else>{{ $t("website_settings.password_composition_settings") }}</div>
+    </template>
+    <template #mainContent>
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-2">{{ $t("btn.settings") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-toggle
+            v-model="dialogData.edit.column_rule.enabled"
+            :color="dialogData.edit.column_rule.enabled ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-item-center">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.character_length") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-input
+            v-model="dialogData.edit.column_rule.minLength"
+            outlined
+            type="text"
+            @keypress="onlyAllowNumbers"
+            class="custom-rate-input"
+          />
+          <span class="q-mr-md q-ml-md">~</span>
+          <q-input
+            v-model="dialogData.edit.column_rule.maxLength"
+            outlined
+            type="text"
+            @keypress="onlyAllowNumbers"
+            class="custom-rate-input"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-flex q-item-center">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.include_upper_letters") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-toggle
+            v-model="dialogData.edit.column_rule.requireUpperLowerCase"
+            :color="dialogData.edit.column_rule.requireUpperLowerCase ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-flex q-item-center">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.include_numbers") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-toggle
+            v-model="dialogData.edit.column_rule.requireNumber"
+            :color="dialogData.edit.column_rule.requireNumber ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+      <div class="row q-mb-md q-ml-sm q-flex q-item-center" v-if="dialogData.edit.colum === 'password'">
+        <div class="col-12 col-sm-4">{{ $t("website_settings.include_special_characters") }}</div>
+        <div class="col-12 col-sm-6 rate">
+          <q-toggle
+            v-model="dialogData.edit.column_rule.requireSpecialChar"
+            :color="dialogData.edit.column_rule.requireSpecialChar ? 'positive' : 'negative'"
+            :false-value="false"
+            :true-value="true"
+            stack-label
+            size="lg"
+          />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -360,13 +494,21 @@
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "src/stores/siteStore"
   import { getSettings, putSettings } from "src/api/common"
-  import { getWebSiteRegSetting, updateWebSiteRegSetting } from "src/api/webSiteSetting"
+  import {
+    getWebSiteRegSetting,
+    updateWebSiteRegSetting,
+    getWebSiteRegSettingRule,
+    updateWebSiteRegSettingRule
+  } from "src/api/webSiteSetting"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import { REGMETHOD, MEMBER_COLUMN_NAME, LANGUAGE_TYPE, REGISTER_METHOD } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
   import { storeToRefs } from "pinia"
   import { VueDraggableNext } from "vue-draggable-next"
+  import { useDialog } from "@/hook/useDialog"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import DialogComp from "@/components/dialogs/index.vue"
 
   type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
@@ -380,6 +522,123 @@
   const splitterModel = ref(100)
   const disabledDrag = ref(false)
 
+  const dialogData = reactive({
+    edit: {
+      colum: "",
+      id: 0,
+      column_rule: {
+        enabled: false,
+        maxLength: 10,
+        minLength: 8,
+        requireNumber: false,
+        requireUpperLowerCase: false,
+        requireSpecialChar: false
+      }
+    }
+  })
+  function onlyAllowNumbers(e: KeyboardEvent) {
+    const char = String.fromCharCode(e.keyCode)
+    if (!/[0-9]/.test(char)) {
+      e.preventDefault()
+    }
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    edit: {
+      dialogLabelI18nKey: "btn.tag_settings",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit
+    }
+  })
+  const {
+    dialog: editDialog,
+    openDialog: openEditDialog,
+    loading: editLoading,
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading,
+    closeDialog: closeEditDialog
+  } = useDialog()
+
+  async function handleEdit() {
+    openEditLoading()
+    if (dialogData.edit.colum === "account") {
+      if (dialogData.edit.column_rule.minLength < 8 || dialogData.edit.column_rule.maxLength > 25) {
+        $q.notify({
+          type: "negative",
+          message: t("website_settings.account_rule"),
+          position: "top",
+          timeout: 300
+        })
+
+        closeEditLoading()
+        return
+      }
+    } else if (dialogData.edit.colum === "password") {
+      if (dialogData.edit.column_rule.minLength < 8 || dialogData.edit.column_rule.maxLength > 20) {
+        $q.notify({
+          type: "negative",
+          message: t("website_settings.password_rule"),
+          position: "top",
+          timeout: 300
+        })
+
+        closeEditLoading()
+        return
+      }
+    }
+    const res = await updateWebSiteRegSettingRule(dialogData.edit)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeEditDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+
+    closeEditLoading()
+  }
+  async function onSetetingRule(colum: string, id: number) {
+    dialogData.edit.colum = colum
+    dialogData.edit.id = id
+    openEditDialog()
+    const res = await getWebSiteRegSettingRule(id)
+
+    if (res.code === 0) {
+      dialogData.edit.column_rule.enabled = res.data.column_rule.enabled ? res.data.column_rule.enabled : false
+      dialogData.edit.column_rule.maxLength = res.data.column_rule.maxLength ? res.data.column_rule.maxLength : 10
+      dialogData.edit.column_rule.minLength = res.data.column_rule.minLength ? res.data.column_rule.minLength : 8
+      dialogData.edit.column_rule.requireNumber = res.data.column_rule.requireNumber
+        ? res.data.column_rule.requireNumber
+        : false
+      dialogData.edit.column_rule.requireUpperLowerCase = res.data.column_rule.requireUpperLowerCase
+        ? res.data.column_rule.requireUpperLowerCase
+        : false
+      dialogData.edit.column_rule.requireSpecialChar = res.data.column_rule.requireSpecialChar
+        ? res.data.column_rule.requireSpecialChar
+        : false
+
+      openEditDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
   // 註冊類型
   const { numberEnumToArray } = useCommon()
 
@@ -392,30 +651,45 @@
     })
   )
   const form = ref<Response.GetRegSettings[]>([])
-  const settingForm = ref<{ register_method: number; member_bank_register: number; member_bank_edit: number }>({
+  const settingForm = ref<{
+    register_method: number
+    member_bank_register: number
+    member_bank_edit: number
+    auto_be_member_agent: number
+  }>({
     register_method: 0,
     member_bank_register: 0,
-    member_bank_edit: 0
+    member_bank_edit: 0,
+    auto_be_member_agent: 0
   })
   async function setSettings() {
-    console.log(form.value)
-
-    // 推薦人、推薦碼只能打開一個
+    // 會員註冊頁推薦人、推薦碼只能打開一個
     const tempForm = form.value.filter(
       (e) =>
         e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT || e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE
     )
-
     if (tempForm.length === 2) {
-      const hasTrueInFirst = Object.values(tempForm[0]).some((value) => typeof value === "boolean" && value === true)
+      /*const hasTrueInFirst = Object.values(tempForm[0]).some((value) => typeof value === "boolean" && value === true)
 
-      if (hasTrueInFirst) {
-        const secondObj = tempForm[1]
-        for (const key in secondObj) {
-          const k = key as keyof Response.GetRegSettings
-          if (typeof secondObj[k] === "boolean") {
-            ;(secondObj[k] as boolean) = false
+        if (hasTrueInFirst) {
+          const secondObj = tempForm[1]
+          for (const key in secondObj) {
+            const k = key as keyof Response.GetRegSettings
+            console.log(k)
+
+            if (typeof secondObj[k] === "boolean") {
+              ;(secondObj[k] as boolean) = false
+            }
           }
+        }*/
+      const refAccount = tempForm.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT)
+      const inviteCode = tempForm.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE)
+      if (refAccount && inviteCode) {
+        const isRefActive = refAccount.player_register_required === true || refAccount.player_register_display === true
+
+        if (isRefActive) {
+          inviteCode.player_register_required = false
+          inviteCode.player_register_display = false
         }
       }
     }
@@ -460,6 +734,9 @@
         console.log(regData.data)
         form.value = regData.data
 
+        // 過濾掉 column_name 為 "registered_ip" 的項目
+        form.value = form.value.filter((item) => item.column_name !== "registered_ip")
+
         const validLanguagesSet = new Set(langList.value.map((item) => item.label))
 
         form.value = form.value.map((item) => {
@@ -495,6 +772,11 @@
         settingForm.value.register_method = settingData.data.register_method
         settingForm.value.member_bank_register = settingData.data.member_bank_register
         settingForm.value.member_bank_edit = settingData.data.member_bank_edit
+
+        settingForm.value.auto_be_member_agent = settingData.data.auto_be_member_agent
+          ? settingData.data.auto_be_member_agent
+          : 0
+
         updateRegisterMethod()
 
         isLoading.value = false
@@ -787,5 +1069,22 @@
   .drag-container {
     // display: flex;
     flex-wrap: wrap;
+  }
+
+  .rate {
+    display: flex;
+    align-items: center;
+    span {
+      font-size: 18px;
+    }
+  }
+  .custom-rate-input {
+    width: 30%;
+    ::v-deep(.q-field__control) {
+      height: 2.5rem;
+    }
+  }
+  .q-item-center {
+    align-items: center;
   }
 </style>
