@@ -1823,7 +1823,8 @@ export default {
     "start_date_cannot_than_today": "শুরুর তারিখ আজকের আগে হতে পারবে না",
     "please_enter_id": "Sila masukkan nombor ID",
     "please_enter_expiry_date": "Sila masukkan tarikh luput ID",
-    "image_upload_failed": "ছবি আপলোড ব্যর্থ হয়েছে"
+    "image_upload_failed": "ছবি আপলোড ব্যর্থ হয়েছে",
+    "please_select_kyc_review": "অনুগ্রহ করে KYC যাচাই নির্বাচন করুন"
   },
   "page_log_type": {
     "general_agent_management": "মাস্টার অ্যাকাউন্ট ব্যবস্থাপনা",
@@ -2661,6 +2662,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "",
+    "A_JENKINS_BUILD_ERROR": "",
     "A_MEMBER_EXIST": "",
     "A_MEMBER_NOT_EXIST": "",
     "A_MEMBER_MAIL_READED": "",
@@ -2804,6 +2806,8 @@ export default {
     "P_OTP_NOT_FOUND": "",
     "P_OTP_CODE_NOT_MATCH": "",
     "CORE_SEARCH_RANGE_EXCEED": "",
-    "P_DEPOSIT_DISABLED": ""
+    "P_DEPOSIT_DISABLED": "",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": ""
   }
 };

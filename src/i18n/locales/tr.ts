@@ -1820,7 +1820,8 @@ export default {
     "start_date_cannot_than_today": "",
     "please_enter_id": "",
     "please_enter_expiry_date": "",
-    "image_upload_failed": ""
+    "image_upload_failed": "",
+    "please_select_kyc_review": ""
   },
   "page_log_type": {
     "general_agent_management": "",

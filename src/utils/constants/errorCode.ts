@@ -42,6 +42,10 @@ export enum Enums {
 
   /** JENKINS 觸發錯誤  */
   A_JENKINS_BUILD_ERROR = 311001,
+  /** KYC 圖片數量達到上限 */
+  P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED = 409011,
+  /** 首次存款金額不符合要求 */
+  P_INVALID_FIRST_DEPOSIT_AMOUNT = 407024,
 
   /*代理登入相關*/
   A_MEMBER_EXIST = 301001,
@@ -333,6 +337,8 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.M_OLD_PASSWORD_IS_NOT_CORRECT]: "error_message.M_OLD_PASSWORD_IS_NOT_CORRECT",
 
   [Enums.A_JENKINS_BUILD_ERROR]: "error_message.A_JENKINS_BUILD_ERROR",
+  [Enums.P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED]: "error_message.P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED",
+  [Enums.P_INVALID_FIRST_DEPOSIT_AMOUNT]: "error_message.P_INVALID_FIRST_DEPOSIT_AMOUNT",
   [Enums.A_MEMBER_EXIST]: "error_message.A_MEMBER_EXIST",
   [Enums.A_MEMBER_NOT_EXIST]: "error_message.A_MEMBER_NOT_EXIST",
   [Enums.A_MEMBER_MAIL_READED]: "error_message.A_MEMBER_MAIL_READED",

@@ -1875,7 +1875,8 @@ export default {
     "start_date_cannot_than_today": "Ngày bắt đầu không được nhỏ hơn hôm nay",
     "please_enter_id": "Vui lòng nhập số CMND",
     "please_enter_expiry_date": "Vui lòng nhập ngày hết hạn CMND",
-    "image_upload_failed": "Tải ảnh thất bại"
+    "image_upload_failed": "Tải ảnh thất bại",
+    "please_select_kyc_review": "Vui lòng chọn kiểm duyệt KYC"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -2713,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Không nhập mật khẩu",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Mật khẩu mới và mật khẩu xác nhận khác nhau",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Mật khẩu cũ không đúng",
-    "A_JENKINS_BUILD_ERROR": "Việc triển khai thất bại, vui lòng thử lại",
+    "A_JENKINS_BUILD_ERROR": "Lỗi kích hoạt JENKINS",
     "A_MEMBER_EXIST": "Người dùng tồn tại",
     "A_MEMBER_NOT_EXIST": "Người dùng không tồn tại",
     "A_MEMBER_MAIL_READED": "Người dùng đã đọc thư",
@@ -2773,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "Khóa bộ đệm cục bộ không hợp lệ",
     "LocalCacheSetCacheFailedErrorCode": "Cài đặt bộ đệm cục bộ không thành công",
     "LocalCacheInitKeyTypeErrorCode": "Lỗi kiểu khóa khởi tạo bộ đệm cục bộ",
-    "P_USER_IS_DISABLE": "Người dùng bị vô hiệu hóa",
+    "P_USER_IS_DISABLE": "Lỗi mạng, vui lòng liên hệ hỗ trợ khách hàng.",
     "P_USER_IS_BAN": "Người dùng bị chặn",
     "P_USER_PASSWORD_WRONG": "Tên người dùng hoặc mật khẩu sai",
     "P_USER_IS_SELF_EXCLUSION": "Người dùng tự loại trừ",
@@ -2857,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "Không tìm thấy OTP",
     "P_OTP_CODE_NOT_MATCH": "Mã OTP không khớp",
     "CORE_SEARCH_RANGE_EXCEED": "Phạm vi ngày tìm kiếm vượt quá giới hạn tháng ?",
-    "P_DEPOSIT_DISABLED": "Thành viên không thể gửi tiền"
+    "P_DEPOSIT_DISABLED": "Thành viên không thể gửi tiền",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Số lượng hình ảnh KYC đã đạt đến giới hạn trên",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu"
   }
 };
