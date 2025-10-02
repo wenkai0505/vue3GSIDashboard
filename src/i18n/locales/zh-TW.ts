@@ -609,7 +609,8 @@ export default {
     "saba_page": "沙巴專區",
     "agent_commission_report": "代理佣金報表",
     "seo_settings": "SEO相關設定",
-    "tracking_code_configuration": "追蹤代碼配置"
+    "tracking_code_configuration": "追蹤代碼配置",
+    "kyc_verification": "KYC驗證"
   },
   "btn": {
     "query": "篩選",
@@ -884,7 +885,8 @@ export default {
     "player_betting_status": "玩家自我投注限制狀態",
     "betting_amount_per_line": "每線投注金額",
     "end_time": "結束時間",
-    "start_time": "開始時間"
+    "start_time": "開始時間",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "支付方式",
@@ -1376,7 +1378,10 @@ export default {
     "freeze": "凍結",
     "alarm_time": "告警時間",
     "alarm_content": "告警內容",
-    "alarm_type": "告警類型"
+    "alarm_type": "告警類型",
+    "id_type": "ID類型",
+    "lock_time": "鎖定時間",
+    "locked_account": "鎖定帳號"
   },
   "seo": {
     "head": "head區塊自訂代碼",
@@ -1385,7 +1390,7 @@ export default {
     "event_homepage": "轉換追蹤事件碼_首頁",
     "event_deposit": "轉換追蹤事件碼_存款",
     "global": "全域自訂代碼",
-    "warning_text": "使用第三方腳本存在潛在風險，請站長自行驗證與確認腳本內容安全合規，若該三方腳本產生任何平台與玩家損失，GSI不承擔任何責任，若該三方腳本對平台系統產生了不穩定的情況，GSI有權關閉站台，並追討相關費用。",
+    "warning_text": "使用第三方腳本存在潛在風險，請站長自行驗證與確認腳本內容安全合規，若該三方腳本產生任何平台與玩家損失，平台服務商不承擔任何責任，若該三方腳本對平台系統產生了不穩定的情況，平台服務商有權關閉站台，並追討相關費用。",
     "website_title": "網站標題",
     "website_description": "網站描述",
     "website_thumbnail": "網站縮圖",
@@ -1867,7 +1872,11 @@ export default {
     "the_upper_alarm_limit": "告警上限不可低於告警下限",
     "the_upper_alarm_equal": "告警下限不可等於告警上限",
     "can_enter_characters": "最多只能輸入 {count} 個字！",
-    "start_date_cannot_than_today": "開始日期不可小於今天"
+    "start_date_cannot_than_today": "開始日期不可小於今天",
+    "please_enter_id": "請輸入證件號碼",
+    "please_enter_expiry_date": "請輸入證件到期日",
+    "image_upload_failed": "圖片上傳失敗",
+    "please_select_kyc_review": "請選取KYC審核"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -2420,7 +2429,10 @@ export default {
     "reviewing": "審核中",
     "verified": "已驗證",
     "rejected": "已拒絕",
-    "unsubmitted": "未提交"
+    "unsubmitted": "未提交",
+    "pending _review": "待審核",
+    "approved": "審核通過",
+    "rejecteds": "審核拒絕"
   },
   "kyc_common": {
     "title": "標題",
@@ -2433,7 +2445,32 @@ export default {
     "frontend_hidden": "在前台隱藏",
     "member_kyc_review": "會員KYC審核",
     "backend_kyc_upload": "後台KYC上傳",
-    "not_passed": "未通過"
+    "not_passed": "未通過",
+    "receipt_seq": "序號",
+    "phone_no": "電話號碼",
+    "current_address": "現住址",
+    "permanent_address": "永久地址",
+    "full_name": "全名",
+    "first_name": "名",
+    "middle_name": "中間名",
+    "last_name": "姓",
+    "nationality": "國籍",
+    "date_of_birth": "出生日期",
+    "place_birth": "出生地",
+    "id_type": "證件類型",
+    "id_number": "證件號碼",
+    "id_expired_date": "證件到期日",
+    "source_of_income": "收入來源",
+    "nature_work": "工作性質",
+    "KYC_profile": "KYC檔案",
+    "KYC_remark": "KYC備註",
+    "remark_for_member": "給會員的備註",
+    "KYC_review": "KYC審核",
+    "not_submitted": "未提交",
+    "pending_review": "待審核",
+    "under_review": "審核中",
+    "approved": "通過",
+    "rejected": "拒絕"
   },
   "website_settings_reg": {
     "account": "帳號",
@@ -2484,7 +2521,9 @@ export default {
     "income_source_details": "收入來源詳情",
     "member_as_agents": "会员注册自动成为代理",
     "cpf": "CPF",
-    "registered_ip": "註冊 IP"
+    "registered_ip": "註冊 IP",
+    "cert_expiry_date": "證件效期",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "男",
@@ -2637,7 +2676,13 @@ export default {
     "published": "已發佈",
     "processing": "處理中",
     "success": "處理成功",
-    "failed": "處理失敗"
+    "failed": "處理失敗",
+    "approved": "審核通過",
+    "rejected": "審核拒絕",
+    "verification_expired": "驗證過期",
+    "locked": "已鎖定",
+    "suspended": "已暫停",
+    "expired": "已過期"
   },
   "progress_status": {
     "not_started": "未開始",
@@ -2669,6 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "未指定密碼",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新密碼和確認密碼不同",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "舊密碼不正確",
+    "A_JENKINS_BUILD_ERROR": "部署失敗，請重新嘗試",
     "A_MEMBER_EXIST": "用戶存在",
     "A_MEMBER_NOT_EXIST": "用戶不存在",
     "A_MEMBER_MAIL_READED": "用戶已讀信件",

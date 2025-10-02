@@ -382,7 +382,7 @@ export default {
     "above_limit": "أعلى من الحد",
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "حد الشحن",
+    "stored_value_limit": "حد القيمة المخزنة",
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -600,7 +600,8 @@ export default {
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
     "saba_page": "منطقة صباح",
-    "agent_commission_report": "تقرير عمولة الوكيل"
+    "agent_commission_report": "تقرير عمولة الوكيل",
+    "kyc_verification": "تحقق KYC"
   },
   "btn": {
     "query": "المعلمات",
@@ -872,7 +873,8 @@ export default {
     "product_game_code": "رمز اللعبة",
     "product_game_name": "اسم اللعبة",
     "issue": "",
-    "player_betting_status": "حالة حد المراهنة الذاتي للاعب"
+    "player_betting_status": "حالة حد المراهنة الذاتي للاعب",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "بوابة الدفع",
@@ -1360,7 +1362,10 @@ export default {
     "freeze": "تجميد",
     "alarm_time": "وقت التنبيه",
     "alarm_content": "محتوى التنبيه",
-    "alarm_type": "نوع التنبيه"
+    "alarm_type": "نوع التنبيه",
+    "id_type": "نوع الهوية",
+    "lock_time": "وقت القفل",
+    "locked_account": "الحساب المقفل"
   },
   "seo": {},
   "message": {
@@ -1813,7 +1818,11 @@ export default {
     "the_upper_alarm_limit": "لا يمكن أن يكون الحد الأقصى للتنبيه أقل من الحد الأدنى للتنبيه",
     "the_upper_alarm_equal": "لا يمكن أن يكون الحد الأدنى للتنبيه مساوياً للحد الأقصى للتنبيه",
     "can_enter_characters": "لا يمكنك إدخال أكثر من {count} حرفًا!",
-    "start_date_cannot_than_today": "لا يمكن أن يكون تاريخ البدء قبل اليوم"
+    "start_date_cannot_than_today": "لا يمكن أن يكون تاريخ البدء قبل اليوم",
+    "please_enter_id": "الرجاء إدخال رقم الهوية",
+    "please_enter_expiry_date": "الرجاء إدخال تاريخ انتهاء الهوية",
+    "image_upload_failed": "فشل تحميل الصورة",
+    "please_select_kyc_review": "يرجى اختيار مراجعة KYC"
   },
   "page_log_type": {
     "general_agent_management": "إدارة الحسابات الرئيسية",
@@ -2366,7 +2375,10 @@ export default {
     "reviewing": "قيد المراجعة",
     "verified": "تم التحقق",
     "rejected": "مرفوض",
-    "unsubmitted": "غير مُقدَّم"
+    "unsubmitted": "غير مُقدَّم",
+    "pending _review": "قيد المراجعة",
+    "approved": "تمت الموافقة",
+    "rejecteds": "تم الرفض"
   },
   "kyc_common": {
     "title": "العنوان",
@@ -2379,7 +2391,32 @@ export default {
     "frontend_hidden": "إخفاء من الواجهة الأمامية",
     "member_kyc_review": "مراجعة KYC للعضو",
     "backend_kyc_upload": "رفع مستندات KYC من الخلفية",
-    "not_passed": "غير ناجح"
+    "not_passed": "غير ناجح",
+    "receipt_seq": "الرقم",
+    "phone_no": "رقم الهاتف",
+    "current_address": "العنوان الحالي",
+    "permanent_address": "العنوان الدائم",
+    "full_name": "الاسم الكامل",
+    "first_name": "الاسم الأول",
+    "middle_name": "الاسم الأوسط",
+    "last_name": "اسم العائلة",
+    "nationality": "الجنسية",
+    "date_of_birth": "تاريخ الميلاد",
+    "place_birth": "مكان الميلاد",
+    "id_type": "نوع الهوية",
+    "id_number": "رقم الهوية",
+    "id_expired_date": "تاريخ انتهاء الهوية",
+    "source_of_income": "مصدر الدخل",
+    "nature_work": "طبيعة العمل",
+    "KYC_profile": "ملف KYC",
+    "KYC_remark": "ملاحظة KYC",
+    "remark_for_member": "ملاحظة للعضو",
+    "KYC_review": "مراجعة KYC",
+    "not_submitted": "لم يتم الإرسال",
+    "pending_review": "في انتظار المراجعة",
+    "under_review": "قيد المراجعة",
+    "approved": "تم القبول",
+    "rejected": "مرفوض"
   },
   "website_settings_reg": {
     "account": "الحساب",
@@ -2430,7 +2467,9 @@ export default {
     "income_source_details": "تفاصيل مصدر الدخل",
     "member_as_agents": "الأعضاء يُسجلون كوكلاء تلقائيًا",
     "cpf": "CPF",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": "مدة صلاحية الشهادة",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "ذكر",
@@ -2583,7 +2622,12 @@ export default {
     "published": "تم النشر",
     "processing": "قيد المعالجة",
     "success": "نجاح",
-    "failed": "فشل"
+    "failed": "فشل",
+    "approved": "تمت الموافقة",
+    "rejected": "تم الرفض",
+    "locked": "التحقق منتهي الصلاحية",
+    "suspended": "مرفوض",
+    "expired": "معلق"
   },
   "progress_status": {
     "not_started": "",

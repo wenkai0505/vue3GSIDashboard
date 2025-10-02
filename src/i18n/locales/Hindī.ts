@@ -382,7 +382,7 @@ export default {
     "above_limit": "सीमा से अधिक",
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
-    "stored_value_limit": "रिचार्ज सीमा",
+    "stored_value_limit": "संग्रहीत मान सीमा",
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",
@@ -600,7 +600,8 @@ export default {
     "alert_settings": "चेतावनी सेटिंग्स",
     "sort_settings": "क्रम सेटिंग",
     "saba_page": "सबा क्षेत्र",
-    "agent_commission_report": "एजेंट कमीशन रिपोर्ट"
+    "agent_commission_report": "एजेंट कमीशन रिपोर्ट",
+    "kyc_verification": "KYC सत्यापन"
   },
   "btn": {
     "query": "क्वेरी",
@@ -872,7 +873,8 @@ export default {
     "product_game_code": "उत्पाद गेम कोड",
     "product_game_name": "उत्पाद गेम नाम",
     "issue": "समस्या / मुद्दा",
-    "player_betting_status": "खिलाड़ी सट्टा स्थिति"
+    "player_betting_status": "खिलाड़ी सट्टा स्थिति",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "भुगतान गेटवे",
@@ -1360,7 +1362,10 @@ export default {
     "freeze": "जमाना",
     "alarm_time": "चेतावनी समय",
     "alarm_content": "चेतावनी सामग्री",
-    "alarm_type": "चेतावनी प्रकार"
+    "alarm_type": "चेतावनी प्रकार",
+    "id_type": "आईडी प्रकार",
+    "lock_time": "लॉक समय",
+    "locked_account": "लॉक किया गया खाता"
   },
   "seo": {},
   "message": {
@@ -1812,7 +1817,11 @@ export default {
     "the_upper_alarm_limit": "चेतावनी की ऊपरी सीमा निचली सीमा से कम नहीं हो सकती",
     "the_upper_alarm_equal": "चेतावनी की निचली सीमा ऊपरी सीमा के बराबर नहीं हो सकती",
     "can_enter_characters": "आप अधिकतम {count} अक्षर ही दर्ज कर सकते हैं!",
-    "start_date_cannot_than_today": "प्रारंभ तिथि आज से पहले नहीं हो सकती"
+    "start_date_cannot_than_today": "प्रारंभ तिथि आज से पहले नहीं हो सकती",
+    "please_enter_id": "कृपया आईडी नंबर दर्ज करें",
+    "please_enter_expiry_date": "कृपया आईडी समाप्ति तिथि दर्ज करें",
+    "image_upload_failed": "छवि अपलोड विफल रही",
+    "please_select_kyc_review": "कृपया KYC समीक्षा चुनें"
   },
   "page_log_type": {
     "general_agent_management": "सामान्य एजेंट प्रबंधन",
@@ -2365,7 +2374,10 @@ export default {
     "reviewing": "समीक्षा कर रहे हैं",
     "verified": "सत्यापित",
     "rejected": "अस्वीकृत",
-    "unsubmitted": "अपलोड नहीं किया गया"
+    "unsubmitted": "अपलोड नहीं किया गया",
+    "pending _review": "समीक्षा लंबित",
+    "approved": "स्वीकृत",
+    "rejecteds": "अस्वीकृत"
   },
   "kyc_common": {
     "title": "शीर्षक",
@@ -2378,7 +2390,32 @@ export default {
     "frontend_hidden": "अग्रिम अंत छुपा हुआ",
     "member_kyc_review": "सदस्य केवाईसी समीक्षा",
     "backend_kyc_upload": "बैकेंड केवाईसी अपलोड",
-    "not_passed": "अस्वीकृत"
+    "not_passed": "अस्वीकृत",
+    "receipt_seq": "संख्या",
+    "phone_no": "फोन नंबर",
+    "current_address": "वर्तमान पता",
+    "permanent_address": "स्थायी पता",
+    "full_name": "पूरा नाम",
+    "first_name": "पहला नाम",
+    "middle_name": "मध्य नाम",
+    "last_name": "उपनाम",
+    "nationality": "राष्ट्रीयता",
+    "date_of_birth": "जन्म तिथि",
+    "place_birth": "जन्म स्थान",
+    "id_type": "आईडी प्रकार",
+    "id_number": "आईडी नंबर",
+    "id_expired_date": "आईडी समाप्ति तिथि",
+    "source_of_income": "आय का स्रोत",
+    "nature_work": "कार्य की प्रकृति",
+    "KYC_profile": "KYC प्रोफ़ाइल",
+    "KYC_remark": "KYC टिप्पणी",
+    "remark_for_member": "सदस्य के लिए टिप्पणी",
+    "KYC_review": "KYC समीक्षा",
+    "not_submitted": "प्रस्तुत नहीं किया गया",
+    "pending_review": "समीक्षा लंबित",
+    "under_review": "समीक्षा में",
+    "approved": "स्वीकृत",
+    "rejected": "अस्वीकृत"
   },
   "website_settings_reg": {
     "account": "खाता",
@@ -2429,7 +2466,9 @@ export default {
     "income_source_details": "आय स्रोत विवरण",
     "member_as_agents": "सदस्य एजेंट के रूप में",
     "cpf": "सीपीएफ",
-    "registered_ip": "पंजीकृत आईपी"
+    "registered_ip": "पंजीकृत आईपी",
+    "cert_expiry_date": "दस्तावेज़ की समाप्ति",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "पुरुष",
@@ -2582,7 +2621,12 @@ export default {
     "published": "प्रकाशित",
     "processing": "प्रसंस्करण",
     "success": "सफलता",
-    "failed": "विफल"
+    "failed": "विफल",
+    "approved": "स्वीकृत",
+    "rejected": "अस्वीकृत",
+    "locked": "सत्यापन की अवधि समाप्त",
+    "suspended": "अस्वीकृत",
+    "expired": "निलंबित"
   },
   "progress_status": {
     "not_started": "प्रारंभ नहीं हुआ",

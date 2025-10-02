@@ -388,7 +388,7 @@ export default {
     "above_limit": "Above Limit",
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "stored value limit",
+    "stored_value_limit": "Top Up Credit",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -609,7 +609,8 @@ export default {
     "saba_page": "Saba Page",
     "agent_commission_report": "Agent Commission Report",
     "seo_settings": "SEO Settings",
-    "tracking_code_configuration": "Tracking Code Configuration"
+    "tracking_code_configuration": "Tracking Code Configuration",
+    "kyc_verification": "KYC Verification"
   },
   "btn": {
     "query": "params",
@@ -884,7 +885,8 @@ export default {
     "player_betting_status": "Player Self-Betting Limit Status",
     "betting_amount_per_line": "Betting Amount Per Line",
     "end_time": "End Time",
-    "start_time": "Start Time"
+    "start_time": "Start Time",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Payment Gateway",
@@ -1376,7 +1378,10 @@ export default {
     "freeze": "Freeze",
     "alarm_time": "Alarm Time",
     "alarm_content": "Alarm Content",
-    "alarm_type": "Alarm Type"
+    "alarm_type": "Alarm Type",
+    "id_type": "ID Type",
+    "lock_time": "Lock Time",
+    "locked_account": "Locked Account"
   },
   "seo": {
     "head": "Custom Code in Head Section",
@@ -1385,7 +1390,7 @@ export default {
     "event_homepage": "Conversion Tracking Code_Home",
     "event_deposit": "Conversion Tracking Code_Deposit",
     "global": "Global Custom Code",
-    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the safety and compliance of the script content yourself. If the script causes any losses to the platform or players, GSI assumes no responsibility. If the script causes instability in the platform system, GSI reserves the right to shut down the site and pursue related costs.",
+    "warning_text": "Using third-party scripts carries potential risks. Please verify and confirm the script content is safe and compliant. If the script causes any losses to the platform or players, the platform provider assumes no responsibility. If the script causes instability in the platform system, the provider reserves the right to shut down the site and pursue related costs.",
     "website_title": "Website Title",
     "website_description": "Website Description",
     "website_thumbnail": "Website Thumbnail",
@@ -1867,7 +1872,11 @@ export default {
     "the_upper_alarm_limit": "The upper alarm limit cannot be lower than the lower alarm limit",
     "the_upper_alarm_equal": "The lower alarm limit cannot be equal to the upper alarm limit",
     "can_enter_characters": "You can enter up to {count} characters only!",
-    "start_date_cannot_than_today": "Start date cannot be earlier than today"
+    "start_date_cannot_than_today": "Start date cannot be earlier than today",
+    "please_enter_id": "Please enter ID number",
+    "please_enter_expiry_date": "Please enter ID expiry date",
+    "image_upload_failed": "Image upload failed",
+    "please_select_kyc_review": "Please select KYC review"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -2420,7 +2429,10 @@ export default {
     "reviewing": "Reviewing",
     "verified": "Verified",
     "rejected": "Rejected",
-    "unsubmitted": "Unsubmitted"
+    "unsubmitted": "Unsubmitted",
+    "pending _review": "Pending Review",
+    "approved": "Approved",
+    "rejecteds": "Rejected"
   },
   "kyc_common": {
     "title": "Title",
@@ -2433,7 +2445,32 @@ export default {
     "frontend_hidden": "Hide on the frontend",
     "member_kyc_review": "Member KYC Review",
     "backend_kyc_upload": "Backend KYC Upload",
-    "not_passed": "Not Passed"
+    "not_passed": "Not Passed",
+    "receipt_seq": "Receipt Seq",
+    "phone_no": "Phone No.",
+    "current_address": "Current Address",
+    "permanent_address": "Permanent Address",
+    "full_name": "Full Name",
+    "first_name": "First Name",
+    "middle_name": "Middle Name",
+    "last_name": "Last Name",
+    "nationality": "Nationality",
+    "date_of_birth": "Date of Birth",
+    "place_birth": "Place Of Birth",
+    "id_type": "ID Type",
+    "id_number": "ID Number",
+    "id_expired_date": "ID Expired Date",
+    "source_of_income": "Source Of Income",
+    "nature_work": "Nature Of Work",
+    "KYC_profile": "KYC Profile",
+    "KYC_remark": "KYC Remark",
+    "remark_for_member": "Remark for Member",
+    "KYC_review": "KYC Review",
+    "not_submitted": "Not submitted",
+    "pending_review": "Pending review",
+    "under_review": "Under review",
+    "approved": "Approved",
+    "rejected": "Rejected"
   },
   "website_settings_reg": {
     "account": "Account",
@@ -2484,7 +2521,9 @@ export default {
     "income_source_details": "Income Source Details",
     "member_as_agents": "Members are automatically registered as agents",
     "cpf": "CPF",
-    "registered_ip": "Registered IP"
+    "registered_ip": "Registered IP",
+    "cert_expiry_date": "Validity period of certificate",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Male",
@@ -2637,7 +2676,13 @@ export default {
     "published": "Published",
     "processing": "Processing",
     "success": "Success",
-    "failed": "Failed"
+    "failed": "Failed",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "verification_expired": "Verification Expired",
+    "locked": "Locked",
+    "suspended": "Suspended",
+    "expired": "Expired"
   },
   "progress_status": {
     "not_started": "Not Started",
@@ -2669,6 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "No password specified",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "New password and confirm password are different",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Old password is not correct",
+    "A_JENKINS_BUILD_ERROR": "Deployment failed, please try again",
     "A_MEMBER_EXIST": "Member exists",
     "A_MEMBER_NOT_EXIST": "Member not exists",
     "A_MEMBER_MAIL_READED": "Member mail readed",

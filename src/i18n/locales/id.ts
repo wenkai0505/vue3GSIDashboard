@@ -388,7 +388,7 @@ export default {
     "above_limit": "Melebihi batas",
     "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
-    "stored_value_limit": "Batas Isi Ulang",
+    "stored_value_limit": "Batas nilai tersimpan",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -609,7 +609,8 @@ export default {
     "saba_page": "Zona Sabah",
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
-    "tracking_code_configuration": "Konfigurasi Kode Pelacakan"
+    "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
+    "kyc_verification": "Verifikasi KYC"
   },
   "btn": {
     "query": "parameter",
@@ -884,7 +885,8 @@ export default {
     "player_betting_status": "Status Batas Taruhan Mandiri Pemain",
     "betting_amount_per_line": "Monto de apuesta por línea",
     "end_time": "Hora de finalización",
-    "start_time": "Hora de inicio"
+    "start_time": "Hora de inicio",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "Metode Pembayaran",
@@ -1376,7 +1378,10 @@ export default {
     "freeze": "Beku",
     "alarm_time": "Waktu Alarm",
     "alarm_content": "Konten Alarm",
-    "alarm_type": "Jenis Alarm"
+    "alarm_type": "Jenis Alarm",
+    "id_type": "Jenis ID",
+    "lock_time": "Waktu Kunci",
+    "locked_account": "Akun Terkunci"
   },
   "seo": {
     "head": "Kode Kustom di Bagian Head",
@@ -1385,7 +1390,7 @@ export default {
     "event_homepage": "Conversion Tracking Code_Beranda",
     "event_deposit": "Conversion Tracking Code_Deposit",
     "global": "Kode Kustom Global",
-    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, GSI tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem platform, GSI berhak menutup situs dan menagih biaya terkait.",
+    "warning_text": "Penggunaan skrip pihak ketiga memiliki potensi risiko. Harap pengelola situs memverifikasi dan memastikan isi skrip aman dan sesuai. Jika skrip tersebut menyebabkan kerugian pada platform atau pemain, penyedia platform tidak bertanggung jawab. Jika skrip tersebut menimbulkan ketidakstabilan pada sistem, penyedia berhak menutup situs dan menagih biaya terkait.",
     "website_title": "Judul Situs",
     "website_description": "Deskripsi Situs",
     "website_thumbnail": "Thumbnail Situs",
@@ -1867,7 +1872,11 @@ export default {
     "the_upper_alarm_limit": "Batas atas alarm tidak boleh lebih rendah dari batas bawah",
     "the_upper_alarm_equal": "Batas bawah alarm tidak boleh sama dengan batas atas",
     "can_enter_characters": "Maksimal hanya bisa memasukkan {count} karakter!",
-    "start_date_cannot_than_today": "Tanggal mulai tidak boleh lebih awal dari hari ini"
+    "start_date_cannot_than_today": "Tanggal mulai tidak boleh lebih awal dari hari ini",
+    "please_enter_id": "Harap masukkan nomor ID",
+    "please_enter_expiry_date": "Harap masukkan tanggal kedaluwarsa ID",
+    "image_upload_failed": "Unggah gambar gagal",
+    "please_select_kyc_review": "Silakan pilih pemeriksaan KYC"
   },
   "page_log_type": {
     "general_agent_management": "Manajemen akun Master",
@@ -2420,7 +2429,10 @@ export default {
     "reviewing": "Sedang Ditinjau",
     "verified": "Terverifikasi",
     "rejected": "Ditolak",
-    "unsubmitted": "Belum Dikirim"
+    "unsubmitted": "Belum Dikirim",
+    "pending _review": "Menunggu Tinjauan",
+    "approved": "Disetujui",
+    "rejecteds": "Ditolak"
   },
   "kyc_common": {
     "title": "Judul",
@@ -2433,7 +2445,32 @@ export default {
     "frontend_hidden": "Sembunyikan di frontend",
     "member_kyc_review": "Tinjauan KYC Anggota",
     "backend_kyc_upload": "Unggah KYC Backend",
-    "not_passed": "Tidak Lulus"
+    "not_passed": "Tidak Lulus",
+    "receipt_seq": "Nomor",
+    "phone_no": "Nomor Telepon",
+    "current_address": "Alamat Saat Ini",
+    "permanent_address": "Alamat Tetap",
+    "full_name": "Nama Lengkap",
+    "first_name": "Nama Depan",
+    "middle_name": "Nama Tengah",
+    "last_name": "Nama Belakang",
+    "nationality": "Kebangsaan",
+    "date_of_birth": "Tanggal Lahir",
+    "place_birth": "Tempat Lahir",
+    "id_type": "Jenis ID",
+    "id_number": "Nomor ID",
+    "id_expired_date": "Tanggal Kedaluwarsa ID",
+    "source_of_income": "Sumber Pendapatan",
+    "nature_work": "Sifat Pekerjaan",
+    "KYC_profile": "Profil KYC",
+    "KYC_remark": "Catatan KYC",
+    "remark_for_member": "Catatan untuk Anggota",
+    "KYC_review": "Tinjauan KYC",
+    "not_submitted": "Belum dikirim",
+    "pending_review": "Menunggu ditinjau",
+    "under_review": "Sedang ditinjau",
+    "approved": "Disetujui",
+    "rejected": "Ditolak"
   },
   "website_settings_reg": {
     "account": "Akun",
@@ -2484,7 +2521,9 @@ export default {
     "income_source_details": "Rincian Sumber Penghasilan",
     "member_as_agents": "Anggota yang mendaftar akan otomatis menjadi agen",
     "cpf": "CPF",
-    "registered_ip": "IP Terdaftar"
+    "registered_ip": "IP Terdaftar",
+    "cert_expiry_date": "Masa berlaku sertifikat",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "Laki-laki",
@@ -2637,7 +2676,13 @@ export default {
     "published": "Publikasi berhasil",
     "processing": "Sedang diproses",
     "success": "Berhasil",
-    "failed": "Gagal"
+    "failed": "Gagal",
+    "approved": "Disetujui",
+    "rejected": "Ditolak",
+    "verification_expired": "Verifikasi Kedaluwarsa",
+    "locked": "Terkunci",
+    "suspended": "Ditangguhkan",
+    "expired": "Kedaluwarsa"
   },
   "progress_status": {
     "not_started": "Belum Dimulai",
@@ -2669,6 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Kata sandi tidak ditentukan",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Kata sandi baru dan konfirmasi kata sandi berbeda",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Kata sandi lama salah",
+    "A_JENKINS_BUILD_ERROR": "Deploy gagal, silakan coba lagi",
     "A_MEMBER_EXIST": "Pengguna ada",
     "A_MEMBER_NOT_EXIST": "Pengguna tidak ada",
     "A_MEMBER_MAIL_READED": "Pengguna telah membaca surat tersebut",

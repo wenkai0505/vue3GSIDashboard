@@ -602,7 +602,8 @@ export default {
     "alert_settings": "",
     "sort_settings": "စဉ်စာရင်း ဆက်တင် Mga setting ng pag-uuri",
     "saba_page": "ဆာဘားဇုန်",
-    "agent_commission_report": ""
+    "agent_commission_report": "",
+    "kyc_verification": ""
   },
   "btn": {
     "query": "",
@@ -874,7 +875,8 @@ export default {
     "product_game_code": "",
     "product_game_name": "",
     "issue": "",
-    "player_betting_status": ""
+    "player_betting_status": "",
+    "uid": "UID"
   },
   "table_header": {
     "payment_gateway": "",
@@ -1362,7 +1364,10 @@ export default {
     "freeze": "",
     "alarm_time": "",
     "alarm_content": "",
-    "alarm_type": ""
+    "alarm_type": "",
+    "id_type": "",
+    "lock_time": "",
+    "locked_account": ""
   },
   "seo": {},
   "message": {
@@ -1815,7 +1820,11 @@ export default {
     "the_upper_alarm_limit": "",
     "the_upper_alarm_equal": "",
     "can_enter_characters": "",
-    "start_date_cannot_than_today": ""
+    "start_date_cannot_than_today": "",
+    "please_enter_id": "অনুগ্রহ করে আইডি নম্বর লিখুন",
+    "please_enter_expiry_date": "অনুগ্রহ করে আইডি মেয়াদোত্তীর্ণ তারিখ লিখুন",
+    "image_upload_failed": "",
+    "please_select_kyc_review": ""
   },
   "page_log_type": {
     "general_agent_management": "",
@@ -2368,7 +2377,10 @@ export default {
     "reviewing": "",
     "verified": "",
     "rejected": "",
-    "unsubmitted": ""
+    "unsubmitted": "",
+    "pending _review": "",
+    "approved": "",
+    "rejecteds": ""
   },
   "kyc_common": {
     "title": "",
@@ -2381,7 +2393,32 @@ export default {
     "frontend_hidden": "",
     "member_kyc_review": "",
     "backend_kyc_upload": "",
-    "not_passed": ""
+    "not_passed": "",
+    "receipt_seq": "",
+    "phone_no": "",
+    "current_address": "",
+    "permanent_address": "",
+    "full_name": "",
+    "first_name": "",
+    "middle_name": "",
+    "last_name": "",
+    "nationality": "",
+    "date_of_birth": "",
+    "place_birth": "",
+    "id_type": "",
+    "id_number": "",
+    "id_expired_date": "",
+    "source_of_income": "",
+    "nature_work": "",
+    "KYC_profile": "",
+    "KYC_remark": "",
+    "remark_for_member": "",
+    "KYC_review": "",
+    "not_submitted": "",
+    "pending_review": "",
+    "under_review": "",
+    "approved": "",
+    "rejected": ""
   },
   "website_settings_reg": {
     "account": "",
@@ -2432,7 +2469,9 @@ export default {
     "income_source_details": "",
     "member_as_agents": "",
     "cpf": "",
-    "registered_ip": ""
+    "registered_ip": "",
+    "cert_expiry_date": "",
+    "uid": "UID"
   },
   "member_customize_column": {
     "male": "",
@@ -2585,7 +2624,12 @@ export default {
     "published": "",
     "processing": "",
     "success": "",
-    "failed": ""
+    "failed": "",
+    "approved": "",
+    "rejected": "",
+    "locked": "",
+    "suspended": "",
+    "expired": ""
   },
   "progress_status": {
     "not_started": "",
