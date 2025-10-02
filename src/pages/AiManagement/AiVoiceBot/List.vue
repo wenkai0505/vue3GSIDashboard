@@ -15,58 +15,60 @@
     <div class="text-h6 text-grey-9 q-mb-sm">{{ t("menu.task_list") }}</div>
     <query v-model:total="tableData.length" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!--語音助理-->
-              <q-td key="task_name" :props="props">
-                {{ props.row.task_name }}
-              </q-td>
-              <!--語音助理-->
-              <q-td key="voice_type" :props="props">
-                {{ props.row.voice_type }}
-              </q-td>
-              <!--撥出時間-->
-              <q-td key="creation_time" :props="props">
-                {{ props.row.creation_time }}
-              </q-td>
-              <!--電話-->
-              <q-td key="import_number" :props="props">
-                {{ props.row.import_number }}
-              </q-td>
-              <!--意向標籤-->
-              <q-td key="answer_number" :props="props">
-                {{ props.row.answer_number }}
-              </q-td>
-              <!--狀態-->
-              <q-td key="status" :props="props">
-                <q-toggle v-model="props.row.status" />
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue">
-                  {{ $t("btn.details") }}
-                </q-btn>
-                <q-btn flat fab-mini color="red">
-                  {{ $t("btn.remove") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!--語音助理-->
+                <q-td key="task_name" :props="props">
+                  {{ props.row.task_name }}
+                </q-td>
+                <!--語音助理-->
+                <q-td key="voice_type" :props="props">
+                  {{ props.row.voice_type }}
+                </q-td>
+                <!--撥出時間-->
+                <q-td key="creation_time" :props="props">
+                  {{ props.row.creation_time }}
+                </q-td>
+                <!--電話-->
+                <q-td key="import_number" :props="props">
+                  {{ props.row.import_number }}
+                </q-td>
+                <!--意向標籤-->
+                <q-td key="answer_number" :props="props">
+                  {{ props.row.answer_number }}
+                </q-td>
+                <!--狀態-->
+                <q-td key="status" :props="props">
+                  <q-toggle v-model="props.row.status" />
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini color="blue">
+                    <q-icon class="q-mr-xs" size="xs" name="edit" />
+                  </q-btn>
+                  <q-btn flat fab-mini color="red">
+                    <q-icon class="q-mr-xs" size="xs" name="delete" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -298,5 +300,11 @@
 
   .w-48 {
     width: 48%;
+  }
+
+  .table-container {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #fff;
   }
 </style>

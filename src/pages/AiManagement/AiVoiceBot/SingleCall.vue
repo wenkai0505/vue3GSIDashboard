@@ -9,48 +9,50 @@
           </q-btn>
         </div>
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!--語音助理-->
-              <q-td key="voice_type" :props="props">
-                {{ props.row.voice_type }}
-              </q-td>
-              <!--電話-->
-              <q-td key="to_number" :props="props">
-                {{ props.row.to_number }}
-              </q-td>
-              <!--撥出時間-->
-              <q-td key="start_time" :props="props">
-                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss", false) }}
-              </q-td>
-              <!--意向標籤-->
-              <q-td key="intent" :props="props">
-                {{ $t(getIntentI18nKey(props.row.intent)) }}
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!--語音助理-->
+                <q-td key="voice_type" :props="props">
+                  {{ props.row.voice_type }}
+                </q-td>
+                <!--電話-->
+                <q-td key="to_number" :props="props">
+                  {{ props.row.to_number }}
+                </q-td>
+                <!--撥出時間-->
+                <q-td key="start_time" :props="props">
+                  {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss", false) }}
+                </q-td>
+                <!--意向標籤-->
+                <q-td key="intent" :props="props">
+                  {{ $t(getIntentI18nKey(props.row.intent)) }}
+                </q-td>
 
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="loadVoiceBotInfo(props.row)">
-                  {{ $t("btn.check_the_details") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini color="blue" @click="loadVoiceBotInfo(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="visibility" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -574,7 +576,7 @@
       width: 7px;
     }
     &::-webkit-scrollbar-thumb {
-      background-color: #086EFF;
+      background-color: #086eff;
       border-radius: 10px;
     }
     &::-webkit-scrollbar-track {
@@ -602,5 +604,11 @@
     width: 60px;
     height: 60px;
     border-radius: 50%;
+  }
+
+  .table-container {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #fff;
   }
 </style>
