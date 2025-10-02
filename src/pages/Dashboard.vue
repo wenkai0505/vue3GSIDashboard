@@ -628,13 +628,6 @@
       statisticsRange.value = statisticsRangeList.value[0]
     }
 
-    const location = {
-      query: Object.assign({}, null, {
-        currency_id: statisticsCurrency.value,
-        range: statisticsRange.value
-      })
-    }
-    router.push(location)
     search()
   })
 
