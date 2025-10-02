@@ -3,64 +3,66 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue q-mr-sm">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="announcement_type" :props="props">
-                {{
-                  $t(
-                    ANNOUNCEMENT_TYPE.I18nKeys[props.row.announcement_type as ANNOUNCEMENT_TYPE.Enums] ||
-                      "common.unknow"
-                  )
-                }}
-              </q-td>
-              <q-td key="title" :props="props">
-                {{ props.row.title }}
-              </q-td>
-              <q-td key="desc" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onRemove(props.row)">
-                  {{ props.row.desc }}
-                </q-btn>
-              </q-td>
-              <q-td key="time" :props="props">
-                {{ genTimeFormat(props.row.announcement_start_time) }} ~
-                {{ genTimeFormat(props.row.announcement_end_time) }}
-              </q-td>
-              <q-td key="action" :props="props">
-                <q-btn
-                  flat
-                  fab-mini
-                  icon="settings"
-                  color="secondary"
-                  @click="onEdit(props.row)"
-                  v-if="permission.edit"
-                >
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)" v-if="permission.edit">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="announcement_type" :props="props">
+                  {{
+                    $t(
+                      ANNOUNCEMENT_TYPE.I18nKeys[props.row.announcement_type as ANNOUNCEMENT_TYPE.Enums] ||
+                        "common.unknow"
+                    )
+                  }}
+                </q-td>
+                <q-td key="title" :props="props">
+                  {{ props.row.title }}
+                </q-td>
+                <q-td key="desc" :props="props">
+                  <q-btn flat fab-mini color="blue" @click="onRemove(props.row)">
+                    {{ props.row.desc }}
+                  </q-btn>
+                </q-td>
+                <q-td key="time" :props="props">
+                  {{ genTimeFormat(props.row.announcement_start_time) }} ~
+                  {{ genTimeFormat(props.row.announcement_end_time) }}
+                </q-td>
+                <q-td key="action" :props="props">
+                  <q-btn
+                    flat
+                    fab-mini
+                    icon="settings"
+                    color="secondary"
+                    @click="onEdit(props.row)"
+                    v-if="permission.edit"
+                  >
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)" v-if="permission.edit">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -74,7 +76,6 @@
 
 <script lang="ts" setup>
   import { QTableProps, useQuasar } from "quasar"
-
 
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
@@ -232,3 +233,11 @@
     })
   }
 </script>
+
+<style lang="scss" scoped>
+  .table-container {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #fff;
+  }
+</style>

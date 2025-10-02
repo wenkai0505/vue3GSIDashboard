@@ -8,65 +8,67 @@
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-markup-table square>
-          <thead class="bg-success">
-            <tr>
-              <th v-for="item in tableColumn">{{ item.label }}</th>
-            </tr>
-          </thead>
-          <!-- disabled => 讓整行不能拉取 -->
-          <VueDraggableNext
-            class="drag-container"
-            :list="tableData"
-            tag="tbody"
-            :disabled="disabledDrag"
-            @end="onDragEnd"
-          >
-            <tr v-for="item in tableData">
-              <td key="id">
-                {{ item.id }}
-                <q-icon
-                  name="menu"
-                  class="drag-icon"
-                  @mouseenter="disabledDrag = false"
-                  @mouseleave="disabledDrag = true"
-                  @touchstart="disabledDrag = false"
-                  @touchend="disabledDrag = true"
-                />
-              </td>
-              <td key="file_type">
-                {{
-                  $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[item.file_type as DOCUMENTDOWNLOAD_TYPE.Enums] || "common.unknow")
-                }}
-              </td>
-              <td key="file_name">
-                {{ item.file_name }}
-              </td>
+        <div class="table-container">
+          <q-markup-table square>
+            <thead class="bg-success">
+              <tr>
+                <th v-for="item in tableColumn">{{ item.label }}</th>
+              </tr>
+            </thead>
+            <!-- disabled => 讓整行不能拉取 -->
+            <VueDraggableNext
+              class="drag-container"
+              :list="tableData"
+              tag="tbody"
+              :disabled="disabledDrag"
+              @end="onDragEnd"
+            >
+              <tr v-for="item in tableData">
+                <td key="id">
+                  {{ item.id }}
+                  <q-icon
+                    name="menu"
+                    class="drag-icon"
+                    @mouseenter="disabledDrag = false"
+                    @mouseleave="disabledDrag = true"
+                    @touchstart="disabledDrag = false"
+                    @touchend="disabledDrag = true"
+                  />
+                </td>
+                <td key="file_type">
+                  {{
+                    $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[item.file_type as DOCUMENTDOWNLOAD_TYPE.Enums] || "common.unknow")
+                  }}
+                </td>
+                <td key="file_name">
+                  {{ item.file_name }}
+                </td>
 
-              <td key="title" @click="onDetail(item)">
-                {{ item.title }}
-              </td>
-              <td key="time">
-                {{ genTimeFormat(item.file_start_time) }} ~
-                {{ genTimeFormat(item.file_end_time) }}
-              </td>
-              <td key="enabled">
-                <q-toggle v-model="item.enabled" color="green" />
-              </td>
-              <td key="action">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(item)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="download" color="secondary" @click="onDownload(item)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(item)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
-                </q-btn>
-              </td>
-            </tr>
-          </VueDraggableNext>
-        </q-markup-table>
+                <td key="title" @click="onDetail(item)">
+                  {{ item.title }}
+                </td>
+                <td key="time">
+                  {{ genTimeFormat(item.file_start_time) }} ~
+                  {{ genTimeFormat(item.file_end_time) }}
+                </td>
+                <td key="enabled">
+                  <q-toggle v-model="item.enabled" color="green" />
+                </td>
+                <td key="action">
+                  <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(item)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn flat fab-mini icon="download" color="secondary" @click="onDownload(item)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(item)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
+                  </q-btn>
+                </td>
+              </tr>
+            </VueDraggableNext>
+          </q-markup-table>
+        </div>
       </template>
     </query>
   </div>
@@ -382,5 +384,11 @@
     .icon {
       width: 10px;
     }
+  }
+
+  .table-container {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #fff;
   }
 </style>

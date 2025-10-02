@@ -8,58 +8,60 @@
             {{ $t("btn.export") }}
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="product_name" :props="props">
-                {{ props.row.product_name }}
-              </q-td>
-              <q-td key="game_type" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
-              </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
-              </q-td>
-              <q-td key="payout_amount" :props="props">
-                {{ moneyFormat(props.row.payout_amount, 2) }}
-              </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
-              </q-td>
-              <q-td key="commission_amount" :props="props">
-                {{ moneyFormat(props.row.commission_amount, 2) }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :sub-total-data="tableSubTotal"
-              :total-data="tableTotal"
-            />
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="product_name" :props="props">
+                  {{ props.row.product_name }}
+                </q-td>
+                <q-td key="game_type" :props="props">
+                  {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="bet_amount" :props="props">
+                  {{ moneyFormat(props.row.bet_amount, 2) }}
+                </q-td>
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                </q-td>
+                <q-td key="payout_amount" :props="props">
+                  {{ moneyFormat(props.row.payout_amount, 2) }}
+                </q-td>
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit, 2) }}
+                </q-td>
+                <q-td key="commission_amount" :props="props">
+                  {{ moneyFormat(props.row.commission_amount, 2) }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :sub-total-data="tableSubTotal"
+                :total-data="tableTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -220,7 +222,7 @@
   }
   :deep(.table-total) {
     &.q-tr {
-      background-color: #FFF9E8 !important;
+      background-color: #fff9e8 !important;
     }
   }
 </style>

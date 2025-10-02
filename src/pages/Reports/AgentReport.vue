@@ -8,31 +8,33 @@
             {{ $t("btn.export") }}
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -59,7 +61,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useAuroraAdminAgentAccount: true,
+      useAuroraAdminAgentAccount: true
     }
     baseConfig.useDatePicker = true
     return baseConfig
@@ -250,7 +252,7 @@
 <style lang="scss" scoped>
   :deep(.table-total) {
     &.q-tr {
-      background-color: #FFF9E8 !important;
+      background-color: #fff9e8 !important;
     }
   }
 </style>

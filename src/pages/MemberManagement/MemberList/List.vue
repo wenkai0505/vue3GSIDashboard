@@ -38,7 +38,7 @@
             {{ $t("btn.export") }}
           </q-btn>
         </div>
-        <div class="table-white-bg">
+        <div class="table-container">
           <q-table
             square
             hide-pagination

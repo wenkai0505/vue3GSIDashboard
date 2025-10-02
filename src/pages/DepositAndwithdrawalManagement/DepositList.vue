@@ -25,164 +25,166 @@
             {{ $t("btn.export") }}
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          class="table_v2"
-          row-key="id"
-        >
-          <template v-slot:header="props">
-            <q-tr :props="props">
-              <q-th v-for="col in props.cols" :key="col.name" :props="props">
-                <div class="column" v-if="col.name === 'id'">
-                  <span>{{ col.label }}</span>
-                  <span>{{ $t("query_params.ref_trans_code") }}</span>
-                </div>
-                <div class="column" v-else-if="col.name === 'member_account'">
-                  <span>{{ col.label }}</span>
-                  <span>{{ $t("table_header.member_name") }}</span>
-                </div>
-                <div class="column" v-else-if="col.name === 'payment_type'">
-                  <span>{{ col.label }}</span>
-                  <span>{{ $t("table_header.payment_gateway") }}</span>
-                </div>
-                <div class="column" v-else-if="col.name === 'amount'">
-                  <span>{{ $t("table_header.actual_deposit") }}</span>
-                  <span>{{ `${col.label} - ${$t("table_header.handle_fee")}` }}</span>
-                </div>
-                <div class="column" v-else-if="col.name === 'status'">
-                  <span>{{ col.label }}</span>
-                  <span>{{ $t("table_header.failure_message") }}</span>
-                </div>
-                <div class="column" v-else-if="col.name === 'verified_date'">
-                  <span>{{ $t("table_header.date_of_application") }}</span>
-                  <span>{{ col.label }}</span>
-                </div>
-                <div v-else>
-                  {{ col.label }}
-                </div>
-              </q-th>
-            </q-tr>
-          </template>
-          <template #body="props">
-            <q-tr>
-              <q-td key="id" :props="props">
-                <span style="display: block; color: #2196f3; cursor: pointer" @click="onOpenRemark(props.row)">
-                  {{ props.row.trans_code }}
-                </span>
-                <span style="color: orange" v-if="props.row.ref_trans_code !== ''">
-                  {{ props.row.ref_trans_code }}
-                </span>
-              </q-td>
-              <q-td key="member_account" :props="props">
-                <div class="column">
-                  <span>{{ props.row.member_account }}</span>
-                  <span>{{ props.row.member_name }}</span>
-                </div>
-              </q-td>
-              <q-td key="payment_type" :props="props">
-                <div class="column">
-                  <span>{{
-                    $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow")
-                  }}</span>
-                  <span>{{ props.row.payment_gateway_name }}</span>
-                </div>
-              </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency }}
-              </q-td>
-              <q-td key="amount" :props="props">
-                <div class="column">
-                  <span v-if="parseFloat(props.row.deduction_fee) !== 0">{{
-                    moneyFormat(props.row.actual_amount, 2)
-                  }}</span>
-                  <span>{{
-                    parseFloat(props.row.deduction_fee) === 0
-                      ? moneyFormat(props.row.amount, 2)
-                      : `${moneyFormat(props.row.amount, 2)} - ${parseFloat(props.row.deduction_fee)}`
-                  }}</span>
-                </div>
-              </q-td>
-              <q-td key="audit_amount" :props="props">
-                {{ props.row.audit_amount }}
-              </q-td>
-              <q-td key="promotion_amount" :props="props">
-                <span v-if="props.row.promotion_id" style="display: block">
-                  {{ props.row.promotion_amount }}
-                </span>
-                <span v-if="props.row.promotion_id">
-                  {{ props.row.promotion_title || "N/A" }}
-                </span>
-                <span v-else>- </span>
-              </q-td>
-              <q-td key="crypto" :props="props">
-                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
-                <template v-else> {{ props.row.crypto }} {{ props.row.crypto_amount }} </template>
-              </q-td>
-              <q-td style="max-width: 300px" key="status" :props="props">
-                <div class="column">
-                  <span
-                    class="text-bold"
-                    :class="{
-                      'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success,
-                      'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail
-                    }"
-                    >{{
-                      $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow")
-                    }}</span
-                  >
-                  <span v-if="props.row.remark" style="white-space: break-spaces; width: 100%; word-wrap: break-word"
-                    >[{{ props.row.remark }}]</span
-                  >
-                </div>
-              </q-td>
-              <!-- 審核日期 -->
-              <q-td key="verified_date" :props="props">
-                <div class="column">
-                  <span>{{ genTimeFormat(props.row.submit_date) }}</span>
-                  <span>{{ genTimeFormat(props.row.verified_date) }}</span>
-                </div>
-              </q-td>
-              <!--供應商狀況-->
-              <q-td key="third_party_status" :props="props">
-                {{
-                  props.row.third_party_status === 0
-                    ? ""
-                    : $t(
-                        SAVE_STATUS_TYPE.I18nKeys[props.row.third_party_status as SAVE_STATUS_TYPE.Enums] ||
-                          "common.unknow"
-                      )
-                }}
-              </q-td>
-              <q-td key="third_party_updated_date" :props="props">
-                {{ props.row.third_party_updated_date ? genTimeFormat(props.row.third_party_updated_date) : "" }}
-              </q-td>
-              <q-td key="operator" :props="props">
-                {{ props.row.operator }}
-              </q-td>
-              <!-- 編輯 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn v-if="props.row.status === 1" color="green" class="q-mr-xs" @click="onConfirm(props.row)">{{
-                  $t("btn.pass")
-                }}</q-btn>
-                <q-btn v-if="props.row.status === 1" color="red" @click="onReject(props.row)">{{
-                  $t("btn.reject")
-                }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            class="table_v2"
+            row-key="id"
+          >
+            <template v-slot:header="props">
+              <q-tr :props="props">
+                <q-th v-for="col in props.cols" :key="col.name" :props="props">
+                  <div class="column" v-if="col.name === 'id'">
+                    <span>{{ col.label }}</span>
+                    <span>{{ $t("query_params.ref_trans_code") }}</span>
+                  </div>
+                  <div class="column" v-else-if="col.name === 'member_account'">
+                    <span>{{ col.label }}</span>
+                    <span>{{ $t("table_header.member_name") }}</span>
+                  </div>
+                  <div class="column" v-else-if="col.name === 'payment_type'">
+                    <span>{{ col.label }}</span>
+                    <span>{{ $t("table_header.payment_gateway") }}</span>
+                  </div>
+                  <div class="column" v-else-if="col.name === 'amount'">
+                    <span>{{ $t("table_header.actual_deposit") }}</span>
+                    <span>{{ `${col.label} - ${$t("table_header.handle_fee")}` }}</span>
+                  </div>
+                  <div class="column" v-else-if="col.name === 'status'">
+                    <span>{{ col.label }}</span>
+                    <span>{{ $t("table_header.failure_message") }}</span>
+                  </div>
+                  <div class="column" v-else-if="col.name === 'verified_date'">
+                    <span>{{ $t("table_header.date_of_application") }}</span>
+                    <span>{{ col.label }}</span>
+                  </div>
+                  <div v-else>
+                    {{ col.label }}
+                  </div>
+                </q-th>
+              </q-tr>
+            </template>
+            <template #body="props">
+              <q-tr>
+                <q-td key="id" :props="props">
+                  <span style="display: block; color: #2196f3; cursor: pointer" @click="onOpenRemark(props.row)">
+                    {{ props.row.trans_code }}
+                  </span>
+                  <span style="color: orange" v-if="props.row.ref_trans_code !== ''">
+                    {{ props.row.ref_trans_code }}
+                  </span>
+                </q-td>
+                <q-td key="member_account" :props="props">
+                  <div class="column">
+                    <span>{{ props.row.member_account }}</span>
+                    <span>{{ props.row.member_name }}</span>
+                  </div>
+                </q-td>
+                <q-td key="payment_type" :props="props">
+                  <div class="column">
+                    <span>{{
+                      $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow")
+                    }}</span>
+                    <span>{{ props.row.payment_gateway_name }}</span>
+                  </div>
+                </q-td>
+                <q-td key="currency" :props="props">
+                  {{ props.row.currency }}
+                </q-td>
+                <q-td key="amount" :props="props">
+                  <div class="column">
+                    <span v-if="parseFloat(props.row.deduction_fee) !== 0">{{
+                      moneyFormat(props.row.actual_amount, 2)
+                    }}</span>
+                    <span>{{
+                      parseFloat(props.row.deduction_fee) === 0
+                        ? moneyFormat(props.row.amount, 2)
+                        : `${moneyFormat(props.row.amount, 2)} - ${parseFloat(props.row.deduction_fee)}`
+                    }}</span>
+                  </div>
+                </q-td>
+                <q-td key="audit_amount" :props="props">
+                  {{ props.row.audit_amount }}
+                </q-td>
+                <q-td key="promotion_amount" :props="props">
+                  <span v-if="props.row.promotion_id" style="display: block">
+                    {{ props.row.promotion_amount }}
+                  </span>
+                  <span v-if="props.row.promotion_id">
+                    {{ props.row.promotion_title || "N/A" }}
+                  </span>
+                  <span v-else>- </span>
+                </q-td>
+                <q-td key="crypto" :props="props">
+                  <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                  <template v-else> {{ props.row.crypto }} {{ props.row.crypto_amount }} </template>
+                </q-td>
+                <q-td style="max-width: 300px" key="status" :props="props">
+                  <div class="column">
+                    <span
+                      class="text-bold"
+                      :class="{
+                        'text-positive': props.row.status === SAVE_STATUS_TYPE.Enums.Success,
+                        'text-negative': props.row.status === SAVE_STATUS_TYPE.Enums.Fail
+                      }"
+                      >{{
+                        $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow")
+                      }}</span
+                    >
+                    <span v-if="props.row.remark" style="white-space: break-spaces; width: 100%; word-wrap: break-word"
+                      >[{{ props.row.remark }}]</span
+                    >
+                  </div>
+                </q-td>
+                <!-- 審核日期 -->
+                <q-td key="verified_date" :props="props">
+                  <div class="column">
+                    <span>{{ genTimeFormat(props.row.submit_date) }}</span>
+                    <span>{{ genTimeFormat(props.row.verified_date) }}</span>
+                  </div>
+                </q-td>
+                <!--供應商狀況-->
+                <q-td key="third_party_status" :props="props">
+                  {{
+                    props.row.third_party_status === 0
+                      ? ""
+                      : $t(
+                          SAVE_STATUS_TYPE.I18nKeys[props.row.third_party_status as SAVE_STATUS_TYPE.Enums] ||
+                            "common.unknow"
+                        )
+                  }}
+                </q-td>
+                <q-td key="third_party_updated_date" :props="props">
+                  {{ props.row.third_party_updated_date ? genTimeFormat(props.row.third_party_updated_date) : "" }}
+                </q-td>
+                <q-td key="operator" :props="props">
+                  {{ props.row.operator }}
+                </q-td>
+                <!-- 編輯 -->
+                <q-td key="actions" :props="props" v-if="permission.edit">
+                  <q-btn v-if="props.row.status === 1" color="green" class="q-mr-xs" @click="onConfirm(props.row)">{{
+                    $t("btn.pass")
+                  }}</q-btn>
+                  <q-btn v-if="props.row.status === 1" color="red" @click="onReject(props.row)">{{
+                    $t("btn.reject")
+                  }}</q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm column no_data">
-              <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
-              <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
-            </div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
