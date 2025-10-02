@@ -1017,7 +1017,6 @@
     return dialogModifyData.value.reduce((total, item) => total + Number(item.deposits), 0)
   }
   async function handleAdd() {
-    openAddLoading()
     let amount = 0
     let auditRate
     if (dialogData.add.type === "deposit") {
@@ -1052,6 +1051,7 @@
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
+    openAddLoading()
     /*let res
     if (quotaModes.value === "single") {
       res = dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
