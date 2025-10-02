@@ -187,7 +187,9 @@
 
     <slot name="mainContent"></slot>
 
-    <Pagination v-if="configs.usePagination" v-bind="pagination" />
+    <div class="pagination-container">
+      <Pagination v-if="configs.usePagination" v-bind="pagination" />
+    </div>
   </div>
 </template>
 
@@ -1006,5 +1008,11 @@
   }
   .visible_btn {
     color: #858585;
+  }
+
+  .pagination-container {
+    background-color: #fff;
+    border-radius: 0 0 10px 10px;
+    padding: 1rem;
   }
 </style>

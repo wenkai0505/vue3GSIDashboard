@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ $t("query_params.intent") }}
+  </p>
   <!-- 帳號狀態凍結/非凍結 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.intent')"
     :list="dropdownData.list"
   />
 </template>

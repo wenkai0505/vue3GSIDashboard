@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ $t("table_header.status") }}
+  </p>
   <!-- 代理端狀態 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('table_header.status')"
     :list="dropdownData.list"
   />
 </template>

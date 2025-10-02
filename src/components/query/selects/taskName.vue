@@ -1,4 +1,7 @@
 <template>
+  <p>
+    {{ $t("table_header.task_name") }}
+  </p>
   <!-- 語音助理 -->
   <querySelect
     ref="selectRef"
@@ -10,7 +13,6 @@
     dense
     outlined
     standout="bg-white"
-    :label="$t('table_header.task_name')"
     :list="[
       {
         label: 'templatetest01',

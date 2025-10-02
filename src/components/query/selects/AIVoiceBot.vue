@@ -1,4 +1,8 @@
 <template>
+
+  <p v-if="store.voiceBotList.length">
+    {{ $t("table_header.voice_bot_name") }}
+  </p>
   <!-- 語音助理 -->
   <querySelect
     ref="selectRef"
@@ -12,7 +16,6 @@
     dense
     outlined
     standout="bg-white"
-    :label="$t('table_header.voice_bot_name')"
     :list="store.voiceBotList.map((item) => ({ label: item.voice_type, value: item }))"
   />
 </template>

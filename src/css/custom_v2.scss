@@ -557,6 +557,9 @@ div:has(.side-menu-icon) {
 */
 .table-container {
   overflow: auto;
+  padding: 1rem;
+  border-radius: 10px 10px 0 0;
+  background-color: #fff;
 }
 
 .sticky-header-table {
