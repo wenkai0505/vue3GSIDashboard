@@ -1823,7 +1823,8 @@ export default {
     "start_date_cannot_than_today": "Tarikh mula tidak boleh lebih awal daripada hari ini",
     "please_enter_id": "",
     "please_enter_expiry_date": "",
-    "image_upload_failed": "Gagal memuat naik gambar"
+    "image_upload_failed": "Gagal memuat naik gambar",
+    "please_select_kyc_review": "Sila pilih semakan KYC"
   },
   "page_log_type": {
     "general_agent_management": "Pengurusan Akaun Master",
@@ -2661,6 +2662,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Tiada kata laluan dinyatakan",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Kata laluan baharu dan sahkan kata laluan adalah berbeza",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Kata laluan lama tidak betul",
+    "A_JENKINS_BUILD_ERROR": "Ralat pencetus JENKINS",
     "A_MEMBER_EXIST": "Pengguna wujud",
     "A_MEMBER_NOT_EXIST": "Pengguna tidak wujud",
     "A_MEMBER_MAIL_READED": "Pengguna telah membaca surat tersebut",
@@ -2720,7 +2722,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "Kunci cache cache setempat tidak sah",
     "LocalCacheSetCacheFailedErrorCode": "Tetapan cache cache setempat gagal",
     "LocalCacheInitKeyTypeErrorCode": "Ralat jenis kunci permulaan cache setempat",
-    "P_USER_IS_DISABLE": "Pengguna dilumpuhkan",
+    "P_USER_IS_DISABLE": "Ralat rangkaian, sila hubungi khidmat pelanggan.",
     "P_USER_IS_BAN": "Pengguna disekat",
     "P_USER_PASSWORD_WRONG": "Nama pengguna atau kata laluan yang salah",
     "P_USER_IS_SELF_EXCLUSION": "Pengguna dikecualikan sendiri",
@@ -2804,6 +2806,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP tidak ditemui",
     "P_OTP_CODE_NOT_MATCH": "Kod OTP tidak sepadan",
     "CORE_SEARCH_RANGE_EXCEED": "Julat tarikh carian melebihi ? had bulan",
-    "P_DEPOSIT_DISABLED": "Ahli tidak boleh deposit"
+    "P_DEPOSIT_DISABLED": "Ahli tidak boleh deposit",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Bilangan imej KYC telah mencapai had atas",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan"
   }
 };

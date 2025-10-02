@@ -1820,7 +1820,8 @@ export default {
     "start_date_cannot_than_today": "प्रारंभ तिथि आज से पहले नहीं हो सकती",
     "please_enter_id": "कृपया आईडी नंबर दर्ज करें",
     "please_enter_expiry_date": "कृपया आईडी समाप्ति तिथि दर्ज करें",
-    "image_upload_failed": "छवि अपलोड विफल रही"
+    "image_upload_failed": "छवि अपलोड विफल रही",
+    "please_select_kyc_review": "कृपया KYC समीक्षा चुनें"
   },
   "page_log_type": {
     "general_agent_management": "सामान्य एजेंट प्रबंधन",
