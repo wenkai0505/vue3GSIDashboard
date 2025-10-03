@@ -206,7 +206,7 @@
               <q-btn-toggle
                 v-model="formData.approval_status"
                 class="btn_toggle_style"
-                style="width: 19.375rem"
+                style="width: 50%"
                 toggle-color="primary"
                 unelevated
                 rounded

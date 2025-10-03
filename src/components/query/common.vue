@@ -41,8 +41,8 @@
                 </div>
               </div>
               <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper col-12 col-sm-4 col-md-4 col-lg-3">
-                <p>{{ t("common.select_date") }}</p>
                 <DateTimePicker
+                  :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
                   :use-time-picker="configs.useTimePicker"
@@ -57,6 +57,7 @@
               >
                 <p>{{ configs.customDateTimeLabelI18nKey || t("common.select_date") }}</p>
                 <DateTimePickerSingle
+                  :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
                   :with-dense="true"
                   :useTimePicker="false"
@@ -553,7 +554,7 @@
     "prizeType",
     "warningStatus",
     "warningType",
-    "agentGameCode",
+    "agentGameCode"
   ]
 
   // 映射配置和相應的name值

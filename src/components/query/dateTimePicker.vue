@@ -1,5 +1,6 @@
 <template>
   <div>
+    <p>{{ label ? $t(label) : "" }}</p>
     <q-input
       :hide-bottom-space="true"
       ref="inputElement"
