@@ -218,8 +218,7 @@
           <q-card-section class="q-pa-none q-mt-xl">
             <div>{{ $t("cms.popContent") }}</div>
             <q-btn
-              class="q-mt-md"
-              outline
+              class="q-mt-md btns btn-blue"
               color="main-color"
               :to="{
                 name: 'CmsPopAdd',
@@ -227,8 +226,8 @@
               }"
               v-if="permission.edit"
             >
+              <q-icon class="q-mr-xs" size="xs" name="add" />
               {{ $t("btn.add") }}
-              <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
             </q-btn>
             <div class="q-mt-xs">
               <div class="row items-center q-gutter-md">

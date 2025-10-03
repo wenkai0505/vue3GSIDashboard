@@ -65,36 +65,38 @@
             <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="date"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td v-for="col in props.cols" :key="col.name" :props="props">
-                <span v-if="col.name === 'date'">
-                  {{ genTimeFormat(col.value, "yyyy-MM-dd") }}
-                </span>
-                <span v-else-if="col.name === 'gaming_site'">
-                  {{ getGameSite(props.row.gaming_site) }}
-                </span>
-                <span v-else-if="integerColumns.includes(col.name)"> {{ moneyFormat(roundTo(col.value, 0)) }} </span>
-                <span v-else-if="percentColumn.includes(col.name)"> {{ preciseMultiply(col.value, 100) }}% </span>
-                <span v-else> {{ moneyFormat(col.value, 2) }} </span>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="date"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td v-for="col in props.cols" :key="col.name" :props="props">
+                  <span v-if="col.name === 'date'">
+                    {{ genTimeFormat(col.value, "yyyy-MM-dd") }}
+                  </span>
+                  <span v-else-if="col.name === 'gaming_site'">
+                    {{ getGameSite(props.row.gaming_site) }}
+                  </span>
+                  <span v-else-if="integerColumns.includes(col.name)"> {{ moneyFormat(roundTo(col.value, 0)) }} </span>
+                  <span v-else-if="percentColumn.includes(col.name)"> {{ preciseMultiply(col.value, 100) }}% </span>
+                  <span v-else> {{ moneyFormat(col.value, 2) }} </span>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -531,7 +533,7 @@
   }
   :deep(.table-total) {
     &.q-tr {
-      background-color: #FFF9E8 !important;
+      background-color: #fff9e8 !important;
     }
   }
 </style>

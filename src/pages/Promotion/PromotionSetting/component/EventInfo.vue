@@ -152,6 +152,9 @@
             toggle-color="primary"
             text-color="primary"
             size="16px"
+            unelevated
+            rounded
+            class="btn_toggle_style"
             :options="[
               { label: $t('edit_form.show'), value: true },
               { label: $t('edit_form.do_not_show'), value: false }
@@ -197,11 +200,13 @@
           <div class="q-pb-xs">{{ $t("edit_form.allow_same_ip") }}</div>
           <q-toggle
             v-model="form.allow_same_ip"
-            color="green"
+            class="toggle"
+            color="blue"
+            keep-color
+            size="lg"
             :label="$t('edit_form.prohibit')"
             :true-value="false"
             :false-value="true"
-            size="xl"
           />
         </div>
       </div>
@@ -1699,8 +1704,6 @@
       color: $mainColor;
     }
   }
-  .q-tab-panels {
-  }
   .edit-input {
     border: 0.0625rem solid #c2c2ca;
     border-radius: 0.25rem;
@@ -1733,11 +1736,8 @@
       height: auto;
     }
   }
-  ::v-deep(.q-field__control) {
-    background-color: transparent !important;
-  }
   .audit-multiple-container {
-    background-color: #FCF8FF;
+    background-color: #fcf8ff;
     .q-btn {
       height: 1.25rem;
       background-color: #fff;
@@ -1772,6 +1772,5 @@
   }
 
   .activity-info {
-
   }
 </style>

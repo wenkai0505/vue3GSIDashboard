@@ -1,5 +1,5 @@
 <template>
-  <q-card-section class="q-pb-xs" style="width: 65%">
+  <q-card-section class="q-pb-xs">
     <div class="row q-col-gutter-md">
       <!-- 活躍會員 -->
       <div class="col-12 q-mb-md">

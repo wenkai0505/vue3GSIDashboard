@@ -29,52 +29,54 @@
             @update:model-value="updateGameType"
           />
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!--集成名稱-->
-              <q-td key="integration_name" :props="props">
-                {{ props.row.integration_name }}
-              </q-td>
-              <!--產品代碼-->
-              <q-td key="product_code" :props="props">
-                {{ props.row.product_code }}
-              </q-td>
-              <!--產品-->
-              <q-td key="product_name" :props="props"> {{ props.row.product_name }} </q-td>
-              <!--產品類別-->
-              <q-td key="game_type" :props="props">
-                {{ getGameLabel(props.row.game_type) }}
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn
-                  v-if="isAgentMode"
-                  flat
-                  fab-mini
-                  color="blue"
-                  @click="onEdit(props.row)"
-                  :disable="!permission.edit"
-                >
-                  {{ $t("btn.entrance_image") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!--集成名稱-->
+                <q-td key="integration_name" :props="props">
+                  {{ props.row.integration_name }}
+                </q-td>
+                <!--產品代碼-->
+                <q-td key="product_code" :props="props">
+                  {{ props.row.product_code }}
+                </q-td>
+                <!--產品-->
+                <q-td key="product_name" :props="props"> {{ props.row.product_name }} </q-td>
+                <!--產品類別-->
+                <q-td key="game_type" :props="props">
+                  {{ getGameLabel(props.row.game_type) }}
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn
+                    v-if="isAgentMode"
+                    flat
+                    fab-mini
+                    color="blue"
+                    @click="onEdit(props.row)"
+                    :disable="!permission.edit"
+                  >
+                    {{ $t("btn.entrance_image") }}
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
     <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="34.25rem">

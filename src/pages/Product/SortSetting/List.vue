@@ -2,58 +2,60 @@
   <div class="q-pa-md">
     <query :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="showTableList"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- NO. -->
-              <q-td key="position" :props="props" width="250px">
-                <q-number
-                  v-model="props.row.position"
-                  :options="{
-                    min: 1,
-                    minimumFractionDigits: '0',
-                    precision: '0',
-                    nullValue: '',
-                    separator: ''
-                  }"
-                  dense
-                  outlined
-                  class="sort-input"
-                  @blur="handlePositionInput(props.row)"
-                  placeholder=""
-                />
-              </q-td>
-              <!--產品-->
-              <q-td key="name" :props="props">
-                {{ getGameLabel(props.row.game_type) }}
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn
-                  flat
-                  fab-mini
-                  color="blue"
-                  :to="{ name: 'SortSetting', query: { game_type: props.row.game_type } }"
-                >
-                  {{ $t("btn.settings") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="showTableList"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- NO. -->
+                <q-td key="position" :props="props" width="250px">
+                  <q-number
+                    v-model="props.row.position"
+                    :options="{
+                      min: 1,
+                      minimumFractionDigits: '0',
+                      precision: '0',
+                      nullValue: '',
+                      separator: ''
+                    }"
+                    dense
+                    outlined
+                    class="sort-input"
+                    @blur="handlePositionInput(props.row)"
+                    placeholder=""
+                  />
+                </q-td>
+                <!--產品-->
+                <q-td key="name" :props="props">
+                  {{ getGameLabel(props.row.game_type) }}
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn
+                    flat
+                    fab-mini
+                    color="blue"
+                    :to="{ name: 'SortSetting', query: { game_type: props.row.game_type } }"
+                  >
+                    {{ $t("btn.settings") }}
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

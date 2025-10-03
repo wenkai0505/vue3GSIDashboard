@@ -4,54 +4,56 @@
 
     <query :configs="queryConfigs">
       <template #mainContent>
-        <q-table
-          v-if="showTable"
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #header="props">
-            <q-tr :props="props">
-              <q-th rowspan="2">{{ $t("table_header.member_account") }}</q-th>
-              <q-th rowspan="2">{{ $t("table_header.subordinate_members") }}</q-th>
-              <q-th colspan="2" v-for="(item, index) in store.currencyList" :key="index">
-                {{ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums] }}
-              </q-th>
-            </q-tr>
-            <q-tr>
-              <template v-for="(currency, index) in store.currencyList" :key="index">
-                <q-th>{{ $t("table_header.ratio") }}</q-th>
-                <q-th>{{ $t("table_header.amount") }}</q-th>
-              </template>
-            </q-tr>
-          </template>
-          <template #body="props">
-            <q-tr>
-              <q-td key="account" :props="props">
-                <span
-                  v-if="props.row.next_level_count > 0"
-                  class="text-blue cursor-pointer"
-                  @click="onAction(props.row)"
-                  >{{ props.row.account }}</span
-                >
-                <span v-else>{{ props.row.account }}</span>
-              </q-td>
-              <q-td key="next_level_count" :props="props">
-                {{ props.row.next_level_count }}
-              </q-td>
-              <template v-for="(item, index) in props.row.amounts" :key="index">
-                <q-td class="text-center"> {{ item.limit }}% </q-td>
-                <q-td class="text-center">{{ item.amount }}</q-td>
-              </template>
-            </q-tr>
-          </template>
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            v-if="showTable"
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #header="props">
+              <q-tr :props="props">
+                <q-th rowspan="2">{{ $t("table_header.member_account") }}</q-th>
+                <q-th rowspan="2">{{ $t("table_header.subordinate_members") }}</q-th>
+                <q-th colspan="2" v-for="(item, index) in store.currencyList" :key="index">
+                  {{ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums] }}
+                </q-th>
+              </q-tr>
+              <q-tr>
+                <template v-for="(currency, index) in store.currencyList" :key="index">
+                  <q-th>{{ $t("table_header.ratio") }}</q-th>
+                  <q-th>{{ $t("table_header.amount") }}</q-th>
+                </template>
+              </q-tr>
+            </template>
+            <template #body="props">
+              <q-tr>
+                <q-td key="account" :props="props">
+                  <span
+                    v-if="props.row.next_level_count > 0"
+                    class="text-blue cursor-pointer"
+                    @click="onAction(props.row)"
+                    >{{ props.row.account }}</span
+                  >
+                  <span v-else>{{ props.row.account }}</span>
+                </q-td>
+                <q-td key="next_level_count" :props="props">
+                  {{ props.row.next_level_count }}
+                </q-td>
+                <template v-for="(item, index) in props.row.amounts" :key="index">
+                  <q-td class="text-center"> {{ item.limit }}% </q-td>
+                  <q-td class="text-center">{{ item.amount }}</q-td>
+                </template>
+              </q-tr>
+            </template>
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

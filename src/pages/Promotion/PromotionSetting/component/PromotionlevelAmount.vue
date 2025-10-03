@@ -1,6 +1,6 @@
 <template>
   <!-- 優惠金額設定 -->
-  <q-card-section class="q-pb-xs">
+  <q-card-section class="edit_area_bg p-3 ">
     <div class="text-subtitle2 text-bold">{{ $t("step_tip.betting_thresholds_and_bonuses") }}</div>
     <!-- 固定獎金 -->
     <q-radio
@@ -68,7 +68,7 @@
     </q-markup-table>
     <div class="d-flex q-pt-md q-pb-lg" style="text-align: center">
       <q-btn outline color="main-color" icon="add" align="center" class="q-mr-md add_btn" @click="addLv"> </q-btn>
-      <q-btn outline color="main-color" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
+      <q-btn outline color="red-6" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
     </div>
   </q-card-section>
 </template>

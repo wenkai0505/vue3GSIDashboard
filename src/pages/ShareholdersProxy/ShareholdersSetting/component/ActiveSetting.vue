@@ -54,7 +54,7 @@
           </q-markup-table>
           <div class="d-flex q-pt-md q-pb-sm" style="justify-content: center">
             <q-btn outline color="main-color" icon="add" align="center" class="q-mr-md add_btn" @click="addLv"> </q-btn>
-            <q-btn outline color="red" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
+            <q-btn outline color="red-6" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
           </div>
         </div>
       </div>

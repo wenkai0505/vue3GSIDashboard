@@ -68,7 +68,6 @@
   .addWrapper {
     .add-container {
       margin: 0 auto;
-      width: 90%;
     }
   }
 </style>

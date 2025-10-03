@@ -1,12 +1,12 @@
 <template>
   <div class="q-px-md" style="min-height: 296px">
     <div class="row q-py-md q-px-sm" :class="backgroundColor" v-if="permission.edit">
-      <q-btn color="main-color" @click="onAction">
+      <q-btn class="btns btn-blue" color="main-color" @click="onAction">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add_banner") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
       <div class="btn-placement-indication">
-        <q-btn outline color="main-color q-ml-sm">
+        <q-btn class="btns text-blue" outline color="main-color q-ml-sm">
           {{ $t("btn.placement_indication") }}
         </q-btn>
         <img :src="bannerImg" alt="" class="mock-img" />

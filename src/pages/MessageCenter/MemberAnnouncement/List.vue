@@ -44,15 +44,14 @@
                   <q-btn
                     flat
                     fab-mini
-                    icon="settings"
-                    color="secondary"
+                    color="main-color"
                     @click="onEdit(props.row)"
                     v-if="permission.edit"
                   >
-                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                    <q-icon class="q-mr-xs" size="xs" name="edit" />
                   </q-btn>
-                  <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)" v-if="permission.edit">
-                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                  <q-btn flat fab-mini color="red-4" @click="onRemove(props.row)" v-if="permission.edit">
+                    <q-icon class="q-mr-xs" size="xs" name="delete" />
                   </q-btn>
                 </q-td>
               </q-tr>

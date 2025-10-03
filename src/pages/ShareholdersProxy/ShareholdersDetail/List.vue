@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="table-white-bg">
+        <div class="table-container">
           <q-table
             square
             hide-pagination

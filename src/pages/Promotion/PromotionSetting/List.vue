@@ -59,7 +59,9 @@
               <td>
                 <q-toggle
                   v-model="item.enabled"
+                  class="toggle"
                   color="blue"
+                  size="lg"
                   @update:model-value="updatePromotionStatus($event, item.id)"
                   :disable="!permission.edit"
                 />

@@ -9,7 +9,7 @@
             {{ $t("btn.export") }}
           </q-btn>
         </div>
-        <div class="table-white-bg">
+        <div class="table-container">
           <q-table
             square
             hide-pagination
@@ -34,7 +34,9 @@
                 </q-td>
                 <!-- 明細 -->
                 <q-td key="actions" :props="props">
-                  <q-btn color="primary" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.settings") }}</q-btn>
+                  <q-btn flat fab-mini color="primary" class="q-mr-xs" @click="onAction(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="edit" />
+                  </q-btn>
                 </q-td>
               </q-tr>
             </template>

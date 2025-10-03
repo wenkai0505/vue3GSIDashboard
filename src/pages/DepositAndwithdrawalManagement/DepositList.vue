@@ -166,10 +166,10 @@
                 </q-td>
                 <!-- 編輯 -->
                 <q-td key="actions" :props="props" v-if="permission.edit">
-                  <q-btn v-if="props.row.status === 1" color="green" class="q-mr-xs" @click="onConfirm(props.row)">{{
+                  <q-btn flat  v-if="props.row.status === 1" color="green" class="q-mr-xs" @click="onConfirm(props.row)">{{
                     $t("btn.pass")
                   }}</q-btn>
-                  <q-btn v-if="props.row.status === 1" color="red" @click="onReject(props.row)">{{
+                  <q-btn flat  v-if="props.row.status === 1" color="red" @click="onReject(props.row)">{{
                     $t("btn.reject")
                   }}</q-btn>
                 </q-td>
