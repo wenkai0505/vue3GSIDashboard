@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "总存款金额",
     "total_withdrawal_amount": "总提款金额",
     "total_bet_amount": "总投注金额",
+    "total_effective_bet": "总有效投注",
     "total_effective_bet_amount": "总有效投注金额",
     "total_profit_and_loss_amount": "总盈亏金额",
     "total_profit": "总盈亏",

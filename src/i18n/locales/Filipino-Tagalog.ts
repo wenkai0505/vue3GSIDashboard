@@ -1181,6 +1181,7 @@ export default {
     "total_deposit_amount": "",
     "total_withdrawal_amount": "",
     "total_bet_amount": "",
+    "total_effective_bet": "",
     "total_effective_bet_amount": "",
     "total_profit_and_loss_amount": "",
     "total_profit": "Kabuuang Kita at Pagkalugi",

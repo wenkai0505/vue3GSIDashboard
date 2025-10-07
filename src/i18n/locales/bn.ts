@@ -1183,6 +1183,7 @@ export default {
     "total_deposit_amount": "মোট জমার পরিমাণ",
     "total_withdrawal_amount": "মোট উত্তোলনের পরিমাণ",
     "total_bet_amount": "মোট বাজির পরিমাণ",
+    "total_effective_bet": "মোট বৈধ বাজির পরিমাণ",
     "total_effective_bet_amount": "মোট বৈধ বাজির পরিমাণ",
     "total_profit_and_loss_amount": "GGR",
     "total_profit": "মোট লাভ এবং ক্ষতি",
