@@ -1462,7 +1462,8 @@ export default {
     "other": "その他",
     "deposit_prohibited": "入金禁止",
     "xxx_pay_deposit_prohibited": "XXX Pay 入金禁止",
-    "label_A": "タグA"
+    "label_A": "タグA",
+    "ai": "AIタグ"
   },
   "download_type": {
     "file_type_general": "一般文書タイプ",

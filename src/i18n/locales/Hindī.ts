@@ -1433,7 +1433,8 @@ export default {
     "other": "अन्य",
     "deposit_prohibited": "जमा निषिद्ध",
     "xxx_pay_deposit_prohibited": "XXX पे के जरिए जमा निषिद्ध",
-    "label_A": "लेबल A"
+    "label_A": "लेबल A",
+    "ai": "एआई ट्याग"
   },
   "download_type": {
     "file_type_general": "सामान्य फ़ाइल प्रकार",

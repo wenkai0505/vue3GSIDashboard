@@ -1433,7 +1433,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",

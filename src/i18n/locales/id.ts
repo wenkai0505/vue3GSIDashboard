@@ -1462,7 +1462,8 @@ export default {
     "other": "tag lainnya",
     "deposit_prohibited": "Deposit Dilarang",
     "xxx_pay_deposit_prohibited": "Deposit XXX Pay Dilarang",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "tag AI"
   },
   "download_type": {
     "file_type_general": "jenis file umum",

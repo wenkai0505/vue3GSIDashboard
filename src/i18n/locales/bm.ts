@@ -1435,7 +1435,8 @@ export default {
     "other": "Tag Lain-lain",
     "deposit_prohibited": "Deposit Dilarang",
     "xxx_pay_deposit_prohibited": "Deposit Dilarang oleh XXX Pay",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "Tag AI"
   },
   "download_type": {
     "file_type_general": "Jenis Fail Umum",

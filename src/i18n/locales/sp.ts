@@ -1462,7 +1462,8 @@ export default {
     "other": "Otra etiqueta",
     "deposit_prohibited": "Depósito prohibido",
     "xxx_pay_deposit_prohibited": "XXX Pay Depósito prohibido",
-    "label_A": "Etiqueta A"
+    "label_A": "Etiqueta A",
+    "ai": "Etiqueta AI"
   },
   "download_type": {
     "file_type_general": "Tipo de archivo general",

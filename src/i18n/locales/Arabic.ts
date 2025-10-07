@@ -1433,7 +1433,8 @@ export default {
     "other": "وسم آخر",
     "deposit_prohibited": "ممنوع الإيداع",
     "xxx_pay_deposit_prohibited": "XXX ممنوع الإيداع عبر",
-    "label_A": "الوسم A"
+    "label_A": "الوسم A",
+    "ai": "علامة الذكاء الاصطناعي"
   },
   "download_type": {
     "file_type_general": "نوع الملف: عام",

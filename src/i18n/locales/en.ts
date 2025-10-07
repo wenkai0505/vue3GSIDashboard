@@ -1462,7 +1462,8 @@ export default {
     "other": "other tag",
     "deposit_prohibited": "Deposit Prohibited",
     "xxx_pay_deposit_prohibited": "XXX Pay Deposit Prohibited",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "AI tag"
   },
   "download_type": {
     "file_type_general": "file type general",

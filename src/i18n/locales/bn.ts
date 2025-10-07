@@ -1435,7 +1435,8 @@ export default {
     "other": "অন্যান্য ট্যাগ",
     "deposit_prohibited": "জমা নিষিদ্ধ",
     "xxx_pay_deposit_prohibited": "XXX পে জমা নিষিদ্ধ",
-    "label_A": "লেবেল A"
+    "label_A": "লেবেল A",
+    "ai": "এআই ট্যাগ"
   },
   "download_type": {
     "file_type_general": "ফাইল টাইপ সাধারণ",

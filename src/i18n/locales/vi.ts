@@ -1462,7 +1462,8 @@ export default {
     "other": "thẻ khác",
     "deposit_prohibited": "Cấm gửi tiền",
     "xxx_pay_deposit_prohibited": "Khoản tiền gửi thanh toán XXX bị cấm",
-    "label_A": "Nhãn A"
+    "label_A": "Nhãn A",
+    "ai": "thẻ AI"
   },
   "download_type": {
     "file_type_general": "loại tập tin chung",

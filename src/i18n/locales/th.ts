@@ -1462,7 +1462,8 @@ export default {
     "other": "แท็กอื่น ๆ",
     "deposit_prohibited": "ห้ามฝากเงิน",
     "xxx_pay_deposit_prohibited": "XXX จ่ายเงินมัดจำต้องห้าม",
-    "label_A": "ป้ายกำกับ ก"
+    "label_A": "ป้ายกำกับ ก",
+    "ai": "แท็ก AI"
   },
   "download_type": {
     "file_type_general": "ประเภทไฟล์ทั่วไป",
