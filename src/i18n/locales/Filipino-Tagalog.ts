@@ -2659,6 +2659,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "",
+    "A_JENKINS_BUILD_ERROR": "",
     "A_MEMBER_EXIST": "",
     "A_MEMBER_NOT_EXIST": "",
     "A_MEMBER_MAIL_READED": "",
@@ -2800,6 +2801,8 @@ export default {
     "P_OTP_NOT_FOUND": "Hindi nakita ang OTP",
     "P_OTP_CODE_NOT_MATCH": "Hindi tugma ang OTP code",
     "CORE_SEARCH_RANGE_EXCEED": "Ang hanay ng petsa ng paghahanap ay lumampas sa ? limitasyon ng buwan",
-    "P_DEPOSIT_DISABLED": "Ang mga miyembro ay hindi maaaring magdeposito"
+    "P_DEPOSIT_DISABLED": "Ang mga miyembro ay hindi maaaring magdeposito",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Ang bilang ng mga larawan ng KYC ay umabot sa pinakamataas na limitasyon",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan"
   }
 };

@@ -2659,6 +2659,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "لم يتم تحديد كلمة مرور",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "كلمة المرور الجديدة وتأكيد كلمة المرور مختلفان",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "كلمة المرور القديمة غير صحيحة",
+    "A_JENKINS_BUILD_ERROR": "خطأ تشغيل JENKINS",
     "A_MEMBER_EXIST": "المستخدم موجود",
     "A_MEMBER_NOT_EXIST": "المستخدم غير موجود",
     "A_MEMBER_MAIL_READED": "قرأ المستخدم الرسالة",
@@ -2718,7 +2719,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "مفتاح ذاكرة التخزين المؤقت المحلية غير صالح",
     "LocalCacheSetCacheFailedErrorCode": "فشل إعداد ذاكرة التخزين المؤقت المحلية",
     "LocalCacheInitKeyTypeErrorCode": "خطأ في نوع مفتاح تهيئة ذاكرة التخزين المؤقت المحلية",
-    "P_USER_IS_DISABLE": "المستخدم مُعطّل",
+    "P_USER_IS_DISABLE": "خطأ في الشبكة، يُرجى التواصل مع خدمة العملاء.",
     "P_USER_IS_BAN": "المستخدم محظور",
     "P_USER_PASSWORD_WRONG": "اسم المستخدم أو كلمة المرور غير صحيحة",
     "P_USER_IS_SELF_EXCLUSION": "تم استبعاد المستخدم ذاتيًا",
@@ -2800,6 +2801,8 @@ export default {
     "P_OTP_NOT_FOUND": "لم يتم العثور على OTP",
     "P_OTP_CODE_NOT_MATCH": "رمز OTP غير متطابق",
     "CORE_SEARCH_RANGE_EXCEED": "يتجاوز نطاق تاريخ البحث الحد الأقصى للشهر",
-    "P_DEPOSIT_DISABLED": "لا يمكن للأعضاء الإيداع"
+    "P_DEPOSIT_DISABLED": "لا يمكن للأعضاء الإيداع",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "وصل عدد صور KYC إلى الحد الأقصى",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات"
   }
 };

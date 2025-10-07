@@ -2661,6 +2661,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "",
+    "A_JENKINS_BUILD_ERROR": "",
     "A_MEMBER_EXIST": "",
     "A_MEMBER_NOT_EXIST": "",
     "A_MEMBER_MAIL_READED": "",
@@ -2804,6 +2805,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP မတွေ့ပါ။",
     "P_OTP_CODE_NOT_MATCH": "OTP ကုဒ် မကိုက်ညီပါ။",
     "CORE_SEARCH_RANGE_EXCEED": "ရှာဖွေသည့်ရက်စွဲအပိုင်းအခြားသည် ? လကန့်သတ်ချက်",
-    "P_DEPOSIT_DISABLED": "အဖွဲ့ဝင်များသည် ငွေသွင်း၍မရပါ။"
+    "P_DEPOSIT_DISABLED": "အဖွဲ့ဝင်များသည် ငွေသွင်း၍မရပါ။",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ပုံအရေအတွက်သည် အထက်ကန့်သတ်ချက်သို့ ရောက်ရှိသွားပါပြီ။",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။"
   }
 };

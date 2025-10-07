@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "パスワードが指定されていません",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新しいパスワードと確認パスワードが異なります",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "古いパスワードが間違っています",
-    "A_JENKINS_BUILD_ERROR": "デプロイに失敗しました。再試行してください",
+    "A_JENKINS_BUILD_ERROR": "JENKINSトリガーエラー",
     "A_MEMBER_EXIST": "ユーザーが存在します",
     "A_MEMBER_NOT_EXIST": "ユーザーが存在しません",
     "A_MEMBER_MAIL_READED": "ユーザーはレターを読みました",
@@ -2774,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "ローカルキャッシュのキャッシュキーが無効です",
     "LocalCacheSetCacheFailedErrorCode": "ローカルキャッシュのキャッシュ設定に失敗しました",
     "LocalCacheInitKeyTypeErrorCode": "ローカルキャッシュの初期化キータイプエラー",
-    "P_USER_IS_DISABLE": "ユーザーが無効です",
+    "P_USER_IS_DISABLE": "ネットワークエラーが発生しました。カスタマーサポートにご連絡ください。",
     "P_USER_IS_BAN": "ユーザーがブロックされています",
     "P_USER_PASSWORD_WRONG": "ユーザー名またはパスワードが間違っています",
     "P_USER_IS_SELF_EXCLUSION": "ユーザーが自ら除外されています",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTPが見つかりません",
     "P_OTP_CODE_NOT_MATCH": "OTPコードが一致しません",
     "CORE_SEARCH_RANGE_EXCEED": "検索期間が?か月の制限を超えています",
-    "P_DEPOSIT_DISABLED": "会員は入金できません"
+    "P_DEPOSIT_DISABLED": "会員は入金できません",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC画像の数が上限に達しました",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "初回入金額が要件を満たしていません"
   }
 };

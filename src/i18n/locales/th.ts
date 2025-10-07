@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "ไม่ได้ระบุรหัสผ่าน",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "รหัสผ่านใหม่และยืนยันรหัสผ่านแตกต่างกัน",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "รหัสผ่านเดิมไม่ถูกต้อง",
-    "A_JENKINS_BUILD_ERROR": "การดีพลอยล้มเหลว กรุณาลองอีกครั้ง",
+    "A_JENKINS_BUILD_ERROR": "ข้อผิดพลาดในการทริกเกอร์ของ JENKINS",
     "A_MEMBER_EXIST": "มีผู้ใช้อยู่แล้ว",
     "A_MEMBER_NOT_EXIST": "ผู้ใช้ไม่มีอยู่",
     "A_MEMBER_MAIL_READED": "ผู้ใช้ได้อ่านจดหมายแล้ว",
@@ -2774,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "คีย์แคชภายในเครื่องไม่ถูกต้อง",
     "LocalCacheSetCacheFailedErrorCode": "ไม่สามารถตั้งค่าแคชภายในเครื่องได้",
     "LocalCacheInitKeyTypeErrorCode": "ประเภทคีย์การเริ่มต้นแคชภายในเครื่องไม่ถูกต้อง",
-    "P_USER_IS_DISABLE": "ผู้ใช้ถูกปิดใช้งาน",
+    "P_USER_IS_DISABLE": "เกิดข้อผิดพลาดของเครือข่าย กรุณาติดต่อฝ่ายบริการลูกค้า",
     "P_USER_IS_BAN": "ผู้ใช้ถูกบล็อก",
     "P_USER_PASSWORD_WRONG": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
     "P_USER_IS_SELF_EXCLUSION": "ผู้ใช้ถูกยกเว้นตนเอง",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "ไม่พบ OTP",
     "P_OTP_CODE_NOT_MATCH": "รหัส OTP ไม่ตรงกัน",
     "CORE_SEARCH_RANGE_EXCEED": "ช่วงวันที่ค้นหาเกินขีดจำกัด ? เดือน",
-    "P_DEPOSIT_DISABLED": "สมาชิกไม่สามารถฝากเงินได้"
+    "P_DEPOSIT_DISABLED": "สมาชิกไม่สามารถฝากเงินได้",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "จำนวนภาพ KYC ถึงขีดจำกัดสูงสุดแล้ว",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "จำนวนเงินฝากครั้งแรกไม่ตรงตามข้อกำหนด"
   }
 };

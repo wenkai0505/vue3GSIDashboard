@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Kata sandi tidak ditentukan",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "Kata sandi baru dan konfirmasi kata sandi berbeda",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Kata sandi lama salah",
-    "A_JENKINS_BUILD_ERROR": "Deploy gagal, silakan coba lagi",
+    "A_JENKINS_BUILD_ERROR": "Kesalahan pemicu JENKINS",
     "A_MEMBER_EXIST": "Pengguna ada",
     "A_MEMBER_NOT_EXIST": "Pengguna tidak ada",
     "A_MEMBER_MAIL_READED": "Pengguna telah membaca surat tersebut",
@@ -2774,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "Kunci cache cache lokal tidak valid",
     "LocalCacheSetCacheFailedErrorCode": "Pengaturan cache cache lokal gagal",
     "LocalCacheInitKeyTypeErrorCode": "Kesalahan jenis kunci inisialisasi cache lokal",
-    "P_USER_IS_DISABLE": "Pengguna dinonaktifkan",
+    "P_USER_IS_DISABLE": "Terjadi kesalahan jaringan. Silakan hubungi layanan pelanggan.",
     "P_USER_IS_BAN": "Pengguna diblokir",
     "P_USER_PASSWORD_WRONG": "Nama pengguna atau kata sandi salah",
     "P_USER_IS_SELF_EXCLUSION": "Pengguna dikecualikan sendiri",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP tidak ditemukan",
     "P_OTP_CODE_NOT_MATCH": "Kode OTP tidak cocok",
     "CORE_SEARCH_RANGE_EXCEED": "Rentang tanggal pencarian melebihi batas ? bulan",
-    "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor"
+    "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Jumlah gambar KYC telah mencapai batas atas",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan"
   }
 };

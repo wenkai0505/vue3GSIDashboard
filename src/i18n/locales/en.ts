@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "No password specified",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "New password and confirm password are different",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "Old password is not correct",
-    "A_JENKINS_BUILD_ERROR": "Deployment failed, please try again",
+    "A_JENKINS_BUILD_ERROR": "JENKINS trigger error",
     "A_MEMBER_EXIST": "Member exists",
     "A_MEMBER_NOT_EXIST": "Member not exists",
     "A_MEMBER_MAIL_READED": "Member mail readed",
@@ -2774,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "Local Cache Invalid Cache Key",
     "LocalCacheSetCacheFailedErrorCode": "Local Cache Set Cache Failed",
     "LocalCacheInitKeyTypeErrorCode": "Local Cache Init Key Type Error",
-    "P_USER_IS_DISABLE": "Member is disabled",
+    "P_USER_IS_DISABLE": "Network error, please contact CS",
     "P_USER_IS_BAN": "User is ban",
     "P_USER_PASSWORD_WRONG": "Username or password is wrong",
     "P_USER_IS_SELF_EXCLUSION": "User is self exclusion",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP not found",
     "P_OTP_CODE_NOT_MATCH": "OTP code does not match",
     "CORE_SEARCH_RANGE_EXCEED": "The search date range exceeds the ? month limit",
-    "P_DEPOSIT_DISABLED": "Members cannot deposit"
+    "P_DEPOSIT_DISABLED": "Members cannot deposit",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "The number of KYC images has reached the upper limit",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "The first deposit amount does not meet the requirements"
   }
 };

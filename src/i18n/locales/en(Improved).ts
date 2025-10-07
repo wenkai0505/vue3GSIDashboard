@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "",
-    "A_JENKINS_BUILD_ERROR": "Deployment was unsuccessful, please retry",
+    "A_JENKINS_BUILD_ERROR": "",
     "A_MEMBER_EXIST": "",
     "A_MEMBER_NOT_EXIST": "",
     "A_MEMBER_MAIL_READED": "",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "",
     "P_OTP_CODE_NOT_MATCH": "",
     "CORE_SEARCH_RANGE_EXCEED": "",
-    "P_DEPOSIT_DISABLED": ""
+    "P_DEPOSIT_DISABLED": "",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": ""
   }
 };

@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "Senha não especificada",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "A nova senha e a senha de confirmação são diferentes",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "A senha antiga está incorreta",
-    "A_JENKINS_BUILD_ERROR": "A implantação falhou, tente novamente",
+    "A_JENKINS_BUILD_ERROR": "Erro de gatilho JENKINS",
     "A_MEMBER_EXIST": "Usuário existe",
     "A_MEMBER_NOT_EXIST": "Usuário inexistente",
     "A_MEMBER_MAIL_READED": "Usuário leu a carta",
@@ -2774,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "Chave de cache de cache local inválida",
     "LocalCacheSetCacheFailedErrorCode": "Falha na configuração de cache de cache local",
     "LocalCacheInitKeyTypeErrorCode": "Erro de tipo de chave de inicialização de cache local",
-    "P_USER_IS_DISABLE": "Usuário desabilitado",
+    "P_USER_IS_DISABLE": "Erro de rede. Entre em contato com o suporte.",
     "P_USER_IS_BAN": "Usuário bloqueado",
     "P_USER_PASSWORD_WRONG": "Nome de usuário ou senha incorretos",
     "P_USER_IS_SELF_EXCLUSION": "Usuário autoexcluído",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP não encontrado",
     "P_OTP_CODE_NOT_MATCH": "O código OTP não corresponde",
     "CORE_SEARCH_RANGE_EXCEED": "O intervalo de datas da pesquisa excede o limite de ? meses",
-    "P_DEPOSIT_DISABLED": "Os membros não podem depositar"
+    "P_DEPOSIT_DISABLED": "Os membros não podem depositar",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "O número de imagens KYC atingiu o limite superior",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "O valor do primeiro depósito não atende aos requisitos"
   }
 };

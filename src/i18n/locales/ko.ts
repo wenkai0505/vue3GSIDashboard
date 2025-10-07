@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "비밀번호가 지정되지 않았습니다.",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "새 비밀번호와 비밀번호 확인이 다릅니다.",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "이전 비밀번호가 올바르지 않습니다.",
-    "A_JENKINS_BUILD_ERROR": "배포 실패, 다시 시도해주세요",
+    "A_JENKINS_BUILD_ERROR": "JENKINS 트리거 오류",
     "A_MEMBER_EXIST": "사용자가 존재합니다.",
     "A_MEMBER_NOT_EXIST": "사용자가 존재하지 않습니다.",
     "A_MEMBER_MAIL_READED": "사용자가 편지를 읽었습니다.",
@@ -2774,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "로컬 캐시 캐시 키가 잘못되었습니다.",
     "LocalCacheSetCacheFailedErrorCode": "로컬 캐시 캐시 설정에 실패했습니다.",
     "LocalCacheInitKeyTypeErrorCode": "로컬 캐시 초기화 키 유형 오류",
-    "P_USER_IS_DISABLE": "사용자 비활성화됨",
+    "P_USER_IS_DISABLE": "네트워크 오류가 발생했습니다. 고객센터에 문의해 주세요.",
     "P_USER_IS_BAN": "사용자 차단됨",
     "P_USER_PASSWORD_WRONG": "잘못된 사용자 이름 또는 비밀번호",
     "P_USER_IS_SELF_EXCLUSION": "사용자가 자체 제외됨",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP를 찾을 수 없습니다",
     "P_OTP_CODE_NOT_MATCH": "OTP 코드가 일치하지 않습니다",
     "CORE_SEARCH_RANGE_EXCEED": "검색 날짜 범위가 ?월 제한을 초과했습니다.",
-    "P_DEPOSIT_DISABLED": "회원은 입금이 불가능합니다"
+    "P_DEPOSIT_DISABLED": "회원은 입금이 불가능합니다",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 이미지 개수가 상한에 도달했습니다.",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "첫 입금 금액이 요구 사항을 충족하지 않습니다."
   }
 };

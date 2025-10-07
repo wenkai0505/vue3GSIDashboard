@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "কোনও পাসওয়ার্ড নির্দিষ্ট করা হয়নি",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "নতুন পাসওয়ার্ড এবং নিশ্চিত পাসওয়ার্ড আলাদা",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "পুরানো পাসওয়ার্ড ভুল",
-    "A_JENKINS_BUILD_ERROR": "ডিপ্লয়মেন্ট ব্যর্থ হয়েছে, অনুগ্রহ করে পুনরায় চেষ্টা করুন",
+    "A_JENKINS_BUILD_ERROR": "JENKINS ট্রিগার ত্রুটি",
     "A_MEMBER_EXIST": "ব্যবহারকারী বিদ্যমান",
     "A_MEMBER_NOT_EXIST": "ব্যবহারকারী বিদ্যমান নেই",
     "A_MEMBER_MAIL_READED": "ব্যবহারকারী চিঠিটি পড়েছেন",
@@ -2774,7 +2774,7 @@ export default {
     "LocalCacheInvalidKeyErrorCode": "অবৈধ স্থানীয় ক্যাশে কী",
     "LocalCacheSetCacheFailedErrorCode": "স্থানীয় ক্যাশে সেট করতে ব্যর্থ",
     "LocalCacheInitKeyTypeErrorCode": "ভুল স্থানীয় ক্যাশে ইনিশিয়ালাইজেশন কী টাইপ",
-    "P_USER_IS_DISABLE": "ব্যবহারকারী নিষ্ক্রিয়",
+    "P_USER_IS_DISABLE": "নেটওয়ার্ক ত্রুটি, অনুগ্রহ করে কাস্টমার সার্ভিসে যোগাযোগ করুন।",
     "P_USER_IS_BAN": "ব্যবহারকারীকে অবরুদ্ধ",
     "P_USER_PASSWORD_WRONG": "ভুল ব্যবহারকারীর নাম বা পাসওয়ার্ড",
     "P_USER_IS_SELF_EXCLUSION": "ব্যবহারকারী স্ব-বহির্ভূত",
@@ -2826,7 +2826,7 @@ export default {
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP পাওয়া যায়নি",
     "P_OTP_CODE_NOT_MATCH": "OTP কোড মেলে না",
     "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
-    "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না"
+    "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ছবির সংখ্যা ঊর্ধ্বসীমায় পৌঁছেছে",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না"
   }
 };

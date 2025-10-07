@@ -2714,7 +2714,7 @@ export default {
     "M_NO_PASSWORD_SPECIFIED": "未指定密碼",
     "M_PASSWORD_AND_CONFIRM_PASSWORD_ARE_DIFFERENT": "新密碼和確認密碼不同",
     "M_OLD_PASSWORD_IS_NOT_CORRECT": "舊密碼不正確",
-    "A_JENKINS_BUILD_ERROR": "部署失敗，請重新嘗試",
+    "A_JENKINS_BUILD_ERROR": "JENKINS 觸發錯誤",
     "A_MEMBER_EXIST": "用戶存在",
     "A_MEMBER_NOT_EXIST": "用戶不存在",
     "A_MEMBER_MAIL_READED": "用戶已讀信件",
@@ -2858,6 +2858,8 @@ export default {
     "P_OTP_NOT_FOUND": "OTP 未找到",
     "P_OTP_CODE_NOT_MATCH": "OTP 代碼不符",
     "CORE_SEARCH_RANGE_EXCEED": "搜尋日期區間超過?月限制",
-    "P_DEPOSIT_DISABLED": "會員不可入款"
+    "P_DEPOSIT_DISABLED": "會員不可入款",
+    "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 圖片數量達到上限",
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金額不符合要求"
   }
 };
