@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "総入金額",
     "total_withdrawal_amount": "総出金額",
     "total_bet_amount": "総投注額",
+    "total_effective_bet": "総有効投注額",
     "total_effective_bet_amount": "総有効投注額",
     "total_profit_and_loss_amount": "総収支額",
     "total_profit": "総利益と損失",

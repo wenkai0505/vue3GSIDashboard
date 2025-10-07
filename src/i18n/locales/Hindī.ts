@@ -1181,6 +1181,7 @@ export default {
     "total_deposit_amount": "कुल जमा राशि",
     "total_withdrawal_amount": "कुल निकासी राशि",
     "total_bet_amount": "कुल सट्टा राशि",
+    "total_effective_bet": "कुल प्रभावी सट्टा राशि",
     "total_effective_bet_amount": "कुल प्रभावी सट्टा राशि",
     "total_profit_and_loss_amount": "कुल लाभ और हानि राशि",
     "total_profit": "कुल लाभ",

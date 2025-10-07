@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "จำนวนเงินฝากทั้งหมด",
     "total_withdrawal_amount": "จำนวนเงินที่ถอนทั้งหมด",
     "total_bet_amount": "จำนวนเงินเดิมพันทั้งหมด",
+    "total_effective_bet": "จำนวนเงินเดิมพันที่มีผลรวม",
     "total_effective_bet_amount": "จำนวนเงินเดิมพันที่มีผลรวม",
     "total_profit_and_loss_amount": "จำนวนกำไรและขาดทุนทั้งหมด",
     "total_profit": "กำไรขาดทุนรวม",

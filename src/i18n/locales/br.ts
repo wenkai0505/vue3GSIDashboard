@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "Valor Total de Depósitos",
     "total_withdrawal_amount": "Valor Total de Retiradas",
     "total_bet_amount": "Valor Total de Apostas",
+    "total_effective_bet": "Valor Total de Apostas Efetivas",
     "total_effective_bet_amount": "Valor Total de Apostas Efetivas",
     "total_profit_and_loss_amount": "Valor Total de Lucro/Perda",
     "total_profit": "Total de Lucros e Prejuízos",
