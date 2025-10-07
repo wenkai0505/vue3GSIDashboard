@@ -952,8 +952,8 @@
         position: "top",
         timeout: 300
       })
-      closeAddLoading()
     }
+    closeAddLoading()
   }
   const handleParseError = (error: Papa.ParseError) => {
     console.error("Error parsing CSV:", error.message)
