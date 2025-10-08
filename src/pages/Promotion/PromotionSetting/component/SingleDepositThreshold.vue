@@ -31,7 +31,7 @@
 
   const promotionStore = usePromotionStore()
   const { promotionItem: form } = storeToRefs(promotionStore)
-
+  console.log("form", form.value)
   const generalOptions = {
     min: 0,
     minimumFractionDigits: "2",

@@ -86,6 +86,7 @@
 
   const router = useRouter()
   const promotionStore = usePromotionStore()
+  promotionStore.initPromotionItem()
   const { promotionItem } = promotionStore
 
   const stepLabels = computed(() => {

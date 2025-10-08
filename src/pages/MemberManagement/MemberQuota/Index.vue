@@ -421,8 +421,20 @@
         <!-- 異動原因 -->
         <div class="col-12">
           <q-select
+            v-if="dialogData.add.type === 'deposit'"
             v-model="dialogData.add.reason_id"
             :options="dropdownData.modifyReason"
+            :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+            emit-value
+            :label="`* ${$t('table_header.modify_reason')}`"
+            map-options
+            outlined
+            @update:model-value="changeReason"
+          />
+          <q-select
+            v-else
+            v-model="dialogData.add.reason_id"
+            :options="dropdownData.modifyReason.filter((item) => item.value !== 6)"
             :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
             emit-value
             :label="`* ${$t('table_header.modify_reason')}`"
@@ -1005,7 +1017,6 @@
     return dialogModifyData.value.reduce((total, item) => total + Number(item.deposits), 0)
   }
   async function handleAdd() {
-    openAddLoading()
     let amount = 0
     let auditRate
     if (dialogData.add.type === "deposit") {
@@ -1040,6 +1051,7 @@
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
+    openAddLoading()
     /*let res
     if (quotaModes.value === "single") {
       res = dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
@@ -1194,6 +1206,7 @@
   const audit_turnover = ref(0)
   const setAccount = async (value: string) => {
     const member = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
+
     if (member !== undefined) {
       getMemberBalance(member["value"], dialogData.add.currency_id)
       const sendData = {
@@ -1332,6 +1345,8 @@
     const sendData = {
       id: id
     }
+    getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)
+
     const res = await getMemberDetail(sendData)
     Object.assign(memberData, res.data)
     dialogMemberData[0].id = memberData.id

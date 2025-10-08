@@ -17,6 +17,7 @@ import {
   CATEGORY_TYPE,
   PROMO_TIME,
   PROMOTION_REWARD_TYPE,
+  PIXEL_CODE_TYPE,
   MEMBER_TAG_TYPE,
   DISTRIBUTION_STATUS,
   GAME_TYPE,
@@ -27,6 +28,7 @@ import {
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
   CMS_ENTRANCE_TYPE,
+  CMS_PAGE_COMPONENT_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
@@ -39,7 +41,8 @@ import {
   BONUS_WALLET_TYPE,
   ACTIVE_STATUS_TYPE,
   INPUT_TYPE,
-  AI_HELPER_EVENT
+  AI_HELPER_EVENT,
+  PRIZE_TYPE
 } from "@/utils/constants"
 import type * as Request from "src/api/request.type"
 
@@ -63,10 +66,52 @@ export type BaseResponse<T> = {
   }
   total?: unknown
   sub_total?: unknown
+  status: boolean
+}
+
+export type GetS3UploadUrl = {
+  upload_url: string
+  object_key: string
+  expires_at: string
+}
+
+export type UploadFileToS3 = {
+  status: boolean
+  data: {
+    file: File
+    objectKey: string
+    expiresAt: string
+  } | null
+  msg?: string | null
+}
+
+export type PostS3Download = {
+  download_url: string
+  expiresAt: string
 }
 
 export type GetCurrencyList = {
   [key: string]: number
+}
+
+export type PixelCode = {
+  type: PIXEL_CODE_TYPE.Enums
+  content: string
+  is_enabled: boolean
+}
+
+export type GetPixelCodes = {
+  list: PixelCode[]
+}
+
+export type SiteVerificationItem = {
+  file_name: string
+  id: number
+  storage_key: string
+  uploaded_at: string
+}
+export type GetSiteVerification = {
+  list: SiteVerificationItem[]
 }
 
 export type GetSettings = {
@@ -188,6 +233,10 @@ export type GetDashboard = {
   cash_rank: CashRankItem[]
   bet_rank: BetRankItem[]
   product_rank: ProductRankItem[]
+}
+
+export type AddEditImg = {
+  image: string
 }
 
 export type GetPendingTransactions = {
@@ -1103,6 +1152,7 @@ export type ProductDropdown = {
   game_type: string
   currency: string
   game_type_id: number
+  integration_id: number
 }
 export type ProductDropdownList = ProductDropdown[]
 
@@ -1123,6 +1173,7 @@ export type ProductItem = {
   is_custom_image: boolean
   custom_image_path: string
   position: number
+  sort: number
   origin_position?: number
   tab_image: string
   square_image: string
@@ -1192,6 +1243,8 @@ export type productGameSettingItem = {
   provider_id: number
   is_custom_image: boolean
   custom_image: string
+  integration_id: number
+  product_code: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]
@@ -1426,6 +1479,9 @@ export type GatewatItemDetail = GatewayItem & {
 export type PaymentImage = {
   image_id: number
 }
+export type ProductImage = {
+  path: string
+}
 
 export type cashFlowItem = {
   id: number
@@ -1537,6 +1593,19 @@ export type PromotionDetail = {
   image: string
 }
 
+export type FreeRoundSettingItem = {
+  integration_id: number
+  currency_id: number
+  channel_code: string
+  product_code: number
+  game_code: string
+  bet_per_line: string
+  begin_date: number
+  end_date: number
+  rounds: number
+  remark: string
+}
+
 export type PromotionRewardItem = {
   promotions_id: number
   currency_id: number
@@ -1544,6 +1613,7 @@ export type PromotionRewardItem = {
   type: PROMOTION_REWARD_TYPE.Enums
   amount: string
   limit: string
+  free_round_setting: FreeRoundSettingItem[]
 }
 
 export type PromotionBlockLebel = {
@@ -1561,6 +1631,7 @@ export type GetPromotionDetail = {
   agent_id: number
   sorts: number
   type: EVENT_TYPE.Enums
+  prize_type: PRIZE_TYPE.Enums
   category: CATEGORY_TYPE.Enums
   offer_type: PROMO_TIME.Enums
   enabled: boolean
@@ -2146,6 +2217,7 @@ export type generalAgentItem = {
   agent_code?: string
   parent_id?: number
   display_name?: string
+  user_account?: string
   layer_id?: number
   title?: string
   contact?: string
@@ -2326,6 +2398,7 @@ export type CmsItem = {
   display_login: CMS_DISPLAY_LOGIN.Enums
   did: string
   is_editable: boolean
+  is_popup: boolean
 }
 
 export type CmsList = CmsItem[]
@@ -2353,6 +2426,12 @@ export type CmsSettingItem = {
     row_show_mob: number
     arrangement_pc_row: number
     arrangement_mob_row: number
+    arrangement_row_pc: number
+    arrangement_row_mob: number
+    product_entrance_type: number
+    product_integration_id: number
+    product_type: number
+    product_code: number
   }
   logo_sort: string[]
   updated_time: number
@@ -2364,17 +2443,26 @@ export type CmsSettingItem = {
 
 export type CmsEntranceItem = {
   lang: CmsLangTitle
+  img?: string
   img_path: string
   img_base64: string
-  type: CMS_ENTRANCE_TYPE.Enums
+  type: CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums
   updated_time: number
   payload: {
+    nested_entrance?: CmsEntranceItem[] // 嵌套 entrance
+    page?: CmsPageItem[] // 嵌套 page
+    row_show?: number // 每列數量
+    row_num?: number // 列數
+    alt_tag?: string
+    title?: string
+    game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
     product_code?: number
     game_code?: string
-    game_type?: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums | number
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_ENTRANCE_TYPE.Enums
+    cms_product_category_id?: number
   }
 }
 
@@ -2669,4 +2757,38 @@ export type GetFreeRoundProduct = {
 
 export type GetFreeRoundGamesBetScales = {
   betPerLineScales: number[]
+}
+
+export type GetFreeRoundChannelCode = {
+  integration_id: number
+  channel_code: string
+}
+
+export type getWarningList = {
+  id?: number
+  agent_id?: number
+  currency_id?: number
+  schedule_type?: number
+  schedule_trigger_time?: string
+  lower_limit?: number | string
+  upper_limit?: number | string
+  notification_message?: string
+  is_enabled?: boolean
+  last_executed_at: undefined | string
+  exclude_list: {
+    setting_id: number
+    member_id: number
+    member_account: string
+  }[]
+}
+export type getWarningDetail = {
+  id?: number
+  setting_id?: number
+  created_at?: string
+  member_account?: string
+  reason_type?: number
+  status?: number
+  payload: {
+    limit_value: string
+  }
 }

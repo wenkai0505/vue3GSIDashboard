@@ -15,6 +15,7 @@ export const useSiteStore = defineStore("siteStore", {
       is_bulk_data: 0,
       agent_code: "",
       bo_ai_helper: 0,
+      product_v2_agent: ["dobt"],
       wallet_type_bonus_flag: false
     }
   },

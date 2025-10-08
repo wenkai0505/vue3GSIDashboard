@@ -225,7 +225,7 @@
                       :entrance="entrance"
                       :cardDisabled="isCardDisabled(entranceIndex)"
                     />
-                    <div v-for="lang in Object.keys(entrance.lang).sort()" :key="lang" class="entrance-title-row">
+                    <div v-for="lang in Object.keys(entrance.lang)" :key="lang" class="entrance-title-row">
                       <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
                       <q-input
                         v-model="entrance.lang[lang as LANGUAGE_TYPE.Enums]"

@@ -200,6 +200,11 @@ export const enum Enums {
   A_A_CMS_SETTINGS_VIEW = 3120801,
   A_A_CMS_SETTINGS_EDIT = 3120802,
 
+  /** seo相關設定 */
+  A_M_WEBSITE_ANALYTICS_MANAGEMENT = 3120900,
+  A_M_WEBSITE_ANALYTICS_VIEW = 3120901,
+  A_M_WEBSITE_ANALYTICS_EDIT = 3120902,
+
   /** 產品熱門遊戲排序 */
   A_F_POPULAR_GAME_SORT = 3120300,
   A_A_POPULAR_GAME_SORT_VIEW = 3120301,
@@ -344,6 +349,12 @@ export const enum Enums {
   M_A_AGENT_BET_REPORT_EDIT = 2040302,
   M_A_AGENT_BET_REPORT_EXPORT = 2040303,
 
+  /** 代理佣金報表功能 */
+  M_F_AGENT_COMMISSION_REPORT = 2090300,
+  M_A_AGENT_COMMISSION_REPORT_VIEW = 2090301,
+  M_A_AGENT_COMMISSION_EDIT = 2090303,
+  M_A_AGENT_COMMISSION_REPORT_EXPORT = 2090302,
+
   /** 用戶報表功能 */
   S_F_USER_REPORT = 1040400,
   S_A_USER_REPORT_VIEW = 1040401,
@@ -420,7 +431,9 @@ export const enum Enums {
   A_F_NOTIFICATION_RECORD = 3130400,
   A_A_NOTIFICATION_RECORD_VIEW = 3130401,
   A_A_NOTIFICATION_RECORD_EDIT = 3130402,
-
+  A_F_WARNING_SETTINGS = 3130500,
+  A_A_WARNING_SETTINGS_VIEW = 3130501,
+  A_A_WARNING_SETTINGS_EDIT = 3130502,
   /** 文檔下載 */
   S_M_FILE_MANAGEMENT = 1050000,
   S_F_DOCUMENT_DOWNLOAD = 1050100,
@@ -552,6 +565,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_WEB_SETTINGS]: "menu.website_settings",
   [Enums.A_F_WEBIMAGE_SETTINGS]: "menu.website_image_settings",
   [Enums.A_F_CMS_SETTINGS]: "menu.cms",
+  [Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]: "menu.tracking_code_configuration",
 
   [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
   [Enums.M_M_PRODUCT_MANAGEMENT]: "menu.product",
@@ -595,6 +609,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_PRODUCT_BET_REPORT]: "account_management.product_bet_report",
   [Enums.S_F_MASTER_BET_REPORT]: "account_management.master_bet_report",
   [Enums.M_F_AGENT_BET_REPORT]: "account_management.agent_bet_report",
+  [Enums.M_F_AGENT_COMMISSION_REPORT]: "menu.agent_commission_report",
   [Enums.S_F_USER_REPORT]: "account_management.user_report",
   [Enums.M_F_USER_REPORT]: "account_management.user_report",
   [Enums.A_F_USER_REPORT]: "account_management.user_report",
@@ -612,6 +627,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.member_announcement",
   [Enums.A_F_MONITORING_SETTINGS]: "menu.monitoring_settings",
   [Enums.A_F_NOTIFICATION_RECORD]: "menu.notification_record",
+  [Enums.A_F_WARNING_SETTINGS]: "menu.alert_settings",
 
   [Enums.S_M_FILE_MANAGEMENT]: "account_management.file_management",
   [Enums.S_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
@@ -642,7 +658,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_M_SHAREHOLDER_MANAGEMENT]: "menu.shareholder_proxy",
   [Enums.A_F_SHAREHOLDER_SETUP]: "menu.commission_rate_setting",
   [Enums.A_F_SHAREHOLDER_DETAIL]: "menu.commission_details",
-  [Enums.A_F_SHAREHOLDER_PARTICIPANT]: "menu.account _settings",
+  [Enums.A_F_SHAREHOLDER_PARTICIPANT]: "menu.account_settings",
 
   [Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]: "menu.invitation_roulette",
   [Enums.A_F_REFERRAL_WHEEL_SETTINGS]: "menu.invitation_roulette",

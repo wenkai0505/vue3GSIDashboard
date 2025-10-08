@@ -17,7 +17,7 @@
 
         <div class="q-gutter-md row items-center">
           <!-- user info -->
-          <q-btn v-show="!$q.platform.is.mobile" :ripple="false" text square flat>
+          <q-btn :ripple="false" text square flat>
             <q-avatar>
               <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
             </q-avatar>
@@ -150,11 +150,25 @@
             v-for="child in childRoutes"
             :key="child.path"
             :name="child.path"
-            :label="getChildRouteLabel(child)"
             class="q-pa-none q-mr-lg"
             :to="{ path: child.path }"
             :ripple="false"
-          />
+          >
+            <!-- label slot -->
+            <template v-slot:default>
+              <q-icon
+                name="error"
+                color="red"
+                size="20px"
+                class="q-ml-xs"
+                v-if="
+                  child.meta.permission[0] === PERMISSION.Enums.A_F_WARNING_SETTINGS &&
+                  warningNotifyStore.warningStatus.length > 0
+                "
+              />
+              {{ getChildRouteLabel(child) }}
+            </template>
+          </q-route-tab>
         </q-tabs>
       </div>
     </q-header>
@@ -171,7 +185,7 @@
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
-        <template v-for="menuItem in menuItems" :key="menuItem.label">
+        <template v-for="menuItem in menuItems" :key="menuItem.permission">
           <q-item
             v-if="menuItem.menuShow"
             v-ripple
@@ -210,6 +224,7 @@
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
   import SoundNotify from "@/components/SoundNotify.vue"
+  import WarningNotify from "@/components/WarningNotify.vue"
   import Clock from "@/components/clocks/Index.vue"
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
   import { useI18n } from "vue-i18n"
@@ -238,6 +253,7 @@
   import { useLanguage } from "src/composables/useLanguage"
   import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
+  import { useWarningNotifyStore } from "@/stores/warningNotifyStore"
   import AIHelper from "@/components/ai/Helper.vue"
   import AddGiftDdetails from "@/components/dialogs/AddGiftDdetails.vue"
   import { getWhiteIpAuthWithAgent } from "@/api/common"
@@ -254,7 +270,8 @@
       SoundNotify,
       AIHelper,
       AddGiftDdetails,
-      EditInvitationRouletteTimes
+      EditInvitationRouletteTimes,
+      WarningNotify
       // EssentialLink,
       // Messages
     },
@@ -269,7 +286,7 @@
       const { getAgentSetting, availableLanguages } = useLanguage()
 
       // In the parent component
-
+      const warningNotifyStore = useWarningNotifyStore()
       const username = sessionStorage.getItem("account")
 
       const leftDrawerOpen = ref(false)
@@ -351,7 +368,6 @@
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
           let appMode = envData().VITE_APP_MODE
-
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
@@ -383,6 +399,7 @@
 
           return {
             label: label,
+            permission: route.meta.permission,
             icon: route.meta.icon || "default_icon",
             to: route.path,
             menuShow: menuShows,
@@ -425,6 +442,8 @@
       })
 
       const childRoutes = computed(() => {
+        const allowedAgents = siteStore.product_v2_agent
+        const agent_code = siteStore.agent_code.toLocaleLowerCase()
         const parentRoute = routes[0].children?.find((r) => r.path === currentParentPath.value)
         const filteredChildren = parentRoute?.children?.filter((child: any) => {
           if (child.meta?.menuShow) {
@@ -592,7 +611,9 @@
         updateCurrency,
         dropdownData,
         appModes,
-        adminLogo
+        adminLogo,
+        PERMISSION,
+        warningNotifyStore
       }
     }
   })

@@ -28,7 +28,9 @@
               <q-td key="total_bet" :props="props">
                 {{ moneyFormat(props.row.total_bet) }}
               </q-td>
-
+              <q-td key="total_valid_bet" :props="props">
+                {{ moneyFormat(props.row.total_valid_bet) }}
+              </q-td>
               <q-td key="total_profit" :props="props">
                 {{ moneyFormat(props.row.total_profit) }}
               </q-td>
@@ -107,6 +109,13 @@
       name: "total_bet",
       label: t("table_header.total_bet"),
       field: "total_bet",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "total_valid_bet",
+      label: t("table_header.total_effective_bet"),
+      field: "total_valid_bet",
       sortable: false,
       align: "center"
     },

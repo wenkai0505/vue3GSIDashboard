@@ -7,12 +7,14 @@ export function useUserInfo() {
   const useAnibetGenetalAgents = ["anib"]
   const useAnibetAgents = ["anip"]
   const useAMUSEVIP = ["samj"]
+  const useGSI1 = ["gsi1"]
 
   const isAnibetGeneralAgent = computed(() =>
     useAnibetGenetalAgents.includes(userInfo.generalAgentId.toLocaleLowerCase())
   )
   const isAnibetAgent = computed(() => useAnibetAgents.includes(userInfo.agentId.toLocaleLowerCase()))
   const isAMUSEVIP = computed(() => useAMUSEVIP.includes(userInfo.agentId.toLocaleLowerCase()))
+  const isGSI1 = computed(() => useGSI1.includes(userInfo.agentId.toLocaleLowerCase()))
 
   return {
     /** userInfo stroe */
@@ -25,6 +27,9 @@ export function useUserInfo() {
     isAnibetAgent,
 
     /** 是否為amusevip代理 */
-    isAMUSEVIP
+    isAMUSEVIP,
+
+    /** 是否為gsi1代理 */
+    isGSI1
   }
 }

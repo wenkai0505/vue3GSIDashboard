@@ -3,19 +3,22 @@ export enum Enums {
   GAME_LINK = 1,
 
   /** 分類大廳 */
-  CATEGORY_LOBBY,
+  CATEGORY_LOBBY = 2,
 
   /** 自訂連結 */
-  CUSTOM_LINK,
+  CUSTOM_LINK = 3,
 
   /** 首頁區塊 */
-  HOMEPAGE_SECTION,
+  HOMEPAGE_SECTION = 4,
 
   /** 內部頁面 */
-  INTERNAL_PAGE,
+  INTERNAL_PAGE = 5,
 
   /** 客服連結 */
-  CUSTOMER_SERVICE_LINK
+  CUSTOMER_SERVICE_LINK = 6,
+
+  /** 自訂頁面 */
+  CUSTOM_PAGE = 7
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -24,5 +27,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.CUSTOM_LINK]: "cms.custom_link",
   [Enums.HOMEPAGE_SECTION]: "cms.homepage_section",
   [Enums.INTERNAL_PAGE]: "cms.internal_page",
-  [Enums.CUSTOMER_SERVICE_LINK]: "cms.customer_service_link"
+  [Enums.CUSTOMER_SERVICE_LINK]: "cms.customer_service_link",
+  [Enums.CUSTOM_PAGE]: "cms.custom_page"
 }
