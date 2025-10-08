@@ -51,6 +51,20 @@ export function useImage() {
         return ""
     }
   }
+  const loginLogoImgBlack = (mode: ENV_MODE_ENUM) => {
+    switch (mode) {
+      case ENV_MODE_ENUM.ADMIN:
+        return new URL(`../assets/images/login/admin-logo-black.png`, import.meta.url).href
+      case ENV_MODE_ENUM.GENERAL_AGENT:
+        return new URL(`../assets/images/login/general-agent-logo-black.png`, import.meta.url).href
+      case ENV_MODE_ENUM.AGENT:
+      case ENV_MODE_ENUM.ANIBET_AGENT:
+      case ENV_MODE_ENUM.AMUSEVIP:
+        return new URL(`../assets/images/login/agent-logo-black.png`, import.meta.url).href
+      default:
+        return ""
+    }
+  }
 
   const successIcon = () => new URL(`../assets/images/common/success.png`, import.meta.url).href
 
@@ -144,6 +158,7 @@ export function useImage() {
     statisticsImg,
     logoImg,
     loginLogoImg,
+    loginLogoImgBlack,
     successIcon,
     promotionEventBanner,
     addPaymentLogoDefault,
