@@ -1,48 +1,60 @@
 <template>
   <q-card-section class="q-pt-xs">
-    <div class="row q-col-gutter-md">
-      <div class="col-6">
-        <div class="q-pb-md">{{ $t("query_params.type") }}</div>
-        <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined />
-      </div>
-      <div class="col-6">
-        <div class="q-pb-md">{{ $t("table_header.announcement_time") }}</div>
-        <DateTimePicker
-          :date-time-model="dateTimeSelector"
-          :on-update-date-time="onUpdateDateTime"
-          :use-time-picker="true"
-        />
-      </div>
+    <div class="grid grid-cols-[auto_1fr] items-center mb-0 px-0 gap-5 max-w-[31.25rem] pt-4 pb-8">
+      <!-- TODO -->
+      <div>{{ $t("query_params.type") }}</div>
+      <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined class="flex-1" />
+      <div>{{ $t("table_header.announcement_time") }}</div>
+      <DateTimePicker
+        :date-time-model="dateTimeSelector"
+        :on-update-date-time="onUpdateDateTime"
+        :quick-selectors="[]"
+        :date-option="dateOption"
+        class="flex-1"
+      />
     </div>
-    <div class="col-12 q-mt-lg flex-column">
+    <q-separator />
+    <div class="flex items-center gap-5 py-8">
       <div class="text-h6 text-bold text-dark">{{ $t("query_params.display_object_target") }}</div>
-      <q-radio v-model="form.member_mode" val="true" :label="$t('query_params.all_member')" size="md" />
-      <div>
-        <q-radio v-model="form.member_mode" val="false" :label="$t('query_params.single_member')" size="md" />
-        <q-select
-          v-model="form.show_member_ids"
-          :options="accountOption"
-          use-input
-          use-chips
-          multiple
-          fill-input
-          input-debounce="0"
-          emit-value
-          map-options
-          @filter="filterAccount"
-          outlined
-          square
-          borderless
-          dense
-          bottom-slots
-          style="width: 30%"
-        >
-          <template v-slot:append>
-            <q-icon name="search" @click.stop.prevent />
-          </template>
-        </q-select>
-      </div>
+      <q-checkbox
+        v-model="form.display_options"
+        v-for="item in displayTypeList"
+        :key="item.value"
+        :val="item.value"
+        :label="item.label"
+        size="md"
+        dense
+        :disable="item.disable"
+      />
     </div>
+    <q-separator />
+    <div class="flex items-center gap-5 py-8">
+      <div class="text-h6 text-bold text-dark">{{ $t("query_params.display_object_target") }}</div>
+      <q-radio v-model="form.member_mode" val="true" :label="$t('query_params.all_member')" size="md" dense />
+      <q-radio v-model="form.member_mode" val="false" :label="$t('query_params.single_member')" size="md" dense />
+      <q-select
+        v-model="form.show_member_ids"
+        :options="accountOption"
+        use-input
+        use-chips
+        multiple
+        fill-input
+        input-debounce="0"
+        emit-value
+        map-options
+        @filter="filterAccount"
+        outlined
+        square
+        borderless
+        dense
+        style="width: 30%"
+      >
+        <template v-slot:append>
+          <q-icon name="search" @click.stop.prevent />
+        </template>
+      </q-select>
+    </div>
+    <q-separator />
     <div class="col-12 q-mt-md flex-column">
       <div class="languageTabsWrapper">
         <div class="row tab-container">
@@ -76,7 +88,7 @@
             <div class="row q-col-gutter-xl">
               <div class="col-6">
                 <div>{{ $t("table_header.title") }}</div>
-                <q-input v-model="item.title" square borderless dense class="edit-input" />
+                <q-input v-model="item.title" outlined dense class="edit-input rounded-lg" />
                 <div class="q-mt-lg q-mb-xs">{{ $t("table_header.picture_preview") }}</div>
                 <div class="row no-wrap">
                   <div class="col-9 q-pt-xs">
@@ -85,8 +97,10 @@
                       :defaultImage="promotionEventBanner()"
                       :aspectRatio="'236/132'"
                       @update:modelValue="updateImgUrl($event, item)"
+                      @update:img-file="updateImgFile($event, item)"
                       imageToBase64
                       :maxFileSize="204800"
+                      accept-file-type="image/jpeg, image/jpg, image/png, image/gif"
                     />
                   </div>
                   <div class="col-3">
@@ -151,21 +165,23 @@
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
 
-  import { ANNOUNCEMENT_MEMBER_TYPE } from "@/utils/constants"
+  import { ANNOUNCEMENT_MEMBER_TYPE, ANNOUNCEMENT_DISPLAY_TYPE } from "@/utils/constants"
   import { useImage } from "@/hook/useImage"
-
+  import { useFileStore } from "src/stores/fileStore"
   import { useEnv } from "src/hook/useEnv"
   import { storeToRefs } from "pinia"
   import { useMemberAnnouncement } from "@/stores/memberAnnouncement"
   import { useQueryStore } from "@/stores/queryStore"
   import { getMemberList } from "@/api/announcement"
   import { useSiteStore } from "@/stores/siteStore"
-  import { format } from "date-fns"
+  import { format, isBefore, startOfDay } from "date-fns"
+  import { useCommon } from "src/hook/useCommon"
 
   const { t } = useI18n()
 
   const { envData } = useEnv()
-
+  const { numberEnumToArray } = useCommon()
+  const { setFile } = useFileStore()
   const $q = useQuasar()
 
   const memberAnnouncementStore = useMemberAnnouncement()
@@ -174,6 +190,39 @@
 
   const typeDropdownList = ref<{ label: string; value: number }[]>([])
   const selectMode = ref("true")
+
+  const today = startOfDay(new Date())
+
+  const dateOption = (date: string) => {
+    const target = startOfDay(new Date(date))
+    return !isBefore(target, today)
+  }
+
+  const displayTypeList = computed(() => {
+    return numberEnumToArray(ANNOUNCEMENT_DISPLAY_TYPE.Enums).map((item) => {
+      let disable = false
+
+      if (
+        item === ANNOUNCEMENT_DISPLAY_TYPE.Enums.ALL_CONTENT &&
+        form.value.display_options.includes(ANNOUNCEMENT_DISPLAY_TYPE.Enums.IMAGES)
+      ) {
+        disable = true
+      }
+      if (
+        item === ANNOUNCEMENT_DISPLAY_TYPE.Enums.IMAGES &&
+        form.value.display_options.includes(ANNOUNCEMENT_DISPLAY_TYPE.Enums.ALL_CONTENT)
+      ) {
+        disable = true
+      }
+      return {
+        label: t(
+          ANNOUNCEMENT_DISPLAY_TYPE.I18nKeys[item as keyof typeof ANNOUNCEMENT_DISPLAY_TYPE.I18nKeys] || "common.unknow"
+        ),
+        value: item as number,
+        disable
+      }
+    })
+  })
 
   const siteStore = useSiteStore()
   const languageList = computed(() => {
@@ -215,6 +264,8 @@
         form.value.details[toIndex].title = form.value.details[fromIndex].title
         form.value.details[toIndex].content = form.value.details[fromIndex].content
         form.value.details[toIndex].image = form.value.details[fromIndex].image
+        form.value.details[toIndex].image_path = form.value.details[fromIndex].image_path
+        form.value.details[toIndex].imageFileName = form.value.details[fromIndex].imageFileName
       }
       $q.notify({
         type: "positive",
@@ -227,11 +278,19 @@
 
   // 上傳圖片
   const { promotionEventBanner } = useImage()
-  const updateImgUrl = (value: string, item: { image: string }) => {
+  const updateImgUrl = (value: string, item: Request.AddMemberAnnouncementDetailItem) => {
     item.image = value
   }
-  const deleteImage = (item: { image: string }) => {
+  const updateImgFile = (file: File, item: Request.AddMemberAnnouncementDetailItem) => {
+    if (file) {
+      setFile(file)
+      item.imageFileName = file.name
+    }
+  }
+  const deleteImage = (item: Request.AddMemberAnnouncementDetailItem) => {
     item.image = ""
+    item.image_path = ""
+    item.imageFileName = ""
   }
   const handelEditor = (value: string, item: { content: string }) => {
     item.content = value

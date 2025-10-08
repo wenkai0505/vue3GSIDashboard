@@ -21,13 +21,15 @@ export const useMemberAnnouncement = defineStore("memberLevelStore", {
         details: [],
         target_member_ids: [],
         show_member_ids: [],
-        member_mode: "true"
+        member_mode: "true",
+        display_options: []
       }
       this.memberAnnouncementItem.details = siteStore.langList.map((lang: any) => ({
         lang: lang.label,
         title: "",
         content: "",
-        image: ""
+        image: "",
+        image_path: ""
       }))
     }
   },

@@ -5,7 +5,7 @@
     style="display: none"
     :max-file-size="maxFileSize"
     @update:model-value="handleImgUpload"
-    accept=".jpg, image/*"
+    :accept="acceptFileType"
     @rejected="onRejected"
   />
   <div
@@ -92,6 +92,11 @@
       type: String,
       required: false,
       default: ""
+    },
+    acceptFileType: {
+      type: String,
+      required: false,
+      default: "image/*"
     }
   })
   const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize, disabled, maxWidth } =

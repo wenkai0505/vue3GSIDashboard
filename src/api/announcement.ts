@@ -38,7 +38,8 @@ export const addMemberAnnouncement = async (params: Request.AddMemberAnnouncemen
         : params.end_time,
     enable: 1,
     details: params.details,
-    target_member_ids: params.target_member_ids
+    target_member_ids: params.target_member_ids,
+    display_options: params.display_options
   }
 
   return await post<Response.GetAnnouncementList>(`/announcement/member`, payload, {

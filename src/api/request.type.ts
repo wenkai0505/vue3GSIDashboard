@@ -2,6 +2,7 @@ import {
   SORT_BY,
   REWARD_TYPE,
   ANNOUNCEMENT_MEMBER_TYPE,
+  ANNOUNCEMENT_DISPLAY_TYPE,
   EVENT_TYPE,
   GENDER,
   LANGUAGE_TYPE,
@@ -988,21 +989,26 @@ export type GetMemberAnnouncementList = BaseRequest & {
   end: number
 }
 
+export type AddMemberAnnouncementDetailItem = {
+  lang: string
+  title: string
+  content: string
+  image: string
+  image_path: string
+  imageFileName?: string
+}
+
 export type AddMemberAnnouncement = {
-  id: number
+  id?: number
   type: ANNOUNCEMENT_MEMBER_TYPE.Enums
   start_time: number | string
   end_time: number | string
   enable: number
-  details: {
-    lang: MemberLevelLangTitle
-    title: string
-    content: string
-    image: string
-  }[]
+  details: AddMemberAnnouncementDetailItem[]
   target_member_ids: number[]
   show_member_ids: number[]
   member_mode: string
+  display_options: ANNOUNCEMENT_DISPLAY_TYPE.Enums[]
 }
 
 export type GetSingleAnnouncementDetail = BaseRequest & {

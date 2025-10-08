@@ -6,9 +6,6 @@
         <q-card-section>
           <div class="text-h5 text-bold text-dark">{{ $t("common.add_member_notice") }}</div>
         </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
         <announcement></announcement>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
@@ -34,12 +31,17 @@
   import announcement from "./component/announcement.vue"
   import { storeToRefs } from "pinia"
   import { useMemberAnnouncement } from "@/stores/memberAnnouncement"
+  import { useS3Upload } from "src/composables/useS3Upload"
+  import { useFileStore } from "src/stores/fileStore"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
   const memberAnnouncementStore = useMemberAnnouncement()
   const { memberAnnouncementItem: form } = storeToRefs(memberAnnouncementStore)
+  const { S3_STORAGE_CATEGORY, uploadSingleFile } = useS3Upload()
+  const { getFile, removeFile, clearFiles } = useFileStore()
+
   function goBack() {
     router.back()
   }
@@ -47,18 +49,15 @@
   function onCancel() {
     router.back()
   }
-  onMounted(async () => {
-    await memberAnnouncementStore.initMemberAnnouncementItem()
-  })
+
   const $q = useQuasar()
   const isLoading = ref(false)
   async function onSubmit() {
-    console.log(form.value)
-
     if (form.value.start_time === "" || form.value.end_time === "") {
       errorMsg("error_msg.please_enter_date")
       return
     }
+
     if (!validateLanguages(form.value.details)) return
 
     if (form.value.member_mode === "true") {
@@ -66,6 +65,29 @@
     } else {
       form.value.target_member_ids = form.value.show_member_ids
     }
+
+    await Promise.all(
+      form.value.details.map(async (item) => {
+        if (item.imageFileName) {
+          const file = getFile(item.imageFileName)
+          if (file) {
+            const { status, data, msg } = await uploadSingleFile({
+              file,
+              storage_category: S3_STORAGE_CATEGORY.Enums.announcement
+            })
+            if (status && data) {
+              item.image_path = data.objectKey
+            }
+            removeFile(item.imageFileName)
+            delete item.imageFileName
+          }
+        }
+        if (!item.image_path) {
+          item.image_path = item.image
+        }
+      })
+    )
+
     const { code, msg } = await addMemberAnnouncement(form.value)
     if (code === 0) {
       $q.notify({
@@ -85,12 +107,23 @@
       })
     }
   }
-  const validateLanguages = (array: { lang: string; title?: string }[]) => {
-    const missingItem = array.find((item: { lang: string; title?: string }) => !item.title)
-    if (missingItem) {
+  const validateLanguages = (array: Request.AddMemberAnnouncement["details"]) => {
+    const missingTitleItem = array.find((item) => !item.title)
+    if (missingTitleItem) {
       $q.notify({
         type: "negative",
-        message: `${t("common.please_enter_title")} (${missingItem.lang})`,
+        message: `${t("common.please_enter_title")} (${missingTitleItem.lang})`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    // TODO
+    const missingImageItem = array.find((item) => !item.image)
+    if (missingImageItem) {
+      $q.notify({
+        type: "negative",
+        message: `${t("common.please_enter_title")} image (${missingImageItem.lang})`,
         position: "top",
         timeout: 1000
       })

@@ -27,13 +27,9 @@
         >
           <!-- 日期快速選擇 -->
           <div v-if="bindDateRange">
-            <DateTimeQuickSelector
-              v-model="props.dateTimeModel"
-              :quick-selectors="props.quickSelectors"
-              class="mr-4"
-            />
+            <DateTimeQuickSelector v-model="props.dateTimeModel" :quick-selectors="props.quickSelectors" class="mr-4" />
           </div>
-          <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
+          <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal :options="dateOption">
             <template #default>
               <div v-if="bindDateRange && useTimePicker" class="q-gutter-md" style="max-width: 100%">
                 <q-card flat>
@@ -118,7 +114,7 @@
 <script lang="ts" setup>
   import { PropType, ref, reactive, computed, watchEffect, Ref, onMounted } from "vue"
   import { useCommon } from "@/hook/useCommon"
-  import { QPopupProxy, QInput } from "quasar"
+  import { QPopupProxy, QInput, QDateProps } from "quasar"
   import { differenceInCalendarDays } from "date-fns"
   import DateTimeQuickSelector from "@/components/query/buttons/dateTimeQuickSelector.vue"
   import { DATE_TIME_QUICK_SELECTOR } from "@/utils/constants"
@@ -192,6 +188,11 @@
         DATE_TIME_QUICK_SELECTOR.Enums.ThisMonth,
         DATE_TIME_QUICK_SELECTOR.Enums.LastMonth
       ]
+    },
+    dateOption: {
+      type: Object as PropType<QDateProps["options"]>,
+      required: false,
+      default: undefined
     }
   })
 
