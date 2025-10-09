@@ -55,12 +55,14 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
-                  {{ $t("btn.edit") }}
-                </q-btn>
-                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
-                  {{ $t("btn.remove") }}
-                </q-btn>
+                <template v-if="props.row.type !== MEMBER_TAG_TYPE.Enums.AI">
+                  <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
+                    {{ $t("btn.edit") }}
+                  </q-btn>
+                  <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+                    {{ $t("btn.remove") }}
+                  </q-btn>
+                </template>
               </q-td>
             </q-tr>
           </template>
