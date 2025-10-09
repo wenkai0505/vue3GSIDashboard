@@ -2,6 +2,7 @@ import {
   ANNOUNCEMENT_OBJECT,
   ANNOUNCEMENT_TYPE,
   ANNOUNCEMENT_MEMBER_TYPE,
+  ANNOUNCEMENT_DISPLAY_TYPE,
   COMMISSION_GROUP,
   CURRENCY_TYPE,
   EVENT_TYPE,
@@ -1429,17 +1430,44 @@ export type getMemberAnnouncementType = {
 }
 
 export type announcementItem = {
+  agent_id: number
+  enable: boolean
+  end_time: string
   id: number
-  announcement_type: ANNOUNCEMENT_TYPE.Enums
-  title: string
-  desc: string
-  announcement_start_time: string
-  announcement_end_time: string
-  sequence?: number
-  enabled?: boolean
+  sorts: number
+  origin_sorts?: number
+  start_time: string
+  title: MemberLevelLangTitle
+  type: ANNOUNCEMENT_MEMBER_TYPE.Enums
 }
 
 export type GetAnnouncementList = announcementItem[]
+
+export type MemberAnnouncementDetailItem = {
+  lang: string
+  title: string
+  content: string
+  image: string
+  image_path: string
+  imageFileName?: string
+}
+
+export type TargetMemberItem = {
+  account: string
+  id: number
+  name: string
+}
+export type GetMemberAnnouncementDetail = {
+  id: number
+  agent_id: number
+  type: ANNOUNCEMENT_MEMBER_TYPE.Enums
+  start_time: number
+  end_time: number
+  enable: number
+  details: MemberAnnouncementDetailItem[]
+  target_members: TargetMemberItem[]
+  display_options: ANNOUNCEMENT_DISPLAY_TYPE.Enums[]
+}
 
 export type memberAnnouncementItem = {
   id: number

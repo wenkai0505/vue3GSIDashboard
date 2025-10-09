@@ -263,6 +263,7 @@ export default {
     "game_list": "Game list",
     "single_entry": "Single Entry",
     "please_enter_title": "Please Enter Title",
+    "please_upload_an_image": "Please upload an image",
     "export": "Export",
     "virtualSport": "Virtual sport",
     "cardboard": "Card board",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "Deposit Number",
     "withdraw_number": "Withdraw Number",
     "member_frozen_status": "Admin Ban",
+    "title": "Title",
+    "announcement_type": "Announcement Type",
     "recommender": "Recommender",
     "email": "Email",
     "member_tag": "Member tag",
@@ -1463,7 +1466,8 @@ export default {
     "other": "other tag",
     "deposit_prohibited": "Deposit Prohibited",
     "xxx_pay_deposit_prohibited": "XXX Pay Deposit Prohibited",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "AI tag"
   },
   "download_type": {
     "file_type_general": "file type general",
@@ -2235,6 +2239,12 @@ export default {
     "deposit_flow": "Deposit Flow",
     "withdrawal_flow": "Withdrawal Flow",
     "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  },
+  "announcement_display_type": {
+    "display_mode": "Display Mode",
+    "show_full_content": "Show Full Content",
+    "image_display": "Image Display",
+    "marquee": "Marquee"
   },
   "display_object_type": {
     "announcement type general": "announcement type general",

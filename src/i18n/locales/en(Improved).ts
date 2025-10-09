@@ -263,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "Upload your image",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
+    "announcement_type": "Type of Announcement",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1463,7 +1466,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -2235,6 +2239,12 @@ export default {
     "deposit_flow": "",
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
+  },
+  "announcement_display_type": {
+    "display_mode": "Display Method",
+    "show_full_content": "Display Full Content",
+    "image_display": "Display as Image",
+    "marquee": "Scrolling Text"
   },
   "display_object_type": {
     "announcement type general": "",

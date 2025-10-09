@@ -82,9 +82,6 @@
             delete item.imageFileName
           }
         }
-        if (!item.image_path) {
-          item.image_path = item.image
-        }
       })
     )
 
@@ -118,12 +115,11 @@
       })
       return false
     }
-    // TODO
-    const missingImageItem = array.find((item) => !item.image)
+    const missingImageItem = array.find((item) => !item.imageFileName)
     if (missingImageItem) {
       $q.notify({
         type: "negative",
-        message: `${t("common.please_enter_title")} image (${missingImageItem.lang})`,
+        message: `${t("common.please_upload_an_image")} (${missingImageItem.lang})`,
         position: "top",
         timeout: 1000
       })

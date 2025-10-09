@@ -971,10 +971,10 @@ export type GetAnnouncementList = BaseRequest & {
   id: number
   announcementType: number
   displayObjectType: number
-  keyword: string
+  title: string
   start: number
   end: number
-  enable: number
+  enable: boolean
   announcement_start_time: string
   announcement_end_time: string
   sequence: number

@@ -29,6 +29,7 @@
   import { ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { getMemberAnnouncementDetail, updateMemberAnnouncement } from "@/api/announcement"
@@ -37,12 +38,20 @@
   import { storeToRefs } from "pinia"
   import { useMemberAnnouncement } from "@/stores/memberAnnouncement"
   import { useSearch } from "@/hook/useSearch"
+  import { useEnv } from "src/hook/useEnv"
+  import { useS3Upload } from "src/composables/useS3Upload"
+  import { useFileStore } from "src/stores/fileStore"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
   const memberAnnouncementStore = useMemberAnnouncement()
   const { memberAnnouncementItem: form } = storeToRefs(memberAnnouncementStore)
+  const { envData, removePrefixDeep } = useEnv()
+  const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
+  const { S3_STORAGE_CATEGORY, uploadSingleFile } = useS3Upload()
+  const { getFile, removeFile, clearFiles } = useFileStore()
+
   function goBack() {
     router.back()
   }
@@ -57,39 +66,26 @@
     const id = route.params.id as string
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
-        let data = tableData.value
+        let data = tableData.value as Response.GetMemberAnnouncementDetail
         form.value.type = data.type
         form.value.start_time = data.start_time
         form.value.end_time = data.end_time
-        if (data.target_member_ids[0] === -1) {
-          form.value.member_mode = "true"
-        } else {
+
+        if (data.target_members.length) {
           form.value.member_mode = "false"
-          form.value.show_member_ids = data.target_member_ids
+          form.value.show_member_ids = data.target_members.map((e) => e.id)
+        } else {
+          form.value.member_mode = "true"
         }
 
-        type DataItem = { lang: string; title: string; content: string }
-        const data1Dict: { [key: string]: DataItem } = form.value.details.reduce(
-          (acc, item: { lang: Request.MemberLevelLangTitle }) => {
-            acc[item.lang] = item
-            return acc
-          },
-          {}
-        )
-        Object.keys(data.detail).forEach((lang) => {
-          if (data1Dict[lang]) {
-            data1Dict[lang].title = data.detail[lang].title
-            data1Dict[lang].content = data.detail[lang].content
-          } else {
-            // 如果不存在该语言，则添加新对象
-            form.value.details.push({
-              lang,
-              title: data.detail[lang].title,
-              content: data.detail[lang].content
-            })
+        form.value.display_options = data.display_options
+
+        form.value.details = data.details.map((e) => {
+          if (e.image_path) {
+            e.image = `${VITE_APP_DYNAMIC_RESOURCE_URL}/${e.image_path}`
           }
+          return e
         })
-        console.log(form.value)
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -98,6 +94,31 @@
   })
   const $q = useQuasar()
   const isLoading = ref(false)
+
+  const validateLanguages = (array: Request.AddMemberAnnouncement["details"]) => {
+    const missingTitleItem = array.find((item) => !item.title)
+    if (missingTitleItem) {
+      $q.notify({
+        type: "negative",
+        message: `${t("common.please_enter_title")} (${missingTitleItem.lang})`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    const missingImageItem = array.find((item) => !item.image_path && !item.imageFileName)
+    if (missingImageItem) {
+      $q.notify({
+        type: "negative",
+        message: `${t("common.please_upload_an_image")} (${missingImageItem.lang})`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    return true
+  }
+
   async function onSubmit() {
     console.log(form.value)
     form.value.id = parseInt(route.params.id as string)
@@ -105,11 +126,33 @@
       errorMsg("error_msg.please_enter_date")
       return
     }
+
+    if (!validateLanguages(form.value.details)) return
+
     if (form.value.member_mode === "true") {
       form.value.target_member_ids = [-1]
     } else {
       form.value.target_member_ids = form.value.show_member_ids
     }
+
+    await Promise.all(
+      form.value.details.map(async (item) => {
+        if (item.imageFileName) {
+          const file = getFile(item.imageFileName)
+          if (file) {
+            const { status, data, msg } = await uploadSingleFile({
+              file,
+              storage_category: S3_STORAGE_CATEGORY.Enums.announcement
+            })
+            if (status && data) {
+              item.image_path = data.objectKey
+            }
+            removeFile(item.imageFileName)
+            delete item.imageFileName
+          }
+        }
+      })
+    )
 
     const { code, msg } = await updateMemberAnnouncement(form.value)
     if (code === 0) {

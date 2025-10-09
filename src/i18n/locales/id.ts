@@ -263,6 +263,7 @@ export default {
     "game_list": "Daftar Permainan",
     "single_entry": "Entri Tunggal",
     "please_enter_title": "Harap masukkan judul",
+    "please_upload_an_image": "Silakan unggah gambar",
     "export": "Ekspor",
     "virtualSport": "Olahraga Virtual",
     "cardboard": "Papan Kartu",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "Nomor deposit",
     "withdraw_number": "Nomor penarikan",
     "member_frozen_status": "Larangan admin",
+    "title": "Judul",
+    "announcement_type": "Jenis Pengumuman",
     "recommender": "Pemberi rekomendasi",
     "email": "Email",
     "member_tag": "Label anggota",
@@ -1463,7 +1466,8 @@ export default {
     "other": "tag lainnya",
     "deposit_prohibited": "Deposit Dilarang",
     "xxx_pay_deposit_prohibited": "Deposit XXX Pay Dilarang",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "tag AI"
   },
   "download_type": {
     "file_type_general": "jenis file umum",
@@ -2235,6 +2239,12 @@ export default {
     "deposit_flow": "Alur Deposit",
     "withdrawal_flow": "Alur Penarikan",
     "deposit_and_withdrawal_flow": "Alur Deposit dan Penarikan"
+  },
+  "announcement_display_type": {
+    "display_mode": "Mode Tampilan",
+    "show_full_content": "Tampilkan Konten Lengkap",
+    "image_display": "Tampilkan Gambar",
+    "marquee": "Teks Berjalan"
   },
   "display_object_type": {
     "announcement type general": "jenis pengumuman umum",

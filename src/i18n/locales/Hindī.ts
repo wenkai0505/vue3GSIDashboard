@@ -788,6 +788,7 @@ export default {
     "deposit_number": "जमा संख्या",
     "withdraw_number": "निकासी संख्या",
     "member_frozen_status": "सदस्य जमे होने की स्थिति",
+    "title": "शीर्षक",
     "recommender": "सिफारिशकर्ता",
     "email": "ईमेल",
     "member_tag": "सदस्य टैग",
@@ -1434,7 +1435,8 @@ export default {
     "other": "अन्य",
     "deposit_prohibited": "जमा निषिद्ध",
     "xxx_pay_deposit_prohibited": "XXX पे के जरिए जमा निषिद्ध",
-    "label_A": "लेबल A"
+    "label_A": "लेबल A",
+    "ai": "एआई ट्याग"
   },
   "download_type": {
     "file_type_general": "सामान्य फ़ाइल प्रकार",
@@ -2181,6 +2183,7 @@ export default {
     "withdrawal_flow": "निकासी प्रवाह",
     "deposit_and_withdrawal_flow": "जमा और निकासी प्रवाह"
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "घोषणा प्रकार सामान्य",
     "announcement_type_game": "घोषणा प्रकार खेल",

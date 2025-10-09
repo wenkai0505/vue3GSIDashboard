@@ -10,7 +10,7 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.type')"
+    :label="$t('query_params.announcement_type')"
     :list="dropdownData.list"
   />
 </template>

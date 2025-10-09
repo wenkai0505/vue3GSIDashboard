@@ -60,7 +60,8 @@ export const updateMemberAnnouncement = async (params: Request.AddMemberAnnounce
         : params.end_time,
     enable: 1,
     details: params.details,
-    target_member_ids: params.target_member_ids
+    target_member_ids: params.target_member_ids,
+    display_options: params.display_options
   }
 
   return await put<Response.GetAnnouncementList>(`/announcement/member`, payload, {
@@ -69,31 +70,47 @@ export const updateMemberAnnouncement = async (params: Request.AddMemberAnnounce
 }
 export const deleteMemberAnnouncement = async (id: number) => {
   return await deleteData<Response.GetAnnouncementList>(
-    `/announcement/member/${id}`,
-    {},
+    `/announcement/member`,
+    {
+      id
+    },
     {
       name: "deleteMemberAnnouncement"
     }
   )
+}
+export const putMemberAnnouncementSorts = async (params: { announcement_id: number; sort_number: number }) => {
+  return put(`/announcement/member/sorts`, params, {
+    name: "putMemberAnnouncementSorts"
+  })
+}
+export const putMemberAnnouncementToggle = async (params: { announcement_id: number; enable: number }) => {
+  return put(`/announcement/member/toggle`, params, {
+    name: "putMemberAnnouncementToggle"
+  })
 }
 
 export const getMemberAnnouncementList = async (params: Request.GetAnnouncementList) => {
   const { genTimeFormat } = useCommon()
   const payload = {
     type: params.announcementType,
-    key_word: params.keyword,
+    key_word: params.title,
     target_member_id: params.displayObjectType,
     start_time: Math.floor(params.start / 1000),
     end_time: Math.floor(params.end / 1000),
     offset: params.offset,
-    size: params.size
+    size: params.size,
+    enable: 0
+  }
+  if (params.enable !== undefined) {
+    payload.enable = params.enable ? 1 : 2
   }
   return await get<Response.GetAnnouncementList>("/announcement/member/list", payload, {
     name: "getMemberAnnouncementList"
   })
 }
 export const getMemberAnnouncementDetail = async (params: { id: number }) => {
-  return await get<Response.GetAnnouncementList>("/announcement/member", params, {
+  return await get<Response.GetMemberAnnouncementDetail>("/announcement/member", params, {
     name: "getMemberAnnouncementDetail"
   })
 }

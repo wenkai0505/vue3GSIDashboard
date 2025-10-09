@@ -2,10 +2,11 @@
   <q-card-section class="q-pt-xs">
     <div class="grid grid-cols-[auto_1fr] items-center mb-0 px-0 gap-5 max-w-[31.25rem] pt-4 pb-8">
       <!-- TODO -->
-      <div>{{ $t("query_params.type") }}</div>
+      <div>{{ $t("query_params.announcement_type") }}</div>
       <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined class="flex-1" />
       <div>{{ $t("table_header.announcement_time") }}</div>
       <DateTimePicker
+        label=""
         :date-time-model="dateTimeSelector"
         :on-update-date-time="onUpdateDateTime"
         :quick-selectors="[]"
@@ -15,7 +16,7 @@
     </div>
     <q-separator />
     <div class="flex items-center gap-5 py-8">
-      <div class="text-h6 text-bold text-dark">{{ $t("query_params.display_object_target") }}</div>
+      <div class="text-h6 text-bold text-dark">{{ $t("announcement_display_type.display_mode") }}</div>
       <q-checkbox
         v-model="form.display_options"
         v-for="item in displayTypeList"

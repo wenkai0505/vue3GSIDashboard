@@ -788,6 +788,7 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1434,7 +1435,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -2182,6 +2184,7 @@ export default {
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "",
     "announcement_type_game": "",

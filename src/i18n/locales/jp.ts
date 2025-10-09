@@ -263,6 +263,7 @@ export default {
     "game_list": "ゲームリスト",
     "single_entry": "単一エントリ",
     "please_enter_title": "タイトルを入力してください",
+    "please_upload_an_image": "画像をアップロードしてください",
     "export": "エクスポート",
     "virtualSport": "バーチャルスポーツ",
     "cardboard": "カードゲーム",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "入金番号",
     "withdraw_number": "出金番号",
     "member_frozen_status": "状態",
+    "title": "タイトル",
+    "announcement_type": "お知らせの種類",
     "recommender": "推薦者",
     "email": "Email",
     "member_tag": "会員タグ",
@@ -1463,7 +1466,8 @@ export default {
     "other": "その他",
     "deposit_prohibited": "入金禁止",
     "xxx_pay_deposit_prohibited": "XXX Pay 入金禁止",
-    "label_A": "タグA"
+    "label_A": "タグA",
+    "ai": "AIタグ"
   },
   "download_type": {
     "file_type_general": "一般文書タイプ",
@@ -2235,6 +2239,12 @@ export default {
     "deposit_flow": "入金",
     "withdrawal_flow": "出金",
     "deposit_and_withdrawal_flow": "入金/出金"
+  },
+  "announcement_display_type": {
+    "display_mode": "表示方法",
+    "show_full_content": "全文表示",
+    "image_display": "画像表示",
+    "marquee": "スクロールテキスト"
   },
   "display_object_type": {
     "announcement type general": "一般的なお知らせタイプ",

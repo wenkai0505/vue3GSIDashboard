@@ -263,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "이미지를 업로드하세요",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
+    "announcement_type": "공지 유형",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1463,7 +1466,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -2235,6 +2239,12 @@ export default {
     "deposit_flow": "",
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
+  },
+  "announcement_display_type": {
+    "display_mode": "표시 방식",
+    "show_full_content": "전체 내용 표시",
+    "image_display": "이미지 표시",
+    "marquee": "스크롤 텍스트"
   },
   "display_object_type": {
     "announcement type general": "",

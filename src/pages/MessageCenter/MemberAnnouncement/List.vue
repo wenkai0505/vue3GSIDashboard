@@ -19,6 +19,25 @@
         >
           <template #body="props">
             <q-tr>
+              <!--  排序  -->
+              <q-td key="sort" :props="props" width="100px">
+                <q-number
+                  v-model="props.row.sorts"
+                  :options="{
+                    min: 1,
+                    minimumFractionDigits: '0',
+                    precision: '0',
+                    nullValue: '',
+                    separator: ''
+                  }"
+                  dense
+                  outlined
+                  class="sort-input"
+                  @blur="handleSortsInput(props.row)"
+                  placeholder=""
+                />
+              </q-td>
+              <!-- 公告類型 -->
               <q-td key="type" :props="props">
                 {{
                   $t(
@@ -27,33 +46,32 @@
                   )
                 }}
               </q-td>
-              <q-td key="detail" :props="props">
-                {{ getDynamicLangTitleValue(props.row.detail) }}
+              <!-- 標題 -->
+              <q-td key="title" :props="props">
+                {{ getDynamicLangTitleValue(props.row.title) }}
               </q-td>
-              <q-td key="detail" :props="props">
-                <div
-                  @click="onEdit(props.row)"
-                  v-html="truncatedHtmlContent(props.row.detail)"
-                  class="centered-content"
-                ></div>
+              <!-- 公告時間 -->
+              <q-td key="announcement_time" :props="props">
+                {{ format(props.row.start_time, "yyyy-MM-dd HH:mm:ss") }} ~
+                {{ format(props.row.end_time, "yyyy-MM-dd HH:mm:ss") }}
               </q-td>
-              <q-td key="start_time" :props="props">
-                {{ format(fromUnixTime(props.row.start_time), "yyyy-MM-dd HH:mm:ss") }} ~
-                {{ format(fromUnixTime(props.row.end_time), "yyyy-MM-dd HH:mm:ss") }}
+              <!--入口開關 -->
+              <q-td key="enable" :props="props">
+                <q-toggle
+                  v-model="props.row.enable"
+                  :disable="!permission.edit"
+                  color="green"
+                  :false-value="2"
+                  :true-value="1"
+                  @update:model-value="handleAnnouncementEnable(props.row)"
+                />
               </q-td>
               <q-td key="action" :props="props">
-                <q-btn
-                  flat
-                  fab-mini
-                  icon="settings"
-                  color="secondary"
-                  @click="onEdit(props.row)"
-                  v-if="permission.edit"
-                >
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" v-if="permission.edit">
+                  {{ $t("btn.edit") }}
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)" v-if="permission.edit">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                <q-btn flat fab-mini color="red" @click="onRemove(props.row)" v-if="permission.edit">
+                  {{ $t("btn.remove") }}
                 </q-btn>
               </q-td>
             </q-tr>
@@ -79,7 +97,13 @@
 
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { getMemberAnnouncementList, deleteAnnouncementDetail, deleteMemberAnnouncement } from "@/api/announcement"
+  import {
+    getMemberAnnouncementList,
+    deleteAnnouncementDetail,
+    deleteMemberAnnouncement,
+    putMemberAnnouncementSorts,
+    putMemberAnnouncementToggle
+  } from "@/api/announcement"
   import { fromUnixTime, format } from "date-fns"
   import type { GetMemberAnnouncementList } from "@/api/request.type"
   import type * as Response from "@/api/response.type"
@@ -94,6 +118,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
   import { useLanguageStore } from "@/stores/languageStore"
+  import { useMemberAnnouncement } from "@/stores/memberAnnouncement"
 
   const { permission } = usePermission()
   const { t } = useI18n()
@@ -101,15 +126,17 @@
   const router = useRouter()
   const $q = useQuasar()
   const languageStore = useLanguageStore()
+  const memberAnnouncementStore = useMemberAnnouncement()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useTitle: true,
     useAnnouncementType: true,
-    useDisplayObjectType: true,
-    useKeyword: true,
-    useDatePicker: true
+    useEnableStatus: true,
+    useDatePicker: true,
+    customDateTimeLabelI18nKey: "table_header.announcement_time"
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getMemberAnnouncementList)
@@ -119,10 +146,21 @@
   async function onSubmit(queryForm: GetMemberAnnouncementList) {
     catchQueryForm = queryForm
     await search(queryForm)
+    tableData.value.fotEach
+    tableData.value.forEach((element: Response.announcementItem) => {
+      element.origin_sorts = element.sorts
+    })
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
+      {
+        name: "sort",
+        label: "No.",
+        field: "sort",
+        sortable: false,
+        align: "center"
+      },
       {
         name: "type",
         label: t("table_header.type"),
@@ -131,23 +169,23 @@
         align: "center"
       },
       {
-        name: "detail",
+        name: "title",
         label: t("table_header.title"),
-        field: "detail",
+        field: "title",
         sortable: false,
         align: "center"
       },
       {
-        name: "desc",
-        label: t("table_header.content"),
-        field: "desc",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "start_time",
+        name: "announcement_time",
         label: t("table_header.announcement_time"),
-        field: "start_time",
+        field: "announcement_time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enable",
+        label: t("query_params.status"),
+        field: "enable",
         sortable: false,
         align: "center"
       },
@@ -228,7 +266,8 @@
       }
     })
   }
-  function onAdd() {
+  async function onAdd() {
+    await memberAnnouncementStore.initMemberAnnouncementItem()
     const { start, end } = route.query
     router.push({
       name: "MemberAnnouncementAdd",
@@ -238,17 +277,72 @@
       }
     })
   }
-  function getDynamicLangTitleValue(data: { title: string }[]) {
-    const currentLang = languageStore.currentLanguage.toLowerCase()
+
+  const handleSortsInput = async (row: Response.announcementItem) => {
+    const sorts = row.sorts * 1
+
+    if (sorts === row.origin_sorts) return
+    console.log("aa")
+    $q.loading.show()
+    try {
+      const { search, status } = useSearch(putMemberAnnouncementSorts)
+      const payload = {
+        announcement_id: row.id,
+        sort_number: sorts
+      }
+      await search(payload)
+      if (status.value) {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
+
+  const handleAnnouncementEnable = async (row: Response.announcementItem) => {
+    console.log("handleAnnouncementEnable", row)
+
+    let sendData = {
+      announcement_id: row.id,
+      enable: row.enable
+    }
+
+    const { search, status } = useSearch(putMemberAnnouncementToggle)
+    await search(sendData)
+
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+    }
+  }
+  function getDynamicLangTitleValue(data: Response.announcementItem["title"]) {
+    const currentLang = languageStore.currentLanguage.toLowerCase() as LANGUAGE_TYPE.Enums
 
     const langValue = data[currentLang]
 
-    if (langValue?.title) {
-      return langValue.title
+    if (langValue) {
+      return langValue
     }
 
-    const firstLang = Object.values(data)[0]
-    return firstLang?.title || ""
+    const titles = Object.values(data)
+    if (titles.length) {
+      return titles[0]
+    }
+
+    return ""
   }
 
   function truncatedHtmlContent(data: any, maxLength = 30) {
@@ -330,5 +424,11 @@
     vertical-align: middle;
     color: blue;
     cursor: pointer;
+  }
+
+  .sort-input {
+    :deep(.q-field__input) {
+      text-align: center;
+    }
   }
 </style>

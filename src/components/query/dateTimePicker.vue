@@ -8,7 +8,7 @@
       :outlined="withOutlined"
       :borderless="withBorderless"
       :readonly="readonly"
-      :label="label ? $t(label) : ''"
+      :label="useLabel ? $t(label) : undefined"
       :disable="disable"
       @click="openDateTimePicker"
       :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
@@ -133,6 +133,11 @@
           toHms: value?.toHms || "23:59:59"
         }
       }
+    },
+    useLabel: {
+      type: Boolean,
+      required: false,
+      default: true
     },
     label: {
       type: [String],

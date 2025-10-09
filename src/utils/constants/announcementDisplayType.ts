@@ -8,9 +8,9 @@ export enum Enums {
   /** 跑馬燈 */
   MARQUEE = 3
 }
-// TODO
+
 export const I18nKeys: Record<Enums, string> = {
-  [Enums.ALL_CONTENT]: "display_object_type.active_message",
-  [Enums.IMAGES]: "display_object_type.game_news",
-  [Enums.MARQUEE]: "display_object_type.feature_update"
+  [Enums.ALL_CONTENT]: "announcement_display_type.show_full_content",
+  [Enums.IMAGES]: "announcement_display_type.image_display",
+  [Enums.MARQUEE]: "announcement_display_type.marquee"
 }

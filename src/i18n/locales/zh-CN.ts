@@ -263,6 +263,7 @@ export default {
     "game_list": "游戏清单",
     "single_entry": "单一入口",
     "please_enter_title": "请输入内容标题",
+    "please_upload_an_image": "请上传图片",
     "export": "汇出",
     "virtualSport": "虚拟体育",
     "cardboard": "卡牌",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "存款编号",
     "withdraw_number": "取款编号",
     "member_frozen_status": "状态",
+    "title": "标题",
+    "announcement_type": "公告类型",
     "recommender": "推荐人",
     "email": "Email",
     "member_tag": "会员标签",
@@ -1463,7 +1466,8 @@ export default {
     "other": "其他",
     "deposit_prohibited": "禁止入款",
     "xxx_pay_deposit_prohibited": "禁止XXX 支付入款",
-    "label_A": "标签A"
+    "label_A": "标签A",
+    "ai": "AI 标签"
   },
   "download_type": {
     "file_type_general": "文件类型一般",
@@ -2235,6 +2239,12 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "announcement_display_type": {
+    "display_mode": "显示方式",
+    "show_full_content": "全内容显示",
+    "image_display": "图片显示",
+    "marquee": "跑马灯"
   },
   "display_object_type": {
     "announcement type general": "一般公告类型",

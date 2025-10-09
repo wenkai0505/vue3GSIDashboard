@@ -263,6 +263,7 @@ export default {
     "game_list": "Lista dos Jogos",
     "single_entry": "Entrada única",
     "please_enter_title": "Por favor, insira o título",
+    "please_upload_an_image": "Por favor envie a imagem",
     "export": "Exportar",
     "virtualSport": "Esporte virtual",
     "cardboard": "Quadro de Cartas",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "Número do Depósito",
     "withdraw_number": "Número da Retirada",
     "member_frozen_status": "Estado",
+    "title": "Título",
+    "announcement_type": "Tipo de anúncio",
     "recommender": "Recomendação",
     "email": "E-mail",
     "member_tag": "Etiqueta de membro",
@@ -1463,7 +1466,8 @@ export default {
     "other": "Outras Etiquetas",
     "deposit_prohibited": "Depósitos proibidos",
     "xxx_pay_deposit_prohibited": "XXX Pagamento de Depósito Proibido",
-    "label_A": "Etiqueta A"
+    "label_A": "Etiqueta A",
+    "ai": "Etiqueta AI"
   },
   "download_type": {
     "file_type_general": "Tipo de arquivo geral",
@@ -2235,6 +2239,12 @@ export default {
     "deposit_flow": "Fluxo de Depósitos",
     "withdrawal_flow": "Fluxo de Retiradas",
     "deposit_and_withdrawal_flow": "Fluxo de Depósitos e Retiradas"
+  },
+  "announcement_display_type": {
+    "display_mode": "Método de exibição",
+    "show_full_content": "Exibir todo o conteúdo",
+    "image_display": "Exibir imagem",
+    "marquee": "Texto em rolagem"
   },
   "display_object_type": {
     "announcement type general": "tipo de anúncio geral",
