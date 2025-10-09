@@ -37,8 +37,8 @@ export const getPromotionList = async (params?: Request.GetPromotionList) => {
     enable: params?.enable ? params.enable : undefined,
     wallet_type: params?.wallet_type,
     prize_type: params?.prizeType,
-    start_date: genTimeFormat(params?.start as number, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params?.end as number, "yyyy-MM-dd"),
+    start_date: genTimeFormat(params?.start as number, "yyyy-MM-dd", false),
+    end_date: genTimeFormat(params?.end as number, "yyyy-MM-dd", false),
     offset: params?.offset,
     size: params?.size
   }
@@ -58,8 +58,9 @@ export const updatePromotionItemStatus = async (params: Request.UpdatePromotionI
 
 export const updatePromotionItem = async (params: Request.UpdatePromotionItem) => {
   console.log("params", params)
-  const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
-  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
+  const { genTimeFormat } = useCommon()
+  const startDate = genTimeFormat(params?.start_date, "yyyy-MM-dd", false)
+  const endDate = genTimeFormat(params?.end_date, "yyyy-MM-dd", false)
   const payload: Request.UpdatePromotionItem = {
     type: params.type,
     category: params.category,
@@ -181,8 +182,9 @@ export const promotionSort = async (params: { sort_number: number; id: number })
 }
 
 export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
-  const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
-  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
+  const { genTimeFormat } = useCommon()
+  const startDate = genTimeFormat(params?.start_date, "yyyy-MM-dd", false)
+  const endDate = genTimeFormat(params?.end_date, "yyyy-MM-dd", false)
   const payload: Request.AddPromotionItem = {
     type: params.type,
     category: params.category,
@@ -281,8 +283,8 @@ export const getPromotionReviewList = async (params: Request.GetPromotionReviewL
     type: params.type,
     currency_id: params.currency,
     status: params.status,
-    start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd"),
+    start_date: genTimeFormat(params.start as number, "yyyy-MM-dd", false),
+    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd", false),
     wallet_type: params.wallet_type,
     prize_type: params.prizeType,
     account: params.memberAccount,

@@ -16,8 +16,8 @@ export const getInvitationBounsList = async (params?: Request.GetInvitationBonus
     payload.settlement_enabled = params.settlement_enabled == 0
   }*/
   if (params?.start && params?.end) {
-    payload.start_time = formatDate(params?.start, false)
-    payload.end_time = formatDate(params?.end, true)
+    payload.start_time = formatDate(params?.start, false, false)
+    payload.end_time = formatDate(params?.end, true, false)
   }
   return get<Response.BaseList<Response.GetInvitationBonus>>("referral_signup/campaigns", payload, {
     name: "getInvitationBounsList"
@@ -70,7 +70,6 @@ export const AddInvitationBouns = async (params: Request.AddInvitationBonusItem)
     levels: params.levelData,
     metrics: params.metrics
   }
-  console.log(payload)
   return post(`referral_signup/campaigns`, payload, { name: "AddInvitationBouns" })
 }
 
@@ -82,8 +81,8 @@ export const getInvitationBounsEventList = async (params: Request.GetInvitationB
     size: params.size
   }
   if (params?.start && params?.end) {
-    payload.start_time = formatDate(params?.start, false)
-    payload.end_time = formatDate(params?.end, true)
+    payload.start_time = formatDate(params?.start, false, false)
+    payload.end_time = formatDate(params?.end, true, false)
   }
   return get<Response.BaseList<Response.GetInvitationBonusDetail>>("referral_signup/events", payload, {
     name: "getInvitationBounsEventList"

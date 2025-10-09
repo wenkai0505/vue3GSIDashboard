@@ -32,7 +32,7 @@
               </q-td>
               <!--建立時間-->
               <q-td key="created_at" :props="props">
-                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
+                {{ props.row.created_at ? genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") : "-" }}
               </q-td>
               <!--帳號-->
               <q-td key="member_account" :props="props">

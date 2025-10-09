@@ -8,6 +8,8 @@ import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 import { useRouter } from "vue-router"
 import { ref } from "vue"
+import { useCommon } from "@/hook/useCommon"
+const { genTimeFormat } = useCommon()
 
 /*列表*/
 export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemberCommissionSetting) => {
@@ -187,8 +189,8 @@ export const getAgentRelationshipSettingDetail = async (params: Request.GetAgent
 export const GetAgentMemberCommissionDetailList = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
   const payload = {
     name: params.commissionName,
-    start_time: format(Number(params.start), "yyyy-MM-dd"),
-    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    start_time: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_time: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
@@ -229,8 +231,8 @@ export const GetAgentMemberCommissionDetailDetailAccount = (params: {
 }) => {
   const payload = {
     account: params.member_account,
-    start_time: format(Number(params.start), "yyyy-MM-dd"),
-    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    start_time: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_time: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     name: params.name
   }
   //如果列表搜尋帳號有輸入
@@ -257,8 +259,8 @@ export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMem
   const payload = {
     commission_name: params.commissionName,
     currency_ids: Array.isArray(params.currency) ? params.currency : [params.currency],
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
@@ -282,8 +284,8 @@ export const GetAgentMemberCommissioReportNestedDetail = async (
   params: Request.GetAgentMemberCommissionReportNested
 ) => {
   const payload = {
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     member_id: params.member_id
   }
   return get<Response.GetAgentMemberCommissionReport>(`/commissions/report/${params.commission_id}`, payload, {
@@ -301,8 +303,8 @@ export const GetAgentMemberCommissioReportDetailAccount = (params: {
   //如果列表搜尋帳號有輸入
   const payload = {
     account: params.account,
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     currency_ids: [params.currency]
   }
   return get<Response.GetAgentMemberCommissionReport>(`/commissions/report/0`, payload, {

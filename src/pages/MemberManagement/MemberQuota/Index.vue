@@ -75,7 +75,7 @@
               </q-td>
               <!-- 異動時間 -->
               <q-td key="created_at" :props="props">
-                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
+                {{ props.row.created_at ? genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") : "-" }}
               </q-td>
               <!-- 操作人 -->
               <q-td key="updated_by" :props="props">

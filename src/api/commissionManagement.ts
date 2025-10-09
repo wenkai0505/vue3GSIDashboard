@@ -2,6 +2,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
 import { useCommon } from "@/hook/useCommon"
+import { flattenDiagnosticMessageText } from "typescript"
 
 // CommissionDetail
 export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
@@ -9,8 +10,8 @@ export const getCommissionDetailList = async (params: Request.GetCommissionDetai
   const payload = {
     group_name: params.groupName,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     dispatch_type: params.rewardType,
     wallet_type: params.wallet_type,
     calculate_type: params.calculate_type,
@@ -27,8 +28,8 @@ export const getCommssionDetailDetail = async (params: Request.GetCommissionDeta
   const payload = {
     group_name: params.group_name,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -81,8 +82,8 @@ export const getCommssionSettingList = async (params: Request.GetCommissionSetti
 
   const payload = {
     group_name: params.groupName,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     dispatch_type: params.rewardType,
     enable: params.enable,
     lang: params.lang,
@@ -157,8 +158,8 @@ export const getReferralCommissionDetailList = async (params: Request.GetCommiss
   const { genTimeFormat } = useCommon()
   const payload = {
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     dispatch_type: params.rewardType,
     calculate_type: params.calculate_type,
     offset: params.offset,
