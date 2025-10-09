@@ -88,7 +88,7 @@
                             {{
                               dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0]
                                 ? $t(dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0].label)
-                                : $t("common.unknow")
+                                : ""
                             }}
                           </template>
                           <template #option="{ itemProps, opt, selected, toggleOption }">
@@ -117,6 +117,7 @@
                           map-options
                           color="primary"
                           class="q-mx-sm"
+                          v-if="!spinShow"
                         />
                         {{ $t("common.day") }}
                       </div>

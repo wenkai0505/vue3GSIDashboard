@@ -790,6 +790,7 @@ export default {
     "deposit_number": "Nombor Deposit",
     "withdraw_number": "Nombor Pengeluaran",
     "member_frozen_status": "Larangan Pentadbir",
+    "title": "Tajuk",
     "recommender": "Pencadang",
     "email": "Emel",
     "member_tag": "Tag Ahli",
@@ -1183,6 +1184,7 @@ export default {
     "total_deposit_amount": "Jumlah Deposit Keseluruhan",
     "total_withdrawal_amount": "Jumlah Pengeluaran Keseluruhan",
     "total_bet_amount": "Jumlah Pertaruhan Keseluruhan",
+    "total_effective_bet": "Jumlah Pertaruhan Sah Keseluruhan",
     "total_effective_bet_amount": "Jumlah Pertaruhan Sah Keseluruhan",
     "total_profit_and_loss_amount": "GGR (Hasil Kasar Permainan)",
     "total_profit": "Jumlah Keuntungan dan Kerugian",
@@ -1435,7 +1437,8 @@ export default {
     "other": "Tag Lain-lain",
     "deposit_prohibited": "Deposit Dilarang",
     "xxx_pay_deposit_prohibited": "Deposit Dilarang oleh XXX Pay",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "Tag AI"
   },
   "download_type": {
     "file_type_general": "Jenis Fail Umum",
@@ -2183,6 +2186,7 @@ export default {
     "withdrawal_flow": "Aliran Pengeluaran",
     "deposit_and_withdrawal_flow": "Aliran Deposit dan Pengeluaran"
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "Jenis Pengumuman Umum",
     "announcement_type_game": "Jenis Pengumuman Permainan",

@@ -263,6 +263,7 @@ export default {
     "game_list": "遊戲清單",
     "single_entry": "單一入口",
     "please_enter_title": "請輸入標題",
+    "please_upload_an_image": "請上傳圖片",
     "export": "匯出",
     "virtualSport": "虛擬體育",
     "cardboard": "卡牌",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "存款編號",
     "withdraw_number": "取款編號",
     "member_frozen_status": "狀態",
+    "title": "標題",
+    "announcement_type": "公告類型",
     "recommender": "推薦人",
     "email": "Email",
     "member_tag": "會員標籤",
@@ -1193,6 +1196,7 @@ export default {
     "total_deposit_amount": "總存款金額",
     "total_withdrawal_amount": "總提款金額",
     "total_bet_amount": "總投注金額",
+    "total_effective_bet": "總有效投注",
     "total_effective_bet_amount": "總有效投注金額",
     "total_profit_and_loss_amount": "總盈虧金額",
     "total_profit": "總盈虧",
@@ -1462,7 +1466,8 @@ export default {
     "other": "其他",
     "deposit_prohibited": "禁止入款",
     "xxx_pay_deposit_prohibited": "禁止XXX 支付入款",
-    "label_A": "標籤A"
+    "label_A": "標籤A",
+    "ai": "AI 標籤"
   },
   "download_type": {
     "file_type_general": "文件類型一般",
@@ -2039,7 +2044,7 @@ export default {
     "fixed_bonus": "固定獎金",
     "percentage_bonus": "比例獎金",
     "settlement_switch": "結算開關",
-    "agent_details_entry": "代理詳情路口",
+    "agent_details_entry": "代理詳情入口",
     "active_member_condition": "活躍會員條件",
     "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
     "accumulated_deposit": "累積存款",
@@ -2234,6 +2239,12 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "announcement_display_type": {
+    "display_mode": "顯示方式",
+    "show_full_content": "全內容顯示",
+    "image_display": "圖片顯示",
+    "marquee": "跑馬燈"
   },
   "display_object_type": {
     "announcement type general": "一般公告類型",

@@ -263,6 +263,7 @@ export default {
     "game_list": "গেম তালিকা",
     "single_entry": "একক এন্ট্রি",
     "please_enter_title": "শিরোনাম লিখুন",
+    "please_upload_an_image": "অনুগ্রহ করে ছবি আপলোড করুন",
     "export": "রপ্তানি",
     "virtualSport": "ভার্চুয়াল স্পোর্ট",
     "cardboard": "কার্ডবোর্ড",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "জমার সংখ্যা",
     "withdraw_number": "উত্তোলনের সংখ্যা",
     "member_frozen_status": "সদস্য স্থগিত অবস্থা",
+    "title": "শিরোনাম",
+    "announcement_type": "ঘোষণার ধরন",
     "recommender": "প্রস্তাবক",
     "email": "ইমেইল",
     "member_tag": "সদস্য ট্যাগ",
@@ -1193,6 +1196,7 @@ export default {
     "total_deposit_amount": "মোট জমার পরিমাণ",
     "total_withdrawal_amount": "মোট উত্তোলনের পরিমাণ",
     "total_bet_amount": "মোট বাজির পরিমাণ",
+    "total_effective_bet": "মোট কার্যকর বাজির পরিমাণ",
     "total_effective_bet_amount": "মোট কার্যকর বাজির পরিমাণ",
     "total_profit_and_loss_amount": "মোট লাভ-ক্ষতির পরিমাণ",
     "total_profit": "মোট লাভ",
@@ -1462,7 +1466,8 @@ export default {
     "other": "অন্যান্য",
     "deposit_prohibited": "জমা নিষিদ্ধ",
     "xxx_pay_deposit_prohibited": "xxx_পেমেন্ট জমা নিষিদ্ধ",
-    "label_A": "লেবেল_এ"
+    "label_A": "লেবেল_এ",
+    "ai": "এআই ট্যাগ"
   },
   "download_type": {
     "file_type_general": "সাধারণ ফাইল ধরন",
@@ -2235,6 +2240,12 @@ export default {
     "withdrawal_flow": "উত্তোলন প্রবাহ",
     "deposit_and_withdrawal_flow": "জমা ও উত্তোলন প্রবাহ"
   },
+  "announcement_display_type": {
+    "display_mode": "প্রদর্শনের পদ্ধতি",
+    "show_full_content": "সম্পূর্ণ বিষয়বস্তু দেখান",
+    "image_display": "ছবি প্রদর্শন",
+    "marquee": "মারকুই"
+  },
   "display_object_type": {
     "announcement type general": "ঘোষণার ধরন সাধারণ",
     "announcement_type_game": "ঘোষণার ধরন গেম",
@@ -2823,10 +2834,10 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

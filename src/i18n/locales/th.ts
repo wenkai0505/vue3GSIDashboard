@@ -263,6 +263,7 @@ export default {
     "game_list": "รายการเกม",
     "single_entry": "ทางเข้าเดียว",
     "please_enter_title": "กรุณากรอกชื่อเรื่อง",
+    "please_upload_an_image": "กรุณาอัปโหลดรูปภาพ",
     "export": "ส่งออก",
     "virtualSport": "กีฬาเสมือนจริง",
     "cardboard": "บอร์ดการ์ด",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "หมายเลขเงินฝาก",
     "withdraw_number": "ถอนหมายเลข",
     "member_frozen_status": "สถานะ",
+    "title": "ชื่อ",
+    "announcement_type": "ประเภทประกาศ",
     "recommender": "ผู้แนะนำ",
     "email": "อีเมล",
     "member_tag": "แท็กสมาชิก",
@@ -1193,6 +1196,7 @@ export default {
     "total_deposit_amount": "จำนวนเงินฝากทั้งหมด",
     "total_withdrawal_amount": "จำนวนเงินที่ถอนทั้งหมด",
     "total_bet_amount": "จำนวนเงินเดิมพันทั้งหมด",
+    "total_effective_bet": "จำนวนเงินเดิมพันที่มีผลรวม",
     "total_effective_bet_amount": "จำนวนเงินเดิมพันที่มีผลรวม",
     "total_profit_and_loss_amount": "จำนวนกำไรและขาดทุนทั้งหมด",
     "total_profit": "กำไรขาดทุนรวม",
@@ -1462,7 +1466,8 @@ export default {
     "other": "แท็กอื่น ๆ",
     "deposit_prohibited": "ห้ามฝากเงิน",
     "xxx_pay_deposit_prohibited": "XXX จ่ายเงินมัดจำต้องห้าม",
-    "label_A": "ป้ายกำกับ ก"
+    "label_A": "ป้ายกำกับ ก",
+    "ai": "แท็ก AI"
   },
   "download_type": {
     "file_type_general": "ประเภทไฟล์ทั่วไป",
@@ -2234,6 +2239,12 @@ export default {
     "deposit_flow": "กระแสการฝากเงิน",
     "withdrawal_flow": "ขั้นตอนการถอนเงิน",
     "deposit_and_withdrawal_flow": "ขั้นตอนการฝากและถอนเงิน"
+  },
+  "announcement_display_type": {
+    "display_mode": "วิธีการแสดงผล",
+    "show_full_content": "แสดงเนื้อหาทั้งหมด",
+    "image_display": "แสดงเป็นรูปภาพ",
+    "marquee": "ข้อความเลื่อน"
   },
   "display_object_type": {
     "announcement type general": "ประเภทการประกาศทั่วไป",

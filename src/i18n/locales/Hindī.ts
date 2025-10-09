@@ -788,6 +788,7 @@ export default {
     "deposit_number": "जमा संख्या",
     "withdraw_number": "निकासी संख्या",
     "member_frozen_status": "सदस्य जमे होने की स्थिति",
+    "title": "शीर्षक",
     "recommender": "सिफारिशकर्ता",
     "email": "ईमेल",
     "member_tag": "सदस्य टैग",
@@ -1181,6 +1182,7 @@ export default {
     "total_deposit_amount": "कुल जमा राशि",
     "total_withdrawal_amount": "कुल निकासी राशि",
     "total_bet_amount": "कुल सट्टा राशि",
+    "total_effective_bet": "कुल प्रभावी सट्टा राशि",
     "total_effective_bet_amount": "कुल प्रभावी सट्टा राशि",
     "total_profit_and_loss_amount": "कुल लाभ और हानि राशि",
     "total_profit": "कुल लाभ",
@@ -1433,7 +1435,8 @@ export default {
     "other": "अन्य",
     "deposit_prohibited": "जमा निषिद्ध",
     "xxx_pay_deposit_prohibited": "XXX पे के जरिए जमा निषिद्ध",
-    "label_A": "लेबल A"
+    "label_A": "लेबल A",
+    "ai": "एआई ट्याग"
   },
   "download_type": {
     "file_type_general": "सामान्य फ़ाइल प्रकार",
@@ -2180,6 +2183,7 @@ export default {
     "withdrawal_flow": "निकासी प्रवाह",
     "deposit_and_withdrawal_flow": "जमा और निकासी प्रवाह"
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "घोषणा प्रकार सामान्य",
     "announcement_type_game": "घोषणा प्रकार खेल",

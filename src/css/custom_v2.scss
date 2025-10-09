@@ -892,6 +892,10 @@ div:has(.side-menu-icon) {
     min-height: 28px !important;
   }
 
+  .q-field__control-container {
+    min-width: 15px;
+  }
+
   .q-field__inner {
     height: 28px !important;
   }
@@ -904,6 +908,7 @@ div:has(.side-menu-icon) {
   .q-field__native {
     min-height: 28px !important;
     line-height: 0 !important;
+    min-width: 50px;
   }
 
 

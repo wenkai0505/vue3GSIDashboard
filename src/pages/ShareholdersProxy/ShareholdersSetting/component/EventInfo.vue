@@ -2,7 +2,7 @@
   <div>
     <div class="row q-col-gutter-md">
       <!-- 結算開關-->
-      <div class="col-3">
+      <div class="col-4">
         <div class="q-pb-xs h7-bold">{{ $t("edit_form.settlement_switch") }}</div>
 
         <q-btn-toggle
@@ -20,7 +20,7 @@
         />
       </div>
       <!-- 代理詳情路口-->
-      <div class="col-3">
+      <div class="col-4">
         <div class="q-pb-xs h7-bold">{{ $t("edit_form.agent_details_entry") }}</div>
         <q-btn-toggle
           v-model="form.show_agent_details"
@@ -38,7 +38,7 @@
       </div>
 
       <!-- 流水倍數 -->
-      <div class="col-3">
+      <div class="col-4">
         <div class="h7-bold">{{ $t("table_header.turnover") }}</div>
         <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
           <q-btn size="md" square flat @click="subStep" class="q-left">-</q-btn>

@@ -788,6 +788,7 @@ export default {
     "deposit_number": "عدد الإيداعات",
     "withdraw_number": "عدد السحوبات",
     "member_frozen_status": "حظر من الإدارة",
+    "title": "العنوان",
     "recommender": "المُرشِّح",
     "email": "البريد الإلكتروني",
     "member_tag": "وسم العضو",
@@ -1181,6 +1182,7 @@ export default {
     "total_deposit_amount": "إجمالي مبلغ الإيداع",
     "total_withdrawal_amount": "إجمالي مبلغ السحب",
     "total_bet_amount": "إجمالي مبلغ الرهان",
+    "total_effective_bet": "إجمالي الرهانات الفعّالة",
     "total_effective_bet_amount": "إجمالي الرهانات الفعّالة",
     "total_profit_and_loss_amount": "GGR (إجمالي الأرباح)",
     "total_profit": "إجمالي الأرباح والخسائر",
@@ -1433,7 +1435,8 @@ export default {
     "other": "وسم آخر",
     "deposit_prohibited": "ممنوع الإيداع",
     "xxx_pay_deposit_prohibited": "XXX ممنوع الإيداع عبر",
-    "label_A": "الوسم A"
+    "label_A": "الوسم A",
+    "ai": "علامة الذكاء الاصطناعي"
   },
   "download_type": {
     "file_type_general": "نوع الملف: عام",
@@ -2181,6 +2184,7 @@ export default {
     "withdrawal_flow": "تدفق السحب",
     "deposit_and_withdrawal_flow": "تدفق الإيداع والسحب"
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "نوع الإعلان: عام",
     "announcement_type_game": "نوع الإعلان: لعبة",

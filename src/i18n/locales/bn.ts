@@ -790,6 +790,7 @@ export default {
     "deposit_number": "জমার নম্বর",
     "withdraw_number": "উত্তোলনের নম্বর",
     "member_frozen_status": "অ্যাডমিন নিষেধাজ্ঞা",
+    "title": "শিরোনাম",
     "recommender": "সুপারিশকারী",
     "email": "ইমেইল",
     "member_tag": "সদস্য ট্যাগ",
@@ -1183,6 +1184,7 @@ export default {
     "total_deposit_amount": "মোট জমার পরিমাণ",
     "total_withdrawal_amount": "মোট উত্তোলনের পরিমাণ",
     "total_bet_amount": "মোট বাজির পরিমাণ",
+    "total_effective_bet": "মোট বৈধ বাজির পরিমাণ",
     "total_effective_bet_amount": "মোট বৈধ বাজির পরিমাণ",
     "total_profit_and_loss_amount": "GGR",
     "total_profit": "মোট লাভ এবং ক্ষতি",
@@ -1435,7 +1437,8 @@ export default {
     "other": "অন্যান্য ট্যাগ",
     "deposit_prohibited": "জমা নিষিদ্ধ",
     "xxx_pay_deposit_prohibited": "XXX পে জমা নিষিদ্ধ",
-    "label_A": "লেবেল A"
+    "label_A": "লেবেল A",
+    "ai": "এআই ট্যাগ"
   },
   "download_type": {
     "file_type_general": "ফাইল টাইপ সাধারণ",
@@ -2183,6 +2186,7 @@ export default {
     "withdrawal_flow": "উত্তোলনের প্রবাহ",
     "deposit_and_withdrawal_flow": "জমা ও উত্তোলনের প্রবাহ"
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "ঘোষণার ধরন সাধারণ",
     "announcement_type_game": "ঘোষণার ধরন গেম",

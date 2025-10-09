@@ -263,6 +263,7 @@ export default {
     "game_list": "Danh sách trò chơi",
     "single_entry": "Đầu vào duy nhất",
     "please_enter_title": "Vui lòng nhập tiêu đề nội dung",
+    "please_upload_an_image": "Vui lòng tải lên hình ảnh",
     "export": "Xuất ",
     "virtualSport": "Thể thao ảo",
     "cardboard": "bảng thẻ",
@@ -797,6 +798,8 @@ export default {
     "deposit_number": "Số tiền gửi",
     "withdraw_number": "Số rút tiền",
     "member_frozen_status": "Trạng thái",
+    "title": "Tiêu đề",
+    "announcement_type": "Loại thông báo",
     "recommender": "Người giới thiệu",
     "email": "E-mail",
     "member_tag": "Thẻ thành viên",
@@ -1193,6 +1196,7 @@ export default {
     "total_deposit_amount": "Tổng số tiền gửi",
     "total_withdrawal_amount": "Tổng số tiền rút",
     "total_bet_amount": "Tổng số tiền đặt cược",
+    "total_effective_bet": "Tổng số tiền đặt cược hiệu quả",
     "total_effective_bet_amount": "Tổng số tiền đặt cược hiệu quả",
     "total_profit_and_loss_amount": "Tổng số tiền lãi và lỗ",
     "total_profit": "Tổng lợi nhuận và lỗ",
@@ -1462,7 +1466,8 @@ export default {
     "other": "thẻ khác",
     "deposit_prohibited": "Cấm gửi tiền",
     "xxx_pay_deposit_prohibited": "Khoản tiền gửi thanh toán XXX bị cấm",
-    "label_A": "Nhãn A"
+    "label_A": "Nhãn A",
+    "ai": "thẻ AI"
   },
   "download_type": {
     "file_type_general": "loại tập tin chung",
@@ -2234,6 +2239,12 @@ export default {
     "deposit_flow": "Dòng tiền gửi",
     "withdrawal_flow": "Luồng rút tiền",
     "deposit_and_withdrawal_flow": "Luồng gửi tiền và rút tiền"
+  },
+  "announcement_display_type": {
+    "display_mode": "Cách hiển thị",
+    "show_full_content": "Hiển thị toàn bộ nội dung",
+    "image_display": "Hiển thị hình ảnh",
+    "marquee": "Chữ chạy"
   },
   "display_object_type": {
     "announcement type general": "loại thông báo chung",
