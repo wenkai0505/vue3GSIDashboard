@@ -151,13 +151,13 @@ export function useCommon() {
       }
 
       if (useTimezoneOffset) {
+        const localOffsetMinutes = new Date().getTimezoneOffset()
+        const targetOffsetMinutes = timezoneStore.offsetHours * 60
         if (timezoneStore.isClientTimezone) {
-          returnValue = format(
-            addHours(addMinutes(parsedDate, new Date().getTimezoneOffset()), timezoneStore.offsetHours),
-            syntax
-          )
+          // 加上本地偏移 + 目標偏移
+          returnValue = format(addMinutes(parsedDate, localOffsetMinutes + targetOffsetMinutes), syntax)
         } else {
-          returnValue = format(addMinutes(parsedDate, new Date().getTimezoneOffset()), syntax)
+          returnValue = format(addMinutes(parsedDate, localOffsetMinutes), syntax)
         }
       } else {
         returnValue = format(parsedDate, syntax)
@@ -456,7 +456,7 @@ export function useCommon() {
     let offset = 0 * 60
     if (useTimezoneOffset) {
       if (timezoneStore.isClientTimezone) {
-        offset = 8 * 60
+        offset = timezoneStore.offsetHours * 60
       }
     }
     const tzOffset =

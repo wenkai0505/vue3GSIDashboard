@@ -31,7 +31,7 @@
               </q-td>
               <!--建立時間-->
               <q-td key="created_at" :props="props">
-                {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm") }}
+                {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm", false) }}
               </q-td>
             </q-tr>
           </template>
