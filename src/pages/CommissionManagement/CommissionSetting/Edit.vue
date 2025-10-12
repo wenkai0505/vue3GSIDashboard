@@ -192,7 +192,7 @@
             <!-- 稽核倍數 -->
             <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
               <div>
-                <p class="h7-bold">{{ $t("edit_form.bonus_type") }}</p>
+                <p class="h7-bold">{{ $t("edit_form.audit_multiple") }}</p>
               </div>
               <q-card-actions class="q-px-none q-py-none h7-bold grey">
                 <div class="row items-center no-wrap audit-multiple-container">
@@ -227,7 +227,7 @@
 
             <q-card class="col-4 bg-transparent q-pt-md q-mb-md" v-if="isLoading">
               <div>
-                <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
+                <p class="h7-bold">{{ $t("common.distribute_membership_levels") }}</p>
               </div>
               <q-card-actions class="q-px-none q-py-none h7-bold grey">
                 <MemberLevelTags
@@ -239,7 +239,7 @@
             </q-card>
             <q-card class="col-4 bg-transparent q-pt-md" v-if="isLoading">
               <div>
-                <p class="h7-bold">{{ $t("table_header.member_tag") }}</p>
+                <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
               </div>
               <q-card-actions class="q-px-none q-py-none h7-bold grey">
                 <memberTagOption :parent-value="formData.label_ids" @update:labelValue="handelMergeTags" />

@@ -94,7 +94,7 @@
                                             dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0]
                                               .label
                                           )
-                                        : $t("common.unknow")
+                                        : ""
                                     }}
                                   </template>
                                   <template #option="{ itemProps, opt, selected, toggleOption }">
@@ -165,7 +165,7 @@
                     <!-- 稽核倍數 -->
                     <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
                       <div>
-                        <p class="h7-bold">{{ $t("edit_form.bonus_type") }}</p>
+                        <p class="h7-bold">{{ $t("edit_form.audit_multiple") }}</p>
                       </div>
                       <q-card-actions class="q-px-none q-py-none h7-bold grey">
                         <div class="row items-center no-wrap audit-multiple-container">
@@ -217,7 +217,7 @@
               <div class="row q-col-gutter-md q-pt-xs">
                 <div class="col-6">
                   <div>
-                    <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
+                    <p class="h7-bold">{{ $t("common.distribute_membership_levels") }}</p>
                   </div>
                   <MemberLevelTags
                     :parent-value="formData.level_ids"
@@ -227,7 +227,7 @@
                 </div>
                 <div class="col-6">
                   <div>
-                    <p class="h7-bold">{{ $t("table_header.member_tag") }}</p>
+                    <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
                   </div>
                   <memberTagOption :parent-value="formData.label_ids" @update:labelValue="handelMergeTags" />
                 </div>

@@ -58,7 +58,9 @@
           </div>
         </q-card-section>
         <q-card-section align="center">
-          <q-btn color="main-color" @click="onSubmit" :loading="isLoading" class="edit_btns">{{
+          <q-btn color="main-color" outline @click="onCancel" class="edit_btns">{{ $t("btn.cancel") }}</q-btn>
+
+          <q-btn color="main-color" @click="onSubmit" :loading="isLoading" class="edit_btns q-ml-md">{{
             $t("btn.check")
           }}</q-btn>
         </q-card-section>
