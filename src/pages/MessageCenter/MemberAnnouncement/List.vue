@@ -163,7 +163,7 @@
       },
       {
         name: "type",
-        label: t("table_header.type"),
+        label: t("query_params.announcement_type"),
         field: "type",
         sortable: false,
         align: "center"
