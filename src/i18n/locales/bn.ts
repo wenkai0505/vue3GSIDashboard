@@ -2054,7 +2054,8 @@ export default {
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
-    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা",
+    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2634,7 +2635,8 @@ export default {
     "verification_expired": "যাচাইকরণ মেয়াদোত্তীর্ণ",
     "locked": "লক করা হয়েছে",
     "suspended": "স্থগিত",
-    "expired": "মেয়াদোত্তীর্ণ"
+    "expired": "মেয়াদোত্তীর্ণ",
+    "under_review": "প্রক্রিয়াধীন"
   },
   "progress_status": {
     "not_started": "এখনো শুরু হয়নি",

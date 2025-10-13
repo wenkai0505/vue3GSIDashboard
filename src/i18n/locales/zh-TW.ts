@@ -503,6 +503,7 @@ export default {
     "notification_record": "通知記錄",
     "member_info": "會員訊息",
     "member_announcement": "會員公告",
+    "announcement_center": "公告中心",
     "withdraw_setting": "取款設定",
     "transaction_report": "交易紀錄",
     "commision_report": "返水紀錄",
@@ -618,7 +619,7 @@ export default {
     "search": "查詢",
     "reset": "重設",
     "edit": "編輯",
-    "detail": "檢視",
+    "detail": "詳情",
     "login": "登入",
     "logout": "登出",
     "join": "註冊",
@@ -2044,7 +2045,7 @@ export default {
     "fixed_bonus": "固定獎金",
     "percentage_bonus": "比例獎金",
     "settlement_switch": "結算開關",
-    "agent_details_entry": "代理詳情路口",
+    "agent_details_entry": "代理詳情入口",
     "active_member_condition": "活躍會員條件",
     "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
     "accumulated_deposit": "累積存款",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "每日",
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
-    "deposit_allowed": "可否存款"
+    "deposit_allowed": "可否存款",
+    "withdraw_enabled": "可否取款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "驗證過期",
     "locked": "已鎖定",
     "suspended": "已暫停",
-    "expired": "已過期"
+    "expired": "已過期",
+    "under_review": "處理中"
   },
   "progress_status": {
     "not_started": "未開始",

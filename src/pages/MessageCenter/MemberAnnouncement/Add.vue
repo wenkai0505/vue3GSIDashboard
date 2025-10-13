@@ -3,9 +3,9 @@
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
-        <q-card-section>
+        <!-- <q-card-section>
           <div class="text-h5 text-bold text-dark">{{ $t("common.add_member_notice") }}</div>
-        </q-card-section>
+        </q-card-section> -->
         <announcement></announcement>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">

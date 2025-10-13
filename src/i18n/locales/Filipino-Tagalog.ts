@@ -2052,7 +2052,8 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2631,7 +2632,8 @@ export default {
     "rejected": "Tinanggihan",
     "locked": "Pag-expire ng Pag-verify",
     "suspended": "Tinanggihan",
-    "expired": "Sinuspinde"
+    "expired": "Sinuspinde",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",

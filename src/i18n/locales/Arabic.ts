@@ -2052,7 +2052,8 @@ export default {
     "daily": "နေ့စဉ်",
     "realtime": "ချက်ချင်း",
     "agent_commission_ratio_setting": "إعداد نسبة العمولة",
-    "deposit_allowed": "إمكانية الإيداع"
+    "deposit_allowed": "إمكانية الإيداع",
+    "withdraw_enabled": "إمكانية السحب"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -2631,7 +2632,8 @@ export default {
     "rejected": "تم الرفض",
     "locked": "التحقق منتهي الصلاحية",
     "suspended": "مرفوض",
-    "expired": "معلق"
+    "expired": "معلق",
+    "under_review": "قيد المعالجة"
   },
   "progress_status": {
     "not_started": "",

@@ -503,6 +503,7 @@ export default {
     "notification_record": "通知记录",
     "member_info": "会员讯息",
     "member_announcement": "会员公告",
+    "announcement_center": "公告中心",
     "withdraw_setting": "取款设定",
     "transaction_report": "交易纪录",
     "commision_report": "返水纪录",
@@ -618,7 +619,7 @@ export default {
     "search": "查询",
     "reset": "重設",
     "edit": "编辑",
-    "detail": "检视",
+    "detail": "详情",
     "login": "登入",
     "logout": "登出",
     "join": "注册",
@@ -2044,7 +2045,7 @@ export default {
     "fixed_bonus": "固定奖金",
     "percentage_bonus": "比例奖金",
     "settlement_switch": "结算开关",
-    "agent_details_entry": "代理详情路口",
+    "agent_details_entry": "代理详情入口",
     "active_member_condition": "活跃会员条件",
     "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
     "accumulated_deposit": "累积存款",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "每日",
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
-    "deposit_allowed": "可否存款"
+    "deposit_allowed": "可否存款",
+    "withdraw_enabled": "可否取款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "验证过期",
     "locked": "已锁定",
     "suspended": "已暂停",
-    "expired": "已过期"
+    "expired": "已过期",
+    "under_review": "处理中"
   },
   "progress_status": {
     "not_started": "未开始",

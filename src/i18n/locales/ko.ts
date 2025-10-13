@@ -503,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "공지 센터",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "매일",
     "realtime": "실시간",
     "agent_commission_ratio_setting": "커미션 비율 설정",
-    "deposit_allowed": "입금 가능 여부"
+    "deposit_allowed": "입금 가능 여부",
+    "withdraw_enabled": "출금 가능 여부"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "인증 만료",
     "locked": "잠김",
     "suspended": "일시 중단됨",
-    "expired": "만료됨"
+    "expired": "만료됨",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",

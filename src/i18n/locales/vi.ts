@@ -503,6 +503,7 @@ export default {
     "notification_record": "Bản ghi thông báo",
     "member_info": "Thông tin thành viên",
     "member_announcement": "Thông báo thành viên",
+    "announcement_center": "Trung tâm thông báo",
     "withdraw_setting": "Cài đặt rút tiền",
     "transaction_report": "Hồ sơ giao dịch",
     "commision_report": "Kỷ lục giảm giá",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "Hàng ngày",
     "realtime": "Thời gian thực",
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
-    "deposit_allowed": "Có thể nạp không"
+    "deposit_allowed": "Có thể nạp không",
+    "withdraw_enabled": "Có thể rút không"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "Xác minh đã hết hạn",
     "locked": "Đã khóa",
     "suspended": "Bị tạm dừng",
-    "expired": "Hết hạn"
+    "expired": "Hết hạn",
+    "under_review": "Đang xử lý"
   },
   "progress_status": {
     "not_started": "Chưa bắt đầu",

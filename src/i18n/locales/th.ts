@@ -503,6 +503,7 @@ export default {
     "notification_record": "บันทึกการแจ้งเตือน",
     "member_info": "ข้อมูลสมาชิก",
     "member_announcement": "ประกาศสมาชิก",
+    "announcement_center": "ศูนย์ประกาศ",
     "withdraw_setting": "การตั้งค่าการถอนเงิน",
     "transaction_report": "บันทึกการทำธุรกรรม",
     "commision_report": "บันทึกส่วนลด",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "รายวัน",
     "realtime": "เรียลไทม์",
     "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
-    "deposit_allowed": "สามารถฝากได้หรือไม่"
+    "deposit_allowed": "สามารถฝากได้หรือไม่",
+    "withdraw_enabled": "สามารถถอนได้หรือไม่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "การยืนยันหมดอายุ",
     "locked": "ถูกล็อก",
     "suspended": "ถูกระงับ",
-    "expired": "หมดอายุแล้ว"
+    "expired": "หมดอายุแล้ว",
+    "under_review": "กำลังดำเนินการ"
   },
   "progress_status": {
     "not_started": "ยังไม่เริ่ม",

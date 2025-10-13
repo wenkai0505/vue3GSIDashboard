@@ -2051,7 +2051,8 @@ export default {
     "daily": "दैनिक",
     "realtime": "रीयल-टाइम",
     "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
-    "deposit_allowed": "जमा किया जा सकता है या नहीं"
+    "deposit_allowed": "जमा किया जा सकता है या नहीं",
+    "withdraw_enabled": "देय किया जा सकता है या नहीं"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",
@@ -2630,7 +2631,8 @@ export default {
     "rejected": "अस्वीकृत",
     "locked": "सत्यापन की अवधि समाप्त",
     "suspended": "अस्वीकृत",
-    "expired": "निलंबित"
+    "expired": "निलंबित",
+    "under_review": "प्रसंस्करण"
   },
   "progress_status": {
     "not_started": "प्रारंभ नहीं हुआ",

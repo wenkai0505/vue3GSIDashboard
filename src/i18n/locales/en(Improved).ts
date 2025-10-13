@@ -503,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "Announcement Hub",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "",
     "locked": "",
     "suspended": "",
-    "expired": ""
+    "expired": "",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",

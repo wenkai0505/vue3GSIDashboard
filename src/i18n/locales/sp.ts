@@ -503,6 +503,7 @@ export default {
     "notification_record": "Registro de notificaciones",
     "member_info": "Información para miembros",
     "member_announcement": "Anuncio de miembro",
+    "announcement_center": "Centro de anuncios",
     "withdraw_setting": "Configuración de retirada",
     "transaction_report": "Registro de transacciones",
     "commision_report": "Registro de reembolsos",
@@ -618,7 +619,7 @@ export default {
     "search": "Buscar en",
     "reset": "Reiniciar",
     "edit": "Editar",
-    "detail": "Detalle",
+    "detail": "Detalles",
     "login": "INICIAR SESIÓN",
     "logout": "Cerrar sesión",
     "join": "ÚNETE AHORA",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "Diario",
     "realtime": "En tiempo real",
     "agent_commission_ratio_setting": "Configuración de proporción de comisión",
-    "deposit_allowed": "Si se puede depositar"
+    "deposit_allowed": "Si se puede depositar",
+    "withdraw_enabled": "Si se puede retirar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "Verificación caducada",
     "locked": "Bloqueado",
     "suspended": "Suspendido",
-    "expired": "Caducado"
+    "expired": "Caducado",
+    "under_review": "Procesando"
   },
   "progress_status": {
     "not_started": "No iniciado",

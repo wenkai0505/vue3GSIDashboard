@@ -2054,7 +2054,8 @@ export default {
     "daily": "Harian",
     "realtime": "Masa Nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Boleh deposit atau tidak"
+    "deposit_allowed": "Boleh deposit atau tidak",
+    "withdraw_enabled": "Boleh withdraw atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2634,7 +2635,8 @@ export default {
     "verification_expired": "Pengesahan Tamat Tempoh",
     "locked": "Dikunci",
     "suspended": "Digantung",
-    "expired": "Tamat Tempoh"
+    "expired": "Tamat Tempoh",
+    "under_review": "Sedang diproses"
   },
   "progress_status": {
     "not_started": "Belum Bermula",

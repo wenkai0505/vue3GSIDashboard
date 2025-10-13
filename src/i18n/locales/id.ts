@@ -503,6 +503,7 @@ export default {
     "notification_record": "Rekaman Pemberitahuan",
     "member_info": "Informasi Anggota",
     "member_announcement": "Pengumuman Anggota",
+    "announcement_center": "Pusat Pengumuman",
     "withdraw_setting": "Pengaturan Penarikan",
     "transaction_report": "Rekaman Transaksi",
     "commision_report": "Rekaman Rebat",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "Harian",
     "realtime": "Waktu nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Bisa deposit atau tidak"
+    "deposit_allowed": "Bisa deposit atau tidak",
+    "withdraw_enabled": "Bisa withdraw atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "Verifikasi Kedaluwarsa",
     "locked": "Terkunci",
     "suspended": "Ditangguhkan",
-    "expired": "Kedaluwarsa"
+    "expired": "Kedaluwarsa",
+    "under_review": "Sedang diproses"
   },
   "progress_status": {
     "not_started": "Belum Dimulai",

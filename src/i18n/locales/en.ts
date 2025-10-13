@@ -503,6 +503,7 @@ export default {
     "notification_record": "Notification Record",
     "member_info": "Member infos",
     "member_announcement": "Member Announcement",
+    "announcement_center": "Announcement Center",
     "withdraw_setting": "Withdrawal settings",
     "transaction_report": "Transaction record",
     "commision_report": "Rebate record",
@@ -618,7 +619,7 @@ export default {
     "search": "Search",
     "reset": "Reset",
     "edit": "Edit",
-    "detail": "Detail",
+    "detail": "Details",
     "login": "LOGIN",
     "logout": "Logout",
     "join": "JOIN NOW",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "Daily",
     "realtime": "Real-time",
     "agent_commission_ratio_setting": "Commission Ratio Setting",
-    "deposit_allowed": "Deposit Allowed"
+    "deposit_allowed": "Deposit Allowed",
+    "withdraw_enabled": "Withdraw Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2443,7 +2445,7 @@ export default {
     "unsubmitted": "Unsubmitted",
     "pending _review": "Pending Review",
     "approved": "Approved",
-    "rejecteds": "Rejected"
+    "rejecteds": "Disapproved"
   },
   "kyc_common": {
     "title": "Title",
@@ -2481,7 +2483,7 @@ export default {
     "pending_review": "Pending review",
     "under_review": "Under review",
     "approved": "Approved",
-    "rejected": "Rejected"
+    "rejected": "Disapproved"
   },
   "website_settings_reg": {
     "account": "Account",
@@ -2689,11 +2691,12 @@ export default {
     "success": "Success",
     "failed": "Failed",
     "approved": "Approved",
-    "rejected": "Rejected",
+    "rejected": "Disapproved",
     "verification_expired": "Verification Expired",
     "locked": "Locked",
     "suspended": "Suspended",
-    "expired": "Expired"
+    "expired": "Expired",
+    "under_review": "Under Review"
   },
   "progress_status": {
     "not_started": "Not Started",

@@ -503,6 +503,7 @@ export default {
     "notification_record": "নোটিফিকেশন রেকর্ড",
     "member_info": "সদস্য তথ্য",
     "member_announcement": "সদস্য বিজ্ঞপ্তি",
+    "announcement_center": "ঘোষণা কেন্দ্র",
     "withdraw_setting": "উত্তোলন সেটিং",
     "transaction_report": "লেনদেন রিপোর্ট",
     "commision_report": "কমিশন রিপোর্ট",
@@ -2108,7 +2109,8 @@ export default {
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
-    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা",
+    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2693,7 +2695,8 @@ export default {
     "verification_expired": "যাচাই মেয়াদোত্তীর্ণ",
     "locked": "লক করা হয়েছে",
     "suspended": "স্থগিত",
-    "expired": "মেয়াদোত্তীর্ণ"
+    "expired": "মেয়াদোত্তীর্ণ",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",
@@ -2834,7 +2837,7 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
