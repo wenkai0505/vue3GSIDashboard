@@ -86,7 +86,7 @@
                   <q-item-section avatar>
                     <q-icon size="sm" name="update" />
                   </q-item-section>
-                  <q-item-section>UTC+{{ timezoneStore.utcOffset }}</q-item-section>
+                  <q-item-section>UTC{{ timezoneStore.offsetFormatted }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -306,7 +306,6 @@
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
-
       const updateLanguage = (newLanguage: any) => {
         selectedLanguage.value = newLanguage
         languageStore.setLanguage(newLanguage)
@@ -353,6 +352,7 @@
               }
             }
           })
+
           .catch((error) => {
             console.log(error)
           })

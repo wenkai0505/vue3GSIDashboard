@@ -17,9 +17,7 @@
 
   const utcAppendString = computed(() => {
     if (timezoneStore.isClientTimezone) {
-      return (
-        `(GMT` + (timezoneStore.offsetHours >= 0 ? `+${timezoneStore.offsetHours}` : timezoneStore.offsetHours) + `)`
-      )
+      return `(GMT` + timezoneStore.offsetFormatted + `)`
     }
     return `(GMT+0)`
   })
