@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "パスワードは4文字以上で入力してください。特殊文字 ( ) / ' * # は使用できません",
     "pictures_not_uploaded": "画像がアップロードされていない項目があります",
     "please_enter_date": "日付を入力してください",
+    "please_select_a_display_mode": "表示方法を選択してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
     "bonus_cannot_be_0": "ボーナスを0にすることはできません",
     "amount_cannot_be_0": "金額を0にすることはできません",

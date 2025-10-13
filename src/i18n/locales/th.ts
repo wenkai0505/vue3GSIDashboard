@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "กรุณาใส่รหัสผ่านมากกว่าสี่ตัวอักษร ห้ามใช้อักขระพิเศษ เช่น ( ) / ' * #",
     "pictures_not_uploaded": "มีรูปภาพที่ไม่ได้อัพโหลด",
     "please_enter_date": "กรุณากรอกวันที่",
+    "please_select_a_display_mode": "กรุณาเลือกวิธีการแสดงผล",
     "lower_than_the_previous_level": "จำนวนเงินเกณฑ์ต้องไม่ต่ำกว่าระดับก่อนหน้า",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "amount_cannot_be_0": "จำนวนต้องไม่เป็น 0",

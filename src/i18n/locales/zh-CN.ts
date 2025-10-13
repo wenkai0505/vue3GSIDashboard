@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "密码请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
     "pictures_not_uploaded": "有图片未上传",
     "please_enter_date": "请输入日期",
+    "please_select_a_display_mode": "请选择显示方式",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
     "bonus_cannot_be_0": "奖金不可为0",
     "amount_cannot_be_0": "金额不可为0",

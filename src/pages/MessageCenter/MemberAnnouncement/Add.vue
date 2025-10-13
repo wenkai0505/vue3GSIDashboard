@@ -33,6 +33,7 @@
   import { useMemberAnnouncement } from "@/stores/memberAnnouncement"
   import { useS3Upload } from "src/composables/useS3Upload"
   import { useFileStore } from "src/stores/fileStore"
+  import { ANNOUNCEMENT_DISPLAY_TYPE } from "src/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
@@ -55,6 +56,11 @@
   async function onSubmit() {
     if (form.value.start_time === "" || form.value.end_time === "") {
       errorMsg("error_msg.please_enter_date")
+      return
+    }
+
+    if (!form.value.display_options.length) {
+      errorMsg("error_msg.please_select_a_display_mode")
       return
     }
 
@@ -115,16 +121,19 @@
       })
       return false
     }
-    const missingImageItem = array.find((item) => !item.imageFileName && !item.image_path)
-    if (missingImageItem) {
-      $q.notify({
-        type: "negative",
-        message: `${t("common.please_upload_an_image")} (${missingImageItem.lang})`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
+    if (form.value.display_options.includes(ANNOUNCEMENT_DISPLAY_TYPE.Enums.IMAGES)) {
+      const missingImageItem = array.find((item) => !item.imageFileName && !item.image_path)
+      if (missingImageItem) {
+        $q.notify({
+          type: "negative",
+          message: `${t("common.please_upload_an_image")} (${missingImageItem.lang})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
     }
+
     return true
   }
   function errorMsg(msg: string) {

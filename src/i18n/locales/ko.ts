@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "표시 방식을 선택하세요",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",

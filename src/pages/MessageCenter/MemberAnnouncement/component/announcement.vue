@@ -20,7 +20,7 @@
         :on-update-date-time="onUpdateDateTime"
         :quick-selectors="[]"
         :date-option="dateOption"
-        class="flex-1"
+        class="flex-1 date-time-picker"
       />
     </div>
     <q-separator />
@@ -451,5 +451,11 @@
   }
   ::v-deep(.q-tabs__content) {
     justify-content: start !important;
+  }
+
+  .date-time-picker {
+    :deep(.q-field__native) {
+      padding-top: 0.125rem;
+    }
   }
 </style>

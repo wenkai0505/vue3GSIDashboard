@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Please enter more than four characters for the password. Special characters such as ( ) / ' * # are prohibited.",
     "pictures_not_uploaded": "There are pictures not uploaded",
     "please_enter_date": "Please enter date",
+    "please_select_a_display_mode": "Please select a display mode",
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
     "bonus_cannot_be_0": "Bonus cannot be 0",
     "amount_cannot_be_0": "The amount cannot be 0",
@@ -2480,7 +2481,7 @@ export default {
     "remark_for_member": "Remark for Member",
     "KYC_review": "KYC Review",
     "not_submitted": "Not submitted",
-    "pending_review": "Pending review",
+    "pending_review": "Pending",
     "under_review": "Under review",
     "approved": "Approved",
     "rejected": "Disapproved"

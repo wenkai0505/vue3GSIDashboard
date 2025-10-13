@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Ingrese más de cuatro caracteres para el número de cuenta. Los caracteres especiales como ( ) / ' * # están prohibidos. Ingrese más de cuatro caracteres para la contraseña. Se prohíbe el uso de caracteres especiales como ( ) / ' * #.",
     "pictures_not_uploaded": "No se han subido imágenes.",
     "please_enter_date": "Ingrese la fecha.",
+    "please_select_a_display_mode": "Selecciona un modo de visualización",
     "lower_than_the_previous_level": "El importe del umbral no puede ser inferior al nivel anterior.",
     "bonus_cannot_be_0": "El bono no puede ser 0",
     "amount_cannot_be_0": "El monto no puede ser 0",

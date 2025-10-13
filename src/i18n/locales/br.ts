@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Por favor, insira mais de quatro caracteres para a senha. Caracteres especiais como ( ) / ' * # são proibidos.",
     "pictures_not_uploaded": "Há fotos que não foram carregadas",
     "please_enter_date": "Por favor, insira a data",
+    "please_select_a_display_mode": "Selecione um modo de exibição",
     "lower_than_the_previous_level": "O valor limite não pode ser inferior ao nível anterior",
     "bonus_cannot_be_0": "O bônus não pode ser 0",
     "amount_cannot_be_0": "O valor não pode ser 0",

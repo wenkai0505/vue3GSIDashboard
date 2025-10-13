@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Harap masukkan lebih dari empat karakter untuk kata sandi. Karakter khusus seperti ( ) / ' * # dilarang.",
     "pictures_not_uploaded": "Ada gambar yang belum diunggah",
     "please_enter_date": "Harap masukkan tanggal",
+    "please_select_a_display_mode": "Pilih mode tampilan",
     "lower_than_the_previous_level": "Jumlah ambang batas tidak boleh lebih rendah dari level sebelumnya",
     "bonus_cannot_be_0": "Bonus tidak boleh 0",
     "amount_cannot_be_0": "Jumlah tidak boleh 0",

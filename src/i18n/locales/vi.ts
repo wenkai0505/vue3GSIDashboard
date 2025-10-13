@@ -1821,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Vui lòng nhập nhiều hơn bốn ký tự cho mật khẩu. Các ký tự đặc biệt như ( ) / ' * # đều bị cấm.",
     "pictures_not_uploaded": "Có hình ảnh chưa được tải lên",
     "please_enter_date": "Vui lòng nhập ngày",
+    "please_select_a_display_mode": "Vui lòng chọn cách hiển thị",
     "lower_than_the_previous_level": "Số ngưỡng không thể thấp hơn mức trước đó",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "amount_cannot_be_0": "Số tiền không thể bằng 0",
