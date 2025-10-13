@@ -2547,7 +2547,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
           icon: "report",
-          menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
+          menuShow: ["admin", "generalAgent", "agent", "anibetAgent", "amusevip"],
           permission: [
             PERMISSION.Enums.S_M_STATISTIC_REPORT,
             PERMISSION.Enums.M_M_STATISTIC_REPORT,
@@ -2634,7 +2634,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/" }],
               icon: "inventory",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_BET_REPORT,
                 PERMISSION.Enums.M_F_PRODUCT_BET_REPORT,
