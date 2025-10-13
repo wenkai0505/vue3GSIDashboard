@@ -2104,7 +2104,8 @@ export default {
     "daily": "Harian",
     "realtime": "Waktu nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Bisa deposit atau tidak"
+    "deposit_allowed": "Bisa deposit atau tidak",
+    "withdraw_enabled": "Bisa withdraw atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

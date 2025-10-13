@@ -2049,7 +2049,8 @@ export default {
     "daily": "दैनिक",
     "realtime": "रीयल-टाइम",
     "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
-    "deposit_allowed": "जमा किया जा सकता है या नहीं"
+    "deposit_allowed": "जमा किया जा सकता है या नहीं",
+    "withdraw_enabled": "देय किया जा सकता है या नहीं"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",

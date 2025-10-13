@@ -2104,7 +2104,8 @@ export default {
     "daily": "Daily",
     "realtime": "Real-time",
     "agent_commission_ratio_setting": "Commission Ratio Setting",
-    "deposit_allowed": "Deposit Allowed"
+    "deposit_allowed": "Deposit Allowed",
+    "withdraw_enabled": "Withdraw Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

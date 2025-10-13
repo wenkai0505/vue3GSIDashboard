@@ -2104,7 +2104,8 @@ export default {
     "daily": "Diário",
     "realtime": "Tempo real",
     "agent_commission_ratio_setting": "Configuração da proporção de comissão",
-    "deposit_allowed": "Se pode depositar"
+    "deposit_allowed": "Se pode depositar",
+    "withdraw_enabled": "Se puede retirar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

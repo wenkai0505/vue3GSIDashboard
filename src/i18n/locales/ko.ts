@@ -2104,7 +2104,8 @@ export default {
     "daily": "매일",
     "realtime": "실시간",
     "agent_commission_ratio_setting": "커미션 비율 설정",
-    "deposit_allowed": "입금 가능 여부"
+    "deposit_allowed": "입금 가능 여부",
+    "withdraw_enabled": "출금 가능 여부"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

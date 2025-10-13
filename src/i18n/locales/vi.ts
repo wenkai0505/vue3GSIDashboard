@@ -2104,7 +2104,8 @@ export default {
     "daily": "Hàng ngày",
     "realtime": "Thời gian thực",
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
-    "deposit_allowed": "Có thể nạp không"
+    "deposit_allowed": "Có thể nạp không",
+    "withdraw_enabled": "Có thể rút không"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

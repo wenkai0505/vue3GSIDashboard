@@ -2104,7 +2104,8 @@ export default {
     "daily": "毎日",
     "realtime": "リアルタイム",
     "agent_commission_ratio_setting": "手数料比率設定",
-    "deposit_allowed": "入金可能か"
+    "deposit_allowed": "入金可能か",
+    "withdraw_enabled": "出金可能か"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
