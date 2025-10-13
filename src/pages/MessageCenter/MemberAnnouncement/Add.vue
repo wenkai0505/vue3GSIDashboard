@@ -115,7 +115,7 @@
       })
       return false
     }
-    const missingImageItem = array.find((item) => !item.imageFileName)
+    const missingImageItem = array.find((item) => !item.imageFileName && !item.image_path)
     if (missingImageItem) {
       $q.notify({
         type: "negative",
