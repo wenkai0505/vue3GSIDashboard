@@ -300,6 +300,7 @@
     if (file) {
       setFile(file)
       item.imageFileName = file.name
+      item.image_path = ""
     }
   }
   const deleteImage = (item: Request.AddMemberAnnouncementDetailItem) => {
