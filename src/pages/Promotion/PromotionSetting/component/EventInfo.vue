@@ -482,7 +482,6 @@
   import { storeToRefs } from "pinia"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useI18n } from "vue-i18n"
-  import { format } from "date-fns"
   import { useQuasar } from "quasar"
   import { useImage } from "@/hook/useImage"
   import { useDecimal } from "@/hook/useDecimal"
@@ -514,7 +513,7 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const { preciseAdd, preciseSubtract } = useDecimal()
-  const { genWeeks, numberEnumToArray } = useCommon()
+  const { genWeeks, numberEnumToArray, genTimeFormat } = useCommon()
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
@@ -842,8 +841,8 @@
       form.value.category = data.category
       form.value.offer_type = data.offer_type
       form.value.show = data.show
-      form.value.start_date = format(new Date(data.start_date), "yyyy-MM-dd")
-      form.value.end_date = format(new Date(data.end_date), "yyyy-MM-dd")
+      form.value.start_date = genTimeFormat(new Date(data.start_date), "yyyy-MM-dd", false)
+      form.value.end_date = genTimeFormat(new Date(data.end_date), "yyyy-MM-dd", false)
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)

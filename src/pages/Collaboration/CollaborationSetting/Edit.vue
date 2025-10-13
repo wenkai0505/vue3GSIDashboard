@@ -33,7 +33,6 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { format } from "date-fns"
   import { storeToRefs } from "pinia"
   import { useCollaborationStore } from "@/stores/collaborationStore"
   import { useSearch } from "@/hook/useSearch"

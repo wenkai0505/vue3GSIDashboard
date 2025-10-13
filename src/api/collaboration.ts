@@ -6,7 +6,6 @@ import { useCommon } from "@/hook/useCommon"
 import { usePromotionStore } from "@/stores/promotionStore"
 import { useLanguageStore } from "src/stores/languageStore"
 import type { I18nTab } from "@/api/response.type"
-import { format } from "date-fns"
 
 type i18nKeys = keyof I18nTab<undefined>
 const store = usePromotionStore()

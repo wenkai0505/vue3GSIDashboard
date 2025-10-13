@@ -16,7 +16,6 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
-  import { format } from "date-fns"
   import { useInvitationBonusStore } from "@/stores/invitationBonusStore"
   import { useStepper } from "@/hook/useStepper"
   import { AddInvitationBouns } from "@/api/invitationBouns"

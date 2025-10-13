@@ -101,7 +101,6 @@
     updateBannerSetting,
     updateBannerSettingSort
   } from "@/api/webSiteSetting"
-  import { format } from "date-fns"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { number } from "echarts"
   import type { TypeNewBannerForm } from "@/api/request.type"

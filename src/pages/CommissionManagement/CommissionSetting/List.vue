@@ -26,8 +26,8 @@
                 {{ $t(SETTLEMENT_CYCLE.I18nKeys[props.row.period_type as SETTLEMENT_CYCLE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="valid_time" :props="props">
-                {{ genTimeFormat(props.row.start_at, "yyyy-MM-dd HH:mm") }} ~
-                {{ genTimeFormat(props.row.end_at, "yyyy-MM-dd HH:mm") }}
+                {{ genTimeFormat(props.row.start_at, "yyyy-MM-dd HH:mm:ss") }} ~
+                {{ genTimeFormat(props.row.end_at, "yyyy-MM-dd HH:mm:ss") }}
               </q-td>
               <q-td key="calculate_type" :props="props">
                 {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}

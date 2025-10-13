@@ -504,7 +504,6 @@
   import { storeToRefs } from "pinia"
   import { useQueryStore } from "@/stores/queryStore"
   import type { GetCommissionSettingList } from "@/api/request.type"
-  import { format } from "date-fns"
   import { getProductDropdown } from "@/api/product"
 
   const queryStore = useQueryStore()
@@ -991,8 +990,9 @@
 
     if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
       formData.value.start_at =
-        format(new Date(dateTimeSelector.from), "yyyy-MM-dd") + " " + dateTimeSelector.fromHms || ""
-      formData.value.end_at = format(new Date(dateTimeSelector.to), "yyyy-MM-dd") + " " + dateTimeSelector.toHms || ""
+        genTimeFormat(new Date(dateTimeSelector.from), "yyyy-MM-dd", false) + " " + dateTimeSelector.fromHms || ""
+      formData.value.end_at =
+        genTimeFormat(new Date(dateTimeSelector.to), "yyyy-MM-dd", false) + " " + dateTimeSelector.toHms || ""
     }
     await post(formData.value)
   }

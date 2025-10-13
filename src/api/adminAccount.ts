@@ -5,7 +5,6 @@ import type * as Response from "@/api/response.type"
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/adminAccount"
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
 
 export const getAdminAccount = (params: Request.GetAdminAccount) => {

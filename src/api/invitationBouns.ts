@@ -3,7 +3,6 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE, EVENT_TYPE, SETTLEMENT_CYCLE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
-import { format } from "date-fns"
 
 const { formatDate, genTimeFormat } = useCommon()
 export const getInvitationBounsList = async (params?: Request.GetInvitationBonusList) => {

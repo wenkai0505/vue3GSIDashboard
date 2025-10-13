@@ -76,7 +76,6 @@
   import { CustomQTableProps } from "quasar"
   import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { format } from "date-fns"
   import { getFreeGameList } from "@/api/report"
   import type { GetBetRecordList } from "@/api/request.type"
   import type { accountFlowItem } from "@/api/response.type"

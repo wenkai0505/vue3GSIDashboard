@@ -21,7 +21,6 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
-  import { format } from "date-fns"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { useStepper } from "@/hook/useStepper"
   import { AddPromotionItem } from "@/api/promotion"
@@ -167,7 +166,9 @@
         console.log("form.value.reward", form.value.reward)
         const { search, status } = useSearch(AddPromotionItem)
         if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
-          form.value.reward[0].free_round_setting[0].rounds = parseInt(form.value.reward[0].free_round_setting[0].rounds)
+          form.value.reward[0].free_round_setting[0].rounds = parseInt(
+            form.value.reward[0].free_round_setting[0].rounds
+          )
           form.value.reward.length = 1
         }
         await search(form.value)

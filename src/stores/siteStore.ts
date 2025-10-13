@@ -56,7 +56,7 @@ export const useSiteStore = defineStore("siteStore", {
       // 處理代理制度資料
       this.agentType = data.agent_type
       this.bo_ai_helper = data.bo_ai_helper ? data.bo_ai_helper : 0
-      // const offset = (data.utc_offset || 0) / 60
+      ///const offset = (data.utc_offset || 0) / 60
 
       const offset = 345 / 60
       setUtcOffset(Number.isInteger(offset) ? offset : parseFloat(offset.toFixed(2)))

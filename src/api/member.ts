@@ -17,9 +17,8 @@ import {
 import * as fakeData from "@/api/fakeData/member"
 import { ERROR_CODE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
-const { genTimeFormat } = useCommon()
+
 export const getMemberList = (params: Request.GetMemberList) => {
   const { genTimeFormat } = useCommon()
   const payload = {
@@ -383,6 +382,8 @@ export const updateMemberRewardListDistribution = (id: number) => {
 //會員額度調整
 
 export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     account: params.memberAccount,
     type: params.quotaType,
@@ -403,6 +404,8 @@ export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
 }
 
 export const getQuotaExport = async (params: Request.MemberQuotaList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     account: params.memberAccount,
     type: params.quotaType,

@@ -52,7 +52,7 @@
 
               <!-- 生日 -->
               <q-td key="birthday" :props="props">
-                {{ props.row.date_of_birth ? format(new Date(props.row.date_of_birth), "yyyy-MM-dd") : "-" }}
+                {{ props.row.date_of_birth ? genTimeFormat(new Date(props.row.date_of_birth), "yyyy-MM-dd") : "-" }}
               </q-td>
 
               <!-- 會員標籤 -->
@@ -283,7 +283,6 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermission } from "@/hook/usePermission"
   import { useLanguageStore } from "@/stores/languageStore"
-  import { format } from "date-fns"
 
   enum BATCH_EDIT_TYPE {
     /** 已選會員異動 */
@@ -294,7 +293,7 @@
   }
 
   const { t } = useI18n()
-  const { enumToArray } = useCommon()
+  const { enumToArray, genTimeFormat } = useCommon()
 
   const queryStore = useQueryStore()
   const { permission } = usePermission()
