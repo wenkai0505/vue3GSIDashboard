@@ -5,6 +5,7 @@
       <q-select
         v-model="form.type"
         :options="typeDropdownList"
+        :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
         dense
         emit-value
         map-options
@@ -315,7 +316,7 @@
 
     queryStore.MemberAnnounceType.forEach((data, index) => {
       typeDropdownList.value.push({
-        label: t((ANNOUNCEMENT_MEMBER_TYPE.I18nKeys as any)[data.value] || "common.unknow"),
+        label: (ANNOUNCEMENT_MEMBER_TYPE.I18nKeys as any)[data.value] || "common.unknow",
         value: data.value
       })
     })
