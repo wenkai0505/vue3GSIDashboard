@@ -11,7 +11,7 @@
           <q-separator />
         </q-card-section>
 
-        <announcement v-if="!spinShow"></announcement>
+        <announcement v-if="!spinShow" typeDisable></announcement>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
             {{ $t("btn.cancel") }}

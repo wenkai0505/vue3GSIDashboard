@@ -1,9 +1,17 @@
 <template>
   <q-card-section class="q-pt-xs">
     <div class="grid grid-cols-[auto_1fr] items-center mb-0 px-0 gap-5 max-w-[31.25rem] pt-4 pb-8">
-      <!-- TODO -->
       <div>{{ $t("query_params.announcement_type") }}</div>
-      <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined class="flex-1" />
+      <q-select
+        v-model="form.type"
+        :options="typeDropdownList"
+        dense
+        emit-value
+        map-options
+        outlined
+        class="flex-1"
+        :disable="typeDisable"
+      />
       <div>{{ $t("table_header.announcement_time") }}</div>
       <DateTimePicker
         label=""
@@ -90,7 +98,7 @@
               <div class="col-6">
                 <div>{{ $t("table_header.title") }}</div>
                 <q-input v-model="item.title" outlined dense class="edit-input rounded-lg" />
-                <div class="q-mt-lg q-mb-xs">{{ $t("table_header.picture_preview") }}</div>
+                <div class="q-mt-lg q-mb-xs">{{ $t("cms.image") }}</div>
                 <div class="row no-wrap">
                   <div class="col-9 q-pt-xs">
                     <PreviewImage
@@ -112,7 +120,7 @@
                 </div>
               </div>
               <div class="col-6">
-                <div>{{ $t("edit_form.detailed_description_page") }}</div>
+                <div>{{ $t("table_header.content") }}</div>
                 <div>
                   <Editor :model-value="item.content" @update:model-value="handelEditor($event, item)" />
                 </div>
@@ -243,6 +251,11 @@
       type: [Array],
       required: false,
       default: () => []
+    },
+    typeDisable: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   })
 
