@@ -1091,6 +1091,7 @@ export type GatewayExtraContent = {
 }
 
 export type GatewayExtraItem = {
+  id?: number
   type: number
   titles: GatewayExtraContent[]
 }

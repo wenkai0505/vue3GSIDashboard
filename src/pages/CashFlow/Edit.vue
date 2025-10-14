@@ -87,7 +87,7 @@
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
                 <q-item>
                   <q-item-section avatar>
-                    <q-checkbox v-model="form.deposit" color="primary" disable />
+                    <q-radio v-model="form.support_method_type" :val="1" color="primary" />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]) }}</q-item-label>
@@ -95,7 +95,7 @@
                 </q-item>
                 <q-item>
                   <q-item-section avatar>
-                    <q-checkbox v-model="form.withdraw" color="primary" disable />
+                    <q-radio v-model="form.support_method_type" :val="2" color="primary" />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]) }}</q-item-label>
@@ -106,12 +106,12 @@
           </div>
         </q-card-section>
         <!-- 出款銀行 -->
-        <q-card-section v-if="!customizePayment">
+        <!-- <q-card-section v-if="!customizePayment">
           <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.drawing_bank") }}</div>
           <div class="row q-col-gutter-md text-weight-regular">
             <div v-for="bank in tableData.support_bank" class="col-3">{{ bank }}</div>
           </div>
-        </q-card-section>
+        </q-card-section> -->
         <!-- 金流類型 -->
         <q-card-section>
           <div class="q-pb-xs">{{ $t("query_params.fund_method") }}</div>
@@ -199,7 +199,7 @@
                 v-if="
                   (form.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
                     form.type === FUND_METHOD_TYPE.Enums.CryptoWalletThird) &&
-                  form.withdraw
+                  form.support_method_type === 2
                 "
               >
                 <div>{{ $t("common.withdrawal_limit") }}</div>
@@ -584,6 +584,7 @@
       image_id: number
       crypto: number
       extra_remark: Request.GatewayExtraItem[]
+      support_method_type: number
     }
   >({
     id: 1,
@@ -612,7 +613,8 @@
     chain: "",
     image_id: 0,
     crypto: 1,
-    extra_remark: []
+    extra_remark: [],
+    support_method_type: 1
   })
 
   type configKeys = keyof Request.GatewayConfig
@@ -664,7 +666,7 @@
       lang,
       title: ""
     }))
-    let dtype = form.deposit ? 1 : 2
+    let dtype = form.support_method_type
     const newRemark = {
       type: dtype,
       titles
@@ -735,15 +737,6 @@
       $q.notify({
         type: "negative",
         message: `${t("table_header.please_select")}${t("edit_form.currency")}`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
-    if (!form.deposit && !form.withdraw) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.deposit_withdraw_is_required"),
         position: "top",
         timeout: 1000
       })
@@ -832,8 +825,6 @@
 
     const agentGatewayInfoColumn: agentGatewayInfoKeys[] = [
       "name",
-      "deposit",
-      "withdraw",
       "currency",
       "display",
       "remark",
@@ -851,8 +842,6 @@
       }
       if (customizePayment.value) {
         payload.name = form.name
-        payload.deposit = form.deposit
-        payload.withdraw = form.withdraw
         payload.currency = form.currency
         payload.remark = form.remark
         payload.logo_image_id = form.logo_image_id

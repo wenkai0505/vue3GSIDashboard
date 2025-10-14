@@ -114,10 +114,10 @@
 
   const fundMethods = computed(() => {
     const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
+    console.log(methods)
     return methods.filter(
       (method) =>
         ![
-          FUND_METHOD_TYPE.Enums.ThirdPartyPayment,
           FUND_METHOD_TYPE.Enums.ApplePay,
           FUND_METHOD_TYPE.Enums.Paypal,
           FUND_METHOD_TYPE.Enums.CryptoWalletThird,

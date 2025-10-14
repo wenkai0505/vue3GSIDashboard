@@ -28,7 +28,7 @@
         <td>
           {{ $t(transferServiceType(item)) }}
         </td>
-        <td>
+        <!-- <td>
           <span
             v-if="
               [FUND_METHOD_TYPE.Enums.ThirdPartyPayment, FUND_METHOD_TYPE.Enums.CryptoWalletThird].includes(item.type)
@@ -37,7 +37,7 @@
             {{ $t(item.operational_status ? "table_header.active" : "table_header.inactive") }}
           </span>
           <span v-else>-</span>
-        </td>
+        </td> -->
         <td>
           <q-toggle
             v-model="item.display"
@@ -168,13 +168,13 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "operational_status",
-        label: t("table_header.operating_status"),
-        field: "operational_status",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "operational_status",
+      //   label: t("table_header.operating_status"),
+      //   field: "operational_status",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "display",
         label: t("edit_form.front_end_display"),
