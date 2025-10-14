@@ -2105,7 +2105,7 @@ export default {
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
     "deposit_allowed": "可否存款",
-    "withdraw_enabled": "可否取款"
+    "withdraw_enabled": "可否出款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
