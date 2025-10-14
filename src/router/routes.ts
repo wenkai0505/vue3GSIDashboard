@@ -3039,7 +3039,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "公告中心", i18nKey: "menu.announcement_center", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent"],
+              menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
             },
             children: [
