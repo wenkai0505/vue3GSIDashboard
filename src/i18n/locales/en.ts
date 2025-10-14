@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "Total Deposit Amount",
     "total_withdrawal_amount": "Total Withdrawal Amount",
     "total_bet_amount": "Total Bet Amount",
+    "total_effective_bet": "Total Valid Bet Amount",
     "total_effective_bet_amount": "Total Valid Bet Amount",
     "total_profit_and_loss_amount": "GGR",
     "total_profit": "Total Profit and Loss",

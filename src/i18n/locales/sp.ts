@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "Importe total del depósito",
     "total_withdrawal_amount": "Importe total del retiro",
     "total_bet_amount": "Importe total de la apuesta",
+    "total_effective_bet": "Importe total de la apuesta efectiva",
     "total_effective_bet_amount": "Importe total de la apuesta efectiva",
     "total_profit_and_loss_amount": "Importe total de ganancias y pérdidas",
     "total_profit": "Total de Ganancias y Pérdidas",

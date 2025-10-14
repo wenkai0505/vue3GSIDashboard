@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "Tổng số tiền gửi",
     "total_withdrawal_amount": "Tổng số tiền rút",
     "total_bet_amount": "Tổng số tiền đặt cược",
+    "total_effective_bet": "Tổng số tiền đặt cược hiệu quả",
     "total_effective_bet_amount": "Tổng số tiền đặt cược hiệu quả",
     "total_profit_and_loss_amount": "Tổng số tiền lãi và lỗ",
     "total_profit": "Tổng lợi nhuận và lỗ",

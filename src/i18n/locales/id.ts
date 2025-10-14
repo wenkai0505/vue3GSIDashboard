@@ -1193,6 +1193,7 @@ export default {
     "total_deposit_amount": "Total Jumlah Deposit",
     "total_withdrawal_amount": "Total Jumlah Penarikan",
     "total_bet_amount": "Total Jumlah Taruhan",
+    "total_effective_bet": "Total Jumlah Taruhan Valid",
     "total_effective_bet_amount": "Total Jumlah Taruhan Valid",
     "total_profit_and_loss_amount": "GGR",
     "total_profit": "Total Laba dan Rugi",

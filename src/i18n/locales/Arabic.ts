@@ -1181,6 +1181,7 @@ export default {
     "total_deposit_amount": "إجمالي مبلغ الإيداع",
     "total_withdrawal_amount": "إجمالي مبلغ السحب",
     "total_bet_amount": "إجمالي مبلغ الرهان",
+    "total_effective_bet": "إجمالي الرهانات الفعّالة",
     "total_effective_bet_amount": "إجمالي الرهانات الفعّالة",
     "total_profit_and_loss_amount": "GGR (إجمالي الأرباح)",
     "total_profit": "إجمالي الأرباح والخسائر",
