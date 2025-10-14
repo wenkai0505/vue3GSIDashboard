@@ -497,6 +497,7 @@ export type GetMemberBetReportList = BaseRequest & {
   memberTag?: number
   not_label?: number
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  recommender?: string
   start?: string
   start_date: string
   end?: string

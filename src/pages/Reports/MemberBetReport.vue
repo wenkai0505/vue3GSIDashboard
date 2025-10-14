@@ -119,6 +119,7 @@
       useTimePicker: true,
       useMemberTag: true,
       useExcludeMemberTag: true,
+      useRecommender: true,
       useExport: permission.value.export
     }
 
