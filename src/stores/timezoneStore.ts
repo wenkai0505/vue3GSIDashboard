@@ -15,7 +15,7 @@ export const useTimeZoneStore = defineStore("timezoneStore", {
     },
     setUtcOffset(data: number) {
       this.utcOffset = data
-      const offsetMinutes = data * 60
+      const offsetMinutes = Math.round(data * 60)
       const sign = offsetMinutes < 0 ? "-" : "+"
       const absMinutes = Math.abs(offsetMinutes)
       const hours = Math.floor(absMinutes / 60)
