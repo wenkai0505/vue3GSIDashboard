@@ -2809,6 +2809,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "ရှာဖွေသည့်ရက်စွဲအပိုင်းအခြားသည် ? လကန့်သတ်ချက်",
     "P_DEPOSIT_DISABLED": "အဖွဲ့ဝင်များသည် ငွေသွင်း၍မရပါ။",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ပုံအရေအတွက်သည် အထက်ကန့်သတ်ချက်သို့ ရောက်ရှိသွားပါပြီ။",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။",
+    "P_WITHDRAWAL_DISABLED": "အဖွဲ့ဝင်များသည် ငွေဖြည့်၍မရပါ။"
   }
 };

@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "ช่วงวันที่ค้นหาเกินขีดจำกัด ? เดือน",
     "P_DEPOSIT_DISABLED": "สมาชิกไม่สามารถฝากเงินได้",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "จำนวนภาพ KYC ถึงขีดจำกัดสูงสุดแล้ว",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "จำนวนเงินฝากครั้งแรกไม่ตรงตามข้อกำหนด"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "จำนวนเงินฝากครั้งแรกไม่ตรงตามข้อกำหนด",
+    "P_WITHDRAWAL_DISABLED": "สมาชิกไม่สามารถถอนเงินได้"
   }
 };

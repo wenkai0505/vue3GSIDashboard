@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
     "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ছবির সংখ্যা ঊর্ধ্বসীমায় পৌঁছেছে",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না",
+    "P_WITHDRAWAL_DISABLED": "সদস্যরা উত্তোলন করতে পারবেন না"
   }
 };

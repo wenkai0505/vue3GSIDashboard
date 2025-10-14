@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Rentang tanggal pencarian melebihi batas ? bulan",
     "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Jumlah gambar KYC telah mencapai batas atas",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan",
+    "P_WITHDRAWAL_DISABLED": "Anggota tidak dapat menarik"
   }
 };

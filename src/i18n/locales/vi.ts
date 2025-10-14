@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Phạm vi ngày tìm kiếm vượt quá giới hạn tháng ?",
     "P_DEPOSIT_DISABLED": "Thành viên không thể gửi tiền",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Số lượng hình ảnh KYC đã đạt đến giới hạn trên",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu",
+    "P_WITHDRAWAL_DISABLED": "Thành viên không thể rút tiền"
   }
 };

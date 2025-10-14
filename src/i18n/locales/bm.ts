@@ -2810,6 +2810,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Julat tarikh carian melebihi ? had bulan",
     "P_DEPOSIT_DISABLED": "Ahli tidak boleh deposit",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Bilangan imej KYC telah mencapai had atas",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan",
+    "P_WITHDRAWAL_DISABLED": "Ahli tidak boleh tarik"
   }
 };

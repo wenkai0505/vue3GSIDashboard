@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "O intervalo de datas da pesquisa excede o limite de ? meses",
     "P_DEPOSIT_DISABLED": "Os membros não podem depositar",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "O número de imagens KYC atingiu o limite superior",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "O valor do primeiro depósito não atende aos requisitos"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "O valor do primeiro depósito não atende aos requisitos",
+    "P_WITHDRAWAL_DISABLED": "Os membros não podem sacar"
   }
 };

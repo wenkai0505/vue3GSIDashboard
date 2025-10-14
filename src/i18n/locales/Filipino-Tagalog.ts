@@ -2805,6 +2805,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Ang hanay ng petsa ng paghahanap ay lumampas sa ? limitasyon ng buwan",
     "P_DEPOSIT_DISABLED": "Ang mga miyembro ay hindi maaaring magdeposito",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Ang bilang ng mga larawan ng KYC ay umabot sa pinakamataas na limitasyon",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan",
+    "P_WITHDRAWAL_DISABLED": "Ang mga miyembro ay hindi maaaring magwithdraw"
   }
 };

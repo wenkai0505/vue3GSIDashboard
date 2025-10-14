@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "搜尋日期區間超過?月限制",
     "P_DEPOSIT_DISABLED": "會員不可入款",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 圖片數量達到上限",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金額不符合要求"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金額不符合要求",
+    "P_WITHDRAWAL_DISABLED": "您的帳號暫時無法申請出款，請聯繫客服"
   }
 };

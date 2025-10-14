@@ -2805,6 +2805,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "يتجاوز نطاق تاريخ البحث الحد الأقصى للشهر",
     "P_DEPOSIT_DISABLED": "لا يمكن للأعضاء الإيداع",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "وصل عدد صور KYC إلى الحد الأقصى",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات",
+    "P_WITHDRAWAL_DISABLED": "لا يمكن للأعضاء السحب"
   }
 };

@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "검색 날짜 범위가 ?월 제한을 초과했습니다.",
     "P_DEPOSIT_DISABLED": "회원은 입금이 불가능합니다",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 이미지 개수가 상한에 도달했습니다.",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "첫 입금 금액이 요구 사항을 충족하지 않습니다."
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "첫 입금 금액이 요구 사항을 충족하지 않습니다.",
+    "P_WITHDRAWAL_DISABLED": "회원은 출금이 불가능합니다"
   }
 };

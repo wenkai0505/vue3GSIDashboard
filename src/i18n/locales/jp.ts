@@ -2862,6 +2862,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "検索期間が?か月の制限を超えています",
     "P_DEPOSIT_DISABLED": "会員は入金できません",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC画像の数が上限に達しました",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "初回入金額が要件を満たしていません"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "初回入金額が要件を満たしていません",
+    "P_WITHDRAWAL_DISABLED": "会員は出金できません"
   }
 };
