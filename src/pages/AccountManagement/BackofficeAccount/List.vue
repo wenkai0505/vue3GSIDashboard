@@ -41,7 +41,7 @@
               <!--建立時間-->
               <q-td key="created_at" :props="props">
                 <span v-if="props.row.is_sub !== false">{{
-                  genTimeFormat(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss", false)
+                  genTimeFormat(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss")
                 }}</span>
                 <span v-else>--</span>
               </q-td>

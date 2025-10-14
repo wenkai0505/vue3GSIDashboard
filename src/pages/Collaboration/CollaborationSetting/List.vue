@@ -39,8 +39,8 @@
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
               <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
               <td>
-                {{ genTimeFormat(new Date(item.start_date), "yyyy-MM-dd", false) }} -
-                {{ genTimeFormat(new Date(item.end_date), "yyyy-MM-dd", false) }}
+                {{ genTimeFormat(new Date(item.start_date), "yyyy-MM-dd") }} -
+                {{ genTimeFormat(new Date(item.end_date), "yyyy-MM-dd") }}
               </td>
               <td>{{ item.currencies ? item.currencies.join("、") : "-" }}</td>
               <td>

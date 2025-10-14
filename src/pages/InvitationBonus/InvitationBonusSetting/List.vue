@@ -26,8 +26,8 @@
                 {{ item.campaign_no }}
               </td>
               <td>
-                {{ item.period_start_at.slice(0, 10) }} -
-                {{ item.period_end_at.slice(0, 10) }}
+                {{ genTimeFormat(item.period_start_at, "yyyy-MM-dd") }} -
+                {{ genTimeFormat(item.period_end_at, "yyyy-MM-dd") }}
               </td>
               <td>{{ $t(REWARD_TYPE.I18nKeys[item.payout_method as REWARD_TYPE.Enums] || "common.unknow") }}</td>
               <td>

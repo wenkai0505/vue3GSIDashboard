@@ -15,8 +15,8 @@ export const getInvitationBounsList = async (params?: Request.GetInvitationBonus
     payload.settlement_enabled = params.settlement_enabled == 0
   }*/
   if (params?.start && params?.end) {
-    payload.start_time = formatDate(params?.start, false, false)
-    payload.end_time = formatDate(params?.end, true, false)
+    payload.start_time = formatDate(params?.start, false)
+    payload.end_time = formatDate(params?.end, true)
   }
   return get<Response.BaseList<Response.GetInvitationBonus>>("referral_signup/campaigns", payload, {
     name: "getInvitationBounsList"
@@ -28,10 +28,11 @@ export const getInvitationBounsDetail = async (id: number) => {
 }
 
 export const updateInvitationBounsItem = async (params: Request.AddInvitationBonusItem, id: number) => {
+  console.log(params)
   const payload: Request.AddInvitationBonusItem = {
     settlement_enabled: params.settlement_enabled,
-    period_start_at: `${params.start_date}T00:00:00Z`,
-    period_end_at: `${params.end_date}T23:59:59Z`,
+    period_start_at: genTimeFormat(params.start_date, "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
+    period_end_at: genTimeFormat(params.end_date, "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
     payout_method: params.payout_method,
     turnover_rate: parseFloat(params.turnover_rate as any as string),
     i18n: params.i18n,
@@ -49,6 +50,7 @@ export const updateInvitationBounsItem = async (params: Request.AddInvitationBon
       item.deposit = -1
     }
   })
+  payload.period_end_at = payload.period_end_at.replace("00:00:00Z", "23:59:59Z")
 
   return put(`referral_signup/campaigns/${id}`, payload, { name: "updatePromotionItem" })
 }
@@ -60,8 +62,8 @@ export const deletePromotionItem = async (id: number) => {
 export const AddInvitationBouns = async (params: Request.AddInvitationBonusItem) => {
   const payload: Request.AddInvitationBonusItem = {
     settlement_enabled: params.settlement_enabled,
-    period_start_at: `${params.start_date}T00:00:00Z`,
-    period_end_at: `${params.end_date}T23:59:59Z`,
+    period_start_at: genTimeFormat(params.start_date, "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
+    period_end_at: genTimeFormat(params.end_date, "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
     payout_method: params.payout_method,
     turnover_rate: parseFloat(params.turnover_rate as any as string),
     i18n: params.i18n,
@@ -69,6 +71,7 @@ export const AddInvitationBouns = async (params: Request.AddInvitationBonusItem)
     levels: params.levelData,
     metrics: params.metrics
   }
+  payload.period_end_at = payload.period_end_at.replace("00:00:00Z", "23:59:59Z")
   return post(`referral_signup/campaigns`, payload, { name: "AddInvitationBouns" })
 }
 
