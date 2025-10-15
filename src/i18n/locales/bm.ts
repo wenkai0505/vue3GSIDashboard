@@ -201,7 +201,7 @@ export default {
     "add_tag": "Tambah Tag Baharu",
     "effective_time": "Waktu berkuat kuasa",
     "edit_payment": "Edit pembayaran",
-    "currency_and_limit_settings": "Tetapan Mata Wang dan Had",
+    "limit_settings": "Tetapan Mata Wang dan Had",
     "supported_currencies": "Mata Wang yang Disokong",
     "deposit_limit": "Had Deposit",
     "withdrawal_limit": "Had Pengeluaran",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "Pengesahan KYC",
-    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস"
+    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
+    "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
+    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা"
   },
   "btn": {
     "query": "Parameter",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "",
     "add_block": "",
     "click_or_drag_to_add": "",
-    "text_editor": ""
+    "text_editor": "",
+    "main_floating_icon": "Ikon terapung utama"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "Deposit",
     "withdrawal": "Pengeluaran",
     "fund_method": "Jenis Transaksi",
-    "bank_transfer": "Pindahan Bank",
+    "bank_transfer": "ব্যাংক স্থানান্তর",
     "qr_code": "Kod QR",
     "e_wallets": "E-Wallets",
     "apple_pay": "Apple Pay",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "Masa Nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
     "deposit_allowed": "Boleh deposit atau tidak",
-    "withdraw_enabled": "Boleh withdraw atau tidak"
+    "withdraw_enabled": "Boleh withdraw atau tidak",
+    "deposit_type": "জমা প্রকার",
+    "withdrawal_type": "প্রত্যাহার প্রকার",
+    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
+    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
+    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
+    "gateway_info": "গেটওয়ে তথ্য",
+    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
+    "crypto_channel": "ক্রিপ্টো চ্যানেল"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

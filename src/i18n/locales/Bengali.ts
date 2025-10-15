@@ -201,7 +201,7 @@ export default {
     "add_tag": "ট্যাগ যোগ করুন",
     "effective_time": "কার্যকর সময়",
     "edit_payment": "পেমেন্ট সম্পাদনা করুন",
-    "currency_and_limit_settings": "মুদ্রা ও সীমা সেটিংস",
+    "limit_settings": "মুদ্রা ও সীমা সেটিংস",
     "supported_currencies": "সমর্থিত মুদ্রাসমূহ",
     "deposit_limit": "ডিপোজিট সীমা",
     "withdrawal_limit": "উত্তোলনের সীমা",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
     "kyc_verification": "KYC যাচাই",
-    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล"
+    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
+    "payment_type_management": "支払いタイプ管理",
+    "cash_flow_merchant_management": "キャッシュフロー商人管理"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "লিঙ্ক খোলার পদ্ধতি",
     "add_block": "নতুন ব্লক যোগ করুন",
     "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
-    "text_editor": "টেক্সট এডিটর"
+    "text_editor": "টেক্সট এডিটর",
+    "main_floating_icon": "প্রধান ভাসমান আইকন"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "অর্থ পদ্ধতি",
-    "bank_transfer": "ব্যাংক স্থানান্তর",
+    "bank_transfer": "銀行振込",
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "তাৎক্ষণিক",
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
-    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা"
+    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
+    "deposit_type": "入金タイプ",
+    "withdrawal_type": "出金タイプ",
+    "third_party_payment": "サードパーティ決済",
+    "crypto_transfer": "暗号通貨振込",
+    "crypto_third_party": "暗号通貨のサードパーティ",
+    "gateway_info": "ゲートウェイ情報",
+    "third_party_channel": "サードパーティチャネル",
+    "crypto_channel": "暗号通貨チャネル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2836,13 +2847,13 @@ export default {
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "অধস্তন সদস্যের এজেন্ট কোটা অপর্যাপ্ত",
     "BAD_REQUEST": "অনুরোধ ত্রুটি",
     "INVALID_PAYLOAD": "অবৈধ পেলোড",
-    "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
+    "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
-    "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
+    "RESOURCE_LOCKED": "রিসোর্স লক করা আছে",
     "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
-    "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
+    "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান পরীক্ষা",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ জমার পরিমাণ: অনুমোদিত সীমা অতিক্রম করেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",

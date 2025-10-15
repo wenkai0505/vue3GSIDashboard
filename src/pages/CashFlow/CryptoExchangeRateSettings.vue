@@ -5,7 +5,7 @@
         <q-table
           :rows="tableData"
           :columns="columns"
-          :loading="spinShow"
+          :loading="false"
           row-key="crypto_id"
           flat
           hide-pagination
@@ -116,15 +116,11 @@
 
       $q.notify({
         type: "positive",
-        message: t("common.save_success"),
+        message: t("message.edit_success"),
         position: "top"
       })
     } catch (error) {
-      $q.notify({
-        type: "negative",
-        message: t("common.save_failed"),
-        position: "top"
-      })
+      console.error(error)
     }
   }
 

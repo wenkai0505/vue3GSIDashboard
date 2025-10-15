@@ -87,7 +87,7 @@
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
                 <q-item>
                   <q-item-section avatar>
-                    <q-radio v-model="form.support_method_type" :val="1" color="primary" />
+                    <q-radio v-model="form.support_method_type" :val="1" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]) }}</q-item-label>
@@ -95,7 +95,7 @@
                 </q-item>
                 <q-item>
                   <q-item-section avatar>
-                    <q-radio v-model="form.support_method_type" :val="2" color="primary" />
+                    <q-radio v-model="form.support_method_type" :val="2" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]) }}</q-item-label>
@@ -132,9 +132,55 @@
             </div>
           </div>
         </q-card-section>
+        <!-- 第三方渠道 -->
+        <q-card-section v-if="form.type === 2">
+          <div class="q-pb-xs">{{ $t("edit_form.third_party_channel") }}</div>
+          <div class="row q-col-gutter-md">
+            <div class="col-12">
+              <q-list bordered class="bg-white no-shadow text-black flex no-border">
+                <q-item v-for="setting in gatewaySettings" :key="setting.payment_gateway_channel_code">
+                  <q-item-section avatar>
+                    <q-radio
+                      v-model="selectedGatewayKey"
+                      :val="setting.payment_gateway_channel_code"
+                      color="primary"
+                      disable
+                    />
+                  </q-item-section>
+                  <q-item-section class="text-body1 text-wrap">
+                    <q-item-label>{{ setting.name }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </q-list>
+            </div>
+          </div>
+        </q-card-section>
+        <!-- 虛擬幣渠道 -->
+        <q-card-section v-if="form.type === 7">
+          <div class="q-pb-xs">{{ $t("edit_form.crypto_channel") }}</div>
+          <div class="row q-col-gutter-md">
+            <div class="col-12">
+              <q-list bordered class="bg-white no-shadow text-black flex no-border">
+                <q-item v-for="setting in cryptoGatewaySettings" :key="setting.payment_gateway_channel_code">
+                  <q-item-section avatar>
+                    <q-radio
+                      v-model="selectedCryptoGatewayKey"
+                      :val="setting.payment_gateway_channel_code"
+                      color="primary"
+                      disable
+                    />
+                  </q-item-section>
+                  <q-item-section class="text-body1 text-wrap">
+                    <q-item-label>{{ setting.name }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </q-list>
+            </div>
+          </div>
+        </q-card-section>
         <!-- 幣別及限額設定 -->
         <q-card-section class="q-pt-md">
-          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("common.currency_and_limit_settings") }}</div>
+          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("common.limit_settings") }}</div>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
             <div>
               {{ $t("common.supported_currencies") }}
@@ -142,7 +188,7 @@
             <div class="col-3">
               <CurrencySelect
                 v-model="form.currency"
-                :readonly="!customizePayment"
+                :readonly="true"
                 label=""
                 name="currency"
                 class="edit-input no-label"
@@ -162,7 +208,7 @@
                 rounded
                 emit-value
                 :options="cryptoDropdownList"
-                :readonly="!customizePayment"
+                :readonly="true"
                 map-options
                 class="edit-input no-label"
               />
@@ -441,7 +487,7 @@
             :key="extra_remarkIndex"
           >
             <div class="col-1" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
-              <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang] }}</span>
+              <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang as keyof typeof LANGUAGE_TYPE.Abbreviation] }}</span>
               <q-input
                 v-model="langItem.title"
                 square
@@ -516,7 +562,8 @@
     setGatewayCrypto,
     uploadPaymentImage,
     getPaymentImage,
-    getCryptoList
+    getCryptoList,
+    getGatewaySetting
   } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
   import type * as Request from "@/api/request.type"
@@ -569,7 +616,69 @@
     })
   }
 
-  type agentGatewayInfoKeys = keyof Request.SetAgentGatewayInfo
+  // Gateway Settings for Type 2 (Third Party)
+  const gatewaySettings = ref<Response.GatewaySettingItem[]>([])
+  const selectedGatewayKey = ref<string>("")
+
+  const loadGatewaySettings = async () => {
+    if (!form.currency || !form.support_method_type || form.type !== 2) {
+      gatewaySettings.value = []
+      return
+    }
+
+    try {
+      const params: Request.GetGatewaySetting = {
+        currency_id: form.currency,
+        method_type: form.support_method_type,
+        type: 2,
+        is_crypto: false
+      }
+      const { code, data } = await getGatewaySetting(params)
+      if (code === 0) {
+        // 过滤掉 payment_gateway_channel_code 为 "default" 的项
+        gatewaySettings.value = data.filter((item) => item.payment_gateway_channel_code !== "default")
+      }
+    } catch (error) {
+      console.error("Failed to load gateway settings:", error)
+    }
+  }
+
+  // Crypto Gateway Settings for Type 7 (Crypto Third Party)
+  const cryptoGatewaySettings = ref<Response.GatewaySettingItem[]>([])
+  const selectedCryptoGatewayKey = ref<string>("")
+
+  const loadCryptoGatewaySettings = async () => {
+    if (!form.crypto || !form.support_method_type || form.type !== 7) {
+      cryptoGatewaySettings.value = []
+      return
+    }
+
+    try {
+      const params: Request.GetGatewaySetting = {
+        currency_id: form.crypto,
+        method_type: form.support_method_type,
+        type: 7,
+        is_crypto: true
+      }
+      const { code, data } = await getGatewaySetting(params)
+      if (code === 0) {
+        // 过滤掉 payment_gateway_channel_code 为 "default" 的项
+        cryptoGatewaySettings.value = data.filter((item) => item.payment_gateway_channel_code !== "default")
+      }
+    } catch (error) {
+      console.error("Failed to load crypto gateway settings:", error)
+    }
+  }
+
+  type agentGatewayInfoKeys =
+    | "name"
+    | "currency"
+    | "display"
+    | "remark"
+    | "logo_image_id"
+    | "crypto"
+    | "crypto_info"
+    | "extra_remark"
   const form = reactive<
     Response.GatewatItemDetail & {
       support_bank: string[]
@@ -585,6 +694,11 @@
       crypto: number
       extra_remark: Request.GatewayExtraItem[]
       support_method_type: number
+      payment_gateway_name?: string
+      payment_gateway_channel_code?: string
+      crypto_info: { wallet_address: string; chain: string; image_id: number; id?: number | string }
+      bank_info: { name: string; account: string; image_id: number }
+      config: Request.GatewayConfig
     }
   >({
     id: 1,
@@ -614,7 +728,24 @@
     image_id: 0,
     crypto: 1,
     extra_remark: [],
-    support_method_type: 1
+    support_method_type: 1,
+    payment_gateway_name: "",
+    payment_gateway_channel_code: "",
+    crypto_info: { wallet_address: "", chain: "", image_id: 0 },
+    bank_info: { name: "", account: "", image_id: 0 },
+    config: {
+      deposit_min: "0.00",
+      deposit_max: "0.00",
+      withdraw_min: "0.00",
+      withdraw_max: "0.00",
+      audit_rate: "0.00",
+      fee_type: 1,
+      fee_amount: "0.00",
+      fee_rate: "0.00",
+      usdt_rate: "0.00",
+      first_deposit_min: "0.00",
+      enable_first_deposit_check: false
+    }
   })
 
   type configKeys = keyof Request.GatewayConfig
@@ -1018,6 +1149,24 @@
         form.currency = tableData.value.currency
         form.remark = tableData.value.remark
         form.crypto = tableData.value.crypto
+        form.payment_gateway_name = tableData.value.payment_gateway_name
+        form.payment_gateway_channel_code = tableData.value.payment_gateway_channel_code
+
+        // Load gateway settings for type 2 (third party)
+        if (form.type === 2 && form.currency && form.support_method_type) {
+          await loadGatewaySettings()
+          if (form.payment_gateway_channel_code) {
+            selectedGatewayKey.value = form.payment_gateway_channel_code
+          }
+        }
+
+        // Load crypto gateway settings for type 7 (crypto third party)
+        if (form.type === 7 && form.crypto && form.support_method_type) {
+          await loadCryptoGatewaySettings()
+          if (form.payment_gateway_channel_code) {
+            selectedCryptoGatewayKey.value = form.payment_gateway_channel_code
+          }
+        }
         if (isAdminMode) {
           form.originAgentIds = tableData.value.master_ids
           form.resultAgentIds = [...tableData.value.master_ids]

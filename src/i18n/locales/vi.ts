@@ -201,7 +201,7 @@ export default {
     "add_tag": "Thêm thẻ mới",
     "effective_time": "Thời gian có hiệu lực",
     "edit_payment": "Chỉnh sửa thanh toán",
-    "currency_and_limit_settings": "Cài đặt tiền tệ và hạn mức",
+    "limit_settings": "Cài đặt tiền tệ và hạn mức",
     "supported_currencies": "Tiền tệ được hỗ trợ",
     "deposit_limit": "hạn mức nạp",
     "withdrawal_limit": "hạn mức rút",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "Cài đặt liên quan đến SEO",
     "tracking_code_configuration": "Cấu hình mã theo dõi",
     "kyc_verification": "Xác minh KYC",
-    "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử"
+    "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử",
+    "payment_type_management": "결제 유형 관리",
+    "cash_flow_merchant_management": "현금 흐름 상인 관리"
   },
   "btn": {
     "query": "thông số",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "Cách mở liên kết",
     "add_block": "Thêm khối mới",
     "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
-    "text_editor": "Trình chỉnh sửa văn bản"
+    "text_editor": "Trình chỉnh sửa văn bản",
+    "main_floating_icon": "Biểu tượng nổi chính"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "Tiền gửi",
     "withdrawal": "Rút tiền",
     "fund_method": "Loại giao dịch",
-    "bank_transfer": "Chuyển khoản ngân hàng",
+    "bank_transfer": "은행 송금",
     "qr_code": "Mã QR",
     "e_wallets": "Ví điện tử",
     "apple_pay": "Apple Pay",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "Thời gian thực",
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
     "deposit_allowed": "Có thể nạp không",
-    "withdraw_enabled": "Có thể rút không"
+    "withdraw_enabled": "Có thể rút không",
+    "deposit_type": "입금 유형",
+    "withdrawal_type": "출금 유형",
+    "third_party_payment": "제3자 결제",
+    "crypto_transfer": "암호화폐 송금",
+    "crypto_third_party": "암호화폐 제3자",
+    "gateway_info": "게이트웨이 정보",
+    "third_party_channel": "제3자 채널",
+    "crypto_channel": "암호화폐 채널"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

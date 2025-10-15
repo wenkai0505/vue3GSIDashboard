@@ -201,7 +201,7 @@ export default {
     "add_tag": "Añadir nueva etiqueta",
     "effective_time": "Hora efectiva",
     "edit_payment": "Editar pago",
-    "currency_and_limit_settings": "Configuración de moneda y límite",
+    "limit_settings": "Configuración de moneda y límite",
     "supported_currencies": "Divisas admitidas",
     "deposit_limit": "Límite de depósito",
     "withdrawal_limit": "Límite de retirada",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "Configuración relacionada con SEO",
     "tracking_code_configuration": "Configuración del código de seguimiento",
     "kyc_verification": "Verificación KYC",
-    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas"
+    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
+    "payment_type_management": "Gerenciamento de Tipos de Pagamento",
+    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes"
   },
   "btn": {
     "query": "parámetros",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "Método de apertura de enlace",
     "add_block": "Añadir bloque",
     "click_or_drag_to_add": "Haz clic o arrastra para añadir",
-    "text_editor": "Editor de texto"
+    "text_editor": "Editor de texto",
+    "main_floating_icon": "Icono flotante principal"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "Depósito",
     "withdrawal": "Retirada",
     "fund_method": "Tipo de transacción",
-    "bank_transfer": "Transferencia bancaria",
+    "bank_transfer": "Transferência Bancária",
     "qr_code": "Código QR",
     "e_wallets": "Monederos electrónicos",
     "apple_pay": "Apple Pago",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "En tiempo real",
     "agent_commission_ratio_setting": "Configuración de proporción de comisión",
     "deposit_allowed": "Si se puede depositar",
-    "withdraw_enabled": "Si se puede retirar"
+    "withdraw_enabled": "Si se puede retirar",
+    "deposit_type": "Tipo de Depósito",
+    "withdrawal_type": "Tipo de Retirada",
+    "third_party_payment": "Pagamento de Terceiros",
+    "crypto_transfer": "Transferência de Criptomoedas",
+    "crypto_third_party": "Terceiro de Criptomoedas",
+    "gateway_info": "Informação de Gateway",
+    "third_party_channel": "Canal de Terceiros",
+    "crypto_channel": "Canal de Criptomoedas"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",

@@ -201,7 +201,7 @@ export default {
     "add_tag": "Adicionar uma Nova Etiqueta",
     "effective_time": "Tempo efetivo",
     "edit_payment": "Editar um pagamento",
-    "currency_and_limit_settings": "Configurações de moeda e limite",
+    "limit_settings": "Configurações de moeda e limite",
     "supported_currencies": "Moedas aceitas",
     "deposit_limit": "Limite de Depósitos",
     "withdrawal_limit": "Limite de Retiradas",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",
     "kyc_verification": "Verificação KYC",
-    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto"
+    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto",
+    "payment_type_management": "Pengurusan Jenis Pembayaran",
+    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang"
   },
   "btn": {
     "query": "parâmetros",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "Método de abertura de link",
     "add_block": "Adicionar bloco",
     "click_or_drag_to_add": "Clique ou arraste para adicionar",
-    "text_editor": "Editor de texto"
+    "text_editor": "Editor de texto",
+    "main_floating_icon": "Ícone flutuante principal"
   },
   "action_type": {
     "deposit": "depositar",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "Depósitos",
     "withdrawal": "Retiradas",
     "fund_method": "Típo de Transação",
-    "bank_transfer": "Transferência bancária",
+    "bank_transfer": "Pemindahan Bank",
     "qr_code": "Código QR",
     "e_wallets": "Carteiras Eletronicas",
     "apple_pay": "Apple Pay",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "Tempo real",
     "agent_commission_ratio_setting": "Configuração da proporção de comissão",
     "deposit_allowed": "Se pode depositar",
-    "withdraw_enabled": "Se puede retirar"
+    "withdraw_enabled": "Se puede retirar",
+    "deposit_type": "Jenis Deposit",
+    "withdrawal_type": "Jenis Pengeluaran",
+    "third_party_payment": "Pembayaran Pihak Ketiga",
+    "crypto_transfer": "Pemindahan Kripto",
+    "crypto_third_party": "Pihak Ketiga Kripto",
+    "gateway_info": "Maklumat Gerbang",
+    "third_party_channel": "Saluran Pihak Ketiga",
+    "crypto_channel": "Saluran Kripto"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

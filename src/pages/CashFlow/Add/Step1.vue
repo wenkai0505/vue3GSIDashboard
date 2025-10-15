@@ -48,46 +48,6 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section>
-      <div class="rounded-borders">
-        <div class="q-pl-sm">
-          {{ $t("edit_form.services") }}
-        </div>
-        <div class="row">
-          <q-radio
-            v-model="form.support_method_type"
-            :val="1"
-            :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow])"
-            color="primary"
-            class="q-mr-xl"
-          />
-          <q-radio
-            v-model="form.support_method_type"
-            :val="2"
-            :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow])"
-            color="primary"
-            disable
-          />
-        </div>
-      </div>
-    </q-card-section>
-    <q-card-section>
-      <div class="rounded-borders">
-        <div class="q-pl-sm">
-          {{ $t("edit_form.fund_method") }}
-        </div>
-        <div class="row">
-          <q-checkbox
-            v-for="fundMethod in fundMethods"
-            :key="`fundMethod-${fundMethod}`"
-            v-model="form.type"
-            :label="$t(FUND_METHOD_TYPE.I18nKeys[fundMethod as FUND_METHOD_TYPE.Enums])"
-            :true-value="fundMethod"
-            class="q-mr-xl no-indet"
-          />
-        </div>
-      </div>
-    </q-card-section>
 
     <q-card-section align="center">
       <q-btn color="main-color" class="q-px-xl q-py-sm" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
@@ -103,8 +63,6 @@
   import { useCashFlowStore } from "@/stores/cashflowStore"
   import { useStepper } from "@/hook/useStepper"
   import { useImage } from "@/hook/useImage"
-  import { genEnumToArray } from "@/stores/queryStore"
-  import { SERVICE_TYPE, FUND_METHOD_TYPE } from "@/utils/constants"
   import { uploadPaymentImage } from "@/api/paymentGateway"
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
@@ -115,20 +73,6 @@
   const cashFlowStore = useCashFlowStore()
 
   const { gatewayItem: form } = storeToRefs(cashFlowStore)
-
-  const fundMethods = computed(() => {
-    const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
-    console.log(methods)
-    return methods.filter(
-      (method) =>
-        ![
-          FUND_METHOD_TYPE.Enums.ApplePay,
-          FUND_METHOD_TYPE.Enums.Paypal,
-          FUND_METHOD_TYPE.Enums.CryptoWalletThird,
-          FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
-        ].includes(method as FUND_METHOD_TYPE.Enums)
-    )
-  })
   // 上傳圖片
   const { addPaymentLogoDefault } = useImage()
   const updateImgFile = (value: File) => {
@@ -149,15 +93,6 @@
       $q.notify({
         type: "negative",
         message: `${t("table_header.please_enter")}${t("table_header.payer_name")}`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
-    if (!form.value.type) {
-      $q.notify({
-        type: "negative",
-        message: `${t("table_header.please_select")}${t("edit_form.fund_method")}`,
         position: "top",
         timeout: 1000
       })

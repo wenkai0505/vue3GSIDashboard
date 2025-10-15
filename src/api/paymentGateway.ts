@@ -130,3 +130,50 @@ export const setCryptoExchangeRate = async (params: Request.SetCryptoExchangeRat
 export const getGatewaySetting = async (params: Request.GetGatewaySetting) => {
   return get<Response.GetGatewaySetting>(`payment/gateway/setting`, params, { name: "getGatewaySetting" })
 }
+
+export const getGatewayConnection = async (params: Request.GetGatewayConnection) => {
+  return get<Response.GetGatewayConnection>(`payment/gateway/connection`, params, { name: "getGatewayConnection" })
+}
+
+export const getGatewayMerchant = async (params: Request.GetGatewayMerchant) => {
+  return get<Response.GetGatewayMerchant>(`payment/gateway/merchant`, params, { name: "getGatewayMerchant" })
+}
+
+export const getGatewayConfig = async (params: Request.GetGatewayConfig) => {
+  // 手动构建查询字符串，避免数组参数被转换为 payment_gateway_name[]
+  const queryParams = params.payment_gateway_name ? { payment_gateway_name: params.payment_gateway_name.join(",") } : {}
+  return get<Response.GetGatewayConfig>(`payment/gateway/config`, queryParams, { name: "getGatewayConfig" })
+}
+
+export const postGatewayConnection = async (params: Request.PostGatewayConnection) => {
+  return post(`payment/gateway/connection`, params, { name: "postGatewayConnection" })
+}
+
+export const putGatewayConnection = async (params: Request.PutGatewayConnection) => {
+  const { payment_gateway_name, ...requestBody } = params
+  return put(
+    `payment/gateway/connection/${payment_gateway_name}`,
+    requestBody,
+    {
+      name: "putGatewayConnection"
+    }
+  )
+}
+
+export const getGatewayConnectionByPaymentGatewayName = async (
+  params: Request.GetGatewayConnectionByPaymentGatewayName
+) => {
+  return get(
+    `payment/gateway/connection/${params.payment_gateway_name}`,
+    { payment_gateway_channel_code: params.payment_gateway_channel_code },
+    {
+      name: "getGatewayConnectionByPaymentGatewayName"
+    }
+  )
+}
+
+export const deleteGatewayConnection = async (params: Request.DeleteGatewayConnection) => {
+  return post(`payment/gateway/connection/delete`, params, {
+    name: "deleteGatewayConnection"
+  })
+}

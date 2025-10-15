@@ -5,7 +5,17 @@
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
             <template v-for="config in Object.keys(configs)">
-              <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
+              <div v-if="config === 'useGatewayMerchant'" :class="initialEveryColumnClass">
+                <dynamicComponent
+                  :hide-bottom-space="true"
+                  :componentName="getComponentName(config)"
+                  :name="configToNameMap[config]"
+                  :cashFlowType="queryForm.type"
+                  outlined
+                  v-model="queryForm[configToNameMap[config]]"
+                />
+              </div>
+              <div v-else-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
                 <dynamicComponent
                   :hide-bottom-space="true"
                   :componentName="getComponentName(config)"
@@ -530,7 +540,9 @@
     "prizeType",
     "warningStatus",
     "warningType",
-    "agentGameCode"
+    "agentGameCode",
+    "cashFlowType",
+    "gatewayMerchant"
   ]
 
   // 映射配置和相應的name值
@@ -651,7 +663,9 @@
     usePrizeType: "prizeType",
     useWarningStatus: "status",
     useWarningType: "reason_type",
-    useAgentGameCode: "product_code"
+    useAgentGameCode: "product_code",
+    useCashFlowType: "type",
+    useGatewayMerchant: "payment_gateway_name"
   }
 
   const resetFields = Object.keys(configToNameMap)

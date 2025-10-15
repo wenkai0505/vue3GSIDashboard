@@ -201,7 +201,7 @@ export default {
     "add_tag": "เพิ่มแท็กใหม่",
     "effective_time": "เวลาที่มีประสิทธิภาพ",
     "edit_payment": "แก้ไขการชำระเงิน",
-    "currency_and_limit_settings": "การตั้งค่าสกุลเงินและขีดจำกัด",
+    "limit_settings": "การตั้งค่าสกุลเงินและขีดจำกัด",
     "supported_currencies": "สกุลเงินที่รองรับ",
     "deposit_limit": "วงเงินเงินฝาก",
     "withdrawal_limit": "วงเงินการถอน",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
     "kyc_verification": "การยืนยัน KYC",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "",
+    "payment_type_management": "Quản lý loại hình thanh toán",
+    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "วิธีการเปิดลิงก์",
     "add_block": "เพิ่มบล็อก",
     "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
-    "text_editor": "เครื่องมือแก้ไขข้อความ"
+    "text_editor": "เครื่องมือแก้ไขข้อความ",
+    "main_floating_icon": "ไอคอนลอยหลัก"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "เงินฝาก",
     "withdrawal": "การถอนเงิน",
     "fund_method": "ประเภทธุรกรรม",
-    "bank_transfer": "โอนเงินผ่านธนาคาร",
+    "bank_transfer": "Chuyển khoản ngân hàng",
     "qr_code": "คิวอาร์โค้ด",
     "e_wallets": "กระเป๋าสตางค์อิเล็กทรอนิกส์",
     "apple_pay": "แอปเปิ้ลเพย์",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "เรียลไทม์",
     "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
     "deposit_allowed": "สามารถฝากได้หรือไม่",
-    "withdraw_enabled": "สามารถถอนได้หรือไม่"
+    "withdraw_enabled": "สามารถถอนได้หรือไม่",
+    "deposit_type": "Loại hình gửi tiền",
+    "withdrawal_type": "Loại hình rút tiền",
+    "third_party_payment": "Thanh toán bên thứ ba",
+    "crypto_transfer": "Chuyển khoản tiền điện tử",
+    "crypto_third_party": "Bên thứ ba tiền điện tử",
+    "gateway_info": "Thông tin Cổng",
+    "third_party_channel": "Kênh bên thứ ba",
+    "crypto_channel": "Kênh tiền điện tử"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

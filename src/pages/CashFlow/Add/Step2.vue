@@ -1,16 +1,73 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
     <q-card-section>
-      <div class="text-h6 text-bold">{{ $t("edit_form.currency_and_limit_settings") }}</div>
+      <div class="row items-center col-6 p_select">
+        <span>{{ $t("edit_form.currency") }}</span>
+        <div class="col-6">
+          <CurrencySelect v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="rounded-borders">
+        <div class="q-pl-sm">
+          {{ $t("edit_form.services") }}
+        </div>
+        <div class="row">
+          <q-radio
+            v-model="form.support_method_type"
+            :val="1"
+            :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow])"
+            color="primary"
+            class="q-mr-xl"
+          />
+          <q-radio
+            v-model="form.support_method_type"
+            :val="2"
+            :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow])"
+            color="primary"
+            disable
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="rounded-borders">
+        <div class="q-pl-sm">
+          {{ $t("edit_form.fund_method") }}
+        </div>
+        <div class="row">
+          <q-radio
+            v-for="fundMethod in fundMethods"
+            :key="`fundMethod-${fundMethod}`"
+            v-model="form.type"
+            :label="$t(FUND_METHOD_TYPE.I18nKeys[fundMethod as FUND_METHOD_TYPE.Enums])"
+            :val="fundMethod"
+            color="primary"
+            class="q-mr-xl"
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section v-if="form.type === 2">
+      <div class="rounded-borders">
+        <div class="q-pl-sm q-pb-md">{{ $t("edit_form.third_party_channel") }}</div>
+        <div class="row">
+          <q-radio
+            v-for="setting in gatewaySettings"
+            :key="`gateway-${setting.payment_gateway_channel_code}`"
+            v-model="selectedGatewayKey"
+            :val="setting.payment_gateway_channel_code"
+            :label="setting.name"
+            color="primary"
+            class="q-mr-xl"
+            @update:model-value="onGatewaySettingChange"
+          />
+        </div>
+      </div>
     </q-card-section>
     <q-card-section>
       <div class="row q-col-gutter-md">
-        <div class="row items-center col-6 p_select">
-          <span>{{ $t("edit_form.currency") }}</span>
-          <div class="col-6">
-            <CurrencySelect v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
-          </div>
-        </div>
         <div class="row items-center col-6 p_select" v-if="form.type === 3 || form.type === 7">
           <span>{{ $t("table_header.virtual_currency") }}</span>
           <div class="col-6" v-if="loadings">
@@ -29,6 +86,43 @@
         </div>
       </div>
     </q-card-section>
+    <q-card-section v-if="form.type === 3 || form.type === 7">
+      <div class="row">
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("table_header.exchange_rate") }}</span>
+          <q-input
+            type="number"
+            v-model="form.usdt_rate"
+            dense
+            square
+            borderless
+            class="edit-input q-ml-md"
+            @update:model-value="limitDecimalPlaces"
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section v-if="form.type === 3 || form.type === 7">
+      <div class="rounded-borders">
+        <div class="q-pl-sm q-pb-md">{{ $t("edit_form.crypto_channel") }}</div>
+        <div class="row">
+          <q-radio
+            v-for="setting in cryptoGatewaySettings"
+            :key="`crypto-gateway-${setting.payment_gateway_channel_code}`"
+            v-model="selectedCryptoGatewayKey"
+            :val="setting.payment_gateway_channel_code"
+            :label="setting.name"
+            color="primary"
+            class="q-mr-xl"
+            @update:model-value="onCryptoGatewaySettingChange"
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="text-h6 text-bold">{{ $t("common.limit_settings") }}</div>
+    </q-card-section>
+
     <q-card-section>
       <div class="row q-col-gutter-md">
         <div class="items-center col-5 p_select q-flex">
@@ -141,22 +235,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section v-if="form.type === 3 || form.type === 7">
-      <div class="row">
-        <div class="row items-center col-6 p_select">
-          <span>{{ $t("edit_form.usdt_rate") }}</span>
-          <q-input
-            type="number"
-            v-model="form.usdt_rate"
-            dense
-            square
-            borderless
-            class="edit-input q-ml-md"
-            @update:model-value="limitDecimalPlaces"
-          />
-        </div>
-      </div>
-    </q-card-section>
+
     <q-card-section>
       <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
     </q-card-section>
@@ -327,7 +406,7 @@
         :key="extra_remarkIndex"
       >
         <div class="col-1" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
-          <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang] }}</span>
+          <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang as keyof typeof LANGUAGE_TYPE.Abbreviation] }}</span>
           <q-input
             v-model="langItem.title"
             square
@@ -368,17 +447,18 @@
   import { useCashFlowStore } from "@/stores/cashflowStore"
   import { useStepper } from "@/hook/useStepper"
   import { useImage } from "@/hook/useImage"
-  import { uploadPaymentImage, addGatewayItem } from "@/api/paymentGateway"
+  import { uploadPaymentImage, addGatewayItem, getCryptoList, getGatewaySetting } from "@/api/paymentGateway"
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import CurrencySelect from "@/components/query/selects/currency.vue"
-  import { FUND_METHOD_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SERVICE_TYPE } from "@/utils/constants"
   import { LANGUAGE_TYPE } from "src/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
   import type * as Response from "@/api/response.type"
   import { clone } from "ramda"
-  import { getCryptoList } from "@/api/paymentGateway"
   import { useSearch } from "@/hook/useSearch"
+  import { genEnumToArray } from "@/stores/queryStore"
+  import { watch } from "vue"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
@@ -429,6 +509,126 @@
     loadings.value = true
   })
   const { gatewayItem: form } = storeToRefs(cashFlowStore)
+
+  const fundMethods = computed(() => {
+    const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
+    return methods.filter(
+      (method) =>
+        ![
+          FUND_METHOD_TYPE.Enums.ApplePay,
+          FUND_METHOD_TYPE.Enums.Paypal,
+          FUND_METHOD_TYPE.Enums.CryptoWalletThird,
+          FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+        ].includes(method as FUND_METHOD_TYPE.Enums)
+    )
+  })
+
+  // Gateway Settings
+  const gatewaySettings = ref<Response.GatewaySettingItem[]>([])
+  const selectedGatewayKey = ref<string | null>(null)
+
+  const loadGatewaySettings = async () => {
+    if (!form.value.currency || !form.value.support_method_type || form.value.type !== 2) {
+      gatewaySettings.value = []
+      selectedGatewayKey.value = null
+      return
+    }
+
+    try {
+      const params: Request.GetGatewaySetting = {
+        currency_id: form.value.currency,
+        method_type: form.value.support_method_type,
+        type: 2,
+        is_crypto: false
+      }
+      const { code, data } = await getGatewaySetting(params)
+      if (code === 0) {
+        // 过滤掉 payment_gateway_channel_code 为 "default" 的项
+        gatewaySettings.value = data.filter((item) => item.payment_gateway_channel_code !== "default")
+      }
+    } catch (error) {
+      console.error("Failed to load gateway settings:", error)
+    }
+  }
+
+  const onGatewaySettingChange = (channelCode: string) => {
+    const setting = gatewaySettings.value.find((item) => item.payment_gateway_channel_code === channelCode)
+    if (setting) {
+      form.value.payment_gateway_name = setting.payment_gateway_name || ""
+      form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
+      if (setting.max_amount) {
+        form.value.deposit_max = setting.max_amount
+      }
+    }
+  }
+
+  // Crypto Gateway Settings (for type 7)
+  const cryptoGatewaySettings = ref<Response.GatewaySettingItem[]>([])
+  const selectedCryptoGatewayKey = ref<string | null>(null)
+
+  const loadCryptoGatewaySettings = async () => {
+    if (!form.value.crypto || !form.value.support_method_type || form.value.type !== 7) {
+      cryptoGatewaySettings.value = []
+      selectedCryptoGatewayKey.value = null
+      return
+    }
+
+    try {
+      const params: Request.GetGatewaySetting = {
+        currency_id: form.value.crypto,
+        method_type: form.value.support_method_type,
+        type: 7,
+        is_crypto: true
+      }
+      const { code, data } = await getGatewaySetting(params)
+      if (code === 0) {
+        // 过滤掉 payment_gateway_channel_code 为 "default" 的项
+        cryptoGatewaySettings.value = data.filter((item) => item.payment_gateway_channel_code !== "default")
+      }
+    } catch (error) {
+      console.error("Failed to load crypto gateway settings:", error)
+    }
+  }
+
+  const onCryptoGatewaySettingChange = (channelCode: string) => {
+    const setting = cryptoGatewaySettings.value.find((item) => item.payment_gateway_channel_code === channelCode)
+    if (setting) {
+      form.value.payment_gateway_name = setting.payment_gateway_name || ""
+      form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
+      if (setting.max_amount) {
+        form.value.deposit_max = setting.max_amount
+      }
+    }
+  }
+
+  // Watch for changes in currency, support_method_type, or type
+  watch(
+    () => [form.value.currency, form.value.support_method_type, form.value.type],
+    () => {
+      if (form.value.type === 2) {
+        loadGatewaySettings()
+      } else {
+        gatewaySettings.value = []
+        selectedGatewayKey.value = null
+      }
+    },
+    { immediate: true }
+  )
+
+  // Watch for changes in crypto, support_method_type, or type for crypto channels
+  watch(
+    () => [form.value.crypto, form.value.support_method_type, form.value.type],
+    () => {
+      if (form.value.type === 7) {
+        loadCryptoGatewaySettings()
+      } else {
+        cryptoGatewaySettings.value = []
+        selectedCryptoGatewayKey.value = null
+      }
+    },
+    { immediate: true }
+  )
+
   const generalOptions = {
     min: 0,
     minimumFractionDigits: "2"
@@ -469,6 +669,11 @@
   }
 
   const canSendApi = (): boolean => {
+    if (!form.value.type) {
+      const msg = `${t("table_header.please_select")}${t("edit_form.fund_method")}`
+      showErrorMsg(msg)
+      return false
+    }
     if (!form.value.currency) {
       const msg = `${t("table_header.please_select")}${t("edit_form.currency")}`
       showErrorMsg(msg)

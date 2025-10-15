@@ -201,7 +201,7 @@ export default {
     "add_tag": "Add New Tag",
     "effective_time": "Effective time",
     "edit_payment": "Edit payment",
-    "currency_and_limit_settings": "Currency and limit settings",
+    "limit_settings": "limit settings",
     "supported_currencies": "Supported Currencies",
     "deposit_limit": "Deposit Limit",
     "withdrawal_limit": "Withdrawal Limit",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO Settings",
     "tracking_code_configuration": "Tracking Code Configuration",
     "kyc_verification": "KYC Verification",
-    "crypto_exchange_rate_settings": "Crypto Rate Settings"
+    "crypto_exchange_rate_settings": "Crypto Rate Settings",
+    "payment_type_management": "Payment Type Management",
+    "cash_flow_merchant_management": "Cash Flow Merchant Management"
   },
   "btn": {
     "query": "params",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "Link Opening Method",
     "add_block": "Add Block",
     "click_or_drag_to_add": "Click or drag to add",
-    "text_editor": "Text Editor"
+    "text_editor": "Text Editor",
+    "main_floating_icon": "Main floating icon"
   },
   "action_type": {
     "deposit": "deposit",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "Real-time",
     "agent_commission_ratio_setting": "Commission Ratio Setting",
     "deposit_allowed": "Deposit Allowed",
-    "withdraw_enabled": "Withdraw Allowed"
+    "withdraw_enabled": "Withdraw Allowed",
+    "deposit_type": "Deposit Type",
+    "withdrawal_type": "Withdrawal Type",
+    "third_party_payment": "Third Party Payment",
+    "crypto_transfer": "Crypto Transfer",
+    "crypto_third_party": "Crypto Third Party",
+    "gateway_info": "Gateway Info",
+    "third_party_channel": "Third Party Channel",
+    "crypto_channel": "Crypto Channel"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

@@ -201,7 +201,7 @@ export default {
     "add_tag": "新增標籤",
     "effective_time": "有效时间",
     "edit_payment": "編輯支付",
-    "currency_and_limit_settings": "幣別及限額設定",
+    "limit_settings": "限額設定",
     "supported_currencies": "支援幣別",
     "deposit_limit": "存款限額",
     "withdrawal_limit": "出款限額",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO相關設定",
     "tracking_code_configuration": "追蹤代碼配置",
     "kyc_verification": "KYC驗證",
-    "crypto_exchange_rate_settings": "虛擬貨幣匯率設定"
+    "crypto_exchange_rate_settings": "虛擬貨幣匯率設定",
+    "payment_type_management": "支付類型管理",
+    "cash_flow_merchant_management": "金流商戶管理"
   },
   "btn": {
     "query": "篩選",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "連結開啟方式",
     "add_block": "新增區塊",
     "click_or_drag_to_add": "點擊或拖曳即可新增",
-    "text_editor": "文字編輯器"
+    "text_editor": "文字編輯器",
+    "main_floating_icon": "主懸浮icon"
   },
   "action_type": {
     "deposit": "存款",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
     "deposit_allowed": "可否存款",
-    "withdraw_enabled": "可否出款"
+    "withdraw_enabled": "可否出款",
+    "deposit_type": "存款類型",
+    "withdrawal_type": "出款類型",
+    "third_party_payment": "三方支付",
+    "crypto_transfer": "虛擬幣轉帳",
+    "crypto_third_party": "虛擬幣三方",
+    "gateway_info": "金流商資訊",
+    "third_party_channel": "第三方渠道",
+    "crypto_channel": "虛擬貨幣渠道"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

@@ -201,7 +201,7 @@ export default {
     "add_tag": "タグの追加",
     "effective_time": "有効時間",
     "edit_payment": "支払いの編集",
-    "currency_and_limit_settings": "通貨と制限設定",
+    "limit_settings": "通貨と制限設定",
     "supported_currencies": "サポートする通貨",
     "deposit_limit": "入金制限額",
     "withdrawal_limit": "出金制限額",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO関連設定",
     "tracking_code_configuration": "トラッキングコード設定",
     "kyc_verification": "KYC認証",
-    "crypto_exchange_rate_settings": "仮想通貨の為替レート設定"
+    "crypto_exchange_rate_settings": "仮想通貨の為替レート設定",
+    "payment_type_management": "การจัดการประเภทการชำระเงิน",
+    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า"
   },
   "btn": {
     "query": "フィルター",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "リンクの開き方",
     "add_block": "新しいブロックを追加",
     "click_or_drag_to_add": "クリックまたはドラッグして追加",
-    "text_editor": "テキストエディタ"
+    "text_editor": "テキストエディタ",
+    "main_floating_icon": "メインフローティングアイコン"
   },
   "action_type": {
     "deposit": "入金",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "入金",
     "withdrawal": "出金",
     "fund_method": "決済タイプ",
-    "bank_transfer": "銀行振込",
+    "bank_transfer": "การโอนเงินผ่านธนาคาร",
     "qr_code": "QRコード",
     "e_wallets": "電子財布",
     "apple_pay": "Apple Pay",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "リアルタイム",
     "agent_commission_ratio_setting": "手数料比率設定",
     "deposit_allowed": "入金可能か",
-    "withdraw_enabled": "出金可能か"
+    "withdraw_enabled": "出金可能か",
+    "deposit_type": "ประเภทการฝากเงิน",
+    "withdrawal_type": "ประเภทการถอนเงิน",
+    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
+    "crypto_transfer": "การโอนเงินดิจิทัล",
+    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
+    "gateway_info": "ข้อมูลเกตเวย์",
+    "third_party_channel": "ช่องทางบุคคลที่สาม",
+    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

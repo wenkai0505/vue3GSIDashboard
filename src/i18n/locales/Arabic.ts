@@ -201,7 +201,7 @@ export default {
     "add_tag": "إضافة وسم جديد",
     "effective_time": "وقت السريان",
     "edit_payment": "تعديل طريقة الدفع",
-    "currency_and_limit_settings": "إعدادات العملة والحدود",
+    "limit_settings": "إعدادات العملة والحدود",
     "supported_currencies": "العملات المدعومة",
     "deposit_limit": "حد الإيداع",
     "withdrawal_limit": "حد السحب",
@@ -1550,7 +1550,8 @@ export default {
     "link_opening_method": "",
     "add_block": "",
     "click_or_drag_to_add": "",
-    "text_editor": ""
+    "text_editor": "",
+    "main_floating_icon": "الرمز العائم الرئيسي"
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1978,7 +1979,6 @@ export default {
     "deposit": "إيداع",
     "withdrawal": "سحب",
     "fund_method": "نوع المعاملة",
-    "bank_transfer": "تحويل بنكي",
     "qr_code": "رمز QR",
     "e_wallets": "محافظ إلكترونية",
     "apple_pay": "Apple Pay",

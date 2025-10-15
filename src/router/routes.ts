@@ -2432,6 +2432,64 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/CashFlow/PaymentTypeManagement/",
+            component: () => import("pages/CashFlow/PaymentTypeManagement.vue"),
+            meta: {
+              breadcrumb: [{ name: "支付類型管理", i18nKey: "menu.payment_type_management", link: "/" }],
+              icon: "settings",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_CASH_FLOW]
+            },
+            children: [
+              {
+                path: "",
+                name: "PaymentTypeManagement",
+                component: () => import("pages/CashFlow/PaymentTypeManagement.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/CashFlow/CashFlowMerchantManagement/",
+            component: () => import("pages/CashFlow/CashFlowMerchantManagement/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "金流商戶管理", i18nKey: "menu.cash_flow_merchant_management", link: "/" }],
+              icon: "store",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_CASH_FLOW]
+            },
+            children: [
+              {
+                path: "",
+                name: "CashFlowMerchantManagement",
+                component: () => import("pages/CashFlow/CashFlowMerchantManagement.vue"),
+                meta: {}
+              },
+              {
+                path: "add",
+                name: "CashFlowMerchantManagementAdd",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CashFlow/CashFlowMerchantManagement/Setting.vue")
+                },
+                meta: {
+                  backRouteName: "CashFlowMerchantManagement"
+                }
+              },
+              {
+                path: "edit/:payment_gateway_name",
+                name: "CashFlowMerchantManagementEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CashFlow/CashFlowMerchantManagement/Setting.vue")
+                },
+                meta: {
+                  backRouteName: "CashFlowMerchantManagement"
+                }
+              }
+            ]
           }
         ]
       },

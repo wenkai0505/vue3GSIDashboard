@@ -201,7 +201,7 @@ export default {
     "add_tag": "",
     "effective_time": "",
     "edit_payment": "",
-    "currency_and_limit_settings": "",
+    "limit_settings": "",
     "supported_currencies": "",
     "deposit_limit": "",
     "withdrawal_limit": "",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
-    "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency"
+    "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
+    "payment_type_management": "Pamamahala ng Uri ng Bayad",
+    "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant"
   },
   "btn": {
     "query": "",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "",
     "add_block": "",
     "click_or_drag_to_add": "",
-    "text_editor": ""
+    "text_editor": "",
+    "main_floating_icon": ""
   },
   "action_type": {
     "deposit": "",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
-    "bank_transfer": "",
+    "bank_transfer": "Bank Transfer",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
-    "withdraw_enabled": ""
+    "withdraw_enabled": "",
+    "deposit_type": "Uri ng Deposito",
+    "withdrawal_type": "Uri ng Pag-withdraw",
+    "third_party_payment": "Bayad ng Ikatlong Partido",
+    "crypto_transfer": "Crypto Transfer",
+    "crypto_third_party": "Ikatlong Partido ng Cryptocurrency",
+    "gateway_info": "Impormasyon ng Gateway",
+    "third_party_channel": "Ikatlong Partido ng Channel",
+    "crypto_channel": "Ikatlong Partido ng Cryptocurrency"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

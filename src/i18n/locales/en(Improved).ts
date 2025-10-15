@@ -201,7 +201,7 @@ export default {
     "add_tag": "",
     "effective_time": "",
     "edit_payment": "",
-    "currency_and_limit_settings": "",
+    "limit_settings": "",
     "supported_currencies": "",
     "deposit_limit": "",
     "withdrawal_limit": "",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO Configuration",
     "tracking_code_configuration": "Tracking Code Setup",
     "kyc_verification": "",
-    "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings"
+    "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings",
+    "payment_type_management": "Management of Payment Types",
+    "cash_flow_merchant_management": "Management of Merchant Cash Flow"
   },
   "btn": {
     "query": "",
@@ -1550,7 +1552,8 @@ export default {
     "link_opening_method": "How to Open the Link",
     "add_block": "Add a New Section",
     "click_or_drag_to_add": "Click or drag to create",
-    "text_editor": "Rich Text Editor"
+    "text_editor": "Rich Text Editor",
+    "main_floating_icon": ""
   },
   "action_type": {
     "deposit": "",
@@ -1978,7 +1981,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
-    "bank_transfer": "",
+    "bank_transfer": "Transfer via Bank",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2112,7 +2115,15 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
-    "withdraw_enabled": ""
+    "withdraw_enabled": "",
+    "deposit_type": "Type of Deposit",
+    "withdrawal_type": "Type of Withdrawal",
+    "third_party_payment": "Payment via Third Party",
+    "crypto_transfer": "Transfer of Cryptocurrency",
+    "crypto_third_party": "Third Party for Cryptocurrency",
+    "gateway_info": "Information on Payment Gateway",
+    "third_party_channel": "Channel for Third Party",
+    "crypto_channel": "Channel for Cryptocurrency"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

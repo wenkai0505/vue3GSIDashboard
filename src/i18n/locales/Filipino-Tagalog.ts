@@ -201,7 +201,7 @@ export default {
     "add_tag": "",
     "effective_time": "",
     "edit_payment": "",
-    "currency_and_limit_settings": "",
+    "limit_settings": "",
     "supported_currencies": "",
     "deposit_limit": "",
     "withdrawal_limit": "",
@@ -1550,7 +1550,8 @@ export default {
     "link_opening_method": "",
     "add_block": "",
     "click_or_drag_to_add": "",
-    "text_editor": ""
+    "text_editor": "",
+    "main_floating_icon": ""
   },
   "action_type": {
     "deposit": "",
@@ -1978,7 +1979,6 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
-    "bank_transfer": "",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",

@@ -1115,6 +1115,8 @@ export type GatewayItemDetail = GatewayConfig & {
   crypto?: number
   extra_remark: GatewayExtraItem[]
   support_method_type: number
+  payment_gateway_name?: string
+  payment_gateway_channel_code?: string
 }
 
 export type cashFlowItem = {
@@ -2295,4 +2297,88 @@ export type GetGatewaySetting = {
    * 2:三方支付, 6: 額外通道, 7:虛擬幣三方
    */
   type: number
+}
+
+export type GetGatewayMerchant = {
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳 7:虛擬幣三方
+   */
+  type?: number
+}
+
+export type GetGatewayConnection = {
+  offset: number
+  payment_gateway_name?: string
+  size: number
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳, 7:虛擬幣三方
+   */
+  type?: number
+}
+
+export type GetGatewayConfig = {
+  /**
+   * 商戶名稱
+   */
+  payment_gateway_name?: string[]
+}
+
+export type PostGatewayConnection = {
+  /**
+   * 名稱
+   */
+  name: string
+  /**
+   * 根據 取得商戶欄位設定 呈現
+   */
+  payload: Record<string, any>
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳, 6: 外部通道, 7:虛擬幣三方
+   */
+  type: number
+}
+
+export type GetGatewayConnectionByPaymentGatewayName = {
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
+  /**
+   * 金流商戶渠道
+   */
+  payment_gateway_channel_code: string
+}
+
+export type PutGatewayConnection = {
+  /**
+   * 名稱
+   */
+  name: string
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
+  /**
+   * 根據 取得商戶欄位設定 呈現
+   */
+  payload: Record<string, any>
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳, 6: 外部通道, 7:虛擬幣三方
+   */
+  type: number
+}
+
+export type DeleteGatewayConnection = {
+  /**
+   * 金流商戶渠道
+   */
+  payment_gateway_channel_code: string
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
 }

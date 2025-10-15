@@ -201,7 +201,7 @@ export default {
     "add_tag": "टैग जोड़ें",
     "effective_time": "प्रभावी समय",
     "edit_payment": "भुगतान संपादित करें",
-    "currency_and_limit_settings": "मुद्रा और सीमा सेटिंग्स",
+    "limit_settings": "मुद्रा और सीमा सेटिंग्स",
     "supported_currencies": "समर्थित मुद्राएं",
     "deposit_limit": "जमा सीमा",
     "withdrawal_limit": "निकासी सीमा",
@@ -1550,7 +1550,8 @@ export default {
     "link_opening_method": "",
     "add_block": "",
     "click_or_drag_to_add": "",
-    "text_editor": ""
+    "text_editor": "",
+    "main_floating_icon": "मुख्य तैरता आइकन"
   },
   "action_type": {
     "deposit": "जमा",
@@ -1978,7 +1979,6 @@ export default {
     "deposit": "जमा करें",
     "withdrawal": "निकासी",
     "fund_method": "निधि विधि",
-    "bank_transfer": "बैंक हस्तांतरण",
     "qr_code": "क्यूआर कोड",
     "e_wallets": "ई-वॉलेट्स",
     "apple_pay": "एप्पल पे",

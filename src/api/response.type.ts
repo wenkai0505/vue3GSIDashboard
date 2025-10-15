@@ -134,6 +134,8 @@ export type GetSettings = {
   is_bulk_data: number
   agent_code: string
   bo_ai_helper: number
+  payment_deposit_allowed_type?: number[] | string
+  payment_withdraw_allowed_type?: number[] | string
   auto_be_shareholder: number
 }
 
@@ -1460,6 +1462,8 @@ export type GatewayItem = {
   agent_count: number
   operational_status: boolean
   logo_image_id: number
+  payment_gateway_name?: string
+  payment_gateway_channel_code?: string
 }
 
 export type GetGatewayList = GatewayItem[]
@@ -2823,3 +2827,38 @@ export type GatewaySettingItem = {
 }
 
 export type GetGatewaySetting = GatewaySettingItem[]
+
+export type GatewayMerchantItem = {
+  name: string
+  type: number
+}
+
+export type GetGatewayMerchant = GatewayMerchantItem[]
+
+export type GatewayConnectionItem = {
+  name: string
+  payment_gateway_channel_code: string
+  payment_gateway_name: string
+  type: number
+}
+
+export type GetGatewayConnection = BaseList<GatewayConnectionItem[]>
+
+export type GatewayConfigField = {
+  column_name: string
+  column_type: string
+  default_value: string
+  is_editable: boolean
+  is_required: boolean
+  is_show: boolean
+}
+
+export type GetGatewayConfig = Record<string, GatewayConfigField>
+
+export type GatewayConnectionDetail = {
+  name: string
+  payload: Record<string, any>
+  payment_gateway_channel_code: string
+  payment_gateway_name: string
+  type: number
+}
