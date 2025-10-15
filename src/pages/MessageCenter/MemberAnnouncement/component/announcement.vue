@@ -11,7 +11,7 @@
         map-options
         outlined
         class="flex-1"
-        :disable="typeDisable"
+        :disable="isEdit"
       />
       <div>{{ $t("table_header.announcement_time") }}</div>
       <DateTimePicker
@@ -253,7 +253,7 @@
       required: false,
       default: () => []
     },
-    typeDisable: {
+    isEdit: {
       type: Boolean,
       required: false,
       default: false
@@ -325,13 +325,12 @@
     await getMember("")
 
     if (form.value.start_time !== "") {
-      const startTimestamp = (form.value.start_time as number) * 1000 // 将秒转换为毫秒
-      const endTimestamp = (form.value.end_time as number) * 1000
-
-      dateTimeSelector.from = format(new Date(startTimestamp), "yyyy-MM-dd")
-      dateTimeSelector.to = format(new Date(endTimestamp), "yyyy-MM-dd")
-      dateTimeSelector.fromHms = format(startTimestamp, "HH:mm:ss")
-      dateTimeSelector.toHms = format(endTimestamp, "HH:mm:ss")
+      dateTimeSelector.from = format(form.value.start_time, "yyyy-MM-dd")
+      dateTimeSelector.fromHms = format(form.value.start_time, "HH:mm:ss")
+    }
+    if (form.value.end_time !== "") {
+      dateTimeSelector.to = format(form.value.end_time, "yyyy-MM-dd")
+      dateTimeSelector.toHms = format(form.value.end_time, "HH:mm:ss")
     }
 
     if (form.value.member_mode === "false") {

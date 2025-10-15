@@ -28,14 +28,8 @@ export const getMemberAnnouncementType = async () => {
 export const addMemberAnnouncement = async (params: Request.AddMemberAnnouncement) => {
   let payload = {
     type: params.type,
-    start_time:
-      typeof params.start_time === "string"
-        ? getTime(parse(params.start_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
-        : params.start_time,
-    end_time:
-      typeof params.end_time === "string"
-        ? getTime(parse(params.end_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
-        : params.end_time,
+    start_time: params.start_time,
+    end_time: params.end_time,
     enable: 1,
     details: params.details,
     target_member_ids: params.target_member_ids,
@@ -47,17 +41,12 @@ export const addMemberAnnouncement = async (params: Request.AddMemberAnnouncemen
   })
 }
 export const updateMemberAnnouncement = async (params: Request.AddMemberAnnouncement) => {
+  console.log("updateMemberAnnouncement", params)
   let payload = {
     id: params.id,
     type: params.type,
-    start_time:
-      typeof params.start_time === "string"
-        ? getTime(parse(params.start_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
-        : params.start_time,
-    end_time:
-      typeof params.end_time === "string"
-        ? getTime(parse(params.end_time, "yyyy-MM-dd HH:mm:ss", new Date())) / 1000
-        : params.end_time,
+    start_time: params.start_time,
+    end_time: params.end_time,
     enable: 1,
     details: params.details,
     target_member_ids: params.target_member_ids,
@@ -91,13 +80,15 @@ export const putMemberAnnouncementToggle = async (params: { announcement_id: num
 }
 
 export const getMemberAnnouncementList = async (params: Request.GetAnnouncementList) => {
+  console.log("getMemberAnnouncementList", params)
   const { genTimeFormat } = useCommon()
+  // genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false)
   const payload = {
     type: params.announcementType,
     key_word: params.title,
     target_member_id: params.displayObjectType,
-    start_time: Math.floor(params.start / 1000),
-    end_time: Math.floor(params.end / 1000),
+    start_time: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_time: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size,
     enable: 0
@@ -121,8 +112,8 @@ export const getAnnouncementList = async (params: Request.GetAnnouncementList) =
   const payload = {
     type: params.announcementType,
     target: params.displayObjectType,
-    start_date: format(parseInt(params.start as any), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end_date: format(parseInt(params.end as any), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
     title: params.keyword,
     enabled: params.enable
   }

@@ -7,7 +7,7 @@
         <!-- <q-card-section>
           <div class="text-h5 text-bold text-dark">{{ $t("common.editorial_member_notice") }}</div>
         </q-card-section> -->
-        <announcement v-if="!spinShow" typeDisable></announcement>
+        <announcement v-if="!spinShow" isEdit></announcement>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
             {{ $t("btn.cancel") }}
@@ -38,7 +38,6 @@
   import { useS3Upload } from "src/composables/useS3Upload"
   import { useFileStore } from "src/stores/fileStore"
   import { ANNOUNCEMENT_DISPLAY_TYPE } from "src/utils/constants"
-
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -65,8 +64,8 @@
       .then(() => {
         let data = tableData.value as Response.GetMemberAnnouncementDetail
         form.value.type = data.type
-        form.value.start_time = data.start_time
-        form.value.end_time = data.end_time
+        form.value.start_time = typeof data.start_time === "number" ? data.start_time * 1000 : data.start_time
+        form.value.end_time = typeof data.end_time === "number" ? data.end_time * 1000 : data.end_time
 
         if (data.target_members.length) {
           form.value.member_mode = "false"
