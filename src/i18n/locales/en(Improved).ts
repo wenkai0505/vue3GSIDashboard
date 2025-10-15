@@ -503,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "Announcement Hub",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -611,7 +612,8 @@ export default {
     "agent_commission_report": "",
     "seo_settings": "SEO Configuration",
     "tracking_code_configuration": "Tracking Code Setup",
-    "kyc_verification": ""
+    "kyc_verification": "",
+    "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings"
   },
   "btn": {
     "query": "",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "How to Open the Link",
     "add_block": "Add a New Section",
     "click_or_drag_to_add": "Click or drag to create",
-    "text_editor": "Rich Text Editor"
+    "text_editor": "Rich Text Editor",
+    "main_floating_icon": ""
   },
   "action_type": {
     "deposit": "",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "Choose a display method",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2693,7 +2698,8 @@ export default {
     "verification_expired": "",
     "locked": "",
     "suspended": "",
-    "expired": ""
+    "expired": "",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "",
     "P_DEPOSIT_DISABLED": "",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": ""
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
+    "P_WITHDRAWAL_DISABLED": ""
   }
 };

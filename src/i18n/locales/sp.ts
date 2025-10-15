@@ -503,6 +503,7 @@ export default {
     "notification_record": "Registro de notificaciones",
     "member_info": "Información para miembros",
     "member_announcement": "Anuncio de miembro",
+    "announcement_center": "Centro de anuncios",
     "withdraw_setting": "Configuración de retirada",
     "transaction_report": "Registro de transacciones",
     "commision_report": "Registro de reembolsos",
@@ -611,14 +612,15 @@ export default {
     "agent_commission_report": "Informe de comisión de agentes",
     "seo_settings": "Configuración relacionada con SEO",
     "tracking_code_configuration": "Configuración del código de seguimiento",
-    "kyc_verification": "Verificación KYC"
+    "kyc_verification": "Verificación KYC",
+    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas"
   },
   "btn": {
     "query": "parámetros",
     "search": "Buscar en",
     "reset": "Reiniciar",
     "edit": "Editar",
-    "detail": "Detalle",
+    "detail": "Detalles",
     "login": "INICIAR SESIÓN",
     "logout": "Cerrar sesión",
     "join": "ÚNETE AHORA",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "Método de apertura de enlace",
     "add_block": "Añadir bloque",
     "click_or_drag_to_add": "Haz clic o arrastra para añadir",
-    "text_editor": "Editor de texto"
+    "text_editor": "Editor de texto",
+    "main_floating_icon": "Icono flotante principal"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "Ingrese más de cuatro caracteres para el número de cuenta. Los caracteres especiales como ( ) / ' * # están prohibidos. Ingrese más de cuatro caracteres para la contraseña. Se prohíbe el uso de caracteres especiales como ( ) / ' * #.",
     "pictures_not_uploaded": "No se han subido imágenes.",
     "please_enter_date": "Ingrese la fecha.",
+    "please_select_a_display_mode": "Selecciona un modo de visualización",
     "lower_than_the_previous_level": "El importe del umbral no puede ser inferior al nivel anterior.",
     "bonus_cannot_be_0": "El bono no puede ser 0",
     "amount_cannot_be_0": "El monto no puede ser 0",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "Diario",
     "realtime": "En tiempo real",
     "agent_commission_ratio_setting": "Configuración de proporción de comisión",
-    "deposit_allowed": "Si se puede depositar"
+    "deposit_allowed": "Si se puede depositar",
+    "withdraw_enabled": "Si se puede retirar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2693,7 +2698,8 @@ export default {
     "verification_expired": "Verificación caducada",
     "locked": "Bloqueado",
     "suspended": "Suspendido",
-    "expired": "Caducado"
+    "expired": "Caducado",
+    "under_review": "Procesando"
   },
   "progress_status": {
     "not_started": "No iniciado",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "El rango de fechas de búsqueda excede el límite de ? meses",
     "P_DEPOSIT_DISABLED": "Los miembros no pueden depositar",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "El número de imágenes KYC ha alcanzado el límite superior",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "El monto del primer depósito no cumple con los requisitos"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "El monto del primer depósito no cumple con los requisitos",
+    "P_WITHDRAWAL_DISABLED": "Los miembros no pueden retirar"
   }
 };

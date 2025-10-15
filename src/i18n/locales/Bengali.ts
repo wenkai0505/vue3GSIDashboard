@@ -503,6 +503,7 @@ export default {
     "notification_record": "নোটিফিকেশন রেকর্ড",
     "member_info": "সদস্য তথ্য",
     "member_announcement": "সদস্য বিজ্ঞপ্তি",
+    "announcement_center": "ঘোষণা কেন্দ্র",
     "withdraw_setting": "উত্তোলন সেটিং",
     "transaction_report": "লেনদেন রিপোর্ট",
     "commision_report": "কমিশন রিপোর্ট",
@@ -611,7 +612,8 @@ export default {
     "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
-    "kyc_verification": "KYC যাচাই"
+    "kyc_verification": "KYC যাচাই",
+    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "লিঙ্ক খোলার পদ্ধতি",
     "add_block": "নতুন ব্লক যোগ করুন",
     "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
-    "text_editor": "টেক্সট এডিটর"
+    "text_editor": "টেক্সট এডিটর",
+    "main_floating_icon": "প্রধান ভাসমান আইকন"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "এজেন্ট পাসওয়ার্ড প্রবেশ ভুল",
     "pictures_not_uploaded": "ছবি আপলোড হয়নি",
     "please_enter_date": "অনুগ্রহ করে তারিখ প্রবেশ করুন",
+    "please_select_a_display_mode": "দয়া করে প্রদর্শনের ধরন নির্বাচন করুন",
     "lower_than_the_previous_level": "পূর্ববর্তী স্তরের থেকে কম হতে পারবে না",
     "bonus_cannot_be_0": "বোনাস ০ হতে পারবে না",
     "amount_cannot_be_0": "পরিমাণ ০ হতে পারবে না",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
-    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা",
+    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2693,7 +2698,8 @@ export default {
     "verification_expired": "যাচাই মেয়াদোত্তীর্ণ",
     "locked": "লক করা হয়েছে",
     "suspended": "স্থগিত",
-    "expired": "মেয়াদোত্তীর্ণ"
+    "expired": "মেয়াদোত্তীর্ণ",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",
@@ -2834,10 +2840,10 @@ export default {
     "RECORD_NOT_EXISTS": "রেকর্ড বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "সম্পদ লক করা হয়",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি৷",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
     "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান চেক",
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত সীমা ছাড়িয়ে গেছে",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ আমানতের পরিমাণ: অনুমোদিত পরিসীমা ছাড়িয়ে গেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
     "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ছবির সংখ্যা ঊর্ধ্বসীমায় পৌঁছেছে",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না",
+    "P_WITHDRAWAL_DISABLED": "সদস্যরা উত্তোলন করতে পারবেন না"
   }
 };

@@ -503,6 +503,7 @@ export default {
     "notification_record": "通知記錄",
     "member_info": "會員訊息",
     "member_announcement": "會員公告",
+    "announcement_center": "公告中心",
     "withdraw_setting": "取款設定",
     "transaction_report": "交易紀錄",
     "commision_report": "返水紀錄",
@@ -611,14 +612,15 @@ export default {
     "agent_commission_report": "代理佣金報表",
     "seo_settings": "SEO相關設定",
     "tracking_code_configuration": "追蹤代碼配置",
-    "kyc_verification": "KYC驗證"
+    "kyc_verification": "KYC驗證",
+    "crypto_exchange_rate_settings": "虛擬貨幣匯率設定"
   },
   "btn": {
     "query": "篩選",
     "search": "查詢",
     "reset": "重設",
     "edit": "編輯",
-    "detail": "檢視",
+    "detail": "詳情",
     "login": "登入",
     "logout": "登出",
     "join": "註冊",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "連結開啟方式",
     "add_block": "新增區塊",
     "click_or_drag_to_add": "點擊或拖曳即可新增",
-    "text_editor": "文字編輯器"
+    "text_editor": "文字編輯器",
+    "main_floating_icon": "主懸浮icon"
   },
   "action_type": {
     "deposit": "存款",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "密碼請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "pictures_not_uploaded": "有圖片未上傳",
     "please_enter_date": "請輸入日期",
+    "please_select_a_display_mode": "請選擇顯示方式",
     "lower_than_the_previous_level": "門檻金額不可低於上一級",
     "bonus_cannot_be_0": "獎金不可為0",
     "amount_cannot_be_0": "金額不可為0",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "每日",
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
-    "deposit_allowed": "可否存款"
+    "deposit_allowed": "可否存款",
+    "withdraw_enabled": "可否出款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2693,7 +2698,8 @@ export default {
     "verification_expired": "驗證過期",
     "locked": "已鎖定",
     "suspended": "已暫停",
-    "expired": "已過期"
+    "expired": "已過期",
+    "under_review": "處理中"
   },
   "progress_status": {
     "not_started": "未開始",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "搜尋日期區間超過?月限制",
     "P_DEPOSIT_DISABLED": "會員不可入款",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 圖片數量達到上限",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金額不符合要求"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金額不符合要求",
+    "P_WITHDRAWAL_DISABLED": "您的帳號暫時無法申請出款，請聯繫客服"
   }
 };

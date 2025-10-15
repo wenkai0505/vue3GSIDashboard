@@ -503,6 +503,7 @@ export default {
     "notification_record": "Notification Record",
     "member_info": "Member infos",
     "member_announcement": "Member Announcement",
+    "announcement_center": "Announcement Center",
     "withdraw_setting": "Withdrawal settings",
     "transaction_report": "Transaction record",
     "commision_report": "Rebate record",
@@ -611,14 +612,15 @@ export default {
     "agent_commission_report": "Agent Commission Report",
     "seo_settings": "SEO Settings",
     "tracking_code_configuration": "Tracking Code Configuration",
-    "kyc_verification": "KYC Verification"
+    "kyc_verification": "KYC Verification",
+    "crypto_exchange_rate_settings": "Crypto Rate Settings"
   },
   "btn": {
     "query": "params",
     "search": "Search",
     "reset": "Reset",
     "edit": "Edit",
-    "detail": "Detail",
+    "detail": "Details",
     "login": "LOGIN",
     "logout": "Logout",
     "join": "JOIN NOW",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "Link Opening Method",
     "add_block": "Add Block",
     "click_or_drag_to_add": "Click or drag to add",
-    "text_editor": "Text Editor"
+    "text_editor": "Text Editor",
+    "main_floating_icon": "Main floating icon"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "Please enter more than four characters for the password. Special characters such as ( ) / ' * # are prohibited.",
     "pictures_not_uploaded": "There are pictures not uploaded",
     "please_enter_date": "Please enter date",
+    "please_select_a_display_mode": "Please select a display mode",
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
     "bonus_cannot_be_0": "Bonus cannot be 0",
     "amount_cannot_be_0": "The amount cannot be 0",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "Daily",
     "realtime": "Real-time",
     "agent_commission_ratio_setting": "Commission Ratio Setting",
-    "deposit_allowed": "Deposit Allowed"
+    "deposit_allowed": "Deposit Allowed",
+    "withdraw_enabled": "Withdraw Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2443,7 +2448,7 @@ export default {
     "unsubmitted": "Unsubmitted",
     "pending _review": "Pending Review",
     "approved": "Approved",
-    "rejecteds": "Rejected"
+    "rejecteds": "Disapproved"
   },
   "kyc_common": {
     "title": "Title",
@@ -2478,10 +2483,10 @@ export default {
     "remark_for_member": "Remark for Member",
     "KYC_review": "KYC Review",
     "not_submitted": "Not submitted",
-    "pending_review": "Pending review",
+    "pending_review": "Pending",
     "under_review": "Under review",
     "approved": "Approved",
-    "rejected": "Rejected"
+    "rejected": "Disapproved"
   },
   "website_settings_reg": {
     "account": "Account",
@@ -2689,11 +2694,12 @@ export default {
     "success": "Success",
     "failed": "Failed",
     "approved": "Approved",
-    "rejected": "Rejected",
+    "rejected": "Disapproved",
     "verification_expired": "Verification Expired",
     "locked": "Locked",
     "suspended": "Suspended",
-    "expired": "Expired"
+    "expired": "Expired",
+    "under_review": "Under Review"
   },
   "progress_status": {
     "not_started": "Not Started",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "The search date range exceeds the ? month limit",
     "P_DEPOSIT_DISABLED": "Members cannot deposit",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "The number of KYC images has reached the upper limit",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "The first deposit amount does not meet the requirements"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "The first deposit amount does not meet the requirements",
+    "P_WITHDRAWAL_DISABLED": "Members cannot withdraw"
   }
 };

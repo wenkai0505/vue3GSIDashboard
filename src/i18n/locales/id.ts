@@ -503,6 +503,7 @@ export default {
     "notification_record": "Rekaman Pemberitahuan",
     "member_info": "Informasi Anggota",
     "member_announcement": "Pengumuman Anggota",
+    "announcement_center": "Pusat Pengumuman",
     "withdraw_setting": "Pengaturan Penarikan",
     "transaction_report": "Rekaman Transaksi",
     "commision_report": "Rekaman Rebat",
@@ -611,7 +612,8 @@ export default {
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
-    "kyc_verification": "Verifikasi KYC"
+    "kyc_verification": "Verifikasi KYC",
+    "crypto_exchange_rate_settings": ""
   },
   "btn": {
     "query": "parameter",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "Cara Membuka Tautan",
     "add_block": "Tambah Blok",
     "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
-    "text_editor": "Editor Teks"
+    "text_editor": "Editor Teks",
+    "main_floating_icon": "Ikon mengambang utama"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "Harap masukkan lebih dari empat karakter untuk kata sandi. Karakter khusus seperti ( ) / ' * # dilarang.",
     "pictures_not_uploaded": "Ada gambar yang belum diunggah",
     "please_enter_date": "Harap masukkan tanggal",
+    "please_select_a_display_mode": "Pilih mode tampilan",
     "lower_than_the_previous_level": "Jumlah ambang batas tidak boleh lebih rendah dari level sebelumnya",
     "bonus_cannot_be_0": "Bonus tidak boleh 0",
     "amount_cannot_be_0": "Jumlah tidak boleh 0",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "Harian",
     "realtime": "Waktu nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Bisa deposit atau tidak"
+    "deposit_allowed": "Bisa deposit atau tidak",
+    "withdraw_enabled": "Bisa withdraw atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2693,7 +2698,8 @@ export default {
     "verification_expired": "Verifikasi Kedaluwarsa",
     "locked": "Terkunci",
     "suspended": "Ditangguhkan",
-    "expired": "Kedaluwarsa"
+    "expired": "Kedaluwarsa",
+    "under_review": "Sedang diproses"
   },
   "progress_status": {
     "not_started": "Belum Dimulai",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Rentang tanggal pencarian melebihi batas ? bulan",
     "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Jumlah gambar KYC telah mencapai batas atas",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan",
+    "P_WITHDRAWAL_DISABLED": "Anggota tidak dapat menarik"
   }
 };

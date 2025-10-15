@@ -503,6 +503,7 @@ export default {
     "notification_record": "通知記録",
     "member_info": "会員メッセージ",
     "member_announcement": "会員公告",
+    "announcement_center": "お知らせセンター",
     "withdraw_setting": "出金設定",
     "transaction_report": "取引記録",
     "commision_report": "リベート記録",
@@ -611,14 +612,15 @@ export default {
     "agent_commission_report": "代理手数料レポート",
     "seo_settings": "SEO関連設定",
     "tracking_code_configuration": "トラッキングコード設定",
-    "kyc_verification": "KYC認証"
+    "kyc_verification": "KYC認証",
+    "crypto_exchange_rate_settings": "仮想通貨の為替レート設定"
   },
   "btn": {
     "query": "フィルター",
     "search": "検索",
     "reset": "リセット",
     "edit": "編集",
-    "detail": "表示",
+    "detail": "詳細信息",
     "login": "ログイン",
     "logout": "ログアウト",
     "join": "登録",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "リンクの開き方",
     "add_block": "新しいブロックを追加",
     "click_or_drag_to_add": "クリックまたはドラッグして追加",
-    "text_editor": "テキストエディタ"
+    "text_editor": "テキストエディタ",
+    "main_floating_icon": "メインフローティングアイコン"
   },
   "action_type": {
     "deposit": "入金",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "パスワードは4文字以上で入力してください。特殊文字 ( ) / ' * # は使用できません",
     "pictures_not_uploaded": "画像がアップロードされていない項目があります",
     "please_enter_date": "日付を入力してください",
+    "please_select_a_display_mode": "表示方法を選択してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
     "bonus_cannot_be_0": "ボーナスを0にすることはできません",
     "amount_cannot_be_0": "金額を0にすることはできません",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "毎日",
     "realtime": "リアルタイム",
     "agent_commission_ratio_setting": "手数料比率設定",
-    "deposit_allowed": "入金可能か"
+    "deposit_allowed": "入金可能か",
+    "withdraw_enabled": "出金可能か"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2693,7 +2698,8 @@ export default {
     "verification_expired": "検証期限切れ",
     "locked": "ロック済み",
     "suspended": "一時停止",
-    "expired": "期限切れ"
+    "expired": "期限切れ",
+    "under_review": "処理中"
   },
   "progress_status": {
     "not_started": "未開始",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "検索期間が?か月の制限を超えています",
     "P_DEPOSIT_DISABLED": "会員は入金できません",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC画像の数が上限に達しました",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "初回入金額が要件を満たしていません"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "初回入金額が要件を満たしていません",
+    "P_WITHDRAWAL_DISABLED": "会員は出金できません"
   }
 };

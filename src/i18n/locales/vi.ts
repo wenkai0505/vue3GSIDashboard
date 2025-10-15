@@ -503,6 +503,7 @@ export default {
     "notification_record": "Bản ghi thông báo",
     "member_info": "Thông tin thành viên",
     "member_announcement": "Thông báo thành viên",
+    "announcement_center": "Trung tâm thông báo",
     "withdraw_setting": "Cài đặt rút tiền",
     "transaction_report": "Hồ sơ giao dịch",
     "commision_report": "Kỷ lục giảm giá",
@@ -611,7 +612,8 @@ export default {
     "agent_commission_report": "Báo cáo hoa hồng đại lý",
     "seo_settings": "Cài đặt liên quan đến SEO",
     "tracking_code_configuration": "Cấu hình mã theo dõi",
-    "kyc_verification": "Xác minh KYC"
+    "kyc_verification": "Xác minh KYC",
+    "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử"
   },
   "btn": {
     "query": "thông số",
@@ -1548,7 +1550,8 @@ export default {
     "link_opening_method": "Cách mở liên kết",
     "add_block": "Thêm khối mới",
     "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
-    "text_editor": "Trình chỉnh sửa văn bản"
+    "text_editor": "Trình chỉnh sửa văn bản",
+    "main_floating_icon": "Biểu tượng nổi chính"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1820,6 +1823,7 @@ export default {
     "enter_agent_password_error": "Vui lòng nhập nhiều hơn bốn ký tự cho mật khẩu. Các ký tự đặc biệt như ( ) / ' * # đều bị cấm.",
     "pictures_not_uploaded": "Có hình ảnh chưa được tải lên",
     "please_enter_date": "Vui lòng nhập ngày",
+    "please_select_a_display_mode": "Vui lòng chọn cách hiển thị",
     "lower_than_the_previous_level": "Số ngưỡng không thể thấp hơn mức trước đó",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "amount_cannot_be_0": "Số tiền không thể bằng 0",
@@ -2108,7 +2112,8 @@ export default {
     "daily": "Hàng ngày",
     "realtime": "Thời gian thực",
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
-    "deposit_allowed": "Có thể nạp không"
+    "deposit_allowed": "Có thể nạp không",
+    "withdraw_enabled": "Có thể rút không"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2693,7 +2698,8 @@ export default {
     "verification_expired": "Xác minh đã hết hạn",
     "locked": "Đã khóa",
     "suspended": "Bị tạm dừng",
-    "expired": "Hết hạn"
+    "expired": "Hết hạn",
+    "under_review": "Đang xử lý"
   },
   "progress_status": {
     "not_started": "Chưa bắt đầu",
@@ -2871,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Phạm vi ngày tìm kiếm vượt quá giới hạn tháng ?",
     "P_DEPOSIT_DISABLED": "Thành viên không thể gửi tiền",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Số lượng hình ảnh KYC đã đạt đến giới hạn trên",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu",
+    "P_WITHDRAWAL_DISABLED": "Thành viên không thể rút tiền"
   }
 };

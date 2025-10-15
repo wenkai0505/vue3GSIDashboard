@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
     "bank": "",
@@ -262,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -378,6 +380,11 @@ export default {
     "add": "Magdagdag",
     "subtract": "Bawasan",
     "current_times": "Kasalukuyang Oras",
+    "free_round_active": "",
+    "free_round_closed": "",
+    "betting_threshold": "",
+    "reward": "",
+    "deposit_threshold": "",
     "below_limit": "",
     "above_limit": "",
     "waring_below_tip": "",
@@ -496,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -596,12 +604,16 @@ export default {
     "product_management_image": "",
     "category_management": "",
     "invitation_roulette_adjustment": "Pagsasaayos ng Pag-ikot ng Roulette",
+    "free_round": "",
     "free_game": "Libreng Laro",
     "alert_settings": "Mga Setting ng Babala",
     "sort_settings": "Sıralama Ayarları",
     "saba_page": "Sabah Zone",
     "agent_commission_report": "",
-    "kyc_verification": ""
+    "seo_settings": "",
+    "tracking_code_configuration": "",
+    "kyc_verification": "",
+    "crypto_exchange_rate_settings": ""
   },
   "btn": {
     "query": "",
@@ -789,6 +801,7 @@ export default {
     "withdraw_number": "",
     "member_frozen_status": "",
     "title": "",
+    "announcement_type": "",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -875,6 +888,9 @@ export default {
     "product_game_name": "",
     "issue": "Isyu",
     "player_betting_status": "",
+    "betting_amount_per_line": "",
+    "end_time": "",
+    "start_time": "",
     "uid": "UID"
   },
   "table_header": {
@@ -1355,12 +1371,16 @@ export default {
     "spin_count_after": "Bilang ng Pag-ikot Pagkatapos ng Pagbabago",
     "change_at": "Oras ng Pagbabago",
     "platform_currency": "",
+    "given_time": "",
+    "used": "",
     "bet_source": "Pinagmulan ng Pusta",
     "alert_interval": "Agwat ng Babala",
     "alert_lower_limit": "Lower Limit ng Babala",
     "alert_upper_limit": "Upper Limit ng Babala",
     "notification_content": "Laman ng Abiso",
     "exclusion_list": "Lista ng Mga Ibubukod",
+    "prize_distribution_type": "",
+    "wallet": "",
     "freeze": "",
     "alarm_time": "",
     "alarm_content": "",
@@ -1369,7 +1389,20 @@ export default {
     "lock_time": "Oras ng Pag-lock",
     "locked_account": "Nakalock na Account"
   },
-  "seo": {},
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1498,7 +1531,27 @@ export default {
     "add_category": "",
     "add_product": "",
     "product_category": "",
-    "apply_language": ""
+    "apply_language": "",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "",
+    "title_text": "",
+    "page_title": "",
+    "display_count": "",
+    "number_of_rows": "",
+    "items_per_row": "",
+    "title": "",
+    "display_mode": "",
+    "type": "",
+    "product": "",
+    "supplier_entrance": "",
+    "link_opening_method": "",
+    "add_block": "",
+    "click_or_drag_to_add": "",
+    "text_editor": "",
+    "main_floating_icon": ""
   },
   "action_type": {
     "deposit": "",
@@ -1770,6 +1823,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",
@@ -1813,6 +1867,12 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "",
     "error_code_332002": "",
+    "please_select_the_bet_amount": "",
+    "please_select_product": "",
+    "please_enter_the_number_of_gifts": "",
+    "please_select_game": "",
+    "please_enter_the_start_time": "",
+    "please_enter_the_end_time": "",
     "please_enter_lower_limit": "",
     "please_enter_upper_limit": "",
     "please_enter_notification_content": "",
@@ -2052,7 +2112,8 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2184,7 +2245,12 @@ export default {
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
   },
-  "announcement_display_type": {},
+  "announcement_display_type": {
+    "display_mode": "",
+    "show_full_content": "",
+    "image_display": "",
+    "marquee": ""
+  },
   "display_object_type": {
     "announcement type general": "",
     "announcement_type_game": "",
@@ -2629,9 +2695,11 @@ export default {
     "failed": "",
     "approved": "Naaprubahan",
     "rejected": "Tinanggihan",
+    "verification_expired": "",
     "locked": "Pag-expire ng Pag-verify",
     "suspended": "Tinanggihan",
-    "expired": "Sinuspinde"
+    "expired": "Sinuspinde",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",
@@ -2800,6 +2868,8 @@ export default {
     "TOTPNotEnabledErrorCode": "Hindi pinagana ang TOTP",
     "TOTPInvalidCodeErrorCode": "Error sa TOTP Code",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Naabot na ang limitasyon",
+    "start_time_cannot_be_greater_than_end_time": "",
+    "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "Di-wastong uri ng kahilingan",
     "P_OTP_ALREADY_VERIFIED": "Na-verify ang OTP",
     "P_OTP_NOT_FOUND": "Hindi nakita ang OTP",
@@ -2807,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Ang hanay ng petsa ng paghahanap ay lumampas sa ? limitasyon ng buwan",
     "P_DEPOSIT_DISABLED": "Ang mga miyembro ay hindi maaaring magdeposito",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Ang bilang ng mga larawan ng KYC ay umabot sa pinakamataas na limitasyon",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan",
+    "P_WITHDRAWAL_DISABLED": "Ang mga miyembro ay hindi maaaring magwithdraw"
   }
 };

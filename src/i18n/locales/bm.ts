@@ -151,6 +151,7 @@ export default {
     "mobile": "Mudah Alih",
     "desktop": "Desktop",
     "please_enter_content": "Sila Masukkan Kandungan",
+    "please_enter_the_image_url": "",
     "please_enter_link": "Sila masukkan pautan:",
     "withdrawal_method": "Kaedah Pengeluaran",
     "bank": "Bank",
@@ -262,6 +263,7 @@ export default {
     "game_list": "Senarai Permainan",
     "single_entry": "Kemasukan Tunggal",
     "please_enter_title": "Sila Masukkan Tajuk",
+    "please_upload_an_image": "",
     "export": "Eksport",
     "virtualSport": "Sukan Maya",
     "cardboard": "Papan Kad",
@@ -378,6 +380,9 @@ export default {
     "add": "Tambah",
     "subtract": "Mengurangi",
     "current_times": "Bilangan Semasa",
+    "free_round_active": "",
+    "free_round_closed": "",
+    "betting_threshold": "",
     "reward": "পুরস্কার",
     "deposit_threshold": "আমানত সীমা",
     "below_limit": "Dibawah had",
@@ -498,6 +503,7 @@ export default {
     "notification_record": "Rekod Pemberitahuan",
     "member_info": "Maklumat Ahli",
     "member_announcement": "Pengumuman Ahli",
+    "announcement_center": "",
     "withdraw_setting": "Tetapan Pengeluaran",
     "transaction_report": "Rekod Transaksi",
     "commision_report": "Rekod Rebat",
@@ -598,12 +604,16 @@ export default {
     "product_management_image": "Imej Akses Pengurusan Produk",
     "category_management": "Pengurusan Kategori",
     "invitation_roulette_adjustment": "Penyesuaian Pusing Roulette",
+    "free_round": "",
     "free_game": "Game Percuma",
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
     "saba_page": "Zon Sabah",
     "agent_commission_report": "Laporan Komisi Ejen",
-    "kyc_verification": "Pengesahan KYC"
+    "seo_settings": "",
+    "tracking_code_configuration": "",
+    "kyc_verification": "Pengesahan KYC",
+    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস"
   },
   "btn": {
     "query": "Parameter",
@@ -791,6 +801,7 @@ export default {
     "withdraw_number": "Nombor Pengeluaran",
     "member_frozen_status": "Larangan Pentadbir",
     "title": "Tajuk",
+    "announcement_type": "",
     "recommender": "Pencadang",
     "email": "Emel",
     "member_tag": "Tag Ahli",
@@ -877,6 +888,9 @@ export default {
     "product_game_name": "Nama Permainan",
     "issue": "Masalah",
     "player_betting_status": "Status Had Pertaruhan Kendiri Pemain",
+    "betting_amount_per_line": "",
+    "end_time": "",
+    "start_time": "",
     "uid": "UID"
   },
   "table_header": {
@@ -1357,12 +1371,16 @@ export default {
     "spin_count_after": "Putaran Setelah Perubahan",
     "change_at": "Waktu Perubahan",
     "platform_currency": "Mata Wang Platform",
+    "given_time": "",
+    "used": "",
     "bet_source": "Sumber Pertaruhan",
     "alert_interval": "Interval Amaran",
     "alert_lower_limit": "Had Bawah Amaran",
     "alert_upper_limit": "Had Atas Amaran",
     "notification_content": "Kandungan Pemberitahuan",
     "exclusion_list": "Senarai Pengecualian",
+    "prize_distribution_type": "",
+    "wallet": "",
     "freeze": "Beku",
     "alarm_time": "Waktu Amaran",
     "alarm_content": "Kandungan Amaran",
@@ -1371,7 +1389,20 @@ export default {
     "lock_time": "Waktu Kunci",
     "locked_account": "Akaun Terkunci"
   },
-  "seo": {},
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
   "message": {
     "success": "Berjaya",
     "edit_success": "Edit Berjaya",
@@ -1500,7 +1531,27 @@ export default {
     "add_category": "Tambah Kategori",
     "add_product": "Tambah Produk",
     "product_category": "Kategori Produk",
-    "apply_language": "Gunakan Bahasa"
+    "apply_language": "Gunakan Bahasa",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "",
+    "title_text": "",
+    "page_title": "",
+    "display_count": "",
+    "number_of_rows": "",
+    "items_per_row": "",
+    "title": "",
+    "display_mode": "",
+    "type": "",
+    "product": "",
+    "supplier_entrance": "",
+    "link_opening_method": "",
+    "add_block": "",
+    "click_or_drag_to_add": "",
+    "text_editor": "",
+    "main_floating_icon": "Ikon terapung utama"
   },
   "action_type": {
     "deposit": "Deposit",
@@ -1772,6 +1823,7 @@ export default {
     "enter_agent_password_error": "Sila masukkan lebih daripada empat aksara untuk kata laluan. Aksara khas seperti ( ) / ' * # adalah dilarang",
     "pictures_not_uploaded": "Terdapat gambar yang belum dimuat naik",
     "please_enter_date": "Sila masukkan tarikh",
+    "please_select_a_display_mode": "",
     "lower_than_the_previous_level": "Jumlah ambang tidak boleh lebih rendah daripada tahap sebelumnya",
     "bonus_cannot_be_0": "Bonus tidak boleh 0",
     "amount_cannot_be_0": "Jumlah tidak boleh 0",
@@ -1815,6 +1867,12 @@ export default {
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
     "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
+    "please_select_the_bet_amount": "",
+    "please_select_product": "",
+    "please_enter_the_number_of_gifts": "",
+    "please_select_game": "",
+    "please_enter_the_start_time": "",
+    "please_enter_the_end_time": "",
     "please_enter_lower_limit": "Sila masukkan had bawah amaran",
     "please_enter_upper_limit": "Sila masukkan had atas amaran",
     "please_enter_notification_content": "Sila masukkan kandungan pemberitahuan",
@@ -2054,7 +2112,8 @@ export default {
     "daily": "Harian",
     "realtime": "Masa Nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Boleh deposit atau tidak"
+    "deposit_allowed": "Boleh deposit atau tidak",
+    "withdraw_enabled": "Boleh withdraw atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2186,7 +2245,12 @@ export default {
     "withdrawal_flow": "Aliran Pengeluaran",
     "deposit_and_withdrawal_flow": "Aliran Deposit dan Pengeluaran"
   },
-  "announcement_display_type": {},
+  "announcement_display_type": {
+    "display_mode": "",
+    "show_full_content": "",
+    "image_display": "",
+    "marquee": ""
+  },
   "display_object_type": {
     "announcement type general": "Jenis Pengumuman Umum",
     "announcement_type_game": "Jenis Pengumuman Permainan",
@@ -2634,7 +2698,8 @@ export default {
     "verification_expired": "Pengesahan Tamat Tempoh",
     "locked": "Dikunci",
     "suspended": "Digantung",
-    "expired": "Tamat Tempoh"
+    "expired": "Tamat Tempoh",
+    "under_review": "Sedang diproses"
   },
   "progress_status": {
     "not_started": "Belum Bermula",
@@ -2812,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Julat tarikh carian melebihi ? had bulan",
     "P_DEPOSIT_DISABLED": "Ahli tidak boleh deposit",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Bilangan imej KYC telah mencapai had atas",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan",
+    "P_WITHDRAWAL_DISABLED": "Ahli tidak boleh tarik"
   }
 };
