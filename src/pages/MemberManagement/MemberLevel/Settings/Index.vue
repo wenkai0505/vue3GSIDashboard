@@ -156,7 +156,7 @@
             <!-- 稽核倍數 -->
             <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
               <div>
-                <p class="h7-bold">{{ $t("edit_form.bonus_type") }}</p>
+                <p class="h7-bold">{{ $t("common.audit_ratio") }}</p>
               </div>
               <q-card-actions class="q-px-none q-py-none h7-bold grey">
                 <div class="row items-center no-wrap audit-multiple-container">
