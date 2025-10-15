@@ -2700,6 +2700,18 @@ export type GetRiskControl = {
   }[]
 }
 
+export type CryptoExchangeRateItem = {
+  AgentID: number
+  crypto_id: number
+  crypto_name: string
+  currency_id: number
+  currency_name: string
+  enabled: boolean
+  rate: string
+}
+
+export type GetCryptoExchangeRateList = CryptoExchangeRateItem[]
+
 export type GetFreeRoundItem = {
   begin_date?: number
   bonus_code?: string
@@ -2786,3 +2798,28 @@ export type getWarningDetail = {
     limit_value: string
   }
 }
+
+export type GatewaySettingItem = {
+  /**
+   * 渠道預設最高金額限制
+   */
+  max_amount?: string
+  /**
+   * 渠道預設最低金額限制
+   */
+  min_amount?: string
+  /**
+   * 設定名稱
+   */
+  name?: string
+  /**
+   * 商戶渠道號, "default"為預設渠道, 前端忽略不顯示
+   */
+  payment_gateway_channel_code?: string
+  /**
+   * 商戶名稱
+   */
+  payment_gateway_name?: string
+}
+
+export type GetGatewaySetting = GatewaySettingItem[]

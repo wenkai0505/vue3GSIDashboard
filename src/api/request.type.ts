@@ -1114,6 +1114,7 @@ export type GatewayItemDetail = GatewayConfig & {
   crypto_info: { wallet_address: string; chain: string; image_id: number }
   crypto?: number
   extra_remark: GatewayExtraItem[]
+  support_method_type: number
 }
 
 export type cashFlowItem = {
@@ -2263,4 +2264,35 @@ export type getWarningDetail = BaseRequest & {
   reason_type?: number
   status?: number
   start?: number | string
+}
+
+export type GetCryptoExchangeRateList = {
+  offset: number
+  size: number
+}
+
+export type SetCryptoExchangeRate = {
+  crypto_id: number
+  currency_id: number
+  rate: string
+  enabled: boolean
+}
+
+export type GetGatewaySetting = {
+  /**
+   * is crypto = true, currency_id = crypto_id
+   */
+  currency_id: number
+  /**
+   * is crypto = true, currency_id = crypto_id
+   */
+  is_crypto?: boolean
+  /**
+   * 1=存款, 2=出款
+   */
+  method_type: number
+  /**
+   * 2:三方支付, 6: 額外通道, 7:虛擬幣三方
+   */
+  type: number
 }

@@ -151,6 +151,7 @@ export default {
     "mobile": "جوال",
     "desktop": "سطح المكتب",
     "please_enter_content": "يرجى إدخال المحتوى",
+    "please_enter_the_image_url": "",
     "please_enter_link": "يرجى إدخال الرابط:",
     "withdrawal_method": "طريقة السحب",
     "bank": "البنك",
@@ -262,6 +263,7 @@ export default {
     "game_list": "قائمة الألعاب",
     "single_entry": "مدخل واحد",
     "please_enter_title": "يرجى إدخال العنوان",
+    "please_upload_an_image": "",
     "export": "تصدير",
     "virtualSport": "رياضات افتراضية",
     "cardboard": "ألعاب الورق",
@@ -378,6 +380,11 @@ export default {
     "add": "",
     "subtract": "",
     "current_times": "",
+    "free_round_active": "",
+    "free_round_closed": "",
+    "betting_threshold": "",
+    "reward": "",
+    "deposit_threshold": "",
     "below_limit": "أقل من الحد",
     "above_limit": "أعلى من الحد",
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
@@ -496,6 +503,7 @@ export default {
     "notification_record": "سجل الإشعارات",
     "member_info": "معلومات العضو",
     "member_announcement": "إعلان للعضو",
+    "announcement_center": "",
     "withdraw_setting": "إعدادات السحب",
     "transaction_report": "سجل المعاملات",
     "commision_report": "سجل الاسترداد",
@@ -596,12 +604,16 @@ export default {
     "product_management_image": "صورة مدخل إدارة المنتج",
     "category_management": "إدارة الفئات",
     "invitation_roulette_adjustment": "",
+    "free_round": "",
     "free_game": "لعبة مجانية",
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
     "saba_page": "منطقة صباح",
     "agent_commission_report": "تقرير عمولة الوكيل",
-    "kyc_verification": "تحقق KYC"
+    "seo_settings": "",
+    "tracking_code_configuration": "",
+    "kyc_verification": "تحقق KYC",
+    "crypto_exchange_rate_settings": ""
   },
   "btn": {
     "query": "المعلمات",
@@ -788,6 +800,8 @@ export default {
     "deposit_number": "عدد الإيداعات",
     "withdraw_number": "عدد السحوبات",
     "member_frozen_status": "حظر من الإدارة",
+    "title": "العنوان",
+    "announcement_type": "",
     "recommender": "المُرشِّح",
     "email": "البريد الإلكتروني",
     "member_tag": "وسم العضو",
@@ -874,6 +888,9 @@ export default {
     "product_game_name": "اسم اللعبة",
     "issue": "",
     "player_betting_status": "حالة حد المراهنة الذاتي للاعب",
+    "betting_amount_per_line": "",
+    "end_time": "",
+    "start_time": "",
     "uid": "UID"
   },
   "table_header": {
@@ -1354,12 +1371,16 @@ export default {
     "spin_count_after": "",
     "change_at": "",
     "platform_currency": "عملة المنصة",
+    "given_time": "",
+    "used": "",
     "bet_source": "مصدر الرهان",
     "alert_interval": "الفترة الزمنية للتنبيه",
     "alert_lower_limit": "الحد الأدنى للتنبيه",
     "alert_upper_limit": "الحد الأقصى للتنبيه",
     "notification_content": "محتوى الإشعار",
     "exclusion_list": "قائمة الاستبعاد",
+    "prize_distribution_type": "",
+    "wallet": "",
     "freeze": "تجميد",
     "alarm_time": "وقت التنبيه",
     "alarm_content": "محتوى التنبيه",
@@ -1368,7 +1389,20 @@ export default {
     "lock_time": "وقت القفل",
     "locked_account": "الحساب المقفل"
   },
-  "seo": {},
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
   "message": {
     "success": "تمت العملية بنجاح",
     "edit_success": "تم التعديل بنجاح",
@@ -1434,7 +1468,8 @@ export default {
     "other": "وسم آخر",
     "deposit_prohibited": "ممنوع الإيداع",
     "xxx_pay_deposit_prohibited": "XXX ممنوع الإيداع عبر",
-    "label_A": "الوسم A"
+    "label_A": "الوسم A",
+    "ai": "علامة الذكاء الاصطناعي"
   },
   "download_type": {
     "file_type_general": "نوع الملف: عام",
@@ -1496,7 +1531,26 @@ export default {
     "add_category": "إضافة فئة",
     "add_product": "إضافة منتج",
     "product_category": "فئة المنتج",
-    "apply_language": "تطبيق اللغة"
+    "apply_language": "تطبيق اللغة",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "",
+    "title_text": "",
+    "page_title": "",
+    "display_count": "",
+    "number_of_rows": "",
+    "items_per_row": "",
+    "title": "",
+    "display_mode": "",
+    "type": "",
+    "product": "",
+    "supplier_entrance": "",
+    "link_opening_method": "",
+    "add_block": "",
+    "click_or_drag_to_add": "",
+    "text_editor": ""
   },
   "action_type": {
     "deposit": "إيداع",
@@ -1768,6 +1822,7 @@ export default {
     "enter_agent_password_error": "يرجى إدخال كلمة مرور تتكون من أكثر من أربعة أحرف، دون رموز خاصة مثل ( ) / ' * #",
     "pictures_not_uploaded": "يوجد صور لم يتم تحميلها",
     "please_enter_date": "يرجى إدخال التاريخ",
+    "please_select_a_display_mode": "",
     "lower_than_the_previous_level": "لا يمكن أن يكون الحد الأدنى للمستوى أقل من المستوى السابق",
     "bonus_cannot_be_0": "لا يمكن أن تكون المكافأة 0",
     "amount_cannot_be_0": "لا يمكن أن يكون المبلغ 0",
@@ -1811,6 +1866,12 @@ export default {
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
     "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
     "error_code_332002": "",
+    "please_select_the_bet_amount": "",
+    "please_select_product": "",
+    "please_enter_the_number_of_gifts": "",
+    "please_select_game": "",
+    "please_enter_the_start_time": "",
+    "please_enter_the_end_time": "",
     "please_enter_lower_limit": "الرجاء إدخال الحد الأدنى للتنبيه",
     "please_enter_upper_limit": "الرجاء إدخال الحد الأعلى للتنبيه",
     "please_enter_notification_content": "الرجاء إدخال محتوى الإشعار",
@@ -2050,7 +2111,8 @@ export default {
     "daily": "နေ့စဉ်",
     "realtime": "ချက်ချင်း",
     "agent_commission_ratio_setting": "إعداد نسبة العمولة",
-    "deposit_allowed": "إمكانية الإيداع"
+    "deposit_allowed": "إمكانية الإيداع",
+    "withdraw_enabled": "إمكانية السحب"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -2181,6 +2243,12 @@ export default {
     "deposit_flow": "تدفق الإيداع",
     "withdrawal_flow": "تدفق السحب",
     "deposit_and_withdrawal_flow": "تدفق الإيداع والسحب"
+  },
+  "announcement_display_type": {
+    "display_mode": "",
+    "show_full_content": "",
+    "image_display": "",
+    "marquee": ""
   },
   "display_object_type": {
     "announcement type general": "نوع الإعلان: عام",
@@ -2626,9 +2694,11 @@ export default {
     "failed": "فشل",
     "approved": "تمت الموافقة",
     "rejected": "تم الرفض",
+    "verification_expired": "",
     "locked": "التحقق منتهي الصلاحية",
     "suspended": "مرفوض",
-    "expired": "معلق"
+    "expired": "معلق",
+    "under_review": "قيد المعالجة"
   },
   "progress_status": {
     "not_started": "",
@@ -2797,6 +2867,8 @@ export default {
     "TOTPNotEnabledErrorCode": "لم يتم تمكين TOTP",
     "TOTPInvalidCodeErrorCode": "خطأ رمز TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "لقد تم الوصول إلى الحد الأقصى",
+    "start_time_cannot_be_greater_than_end_time": "",
+    "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "نوع الطلب غير صالح",
     "P_OTP_ALREADY_VERIFIED": "تم التحقق من OTP",
     "P_OTP_NOT_FOUND": "لم يتم العثور على OTP",
@@ -2804,6 +2876,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "يتجاوز نطاق تاريخ البحث الحد الأقصى للشهر",
     "P_DEPOSIT_DISABLED": "لا يمكن للأعضاء الإيداع",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "وصل عدد صور KYC إلى الحد الأقصى",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات",
+    "P_WITHDRAWAL_DISABLED": "لا يمكن للأعضاء السحب"
   }
 };

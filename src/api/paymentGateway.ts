@@ -67,7 +67,8 @@ export const addGatewayItem = async (params: Request.GatewayItemDetail) => {
 }
 
 export const setAgentGatewayInfo = async (params: Request.SetAgentGatewayInfo) => {
-  return put(`payment/gateway/${params.id}/edit`, params, { name: "setAgentGatewayInfo" })
+  const { id, ...payload } = params
+  return put(`payment/gateway/${id}/edit`, payload, { name: "setAgentGatewayInfo" })
 }
 
 export const setGatewayConfig = async (params: Request.GatewayConfig) => {
@@ -114,4 +115,18 @@ export const getRisk = async () => {
 
 export const setRisk = async (params: Request.GetRiskControl) => {
   return put(`withdraw/risk`, params, { name: "setRisk" })
+}
+
+export const getCryptoExchangeRateList = async (params: Request.GetCryptoExchangeRateList) => {
+  return get<Response.GetCryptoExchangeRateList>(`payment/crypto/exchange/list`, params, {
+    name: "getCryptoExchangeRateList"
+  })
+}
+
+export const setCryptoExchangeRate = async (params: Request.SetCryptoExchangeRate) => {
+  return put(`payment/crypto/exchange`, params, { name: "setCryptoExchangeRate" })
+}
+
+export const getGatewaySetting = async (params: Request.GetGatewaySetting) => {
+  return get<Response.GetGatewaySetting>(`payment/gateway/setting`, params, { name: "getGatewaySetting" })
 }

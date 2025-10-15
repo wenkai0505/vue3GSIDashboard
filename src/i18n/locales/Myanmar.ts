@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
     "bank": "",
@@ -262,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -378,6 +380,9 @@ export default {
     "add": "",
     "subtract": "",
     "current_times": "",
+    "free_round_active": "",
+    "free_round_closed": "",
+    "betting_threshold": "",
     "reward": "Gantimpala",
     "deposit_threshold": "Threshold ng Deposito",
     "below_limit": "",
@@ -498,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -598,12 +604,16 @@ export default {
     "product_management_image": "",
     "category_management": "",
     "invitation_roulette_adjustment": "",
+    "free_round": "",
     "free_game": "အခမဲ့ဂိမ်း",
     "alert_settings": "",
     "sort_settings": "စဉ်စာရင်း ဆက်တင် Mga setting ng pag-uuri",
     "saba_page": "ဆာဘားဇုန်",
     "agent_commission_report": "",
-    "kyc_verification": ""
+    "seo_settings": "",
+    "tracking_code_configuration": "",
+    "kyc_verification": "",
+    "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency"
   },
   "btn": {
     "query": "",
@@ -790,6 +800,8 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
+    "announcement_type": "",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -876,6 +888,9 @@ export default {
     "product_game_name": "",
     "issue": "",
     "player_betting_status": "",
+    "betting_amount_per_line": "",
+    "end_time": "",
+    "start_time": "",
     "uid": "UID"
   },
   "table_header": {
@@ -1356,12 +1371,16 @@ export default {
     "spin_count_after": "",
     "change_at": "",
     "platform_currency": "",
+    "given_time": "",
+    "used": "",
     "bet_source": "",
     "alert_interval": "",
     "alert_lower_limit": "",
     "alert_upper_limit": "",
     "notification_content": "",
     "exclusion_list": "",
+    "prize_distribution_type": "",
+    "wallet": "",
     "freeze": "",
     "alarm_time": "",
     "alarm_content": "",
@@ -1370,7 +1389,20 @@ export default {
     "lock_time": "",
     "locked_account": ""
   },
-  "seo": {},
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
   "message": {
     "success": "",
     "edit_success": "",
@@ -1436,7 +1468,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -1498,7 +1531,26 @@ export default {
     "add_category": "",
     "add_product": "",
     "product_category": "",
-    "apply_language": ""
+    "apply_language": "",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "",
+    "title_text": "",
+    "page_title": "",
+    "display_count": "",
+    "number_of_rows": "",
+    "items_per_row": "",
+    "title": "",
+    "display_mode": "",
+    "type": "",
+    "product": "",
+    "supplier_entrance": "",
+    "link_opening_method": "",
+    "add_block": "",
+    "click_or_drag_to_add": "",
+    "text_editor": ""
   },
   "action_type": {
     "deposit": "",
@@ -1770,6 +1822,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",
@@ -1813,6 +1866,12 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong.",
     "error_code_332002": "Mangyaring suriin muli pagkatapos makumpleto ang pag-aayos.",
+    "please_select_the_bet_amount": "",
+    "please_select_product": "",
+    "please_enter_the_number_of_gifts": "",
+    "please_select_game": "",
+    "please_enter_the_start_time": "",
+    "please_enter_the_end_time": "",
     "please_enter_lower_limit": "",
     "please_enter_upper_limit": "",
     "please_enter_notification_content": "",
@@ -2052,7 +2111,8 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2183,6 +2243,12 @@ export default {
     "deposit_flow": "",
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
+  },
+  "announcement_display_type": {
+    "display_mode": "",
+    "show_full_content": "",
+    "image_display": "",
+    "marquee": ""
   },
   "display_object_type": {
     "announcement type general": "",
@@ -2628,9 +2694,11 @@ export default {
     "failed": "",
     "approved": "",
     "rejected": "",
+    "verification_expired": "",
     "locked": "",
     "suspended": "",
-    "expired": ""
+    "expired": "",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",
@@ -2808,6 +2876,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "ရှာဖွေသည့်ရက်စွဲအပိုင်းအခြားသည် ? လကန့်သတ်ချက်",
     "P_DEPOSIT_DISABLED": "အဖွဲ့ဝင်များသည် ငွေသွင်း၍မရပါ။",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ပုံအရေအတွက်သည် အထက်ကန့်သတ်ချက်သို့ ရောက်ရှိသွားပါပြီ။",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။",
+    "P_WITHDRAWAL_DISABLED": "အဖွဲ့ဝင်များသည် ငွေဖြည့်၍မရပါ။"
   }
 };

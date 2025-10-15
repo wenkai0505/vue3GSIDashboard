@@ -2414,6 +2414,24 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/CashFlow/CryptoExchangeRateSettings/",
+            component: () => import("pages/CashFlow/CryptoExchangeRateSettings.vue"),
+            meta: {
+              breadcrumb: [{ name: "虛擬貨幣匯率設定", i18nKey: "menu.crypto_exchange_rate_settings", link: "/" }],
+              icon: "currency_exchange",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_CASH_FLOW]
+            },
+            children: [
+              {
+                path: "",
+                name: "CryptoExchangeRateSettings",
+                component: () => import("pages/CashFlow/CryptoExchangeRateSettings.vue"),
+                meta: {}
+              }
+            ]
           }
         ]
       },

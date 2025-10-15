@@ -54,16 +54,20 @@
           {{ $t("edit_form.services") }}
         </div>
         <div class="row">
-          <q-checkbox
-            v-model="form.deposit"
+          <q-radio
+            v-model="form.support_method_type"
+            :val="1"
             :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow])"
+            color="primary"
             class="q-mr-xl"
           />
-          <!--<q-checkbox
-            v-model="form.withdraw"
+          <q-radio
+            v-model="form.support_method_type"
+            :val="2"
             :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow])"
+            color="primary"
             disable
-          />-->
+          />
         </div>
       </div>
     </q-card-section>
@@ -154,15 +158,6 @@
       $q.notify({
         type: "negative",
         message: `${t("table_header.please_select")}${t("edit_form.fund_method")}`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
-    if (!form.value.deposit && !form.value.withdraw) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.deposit_withdraw_is_required"),
         position: "top",
         timeout: 1000
       })

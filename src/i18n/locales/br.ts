@@ -263,6 +263,7 @@ export default {
     "game_list": "Lista dos Jogos",
     "single_entry": "Entrada única",
     "please_enter_title": "Por favor, insira o título",
+    "please_upload_an_image": "Por favor envie a imagem",
     "export": "Exportar",
     "virtualSport": "Esporte virtual",
     "cardboard": "Quadro de Cartas",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Registro de Notificações",
     "member_info": "Informações dos Membros",
     "member_announcement": "Anúncio do Membro",
+    "announcement_center": "Centro de anúncios",
     "withdraw_setting": "Confirgurações das Retiradas",
     "transaction_report": "Registro de Transações",
     "commision_report": "Registro de Descontos",
@@ -610,14 +612,15 @@ export default {
     "agent_commission_report": "Relatório de comissão de agentes",
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",
-    "kyc_verification": "Verificação KYC"
+    "kyc_verification": "Verificação KYC",
+    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto"
   },
   "btn": {
     "query": "parâmetros",
     "search": "Buscar",
     "reset": "Redefinir",
     "edit": "Editar",
-    "detail": "Detalhe",
+    "detail": "Detalhes",
     "login": "ENTRADA",
     "logout": "Sair",
     "join": "REGISTRAR-SE AGORA",
@@ -797,6 +800,8 @@ export default {
     "deposit_number": "Número do Depósito",
     "withdraw_number": "Número da Retirada",
     "member_frozen_status": "Estado",
+    "title": "Título",
+    "announcement_type": "Tipo de anúncio",
     "recommender": "Recomendação",
     "email": "E-mail",
     "member_tag": "Etiqueta de membro",
@@ -1463,7 +1468,8 @@ export default {
     "other": "Outras Etiquetas",
     "deposit_prohibited": "Depósitos proibidos",
     "xxx_pay_deposit_prohibited": "XXX Pagamento de Depósito Proibido",
-    "label_A": "Etiqueta A"
+    "label_A": "Etiqueta A",
+    "ai": "Etiqueta AI"
   },
   "download_type": {
     "file_type_general": "Tipo de arquivo geral",
@@ -1816,6 +1822,7 @@ export default {
     "enter_agent_password_error": "Por favor, insira mais de quatro caracteres para a senha. Caracteres especiais como ( ) / ' * # são proibidos.",
     "pictures_not_uploaded": "Há fotos que não foram carregadas",
     "please_enter_date": "Por favor, insira a data",
+    "please_select_a_display_mode": "Selecione um modo de exibição",
     "lower_than_the_previous_level": "O valor limite não pode ser inferior ao nível anterior",
     "bonus_cannot_be_0": "O bônus não pode ser 0",
     "amount_cannot_be_0": "O valor não pode ser 0",
@@ -2104,7 +2111,8 @@ export default {
     "daily": "Diário",
     "realtime": "Tempo real",
     "agent_commission_ratio_setting": "Configuração da proporção de comissão",
-    "deposit_allowed": "Se pode depositar"
+    "deposit_allowed": "Se pode depositar",
+    "withdraw_enabled": "Se puede retirar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2235,6 +2243,12 @@ export default {
     "deposit_flow": "Fluxo de Depósitos",
     "withdrawal_flow": "Fluxo de Retiradas",
     "deposit_and_withdrawal_flow": "Fluxo de Depósitos e Retiradas"
+  },
+  "announcement_display_type": {
+    "display_mode": "Método de exibição",
+    "show_full_content": "Exibir todo o conteúdo",
+    "image_display": "Exibir imagem",
+    "marquee": "Texto em rolagem"
   },
   "display_object_type": {
     "announcement type general": "tipo de anúncio geral",
@@ -2683,7 +2697,8 @@ export default {
     "verification_expired": "Verificação expirada",
     "locked": "Bloqueado",
     "suspended": "Suspenso",
-    "expired": "Expirado"
+    "expired": "Expirado",
+    "under_review": "Processando"
   },
   "progress_status": {
     "not_started": "Ainda não iniciado",
@@ -2861,6 +2876,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "O intervalo de datas da pesquisa excede o limite de ? meses",
     "P_DEPOSIT_DISABLED": "Os membros não podem depositar",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "O número de imagens KYC atingiu o limite superior",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "O valor do primeiro depósito não atende aos requisitos"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "O valor do primeiro depósito não atende aos requisitos",
+    "P_WITHDRAWAL_DISABLED": "Os membros não podem sacar"
   }
 };

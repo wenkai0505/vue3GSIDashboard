@@ -212,7 +212,7 @@
       </q-card-section>
     </div>
     <!--虛擬幣-->
-    <div v-else>
+    <div v-if="form.type === 3 || form.type === 7">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">
@@ -225,6 +225,49 @@
               class="edit-input q-ml-md"
               :placeholder="$t('common.please_enter_content')"
             />
+          </div>
+        </div>
+      </q-card-section>
+      <q-card-section>
+        <div class="row">
+          <div class="row items-center col-6 p_select">
+            <span>{{ $t("table_header.wallet_address") }}</span>
+            <q-input
+              v-model="form.crypto_info.wallet_address"
+              square
+              borderless
+              dense
+              class="edit-input q-ml-md"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
+        </div>
+      </q-card-section>
+      <q-card-section>
+        <div>{{ $t("table_header.wallet_address") }}</div>
+        <div class="row">
+          <div class="col-2">
+            <PreviewImage
+              :parentImage="form.qrcodeImgUrl"
+              :defaultImage="addQrcodeDefault()"
+              :aspectRatio="'100/100'"
+              @update:modelValue="updateImgUrl"
+              @update:imgFile="updateImgFile"
+            />
+          </div>
+          <div class="row items-end">
+            <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
+              $t("common.delete")
+            }}</q-btn>
+          </div>
+        </div>
+      </q-card-section>
+    </div>
+    <div v-if="form.type === 2">
+      <q-card-section>
+        <div class="row">
+          <div class="row items-center col-6 p_select">
+            <span>{{ $t("table_header.third_party_payment") }}</span>
           </div>
         </div>
       </q-card-section>
