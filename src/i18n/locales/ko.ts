@@ -263,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "이미지를 업로드하세요",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "공지 센터",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -610,7 +612,8 @@ export default {
     "agent_commission_report": "대리점 수수료 보고서",
     "seo_settings": "SEO 관련 설정",
     "tracking_code_configuration": "추적 코드 구성",
-    "kyc_verification": "KYC 인증"
+    "kyc_verification": "KYC 인증",
+    "crypto_exchange_rate_settings": "암호화폐 환율 설정"
   },
   "btn": {
     "query": "",
@@ -797,6 +800,8 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
+    "announcement_type": "공지 유형",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1463,7 +1468,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -1544,7 +1550,8 @@ export default {
     "link_opening_method": "링크 열기 방식",
     "add_block": "블록 추가",
     "click_or_drag_to_add": "클릭하거나 드래그하여 추가",
-    "text_editor": "Văn bản 편집기"
+    "text_editor": "Văn bản 편집기",
+    "main_floating_icon": "메인 플로팅 아이콘"
   },
   "action_type": {
     "deposit": "",
@@ -1816,6 +1823,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "표시 방식을 선택하세요",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",
@@ -2104,7 +2112,8 @@ export default {
     "daily": "매일",
     "realtime": "실시간",
     "agent_commission_ratio_setting": "커미션 비율 설정",
-    "deposit_allowed": "입금 가능 여부"
+    "deposit_allowed": "입금 가능 여부",
+    "withdraw_enabled": "출금 가능 여부"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2235,6 +2244,12 @@ export default {
     "deposit_flow": "",
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
+  },
+  "announcement_display_type": {
+    "display_mode": "표시 방식",
+    "show_full_content": "전체 내용 표시",
+    "image_display": "이미지 표시",
+    "marquee": "스크롤 텍스트"
   },
   "display_object_type": {
     "announcement type general": "",
@@ -2683,7 +2698,8 @@ export default {
     "verification_expired": "인증 만료",
     "locked": "잠김",
     "suspended": "일시 중단됨",
-    "expired": "만료됨"
+    "expired": "만료됨",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",
@@ -2861,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "검색 날짜 범위가 ?월 제한을 초과했습니다.",
     "P_DEPOSIT_DISABLED": "회원은 입금이 불가능합니다",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 이미지 개수가 상한에 도달했습니다.",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "첫 입금 금액이 요구 사항을 충족하지 않습니다."
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "첫 입금 금액이 요구 사항을 충족하지 않습니다.",
+    "P_WITHDRAWAL_DISABLED": "회원은 출금이 불가능합니다"
   }
 };

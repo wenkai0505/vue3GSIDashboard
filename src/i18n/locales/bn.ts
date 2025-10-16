@@ -151,6 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_the_image_url": "",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন:",
     "withdrawal_method": "উত্তোলন পদ্ধতি",
     "bank": "ব্যাংক",
@@ -262,6 +263,7 @@ export default {
     "game_list": "গেম তালিকা",
     "single_entry": "একক প্রবেশদ্বার",
     "please_enter_title": "শিরোনাম লিখুন",
+    "please_upload_an_image": "",
     "export": "রপ্তানি",
     "virtualSport": "ভার্চুয়াল স্পোর্টস",
     "cardboard": "কার্ড বোর্ড",
@@ -378,6 +380,9 @@ export default {
     "add": "যোগ করা",
     "subtract": "বিয়োগ করা",
     "current_times": "বর্তমান সংখ্যা",
+    "free_round_active": "",
+    "free_round_closed": "",
+    "betting_threshold": "",
     "reward": "",
     "deposit_threshold": "",
     "below_limit": "সীমার নিচে",
@@ -498,6 +503,7 @@ export default {
     "notification_record": "বিজ্ঞপ্তির রেকর্ড",
     "member_info": "সদস্যের তথ্য",
     "member_announcement": "সদস্য ঘোষণা",
+    "announcement_center": "",
     "withdraw_setting": "উত্তোলন সেটিংস",
     "transaction_report": "লেনদেনের রেকর্ড",
     "commision_report": "রিবেট রেকর্ড",
@@ -598,12 +604,16 @@ export default {
     "product_management_image": "প্রোডাক্ট ম্যানেজমেন্ট এন্ট্রি ইমেজ",
     "category_management": "বিভাগ ব্যবস্থাপনা",
     "invitation_roulette_adjustment": "রুলেট স্পিন সমন্বয়",
+    "free_round": "",
     "free_game": "বিনামূল্যের গেম",
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সর্ট সেটিংস",
     "saba_page": "সাবাহ জোন",
     "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
-    "kyc_verification": "KYC যাচাই"
+    "seo_settings": "",
+    "tracking_code_configuration": "",
+    "kyc_verification": "KYC যাচাই",
+    "crypto_exchange_rate_settings": "ဗီဒီယိုငွေကြေးအလှည့်အပြောင်းအဆင့်များ"
   },
   "btn": {
     "query": "প্যারাম",
@@ -790,6 +800,8 @@ export default {
     "deposit_number": "জমার নম্বর",
     "withdraw_number": "উত্তোলনের নম্বর",
     "member_frozen_status": "অ্যাডমিন নিষেধাজ্ঞা",
+    "title": "শিরোনাম",
+    "announcement_type": "",
     "recommender": "সুপারিশকারী",
     "email": "ইমেইল",
     "member_tag": "সদস্য ট্যাগ",
@@ -876,6 +888,9 @@ export default {
     "product_game_name": "গেমের নাম",
     "issue": "ইস্যু",
     "player_betting_status": "খেলোয়াড়ের স্ব-শর্ত বাজি সীমা অবস্থা",
+    "betting_amount_per_line": "",
+    "end_time": "",
+    "start_time": "",
     "uid": "UID"
   },
   "table_header": {
@@ -1356,12 +1371,16 @@ export default {
     "spin_count_after": "পরিবর্তনের পর ঘূর্ণন সংখ্যা",
     "change_at": "পরিবর্তনের সময়",
     "platform_currency": "প্ল্যাটফর্মের মুদ্রা",
+    "given_time": "",
+    "used": "",
     "bet_source": "বেট উৎস",
     "alert_interval": "সতর্কতা ব্যবধান",
     "alert_lower_limit": "সতর্কতা নিম্ন সীমা",
     "alert_upper_limit": "সতর্কতা ঊর্ধ্ব সীমা",
     "notification_content": "বিজ্ঞপ্তির বিষয়বস্তু",
     "exclusion_list": "বর্জন তালিকা",
+    "prize_distribution_type": "",
+    "wallet": "",
     "freeze": "ফ্রিজ",
     "alarm_time": "সতর্কবার্তার সময়",
     "alarm_content": "সতর্কবার্তার বিষয়বস্তু",
@@ -1370,7 +1389,20 @@ export default {
     "lock_time": "লক সময়",
     "locked_account": "লক করা অ্যাকাউন্ট"
   },
-  "seo": {},
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
   "message": {
     "success": "সফল হয়েছে",
     "edit_success": "সম্পাদনা সফল হয়েছে",
@@ -1436,7 +1468,8 @@ export default {
     "other": "অন্যান্য ট্যাগ",
     "deposit_prohibited": "জমা নিষিদ্ধ",
     "xxx_pay_deposit_prohibited": "XXX পে জমা নিষিদ্ধ",
-    "label_A": "লেবেল A"
+    "label_A": "লেবেল A",
+    "ai": "এআই ট্যাগ"
   },
   "download_type": {
     "file_type_general": "ফাইল টাইপ সাধারণ",
@@ -1498,7 +1531,27 @@ export default {
     "add_category": "নতুন বিভাগ",
     "add_product": "নতুন পণ্য",
     "product_category": "পণ্যের বিভাগ",
-    "apply_language": "ভাষা প্রয়োগ করুন"
+    "apply_language": "ভাষা প্রয়োগ করুন",
+    "custom_page": "",
+    "slider": "",
+    "text": "",
+    "image": "",
+    "game_entrance": "",
+    "title_text": "",
+    "page_title": "",
+    "display_count": "",
+    "number_of_rows": "",
+    "items_per_row": "",
+    "title": "",
+    "display_mode": "",
+    "type": "",
+    "product": "",
+    "supplier_entrance": "",
+    "link_opening_method": "",
+    "add_block": "",
+    "click_or_drag_to_add": "",
+    "text_editor": "",
+    "main_floating_icon": "প্রধান ভাসমান আইকন"
   },
   "action_type": {
     "deposit": "জমা",
@@ -1770,6 +1823,7 @@ export default {
     "enter_agent_password_error": "পাসওয়ার্ডের জন্য অনুগ্রহ করে চারটির বেশি অক্ষর লিখুন। ( ) / ' * # এর মতো বিশেষ অক্ষর নিষিদ্ধ।",
     "pictures_not_uploaded": "কিছু ছবি এখনো আপলোড করা হয়নি",
     "please_enter_date": "তারিখ লিখুন",
+    "please_select_a_display_mode": "",
     "lower_than_the_previous_level": "থ্রেশহোল্ডের পরিমাণ পূর্বের স্তরের চেয়ে কম হতে পারে না",
     "bonus_cannot_be_0": "বোনাস ০ হতে পারবে না",
     "amount_cannot_be_0": "পরিমাণ ০ হতে পারবে না",
@@ -1813,6 +1867,12 @@ export default {
     "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
     "error_code_332001": "",
     "error_code_332002": "",
+    "please_select_the_bet_amount": "",
+    "please_select_product": "",
+    "please_enter_the_number_of_gifts": "",
+    "please_select_game": "",
+    "please_enter_the_start_time": "",
+    "please_enter_the_end_time": "",
     "please_enter_lower_limit": "অনুগ্রহ করে সতর্কতার নিম্ন সীমা লিখুন",
     "please_enter_upper_limit": "অনুগ্রহ করে সতর্কতার ঊর্ধ্ব সীমা লিখুন",
     "please_enter_notification_content": "অনুগ্রহ করে বিজ্ঞপ্তির বিষয়বস্তু লিখুন",
@@ -2052,7 +2112,8 @@ export default {
     "daily": "প্রতিদিন",
     "realtime": "তাৎক্ষণিক",
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
-    "deposit_allowed": "জমা দেওয়া যাবে কিনা"
+    "deposit_allowed": "জমা দেওয়া যাবে কিনা",
+    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2183,6 +2244,12 @@ export default {
     "deposit_flow": "জমার প্রবাহ",
     "withdrawal_flow": "উত্তোলনের প্রবাহ",
     "deposit_and_withdrawal_flow": "জমা ও উত্তোলনের প্রবাহ"
+  },
+  "announcement_display_type": {
+    "display_mode": "",
+    "show_full_content": "",
+    "image_display": "",
+    "marquee": ""
   },
   "display_object_type": {
     "announcement type general": "ঘোষণার ধরন সাধারণ",
@@ -2631,7 +2698,8 @@ export default {
     "verification_expired": "যাচাইকরণ মেয়াদোত্তীর্ণ",
     "locked": "লক করা হয়েছে",
     "suspended": "স্থগিত",
-    "expired": "মেয়াদোত্তীর্ণ"
+    "expired": "মেয়াদোত্তীর্ণ",
+    "under_review": "প্রক্রিয়াধীন"
   },
   "progress_status": {
     "not_started": "এখনো শুরু হয়নি",
@@ -2809,6 +2877,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "",
     "P_DEPOSIT_DISABLED": "",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": ""
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
+    "P_WITHDRAWAL_DISABLED": ""
   }
 };
