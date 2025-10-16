@@ -17,7 +17,7 @@
           <MemberLevelTags />
           <CurrencyTags />
           <DepositMethodTags />
-          <SingleDepositThreshold  v-if="form.prize_type === PRIZE_TYPE.Enums.CASH"/>
+          <SingleDepositThreshold v-if="form.prize_type === PRIZE_TYPE.Enums.CASH" />
           <PromotionAmount v-if="form.prize_type === PRIZE_TYPE.Enums.CASH" />
           <PromotionFreeGame v-if="form.prize_type === PRIZE_TYPE.Enums.FREE_GAME" />
         </div>
@@ -297,6 +297,10 @@
     if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
       form.value.reward.length = 1
       form.value.reward[0].free_round_setting[0].rounds = parseInt(form.value.reward[0].free_round_setting[0].rounds)
+      form.value.reward[0].free_round_setting[0].total_bet_amount =
+        form.value.reward[0].free_round_setting[0].total_bet_amount || "0"
+      form.value.reward[0].free_round_setting[0].bet_per_line =
+        form.value.reward[0].free_round_setting[0].bet_per_line || "0"
     }
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {
