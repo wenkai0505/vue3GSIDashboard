@@ -52,8 +52,8 @@
               </q-td>
               <!-- 公告時間 -->
               <q-td key="announcement_time" :props="props">
-                {{ format(props.row.start_time, "yyyy-MM-dd") }} ~
-                {{ format(props.row.end_time, "yyyy-MM-dd") }}
+                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd") }} ~
+                {{ genTimeFormat(props.row.end_time, "yyyy-MM-dd") }}
               </q-td>
               <!--入口開關 -->
               <q-td key="enable" :props="props">

@@ -190,7 +190,7 @@
   const { t } = useI18n()
 
   const { envData } = useEnv()
-  const { numberEnumToArray } = useCommon()
+  const { numberEnumToArray, genTimeFormat } = useCommon()
   const { setFile } = useFileStore()
   const $q = useQuasar()
 
@@ -325,12 +325,12 @@
     await getMember("")
 
     if (form.value.start_time !== "") {
-      dateTimeSelector.from = format(form.value.start_time, "yyyy-MM-dd")
-      dateTimeSelector.fromHms = format(form.value.start_time, "HH:mm:ss")
+      dateTimeSelector.from = genTimeFormat(form.value.start_time, "yyyy-MM-dd")
+      dateTimeSelector.fromHms = genTimeFormat(form.value.start_time, "HH:mm:ss")
     }
     if (form.value.end_time !== "") {
-      dateTimeSelector.to = format(form.value.end_time, "yyyy-MM-dd")
-      dateTimeSelector.toHms = format(form.value.end_time, "HH:mm:ss")
+      dateTimeSelector.to = genTimeFormat(form.value.end_time, "yyyy-MM-dd")
+      dateTimeSelector.toHms = genTimeFormat(form.value.end_time, "HH:mm:ss")
     }
 
     if (form.value.member_mode === "false") {
