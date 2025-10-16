@@ -201,7 +201,7 @@ export default {
     "add_tag": "เพิ่มแท็กใหม่",
     "effective_time": "เวลาที่มีประสิทธิภาพ",
     "edit_payment": "แก้ไขการชำระเงิน",
-    "currency_and_limit_settings": "การตั้งค่าสกุลเงินและขีดจำกัด",
+    "limit_settings": "การตั้งค่าสกุลเงินและขีดจำกัด",
     "supported_currencies": "สกุลเงินที่รองรับ",
     "deposit_limit": "วงเงินเงินฝาก",
     "withdrawal_limit": "วงเงินการถอน",
@@ -263,6 +263,7 @@ export default {
     "game_list": "รายการเกม",
     "single_entry": "ทางเข้าเดียว",
     "please_enter_title": "กรุณากรอกชื่อเรื่อง",
+    "please_upload_an_image": "กรุณาอัปโหลดรูปภาพ",
     "export": "ส่งออก",
     "virtualSport": "กีฬาเสมือนจริง",
     "cardboard": "บอร์ดการ์ด",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "บันทึกการแจ้งเตือน",
     "member_info": "ข้อมูลสมาชิก",
     "member_announcement": "ประกาศสมาชิก",
+    "announcement_center": "ศูนย์ประกาศ",
     "withdraw_setting": "การตั้งค่าการถอนเงิน",
     "transaction_report": "บันทึกการทำธุรกรรม",
     "commision_report": "บันทึกส่วนลด",
@@ -610,7 +612,10 @@ export default {
     "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
-    "kyc_verification": "การยืนยัน KYC"
+    "kyc_verification": "การยืนยัน KYC",
+    "crypto_exchange_rate_settings": "",
+    "payment_type_management": "Quản lý loại hình thanh toán",
+    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -797,6 +802,8 @@ export default {
     "deposit_number": "หมายเลขเงินฝาก",
     "withdraw_number": "ถอนหมายเลข",
     "member_frozen_status": "สถานะ",
+    "title": "ชื่อ",
+    "announcement_type": "ประเภทประกาศ",
     "recommender": "ผู้แนะนำ",
     "email": "อีเมล",
     "member_tag": "แท็กสมาชิก",
@@ -1419,7 +1426,9 @@ export default {
     "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
     "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
     "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว",
-    "confirm_delete?": "ยืนยันการลบ?"
+    "confirm_delete?": "ยืนยันการลบ?",
+    "free_round_tip_s": "Lưu ý: Nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
+    "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1463,7 +1472,8 @@ export default {
     "other": "แท็กอื่น ๆ",
     "deposit_prohibited": "ห้ามฝากเงิน",
     "xxx_pay_deposit_prohibited": "XXX จ่ายเงินมัดจำต้องห้าม",
-    "label_A": "ป้ายกำกับ ก"
+    "label_A": "ป้ายกำกับ ก",
+    "ai": "แท็ก AI"
   },
   "download_type": {
     "file_type_general": "ประเภทไฟล์ทั่วไป",
@@ -1544,7 +1554,8 @@ export default {
     "link_opening_method": "วิธีการเปิดลิงก์",
     "add_block": "เพิ่มบล็อก",
     "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
-    "text_editor": "เครื่องมือแก้ไขข้อความ"
+    "text_editor": "เครื่องมือแก้ไขข้อความ",
+    "main_floating_icon": "ไอคอนลอยหลัก"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1816,6 +1827,7 @@ export default {
     "enter_agent_password_error": "กรุณาใส่รหัสผ่านมากกว่าสี่ตัวอักษร ห้ามใช้อักขระพิเศษ เช่น ( ) / ' * #",
     "pictures_not_uploaded": "มีรูปภาพที่ไม่ได้อัพโหลด",
     "please_enter_date": "กรุณากรอกวันที่",
+    "please_select_a_display_mode": "กรุณาเลือกวิธีการแสดงผล",
     "lower_than_the_previous_level": "จำนวนเงินเกณฑ์ต้องไม่ต่ำกว่าระดับก่อนหน้า",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "amount_cannot_be_0": "จำนวนต้องไม่เป็น 0",
@@ -1971,7 +1983,7 @@ export default {
     "deposit": "เงินฝาก",
     "withdrawal": "การถอนเงิน",
     "fund_method": "ประเภทธุรกรรม",
-    "bank_transfer": "โอนเงินผ่านธนาคาร",
+    "bank_transfer": "Chuyển khoản ngân hàng",
     "qr_code": "คิวอาร์โค้ด",
     "e_wallets": "กระเป๋าสตางค์อิเล็กทรอนิกส์",
     "apple_pay": "แอปเปิ้ลเพย์",
@@ -2104,7 +2116,16 @@ export default {
     "daily": "รายวัน",
     "realtime": "เรียลไทม์",
     "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
-    "deposit_allowed": "สามารถฝากได้หรือไม่"
+    "deposit_allowed": "สามารถฝากได้หรือไม่",
+    "withdraw_enabled": "สามารถถอนได้หรือไม่",
+    "deposit_type": "Loại hình gửi tiền",
+    "withdrawal_type": "Loại hình rút tiền",
+    "third_party_payment": "Thanh toán bên thứ ba",
+    "crypto_transfer": "Chuyển khoản tiền điện tử",
+    "crypto_third_party": "Bên thứ ba tiền điện tử",
+    "gateway_info": "Thông tin Cổng",
+    "third_party_channel": "Kênh bên thứ ba",
+    "crypto_channel": "Kênh tiền điện tử"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2235,6 +2256,12 @@ export default {
     "deposit_flow": "กระแสการฝากเงิน",
     "withdrawal_flow": "ขั้นตอนการถอนเงิน",
     "deposit_and_withdrawal_flow": "ขั้นตอนการฝากและถอนเงิน"
+  },
+  "announcement_display_type": {
+    "display_mode": "วิธีการแสดงผล",
+    "show_full_content": "แสดงเนื้อหาทั้งหมด",
+    "image_display": "แสดงเป็นรูปภาพ",
+    "marquee": "ข้อความเลื่อน"
   },
   "display_object_type": {
     "announcement type general": "ประเภทการประกาศทั่วไป",
@@ -2683,7 +2710,8 @@ export default {
     "verification_expired": "การยืนยันหมดอายุ",
     "locked": "ถูกล็อก",
     "suspended": "ถูกระงับ",
-    "expired": "หมดอายุแล้ว"
+    "expired": "หมดอายุแล้ว",
+    "under_review": "กำลังดำเนินการ"
   },
   "progress_status": {
     "not_started": "ยังไม่เริ่ม",
@@ -2861,6 +2889,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "ช่วงวันที่ค้นหาเกินขีดจำกัด ? เดือน",
     "P_DEPOSIT_DISABLED": "สมาชิกไม่สามารถฝากเงินได้",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "จำนวนภาพ KYC ถึงขีดจำกัดสูงสุดแล้ว",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "จำนวนเงินฝากครั้งแรกไม่ตรงตามข้อกำหนด"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "จำนวนเงินฝากครั้งแรกไม่ตรงตามข้อกำหนด",
+    "P_WITHDRAWAL_DISABLED": "สมาชิกไม่สามารถถอนเงินได้"
   }
 };

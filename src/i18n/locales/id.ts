@@ -201,7 +201,7 @@ export default {
     "add_tag": "Tambah Tag Baru",
     "effective_time": "Waktu Efektif",
     "edit_payment": "Edit Pembayaran",
-    "currency_and_limit_settings": "Pengaturan Mata Uang dan Batas",
+    "limit_settings": "Pengaturan Mata Uang dan Batas",
     "supported_currencies": "Mata Uang yang Didukung",
     "deposit_limit": "Batas Setoran",
     "withdrawal_limit": "Batas Penarikan",
@@ -263,6 +263,7 @@ export default {
     "game_list": "Daftar Permainan",
     "single_entry": "Entri Tunggal",
     "please_enter_title": "Harap masukkan judul",
+    "please_upload_an_image": "Silakan unggah gambar",
     "export": "Ekspor",
     "virtualSport": "Olahraga Virtual",
     "cardboard": "Papan Kartu",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Rekaman Pemberitahuan",
     "member_info": "Informasi Anggota",
     "member_announcement": "Pengumuman Anggota",
+    "announcement_center": "Pusat Pengumuman",
     "withdraw_setting": "Pengaturan Penarikan",
     "transaction_report": "Rekaman Transaksi",
     "commision_report": "Rekaman Rebat",
@@ -610,7 +612,10 @@ export default {
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
-    "kyc_verification": "Verifikasi KYC"
+    "kyc_verification": "Verifikasi KYC",
+    "crypto_exchange_rate_settings": "",
+    "payment_type_management": "Gestión de Tipos de Pago",
+    "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes"
   },
   "btn": {
     "query": "parameter",
@@ -797,6 +802,8 @@ export default {
     "deposit_number": "Nomor deposit",
     "withdraw_number": "Nomor penarikan",
     "member_frozen_status": "Larangan admin",
+    "title": "Judul",
+    "announcement_type": "Jenis Pengumuman",
     "recommender": "Pemberi rekomendasi",
     "email": "Email",
     "member_tag": "Label anggota",
@@ -1419,7 +1426,9 @@ export default {
     "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
     "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
     "order_locked_successfully": "Pesanan berhasil dikunci",
-    "confirm_delete?": "Konfirmasi hapus?"
+    "confirm_delete?": "Konfirmasi hapus?",
+    "free_round_tip_s": "Recordatorio: Si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito",
+    "free_round_tip_l": "Recordatorio: Al seleccionar el tipo de premio como juego gratis, si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito"
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1463,7 +1472,8 @@ export default {
     "other": "tag lainnya",
     "deposit_prohibited": "Deposit Dilarang",
     "xxx_pay_deposit_prohibited": "Deposit XXX Pay Dilarang",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "tag AI"
   },
   "download_type": {
     "file_type_general": "jenis file umum",
@@ -1544,7 +1554,8 @@ export default {
     "link_opening_method": "Cara Membuka Tautan",
     "add_block": "Tambah Blok",
     "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
-    "text_editor": "Editor Teks"
+    "text_editor": "Editor Teks",
+    "main_floating_icon": "Ikon mengambang utama"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1816,6 +1827,7 @@ export default {
     "enter_agent_password_error": "Harap masukkan lebih dari empat karakter untuk kata sandi. Karakter khusus seperti ( ) / ' * # dilarang.",
     "pictures_not_uploaded": "Ada gambar yang belum diunggah",
     "please_enter_date": "Harap masukkan tanggal",
+    "please_select_a_display_mode": "Pilih mode tampilan",
     "lower_than_the_previous_level": "Jumlah ambang batas tidak boleh lebih rendah dari level sebelumnya",
     "bonus_cannot_be_0": "Bonus tidak boleh 0",
     "amount_cannot_be_0": "Jumlah tidak boleh 0",
@@ -1971,7 +1983,7 @@ export default {
     "deposit": "Deposit",
     "withdrawal": "Penarikan",
     "fund_method": "Jenis Transaksi",
-    "bank_transfer": "Transfer Bank",
+    "bank_transfer": "Transferencia Bancaria",
     "qr_code": "Kode QR",
     "e_wallets": "Dompet Elektronik",
     "apple_pay": "Apple Pay",
@@ -2104,7 +2116,16 @@ export default {
     "daily": "Harian",
     "realtime": "Waktu nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Bisa deposit atau tidak"
+    "deposit_allowed": "Bisa deposit atau tidak",
+    "withdraw_enabled": "Bisa withdraw atau tidak",
+    "deposit_type": "Tipo de Depósito",
+    "withdrawal_type": "Tipo de Retiro",
+    "third_party_payment": "Pago de Terceros",
+    "crypto_transfer": "Transferencia de Criptomonedas",
+    "crypto_third_party": "Tercero de Criptomonedas",
+    "gateway_info": "Información de Pasarela",
+    "third_party_channel": "Canal de Terceros",
+    "crypto_channel": "Canal de Criptomonedas"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2235,6 +2256,12 @@ export default {
     "deposit_flow": "Alur Deposit",
     "withdrawal_flow": "Alur Penarikan",
     "deposit_and_withdrawal_flow": "Alur Deposit dan Penarikan"
+  },
+  "announcement_display_type": {
+    "display_mode": "Mode Tampilan",
+    "show_full_content": "Tampilkan Konten Lengkap",
+    "image_display": "Tampilkan Gambar",
+    "marquee": "Teks Berjalan"
   },
   "display_object_type": {
     "announcement type general": "jenis pengumuman umum",
@@ -2683,7 +2710,8 @@ export default {
     "verification_expired": "Verifikasi Kedaluwarsa",
     "locked": "Terkunci",
     "suspended": "Ditangguhkan",
-    "expired": "Kedaluwarsa"
+    "expired": "Kedaluwarsa",
+    "under_review": "Sedang diproses"
   },
   "progress_status": {
     "not_started": "Belum Dimulai",
@@ -2861,6 +2889,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Rentang tanggal pencarian melebihi batas ? bulan",
     "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Jumlah gambar KYC telah mencapai batas atas",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan",
+    "P_WITHDRAWAL_DISABLED": "Anggota tidak dapat menarik"
   }
 };

@@ -201,7 +201,7 @@ export default {
     "add_tag": "Añadir nueva etiqueta",
     "effective_time": "Hora efectiva",
     "edit_payment": "Editar pago",
-    "currency_and_limit_settings": "Configuración de moneda y límite",
+    "limit_settings": "Configuración de moneda y límite",
     "supported_currencies": "Divisas admitidas",
     "deposit_limit": "Límite de depósito",
     "withdrawal_limit": "Límite de retirada",
@@ -263,6 +263,7 @@ export default {
     "game_list": "Lista de juegos",
     "single_entry": "Entrada única",
     "please_enter_title": "Introducir título",
+    "please_upload_an_image": "Por favor sube una imagen",
     "export": "Exportar",
     "virtualSport": "Deporte virtual",
     "cardboard": "Tablero de cartas",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Registro de notificaciones",
     "member_info": "Información para miembros",
     "member_announcement": "Anuncio de miembro",
+    "announcement_center": "Centro de anuncios",
     "withdraw_setting": "Configuración de retirada",
     "transaction_report": "Registro de transacciones",
     "commision_report": "Registro de reembolsos",
@@ -610,14 +612,17 @@ export default {
     "agent_commission_report": "Informe de comisión de agentes",
     "seo_settings": "Configuración relacionada con SEO",
     "tracking_code_configuration": "Configuración del código de seguimiento",
-    "kyc_verification": "Verificación KYC"
+    "kyc_verification": "Verificación KYC",
+    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
+    "payment_type_management": "Gerenciamento de Tipos de Pagamento",
+    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes"
   },
   "btn": {
     "query": "parámetros",
     "search": "Buscar en",
     "reset": "Reiniciar",
     "edit": "Editar",
-    "detail": "Detalle",
+    "detail": "Detalles",
     "login": "INICIAR SESIÓN",
     "logout": "Cerrar sesión",
     "join": "ÚNETE AHORA",
@@ -797,6 +802,8 @@ export default {
     "deposit_number": "Número de depósito",
     "withdraw_number": "Número de retirada",
     "member_frozen_status": "Estado",
+    "title": "Título",
+    "announcement_type": "Tipo de anuncio",
     "recommender": "Recomendador",
     "email": "Correo electrónico",
     "member_tag": "Etiqueta de miembro",
@@ -1419,7 +1426,9 @@ export default {
     "agent_quota_error": "La cuenta especificada no es un agente y no puede ajustar la cuota.",
     "agent_quota_no_balance": "El agente no tiene saldo suficiente. No se puede completar la operación de crédito.",
     "order_locked_successfully": "Pedido bloqueado correctamente",
-    "confirm_delete?": "¿Confirmar eliminación?"
+    "confirm_delete?": "¿Confirmar eliminación?",
+    "free_round_tip_s": "Lembrete: Se houver manutenção do sistema ou conexões instáveis, os giros grátis podem não ser distribuídos com sucesso",
+    "free_round_tip_l": "Lembrete: Ao escolher jogos gratuitos como tipo de prêmio, os giros grátis podem não ser distribuídos com sucesso em caso de manutenção do sistema ou conexões instáveis"
   },
   "member_level": {
     "modify_by_single": "Cambio único",
@@ -1463,7 +1472,8 @@ export default {
     "other": "Otra etiqueta",
     "deposit_prohibited": "Depósito prohibido",
     "xxx_pay_deposit_prohibited": "XXX Pay Depósito prohibido",
-    "label_A": "Etiqueta A"
+    "label_A": "Etiqueta A",
+    "ai": "Etiqueta AI"
   },
   "download_type": {
     "file_type_general": "Tipo de archivo general",
@@ -1544,7 +1554,8 @@ export default {
     "link_opening_method": "Método de apertura de enlace",
     "add_block": "Añadir bloque",
     "click_or_drag_to_add": "Haz clic o arrastra para añadir",
-    "text_editor": "Editor de texto"
+    "text_editor": "Editor de texto",
+    "main_floating_icon": "Icono flotante principal"
   },
   "action_type": {
     "deposit": "Depósito",
@@ -1816,6 +1827,7 @@ export default {
     "enter_agent_password_error": "Ingrese más de cuatro caracteres para el número de cuenta. Los caracteres especiales como ( ) / ' * # están prohibidos. Ingrese más de cuatro caracteres para la contraseña. Se prohíbe el uso de caracteres especiales como ( ) / ' * #.",
     "pictures_not_uploaded": "No se han subido imágenes.",
     "please_enter_date": "Ingrese la fecha.",
+    "please_select_a_display_mode": "Selecciona un modo de visualización",
     "lower_than_the_previous_level": "El importe del umbral no puede ser inferior al nivel anterior.",
     "bonus_cannot_be_0": "El bono no puede ser 0",
     "amount_cannot_be_0": "El monto no puede ser 0",
@@ -1971,7 +1983,7 @@ export default {
     "deposit": "Depósito",
     "withdrawal": "Retirada",
     "fund_method": "Tipo de transacción",
-    "bank_transfer": "Transferencia bancaria",
+    "bank_transfer": "Transferência Bancária",
     "qr_code": "Código QR",
     "e_wallets": "Monederos electrónicos",
     "apple_pay": "Apple Pago",
@@ -2104,7 +2116,16 @@ export default {
     "daily": "Diario",
     "realtime": "En tiempo real",
     "agent_commission_ratio_setting": "Configuración de proporción de comisión",
-    "deposit_allowed": "Si se puede depositar"
+    "deposit_allowed": "Si se puede depositar",
+    "withdraw_enabled": "Si se puede retirar",
+    "deposit_type": "Tipo de Depósito",
+    "withdrawal_type": "Tipo de Retirada",
+    "third_party_payment": "Pagamento de Terceiros",
+    "crypto_transfer": "Transferência de Criptomoedas",
+    "crypto_third_party": "Terceiro de Criptomoedas",
+    "gateway_info": "Informação de Gateway",
+    "third_party_channel": "Canal de Terceiros",
+    "crypto_channel": "Canal de Criptomoedas"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2235,6 +2256,12 @@ export default {
     "deposit_flow": "Flujo de depósito",
     "withdrawal_flow": "Flujo de retirada",
     "deposit_and_withdrawal_flow": "Flujo de depósito y retirada"
+  },
+  "announcement_display_type": {
+    "display_mode": "Método de visualización",
+    "show_full_content": "Mostrar todo el contenido",
+    "image_display": "Mostrar imagen",
+    "marquee": "Texto desplazable"
   },
   "display_object_type": {
     "announcement type general": "Tipo de anuncio: general",
@@ -2683,7 +2710,8 @@ export default {
     "verification_expired": "Verificación caducada",
     "locked": "Bloqueado",
     "suspended": "Suspendido",
-    "expired": "Caducado"
+    "expired": "Caducado",
+    "under_review": "Procesando"
   },
   "progress_status": {
     "not_started": "No iniciado",
@@ -2861,6 +2889,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "El rango de fechas de búsqueda excede el límite de ? meses",
     "P_DEPOSIT_DISABLED": "Los miembros no pueden depositar",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "El número de imágenes KYC ha alcanzado el límite superior",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "El monto del primer depósito no cumple con los requisitos"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "El monto del primer depósito no cumple con los requisitos",
+    "P_WITHDRAWAL_DISABLED": "Los miembros no pueden retirar"
   }
 };

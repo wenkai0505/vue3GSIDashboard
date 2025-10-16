@@ -201,7 +201,7 @@ export default {
     "add_tag": "Thêm thẻ mới",
     "effective_time": "Thời gian có hiệu lực",
     "edit_payment": "Chỉnh sửa thanh toán",
-    "currency_and_limit_settings": "Cài đặt tiền tệ và hạn mức",
+    "limit_settings": "Cài đặt tiền tệ và hạn mức",
     "supported_currencies": "Tiền tệ được hỗ trợ",
     "deposit_limit": "hạn mức nạp",
     "withdrawal_limit": "hạn mức rút",
@@ -263,6 +263,7 @@ export default {
     "game_list": "Danh sách trò chơi",
     "single_entry": "Đầu vào duy nhất",
     "please_enter_title": "Vui lòng nhập tiêu đề nội dung",
+    "please_upload_an_image": "Vui lòng tải lên hình ảnh",
     "export": "Xuất ",
     "virtualSport": "Thể thao ảo",
     "cardboard": "bảng thẻ",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Bản ghi thông báo",
     "member_info": "Thông tin thành viên",
     "member_announcement": "Thông báo thành viên",
+    "announcement_center": "Trung tâm thông báo",
     "withdraw_setting": "Cài đặt rút tiền",
     "transaction_report": "Hồ sơ giao dịch",
     "commision_report": "Kỷ lục giảm giá",
@@ -610,7 +612,10 @@ export default {
     "agent_commission_report": "Báo cáo hoa hồng đại lý",
     "seo_settings": "Cài đặt liên quan đến SEO",
     "tracking_code_configuration": "Cấu hình mã theo dõi",
-    "kyc_verification": "Xác minh KYC"
+    "kyc_verification": "Xác minh KYC",
+    "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử",
+    "payment_type_management": "결제 유형 관리",
+    "cash_flow_merchant_management": "현금 흐름 상인 관리"
   },
   "btn": {
     "query": "thông số",
@@ -797,6 +802,8 @@ export default {
     "deposit_number": "Số tiền gửi",
     "withdraw_number": "Số rút tiền",
     "member_frozen_status": "Trạng thái",
+    "title": "Tiêu đề",
+    "announcement_type": "Loại thông báo",
     "recommender": "Người giới thiệu",
     "email": "E-mail",
     "member_tag": "Thẻ thành viên",
@@ -1419,7 +1426,9 @@ export default {
     "agent_quota_error": "Tài khoản được chỉ định không phải là đại lý và không thể điều chỉnh hạn ngạch.",
     "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng.",
     "order_locked_successfully": "Đã khóa đơn hàng thành công",
-    "confirm_delete?": "Xác nhận xóa?"
+    "confirm_delete?": "Xác nhận xóa?",
+    "free_round_tip_s": "알림: 시스템 유지보수 또는 불안정한 연결이 발생하면 무료 스핀을 성공적으로 배포하지 못할 수 있습니다",
+    "free_round_tip_l": "알림: 상금 유형으로 무료 게임을 선택할 경우 시스템 유지보수 또는 불안정한 연결로 인해 무료 스핀을 성공적으로 배포하지 못할 수 있습니다"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1463,7 +1472,8 @@ export default {
     "other": "thẻ khác",
     "deposit_prohibited": "Cấm gửi tiền",
     "xxx_pay_deposit_prohibited": "Khoản tiền gửi thanh toán XXX bị cấm",
-    "label_A": "Nhãn A"
+    "label_A": "Nhãn A",
+    "ai": "thẻ AI"
   },
   "download_type": {
     "file_type_general": "loại tập tin chung",
@@ -1544,7 +1554,8 @@ export default {
     "link_opening_method": "Cách mở liên kết",
     "add_block": "Thêm khối mới",
     "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
-    "text_editor": "Trình chỉnh sửa văn bản"
+    "text_editor": "Trình chỉnh sửa văn bản",
+    "main_floating_icon": "Biểu tượng nổi chính"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1816,6 +1827,7 @@ export default {
     "enter_agent_password_error": "Vui lòng nhập nhiều hơn bốn ký tự cho mật khẩu. Các ký tự đặc biệt như ( ) / ' * # đều bị cấm.",
     "pictures_not_uploaded": "Có hình ảnh chưa được tải lên",
     "please_enter_date": "Vui lòng nhập ngày",
+    "please_select_a_display_mode": "Vui lòng chọn cách hiển thị",
     "lower_than_the_previous_level": "Số ngưỡng không thể thấp hơn mức trước đó",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "amount_cannot_be_0": "Số tiền không thể bằng 0",
@@ -1971,7 +1983,7 @@ export default {
     "deposit": "Tiền gửi",
     "withdrawal": "Rút tiền",
     "fund_method": "Loại giao dịch",
-    "bank_transfer": "Chuyển khoản ngân hàng",
+    "bank_transfer": "은행 송금",
     "qr_code": "Mã QR",
     "e_wallets": "Ví điện tử",
     "apple_pay": "Apple Pay",
@@ -2104,7 +2116,16 @@ export default {
     "daily": "Hàng ngày",
     "realtime": "Thời gian thực",
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
-    "deposit_allowed": "Có thể nạp không"
+    "deposit_allowed": "Có thể nạp không",
+    "withdraw_enabled": "Có thể rút không",
+    "deposit_type": "입금 유형",
+    "withdrawal_type": "출금 유형",
+    "third_party_payment": "제3자 결제",
+    "crypto_transfer": "암호화폐 송금",
+    "crypto_third_party": "암호화폐 제3자",
+    "gateway_info": "게이트웨이 정보",
+    "third_party_channel": "제3자 채널",
+    "crypto_channel": "암호화폐 채널"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2235,6 +2256,12 @@ export default {
     "deposit_flow": "Dòng tiền gửi",
     "withdrawal_flow": "Luồng rút tiền",
     "deposit_and_withdrawal_flow": "Luồng gửi tiền và rút tiền"
+  },
+  "announcement_display_type": {
+    "display_mode": "Cách hiển thị",
+    "show_full_content": "Hiển thị toàn bộ nội dung",
+    "image_display": "Hiển thị hình ảnh",
+    "marquee": "Chữ chạy"
   },
   "display_object_type": {
     "announcement type general": "loại thông báo chung",
@@ -2683,7 +2710,8 @@ export default {
     "verification_expired": "Xác minh đã hết hạn",
     "locked": "Đã khóa",
     "suspended": "Bị tạm dừng",
-    "expired": "Hết hạn"
+    "expired": "Hết hạn",
+    "under_review": "Đang xử lý"
   },
   "progress_status": {
     "not_started": "Chưa bắt đầu",
@@ -2861,6 +2889,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "Phạm vi ngày tìm kiếm vượt quá giới hạn tháng ?",
     "P_DEPOSIT_DISABLED": "Thành viên không thể gửi tiền",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Số lượng hình ảnh KYC đã đạt đến giới hạn trên",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu",
+    "P_WITHDRAWAL_DISABLED": "Thành viên không thể rút tiền"
   }
 };

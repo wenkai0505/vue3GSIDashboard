@@ -201,7 +201,7 @@ export default {
     "add_tag": "",
     "effective_time": "",
     "edit_payment": "",
-    "currency_and_limit_settings": "",
+    "limit_settings": "",
     "supported_currencies": "",
     "deposit_limit": "",
     "withdrawal_limit": "",
@@ -263,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "Upload your image",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "Announcement Hub",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -610,7 +612,10 @@ export default {
     "agent_commission_report": "",
     "seo_settings": "SEO Configuration",
     "tracking_code_configuration": "Tracking Code Setup",
-    "kyc_verification": ""
+    "kyc_verification": "",
+    "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings",
+    "payment_type_management": "Management of Payment Types",
+    "cash_flow_merchant_management": "Management of Merchant Cash Flow"
   },
   "btn": {
     "query": "",
@@ -797,6 +802,8 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
+    "announcement_type": "Type of Announcement",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1419,7 +1426,9 @@ export default {
     "agent_quota_error": "",
     "agent_quota_no_balance": "",
     "order_locked_successfully": "",
-    "confirm_delete?": ""
+    "confirm_delete?": "",
+    "free_round_tip_s": "Reminder: In case of system maintenance or unstable connections, free spins might not be successfully awarded",
+    "free_round_tip_l": "Reminder: When choosing free games as the prize type, free spins might not be successfully awarded in case of system maintenance or unstable connections"
   },
   "member_level": {
     "modify_by_single": "",
@@ -1463,7 +1472,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -1544,7 +1554,8 @@ export default {
     "link_opening_method": "How to Open the Link",
     "add_block": "Add a New Section",
     "click_or_drag_to_add": "Click or drag to create",
-    "text_editor": "Rich Text Editor"
+    "text_editor": "Rich Text Editor",
+    "main_floating_icon": ""
   },
   "action_type": {
     "deposit": "",
@@ -1816,6 +1827,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "Choose a display method",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",
@@ -1971,7 +1983,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
-    "bank_transfer": "",
+    "bank_transfer": "Transfer via Bank",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2104,7 +2116,16 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": "",
+    "deposit_type": "Type of Deposit",
+    "withdrawal_type": "Type of Withdrawal",
+    "third_party_payment": "Payment via Third Party",
+    "crypto_transfer": "Transfer of Cryptocurrency",
+    "crypto_third_party": "Third Party for Cryptocurrency",
+    "gateway_info": "Information on Payment Gateway",
+    "third_party_channel": "Channel for Third Party",
+    "crypto_channel": "Channel for Cryptocurrency"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2235,6 +2256,12 @@ export default {
     "deposit_flow": "",
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
+  },
+  "announcement_display_type": {
+    "display_mode": "Display Method",
+    "show_full_content": "Display Full Content",
+    "image_display": "Display as Image",
+    "marquee": "Scrolling Text"
   },
   "display_object_type": {
     "announcement type general": "",
@@ -2683,7 +2710,8 @@ export default {
     "verification_expired": "",
     "locked": "",
     "suspended": "",
-    "expired": ""
+    "expired": "",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",
@@ -2861,6 +2889,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "",
     "P_DEPOSIT_DISABLED": "",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": ""
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
+    "P_WITHDRAWAL_DISABLED": ""
   }
 };

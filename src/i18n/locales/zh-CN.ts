@@ -201,7 +201,7 @@ export default {
     "add_tag": "新增标签",
     "effective_time": "有效时间",
     "edit_payment": "编辑支付",
-    "currency_and_limit_settings": "币别及限额设定",
+    "limit_settings": "限额设定",
     "supported_currencies": "支援币别",
     "deposit_limit": "存款限额",
     "withdrawal_limit": "出款限额",
@@ -263,6 +263,7 @@ export default {
     "game_list": "游戏清单",
     "single_entry": "单一入口",
     "please_enter_title": "请输入内容标题",
+    "please_upload_an_image": "请上传图片",
     "export": "汇出",
     "virtualSport": "虚拟体育",
     "cardboard": "卡牌",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "通知记录",
     "member_info": "会员讯息",
     "member_announcement": "会员公告",
+    "announcement_center": "公告中心",
     "withdraw_setting": "取款设定",
     "transaction_report": "交易纪录",
     "commision_report": "返水纪录",
@@ -610,14 +612,17 @@ export default {
     "agent_commission_report": "代理佣金报表",
     "seo_settings": "SEO相关设置",
     "tracking_code_configuration": "追踪代码配置",
-    "kyc_verification": "KYC验证"
+    "kyc_verification": "KYC验证",
+    "crypto_exchange_rate_settings": "虚拟货币汇率设置",
+    "payment_type_management": "支付类型管理",
+    "cash_flow_merchant_management": "金流商户管理"
   },
   "btn": {
     "query": "筛选",
     "search": "查询",
     "reset": "重設",
     "edit": "编辑",
-    "detail": "检视",
+    "detail": "详情",
     "login": "登入",
     "logout": "登出",
     "join": "注册",
@@ -797,6 +802,8 @@ export default {
     "deposit_number": "存款编号",
     "withdraw_number": "取款编号",
     "member_frozen_status": "状态",
+    "title": "标题",
+    "announcement_type": "公告类型",
     "recommender": "推荐人",
     "email": "Email",
     "member_tag": "会员标签",
@@ -1419,7 +1426,9 @@ export default {
     "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
     "agent_quota_no_balance": "代理餘額不足無法完成加款操作",
     "order_locked_successfully": "锁单成功",
-    "confirm_delete?": "确认删除?"
+    "confirm_delete?": "确认删除?",
+    "free_round_tip_s": "提醒：若遇系统维护或线路不稳，免费旋转可能无法成功派发",
+    "free_round_tip_l": "提醒：派奖类型选择免费游戏时，若遇系统维护或线路不稳，免费旋转可能无法成功派发"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -1463,7 +1472,8 @@ export default {
     "other": "其他",
     "deposit_prohibited": "禁止入款",
     "xxx_pay_deposit_prohibited": "禁止XXX 支付入款",
-    "label_A": "标签A"
+    "label_A": "标签A",
+    "ai": "AI 标签"
   },
   "download_type": {
     "file_type_general": "文件类型一般",
@@ -1544,7 +1554,8 @@ export default {
     "link_opening_method": "链接开启方式",
     "add_block": "新增区块",
     "click_or_drag_to_add": "点击或拖曳即可新增",
-    "text_editor": "文字编辑器"
+    "text_editor": "文字编辑器",
+    "main_floating_icon": "主悬浮图标"
   },
   "action_type": {
     "deposit": "存款",
@@ -1816,6 +1827,7 @@ export default {
     "enter_agent_password_error": "密码请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
     "pictures_not_uploaded": "有图片未上传",
     "please_enter_date": "请输入日期",
+    "please_select_a_display_mode": "请选择显示方式",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
     "bonus_cannot_be_0": "奖金不可为0",
     "amount_cannot_be_0": "金额不可为0",
@@ -2040,7 +2052,7 @@ export default {
     "fixed_bonus": "固定奖金",
     "percentage_bonus": "比例奖金",
     "settlement_switch": "结算开关",
-    "agent_details_entry": "代理详情路口",
+    "agent_details_entry": "代理详情入口",
     "active_member_condition": "活跃会员条件",
     "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
     "accumulated_deposit": "累积存款",
@@ -2104,7 +2116,16 @@ export default {
     "daily": "每日",
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
-    "deposit_allowed": "可否存款"
+    "deposit_allowed": "可否存款",
+    "withdraw_enabled": "可否出款",
+    "deposit_type": "存款类型",
+    "withdrawal_type": "出款类型",
+    "third_party_payment": "三方支付",
+    "crypto_transfer": "虚拟币转账",
+    "crypto_third_party": "虚拟币三方",
+    "gateway_info": "金流商资讯",
+    "third_party_channel": "第三方渠道",
+    "crypto_channel": "虚拟货币渠道"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2235,6 +2256,12 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "announcement_display_type": {
+    "display_mode": "显示方式",
+    "show_full_content": "全内容显示",
+    "image_display": "图片显示",
+    "marquee": "跑马灯"
   },
   "display_object_type": {
     "announcement type general": "一般公告类型",
@@ -2683,7 +2710,8 @@ export default {
     "verification_expired": "验证过期",
     "locked": "已锁定",
     "suspended": "已暂停",
-    "expired": "已过期"
+    "expired": "已过期",
+    "under_review": "处理中"
   },
   "progress_status": {
     "not_started": "未开始",
@@ -2861,6 +2889,7 @@ export default {
     "CORE_SEARCH_RANGE_EXCEED": "搜寻日期区间超过?月限制",
     "P_DEPOSIT_DISABLED": "会员不可入款",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 图片数量达到上限",
-    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金额不符合要求"
+    "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金额不符合要求",
+    "P_WITHDRAWAL_DISABLED": "您的帐号暂时无法申请出款，请联系客服"
   }
 };
