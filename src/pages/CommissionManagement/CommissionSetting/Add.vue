@@ -359,7 +359,10 @@
                 </div>
 
                 <!-- 右邊卡片 (同樣邏輯) -->
-                <div class="col-12 col-md-6 q-col-gutter-md q-pa-md row items-end">
+                <div
+                  class="col-12 col-md-6 q-col-gutter-md q-pa-md row items-end"
+                  v-if="currencyDropdownList.length > 0"
+                >
                   <div class="col-6 col-md-5 column">
                     <div class="bold h5-bold q-mb-xs">{{ $t("edit_form.set_by_currency") }}</div>
                     <q-select
@@ -752,6 +755,7 @@
   let productList = ref<{ gameType: string; label: string; value: string }[]>([])
   onMounted(async () => {
     await getCurrency()
+    selectedSetCurrency.value = currencyDropdownList[0]
     /* await queryStore.getProductDropdownList()
       productList.value = queryStore.productDropdown.map((product) => product.label)
       console.log(queryStore.productDropdown)
