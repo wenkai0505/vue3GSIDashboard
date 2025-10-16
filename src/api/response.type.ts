@@ -2750,7 +2750,8 @@ export type GetFreeRoundProduct = {
 }
 
 export type GetFreeRoundGamesBetScales = {
-  betPerLineScales: number[]
+  betPerLineScales: string[]
+  totalBetScales: string[]
 }
 
 export type GetFreeRoundChannelCode = {
