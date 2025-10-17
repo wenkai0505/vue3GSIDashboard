@@ -263,6 +263,7 @@ export default {
     "game_list": "Daftar Permainan",
     "single_entry": "Entri Tunggal",
     "please_enter_title": "Harap masukkan judul",
+    "please_upload_an_image": "Silakan unggah gambar",
     "export": "Ekspor",
     "virtualSport": "Olahraga Virtual",
     "cardboard": "Papan Kartu",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Rekaman Pemberitahuan",
     "member_info": "Informasi Anggota",
     "member_announcement": "Pengumuman Anggota",
+    "announcement_center": "Pusat Pengumuman",
     "withdraw_setting": "Pengaturan Penarikan",
     "transaction_report": "Rekaman Transaksi",
     "commision_report": "Rekaman Rebat",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "Nomor deposit",
     "withdraw_number": "Nomor penarikan",
     "member_frozen_status": "Larangan admin",
+    "title": "Judul",
+    "announcement_type": "Jenis Pengumuman",
     "recommender": "Pemberi rekomendasi",
     "email": "Email",
     "member_tag": "Label anggota",
@@ -1463,7 +1467,8 @@ export default {
     "other": "tag lainnya",
     "deposit_prohibited": "Deposit Dilarang",
     "xxx_pay_deposit_prohibited": "Deposit XXX Pay Dilarang",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "tag AI"
   },
   "download_type": {
     "file_type_general": "jenis file umum",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Harap masukkan lebih dari empat karakter untuk kata sandi. Karakter khusus seperti ( ) / ' * # dilarang.",
     "pictures_not_uploaded": "Ada gambar yang belum diunggah",
     "please_enter_date": "Harap masukkan tanggal",
+    "please_select_a_display_mode": "Pilih mode tampilan",
     "lower_than_the_previous_level": "Jumlah ambang batas tidak boleh lebih rendah dari level sebelumnya",
     "bonus_cannot_be_0": "Bonus tidak boleh 0",
     "amount_cannot_be_0": "Jumlah tidak boleh 0",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "Harian",
     "realtime": "Waktu nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Bisa deposit atau tidak"
+    "deposit_allowed": "Bisa deposit atau tidak",
+    "withdraw_enabled": "Bisa withdraw atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "Alur Deposit",
     "withdrawal_flow": "Alur Penarikan",
     "deposit_and_withdrawal_flow": "Alur Deposit dan Penarikan"
+  },
+  "announcement_display_type": {
+    "display_mode": "Mode Tampilan",
+    "show_full_content": "Tampilkan Konten Lengkap",
+    "image_display": "Tampilkan Gambar",
+    "marquee": "Teks Berjalan"
   },
   "display_object_type": {
     "announcement type general": "jenis pengumuman umum",
@@ -2683,7 +2696,8 @@ export default {
     "verification_expired": "Verifikasi Kedaluwarsa",
     "locked": "Terkunci",
     "suspended": "Ditangguhkan",
-    "expired": "Kedaluwarsa"
+    "expired": "Kedaluwarsa",
+    "under_review": "Sedang diproses"
   },
   "progress_status": {
     "not_started": "Belum Dimulai",

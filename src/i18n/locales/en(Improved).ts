@@ -263,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "Upload your image",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "Announcement Hub",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
+    "announcement_type": "Type of Announcement",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1463,7 +1467,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "Choose a display method",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "",
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
+  },
+  "announcement_display_type": {
+    "display_mode": "Display Method",
+    "show_full_content": "Display Full Content",
+    "image_display": "Display as Image",
+    "marquee": "Scrolling Text"
   },
   "display_object_type": {
     "announcement type general": "",
@@ -2683,7 +2696,8 @@ export default {
     "verification_expired": "",
     "locked": "",
     "suspended": "",
-    "expired": ""
+    "expired": "",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",

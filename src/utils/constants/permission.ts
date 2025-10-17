@@ -624,7 +624,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
-  [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.member_announcement",
+  [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.announcement_center",
   [Enums.A_F_MONITORING_SETTINGS]: "menu.monitoring_settings",
   [Enums.A_F_NOTIFICATION_RECORD]: "menu.notification_record",
   [Enums.A_F_WARNING_SETTINGS]: "menu.alert_settings",

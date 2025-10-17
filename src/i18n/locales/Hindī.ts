@@ -788,6 +788,7 @@ export default {
     "deposit_number": "जमा संख्या",
     "withdraw_number": "निकासी संख्या",
     "member_frozen_status": "सदस्य जमे होने की स्थिति",
+    "title": "शीर्षक",
     "recommender": "सिफारिशकर्ता",
     "email": "ईमेल",
     "member_tag": "सदस्य टैग",
@@ -1434,7 +1435,8 @@ export default {
     "other": "अन्य",
     "deposit_prohibited": "जमा निषिद्ध",
     "xxx_pay_deposit_prohibited": "XXX पे के जरिए जमा निषिद्ध",
-    "label_A": "लेबल A"
+    "label_A": "लेबल A",
+    "ai": "एआई ट्याग"
   },
   "download_type": {
     "file_type_general": "सामान्य फ़ाइल प्रकार",
@@ -2049,7 +2051,8 @@ export default {
     "daily": "दैनिक",
     "realtime": "रीयल-टाइम",
     "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
-    "deposit_allowed": "जमा किया जा सकता है या नहीं"
+    "deposit_allowed": "जमा किया जा सकता है या नहीं",
+    "withdraw_enabled": "देय किया जा सकता है या नहीं"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",
@@ -2181,6 +2184,7 @@ export default {
     "withdrawal_flow": "निकासी प्रवाह",
     "deposit_and_withdrawal_flow": "जमा और निकासी प्रवाह"
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "घोषणा प्रकार सामान्य",
     "announcement_type_game": "घोषणा प्रकार खेल",
@@ -2627,7 +2631,8 @@ export default {
     "rejected": "अस्वीकृत",
     "locked": "सत्यापन की अवधि समाप्त",
     "suspended": "अस्वीकृत",
-    "expired": "निलंबित"
+    "expired": "निलंबित",
+    "under_review": "प्रसंस्करण"
   },
   "progress_status": {
     "not_started": "प्रारंभ नहीं हुआ",

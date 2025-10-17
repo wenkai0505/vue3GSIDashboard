@@ -788,6 +788,7 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1434,7 +1435,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -2050,7 +2052,8 @@ export default {
     "daily": "",
     "realtime": "",
     "agent_commission_ratio_setting": "",
-    "deposit_allowed": ""
+    "deposit_allowed": "",
+    "withdraw_enabled": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2182,6 +2185,7 @@ export default {
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "",
     "announcement_type_game": "",
@@ -2628,7 +2632,8 @@ export default {
     "rejected": "Tinanggihan",
     "locked": "Pag-expire ng Pag-verify",
     "suspended": "Tinanggihan",
-    "expired": "Sinuspinde"
+    "expired": "Sinuspinde",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",

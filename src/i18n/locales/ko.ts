@@ -263,6 +263,7 @@ export default {
     "game_list": "",
     "single_entry": "",
     "please_enter_title": "",
+    "please_upload_an_image": "이미지를 업로드하세요",
     "export": "",
     "virtualSport": "",
     "cardboard": "",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "",
     "member_info": "",
     "member_announcement": "",
+    "announcement_center": "공지 센터",
     "withdraw_setting": "",
     "transaction_report": "",
     "commision_report": "",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "",
     "withdraw_number": "",
     "member_frozen_status": "",
+    "title": "",
+    "announcement_type": "공지 유형",
     "recommender": "",
     "email": "",
     "member_tag": "",
@@ -1463,7 +1467,8 @@ export default {
     "other": "",
     "deposit_prohibited": "",
     "xxx_pay_deposit_prohibited": "",
-    "label_A": ""
+    "label_A": "",
+    "ai": ""
   },
   "download_type": {
     "file_type_general": "",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "",
     "pictures_not_uploaded": "",
     "please_enter_date": "",
+    "please_select_a_display_mode": "표시 방식을 선택하세요",
     "lower_than_the_previous_level": "",
     "bonus_cannot_be_0": "",
     "amount_cannot_be_0": "",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "매일",
     "realtime": "실시간",
     "agent_commission_ratio_setting": "커미션 비율 설정",
-    "deposit_allowed": "입금 가능 여부"
+    "deposit_allowed": "입금 가능 여부",
+    "withdraw_enabled": "출금 가능 여부"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "",
     "withdrawal_flow": "",
     "deposit_and_withdrawal_flow": ""
+  },
+  "announcement_display_type": {
+    "display_mode": "표시 방식",
+    "show_full_content": "전체 내용 표시",
+    "image_display": "이미지 표시",
+    "marquee": "스크롤 텍스트"
   },
   "display_object_type": {
     "announcement type general": "",
@@ -2683,7 +2696,8 @@ export default {
     "verification_expired": "인증 만료",
     "locked": "잠김",
     "suspended": "일시 중단됨",
-    "expired": "만료됨"
+    "expired": "만료됨",
+    "under_review": ""
   },
   "progress_status": {
     "not_started": "",

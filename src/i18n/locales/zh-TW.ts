@@ -263,6 +263,7 @@ export default {
     "game_list": "遊戲清單",
     "single_entry": "單一入口",
     "please_enter_title": "請輸入標題",
+    "please_upload_an_image": "請上傳圖片",
     "export": "匯出",
     "virtualSport": "虛擬體育",
     "cardboard": "卡牌",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "通知記錄",
     "member_info": "會員訊息",
     "member_announcement": "會員公告",
+    "announcement_center": "公告中心",
     "withdraw_setting": "取款設定",
     "transaction_report": "交易紀錄",
     "commision_report": "返水紀錄",
@@ -617,7 +619,7 @@ export default {
     "search": "查詢",
     "reset": "重設",
     "edit": "編輯",
-    "detail": "檢視",
+    "detail": "詳情",
     "login": "登入",
     "logout": "登出",
     "join": "註冊",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "存款編號",
     "withdraw_number": "取款編號",
     "member_frozen_status": "狀態",
+    "title": "標題",
+    "announcement_type": "公告類型",
     "recommender": "推薦人",
     "email": "Email",
     "member_tag": "會員標籤",
@@ -1463,7 +1467,8 @@ export default {
     "other": "其他",
     "deposit_prohibited": "禁止入款",
     "xxx_pay_deposit_prohibited": "禁止XXX 支付入款",
-    "label_A": "標籤A"
+    "label_A": "標籤A",
+    "ai": "AI 標籤"
   },
   "download_type": {
     "file_type_general": "文件類型一般",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "密碼請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "pictures_not_uploaded": "有圖片未上傳",
     "please_enter_date": "請輸入日期",
+    "please_select_a_display_mode": "請選擇顯示方式",
     "lower_than_the_previous_level": "門檻金額不可低於上一級",
     "bonus_cannot_be_0": "獎金不可為0",
     "amount_cannot_be_0": "金額不可為0",
@@ -2040,7 +2046,7 @@ export default {
     "fixed_bonus": "固定獎金",
     "percentage_bonus": "比例獎金",
     "settlement_switch": "結算開關",
-    "agent_details_entry": "代理詳情路口",
+    "agent_details_entry": "代理詳情入口",
     "active_member_condition": "活躍會員條件",
     "active_member_condition_tip": "需達成同幣別的所有條件才算活躍會員",
     "accumulated_deposit": "累積存款",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "每日",
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
-    "deposit_allowed": "可否存款"
+    "deposit_allowed": "可否存款",
+    "withdraw_enabled": "可否取款"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "announcement_display_type": {
+    "display_mode": "顯示方式",
+    "show_full_content": "全內容顯示",
+    "image_display": "圖片顯示",
+    "marquee": "跑馬燈"
   },
   "display_object_type": {
     "announcement type general": "一般公告類型",
@@ -2683,7 +2696,8 @@ export default {
     "verification_expired": "驗證過期",
     "locked": "已鎖定",
     "suspended": "已暫停",
-    "expired": "已過期"
+    "expired": "已過期",
+    "under_review": "處理中"
   },
   "progress_status": {
     "not_started": "未開始",

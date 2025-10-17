@@ -263,6 +263,7 @@ export default {
     "game_list": "Danh sách trò chơi",
     "single_entry": "Đầu vào duy nhất",
     "please_enter_title": "Vui lòng nhập tiêu đề nội dung",
+    "please_upload_an_image": "Vui lòng tải lên hình ảnh",
     "export": "Xuất ",
     "virtualSport": "Thể thao ảo",
     "cardboard": "bảng thẻ",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Bản ghi thông báo",
     "member_info": "Thông tin thành viên",
     "member_announcement": "Thông báo thành viên",
+    "announcement_center": "Trung tâm thông báo",
     "withdraw_setting": "Cài đặt rút tiền",
     "transaction_report": "Hồ sơ giao dịch",
     "commision_report": "Kỷ lục giảm giá",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "Số tiền gửi",
     "withdraw_number": "Số rút tiền",
     "member_frozen_status": "Trạng thái",
+    "title": "Tiêu đề",
+    "announcement_type": "Loại thông báo",
     "recommender": "Người giới thiệu",
     "email": "E-mail",
     "member_tag": "Thẻ thành viên",
@@ -1463,7 +1467,8 @@ export default {
     "other": "thẻ khác",
     "deposit_prohibited": "Cấm gửi tiền",
     "xxx_pay_deposit_prohibited": "Khoản tiền gửi thanh toán XXX bị cấm",
-    "label_A": "Nhãn A"
+    "label_A": "Nhãn A",
+    "ai": "thẻ AI"
   },
   "download_type": {
     "file_type_general": "loại tập tin chung",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Vui lòng nhập nhiều hơn bốn ký tự cho mật khẩu. Các ký tự đặc biệt như ( ) / ' * # đều bị cấm.",
     "pictures_not_uploaded": "Có hình ảnh chưa được tải lên",
     "please_enter_date": "Vui lòng nhập ngày",
+    "please_select_a_display_mode": "Vui lòng chọn cách hiển thị",
     "lower_than_the_previous_level": "Số ngưỡng không thể thấp hơn mức trước đó",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "amount_cannot_be_0": "Số tiền không thể bằng 0",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "Hàng ngày",
     "realtime": "Thời gian thực",
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
-    "deposit_allowed": "Có thể nạp không"
+    "deposit_allowed": "Có thể nạp không",
+    "withdraw_enabled": "Có thể rút không"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "Dòng tiền gửi",
     "withdrawal_flow": "Luồng rút tiền",
     "deposit_and_withdrawal_flow": "Luồng gửi tiền và rút tiền"
+  },
+  "announcement_display_type": {
+    "display_mode": "Cách hiển thị",
+    "show_full_content": "Hiển thị toàn bộ nội dung",
+    "image_display": "Hiển thị hình ảnh",
+    "marquee": "Chữ chạy"
   },
   "display_object_type": {
     "announcement type general": "loại thông báo chung",
@@ -2683,7 +2696,8 @@ export default {
     "verification_expired": "Xác minh đã hết hạn",
     "locked": "Đã khóa",
     "suspended": "Bị tạm dừng",
-    "expired": "Hết hạn"
+    "expired": "Hết hạn",
+    "under_review": "Đang xử lý"
   },
   "progress_status": {
     "not_started": "Chưa bắt đầu",

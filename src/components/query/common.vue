@@ -584,6 +584,7 @@
     useAgentStatus: "agentStatus",
     useGameName: "gameName",
     useEventName: "title",
+    useTitle: "title",
     useEventType: "type",
     useDistributionStatus: "status",
     useCode: "code",

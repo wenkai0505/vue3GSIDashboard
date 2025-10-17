@@ -3037,9 +3037,9 @@ export const routes: RouteRecordRaw[] = [
           {
             path: "/MessageAgentCenter/MemberAnnouncement",
             meta: {
-              breadcrumb: [{ name: "會員公告", i18nKey: "menu.member_announcement", link: "/" }],
+              breadcrumb: [{ name: "公告中心", i18nKey: "menu.announcement_center", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent"],
+              menuShow: ["agent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
             },
             children: [

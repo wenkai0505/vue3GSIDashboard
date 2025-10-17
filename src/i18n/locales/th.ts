@@ -263,6 +263,7 @@ export default {
     "game_list": "รายการเกม",
     "single_entry": "ทางเข้าเดียว",
     "please_enter_title": "กรุณากรอกชื่อเรื่อง",
+    "please_upload_an_image": "กรุณาอัปโหลดรูปภาพ",
     "export": "ส่งออก",
     "virtualSport": "กีฬาเสมือนจริง",
     "cardboard": "บอร์ดการ์ด",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "บันทึกการแจ้งเตือน",
     "member_info": "ข้อมูลสมาชิก",
     "member_announcement": "ประกาศสมาชิก",
+    "announcement_center": "ศูนย์ประกาศ",
     "withdraw_setting": "การตั้งค่าการถอนเงิน",
     "transaction_report": "บันทึกการทำธุรกรรม",
     "commision_report": "บันทึกส่วนลด",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "หมายเลขเงินฝาก",
     "withdraw_number": "ถอนหมายเลข",
     "member_frozen_status": "สถานะ",
+    "title": "ชื่อ",
+    "announcement_type": "ประเภทประกาศ",
     "recommender": "ผู้แนะนำ",
     "email": "อีเมล",
     "member_tag": "แท็กสมาชิก",
@@ -1463,7 +1467,8 @@ export default {
     "other": "แท็กอื่น ๆ",
     "deposit_prohibited": "ห้ามฝากเงิน",
     "xxx_pay_deposit_prohibited": "XXX จ่ายเงินมัดจำต้องห้าม",
-    "label_A": "ป้ายกำกับ ก"
+    "label_A": "ป้ายกำกับ ก",
+    "ai": "แท็ก AI"
   },
   "download_type": {
     "file_type_general": "ประเภทไฟล์ทั่วไป",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "กรุณาใส่รหัสผ่านมากกว่าสี่ตัวอักษร ห้ามใช้อักขระพิเศษ เช่น ( ) / ' * #",
     "pictures_not_uploaded": "มีรูปภาพที่ไม่ได้อัพโหลด",
     "please_enter_date": "กรุณากรอกวันที่",
+    "please_select_a_display_mode": "กรุณาเลือกวิธีการแสดงผล",
     "lower_than_the_previous_level": "จำนวนเงินเกณฑ์ต้องไม่ต่ำกว่าระดับก่อนหน้า",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "amount_cannot_be_0": "จำนวนต้องไม่เป็น 0",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "รายวัน",
     "realtime": "เรียลไทม์",
     "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
-    "deposit_allowed": "สามารถฝากได้หรือไม่"
+    "deposit_allowed": "สามารถฝากได้หรือไม่",
+    "withdraw_enabled": "สามารถถอนได้หรือไม่"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "กระแสการฝากเงิน",
     "withdrawal_flow": "ขั้นตอนการถอนเงิน",
     "deposit_and_withdrawal_flow": "ขั้นตอนการฝากและถอนเงิน"
+  },
+  "announcement_display_type": {
+    "display_mode": "วิธีการแสดงผล",
+    "show_full_content": "แสดงเนื้อหาทั้งหมด",
+    "image_display": "แสดงเป็นรูปภาพ",
+    "marquee": "ข้อความเลื่อน"
   },
   "display_object_type": {
     "announcement type general": "ประเภทการประกาศทั่วไป",
@@ -2683,7 +2696,8 @@ export default {
     "verification_expired": "การยืนยันหมดอายุ",
     "locked": "ถูกล็อก",
     "suspended": "ถูกระงับ",
-    "expired": "หมดอายุแล้ว"
+    "expired": "หมดอายุแล้ว",
+    "under_review": "กำลังดำเนินการ"
   },
   "progress_status": {
     "not_started": "ยังไม่เริ่ม",

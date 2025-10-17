@@ -790,6 +790,7 @@ export default {
     "deposit_number": "Nombor Deposit",
     "withdraw_number": "Nombor Pengeluaran",
     "member_frozen_status": "Larangan Pentadbir",
+    "title": "Tajuk",
     "recommender": "Pencadang",
     "email": "Emel",
     "member_tag": "Tag Ahli",
@@ -1436,7 +1437,8 @@ export default {
     "other": "Tag Lain-lain",
     "deposit_prohibited": "Deposit Dilarang",
     "xxx_pay_deposit_prohibited": "Deposit Dilarang oleh XXX Pay",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "Tag AI"
   },
   "download_type": {
     "file_type_general": "Jenis Fail Umum",
@@ -2052,7 +2054,8 @@ export default {
     "daily": "Harian",
     "realtime": "Masa Nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
-    "deposit_allowed": "Boleh deposit atau tidak"
+    "deposit_allowed": "Boleh deposit atau tidak",
+    "withdraw_enabled": "Boleh withdraw atau tidak"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2184,6 +2187,7 @@ export default {
     "withdrawal_flow": "Aliran Pengeluaran",
     "deposit_and_withdrawal_flow": "Aliran Deposit dan Pengeluaran"
   },
+  "announcement_display_type": {},
   "display_object_type": {
     "announcement type general": "Jenis Pengumuman Umum",
     "announcement_type_game": "Jenis Pengumuman Permainan",
@@ -2631,7 +2635,8 @@ export default {
     "verification_expired": "Pengesahan Tamat Tempoh",
     "locked": "Dikunci",
     "suspended": "Digantung",
-    "expired": "Tamat Tempoh"
+    "expired": "Tamat Tempoh",
+    "under_review": "Sedang diproses"
   },
   "progress_status": {
     "not_started": "Belum Bermula",

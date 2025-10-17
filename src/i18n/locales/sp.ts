@@ -263,6 +263,7 @@ export default {
     "game_list": "Lista de juegos",
     "single_entry": "Entrada única",
     "please_enter_title": "Introducir título",
+    "please_upload_an_image": "Por favor sube una imagen",
     "export": "Exportar",
     "virtualSport": "Deporte virtual",
     "cardboard": "Tablero de cartas",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Registro de notificaciones",
     "member_info": "Información para miembros",
     "member_announcement": "Anuncio de miembro",
+    "announcement_center": "Centro de anuncios",
     "withdraw_setting": "Configuración de retirada",
     "transaction_report": "Registro de transacciones",
     "commision_report": "Registro de reembolsos",
@@ -617,7 +619,7 @@ export default {
     "search": "Buscar en",
     "reset": "Reiniciar",
     "edit": "Editar",
-    "detail": "Detalle",
+    "detail": "Detalles",
     "login": "INICIAR SESIÓN",
     "logout": "Cerrar sesión",
     "join": "ÚNETE AHORA",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "Número de depósito",
     "withdraw_number": "Número de retirada",
     "member_frozen_status": "Estado",
+    "title": "Título",
+    "announcement_type": "Tipo de anuncio",
     "recommender": "Recomendador",
     "email": "Correo electrónico",
     "member_tag": "Etiqueta de miembro",
@@ -1463,7 +1467,8 @@ export default {
     "other": "Otra etiqueta",
     "deposit_prohibited": "Depósito prohibido",
     "xxx_pay_deposit_prohibited": "XXX Pay Depósito prohibido",
-    "label_A": "Etiqueta A"
+    "label_A": "Etiqueta A",
+    "ai": "Etiqueta AI"
   },
   "download_type": {
     "file_type_general": "Tipo de archivo general",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Ingrese más de cuatro caracteres para el número de cuenta. Los caracteres especiales como ( ) / ' * # están prohibidos. Ingrese más de cuatro caracteres para la contraseña. Se prohíbe el uso de caracteres especiales como ( ) / ' * #.",
     "pictures_not_uploaded": "No se han subido imágenes.",
     "please_enter_date": "Ingrese la fecha.",
+    "please_select_a_display_mode": "Selecciona un modo de visualización",
     "lower_than_the_previous_level": "El importe del umbral no puede ser inferior al nivel anterior.",
     "bonus_cannot_be_0": "El bono no puede ser 0",
     "amount_cannot_be_0": "El monto no puede ser 0",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "Diario",
     "realtime": "En tiempo real",
     "agent_commission_ratio_setting": "Configuración de proporción de comisión",
-    "deposit_allowed": "Si se puede depositar"
+    "deposit_allowed": "Si se puede depositar",
+    "withdraw_enabled": "Si se puede retirar"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "Flujo de depósito",
     "withdrawal_flow": "Flujo de retirada",
     "deposit_and_withdrawal_flow": "Flujo de depósito y retirada"
+  },
+  "announcement_display_type": {
+    "display_mode": "Método de visualización",
+    "show_full_content": "Mostrar todo el contenido",
+    "image_display": "Mostrar imagen",
+    "marquee": "Texto desplazable"
   },
   "display_object_type": {
     "announcement type general": "Tipo de anuncio: general",
@@ -2683,7 +2696,8 @@ export default {
     "verification_expired": "Verificación caducada",
     "locked": "Bloqueado",
     "suspended": "Suspendido",
-    "expired": "Caducado"
+    "expired": "Caducado",
+    "under_review": "Procesando"
   },
   "progress_status": {
     "not_started": "No iniciado",

@@ -10,7 +10,7 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.type')"
+    :label="$t('query_params.announcement_type')"
     :list="dropdownData.list"
   />
 </template>
@@ -18,8 +18,9 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { ANNOUNCEMENT_TYPE } from "@/utils/constants"
+  import { ANNOUNCEMENT_MEMBER_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -29,6 +30,7 @@
       default: () => ""
     }
   })
+  const store = useQueryStore()
 
   const attrs = useAttrs()
 
@@ -45,11 +47,14 @@
 
   const { numberEnumToArray } = useCommon()
 
-  onMounted(() => {
-    numberEnumToArray(ANNOUNCEMENT_TYPE.Enums).forEach((item) => {
+  onMounted(async () => {
+    await store.getMemberAnnounceType()
+    store.MemberAnnounceType.forEach((item) => {
       dropdownData.list.push({
-        label: ANNOUNCEMENT_TYPE.I18nKeys[item as keyof typeof ANNOUNCEMENT_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
+        label:
+          ANNOUNCEMENT_MEMBER_TYPE.I18nKeys[item.value as keyof typeof ANNOUNCEMENT_MEMBER_TYPE.I18nKeys] ||
+          "common.unknow",
+        value: item.value as number
       })
     })
   })

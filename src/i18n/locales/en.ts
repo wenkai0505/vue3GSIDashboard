@@ -263,6 +263,7 @@ export default {
     "game_list": "Game list",
     "single_entry": "Single Entry",
     "please_enter_title": "Please Enter Title",
+    "please_upload_an_image": "Please upload an image",
     "export": "Export",
     "virtualSport": "Virtual sport",
     "cardboard": "Card board",
@@ -502,6 +503,7 @@ export default {
     "notification_record": "Notification Record",
     "member_info": "Member infos",
     "member_announcement": "Member Announcement",
+    "announcement_center": "Announcement Center",
     "withdraw_setting": "Withdrawal settings",
     "transaction_report": "Transaction record",
     "commision_report": "Rebate record",
@@ -617,7 +619,7 @@ export default {
     "search": "Search",
     "reset": "Reset",
     "edit": "Edit",
-    "detail": "Detail",
+    "detail": "Details",
     "login": "LOGIN",
     "logout": "Logout",
     "join": "JOIN NOW",
@@ -797,6 +799,8 @@ export default {
     "deposit_number": "Deposit Number",
     "withdraw_number": "Withdraw Number",
     "member_frozen_status": "Admin Ban",
+    "title": "Title",
+    "announcement_type": "Announcement Type",
     "recommender": "Recommender",
     "email": "Email",
     "member_tag": "Member tag",
@@ -1463,7 +1467,8 @@ export default {
     "other": "other tag",
     "deposit_prohibited": "Deposit Prohibited",
     "xxx_pay_deposit_prohibited": "XXX Pay Deposit Prohibited",
-    "label_A": "Label A"
+    "label_A": "Label A",
+    "ai": "AI tag"
   },
   "download_type": {
     "file_type_general": "file type general",
@@ -1816,6 +1821,7 @@ export default {
     "enter_agent_password_error": "Please enter more than four characters for the password. Special characters such as ( ) / ' * # are prohibited.",
     "pictures_not_uploaded": "There are pictures not uploaded",
     "please_enter_date": "Please enter date",
+    "please_select_a_display_mode": "Please select a display mode",
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
     "bonus_cannot_be_0": "Bonus cannot be 0",
     "amount_cannot_be_0": "The amount cannot be 0",
@@ -2104,7 +2110,8 @@ export default {
     "daily": "Daily",
     "realtime": "Real-time",
     "agent_commission_ratio_setting": "Commission Ratio Setting",
-    "deposit_allowed": "Deposit Allowed"
+    "deposit_allowed": "Deposit Allowed",
+    "withdraw_enabled": "Withdraw Allowed"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -2235,6 +2242,12 @@ export default {
     "deposit_flow": "Deposit Flow",
     "withdrawal_flow": "Withdrawal Flow",
     "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  },
+  "announcement_display_type": {
+    "display_mode": "Display Mode",
+    "show_full_content": "Show Full Content",
+    "image_display": "Image Display",
+    "marquee": "Marquee"
   },
   "display_object_type": {
     "announcement type general": "announcement type general",
@@ -2433,7 +2446,7 @@ export default {
     "unsubmitted": "Unsubmitted",
     "pending _review": "Pending Review",
     "approved": "Approved",
-    "rejecteds": "Rejected"
+    "rejecteds": "Disapproved"
   },
   "kyc_common": {
     "title": "Title",
@@ -2468,10 +2481,10 @@ export default {
     "remark_for_member": "Remark for Member",
     "KYC_review": "KYC Review",
     "not_submitted": "Not submitted",
-    "pending_review": "Pending review",
+    "pending_review": "Pending",
     "under_review": "Under review",
     "approved": "Approved",
-    "rejected": "Rejected"
+    "rejected": "Disapproved"
   },
   "website_settings_reg": {
     "account": "Account",
@@ -2679,11 +2692,12 @@ export default {
     "success": "Success",
     "failed": "Failed",
     "approved": "Approved",
-    "rejected": "Rejected",
+    "rejected": "Disapproved",
     "verification_expired": "Verification Expired",
     "locked": "Locked",
     "suspended": "Suspended",
-    "expired": "Expired"
+    "expired": "Expired",
+    "under_review": "Under Review"
   },
   "progress_status": {
     "not_started": "Not Started",
