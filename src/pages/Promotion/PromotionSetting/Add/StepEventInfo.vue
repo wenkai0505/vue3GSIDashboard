@@ -129,7 +129,7 @@
         form.value.reward[0].free_round_setting[0].total_bet_amount = form.value.reward[0].free_round_setting[0].total_bet_amount || "0"
         form.value.reward[0].free_round_setting[0].bet_per_line = form.value.reward[0].free_round_setting[0].bet_per_line || "0"
       }
-
+      console.log("form.value", form.value)
       await search(form.value)
       if (status.value) {
         $q.notify({
