@@ -201,7 +201,7 @@ export default {
     "add_tag": "Adicionar uma Nova Etiqueta",
     "effective_time": "Tempo efetivo",
     "edit_payment": "Editar um pagamento",
-    "currency_and_limit_settings": "Configurações de moeda e limite",
+    "limit_settings": "Configurações de moeda e limite",
     "supported_currencies": "Moedas aceitas",
     "deposit_limit": "Limite de Depósitos",
     "withdrawal_limit": "Limite de Retiradas",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",
     "kyc_verification": "Verificação KYC",
-    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto"
+    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto",
+    "payment_type_management": "Pengurusan Jenis Pembayaran",
+    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang"
   },
   "btn": {
     "query": "parâmetros",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "A conta especificada não é um agente e não pode ajustar a cota.",
     "agent_quota_no_balance": "O agente não tem saldo suficiente. Não é possível concluir a operação de crédito.",
     "order_locked_successfully": "Pedido bloqueado com sucesso",
-    "confirm_delete?": "Confirmar exclusão?"
+    "confirm_delete?": "Confirmar exclusão?",
+    "free_round_tip_s": "Peringatan: Sekiranya terdapat penyelenggaraan sistem atau sambungan tidak stabil, putaran percuma mungkin tidak dapat diberikan dengan jayanya",
+    "free_round_tip_l": "Peringatan: Apabila memilih jenis hadiah permainan percuma, jika terdapat penyelenggaraan sistem atau sambungan tidak stabil, putaran percuma mungkin tidak dapat diberikan dengan jayanya"
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -1979,7 +1983,7 @@ export default {
     "deposit": "Depósitos",
     "withdrawal": "Retiradas",
     "fund_method": "Típo de Transação",
-    "bank_transfer": "Transferência bancária",
+    "bank_transfer": "Pemindahan Bank",
     "qr_code": "Código QR",
     "e_wallets": "Carteiras Eletronicas",
     "apple_pay": "Apple Pay",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "Tempo real",
     "agent_commission_ratio_setting": "Configuração da proporção de comissão",
     "deposit_allowed": "Se pode depositar",
-    "withdraw_enabled": "Se puede retirar"
+    "withdraw_enabled": "Se puede retirar",
+    "deposit_type": "Jenis Deposit",
+    "withdrawal_type": "Jenis Pengeluaran",
+    "third_party_payment": "Pembayaran Pihak Ketiga",
+    "crypto_transfer": "Pemindahan Kripto",
+    "crypto_third_party": "Pihak Ketiga Kripto",
+    "gateway_info": "Maklumat Gerbang",
+    "third_party_channel": "Saluran Pihak Ketiga",
+    "crypto_channel": "Saluran Kripto"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",

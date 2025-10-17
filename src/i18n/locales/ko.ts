@@ -201,7 +201,7 @@ export default {
     "add_tag": "",
     "effective_time": "",
     "edit_payment": "",
-    "currency_and_limit_settings": "",
+    "limit_settings": "",
     "supported_currencies": "",
     "deposit_limit": "",
     "withdrawal_limit": "",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO 관련 설정",
     "tracking_code_configuration": "추적 코드 구성",
     "kyc_verification": "KYC 인증",
-    "crypto_exchange_rate_settings": "암호화폐 환율 설정"
+    "crypto_exchange_rate_settings": "암호화폐 환율 설정",
+    "payment_type_management": "Manajemen Jenis Pembayaran",
+    "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang"
   },
   "btn": {
     "query": "",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "지정된 계정은 에이전트가 아니므로 쿼터를 조정할 수 없습니다.",
     "agent_quota_no_balance": "에이전트의 잔액이 부족하여 크레딧 작업을 완료할 수 없습니다.",
     "order_locked_successfully": "",
-    "confirm_delete?": "삭제 확인?"
+    "confirm_delete?": "삭제 확인?",
+    "free_round_tip_s": "Peringatan: Jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses",
+    "free_round_tip_l": "Peringatan: Saat memilih jenis hadiah permainan gratis, jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses"
   },
   "member_level": {
     "modify_by_single": "",
@@ -1979,7 +1983,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
-    "bank_transfer": "",
+    "bank_transfer": "Transfer Bank",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "실시간",
     "agent_commission_ratio_setting": "커미션 비율 설정",
     "deposit_allowed": "입금 가능 여부",
-    "withdraw_enabled": "출금 가능 여부"
+    "withdraw_enabled": "출금 가능 여부",
+    "deposit_type": "Jenis Setoran",
+    "withdrawal_type": "Jenis Penarikan",
+    "third_party_payment": "Pembayaran Pihak Ketiga",
+    "crypto_transfer": "Transfer Kripto",
+    "crypto_third_party": "Pihak Ketiga Kripto",
+    "gateway_info": "Informasi Gerbang",
+    "third_party_channel": "Saluran Pihak Ketiga",
+    "crypto_channel": "Saluran Kripto"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

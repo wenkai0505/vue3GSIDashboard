@@ -201,7 +201,7 @@ export default {
     "add_tag": "Add New Tag",
     "effective_time": "Effective time",
     "edit_payment": "Edit payment",
-    "currency_and_limit_settings": "Currency and limit settings",
+    "limit_settings": "limit settings",
     "supported_currencies": "Supported Currencies",
     "deposit_limit": "Deposit Limit",
     "withdrawal_limit": "Withdrawal Limit",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO Settings",
     "tracking_code_configuration": "Tracking Code Configuration",
     "kyc_verification": "KYC Verification",
-    "crypto_exchange_rate_settings": "Crypto Rate Settings"
+    "crypto_exchange_rate_settings": "Crypto Rate Settings",
+    "payment_type_management": "Payment Type Management",
+    "cash_flow_merchant_management": "Cash Flow Merchant Management"
   },
   "btn": {
     "query": "params",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "The specified account is not an agent and cannot adjust the quota.",
     "agent_quota_no_balance": "Agent has insufficient balance. Unable to complete the credit operation.",
     "order_locked_successfully": "Order Locked Successfully",
-    "confirm_delete?": "Confirm delete?"
+    "confirm_delete?": "Confirm delete?",
+    "free_round_tip_s": "Reminder: If there is system maintenance or unstable connections, free spins may not be successfully distributed",
+    "free_round_tip_l": "Reminder: When selecting free game as the prize type, if there is system maintenance or unstable connections, free spins may not be successfully distributed"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "Real-time",
     "agent_commission_ratio_setting": "Commission Ratio Setting",
     "deposit_allowed": "Deposit Allowed",
-    "withdraw_enabled": "Withdraw Allowed"
+    "withdraw_enabled": "Withdraw Allowed",
+    "deposit_type": "Deposit Type",
+    "withdrawal_type": "Withdrawal Type",
+    "third_party_payment": "Third Party Payment",
+    "crypto_transfer": "Crypto Transfer",
+    "crypto_third_party": "Crypto Third Party",
+    "gateway_info": "Gateway Info",
+    "third_party_channel": "Third Party Channel",
+    "crypto_channel": "Crypto Channel"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

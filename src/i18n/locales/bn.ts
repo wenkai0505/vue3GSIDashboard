@@ -201,7 +201,7 @@ export default {
     "add_tag": "নতুন ট্যাগ যোগ করুন",
     "effective_time": "কার্যকর সময়",
     "edit_payment": "পেমেন্ট সম্পাদনা করুন",
-    "currency_and_limit_settings": "মুদ্রা এবং সীমার সেটিংস",
+    "limit_settings": "মুদ্রা এবং সীমার সেটিংস",
     "supported_currencies": "সমর্থিত মুদ্রা",
     "deposit_limit": "জমার সীমা",
     "withdrawal_limit": "উত্তোলনের সীমা",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC যাচাই",
-    "crypto_exchange_rate_settings": "ဗီဒီယိုငွေကြေးအလှည့်အပြောင်းအဆင့်များ"
+    "crypto_exchange_rate_settings": "ဗီဒီယိုငွေကြေးအလှည့်အပြောင်းအဆင့်များ",
+    "payment_type_management": "ငွေပေးချေမှုအမျိုးအစားစီမံခန့်ခွဲမှု",
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
     "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
     "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
-    "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?"
+    "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?",
+    "free_round_tip_s": "သတိပြုပါ: စနစ်ထိန်းသိမ်းမှု သို့မဟုတ် အဆက်အသွယ်မသေချာမှု ဖြစ်ပေါ်ပါက အခမဲ့လှည့်ခတ်မှုကို အောင်မြင်စွာ ဖြန့်ဝေမရနိုင်ပါ",
+    "free_round_tip_l": "သတိပြုပါ: ဆုအမျိုးအစားအဖြစ် အခမဲ့ဂိမ်းကိုရွေးချယ်ပါက စနစ်ထိန်းသိမ်းမှု သို့မဟုတ် အဆက်အသွယ်မသေချာမှု ဖြစ်ပေါ်ပါက အခမဲ့လှည့်ခတ်မှုကို အောင်မြင်စွာ ဖြန့်ဝေမရနိုင်ပါ"
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1979,7 +1983,7 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "লেনদেনের ধরন",
-    "bank_transfer": "ব্যাংক ট্রান্সফার",
+    "bank_transfer": "ဘဏ်လွှဲပြောင်းမှု",
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "তাৎক্ষণিক",
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
-    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা"
+    "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
+    "deposit_type": "အပ်ငွေအမျိုးအစား",
+    "withdrawal_type": "ထုတ်ယူမှုအမျိုးအစား",
+    "third_party_payment": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_transfer": "ကရစ်ပတိုငွေပြောင်းလဲမှု",
+    "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
+    "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
+    "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

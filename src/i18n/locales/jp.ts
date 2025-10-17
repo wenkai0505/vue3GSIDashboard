@@ -201,7 +201,7 @@ export default {
     "add_tag": "タグの追加",
     "effective_time": "有効時間",
     "edit_payment": "支払いの編集",
-    "currency_and_limit_settings": "通貨と制限設定",
+    "limit_settings": "通貨と制限設定",
     "supported_currencies": "サポートする通貨",
     "deposit_limit": "入金制限額",
     "withdrawal_limit": "出金制限額",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO関連設定",
     "tracking_code_configuration": "トラッキングコード設定",
     "kyc_verification": "KYC認証",
-    "crypto_exchange_rate_settings": "仮想通貨の為替レート設定"
+    "crypto_exchange_rate_settings": "仮想通貨の為替レート設定",
+    "payment_type_management": "การจัดการประเภทการชำระเงิน",
+    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า"
   },
   "btn": {
     "query": "フィルター",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "指定されたアカウントはエージェントではないため、クォータを調整できません。",
     "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
     "order_locked_successfully": "ロックが成功しました",
-    "confirm_delete?": "削除してもよろしいですか？"
+    "confirm_delete?": "削除してもよろしいですか？",
+    "free_round_tip_s": "แจ้งเตือน: หากพบการบำรุงรักษาระบบหรือการเชื่อมต่อไม่เสถียร การหมุนฟรีอาจไม่สามารถแจกจ่ายได้สำเร็จ",
+    "free_round_tip_l": "แจ้งเตือน: เมื่อเลือกประเภทการจ่ายรางวัลเป็นเกมฟรี หากพบการบำรุงรักษาระบบหรือการเชื่อมต่อไม่เสถียร การหมุนฟรีอาจไม่สามารถแจกจ่ายได้สำเร็จ"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1979,7 +1983,7 @@ export default {
     "deposit": "入金",
     "withdrawal": "出金",
     "fund_method": "決済タイプ",
-    "bank_transfer": "銀行振込",
+    "bank_transfer": "การโอนเงินผ่านธนาคาร",
     "qr_code": "QRコード",
     "e_wallets": "電子財布",
     "apple_pay": "Apple Pay",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "リアルタイム",
     "agent_commission_ratio_setting": "手数料比率設定",
     "deposit_allowed": "入金可能か",
-    "withdraw_enabled": "出金可能か"
+    "withdraw_enabled": "出金可能か",
+    "deposit_type": "ประเภทการฝากเงิน",
+    "withdrawal_type": "ประเภทการถอนเงิน",
+    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
+    "crypto_transfer": "การโอนเงินดิจิทัล",
+    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
+    "gateway_info": "ข้อมูลเกตเวย์",
+    "third_party_channel": "ช่องทางบุคคลที่สาม",
+    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

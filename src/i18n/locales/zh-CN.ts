@@ -201,7 +201,7 @@ export default {
     "add_tag": "新增标签",
     "effective_time": "有效时间",
     "edit_payment": "编辑支付",
-    "currency_and_limit_settings": "币别及限额设定",
+    "limit_settings": "限额设定",
     "supported_currencies": "支援币别",
     "deposit_limit": "存款限额",
     "withdrawal_limit": "出款限额",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "SEO相关设置",
     "tracking_code_configuration": "追踪代码配置",
     "kyc_verification": "KYC验证",
-    "crypto_exchange_rate_settings": "虚拟货币汇率设置"
+    "crypto_exchange_rate_settings": "虚拟货币汇率设置",
+    "payment_type_management": "支付类型管理",
+    "cash_flow_merchant_management": "金流商户管理"
   },
   "btn": {
     "query": "筛选",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "指定的會員帳號無代理身份，無法進行額度設定。",
     "agent_quota_no_balance": "代理餘額不足無法完成加款操作",
     "order_locked_successfully": "锁单成功",
-    "confirm_delete?": "确认删除?"
+    "confirm_delete?": "确认删除?",
+    "free_round_tip_s": "提醒：若遇系统维护或线路不稳，免费旋转可能无法成功派发",
+    "free_round_tip_l": "提醒：派奖类型选择免费游戏时，若遇系统维护或线路不稳，免费旋转可能无法成功派发"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "即時",
     "agent_commission_ratio_setting": "佔成比設定",
     "deposit_allowed": "可否存款",
-    "withdraw_enabled": "可否出款"
+    "withdraw_enabled": "可否出款",
+    "deposit_type": "存款类型",
+    "withdrawal_type": "出款类型",
+    "third_party_payment": "三方支付",
+    "crypto_transfer": "虚拟币转账",
+    "crypto_third_party": "虚拟币三方",
+    "gateway_info": "金流商资讯",
+    "third_party_channel": "第三方渠道",
+    "crypto_channel": "虚拟货币渠道"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

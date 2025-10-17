@@ -201,7 +201,7 @@ export default {
     "add_tag": "เพิ่มแท็กใหม่",
     "effective_time": "เวลาที่มีประสิทธิภาพ",
     "edit_payment": "แก้ไขการชำระเงิน",
-    "currency_and_limit_settings": "การตั้งค่าสกุลเงินและขีดจำกัด",
+    "limit_settings": "การตั้งค่าสกุลเงินและขีดจำกัด",
     "supported_currencies": "สกุลเงินที่รองรับ",
     "deposit_limit": "วงเงินเงินฝาก",
     "withdrawal_limit": "วงเงินการถอน",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
     "kyc_verification": "การยืนยัน KYC",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "",
+    "payment_type_management": "Quản lý loại hình thanh toán",
+    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "บัญชีที่ระบุไม่มีตัวแทน จึงไม่สามารถปรับโควต้าได้",
     "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
     "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว",
-    "confirm_delete?": "ยืนยันการลบ?"
+    "confirm_delete?": "ยืนยันการลบ?",
+    "free_round_tip_s": "Lưu ý: Nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
+    "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1979,7 +1983,7 @@ export default {
     "deposit": "เงินฝาก",
     "withdrawal": "การถอนเงิน",
     "fund_method": "ประเภทธุรกรรม",
-    "bank_transfer": "โอนเงินผ่านธนาคาร",
+    "bank_transfer": "Chuyển khoản ngân hàng",
     "qr_code": "คิวอาร์โค้ด",
     "e_wallets": "กระเป๋าสตางค์อิเล็กทรอนิกส์",
     "apple_pay": "แอปเปิ้ลเพย์",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "เรียลไทม์",
     "agent_commission_ratio_setting": "การตั้งค่าสัดส่วนค่าคอมมิชชั่น",
     "deposit_allowed": "สามารถฝากได้หรือไม่",
-    "withdraw_enabled": "สามารถถอนได้หรือไม่"
+    "withdraw_enabled": "สามารถถอนได้หรือไม่",
+    "deposit_type": "Loại hình gửi tiền",
+    "withdrawal_type": "Loại hình rút tiền",
+    "third_party_payment": "Thanh toán bên thứ ba",
+    "crypto_transfer": "Chuyển khoản tiền điện tử",
+    "crypto_third_party": "Bên thứ ba tiền điện tử",
+    "gateway_info": "Thông tin Cổng",
+    "third_party_channel": "Kênh bên thứ ba",
+    "crypto_channel": "Kênh tiền điện tử"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

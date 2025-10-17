@@ -201,7 +201,7 @@ export default {
     "add_tag": "Tambah Tag Baru",
     "effective_time": "Waktu Efektif",
     "edit_payment": "Edit Pembayaran",
-    "currency_and_limit_settings": "Pengaturan Mata Uang dan Batas",
+    "limit_settings": "Pengaturan Mata Uang dan Batas",
     "supported_currencies": "Mata Uang yang Didukung",
     "deposit_limit": "Batas Setoran",
     "withdrawal_limit": "Batas Penarikan",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "Pengaturan SEO",
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
     "kyc_verification": "Verifikasi KYC",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "",
+    "payment_type_management": "Gestión de Tipos de Pago",
+    "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes"
   },
   "btn": {
     "query": "parameter",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "Akun yang ditentukan bukan agen dan tidak dapat menyesuaikan kuota.",
     "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
     "order_locked_successfully": "Pesanan berhasil dikunci",
-    "confirm_delete?": "Konfirmasi hapus?"
+    "confirm_delete?": "Konfirmasi hapus?",
+    "free_round_tip_s": "Recordatorio: Si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito",
+    "free_round_tip_l": "Recordatorio: Al seleccionar el tipo de premio como juego gratis, si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito"
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1979,7 +1983,7 @@ export default {
     "deposit": "Deposit",
     "withdrawal": "Penarikan",
     "fund_method": "Jenis Transaksi",
-    "bank_transfer": "Transfer Bank",
+    "bank_transfer": "Transferencia Bancaria",
     "qr_code": "Kode QR",
     "e_wallets": "Dompet Elektronik",
     "apple_pay": "Apple Pay",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "Waktu nyata",
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
     "deposit_allowed": "Bisa deposit atau tidak",
-    "withdraw_enabled": "Bisa withdraw atau tidak"
+    "withdraw_enabled": "Bisa withdraw atau tidak",
+    "deposit_type": "Tipo de Depósito",
+    "withdrawal_type": "Tipo de Retiro",
+    "third_party_payment": "Pago de Terceros",
+    "crypto_transfer": "Transferencia de Criptomonedas",
+    "crypto_third_party": "Tercero de Criptomonedas",
+    "gateway_info": "Información de Pasarela",
+    "third_party_channel": "Canal de Terceros",
+    "crypto_channel": "Canal de Criptomonedas"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",

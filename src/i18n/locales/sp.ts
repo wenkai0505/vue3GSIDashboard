@@ -201,7 +201,7 @@ export default {
     "add_tag": "Añadir nueva etiqueta",
     "effective_time": "Hora efectiva",
     "edit_payment": "Editar pago",
-    "currency_and_limit_settings": "Configuración de moneda y límite",
+    "limit_settings": "Configuración de moneda y límite",
     "supported_currencies": "Divisas admitidas",
     "deposit_limit": "Límite de depósito",
     "withdrawal_limit": "Límite de retirada",
@@ -613,7 +613,9 @@ export default {
     "seo_settings": "Configuración relacionada con SEO",
     "tracking_code_configuration": "Configuración del código de seguimiento",
     "kyc_verification": "Verificación KYC",
-    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas"
+    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
+    "payment_type_management": "Gerenciamento de Tipos de Pagamento",
+    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes"
   },
   "btn": {
     "query": "parámetros",
@@ -1424,7 +1426,9 @@ export default {
     "agent_quota_error": "La cuenta especificada no es un agente y no puede ajustar la cuota.",
     "agent_quota_no_balance": "El agente no tiene saldo suficiente. No se puede completar la operación de crédito.",
     "order_locked_successfully": "Pedido bloqueado correctamente",
-    "confirm_delete?": "¿Confirmar eliminación?"
+    "confirm_delete?": "¿Confirmar eliminación?",
+    "free_round_tip_s": "Lembrete: Se houver manutenção do sistema ou conexões instáveis, os giros grátis podem não ser distribuídos com sucesso",
+    "free_round_tip_l": "Lembrete: Ao escolher jogos gratuitos como tipo de prêmio, os giros grátis podem não ser distribuídos com sucesso em caso de manutenção do sistema ou conexões instáveis"
   },
   "member_level": {
     "modify_by_single": "Cambio único",
@@ -1979,7 +1983,7 @@ export default {
     "deposit": "Depósito",
     "withdrawal": "Retirada",
     "fund_method": "Tipo de transacción",
-    "bank_transfer": "Transferencia bancaria",
+    "bank_transfer": "Transferência Bancária",
     "qr_code": "Código QR",
     "e_wallets": "Monederos electrónicos",
     "apple_pay": "Apple Pago",
@@ -2113,7 +2117,15 @@ export default {
     "realtime": "En tiempo real",
     "agent_commission_ratio_setting": "Configuración de proporción de comisión",
     "deposit_allowed": "Si se puede depositar",
-    "withdraw_enabled": "Si se puede retirar"
+    "withdraw_enabled": "Si se puede retirar",
+    "deposit_type": "Tipo de Depósito",
+    "withdrawal_type": "Tipo de Retirada",
+    "third_party_payment": "Pagamento de Terceiros",
+    "crypto_transfer": "Transferência de Criptomoedas",
+    "crypto_third_party": "Terceiro de Criptomoedas",
+    "gateway_info": "Informação de Gateway",
+    "third_party_channel": "Canal de Terceiros",
+    "crypto_channel": "Canal de Criptomoedas"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
