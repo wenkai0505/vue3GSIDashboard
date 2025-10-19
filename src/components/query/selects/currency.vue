@@ -1,8 +1,8 @@
 <template>
   <!-- 幣別 -->
-  <p v-if="store.currencyList.length">
+  <!-- <p v-if="store.currencyList.length">
     {{ t("query_params.currency") }}
-  </p>
+  </p> -->
   <querySelect
     v-if="store.currencyList.length"
     :hide-bottom-space="true"
