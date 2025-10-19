@@ -75,7 +75,7 @@
   <!-- 彈窗 -->
   <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
     <template #label>
-      <div>{{ $t("dialog.file_download") }}</div>
+      <div class="q-pa-md">{{ $t("dialog.file_download") }}</div>
     </template>
     <template #mainContent>
       <!-- 內容 -->
@@ -94,7 +94,7 @@
   <!-- 下載彈窗 -->
   <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail" :loading="detailLoading">
     <template #label>
-      <div>{{ $t("account_management.file_download") }}</div>
+      <div class="q-pa-md">{{ $t("account_management.file_download") }}</div>
     </template>
     <template #mainContent>
       <div>{{ $t("table_header.sure_download_document") }}</div>
@@ -103,7 +103,7 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #label>
-      <div>{{ $t("account_management.file_download") }}</div>
+      <div class="q-pa-md">{{ $t("account_management.file_download") }}</div>
     </template>
     <template #mainContent>
       <div>{{ $t("table_header.sure_delete_document") }}</div>
