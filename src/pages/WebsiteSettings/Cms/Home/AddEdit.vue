@@ -35,7 +35,7 @@
               </div>
             </q-card-section>
             <!-- icon、排序方式、入口排序 -->
-            <q-card-section class="row items-center q-gutter-md">
+            <q-card-section class="row q-gutter-md">
               <!-- icon -->
               <div>
                 <span>ICON</span>
@@ -83,7 +83,7 @@
                     :label="$t('cms.multiple_rows_scroll')"
                     size="md"
                   />
-                  <div class="row items-center no-wrap audit-multiple-container">
+                  <div class="row items-center no-wrap audit-multiple-container q-ml-sm">
                     <q-btn size="md" square flat @click="multiReduceRow('pc')">-</q-btn>
                     <q-number
                       v-model.number="cmsForm.setting.arrangement_row_pc"
@@ -105,7 +105,7 @@
               <div>
                 <span>{{ $t("cms.display_quantity_per_colum") }}</span>
                 <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                  <span class="q-ml-sm">PC:</span>
+                  <span class="w-40">PC:</span>
                   <q-btn size="md" square flat @click="rowReduce('pc')">-</q-btn>
                   <q-input
                     v-model.number="cmsForm.setting.row_show_pc"
@@ -118,7 +118,7 @@
                   <q-btn size="md" square flat @click="rowAdd('pc')">+</q-btn>
                 </div>
                 <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                  <span class="q-ml-sm">MOB:</span>
+                  <span class="w-40">MOB:</span>
                   <q-btn size="md" square flat @click="rowReduce('mob')">-</q-btn>
                   <q-input
                     v-model.number="cmsForm.setting.row_show_mob"
@@ -524,4 +524,15 @@
   @import "../../../../css/_variable.sass";
   @import "../../../../css/cms.scss";
   @import "../../../../css/dragTable.scss";
+
+  .audit-multiple-container {
+    :deep(.q-btn) {
+      height: 42px;
+    }
+
+    // .w-40 {
+    //   width: 40px;
+    // }
+
+  }
 </style>
