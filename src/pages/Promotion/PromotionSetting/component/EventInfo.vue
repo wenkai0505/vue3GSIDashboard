@@ -1773,4 +1773,15 @@
 
   .activity-info {
   }
+
+  .audit-multiple {
+    ::v-deep(.q-field__control) {
+      height: 34px;
+      min-height: 34px;
+    }
+    :deep(.q-field__native) {
+      height: 34px;
+      min-height: 34px;
+    }
+  }
 </style>
