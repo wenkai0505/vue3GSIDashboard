@@ -31,97 +31,100 @@
             @update:model-value="updateLanguage"
           />
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!--集成名稱-->
-              <q-td key="integration_name" :props="props">
-                {{ props.row.integration_name }}
-              </q-td>
-              <!--產品代碼-->
-              <q-td key="product_code" :props="props">
-                {{ props.row.product_code }}
-              </q-td>
-              <!--產品-->
-              <q-td key="product_name" :props="props"> {{ props.row.product_name }} </q-td>
-              <!--產品類別-->
-              <q-td key="game_type" :props="props">
-                {{ getGameLabel(props.row.game_type) }}
-              </q-td>
-              <!--幣別-->
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
-              </q-td>
-              <!--集成開關-->
-              <q-td key="integration_status" :props="props">
-                <template v-if="props.row.integration_status">
-                  {{ $t("common.is_open") }}
-                </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!--集成名稱-->
+                <q-td key="integration_name" :props="props">
+                  {{ props.row.integration_name }}
+                </q-td>
+                <!--產品代碼-->
+                <q-td key="product_code" :props="props">
+                  {{ props.row.product_code }}
+                </q-td>
+                <!--產品-->
+                <q-td key="product_name" :props="props"> {{ props.row.product_name }} </q-td>
+                <!--產品類別-->
+                <q-td key="game_type" :props="props">
+                  {{ getGameLabel(props.row.game_type) }}
+                </q-td>
+                <!--幣別-->
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
+                </q-td>
+                <!--集成開關-->
+                <q-td key="integration_status" :props="props">
+                  <template v-if="props.row.integration_status">
+                    {{ $t("common.is_open") }}
+                  </template>
 
-                <template v-else>
-                  {{ $t("common.is_close") }}
-                </template>
-              </q-td>
-              <!--產品開關-->
-              <q-td key="status" :props="props"
-                ><q-toggle
-                  v-model="props.row.status"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  keep-color
-                  :disable="!permission.edit"
-                  @update:model-value="updateStatus(props.row)"
-                />
-              </q-td>
-              <!--開啟方式-->
-              <q-td key="entrance_type" :props="props" v-if="isAgentMode">
-                <q-btn
-                  flat
-                  fab-mini
-                  icon="settings"
-                  color="secondary"
-                  @click="onEdit(props.row)"
-                  :disable="!permission.edit"
-                  v-if="props.row.allow_entrance_type !== 0"
-                >
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props" v-if="isAgentMode">
-                <q-btn
-                  flat
-                  fab-mini
-                  color="blue"
-                  :to="{
-                    name: 'ProductManageSetting_v2',
-                    query: {
-                      integration_id: props.row.integration_id,
-                      product_code: props.row.product_code,
-                      game_type: props.row.game_type
-                    }
-                  }"
-                >
-                  {{ $t("btn.settings") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                  <template v-else>
+                    {{ $t("common.is_close") }}
+                  </template>
+                </q-td>
+                <!--產品開關-->
+                <q-td key="status" :props="props"
+                  ><q-toggle
+                    v-model="props.row.status"
+                    color="blue"
+                    class="toggle"
+                    size="lg"
+                    :false-value="false"
+                    :true-value="true"
+                    keep-color
+                    :disable="!permission.edit"
+                    @update:model-value="updateStatus(props.row)"
+                  />
+                </q-td>
+                <!--開啟方式-->
+                <q-td key="entrance_type" :props="props" v-if="isAgentMode">
+                  <q-btn
+                    flat
+                    fab-mini
+                    color="blue"
+                    @click="onEdit(props.row)"
+                    :disable="!permission.edit"
+                    v-if="props.row.allow_entrance_type !== 0"
+                  >
+                  <q-icon class="q-mr-xs" size="xs" name="edit"></q-icon>
+                  </q-btn>
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props" v-if="isAgentMode">
+                  <q-btn
+                    flat
+                    fab-mini
+                    color="blue"
+                    :to="{
+                      name: 'ProductManageSetting_v2',
+                      query: {
+                        integration_id: props.row.integration_id,
+                        product_code: props.row.product_code,
+                        game_type: props.row.game_type
+                      }
+                    }"
+                  >
+                    {{ $t("btn.settings") }}
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
     <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="20rem">

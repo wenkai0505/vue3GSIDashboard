@@ -2,39 +2,41 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="start_time" :props="props">
-                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss") }} ~
-                {{ genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm:ss") }}
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn
-                  flat
-                  round
-                  color="primary"
-                  icon="download"
-                  :loading="exportLoading"
-                  @click="onExport(props.row.id)"
-                />
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="start_time" :props="props">
+                  {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss") }} ~
+                  {{ genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm:ss") }}
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn
+                    flat
+                    round
+                    color="primary"
+                    icon="download"
+                    :loading="exportLoading"
+                    @click="onExport(props.row.id)"
+                  />
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

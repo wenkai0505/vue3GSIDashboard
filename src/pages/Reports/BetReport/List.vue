@@ -8,65 +8,66 @@
             <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
         </div>
-
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-          hide-no-data
-        >
-          <template #body="props">
-            <q-tr v-if="tableData.length">
-              <q-td key="currency" :props="props" class="cursor-pointer" @click="onAction(props.row)">
-                {{ props.row.currency || $t("common.unknow") }}
-              </q-td>
-              <!-- <q-td key="player_count" :props="props">
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+            hide-no-data
+          >
+            <template #body="props">
+              <q-tr v-if="tableData.length">
+                <q-td key="currency" :props="props" class="cursor-pointer" @click="onAction(props.row)">
+                  {{ props.row.currency || $t("common.unknow") }}
+                </q-td>
+                <!-- <q-td key="player_count" :props="props">
                 {{ moneyFormat(props.row.player_count, 2) }}
               </q-td> -->
-              <q-td key="bet_count" :props="props">
-                {{ moneyFormat(props.row.bet_count, 2) }}
-              </q-td>
-              <q-td key="win_count" :props="props">
-                {{ moneyFormat(props.row.win_count, 2) }}
-              </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
-              </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
-              </q-td>
-              <q-td key="payout" :props="props">
-                {{ moneyFormat(props.row.payout, 2) }}
-              </q-td>
-              <q-td key="profit" :props="props"> {{ moneyFormat(props.row.profit, 2) }} </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
-              <q-td key="bonus" :props="props">
-                {{ moneyFormat(props.row.bonus, 2) }}
-              </q-td>
-            </q-tr>
+                <q-td key="bet_count" :props="props">
+                  {{ moneyFormat(props.row.bet_count, 2) }}
+                </q-td>
+                <q-td key="win_count" :props="props">
+                  {{ moneyFormat(props.row.win_count, 2) }}
+                </q-td>
+                <q-td key="bet_amount" :props="props">
+                  {{ moneyFormat(props.row.bet_amount, 2) }}
+                </q-td>
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                </q-td>
+                <q-td key="payout" :props="props">
+                  {{ moneyFormat(props.row.payout, 2) }}
+                </q-td>
+                <q-td key="profit" :props="props"> {{ moneyFormat(props.row.profit, 2) }} </q-td>
+                <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+                <q-td key="bonus" :props="props">
+                  {{ moneyFormat(props.row.bonus, 2) }}
+                </q-td>
+              </q-tr>
 
-            <!-- 查無資料 -->
-            <q-tr v-else>
-              <q-td colspan="99">
-                <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-              </q-td>
-            </q-tr>
-          </template>
+              <!-- 查無資料 -->
+              <q-tr v-else>
+                <q-td colspan="99">
+                  <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              :columns="props.cols"
-              :table-data="tableData"
-              :sub-total-data="tableSubTotal"
-              :total-data="tableTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                :columns="props.cols"
+                :table-data="tableData"
+                :sub-total-data="tableSubTotal"
+                :total-data="tableTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -260,5 +261,15 @@
 
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
+  }
+
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
+    }
+  }
+
+  .text-right {
+    text-align: right!important;
   }
 </style>

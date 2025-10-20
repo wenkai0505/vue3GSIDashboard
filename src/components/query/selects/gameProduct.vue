@@ -1,17 +1,18 @@
 <template>
+  <p>
+    {{ t("query_params.product") }}
+  </p>
   <!-- 產品類型 -->
   <querySelect
     v-bind="attrs"
     v-model="model"
     :hide-bottom-space="true"
     :name="name"
-    borderless
-    dense
+    outlined
     standout="bg-white text-black"
-    rounded
-    :label="$t('query_params.product')"
     :list="dropdownData.list"
     multiple
+    class="default-input"
   />
 </template>
 
@@ -20,8 +21,11 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { getProductDropdown, getProductGameType } from "@/api/product"
+  import { useI18n } from "vue-i18n"
 
   const queryStore = useQueryStore()
+
+  const { t } = useI18n()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */

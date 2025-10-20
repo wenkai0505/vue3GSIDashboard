@@ -1,23 +1,24 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.member_tag") }}
+  </p>
   <!-- 會員標籤 -->
   <q-select
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
     v-model="model"
-    borderless
-    dense
-    standout="bg-white text-black"
-    rounded
+    outlined
+    standout="bg-white text-black "
     clearable
     emit-value
-    :label="$t('query_params.member_tag')"
-    :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+    :option-label="(item) => (item && item.label ? t(item.label) : item.value)"
     :options="dropdownData.list"
     :option-disable="(item) => item.value === -1"
     map-options
     options-dense
     multiple
     popup-content-class="membet-tag-select"
+    class="default-input"
   >
     <!--<template v-slot:option="scope">
       <q-item v-bind="scope.itemProps" clickable v-ripple @click="toggleSelection(scope.opt)">
@@ -34,13 +35,13 @@
       <q-item v-bind="itemProps" v-if="opt.value !== -1">
         <q-checkbox
           :model-value="selected"
-          :label="$t(opt.label)"
+          :label="t(opt.label)"
           color="primary"
           @update:model-value="toggleOption(opt)"
         />
       </q-item>
       <q-item v-bind="itemProps" v-else class="q-pt-md">
-        {{ $t(opt.label) }}
+        {{ t(opt.label) }}
       </q-item>
     </template>
   </q-select>
@@ -54,11 +55,6 @@
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
   import { useQueryStore } from "@/stores/queryStore"
   import type * as Response from "@/api/response.type"
-
-  /*function toggleSelection(option) {
-    console.log(model.value)
-    console.log(option)
-  }*/
 
   const { t } = useI18n()
   const queryStore = useQueryStore()

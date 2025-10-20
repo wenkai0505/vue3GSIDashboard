@@ -11,7 +11,9 @@
   <div
     ref="previewImage"
     class="preview-image"
-    :class="`${className} ${isDragIn ? 'drag-in' : ''} ${disabled ? 'disabled' : ''}`"
+    :class="`${className} ${isDragIn ? 'drag-in' : ''} ${disabled ? 'disabled' : ''} ${
+      previewFullHeight ? 'previewFullHeight ' : ''
+    }`"
     :style="{ 'aspect-ratio': aspectRatio, 'max-width': maxWidth }"
     @click="selectFile"
   >
@@ -92,6 +94,11 @@
       type: String,
       required: false,
       default: ""
+    },
+    previewFullHeight: {
+      type: Boolean,
+      required: false,
+      default: false
     },
     acceptFileType: {
       type: String,
@@ -247,5 +254,8 @@
   [disabled],
   [disabled] * {
     cursor: pointer !important;
+  }
+  .previewFullHeight {
+    height: 100%;
   }
 </style>

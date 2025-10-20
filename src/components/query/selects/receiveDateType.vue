@@ -1,4 +1,7 @@
 <template>
+  <p v-if="ReceiveDateTypeList.length">
+    {{ t("receive_status.receive_status") }}
+  </p>
   <!-- 幣別 -->
   <querySelect
     v-if="ReceiveDateTypeList.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('receive_status.receive_status')"
     :list="ReceiveDateTypeList"
   />
 </template>

@@ -1,32 +1,40 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+        <div class="row q-mb-md justify-end">
+          <q-btn class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -53,16 +61,16 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useAuroraAdminAgentAccount: true,
-      useExport: true
+      useAuroraAdminAgentAccount: true
     }
     baseConfig.useDatePicker = true
     return baseConfig
   })
 
   let { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAuroraOverviewReportList)
-
+  let catchQueryForm: GetAuroraOverviewReportList
   async function onSubmit(queryForm: GetAuroraOverviewReportList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -240,3 +248,11 @@
     }
   }
 </script>
+
+<style lang="scss" scoped>
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
+    }
+  }
+</style>

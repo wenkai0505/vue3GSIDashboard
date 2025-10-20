@@ -506,7 +506,27 @@ export const enum Enums {
   A_M_FREE_ROUND_MANAGEMENT = 3250000, // Menu 免費旋轉管理
   A_F_FREE_ROUND_SETTING = 3250100, // Function 免費旋轉設定
   A_A_FREE_ROUND_SETTING_VIEW = 3250101, // Action 免費旋轉設定_VIEW
-  A_A_FREE_ROUND_SETTING_EDIT = 3250102 // Action 免費旋轉設定_EDIT
+  A_A_FREE_ROUND_SETTING_EDIT = 3250102, // Action 免費旋轉設定_EDIT
+
+  A_M_AI_MANAGEMENT = 3210000, //Menu AI管理
+  A_F_AI_AGENT = 3210100, //Function AI AGENT設定
+  A_A_AI_AGENT_VIEW = 3210101, //Action AI AGENT_VIEW設定
+  A_A_AI_AGENT_EDIT = 3210102, //  Action AI AGENT_EDIT設定
+  A_F_AI_VOICE_BOT = 3210200, // Function AI_VOICE_BOT設定
+  A_A_AI_VOICE_BOT_VIEW = 3210201, // Action AI_VOICE_BOT設定_VIEW
+  A_A_AI_VOICE_BOT_EDIT = 3210202, // Action AI_VOICE_BOT設定_EDIT
+  A_F_AI_CRM = 3210300, // Function CRM設定
+  A_A_AI_CRM_VIEW = 3210301, // Action AI_CRM設定_VIEW
+  A_A_AI_CRM_EDIT = 3210302, //  Action AI_CRM設定_EDIT
+  A_F_AI_KOL = 3210400, //  Function KOL設定
+  A_A_AI_KOL_VIEW = 3210401, //  Action AI_KOL設定_VIEW
+  A_A_AI_KOL_EDIT = 3210402, //  Action AI_KOL設定_EDIT
+  A_F_AI_HELPER = 3210500, // Function,// AI_HELPER設定
+  A_A_AI_HELPER_VIEW = 3210501, // Action AI_HELPER設定_VIEW
+  A_A_AI_HELPER_EDIT = 3210502, // Action AI_HELPER設定_EDIT
+  A_F_AI_ADS = 3210600, // Function AI_ADS設定
+  A_A_AI_ADS_VIEW = 3210601, // Action AI_ADS設定_VIEW
+  A_A_AI_ADS_EDIT = 3210602
 }
 
 export const I18nKeys: Partial<Record<Enums, string>> = {
@@ -668,5 +688,10 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_M_FREE_ROUND_MANAGEMENT]: "menu.free_round",
   [Enums.A_F_FREE_ROUND_SETTING]: "menu.free_round",
   [Enums.A_A_FREE_ROUND_SETTING_VIEW]: "menu.free_round",
-  [Enums.A_A_FREE_ROUND_SETTING_EDIT]: "menu.free_round"
+  [Enums.A_A_FREE_ROUND_SETTING_EDIT]: "menu.free_round",
+
+  [Enums.A_M_AI_MANAGEMENT]: "menu.ai_features",
+  [Enums.A_F_AI_VOICE_BOT]: "menu.ai_voice_bot",
+  [Enums.A_F_AI_KOL]: "menu.ai_kol",
+  [Enums.A_F_AI_ADS]: "menu.ads_marketing_service"
 }

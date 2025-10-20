@@ -10,72 +10,102 @@
   <div class="q-pa-md" v-else>
     <div
       v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
-      class="col-12 row"
+      class="row q-col-gutter-lg items-stretch"
     >
-      <!-- 今日存提款統計板 -->
-      <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard q-mr-auto">
-        <q-card-section class="q-pb-none">
-          <div class="text-h5 text-grey-8 text-bold row items-center">
-            <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
-            <q-space />
-            <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)">
-              {{ $t("btn.view_details") }}
-              <q-icon class="q-ml-sm" size="xs" name="add" />
-            </q-btn>
+      <div class="col-12 col-md-6 column">
+        <!-- 今日存提款統計板 -->
+        <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard">
+          <q-card-section class="q-pb-none">
+            <div class="text-grey-8 text-bold row items-center dash-title">
+              <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
+              <q-space />
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)" class="detail-btn">
+                {{ $t("btn.view_details") }}
+              </q-btn>
+            </div>
+          </q-card-section>
+          <q-card-section class="q-pa-md rankCard">
+            <div class="row q-col-gutter-md">
+              <!-- 存款 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayDeposit]" />
+              </div>
+
+              <!-- 提款 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWithdraw]" />
+              </div>
+
+              <!-- 淨出入 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWinlose]" />
+              </div>
+            </div>
+          </q-card-section>
+        </q-card>
+
+        <!-- 今日流量統計板 -->
+        <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard">
+          <q-card-section class="q-pb-none">
+            <div class="text-grey-8 text-bold row items-center dash-title">
+              <span>{{ $t("reward_type.today_traffic") }}</span>
+              <q-space />
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)" class="detail-btn">
+                {{ $t("btn.view_details") }}
+              </q-btn>
+            </div>
+          </q-card-section>
+          <q-card-section class="q-pa-md">
+            <div class="row q-col-gutter-md">
+              <!-- 瀏覽人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayViewer]" />
+              </div>
+
+              <!-- 登入人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayLogin]" />
+              </div>
+
+              <!-- 下注人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayBettingNumber]" />
+              </div>
+            </div>
+          </q-card-section>
+        </q-card>
+      </div>
+      <!-- 右側：表格 -->
+      <div class="col-12 col-md-6 flex">
+        <q-card class="q-mb-md rankCard q-mr-auto" style="width: 100%">
+          <!-- 今日熱門供應商 -->
+          <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
+            <Supplier :datas="rankTableData[RankEnum.Supplier]" />
           </div>
-        </q-card-section>
-        <q-card-section class="q-pa-md">
-          <div class="row q-col-gutter-md">
-            <!-- 存款 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayDeposit]" />
-            </div>
 
-            <!-- 提款 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWithdraw]" />
-            </div>
-
-            <!-- 淨出入 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWinlose]" />
-            </div>
+          <!-- 今日流量排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
+            <Traffic :datas="rankTableData[RankEnum.Traffic]" />
           </div>
-        </q-card-section>
-      </q-card>
 
-      <!-- 今日流量統計板 -->
-      <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard">
-        <q-card-section class="q-pb-none">
-          <div class="text-h5 text-grey-8 text-bold row items-center">
-            <span>{{ $t("reward_type.today_traffic") }}</span>
-            <q-space />
-            <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
-              {{ $t("btn.view_details") }}
-              <q-icon class="q-ml-sm" size="xs" name="add" />
-            </q-btn>
+          <!-- 今日存款排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
+            <Deposit :datas="rankTableData[RankEnum.Deposit]" />
           </div>
-        </q-card-section>
-        <q-card-section class="q-pa-md">
-          <div class="row q-col-gutter-md">
-            <!-- 瀏覽人數 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayViewer]" />
-            </div>
 
-            <!-- 登入人數 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayLogin]" />
-            </div>
-
-            <!-- 下注人數 -->
-            <div class="col-12 col-3 col-xs-6 col-md-4">
-              <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayBettingNumber]" />
-            </div>
+          <!-- 今日投注排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
+            <Betting :datas="rankTableData[RankEnum.Betting]" />
           </div>
-        </q-card-section>
-      </q-card>
+
+          <!-- 今日熱門產品排行 -->
+          <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
+            <Product :datas="rankTableData[RankEnum.Product]" />
+          </div>
+        </q-card>
+      </div>
     </div>
+
     <div class="row">
       <q-card class="chartCard q-mr-auto">
         <!-- 投注詳情統計 -->
@@ -91,52 +121,22 @@
         </q-card-section>
 
         <!-- 圖表 e-chart -->
-        <q-card-section class="q-pa-md">
-          <div class="q-px-xl">
+        <q-card-section class="q-pa-md" style="padding-bottom: 0px">
+          <div>
             <q-btn
               v-for="(range, key) in statisticsRangeList"
               :key="key"
-              color="main-color"
-              class="q-mr-md"
+              class="dash-btn"
               :flat="range !== statisticsRange"
-              :text-color="range === statisticsRange ? 'white' : 'main-color'"
+              :color="range === statisticsRange ? 'success2' : ''"
+              :text-color="range === statisticsRange ? 'white' : 'success2'"
               :label="$t('common.num_day', { num: range })"
-              style="min-width: 5rem"
-              rounded
               @click="statisticsRange = range"
             />
           </div>
           <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="width: 100%; height: 450px"></div>
         </q-card-section>
       </q-card>
-
-      <div class="row q-col-gutter-md SupplierCard">
-        <!-- 排行榜 -->
-        <!-- 今日熱門供應商 -->
-        <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
-          <Supplier :datas="rankTableData[RankEnum.Supplier]" class="h-100" />
-        </div>
-
-        <!-- 今日流量排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 h-100">
-          <Traffic :datas="rankTableData[RankEnum.Traffic]" class="h-100" />
-        </div>
-
-        <!-- 今日存款排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 h-100">
-          <Deposit :datas="rankTableData[RankEnum.Deposit]" class="h-100" />
-        </div>
-
-        <!-- 今日投注排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 h-100">
-          <Betting :datas="rankTableData[RankEnum.Betting]" class="h-100" />
-        </div>
-
-        <!-- 今日熱門產品排行 -->
-        <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 h-100">
-          <Product :datas="rankTableData[RankEnum.Product]" class="h-100" />
-        </div>
-      </div>
     </div>
   </div>
 </template>
@@ -222,8 +222,8 @@
     [STATISTICS.Enums.TodayWinloss]: {
       label: isAnibetAgent.value ? "table_header.ggr" : "statistics_label.today_winloss",
       icon: STATISTICS.Enums.TodayWinloss,
-      bgColor: "green-2",
-      color: "green-8",
+      bgColor: "green",
+      color: "green",
       quota: "0",
       percentage: undefined,
       prependString: undefined
@@ -231,7 +231,7 @@
     [STATISTICS.Enums.YesterdayBetting]: {
       label: "statistics_label.yesterday_betting",
       icon: STATISTICS.Enums.YesterdayBetting,
-      bgColor: "deep-purple-2",
+      bgColor: "purple",
       color: "deep-purple-6",
       quota: "0",
       percentage: undefined,
@@ -240,7 +240,7 @@
     [STATISTICS.Enums.YesterdayWinloss]: {
       label: isAnibetAgent.value ? "table_header.yesterday_ggr" : "statistics_label.yesterday_winloss",
       icon: STATISTICS.Enums.YesterdayWinloss,
-      bgColor: "teal-2",
+      bgColor: "green",
       color: "teal-5",
       quota: "0",
       percentage: undefined,
@@ -292,7 +292,7 @@
         type: "value",
         name: getChartColumnTitle(ChartColumn.Betting),
         nameTextStyle: {
-          color: "#F32B57"
+          color: "#3370eb"
         },
         axisLabel: {
           formatter: "{value}"
@@ -303,7 +303,7 @@
         type: "value",
         name: getChartColumnTitle(ChartColumn.Winloss),
         nameTextStyle: {
-          color: "#17B039"
+          color: "#1bcebf"
         },
         axisLabel: {
           formatter: "{value} %"
@@ -318,7 +318,7 @@
         barWidth: "16",
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
-          color: "#F9567A"
+          color: "#3370eb"
         },
         tooltip: {
           valueFormatter: function (value: number) {
@@ -334,7 +334,7 @@
         barWidth: "16",
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
-          color: "#22C55E"
+          color: "#1bcebf"
         },
         tooltip: {
           valueFormatter: function (value: number) {
@@ -353,7 +353,7 @@
         barWidth: "16",
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
-          color: "#88A9FF",
+          color: "#ffc60a",
           shadowColor: "rgba(0, 0, 0, 0.2)",
           shadowBlur: 3,
           shadowOffsetY: 1
@@ -760,7 +760,7 @@
     [STATISTICS.Enums.TodayViewer]: {
       label: "statistics_label.today_viewer",
       icon: STATISTICS.Enums.TodayViewer,
-      bgColor: "deep-purple-2",
+      bgColor: "purple",
       color: "deep-purple-6",
       quota: 0,
       percentage: undefined,
@@ -769,7 +769,7 @@
     [STATISTICS.Enums.TodayLogin]: {
       label: "statistics_label.today_login",
       icon: STATISTICS.Enums.TodayLogin,
-      bgColor: "green-2",
+      bgColor: "green",
       color: "green-8",
       quota: 0,
       percentage: undefined,
@@ -778,7 +778,7 @@
     [STATISTICS.Enums.TodayBettingNumber]: {
       label: "statistics_label.betting_number",
       icon: STATISTICS.Enums.TodayBettingNumber,
-      bgColor: "orange-2",
+      bgColor: "orange",
       color: "deep-orange-7",
       quota: 0,
       percentage: undefined,
@@ -787,7 +787,7 @@
     [STATISTICS.Enums.TodayDeposit]: {
       label: "statistics_label.deposit",
       icon: STATISTICS.Enums.TodayDeposit,
-      bgColor: "deep-purple-2",
+      bgColor: "purple",
       color: "deep-purple-6",
       quota: 0,
       percentage: undefined,
@@ -796,7 +796,7 @@
     [STATISTICS.Enums.TodayWithdraw]: {
       label: "statistics_label.withdraw",
       icon: STATISTICS.Enums.TodayWithdraw,
-      bgColor: "green-2",
+      bgColor: "green",
       color: "green-8",
       quota: 0,
       percentage: undefined,
@@ -805,7 +805,7 @@
     [STATISTICS.Enums.TodayWinlose]: {
       label: "statistics_label.winlose",
       icon: STATISTICS.Enums.TodayWinlose,
-      bgColor: "orange-2",
+      bgColor: "orange",
       color: "deep-orange-7",
       quota: 0,
       percentage: undefined,
@@ -878,12 +878,8 @@
     margin-top: 1rem;
   }
 
-  .rankCard {
-    width: calc(50% - 8px);
-  }
-
   .chartCard {
-    width: calc(75% - 8px);
+    width: 100%;
   }
 
   .SupplierCard {
@@ -892,5 +888,16 @@
 
   .h-100 {
     height: 100%;
+  }
+
+  .dash-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .dash-btn {
+    min-width: 4.3125rem;
+    height: 2rem;
+    font-size: 0.875rem;
   }
 </style>

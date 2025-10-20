@@ -2,58 +2,60 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
-              </q-td>
-              <q-td key="billing_date" :props="props">
-                {{ props.row.billing_date }}
-              </q-td>
-              <q-td key="billing_cyle" :props="props">
-                {{ formatBillingCycle(props.row.billing_cyle) }}
-              </q-td>
-              <q-td key="billing_type" :props="props">
-                <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
-                <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
-              </q-td>
-              <!-- 狀態 -->
-              <q-td key="status" :props="props">
-                {{
-                  $t(
-                    AGENT_MEMBER_COMMISSION_REWARD_STATUS.I18nKeys[
-                      props.row.status as AGENT_MEMBER_COMMISSION_REWARD_STATUS.Enums
-                    ] || ""
-                  )
-                }}
-              </q-td>
-              <q-td key="cashback_count" :props="props">
-                {{ props.row.cashback_count }}
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="name" :props="props">
+                  {{ props.row.name }}
+                </q-td>
+                <q-td key="billing_date" :props="props">
+                  {{ props.row.billing_date }}
+                </q-td>
+                <q-td key="billing_cyle" :props="props">
+                  {{ formatBillingCycle(props.row.billing_cyle) }}
+                </q-td>
+                <q-td key="billing_type" :props="props">
+                  <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
+                  <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
+                </q-td>
+                <!-- 狀態 -->
+                <q-td key="status" :props="props">
+                  {{
+                    $t(
+                      AGENT_MEMBER_COMMISSION_REWARD_STATUS.I18nKeys[
+                        props.row.status as AGENT_MEMBER_COMMISSION_REWARD_STATUS.Enums
+                      ] || ""
+                    )
+                  }}
+                </q-td>
+                <q-td key="cashback_count" :props="props">
+                  {{ props.row.cashback_count }}
+                </q-td>
 
-              <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="report" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.details") }}</q-tooltip>
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- 明細 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini color="main-color" @click="onAction(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="visibility" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

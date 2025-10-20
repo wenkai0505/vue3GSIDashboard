@@ -313,6 +313,7 @@ export type MemberInformationItem = {
   kycs: KycItem[]
   approval_status: number
   self_exclusion_at: number
+  member_exclusion_at: number
 }
 export type GetMemberInformation = MemberInformationItem[]
 
@@ -2558,6 +2559,90 @@ export type GiftQuota = {
   }
 }
 
+export type AiKolAccount = {
+  kols: {
+    account: string
+    remark: string
+    followers: number
+    following: number
+    posts: number
+  }[]
+}
+export type AiKolSystemInfo = {
+  system_info: {
+    total_message_count: number
+    total_ai_response_count: number
+    total_follower_request_count: number
+    chatbot_fee: number
+    status: number
+  }
+  follower_growth: {
+    date: string
+    follower_growth_data: {
+      account: string
+      followers: number
+    }[]
+  }
+}
+export type AiKolAnalysisInfo = {
+  analysis_info: {
+    kol: {
+      account: string
+      followers: number
+      following: number
+      posts: number
+    }
+    reach_count: number
+    impression: number
+    engagement_rate: number
+  }
+  posts: {
+    account: string
+    post_id: number
+    date: string
+    like_count: number
+    comment_count: number
+    reach_count: number
+  }[]
+  chats: {
+    individual: {
+      username: string
+      chat_id: number
+      kol_message_count: number
+      user_message_count: number
+      cost: number
+    }[]
+  }
+  message: {
+    sender_type: string
+    sender_name: string
+    content: number
+    sent_at: string
+  }[]
+}
+
+export type AiKolPost = {
+  account: string
+  language_code: string | number
+  post: number
+  background_image_b64: string
+  pose_image_b64: string
+  outfit_image_b64: string
+  expression_image_b64: string
+  background_prompt: string
+  pose_prompt: string
+  outfit_prompt: string
+  expression_prompt: string
+  image_path: string
+  full_image_path: string
+  description: string
+  captions: {
+    add_prompt: string
+    caption: string
+    post_id: string
+  }[]
+}
+
 export interface AIHelperEvent {
   [key: string]: any
   event: AI_HELPER_EVENT.Enums
@@ -2568,6 +2653,24 @@ export interface AICompleteGiftDetail {
   name: string
   amount: string
   rate: string
+}
+
+export interface AICompletePromotionDetail {
+  detail: {
+    title: string
+    content: string
+  }[]
+  rewards: {
+    currency: string
+    condition: string
+    type: number
+    amount: string
+    limit: string
+  }[]
+  wallet_type: number
+  start_date: string
+  end_date: string
+  audit_rate: string
 }
 
 export type ShareholderProxyLevelItem = {
@@ -2820,3 +2923,31 @@ export type getWarningDetail = {
     limit_value: string
   }
 }
+export type VoiceBotInfoItem = {
+  voice_type: string
+  language: string
+  audio_url: string
+  text_url: { [key: string]: string }
+  to_number: string
+  call_id: string
+  start_time: string
+  end_time: string
+  call_duration: string
+  intent: string
+}
+
+export type GetAIVoiceBotList = VoiceBotInfoItem[]
+
+export type VoiceBotItem = {
+  voice_type: string
+  example_voice_url: string
+}
+
+export type GetVoiceBotList = VoiceBotItem[]
+
+export type VoiceBotLanguageItem = {
+  name: number
+  code: string
+}
+
+export type GetVoiceBotLanguageList = VoiceBotLanguageItem[]

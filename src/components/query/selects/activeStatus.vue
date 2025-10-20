@@ -1,5 +1,8 @@
 <template>
   <!-- 状态冻结/非冻结 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("table_header.active_status") }}
+  </p>
   <querySelect
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('table_header.active_status')"
     :list="dropdownData.list"
   />
 </template>
@@ -20,6 +22,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { ACTIVE_STATUS_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useI18n } from "vue-i18n"
 
   const props = defineProps({
     /** 栏位名称 (必须与 v-model 栏位名称一致才能匹配上 route.query) */
@@ -33,6 +36,8 @@
   const attrs = useAttrs()
 
   const model = defineModel<string | number | undefined>()
+
+  const { t } = useI18n()
 
   const dropdownData = reactive<{
     list: {

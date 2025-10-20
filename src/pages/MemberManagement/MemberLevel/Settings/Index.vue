@@ -3,91 +3,88 @@
     <!--信用版不要顯示-->
     <q-card class="q-mb-md q-pb-md" v-if="!siteStore.isCredit">
       <q-form>
-        <q-card-section>
-          <div class="text-bold row items-center q-px-lg" v-if="permission.edit">
+        <div class="q-pt-md q-pl-md">
+          <div class="h2-bold bold row items-center" v-if="permission.edit">
             {{ $t("common.member_level_settings") }}
-            <q-btn
-              color="main-color"
-              class="q-ml-md"
-              :outline="!allowEdit"
-              :label="$t('btn.edit')"
-              @click="onSettings()"
-            />
+            <q-btn @click="onSettings()" :disable="allowEdit" class="q-ml-md btns btn-blue" :label="$t('btn.edit')" />
           </div>
-        </q-card-section>
+        </div>
 
-        <q-card-section class="q-px-xl relative">
+        <q-card-section class="relative" style="padding-top: 0px">
           <!-- 遮罩 -->
           <q-inner-loading :showing="!allowEdit">
             <div class="mask" />
           </q-inner-loading>
-
-          <!-- 結算週期 -->
-          <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("table_header.settle_cycle") }}</div>
-            <div class="col">
-              <q-option-group
-                v-model="levelSettings.settlement_type"
-                color="primary"
-                :options="settlementCycleList"
-                :disable="!allowEdit"
-                :inline="$q.platform.is.mobile"
-              >
-                <!-- 日結算 -->
-                <template v-slot:label-0="opt">
-                  <div class="row items-center" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col q-ml-xl">00:00 - 23:59</div>
-                  </div>
-                </template>
-
-                <!-- 週結算 -->
-                <template v-slot:label-1="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_week") }}
-                      <q-select
-                        v-model="levelSettings.settlement_week"
-                        :options="dropdownData.weeks"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-ml-sm"
-                      >
-                        <template #selected>
-                          {{
-                            dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
-                              ? $t(
-                                  dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
-                                    .label
-                                )
-                              : $t("common.unknow")
-                          }}
-                        </template>
-                        <template #option="{ itemProps, opt, selected, toggleOption }">
-                          <q-item v-bind="itemProps">
-                            <q-item-section>
-                              <q-item-label>{{ $t(opt.label) }}</q-item-label>
-                            </q-item-section>
-                          </q-item>
-                        </template>
-                      </q-select>
-                    </div>
-                  </div>
-                </template>
-              </q-option-group>
-            </div>
-          </div>
-
-          <!-- 晉升條件 -->
-          <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("common.level_up_condition") }}</div>
-            <div class="col">
-              <!-- 有效投注 -->
+          <div class="row q-col-gutter-md q-mb-sm edit_area_style1">
+            <!-- 結算週期 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
               <div>
+                <p class="h7-bold">{{ $t("table_header.settle_cycle") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <q-option-group
+                  v-model="levelSettings.settlement_type"
+                  color="primary"
+                  :options="settlementCycleList"
+                  :disable="!allowEdit"
+                >
+                  <!-- 日結算 -->
+                  <template v-slot:label-0="opt">
+                    <div class="row items-center" style="min-width: 15rem">
+                      <div>{{ opt.label }}</div>
+                      <div class="col q-ml-xs">00:00 - 23:59</div>
+                    </div>
+                  </template>
+
+                  <!-- 週結算 -->
+                  <template v-slot:label-1="opt">
+                    <div class="row items-center text-left" style="min-width: 15rem">
+                      <div>{{ opt.label }}</div>
+                      <div class="col row items-center q-ml-xs">
+                        {{ $t("common.every_week") }}
+                        <q-select
+                          v-model="levelSettings.settlement_week"
+                          :options="dropdownData.weeks"
+                          outlined
+                          dense
+                          emit-value
+                          map-options
+                          color="primary"
+                          class="q-ml-sm default-input-sm"
+                        >
+                          <template #selected>
+                            {{
+                              dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
+                                ? $t(
+                                    dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
+                                      .label
+                                  )
+                                : $t("common.unknow")
+                            }}
+                          </template>
+                          <template #option="{ itemProps, opt, selected, toggleOption }">
+                            <q-item v-bind="itemProps">
+                              <q-item-section>
+                                <q-item-label>{{ $t(opt.label) }}</q-item-label>
+                              </q-item-section>
+                            </q-item>
+                          </template>
+                        </q-select>
+                      </div>
+                    </div>
+                  </template>
+                </q-option-group>
+              </q-card-actions>
+            </q-card>
+            <!-- 晉升條件 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("common.level_up_condition") }}</p>
+              </div>
+              <q-card-actions
+                class="q-px-none q-py-none h7-bold grey column ckeckbox-style items-start"
+                v-if="!loading"
+              >
                 <!--<q-checkbox
                   :model-value="levelSettings.promotion_condition === 1"
                   @update:model-value="(val) => (levelSettings.promotion_condition = val ? 1 : 0)"
@@ -112,144 +109,92 @@
                   :label="$t('table_header.deposit_amount')"
                   :disable="!allowEdit"
                 />
+              </q-card-actions>
+            </q-card>
+            <!-- 跳級 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("common.skip_level") }}</p>
               </div>
-
-              <!--<div class="q-pl-md row">
+              <q-card-actions class="q-px-none q-py-none h7-bold grey column items-start" style="">
                 <q-option-group
-                  v-model="levelSettings.levelUpCondition.validBetting.type"
+                  v-model="levelSettings.can_skip"
                   color="primary"
-                  :options="levelUpConditionSinceList"
-                  :disable="!allowEdit"
-                >
-                  <template #label="opt">
-                    <div class="row items-center no-wrap">
-                      <span> {{ opt.label }} </span>
-
-                      <q-input
-                        v-if="opt.value === LEVEL_UP_CONDITION_SINCE.Enums.FromCurrent"
-                        v-model="levelSettings.levelUpCondition.validBetting.currentDate"
-                        mask="date"
-                        outlined
-                        dense
-                        :rules="['date']"
-                        class="q-ml-md"
-                        hide-bottom-space
-                        :disable="
-                          !allowEdit ||
-                          levelSettings.levelUpCondition.validBetting.type !==
-                            LEVEL_UP_CONDITION_SINCE.Enums.FromCurrent
-                        "
-                      >
-                        <template #prepend>
-                          <q-icon name="event" class="cursor-pointer">
-                            <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                              <q-date v-model="levelSettings.levelUpCondition.validBetting.currentDate" minimal>
-                                <div class="row items-center justify-end">
-                                  <q-btn v-close-popup label="Close" color="primary" flat />
-                                </div>
-                              </q-date>
-                            </q-popup-proxy>
-                          </q-icon>
-                        </template>
-                      </q-input>
-                    </div>
-                  </template>
-                </q-option-group>
-              </div>-->
-
-              <!-- 存款金額 -->
-              <!--<div>
-                <q-checkbox
-                  v-model="levelSettings.levelUpCondition.withdrawAmount.status"
-                  :label="$t('table_header.deposit_amount')"
+                  :options="skipList"
                   :disable="!allowEdit"
                 />
+              </q-card-actions>
+            </q-card>
+            <!-- 派發方式 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.reward_type") }}</p>
               </div>
-             <div class="q-pl-md">
+              <q-card-actions class="q-px-none q-py-none h7-bold grey column items-start" style="">
                 <q-option-group
-                  v-model="levelSettings.levelUpCondition.withdrawAmount.type"
+                  v-model="levelSettings.auto_payout"
                   color="primary"
-                  :options="levelUpConditionSinceList"
+                  :options="sendTypeList"
                   :disable="!allowEdit"
-                >
-                  <template #label="opt">
-                    <div class="row items-center no-wrap">
-                      <span> {{ opt.label }} </span>
-
-                      <q-input
-                        v-if="opt.value === LEVEL_UP_CONDITION_SINCE.Enums.FromCurrent"
-                        v-model="levelSettings.levelUpCondition.withdrawAmount.currentDate"
-                        mask="date"
-                        outlined
-                        dense
-                        :rules="['date']"
-                        class="q-ml-md"
-                        hide-bottom-space
-                        :disable="
-                          !allowEdit ||
-                          levelSettings.levelUpCondition.withdrawAmount.type !==
-                            LEVEL_UP_CONDITION_SINCE.Enums.FromCurrent
-                        "
-                      >
-                        <template #prepend>
-                          <q-icon name="event" class="cursor-pointer">
-                            <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                              <q-date v-model="levelSettings.levelUpCondition.withdrawAmount.currentDate" minimal>
-                                <div class="row items-center justify-end">
-                                  <q-btn v-close-popup label="Close" color="primary" flat />
-                                </div>
-                              </q-date>
-                            </q-popup-proxy>
-                          </q-icon>
-                        </template>
-                      </q-input>
-                    </div>
-                  </template>
-                </q-option-group>
-              </div>-->
-            </div>
-          </div>
-
-          <!-- 跳級 -->
-          <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("common.skip_level") }}</div>
-            <div class="col">
-              <q-option-group
-                v-model="levelSettings.can_skip"
-                color="primary"
-                :options="skipList"
-                :disable="!allowEdit"
-                inline
-              />
-            </div>
-          </div>
-
-          <!-- 派發方式 -->
-          <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
-            <div class="col">
-              <q-option-group
-                v-model="levelSettings.auto_payout"
-                color="primary"
-                :options="sendTypeList"
-                :disable="!allowEdit"
-                inline
-              />
-            </div>
-          </div>
-
-          <!-- 重複派發 -->
-          <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("edit_form.repeat_distribution") }}</div>
-            <div class="col">
-              <q-option-group
-                v-model="levelSettings.is_repeat"
-                color="primary"
-                :options="repeatDistributionTypeList"
-                :disable="!allowEdit"
-                inline
-              />
-            </div>
+                />
+              </q-card-actions>
+            </q-card>
+            <!-- 重複派發 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("edit_form.repeat_distribution") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey column items-start" style="">
+                <q-option-group
+                  v-model="levelSettings.is_repeat"
+                  color="primary"
+                  :options="repeatDistributionTypeList"
+                  :disable="!allowEdit"
+                />
+              </q-card-actions>
+            </q-card>
+            <!-- 稽核倍數 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("common.audit_ratio") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <div class="row items-center no-wrap audit-multiple-container">
+                  <q-btn size="md" square flat @click="addRatio(-0.5)" class="q-left">-</q-btn>
+                  <q-number
+                    v-model="levelSettings.audit_rate"
+                    borderless
+                    class="default-input audit-multiple"
+                    :disable="!allowEdit"
+                  />
+                  <q-btn size="md" square flat @click="addRatio(0.5)" class="q-right">+</q-btn>
+                </div>
+              </q-card-actions>
+            </q-card>
+            <!-- 重複派發 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.wallet_type") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <q-select
+                  v-model="levelSettings.wallet_type"
+                  :options="bounsDropdownList"
+                  outlined
+                  class="default-input"
+                  emit-value
+                  map-options
+                />
+              </q-card-actions>
+            </q-card>
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey ckeckbox-style" v-if="!loading">
+                <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
+              </q-card-actions>
+            </q-card>
           </div>
 
           <!-- 領取期限 -->
@@ -293,77 +238,22 @@
             <span>{{ $t("edit_form.gift_money") }}</span>
           </div>
         -->
-          <!-- 稽核倍率 -->
-          <div class="text-bold row items-baseline">
-            <div class="col-3 col-sm-1">{{ $t("common.audit_ratio") }}</div>
-            <div class="col">
-              <div class="q-mt-xs row items-center no-wrap audit-multiple-container" style="max-width: 10rem">
-                <q-btn size="md" square flat @click="addRatio(-0.5)">-</q-btn>
-                <q-number
-                  v-model="levelSettings.audit_rate"
-                  dense
-                  borderless
-                  square
-                  class="audit-multiple"
-                  :disable="!allowEdit"
-                />
-                <q-btn size="md" square flat @click="addRatio(0.5)">+</q-btn>
-              </div>
-            </div>
-          </div>
-          <!--錢包-->
-          <div class="text-bold row items-baseline q-mt-lg">
-            <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
-            <div class="col">
-              <div class="q-mt-xs row items-center no-wrap" style="max-width: 10rem">
-                <q-select
-                  v-model="levelSettings.wallet_type"
-                  :options="bounsDropdownList"
-                  class="edit-input"
-                  outlined
-                  dense
-                  emit-value
-                  map-options
-                  standout="bg-white text-black"
-                />
-              </div>
-            </div>
-          </div>
 
-          <!-- 阻擋派發標籤 -->
-          <div class="text-bold row items-baseline q-mb-md" v-if="!loading">
-            <div class="col-3 col-sm-1">{{ $t("common.block_send_tag") }}</div>
-            <div class="col">
-              <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
-              <!--
-              <div class="col-12">
-                <q-option-group
-                  v-model="levelSettings.blockSendTags.promotion.list"
-                  :options="blockTagList"
-                  color="primary"
-                  type="checkbox"
-                  :disable="!allowEdit || !levelSettings.blockSendTags.promotion.status"
-                  inline
-                />
-              </div>-->
-            </div>
-          </div>
-
-          <div class="row item-center justify-center">
+          <div class="row item-center justify-end">
             <q-btn
-              style="min-width: 12rem"
+              style="min-width: 4.875rem"
               outline
               :label="$t('btn.cancel')"
-              color="primary"
+              color="success"
+              class="q-ml-md btns detail-btn"
               :disable="!allowEdit"
               @click="onCancel"
             />
             <q-btn
-              style="min-width: 12rem"
+              style="min-width: 4.875rem"
               :label="$t('btn.save')"
-              color="primary"
               :loading="loading"
-              class="q-ml-md"
+              class="q-ml-md btns btn-blue"
               :disable="!allowEdit"
               @click="onSave"
             />
@@ -374,20 +264,22 @@
 
     <div class="row q-mb-md">
       <q-select
-        class="q-mr-sm"
+        class="q-mr-sm currency-select"
         v-model="levelSettings.currentCurrency"
-        :options="currencyTags"
+        :options="store.currencyList"
         dense
         outlined
         emit-value
         map-options
         color="primary"
         style="max-width: 10rem"
+        :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
         v-if="!siteStore.isCredit"
       />
-      <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+
+      <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add_level") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
     <!--現金版-->
@@ -397,7 +289,6 @@
       :rows-per-page-options="[0]"
       :rows="tableData"
       row-key="id"
-      table-header-class="bg-success"
       v-if="!siteStore.isCredit"
     >
       <template #header="props">
@@ -453,34 +344,27 @@
 
           <!-- 功能 -->
           <q-td v-if="permission.edit">
-            <!-- 編輯 -->
-            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
-              {{ $t("btn.edit") }}
+            <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onEdit(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <!-- 複製 -->
-            <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
-              {{ $t("btn.copy") }}
+            <q-btn flat fab-mini icon="content_copy" class="copy" @click="onCopy(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
             </q-btn>
-            <q-btn v-if="!props.row.is_default" flat fab-mini color="red" @click="onDelete(props.row)">
-              {{ $t("common.delete") }}
+            <q-btn flat fab-mini icon="delete" class="del" @click="onDelete(props.row)" v-if="!props.row.is_default">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
       </template>
       <template #no-data>
-        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+        <div class="full-width row flex-center q-gutter-sm column">
+          <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+          <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+        </div>
       </template>
     </q-table>
     <!--信用版-->
-    <q-table
-      square
-      hide-pagination
-      :rows-per-page-options="[0]"
-      :rows="tableData"
-      row-key="id"
-      table-header-class="bg-success"
-      v-else
-    >
+    <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" row-key="id" v-else>
       <template #header="props">
         <q-tr :props="props">
           <q-th rowspan="2">{{ $t("table_header.distribution_level") }}</q-th>
@@ -508,22 +392,23 @@
 
           <!-- 功能 -->
           <q-td v-if="permission.edit">
-            <!-- 編輯 -->
-            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
-              {{ $t("btn.edit") }}
+            <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onEdit(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <!-- 複製 -->
-            <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
-              {{ $t("btn.copy") }}
+            <q-btn flat fab-mini icon="content_copy" class="copy" @click="onCopy(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
             </q-btn>
-            <q-btn v-if="!props.row.is_default" flat fab-mini color="red" @click="onDelete(props.row)">
-              {{ $t("common.delete") }}
+            <q-btn flat fab-mini icon="delete" class="del" @click="onDelete(props.row)" v-if="!props.row.is_default">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
             </q-btn>
           </q-td>
         </q-tr>
       </template>
       <template #no-data>
-        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+        <div class="full-width row flex-center q-gutter-sm column no_data">
+          <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+          <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+        </div>
       </template>
     </q-table>
   </div>
@@ -954,6 +839,7 @@
       dialogLabelI18nKey: "common.sure_to_delete_member_level",
       type: DialogType.CONFIRM,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleDelete
     }
   })
@@ -1069,24 +955,5 @@
     background: rgba(0, 0, 0, 0.05);
     cursor: not-allowed;
     z-index: 1;
-  }
-  .audit-multiple-container {
-    border: 0.0625rem solid #999;
-    .q-btn {
-      height: 1.25rem;
-      background-color: #f3f4ff;
-      font-size: 0.625rem;
-    }
-    .audit-multiple {
-      border-left: 0.0625rem solid #999;
-      border-right: 0.0625rem solid #999;
-      ::v-deep(input.q-field__input) {
-        text-align: center;
-      }
-    }
-  }
-  ::v-deep(.q-table thead th) {
-    border-right: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
-    border-bottom: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
   }
 </style>

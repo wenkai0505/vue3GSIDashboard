@@ -1,35 +1,36 @@
 <template>
   <!-- 會員標籤 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.exclude_member_tags") }}
+  </p>
   <q-select
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
     v-model="model"
-    borderless
-    dense
+    outlined
     standout="bg-white text-black"
-    rounded
     clearable
     emit-value
-    :label="$t('query_params.exclude_member_tags')"
-    :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+    :option-label="(item) => (item && item.label ? t(item.label) : item.value)"
     :options="dropdownData.list"
     :option-disable="(item) => item.value === -1"
     map-options
     options-dense
     multiple
     popup-content-class="membet-tag-select"
+    class="default-input"
   >
     <template v-slot:option="{ itemProps, opt, selected, toggleOption }">
       <q-item v-bind="itemProps" v-if="opt.value !== -1">
         <q-checkbox
           :model-value="selected"
-          :label="$t(opt.label)"
+          :label="t(opt.label)"
           color="primary"
           @update:model-value="toggleOption(opt)"
         />
       </q-item>
       <q-item v-bind="itemProps" v-else class="q-pt-md">
-        {{ $t(opt.label) }}
+        {{ t(opt.label) }}
       </q-item>
     </template>
   </q-select>
@@ -63,7 +64,7 @@
 
   const attrs = useAttrs()
 
-  const model = defineModel<string | number | undefined>()
+  const model = defineModel<string[] | number[] | undefined>()
 
   const dropdownData = reactive<{
     list: {

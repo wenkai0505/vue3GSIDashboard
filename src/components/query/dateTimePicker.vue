@@ -1,5 +1,6 @@
 <template>
   <div>
+    <p>{{ label ? $t(label) : "" }}</p>
     <q-input
       :hide-bottom-space="true"
       ref="inputElement"
@@ -8,13 +9,12 @@
       :outlined="withOutlined"
       :borderless="withBorderless"
       :readonly="readonly"
-      :label="useLabel ? $t(label) : undefined"
       :disable="disable"
       @click="openDateTimePicker"
       :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
     >
       <template #prepend>
-        <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
+        <q-icon name="event" size="16px" :class="{ 'cursor-pointer': !readonly }" />
         <q-popup-proxy
           ref="proxyPopup"
           cover

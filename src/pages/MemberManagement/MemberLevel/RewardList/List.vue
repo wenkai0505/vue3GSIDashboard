@@ -2,62 +2,69 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- 結算週期 -->
-              <q-td key="settle_cycle" :props="props">
-                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm") }}~{{
-                  genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm")
-                }}
-              </q-td>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 結算週期 -->
+                <q-td key="settle_cycle" :props="props">
+                  {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm") }}~{{
+                    genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm")
+                  }}
+                </q-td>
 
-              <!-- 層級名稱 -->
-              <q-td key="level_lang" :props="props">
-                <q-btn flat :ripple="false">
-                  {{ getDynamicLangValue(props.row.level_lang) }}
-                </q-btn>
-              </q-td>
+                <!-- 層級名稱 -->
+                <q-td key="level_lang" :props="props">
+                  <q-btn flat :ripple="false">
+                    {{ getDynamicLangValue(props.row.level_lang) }}
+                  </q-btn>
+                </q-td>
 
-              <!-- 晉級禮金人數 -->
-              <q-td key="promotion_bonus_count" :props="props">
-                {{ moneyFormat(props.row.promotion_bonus_count) }}
-              </q-td>
+                <!-- 晉級禮金人數 -->
+                <q-td key="promotion_bonus_count" :props="props">
+                  {{ moneyFormat(props.row.promotion_bonus_count) }}
+                </q-td>
 
-              <!-- 生日禮金人數 -->
-              <q-td key="birthday_bonus_count" :props="props">
-                {{ moneyFormat(props.row.birthday_bonus_count) }}
-              </q-td>
+                <!-- 生日禮金人數 -->
+                <q-td key="birthday_bonus_count" :props="props">
+                  {{ moneyFormat(props.row.birthday_bonus_count) }}
+                </q-td>
 
-              <!-- 阻擋派發人數 -->
-              <q-td key="block_label_count" :props="props">
-                {{ moneyFormat(props.row.block_label_count) }}
-              </q-td>
+                <!-- 阻擋派發人數 -->
+                <q-td key="block_label_count" :props="props">
+                  {{ moneyFormat(props.row.block_label_count) }}
+                </q-td>
 
-              <!-- 派發方式 -->
-              <q-td key="auto_payout" :props="props">
-                {{ props.row.auto_payout ? $t("reward_type.auto") : $t("reward_type.manual") }}
-              </q-td>
+                <!-- 派發方式 -->
+                <q-td key="auto_payout" :props="props">
+                  {{ props.row.auto_payout ? $t("reward_type.auto") : $t("reward_type.manual") }}
+                </q-td>
 
-              <!-- 明細 -->
-              <q-td class="cursor-pointer" key="actions" :props="props">
-                <span class="text-blue" @click="onAction(props.row)">{{ $t("common.detail") }}</span>
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+                <!-- 明細 -->
+                <q-td class="cursor-pointer" key="actions" :props="props">
+                  <q-btn flat fab-mini icon="visibility" class="edit_pen" @click="onAction(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.detail") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

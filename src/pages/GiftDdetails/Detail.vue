@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
+  <SubPage :action-label-i18n-key="'common.detail'" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
@@ -13,76 +13,81 @@
           </q-btn>-->
         </div>
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- 会员账号 -->
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="currency_ids" :props="props">
-                <template v-if="props.row.currency_ids.length">
-                  <div v-for="(id, index) in props.row.currency_ids" :key="id">
-                    {{ $t(CURRENCY_TYPE.I18nKeys[id as CURRENCY_TYPE.Enums]) || "" }}
-                  </div>
-                </template>
-                <template v-else>-</template>
-              </q-td>
-              <!-- 派發金額 -->
-              <q-td key="amounts" :props="props">
-                <template v-if="props.row.amounts.length">
-                  <div v-for="(amt, index) in props.row.amounts" :key="index">
-                    {{ moneyFormat(amt) }}
-                  </div>
-                </template>
-                <template v-else>-</template>
-              </q-td>
-              <q-td key="received" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.received?.currency_id as CURRENCY_TYPE.Enums] || "-") }}
-              </q-td>
-              <q-td key="received" :props="props">
-                {{ moneyFormat(props.row.received.amount) }}
-              </q-td>
-              <q-td key="status" :props="props">
-                {{ $t(GIFT_RECEIVE_STATUS.I18nKeys[props.row.status as GIFT_RECEIVE_STATUS.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="dispatched_at" :props="props">
-                {{ props.row.dispatched_at === "" ? "-" : genTimeFormat(props.row.dispatched_at) }}
-              </q-td>
-              <q-td key="received_at" :props="props">
-                {{ props.row.received_at === "" ? "-" : genTimeFormat(props.row.received_at) }}
-              </q-td>
-              <q-td key="expired_at" :props="props">
-                {{ props.row.expired_at === "" ? "-" : genTimeFormat(props.row.expired_at) }}
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn
-                  :loading="Loading"
-                  :color="props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed ? 'success' : 'grey'"
-                  :disable="!(props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed)"
-                  class="q-mr-md"
-                  @click="onMandatoryDistribution(props.row)"
-                >
-                  {{ $t("btn.cancel") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 会员账号 -->
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="currency_ids" :props="props">
+                  <template v-if="props.row.currency_ids.length">
+                    <div v-for="(id, index) in props.row.currency_ids" :key="id">
+                      {{ $t(CURRENCY_TYPE.I18nKeys[id as CURRENCY_TYPE.Enums]) || "" }}
+                    </div>
+                  </template>
+                  <template v-else>-</template>
+                </q-td>
+                <!-- 派發金額 -->
+                <q-td key="amounts" :props="props">
+                  <template v-if="props.row.amounts.length">
+                    <div v-for="(amt, index) in props.row.amounts" :key="index">
+                      {{ moneyFormat(amt) }}
+                    </div>
+                  </template>
+                  <template v-else>-</template>
+                </q-td>
+                <q-td key="received" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.received?.currency_id as CURRENCY_TYPE.Enums] || "-") }}
+                </q-td>
+                <q-td key="received" :props="props">
+                  {{ moneyFormat(props.row.received.amount) }}
+                </q-td>
+                <q-td key="status" :props="props">
+                  {{
+                    $t(GIFT_RECEIVE_STATUS.I18nKeys[props.row.status as GIFT_RECEIVE_STATUS.Enums] || "common.unknow")
+                  }}
+                </q-td>
+                <q-td key="dispatched_at" :props="props">
+                  {{ props.row.dispatched_at === "" ? "-" : genTimeFormat(props.row.dispatched_at) }}
+                </q-td>
+                <q-td key="received_at" :props="props">
+                  {{ props.row.received_at === "" ? "-" : genTimeFormat(props.row.received_at) }}
+                </q-td>
+                <q-td key="expired_at" :props="props">
+                  {{ props.row.expired_at === "" ? "-" : genTimeFormat(props.row.expired_at) }}
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props" v-if="permission.edit">
+                  <q-btn
+                    flat
+                    fab-mini
+                    :loading="Loading"
+                    :color="props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed ? 'success' : 'grey'"
+                    :disable="!(props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed)"
+                    @click="onMandatoryDistribution(props.row)"
+                  >
+                    <q-icon class="q-mr-xs" size="xs" name="cancel" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

@@ -2070,6 +2070,27 @@ export type GetCollaborationDomain = BaseRequest & {
   size: number
 }
 
+export type AiKolCreateImg = {
+  account: string
+  language_code: string | number
+  background_image_b64: string
+  pose_image_b64: string
+  outfit_image_b64: string
+  expression_image_b64: string
+  background_prompt: string
+  pose_prompt: string
+  outfit_prompt: string
+  expression_prompt: string
+  image_path: string
+  full_image_path: string
+  description: string
+}
+
+export type adMarketing = BaseRequest & {
+  marketing_budget: number
+  country: number
+}
+
 export type ShareholderProxyLevelItem = {
   level: number
   required_members: number | string
@@ -2287,4 +2308,16 @@ export type getWarningDetail = BaseRequest & {
   reason_type?: number
   status?: number
   start?: number | string
+}
+
+export type GetAIVoiceBotList = BaseRequest & {
+  start: string
+  end: string
+  intent: number
+  enable: boolean
+}
+
+export type DialOut = BaseRequest & {
+  voice_type: string
+  to_number: string
 }

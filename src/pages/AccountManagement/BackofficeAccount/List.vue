@@ -3,106 +3,130 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- NO. -->
-              <q-td key="id" :props="props">
-                <span v-if="props.row.is_sub !== false" class="q-mr-xs" style="cursor: pointer">{{
-                  props.row.id
-                }}</span>
-                <span v-else>{{ props.row.id }}</span>
-              </q-td>
-              <!--帳號-->
-              <!-- <q-td key="account" :props="props" @click="onEdit(props.row)">
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- NO. -->
+                <q-td key="id" :props="props">
+                  <span v-if="props.row.is_sub !== false" class="q-mr-xs" style="cursor: pointer">{{
+                    props.row.id
+                  }}</span>
+                  <span v-else>{{ props.row.id }}</span>
+                </q-td>
+                <!--帳號-->
+                <!-- <q-td key="account" :props="props" @click="onEdit(props.row)">
                 {{ props.row.account }}
               </q-td> -->
-              <q-td key="account" :props="props">
-                {{ props.row.account }}
-              </q-td>
-              <!--名稱-->
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
-              </q-td>
-              <!--建立時間-->
-              <q-td key="created_at" :props="props">
-                <span v-if="props.row.is_sub !== false">{{
-                  format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss")
-                }}</span>
-                <span v-else>--</span>
-              </q-td>
-
-              <!--權限等級-->
-              <q-td key="role_id" :props="props">
-                {{ getPermissionName(props.row.role_id) }}
-              </q-td>
-              <!--權限內容-->
-              <q-td key="role_id" :props="props">
-                <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row.role_id)">{{
-                  getPermissionContent(props.row.role_id)
-                }}</q-btn>
-              </q-td>
-              <!-- 啟/停用 -->
-              <q-td key="enabled" :props="props">
-                <q-toggle
-                  v-if="props.row.is_sub !== false"
-                  v-model="props.row.enabled"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  keep-color
-                  @click="updateStatus(props.row)"
-                />
-                <span v-else>--</span>
-              </q-td>
-              <!--狀態-->
-              <q-td key="is_ban" :props="props">
-                <div v-if="props.row.is_sub !== false">
-                  <span v-if="props.row.is_ban === false" class="status_label status_unfrozen">{{
-                    $t("common.un_frozen")
+                <q-td key="account" :props="props">
+                  {{ props.row.account }}
+                </q-td>
+                <!--名稱-->
+                <q-td key="name" :props="props">
+                  {{ props.row.name }}
+                </q-td>
+                <!--建立時間-->
+                <q-td key="created_at" :props="props">
+                  <span v-if="props.row.is_sub !== false">{{
+                    format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss")
                   }}</span>
-                  <span v-else class="status_label status_frozen">{{ $t("common.frozen") }}</span>
-                </div>
-                <span v-else>--</span>
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" v-if="props.row.is_sub !== false" @click="onEdit(props.row)">
-                  {{ $t("btn.edit") }}
-                </q-btn>
-                <q-btn flat fab-mini color="red" v-if="props.row.is_sub !== false" @click="onRemove(props.row)">
-                  {{ $t("btn.remove") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                  <span v-else>--</span>
+                </q-td>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+                <!--權限等級-->
+                <q-td key="role_id" :props="props">
+                  {{ getPermissionName(props.row.role_id) }}
+                </q-td>
+                <!--權限內容-->
+                <q-td key="role_id" :props="props">
+                  <q-btn class="q-mr-xs color_blue" outline @click="openPermissionDialog(props.row.role_id)">{{
+                    getPermissionContent(props.row.role_id)
+                  }}</q-btn>
+                </q-td>
+                <!-- 啟/停用 -->
+                <q-td key="enabled" :props="props">
+                  <q-toggle
+                    v-if="props.row.is_sub !== false"
+                    v-model="props.row.enabled"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
+                    :false-value="false"
+                    :true-value="true"
+                    keep-color
+                    :disable="!permission.edit"
+                    @update:model-value="updateStatus(props.row)"
+                  />
+                  <span v-else>--</span>
+                </q-td>
+                <!--狀態-->
+                <q-td key="is_ban" :props="props">
+                  <div v-if="props.row.is_sub !== false">
+                    <span v-if="props.row.is_ban === false" class="status_label status_unfrozen">{{
+                      $t("common.un_frozen")
+                    }}</span>
+                    <span v-else class="status_label status_frozen">{{ $t("common.frozen") }}</span>
+                  </div>
+                  <span v-else>--</span>
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn
+                    flat
+                    fab-mini
+                    icon="edit"
+                    class="edit_pen"
+                    @click="onEdit(props.row)"
+                    :disable="!permission.edit"
+                    v-if="props.row.is_sub !== false"
+                  >
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn
+                    flat
+                    fab-mini
+                    icon="delete"
+                    class="del q-mr-xs"
+                    @click="onRemove(props.row)"
+                    v-if="props.row.is_sub !== false"
+                  >
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
+
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
   <!--權限內容彈窗-->
   <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading" max-width="62rem">
     <template #label>
-      <div>{{ $t("table_header.permission_content") }}</div>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("table_header.permission_content") }}</div>
+      </div>
     </template>
     <template #mainContent>
       <q-card class="custom-modal">
@@ -113,15 +137,20 @@
               v-for="(item, index) in dialogData.view.permissionList"
               :key="item.id"
             >
-              <div class="custom-box-label">
-                {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+              <div class="flex-column-top">
+                <div class="custom-box">
+                  <div class="custom-box-label h4-bold bold q-mb-sm">
+                    {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+                  </div>
+                </div>
               </div>
 
               <div class="flex-column">
-                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id">
-                  {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
-
-                  <div class="custom-edit">
+                <div class="custom-box2" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id">
+                  <span class="h6-bold">{{
+                    $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow")
+                  }}</span>
+                  <div class="custom-edit grey">
                     <template v-if="menu.actions.edit !== undefined">
                       <span class="btn_green" v-if="menu.actions.edit">{{ $t("common.editable") }}</span
                       ><span class="btn_red" v-else>{{ $t("common.not_editable") }}</span>
@@ -154,7 +183,7 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_account_content") }}</div>
+      <div class="text-red q-mb-lg">{{ $t("table_header.delete_account_content") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -360,6 +389,7 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleRemove
     }
   })
@@ -502,35 +532,41 @@
   .flex-column {
     display: flex;
     flex-direction: column;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
-  }
-
-  .custom-label {
-    color: black;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
   }
 
   .custom-box-label {
-    font-family: Noto Sans TC;
-    font-size: 14px;
-    font-weight: 500;
     line-height: 20px;
     letter-spacing: 0em;
     text-align: left;
+    color: #086eff;
   }
 
   .custom-box {
     border: none;
     border-radius: 0px;
-    margin-bottom: 4px;
-    padding: 2px 8px;
     text-align: left;
-    padding-top: 7px;
-    padding-bottom: 7px;
-    padding-left: 15px;
-    border-bottom: 1px solid #c2c2ca;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
   }
-  .custom-box:last-child {
+
+  .custom-box2 {
+    border: none;
+    border-radius: 0px;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px;
+  }
+
+  .custom-box:last-child,
+  .custom-box2:last-child {
     border-bottom: none;
   }
   .custom-edit {
@@ -541,7 +577,7 @@
     }
   }
   .btn_green {
-    color: #26bf94;
+    color: #00bf95;
   }
   .btn_red {
     color: #ff4343;
@@ -550,6 +586,6 @@
     display: grid;
     align-items: start;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 20px;
   }
 </style>

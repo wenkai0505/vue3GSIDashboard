@@ -1,5 +1,8 @@
 <template>
   <!-- 產品類型 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.type") }}
+  </p>
   <querySelect
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.announcement_type')"
     :list="dropdownData.list"
   />
 </template>
@@ -20,6 +22,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { ANNOUNCEMENT_MEMBER_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores/queryStore"
 
   const props = defineProps({
@@ -35,6 +38,8 @@
   const attrs = useAttrs()
 
   const model = defineModel<string | number | undefined>()
+
+  const { t } = useI18n()
 
   const dropdownData = reactive<{
     list: {

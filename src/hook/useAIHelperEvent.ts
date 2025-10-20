@@ -1,4 +1,4 @@
-import { watchEffect, onMounted, onBeforeUnmount, reactive } from "vue"
+import { watchEffect, onMounted, onBeforeUnmount, reactive, watch } from "vue"
 import { storeToRefs } from "pinia"
 import { useSiteStore } from "src/stores/siteStore"
 import { useAIHelperStore } from "src/stores/aiHelperStore"
@@ -26,7 +26,9 @@ export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: num
     isAIHelperReady,
     aiHelperNoGreetingsYet,
     aiHelperIframeRef,
-    aiHelperEventRouteIndex
+    aiHelperEventRouteIndex,
+    isAIHelperNewMessage,
+    isAIHelperPromotionDetail
   } = storeToRefs(aiHelperStore)
 
   const maxRetry = options?.maxRetry ?? 10
@@ -72,7 +74,12 @@ export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: num
         data.event
       ) {
         if (!isAIHelperIframeShow.value) {
-          isAIHelperIframeShow.value = true
+          const storage = localStorage?.getItem("bo_ai_helper_iframe_status")
+          if (storage) {
+            isAIHelperIframeShow.value = storage === "true"
+          } else {
+            isAIHelperIframeShow.value = true
+          }
         }
 
         const message: IMessage = {
@@ -128,8 +135,18 @@ export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: num
       isAIHelperReady.value = true
     }
 
-    if (data?.type === AI_HELPER_EVENT.Enums.GIFT_QUOTA_COMPLETED) {
+    if (data?.type === AI_HELPER_EVENT.Enums.GIFT_QUOTA_DETAIL_SINGLE) {
       eventbus.emit("handleAIAddGiftDetail", data.payload)
+    }
+
+    if (data?.type === AI_HELPER_EVENT.Enums.PROMOTION_QUOTA_DETAIL) {
+      isAIHelperPromotionDetail.value = true
+      eventbus.emit("handleAIAddPromotionDetail", data.payload)
+    }
+
+    // 判斷有新訊息時，要顯示紅點
+    if (data?.type === AI_HELPER_EVENT.Enums.NEW_MESSAGE) {
+      isAIHelperNewMessage.value = true
     }
   }
 
@@ -154,6 +171,11 @@ export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: num
 
       postAIHelperIframeEvent(data)
     }
+  })
+
+  watch(isAIHelperIframeShow, (newVal: boolean) => {
+    localStorage.setItem("bo_ai_helper_iframe_status", newVal.toString())
+    isAIHelperNewMessage.value = false
   })
 
   onMounted(() => {
@@ -188,6 +210,9 @@ export function useAIHelperEvent(options?: { maxRetry?: number; retryDelay?: num
 
     /** iframe vue ref */
     aiHelperIframeRef,
+
+    /** 是否有新訊息 */
+    isAIHelperNewMessage,
 
     /** 尚未問候 */
     aiHelperNoGreetingsYet,

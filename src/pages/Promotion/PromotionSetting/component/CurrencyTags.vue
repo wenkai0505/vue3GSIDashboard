@@ -1,5 +1,6 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section class="q-pa-md q-ma-md rounded-borders activity-info"
+  style="background-color: #fcf8ff">
     <!-- 可開幣別 -->
     <SelectAllOptionGroup
       :parent-value="checkCurreny.list"

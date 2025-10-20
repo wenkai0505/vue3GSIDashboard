@@ -1,55 +1,67 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="date"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
-                {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
-              </q-td>
-              <q-td key="wallet_type" :props="props" v-if="walletSwitch">
-                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
-              </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency }}
-              </q-td>
-              <q-td key="deposit" :props="props">
-                {{ moneyFormat(props.row.deposit, 2) }}
-              </q-td>
-              <q-td key="withdraw" :props="props">
-                {{ moneyFormat(props.row.withdraw, 2) }}
-              </q-td>
-              <q-td key="net" :props="props">
-                {{ moneyFormat(props.row.net, 2) }}
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="row q-mb-md justify-start">
+          <q-btn
+            v-if="!isAdminMode && permission.export"
+            class="btns q-ml-xs btn-export ml-auto"
+            @click="() => onExport(catchQueryForm)"
+          >
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="date"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
+                  {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
+                </q-td>
+                <q-td key="wallet_type" :props="props" v-if="walletSwitch">
+                  {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+                </q-td>
+                <q-td key="currency" :props="props">
+                  {{ props.row.currency }}
+                </q-td>
+                <q-td key="deposit" :props="props">
+                  {{ moneyFormat(props.row.deposit, 2) }}
+                </q-td>
+                <q-td key="withdraw" :props="props">
+                  {{ moneyFormat(props.row.withdraw, 2) }}
+                </q-td>
+                <q-td key="net" :props="props">
+                  {{ moneyFormat(props.row.net, 2) }}
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -90,8 +102,7 @@
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
-      usePagination: true,
-      useExport: !isAdminMode && permission.value.export ? true : false
+      usePagination: true
     }
 
     /* if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
@@ -110,12 +121,13 @@
     return baseConfig
   })
 
-  console.log(queryConfigs)
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getCashReportList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
 
+  const catchQueryForm = ref<GetCashReportList>({} as GetCashReportList)
   async function onSubmit(queryForm: GetCashReportList) {
+    catchQueryForm.value = queryForm
     await search(queryForm)
   }
 
@@ -214,5 +226,11 @@
   }
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
+  }
+
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
+    }
   }
 </style>
