@@ -63,7 +63,7 @@
           <q-card-section class="row q-gutter-xl q-pa-none" style="overflow-x: auto; width: 100%">
             <div class="col-12 row q-col-gutter-md">
               <div class="col-12 col-sm q-mt-md">
-                <q-card-section class="q-pt-xs" style="width: 120.625rem">
+                <q-card-section class="q-pt-xs" style="width: 150rem">
                   <div class="row q-col-gutter-md" style="flex-wrap: nowrap">
                     <div class="custom-box q-mr-md">
                       <div class="custom-top c-flex">
@@ -918,10 +918,12 @@
     }
 
     .custom-box-2 {
-      width: 260px;
+      width: 300px;
+      flex: 0 0 200px;
     }
     .custom-box-3 {
-      width: 390px;
+      width: 300px;
+      flex: 0 0 300px;
     }
     .custom-box {
       font-family: Noto Sans TC;

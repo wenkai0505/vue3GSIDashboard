@@ -529,7 +529,9 @@
     :deep(.q-btn) {
       height: 42px;
     }
-
+    :deep(input) {
+      text-align: center;
+    }
     // .w-40 {
     //   width: 40px;
     // }
