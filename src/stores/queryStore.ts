@@ -4,6 +4,7 @@ import type * as CURRENCY_TYPE from "@/utils/constants/currency"
 import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
+import { getMemberAnnouncementType } from "@/api/announcement"
 import { getGameNameDropdown } from "@/api/game"
 import { getCurrencyList, getCustomerServiceList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
@@ -13,6 +14,7 @@ import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
 import { getCmsList, getCmsCustomPages, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
 import { getIntegrationList, getProductGameTypeV2, getProductV2Dropdown } from "@/api/productV2"
+import { getVoiceBotList } from "@/api/AIVoiceBot"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -122,8 +124,9 @@ export const useQueryStore = defineStore("queryStore", {
       gameIdMap: {} as GameDropdownMap,
       gameSiteDropdown: [] as DropdownType[],
       permissionList: {} as PermissionList,
-      accountFlowType: [] as Array<{ label: string; value: number }>,
+      accountFlowType: [] as Array<{ label: string; value: string }>,
       memberTags: [] as Response.MemberTags[],
+      MemberAnnounceType: [] as Array<{ label: string; value: number }>,
       reloadIntervalDropdown: [
         {
           label: "no_reload",
@@ -140,7 +143,8 @@ export const useQueryStore = defineStore("queryStore", {
       ] as DropdownType[],
       integration: [] as DropdownType[],
       gameTypeListV2: [] as DropdownType[],
-      cmsCategoryList: [] as DropdownType[]
+      cmsCategoryList: [] as DropdownType[],
+      voiceBotList: [] as Array<{ voice_type: string; example_voice_url: string }>
     }
   },
   actions: {
@@ -255,6 +259,27 @@ export const useQueryStore = defineStore("queryStore", {
         }
         this.currencyList.push(newItem as never)
       }
+    },
+
+    async getVoiceBotList() {
+      const { data } = await getVoiceBotList()
+      if (!data || Object.keys(data).length === 0) {
+        this.voiceBotList.length = 0
+        return
+      }
+      if (data) {
+        this.voiceBotList = []
+      }
+
+      data.forEach((item) => {
+        this.voiceBotList.push({
+          label: item.voice_type,
+          value: {
+            voice_type: item.voice_type,
+            example_voice_url: item.example_voice_url
+          }
+        })
+      })
     },
 
     getActionTypeList() {
@@ -561,6 +586,25 @@ export const useQueryStore = defineStore("queryStore", {
         }
       })
     },
+    async getMemberAnnounceType() {
+      if (this.MemberAnnounceType.length) {
+        return
+      }
+      const { data } = await getMemberAnnouncementType()
+      if (!data || !data.length) {
+        this.MemberAnnounceType.length = 0
+        return
+      }
+
+      this.MemberAnnounceType = data.map((e) => {
+        const label = String(e.name)
+        const value = e.type
+        return {
+          label,
+          value
+        }
+      })
+    },
     async getGameSiteDropdown() {
       if (this.gameSiteDropdown.length) {
         return
@@ -670,6 +714,20 @@ export const useQueryStore = defineStore("queryStore", {
           integrationId
         }
       })
+    },
+    async getVoiceBotList() {
+      if (this.voiceBotList.length) {
+        return
+      }
+      const { data } = await getVoiceBotList()
+      if (!data || !data.length) {
+        this.voiceBotList.length = 0
+        return
+      }
+      this.voiceBotList = data.map((e) => ({
+        voice_type: e.voice_type,
+        example_voice_url: e.example_voice_url
+      }))
     }
   },
   persist: false

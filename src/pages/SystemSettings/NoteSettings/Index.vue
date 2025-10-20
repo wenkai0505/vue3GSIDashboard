@@ -3,73 +3,74 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn color="main-color" @click="onAdd">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- id -->
+                <q-td key="id" :props="props">
+                  {{ props.row.id }}
+                </q-td>
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- id -->
-              <q-td key="id" :props="props">
-                {{ props.row.id }}
-              </q-td>
+                <!-- 標題 -->
+                <q-td key="title" :props="props">
+                  {{ props.row.title }}
+                </q-td>
+                <!-- 備註 -->
+                <q-td key="context" :props="props">
+                  {{ props.row.context }}
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props" v-if="permission.edit">
+                  <q-btn flat fab-mini color="main-color" @click="onAction(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="edit" />
+                  </q-btn>
+                  <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="delete" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-              <!-- 標題 -->
-              <q-td key="title" :props="props">
-                {{ props.row.title }}
-              </q-td>
-              <!-- 備註 -->
-              <q-td key="context" :props="props">
-                {{ props.row.context }}
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
-
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
   <!-- 編輯彈窗 -->
   <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
     <template #label>
-      <div>{{ $t("btn.add") }}/{{ $t("btn.edit") }}</div>
+      <div class="dialog-title">{{ $t("btn.add") }}/{{ $t("btn.edit") }}</div>
     </template>
     <template #mainContent>
       <!-- 標題 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("table_header.title") }}</div>
-        <div class="col-12 col-sm-9">
+        <div class="col-12">
+          <span class="q-mr-md">{{ $t("table_header.title") }}</span>
           <q-input v-model="dialogData.edit.title" class="" outlined />
         </div>
       </div>
 
       <!-- 備註 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("table_header.remark") }}</div>
-        <div class="col-12 col-sm-9">
+        <div class="col-12">
+          <span class="q-mr-md">{{ $t("table_header.remark") }}</span>
           <q-input v-model="dialogData.edit.context" type="textarea" class="" outlined />
         </div>
       </div>
@@ -77,23 +78,23 @@
   </dialog-comp>
 
   <!-- 新增彈窗 -->
-  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading" class="note-settings-dialog">
     <template #label>
-      <div>{{ $t("btn.add") }}/{{ $t("btn.edit") }}</div>
+      <div class="dialog-title">{{ $t("btn.add") }}/{{ $t("btn.edit") }}</div>
     </template>
     <template #mainContent>
       <!-- 標題 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("table_header.title") }}</div>
-        <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.title" class="" outlined />
+        <div class="col-12">
+          <span class="q-mr-md">{{ $t("table_header.title") }}</span>
+          <q-input dense v-model="dialogData.add.title" class="" outlined />
         </div>
       </div>
 
       <!-- 備註 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("table_header.remark") }}</div>
-        <div class="col-12 col-sm-9">
+        <div class="col-12">
+          <span class="q-mr-md">{{ $t("table_header.remark") }}</span>
           <q-input v-model="dialogData.add.context" type="textarea" class="" outlined />
         </div>
       </div>
@@ -338,6 +339,24 @@
   :deep(.fileSelector) {
     .q-field__control {
       height: 2.5rem;
+    }
+  }
+
+  .dialog-title {
+    padding: 16px;
+    font-family: "Noto Sans TC", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    text-transform: capitalize;
+  }
+
+  .note-settings-dialog {
+    :deep(.q-card) {
+      padding: 16px;
+      background-color: #fff;
     }
   }
 </style>

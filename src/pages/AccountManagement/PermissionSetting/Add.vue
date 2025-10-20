@@ -2,104 +2,114 @@ perrmissiosetting
 
 <template>
   <SubPage action-label-i18n-key="btn.add" />
-
-  <div class="q-pa-md"></div>
-  <q-card class="q-pa-md q-mx-auto addWrapper q-px-lg q-py-md">
-    <q-form>
-      <q-card-section>
-        <div class="text-h5 text-bold text-dark">{{ $t("common.add_permission_level") }}</div>
-      </q-card-section>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md">
-          <div class="col-6">
-            <div class="q-pl-sm q-pb-sm">{{ $t("table_header.role") }}</div>
-            <q-input v-model="form.name" outlined square :placeholder="$t('common.please_enter_content')" />
+  <div class="q-pa-md" style="padding-top: 0">
+    <q-card class="editWrapper_v2 bg-white">
+      <q-form>
+        <q-card-section>
+          <div class="bold h1-bold text-center grey">{{ $t("common.add_permission_level") }}</div>
+        </q-card-section>
+        <q-card-section class="q-pt-xs">
+          <div class="row q-col-gutter-md">
+            <div class="col-6">
+              <p class="h7-bold input-title">{{ $t("table_header.role") }}</p>
+              <q-input
+                v-model="form.name"
+                outlined
+                :placeholder="$t('common.please_enter_content')"
+                class="default-input"
+              />
+            </div>
+            <div class="col-6">
+              <p class="h7-bold input-title">{{ $t("table_header.remark") }}</p>
+              <q-input
+                v-model="form.remark"
+                outlined
+                :placeholder="$t('common.please_enter_content')"
+                class="default-input"
+              />
+            </div>
           </div>
-          <div class="col-6">
-            <div class="q-pl-sm q-pb-sm">{{ $t("table_header.remark") }}</div>
-            <q-input v-model="form.remark" outlined square :placeholder="$t('common.please_enter_content')" />
-          </div>
-        </div>
-      </q-card-section>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-
-      <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md">
-          <div v-for="(item, index) in form.parent_permission" :key="item.id" class="col-6">
-            <div class="flex-column-top">
-              <div class="custom-box">
-                <div class="custom-box-label">
-                  {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+        </q-card-section>
+        <q-card-section class="q-pt-xs">
+          <div class="row q-col-gutter-md">
+            <div v-for="(item, index) in form.parent_permission" :key="item.id" class="col-6">
+              <div class="flex-column-top">
+                <div class="custom-box">
+                  <div class="custom-box-label h4-bold bold q-mb-sm">
+                    {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+                  </div>
+                  <div
+                    class="custom-edit ckeckbox-style grey"
+                    style="padding-right: 0.625rem; margin-bottom: 0.3125rem"
+                  >
+                    <q-checkbox
+                      v-model="item.editAll"
+                      :label="$t('common.edit')"
+                      color="main-color"
+                      @click="AllToggle(item.id, 'edit')"
+                      v-if="showAllCheckbox(item.sub_permission, 'edit')"
+                      class="q-mr-sm"
+                    />
+                    <q-checkbox
+                      v-model="item.viewAll"
+                      :label="$t('common.check')"
+                      color="main-color"
+                      @click="AllToggle(item.id, 'view')"
+                      v-if="showAllCheckbox(item.sub_permission, 'view')"
+                      class="q-mr-sm"
+                    />
+                    <q-checkbox
+                      v-model="item.exportAll"
+                      :label="$t('common.export')"
+                      color="main-color"
+                      @click="AllToggle(item.id, 'export')"
+                      v-if="showAllCheckbox(item.sub_permission, 'export')"
+                      class="q-mr-sm"
+                    />
+                  </div>
                 </div>
-                <div class="custom-edit">
-                  <q-checkbox
-                    v-model="item.editAll"
-                    :label="$t('common.edit')"
-                    color="main-color"
-                    @click="AllToggle(item.id, 'edit')"
-                    v-if="showAllCheckbox(item.sub_permission, 'edit')"
-                  />
-                  <q-checkbox
-                    v-model="item.viewAll"
-                    :label="$t('common.check')"
-                    color="main-color"
-                    @click="AllToggle(item.id, 'view')"
-                    v-if="showAllCheckbox(item.sub_permission, 'view')"
-                  />
-                  <q-checkbox
-                    v-model="item.exportAll"
-                    :label="$t('common.export')"
-                    color="main-color"
-                    @click="AllToggle(item.id, 'export')"
-                    v-if="showAllCheckbox(item.sub_permission, 'export')"
-                  />
+              </div>
+              <div class="flex-column ckeckbox-style">
+                <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box2">
+                  <span class="h6-bold">{{
+                    $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow")
+                  }}</span>
+                  <div class="custom-edit grey">
+                    <q-checkbox
+                      v-if="menu.actions.edit !== undefined"
+                      v-model="menu.actions.edit"
+                      :label="$t('common.edit')"
+                      color="main-color"
+                      class="q-mr-sm"
+                    />
+                    <q-checkbox
+                      v-if="menu.actions.view !== undefined"
+                      v-model="menu.actions.view"
+                      :label="$t('common.check')"
+                      color="main-color"
+                      class="q-mr-sm"
+                    />
+                    <q-checkbox
+                      v-if="menu.actions.export !== undefined"
+                      v-model="menu.actions.export"
+                      :label="$t('common.export')"
+                      color="main-color"
+                      class="q-mr-sm"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="flex-column">
-              <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
-                <div>
-                  {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
-                </div>
-                <div class="custom-edit">
-                  <q-checkbox
-                    v-if="menu.actions.edit !== undefined"
-                    v-model="menu.actions.edit"
-                    :label="$t('common.edit')"
-                    color="main-color"
-                  />
-                  <q-checkbox
-                    v-if="menu.actions.view !== undefined"
-                    v-model="menu.actions.view"
-                    :label="$t('common.check')"
-                    color="main-color"
-                  />
-                  <q-checkbox
-                    v-if="menu.actions.export !== undefined"
-                    v-model="menu.actions.export"
-                    :label="$t('common.export')"
-                    color="main-color"
-                  />
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
-      </q-card-section>
-
-      <q-card-actions class="q-py-md" align="center">
-        <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-          {{ $t("btn.cancel") }}
-        </q-btn>
-        <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
-      </q-card-actions>
-    </q-form>
-  </q-card>
+        </q-card-section>
+        <q-card-actions class="q-py-md" align="center">
+          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
+            $t("btn.check")
+          }}</q-btn>
+        </q-card-actions>
+      </q-form>
+    </q-card>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -358,10 +368,6 @@ perrmissiosetting
 </script>
 
 <style lang="scss" scoped>
-  .addWrapper {
-    width: 800px;
-  }
-
   .bg-transparent {
     box-shadow: none;
     background-color: transparent;
@@ -370,37 +376,41 @@ perrmissiosetting
   .flex-column {
     display: flex;
     flex-direction: column;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
-  }
-  .flex-column-top {
-    display: flex;
-    flex-direction: column;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
   }
 
   .custom-box-label {
-    font-family: Noto Sans TC;
-    font-size: 14px;
-    font-weight: 500;
-    /*margin-bottom: 12px;*/
+    line-height: 20px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #086eff;
   }
 
   .custom-box {
     border: none;
     border-radius: 0px;
-    margin-bottom: 4px;
-    padding: 2px 8px;
     text-align: left;
-    cursor: pointer;
-    padding-top: 7px;
-    padding-bottom: 7px;
-    padding-left: 15px;
-    border-bottom: 1px solid #c2c2ca;
+    border-bottom: 1px solid #e5e5e5;
     align-items: center;
     display: flex;
     justify-content: space-between;
   }
-  .custom-box:last-child {
+
+  .custom-box2 {
+    border: none;
+    border-radius: 0px;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px;
+  }
+
+  .custom-box:last-child,
+  .custom-box2:last-child {
     border-bottom: none;
   }
   .enable {

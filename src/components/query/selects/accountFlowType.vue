@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.account_flow_type") }}
+  </p>
   <!-- 帳變類型 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.account_flow_type')"
     :list="dropdownData.list"
   />
 </template>

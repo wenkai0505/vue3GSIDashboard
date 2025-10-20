@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
+  <SubPage :action-label-i18n-key="'common.detail'" :custom-back-func="onBackTo" />
 
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
@@ -42,6 +42,7 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn
+                  flat
                   :color="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : 'green'"
                   :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
                   class="q-mr-md"
@@ -51,6 +52,7 @@
                 </q-btn>
 
                 <q-btn
+                  flat
                   :color="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : 'red'"
                   :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
                   class="q-mr-md"
@@ -59,7 +61,12 @@
                   {{ $t("btn.cancel") }}
                 </q-btn>
 
-                <q-btn style="background-color: #2196f3; color: white" class="q-mr-md" @click="onAction(props.row)">
+                <q-btn
+                  flat
+                  color="main-color"
+                  class="q-mr-md"
+                  @click="onAction(props.row)"
+                >
                   {{ $t("common.detail") }}
                 </q-btn>
               </q-td>

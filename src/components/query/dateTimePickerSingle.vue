@@ -8,7 +8,6 @@
       :outlined="withOutlined"
       :borderless="withBorderless"
       :readonly="readonly"
-      :label="label ? $t(label) : ''"
       @click="openDateTimePicker"
     >
       <template #prepend>

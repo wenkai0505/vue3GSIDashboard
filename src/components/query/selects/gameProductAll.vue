@@ -16,30 +16,31 @@
   />
 </template>-->
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.product") }}
+  </p>
   <!-- 會員標籤 -->
   <q-select
     v-if="dropdownData.list.length"
     v-model="model"
-    borderless
-    dense
+    outlined
     standout="bg-white text-black"
-    rounded
     clearable
     emit-value
-    :label="$t('query_params.product')"
-    :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+    :option-label="(item) => (item && item.label ? t(item.label) : item.value)"
     :options="dropdownData.list"
     :option-disable="(item) => item.value === -1"
     map-options
     options-dense
     popup-content-class="product-select"
+    class="default-input"
   >
     <template v-slot:option="{ itemProps, opt, selected, toggleOption }">
       <q-item v-bind="itemProps" v-if="opt.value !== -1">
-        <span>{{ $t(opt.label) }}</span>
+        <span>{{ t(opt.label) }}</span>
       </q-item>
       <q-item v-bind="itemProps" v-else class="q-pt-md">
-        {{ $t(opt.label) }}
+        {{ t(opt.label) }}
       </q-item>
     </template>
   </q-select>
@@ -50,6 +51,9 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { getProductDropdown, getProductGameType } from "@/api/product"
   import { GAME_TYPE } from "@/utils/constants"
+  import { useI18n } from "vue-i18n"
+
+  const { t } = useI18n()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */

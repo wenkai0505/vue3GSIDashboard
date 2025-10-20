@@ -2,64 +2,71 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="period" :props="props">
-                {{ props.row.period }}
-              </q-td>
-              <q-td key="settled_at" :props="props">
-                {{ genTimeFormat(props.row.settled_at) }}
-              </q-td>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="period" :props="props">
+                  {{ props.row.period }}
+                </q-td>
+                <q-td key="settled_at" :props="props">
+                  {{ genTimeFormat(props.row.settled_at) }}
+                </q-td>
 
-              <q-td key="group_name" :props="props">
-                {{ getDynamicLangValue(props.row.group_name) }}
-              </q-td>
-              <q-td key="calculate_type" :props="props">
-                {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}
-              </q-td>
-              <!-- 派發人數 -->
-              <q-td key="dispatch_count" :props="props">
-                {{ moneyFormat(props.row.dispatch_count) }}
-              </q-td>
+                <q-td key="group_name" :props="props">
+                  {{ getDynamicLangValue(props.row.group_name) }}
+                </q-td>
+                <q-td key="calculate_type" :props="props">
+                  {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}
+                </q-td>
+                <!-- 派發人數 -->
+                <q-td key="dispatch_count" :props="props">
+                  {{ moneyFormat(props.row.dispatch_count) }}
+                </q-td>
 
-              <!-- 阻擋派發人數 -->
-              <q-td key="block_count" :props="props">
-                {{ moneyFormat(props.row.block_count) }}
-              </q-td>
+                <!-- 阻擋派發人數 -->
+                <q-td key="block_count" :props="props">
+                  {{ moneyFormat(props.row.block_count) }}
+                </q-td>
 
-              <!-- 派發方式 -->
-              <q-td key="dispatch_type" :props="props">
-                {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{
-                  props.row.wallet_type
-                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
-                    : "-"
-                }}
-              </q-td>
+                <!-- 派發方式 -->
+                <q-td key="dispatch_type" :props="props">
+                  {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{
+                    props.row.wallet_type
+                      ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                      : "-"
+                  }}
+                </q-td>
 
-              <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn color="primary" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- 明細 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

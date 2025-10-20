@@ -1,7 +1,7 @@
 <template>
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #after>
-      <BannerTable :position="1" />
+      <BannerTable :position="1" backgroundColor="bg-white" />
     </template>
   </q-splitter>
 </template>

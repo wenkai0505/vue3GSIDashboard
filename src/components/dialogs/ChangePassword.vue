@@ -8,7 +8,9 @@
     @hide="initFormData"
   >
     <template #label>
-      <div class="row justify-center text-h6 text-weight-bolder">{{ $t("common.change_password") }}</div>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("common.change_password") }}</div>
+      </div>
     </template>
     <template #customerContent>
       <div class="q-pa-xl">
@@ -170,8 +172,7 @@
   const dialogConfig: IDialogConfig = {
     type: DialogType.CONFIRM,
     useActions: true,
-    submitFunction: onSubmit,
-    showDialogCloseBtn: true
+    submitFunction: onSubmit
   }
 
   defineExpose({ openChangePasswordDialog })

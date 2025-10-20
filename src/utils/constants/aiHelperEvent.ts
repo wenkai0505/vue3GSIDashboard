@@ -15,8 +15,14 @@ export enum Enums {
   GIFT_DETAIL = "gift_detail",
 
   /** 禮金明細回答 */
-  GIFT_QUOTA_COMPLETED = "gift_quota_completed",
+  GIFT_QUOTA_DETAIL_SINGLE = "gift_quota_detail_single",
 
   /** 產品管理 */
-  PRODUCT_MANAGE = "product_manage"
+  PRODUCT_MANAGE = "product_manage",
+
+  /** 有新訊息 */
+  NEW_MESSAGE = "new_message",
+
+  /** 優惠設定 */
+  PROMOTION_QUOTA_DETAIL = "promotion_quota_detail"
 }

@@ -1,67 +1,82 @@
 <template>
-  <SubPage :action-label-i18n-key="message" :custom-back-func="onBack" />
-  <q-card-section v-if="permission.edit">
-    <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll">
-      {{ $t("btn.distribute_all") }}
-    </q-btn>
-    <span> {{ $t("common.distribute_detail") }}</span>
-  </q-card-section>
-  <q-table
-    square
-    hide-pagination
-    :rows-per-page-options="[0]"
-    :rows="tableData"
-    :columns="tableColumn"
-    row-key="id"
-    class="q-mt-md"
-  >
-    <template #body="props">
-      <q-tr>
-        <!-- 會員帳號 -->
-        <q-td key="member_account" :props="props">
-          {{ props.row.member_account }}
-        </q-td>
+  <SubPage :action-label-i18n-key="message" :custom-back-func="onBack" class="q-pt-xs" />
+  <div class="q-pa-md" style="padding-top: 0px">
+    <div class="row q-mb-md justify-start m-12-t" v-if="permission.edit">
+      <q-btn class="btns btn-green" @click="onDistributeAll()">
+        {{ $t("btn.distribute_all") }}
+      </q-btn>
+      <span class="q-pt-sm q-ml-md">{{ $t("common.distribute_detail") }}</span>
+    </div>
+    <div class="table-white-bg">
+      <q-table
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="tableData"
+        :columns="tableColumn"
+        row-key="id"
+        class="q-mt-md"
+      >
+        <template #body="props">
+          <q-tr>
+            <!-- 會員帳號 -->
+            <q-td key="member_account" :props="props">
+              {{ props.row.member_account }}
+            </q-td>
 
-        <!-- 層級名稱 -->
-        <q-td key="level_lang" :props="props">
-          {{ getDynamicLangValue(props.row.level_lang) }}
-        </q-td>
+            <!-- 層級名稱 -->
+            <q-td key="level_lang" :props="props">
+              {{ getDynamicLangValue(props.row.level_lang) }}
+            </q-td>
 
-        <!-- 禮金類型 -->
-        <q-td key="bonus_type" :props="props">
-          {{ $t(GIFT_TYPE.I18nKeys[props.row.bonus_type as GIFT_TYPE.Enums] || "common.unknow") }}
-        </q-td>
+            <!-- 禮金類型 -->
+            <q-td key="bonus_type" :props="props">
+              {{ $t(GIFT_TYPE.I18nKeys[props.row.bonus_type as GIFT_TYPE.Enums] || "common.unknow") }}
+            </q-td>
 
-        <!-- 阻擋派發標籤 -->
-        <q-td key="block_label_count" :props="props">
-          {{ moneyFormat(props.row.block_label_count) }}
-        </q-td>
+            <!-- 阻擋派發標籤 -->
+            <q-td key="block_label_count" :props="props">
+              {{ moneyFormat(props.row.block_label_count) }}
+            </q-td>
 
-        <!-- 狀態 -->
-        <q-td key="status" :props="props">
-          <span :class="filterClass(props.row).classList">{{ $t(filterClass(props.row).i18nKey) }}</span>
-        </q-td>
+            <!-- 狀態 -->
+            <q-td key="status" :props="props">
+              <span :class="filterClass(props.row).classList">{{ $t(filterClass(props.row).i18nKey) }}</span>
+            </q-td>
 
-        <!-- 功能 -->
-        <q-td key="actions" :props="props">
-          <q-btn color="success" class="q-mr-md" @click="onMandatoryDistribution(props.row)">
-            {{ $t("btn.force_send") }}
-          </q-btn>
-        </q-td>
-      </q-tr>
-    </template>
+            <!-- 功能 -->
+            <q-td key="actions" :props="props">
+              <span @click="onMandatoryDistribution(props.row)" class="color_blue" style="cursor: pointer">{{
+                $t("btn.force_send")
+              }}</span>
+            </q-td>
+          </q-tr>
+        </template>
 
-    <!-- 查無資料 -->
-    <template #no-data>
-      <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-    </template>
-  </q-table>
+        <!-- 查無資料 -->
+        <template #no-data>
+          <div class="full-width row flex-center q-gutter-sm column no_data">
+            <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+            <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+          </div>
+        </template>
+      </q-table>
+    </div>
+  </div>
 
   <!-- 全部強制發送彈窗 -->
-  <dialog-comp v-model="forceSendAllDialog" :configs="dialogConfigs.forceSendAll" :loading="forceSendAllLoading" />
+  <dialog-comp v-model="forceSendAllDialog" :configs="dialogConfigs.forceSendAll" :loading="forceSendAllLoading">
+    <template #mainContent>
+      <div class="q-mb-lg">{{ $t("common.sure_to_force_all_send_reward") }}</div>
+    </template>
+  </dialog-comp>
 
   <!-- 強制發送彈窗 -->
-  <dialog-comp v-model="forceSendDialog" :configs="dialogConfigs.forceSend" :loading="forceSendLoading" />
+  <dialog-comp v-model="forceSendDialog" :configs="dialogConfigs.forceSend" :loading="forceSendLoading">
+    <template #mainContent>
+      <div class="q-mb-lg">{{ $t("common.sure_to_force_send_reward") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -192,15 +207,17 @@
   }
   const dialogConfigs = reactive<{ forceSend: IDialogConfig; forceSendAll: IDialogConfig }>({
     forceSend: {
-      dialogLabelI18nKey: "common.sure_to_force_send_reward",
-      type: DialogType.CONFIRM,
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleForceSend
     },
     forceSendAll: {
-      dialogLabelI18nKey: "common.sure_to_force_all_send_reward",
-      type: DialogType.CONFIRM,
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleForceSendAll
     }
   })

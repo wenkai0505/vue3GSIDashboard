@@ -1,6 +1,8 @@
 import {
   SORT_BY,
   REWARD_TYPE,
+  ANNOUNCEMENT_MEMBER_TYPE,
+  ANNOUNCEMENT_DISPLAY_TYPE,
   EVENT_TYPE,
   GENDER,
   LANGUAGE_TYPE,
@@ -497,6 +499,7 @@ export type GetMemberBetReportList = BaseRequest & {
   memberTag?: number
   not_label?: number
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  recommender?: string
   start?: string
   start_date: string
   end?: string
@@ -969,10 +972,10 @@ export type GetAnnouncementList = BaseRequest & {
   id: number
   announcementType: number
   displayObjectType: number
-  keyword: string
+  title: string
   start: number
   end: number
-  enable: number
+  enable: boolean
   announcement_start_time: string
   announcement_end_time: string
   sequence: number
@@ -985,6 +988,28 @@ export type GetMemberAnnouncementList = BaseRequest & {
   keyword: string
   start: number
   end: number
+}
+
+export type AddMemberAnnouncementDetailItem = {
+  lang: string
+  title: string
+  content: string
+  image: string
+  image_path: string
+  imageFileName?: string
+}
+
+export type AddMemberAnnouncement = {
+  id?: number
+  type: ANNOUNCEMENT_MEMBER_TYPE.Enums
+  start_time: number | string
+  end_time: number | string
+  enable: number
+  details: AddMemberAnnouncementDetailItem[]
+  target_member_ids: number[]
+  show_member_ids: number[]
+  member_mode: string
+  display_options: ANNOUNCEMENT_DISPLAY_TYPE.Enums[]
 }
 
 export type GetSingleAnnouncementDetail = BaseRequest & {
@@ -2045,6 +2070,27 @@ export type GetCollaborationDomain = BaseRequest & {
   size: number
 }
 
+export type AiKolCreateImg = {
+  account: string
+  language_code: string | number
+  background_image_b64: string
+  pose_image_b64: string
+  outfit_image_b64: string
+  expression_image_b64: string
+  background_prompt: string
+  pose_prompt: string
+  outfit_prompt: string
+  expression_prompt: string
+  image_path: string
+  full_image_path: string
+  description: string
+}
+
+export type adMarketing = BaseRequest & {
+  marketing_budget: number
+  country: number
+}
+
 export type ShareholderProxyLevelItem = {
   level: number
   required_members: number | string
@@ -2262,4 +2308,16 @@ export type getWarningDetail = BaseRequest & {
   reason_type?: number
   status?: number
   start?: number | string
+}
+
+export type GetAIVoiceBotList = BaseRequest & {
+  start: string
+  end: string
+  intent: number
+  enable: boolean
+}
+
+export type DialOut = BaseRequest & {
+  voice_type: string
+  to_number: string
 }

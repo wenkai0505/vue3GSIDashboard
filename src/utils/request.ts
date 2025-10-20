@@ -35,7 +35,7 @@ const timezoneStroe = useTimeZoneStore()
 const { VITE_APP_BASE_API, VITE_APP_BASE_API_PATH, VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envData()
 const instance: AxiosInstance = axios.create({
   baseURL: `${VITE_APP_BASE_API}`,
-  timeout: 60000,
+  timeout: 600000,
   headers: {
     "Content-type": "application/json"
   }

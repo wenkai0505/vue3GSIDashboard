@@ -3,79 +3,107 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="name" :props="props">
-                {{ getDynamicLangValue(props.row.name) }}
-              </q-td>
-              <q-td key="period_type" :props="props">
-                {{ $t(SETTLEMENT_CYCLE.I18nKeys[props.row.period_type as SETTLEMENT_CYCLE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="valid_time" :props="props">
-                {{ genTimeFormat(props.row.start_at, "yyyy-MM-dd HH:mm") }} ~
-                {{ genTimeFormat(props.row.end_at, "yyyy-MM-dd HH:mm") }}
-              </q-td>
-              <q-td key="calculate_type" :props="props">
-                {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}
-              </q-td>
-              <q-td key="dispatch_type" :props="props">
-                {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{
-                  props.row.wallet_type
-                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
-                    : "-"
-                }}
-              </q-td>
-              <q-td key="level_ids" :props="props">
-                {{ handleLevelNames(props.row.level_ids) }}
-              </q-td>
-              <q-td key="member_count" :props="props">
-                {{ props.row.member_count }}
-              </q-td>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            class="table_v2"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="name" :props="props">
+                  {{ getDynamicLangValue(props.row.name) }}
+                </q-td>
+                <q-td key="period_type" :props="props">
+                  {{
+                    $t(SETTLEMENT_CYCLE.I18nKeys[props.row.period_type as SETTLEMENT_CYCLE.Enums] || "common.unknow")
+                  }}
+                </q-td>
+                <q-td key="valid_time" :props="props">
+                  {{ genTimeFormat(props.row.start_at, "yyyy-MM-dd HH:mm") }} ~
+                  {{ genTimeFormat(props.row.end_at, "yyyy-MM-dd HH:mm") }}
+                </q-td>
+                <q-td key="calculate_type" :props="props">
+                  {{ $t(CALCULATE_TYPE.I18nKeys[props.row.calculate_type as CALCULATE_TYPE.Enums]) || "" }}
+                </q-td>
+                <q-td key="dispatch_type" :props="props">
+                  {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{
+                    props.row.wallet_type
+                      ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                      : "-"
+                  }}
+                </q-td>
+                <q-td key="level_ids" :props="props">
+                  {{ handleLevelNames(props.row.level_ids) }}
+                </q-td>
+                <q-td key="member_count" :props="props">
+                  {{ props.row.member_count }}
+                </q-td>
 
-              <q-td key="block_label_count" :props="props">
-                {{ props.row.block_label_count }}
-              </q-td>
+                <q-td key="block_label_count" :props="props">
+                  <div class="block_label_count">{{ props.row.block_label_count }}</div>
+                </q-td>
 
-              <q-td key="enable" :props="props">
-                <q-toggle v-model="props.row.enable" color="green" @update:model-value="updateStatus(props.row)" />
-              </q-td>
+                <q-td key="enable" :props="props">
+                  <q-toggle
+                    v-model="props.row.enable"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
+                    :false-value="false"
+                    :true-value="true"
+                    keep-color
+                    :disable="!permission.edit"
+                    @update:model-value="updateStatus(props.row)"
+                  />
+                </q-td>
 
-              <!-- 編輯 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="secondary" class="q-mr-xs" @click="onCopy(props.row)">{{ $t("btn.copy") }}</q-btn>
-                <q-btn color="red" class="q-mr-xs" @click="onDelete(props.row)">{{ $t("common.delete") }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- 編輯 -->
+                <q-td key="actions" :props="props" v-if="permission.edit">
+                  <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn flat fab-mini icon="content_copy" class="copy" @click="onCopy(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
+                  </q-btn>
+                  <q-btn flat fab-mini icon="delete" class="del" @click="onDelete(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
+
   <!-- 刪除彈窗 -->
-  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" max-width="600px">
+    <template #mainContent>
+      <div class="text-red q-mb-lg">{{ $t("common.sure_to_delete_commission_settings") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -238,11 +266,13 @@
     openLoading: openDeleteLoading,
     closeLoading: closeDeleteLoading
   } = useDialog()
+
   const dialogConfigs = reactive<{ delete: IDialogConfig }>({
     delete: {
-      dialogLabelI18nKey: "common.sure_to_delete_commission_settings",
-      type: DialogType.CONFIRM,
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleDelete
     }
   })

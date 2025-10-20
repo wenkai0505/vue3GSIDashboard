@@ -1,65 +1,73 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="date" :props="props">
-                {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
-              </q-td>
-              <q-td key="view_count" :props="props">
-                {{ props.row.view_count }}
-              </q-td>
-              <q-td key="register_count" :props="props">
-                <div :class="isAgentMode ? 'text-blue cursor-pointer' : ''" @click="goMember(props.row)">
-                  {{ props.row.register_count }}
-                </div>
-              </q-td>
-              <q-td key="login_count" :props="props">
-                {{ props.row.login_count }}
-              </q-td>
-              <q-td key="active_player_count" :props="props">
-                {{ props.row.active_player_count }}
-              </q-td>
-              <q-td key="pc_login_count" :props="props">
-                {{ props.row.pc_login_count }}
-              </q-td>
-              <q-td key="android_login_count" :props="props">
-                {{ props.row.android_login_count }}
-              </q-td>
-              <q-td key="ios_login_count" :props="props">
-                {{ props.row.ios_login_count }}
-              </q-td>
-              <q-td key="h5_login_count" :props="props">
-                {{ props.row.h5_login_count }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+        <div class="row q-mb-md justify-end">
+          <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="date" :props="props">
+                  {{ genTimeFormat(props.row.date, "yyyy-MM-dd", false) }}
+                </q-td>
+                <q-td key="view_count" :props="props">
+                  {{ props.row.view_count }}
+                </q-td>
+                <q-td key="register_count" :props="props">
+                  <div :class="isAgentMode ? 'text-blue cursor-pointer' : ''" @click="goMember(props.row)">
+                    {{ props.row.register_count }}
+                  </div>
+                </q-td>
+                <q-td key="login_count" :props="props">
+                  {{ props.row.login_count }}
+                </q-td>
+                <q-td key="active_player_count" :props="props">
+                  {{ props.row.active_player_count }}
+                </q-td>
+                <q-td key="pc_login_count" :props="props">
+                  {{ props.row.pc_login_count }}
+                </q-td>
+                <q-td key="android_login_count" :props="props">
+                  {{ props.row.android_login_count }}
+                </q-td>
+                <q-td key="ios_login_count" :props="props">
+                  {{ props.row.ios_login_count }}
+                </q-td>
+                <q-td key="h5_login_count" :props="props">
+                  {{ props.row.h5_login_count }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -99,8 +107,7 @@
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
-      usePagination: true,
-      useExport: permission.value.export
+      usePagination: true
     }
     // 區分環境
     if (isGeneralAgentMode) {
@@ -116,8 +123,9 @@
   let { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getUserReportList)
 
   const { genTimeFormat, genStartByDay, convertToTimestamp } = useCommon()
-
+  let catchQueryForm: GetUserReportList
   async function onSubmit(queryForm: GetUserReportList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -346,3 +354,11 @@
     })
   }
 </script>
+
+<style lang="scss" scoped>
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
+    }
+  }
+</style>
