@@ -15,7 +15,7 @@
         <!-- 後綴 -->
         <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
       </div>
-      <div v-else  :class="column.align ? 'text-' + column.align : ''">-</div>
+      <div v-else :class="column.align ? 'text-' + column.align : ''">-</div>
     </q-td>
   </q-tr>
 
@@ -32,15 +32,19 @@
         :class="column.align ? 'text-' + column.align : ''"
       >
         <!-- 前綴 -->
-        <span v-if="column.prependStringI18nKey"  :class="column.align ? 'text-' + column.align : ''">{{ column.prependStringI18nKey }}</span>
+        <span v-if="column.prependStringI18nKey" :class="column.align ? 'text-' + column.align : ''">{{
+          column.prependStringI18nKey
+        }}</span>
 
         <!-- 數值 -->
-        <span  :class="column.align ? 'text-' + column.align : ''">
-          {{ moneyFormat(subTotalData[column.subTotalColumn]) }}<span v-if="column.name === 'profit_rate'">%</span>
+        <span :class="column.align ? 'text-' + column.align : ''">
+          {{ moneyFormat(subTotalData[column.subTotalColumn]) }}
         </span>
 
         <!-- 後綴 -->
-        <span  :class="column.align ? 'text-' + column.align : ''" v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
+        <span :class="column.align ? 'text-' + column.align : ''" v-if="column.appendStringI18nKey">{{
+          column.appendStringI18nKey
+        }}</span>
       </div>
       <div v-else :class="column.align ? 'text-' + column.align : ''">-</div>
     </q-td>
@@ -57,15 +61,19 @@
         :class="column.align ? 'text-' + column.align : ''"
       >
         <!-- 前綴 -->
-        <span v-if="column.prependStringI18nKey"  :class="column.align ? 'text-' + column.align : ''">{{ column.prependStringI18nKey }}</span>
+        <span v-if="column.prependStringI18nKey" :class="column.align ? 'text-' + column.align : ''">{{
+          column.prependStringI18nKey
+        }}</span>
 
         <!-- 數值 -->
-        <span  :class="column.align ? 'text-' + column.align : ''">
-          {{ moneyFormat(totalData[column.totalColumn]) }}<span v-if="column.name === 'profit_rate'">%</span></span
+        <span :class="column.align ? 'text-' + column.align : ''">
+          {{ moneyFormat(totalData[column.totalColumn]) }}</span
         >
 
         <!-- 後綴 -->
-        <span v-if="column.appendStringI18nKey"  :class="column.align ? 'text-' + column.align : ''">{{ column.appendStringI18nKey }}</span>
+        <span v-if="column.appendStringI18nKey" :class="column.align ? 'text-' + column.align : ''">{{
+          column.appendStringI18nKey
+        }}</span>
       </div>
       <div v-else :class="column.align ? 'text-' + column.align : ''">-</div>
     </q-td>
