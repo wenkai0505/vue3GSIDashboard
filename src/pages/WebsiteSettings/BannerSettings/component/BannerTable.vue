@@ -23,7 +23,7 @@
         <td key="title">
           <q-input v-model="newBannerForm.title" outlined :label="$t('common.home_page_new_banner_title')" />
         </td>
-        <td key="time" class="main-date-field">
+        <td key="time" class="main-date-field" style="width: 375px;">
           <DateTimePicker
             :date-time-model="newBannerForm.dateRange"
             class="edit-input"
@@ -114,7 +114,7 @@
                 @click="showEdit(item.id)"
               />
             </td>
-            <td key="time" class="main-date-field">
+            <td key="time" class="main-date-field" style="width: 375px;">
               <DateTimePicker
                 :date-time-model="item.dateRange"
                 class="edit-input"
