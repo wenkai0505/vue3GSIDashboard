@@ -191,7 +191,7 @@
 
   const goDetail = async (item: cashReportItemDetail) => {
     store.getCurrencyList()
-    const { start, end } = route.query
+    const { start, end, agentAccount } = route.query
 
     router.push({
       name: "CashReportDetail",
@@ -202,6 +202,7 @@
       query: {
         start,
         end,
+        agentAccount,
         export: permission.value.export === true ? "true" : "false"
       }
     })

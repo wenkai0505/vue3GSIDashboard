@@ -318,6 +318,7 @@
 
     baseConfig.useDatePicker = true
     baseConfig.usePhone = true
+    baseConfig.useUid = true
 
     return baseConfig
   })

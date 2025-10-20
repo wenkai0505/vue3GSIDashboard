@@ -3,82 +3,10 @@
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
-        <q-card-section>
+        <!-- <q-card-section>
           <div class="text-h5 text-bold text-dark">{{ $t("common.add_member_notice") }}</div>
-        </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-
-        <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md">
-            <div class="col-6">
-              <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined />
-            </div>
-            <div class="col-6">
-              <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
-            </div>
-          </div>
-          <div class="col-12 q-mt-md flex-column">
-            <div class="text-h5 text-bold text-dark">{{ $t("query_params.display_object_target") }}</div>
-            <q-radio
-              v-model="form.selectAll"
-              val="false"
-              :label="$t('query_params.all_member')"
-              size="lg"
-              class="q-ml-md"
-            />
-            <q-radio
-              v-model="form.select"
-              val="false"
-              :label="$t('query_params.single_member')"
-              size="lg"
-              class="q-ml-md"
-            />
-            <!-- option 之後會串接 api -->
-            <q-select
-              v-if="form.select"
-              v-model="form.selectGroup"
-              :options="[]"
-              class="edit-input"
-              multiple
-              borderless
-              dense
-              rounded
-            >
-            </q-select>
-          </div>
-          <div class="col-12 q-pt-lg">
-            <q-input v-model="form.title" outlined stack-label :label="$t('table_header.title')" />
-          </div>
-          <div class="col-12 q-pt-lg">
-            <Editor :model-value="form.desc" @update:model-value="handelEditor" />
-          </div>
-          <div class="col-12 q-pt-lg">
-            <div class="imgUpload">
-              <PreviewImage
-                :parent-image="form.img_url"
-                :default-image="promotionEventBanner()"
-                :aspect-ratio="'236/132'"
-                @update:modelValue="updateImgUrl"
-                imageToBase64
-                :maxFileSize="204800"
-              />
-              <div class="q-flex justify-center">
-                <span class="q-mr-md align-self-center"> {{ $t("edit_form.add_payment_logo_tip") }}</span>
-                <q-btn
-                  icon-right="delete"
-                  outline
-                  color="red-5"
-                  class="q-mt-xs"
-                  :label="$t('common.delete')"
-                  @click="deleteImage"
-                />
-              </div>
-            </div>
-          </div>
-        </q-card-section>
-
+        </q-card-section> -->
+        <announcement></announcement>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
             {{ $t("btn.cancel") }}
@@ -95,118 +23,137 @@
 <script lang="ts" setup>
   import { ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
+  import type * as Request from "@/api/request.type"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores/queryStore"
-  import { useImage } from "@/hook/useImage"
-  import { ANNOUNCEMENT_TYPE, DISPLAY_OBJECT_TYPE } from "@/utils/constants"
-  import { genEnumToDropdown } from "@/stores/queryStore"
-  import { Enums } from "@/utils/constants/siteMessageType"
-  import SelectAllOptionGroup from "@/components/forms/AnnouncementOptionGroup.vue"
-  import Editor from "@/components/editor/Editor.vue"
-  import PreviewImage from "@/components/forms/PreviewImage.vue"
-  import { addAnnouncementDetail } from "@/api/announcement"
+  import { addMemberAnnouncement } from "@/api/announcement"
   import SubPage from "layouts/SubPage/Index.vue"
-  import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import announcement from "./component/announcement.vue"
+  import { storeToRefs } from "pinia"
+  import { useMemberAnnouncement } from "@/stores/memberAnnouncement"
+  import { useS3Upload } from "src/composables/useS3Upload"
+  import { useFileStore } from "src/stores/fileStore"
+  import { ANNOUNCEMENT_DISPLAY_TYPE } from "src/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-
-  const typeDropdownList = genEnumToDropdown(ANNOUNCEMENT_TYPE.Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
-
-  const form = reactive({
-    id: 0,
-    type: 1,
-    target: 1,
-    title: "",
-    desc: "",
-    announcement_start_time: "",
-    announcement_end_time: "",
-    img_url: "",
-    selectAll: 0,
-    select: 0,
-    selectGroup: []
-  })
+  const memberAnnouncementStore = useMemberAnnouncement()
+  const { memberAnnouncementItem: form } = storeToRefs(memberAnnouncementStore)
+  const { S3_STORAGE_CATEGORY, uploadSingleFile } = useS3Upload()
+  const { getFile, removeFile, clearFiles } = useFileStore()
 
   function goBack() {
     router.back()
   }
 
-  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
-    from: undefined,
-    to: undefined
-  })
-  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
-    if (!newValue) {
-      dateTimeSelector.from = undefined
-      dateTimeSelector.to = undefined
-      return
-    }
-    dateTimeSelector.from = newValue.from
-    dateTimeSelector.to = newValue.to
-  }
-
-  // 編輯器
-  const handelEditor = (value: string) => {
-    form.desc = value
-  }
-  // 上傳圖片
-  const { promotionEventBanner } = useImage()
-  const updateImgUrl = (value: string) => {
-    form.img_url = value
-  }
-  const deleteImage = () => {
-    form.img_url = ""
-  }
-
   function onCancel() {
-    router.push({ name: "MemberAnnouncementList" })
+    router.back()
   }
 
   const $q = useQuasar()
   const isLoading = ref(false)
   async function onSubmit() {
-    if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
-      form.announcement_start_time = dateTimeSelector.from
-      form.announcement_end_time = dateTimeSelector.to
-    }
-    isLoading.value = true
-    const { code, msg } = await addAnnouncementDetail(form)
-    if (code === 0) {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
+    if (form.value.start_time === "" || form.value.end_time === "") {
+      errorMsg("error_msg.please_enter_date")
       return
+    }
+
+    if (!form.value.display_options.length) {
+      errorMsg("error_msg.please_select_a_display_mode")
+      return
+    }
+
+    if (!validateLanguages(form.value.details)) return
+
+    if (form.value.member_mode === "true") {
+      form.value.target_member_ids = [-1]
     } else {
+      form.value.target_member_ids = form.value.show_member_ids
+    }
+
+    await Promise.all(
+      form.value.details.map(async (item) => {
+        if (item.imageFileName) {
+          const file = getFile(item.imageFileName)
+          if (file) {
+            const { status, data, msg } = await uploadSingleFile({
+              file,
+              storage_category: S3_STORAGE_CATEGORY.Enums.announcement
+            })
+            if (status && data) {
+              item.image_path = data.objectKey
+            }
+            removeFile(item.imageFileName)
+            delete item.imageFileName
+          }
+        }
+      })
+    )
+
+    const { code, msg } = await addMemberAnnouncement(form.value)
+    if (code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
         position: "top",
         timeout: 1000
       })
+      onBackTo()
+      return
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+  const validateLanguages = (array: Request.AddMemberAnnouncement["details"]) => {
+    const missingTitleItem = array.find((item) => !item.title)
+    if (missingTitleItem) {
+      $q.notify({
+        type: "negative",
+        message: `${t("common.please_enter_title")} (${missingTitleItem.lang})`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    if (form.value.display_options.includes(ANNOUNCEMENT_DISPLAY_TYPE.Enums.IMAGES)) {
+      const missingImageItem = array.find((item) => !item.imageFileName && !item.image_path)
+      if (missingImageItem) {
+        $q.notify({
+          type: "negative",
+          message: `${t("common.please_upload_an_image")} (${missingImageItem.lang})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
     }
 
-    setTimeout(() => {
-      router.push({ name: "MemberAnnouncementList" })
-      isLoading.value = false
-    }, 500)
+    return true
+  }
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 1000
+    })
   }
   function onBackTo() {
-    const { start, end } = route.query
+    /*const { start, end } = route.query
     router.push({
       name: "MemberAnnouncementList",
       query: {
         start,
         end
       }
-    })
+    })*/
+    router.back()
   }
 </script>
 
@@ -222,12 +169,6 @@
     ::v-deep(.q-select) {
       width: 55%;
     }
-  }
-  ::v-deep(.q-textarea .q-field__control) {
-    height: 56px;
-  }
-  ::v-deep(.q-form .q-field__control) {
-    height: 52px;
   }
 
   .bg-transparent {

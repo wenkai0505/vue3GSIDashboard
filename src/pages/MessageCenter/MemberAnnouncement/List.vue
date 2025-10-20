@@ -78,33 +78,46 @@
 
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { getMemberAnnouncementList, deleteAnnouncementDetail } from "@/api/announcement"
+  import {
+    getMemberAnnouncementList,
+    deleteAnnouncementDetail,
+    deleteMemberAnnouncement,
+    putMemberAnnouncementSorts,
+    putMemberAnnouncementToggle
+  } from "@/api/announcement"
+  import { fromUnixTime, format } from "date-fns"
   import type { GetMemberAnnouncementList } from "@/api/request.type"
-  import type { GetAnnouncementListDialog } from "@/api/response.type"
+  import type * as Response from "@/api/response.type"
+
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { ANNOUNCEMENT_OBJECT, ANNOUNCEMENT_TYPE } from "@/utils/constants"
+  import { ANNOUNCEMENT_MEMBER_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import { useRoute, useRouter } from "vue-router"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
+  import { useLanguageStore } from "@/stores/languageStore"
+  import { useMemberAnnouncement } from "@/stores/memberAnnouncement"
 
   const { permission } = usePermission()
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
   const $q = useQuasar()
+  const languageStore = useLanguageStore()
+  const memberAnnouncementStore = useMemberAnnouncement()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useTitle: true,
     useAnnouncementType: true,
-    useDisplayObjectType: true,
-    useKeyword: true,
-    useDatePicker: true
+    useEnableStatus: true,
+    useDatePicker: true,
+    customDateTimeLabelI18nKey: "table_header.announcement_time"
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getMemberAnnouncementList)
@@ -114,16 +127,27 @@
   async function onSubmit(queryForm: GetMemberAnnouncementList) {
     catchQueryForm = queryForm
     await search(queryForm)
+    tableData.value.fotEach
+    tableData.value.forEach((element: Response.announcementItem) => {
+      element.origin_sorts = element.sorts
+    })
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
       {
-        name: "announcement_type",
-        label: t("table_header.type"),
-        field: "announcement_type",
+        name: "sort",
+        label: "No.",
+        field: "sort",
         sortable: false,
-        align: "left"
+        align: "center"
+      },
+      {
+        name: "type",
+        label: t("query_params.announcement_type"),
+        field: "type",
+        sortable: false,
+        align: "center"
       },
       {
         name: "title",
@@ -133,16 +157,16 @@
         align: "center"
       },
       {
-        name: "desc",
-        label: t("table_header.content"),
-        field: "desc",
+        name: "announcement_time",
+        label: t("table_header.announcement_time"),
+        field: "announcement_time",
         sortable: false,
         align: "center"
       },
       {
-        name: "time",
-        label: t("table_header.announcement_time"),
-        field: "time",
+        name: "enable",
+        label: t("query_params.status"),
+        field: "enable",
         sortable: false,
         align: "center"
       },
@@ -166,16 +190,18 @@
       submitFunction: handleRemove
     }
   })
+  const dialogData = reactive<{
+    remove: {
+      id: number
+    }
+  }>({
+    remove: { id: 0 }
+  })
   async function onRemove(row: GetMemberAnnouncementList) {
     dialogData.remove.id = row.id
     openRemoveDialog(row)
   }
 
-  const dialogData = reactive<{
-    remove: []
-  }>({
-    remove: []
-  })
   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
@@ -188,7 +214,7 @@
   async function handleRemove() {
     openRemoveLoading()
 
-    const res = await deleteAnnouncementDetail(dialogData.remove)
+    const res = await deleteMemberAnnouncement(dialogData.remove.id)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -221,7 +247,8 @@
       }
     })
   }
-  function onAdd() {
+  async function onAdd() {
+    await memberAnnouncementStore.initMemberAnnouncementItem()
     const { start, end } = route.query
     router.push({
       name: "MemberAnnouncementAdd",
@@ -230,6 +257,138 @@
         end
       }
     })
+  }
+
+  const handleSortsInput = async (row: Response.announcementItem) => {
+    const sorts = row.sorts * 1
+
+    if (sorts === row.origin_sorts) return
+    console.log("aa")
+    $q.loading.show()
+    try {
+      const { search, status } = useSearch(putMemberAnnouncementSorts)
+      const payload = {
+        announcement_id: row.id,
+        sort_number: sorts
+      }
+      await search(payload)
+      if (status.value) {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
+
+  const handleAnnouncementEnable = async (row: Response.announcementItem) => {
+    console.log("handleAnnouncementEnable", row)
+
+    let sendData = {
+      announcement_id: row.id,
+      enable: row.enable
+    }
+
+    const { search, status } = useSearch(putMemberAnnouncementToggle)
+    await search(sendData)
+
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+    }
+  }
+  function getDynamicLangTitleValue(data: Response.announcementItem["title"]) {
+    const currentLang = languageStore.currentLanguage.toLowerCase() as LANGUAGE_TYPE.Enums
+
+    const langValue = data[currentLang]
+
+    if (langValue) {
+      return langValue
+    }
+
+    const titles = Object.values(data)
+    if (titles.length) {
+      return titles[0]
+    }
+
+    return ""
+  }
+
+  function truncatedHtmlContent(data: any, maxLength = 30) {
+    if (data === null || data === "") {
+      return ""
+    }
+    const currentLang = languageStore.currentLanguage.toLowerCase()
+
+    let langValue
+
+    if (data[currentLang]?.content) {
+      langValue = data[currentLang]
+    } else {
+      langValue = Object.values(data)[0]
+    }
+
+    //return langValue.content || ""
+    const tempDiv = document.createElement("div")
+    tempDiv.innerHTML = langValue.content || ""
+
+    let truncatedContent = ""
+    let length = 0
+
+    function traverseNodes(node: any) {
+      if (length >= maxLength) {
+        return
+      }
+
+      if (node.nodeType === Node.TEXT_NODE) {
+        const remainingLength = maxLength - length
+        truncatedContent += node.textContent.substring(0, remainingLength)
+        length += node.textContent.length
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        const tagName = node.tagName.toLowerCase()
+        truncatedContent += `<${tagName}`
+
+        for (let attr of node.attributes) {
+          truncatedContent += ` ${attr.name}="${attr.value}"`
+        }
+        truncatedContent += ">"
+
+        for (let child of node.childNodes) {
+          traverseNodes(child)
+          if (length >= maxLength) {
+            break
+          }
+        }
+
+        truncatedContent += `</${tagName}>`
+      }
+    }
+
+    for (let child of tempDiv.childNodes) {
+      traverseNodes(child)
+      if (length >= maxLength) {
+        break
+      }
+    }
+
+    // Add ellipsis if content is truncated
+    if (length > maxLength) {
+      truncatedContent += "..."
+    }
+
+    return truncatedContent
   }
 </script>
 

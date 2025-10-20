@@ -290,7 +290,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
               permission: [
                 PERMISSION.Enums.S_F_USER_ACTION_LOG,
                 PERMISSION.Enums.M_F_USER_ACTION_LOG,
@@ -1440,13 +1440,40 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/Cms",
             name: "Cms",
             component: () => import("pages/WebsiteSettings/Cms/Index.vue"),
-            redirect: "/WebsiteSettings/Cms/Home/List",
+            redirect: "/WebsiteSettings/Cms/CustomPage/List",
             meta: {
-              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/Home" }],
+              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/CustomPage" }],
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_CMS_SETTINGS]
             },
             children: [
+              {
+                path: "CustomPage",
+                name: "CmsCustomPage",
+                component: () => import("pages/WebsiteSettings/Cms/CustomPage/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/CustomPage/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/CustomPage/List.vue"),
+                    name: "CmsCustomPageList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/CustomPage/AddEdit.vue"),
+                    name: "CmsCustomPageAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/CustomPage/AddEdit.vue"),
+                    name: "CmsCustomPageEdit",
+                    meta: {}
+                  }
+                ]
+              },
               {
                 path: "Home",
                 name: "CmsHome",
@@ -1863,8 +1890,8 @@ export const routes: RouteRecordRaw[] = [
                   link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
                 }
               ],
-              menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
-              permission: [PERMISSION.Enums.A_F_WEB_SETTINGS] //TODO
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_WEB_SETTINGS]
             },
             children: [
               {
@@ -1885,6 +1912,37 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteRegSettings.vue"),
                 meta: {}
               }
+            ]
+          },
+          {
+            path: "/WebsiteSettings/TrackingCodeConfig",
+            name: "WebsiteTrackingCodeConfig",
+            component: () => import("pages/WebsiteSettings/TrackingCodeConfig/Index.vue"),
+            redirect: "/WebsiteSettings/TrackingCodeConfig/PixelCode",
+            meta: {
+              breadcrumb: [
+                {
+                  name: "追蹤代碼配置",
+                  i18nKey: "menu.tracking_code_configuration",
+                  link: "/WebsiteSettings/TrackingCodeConfig/PixelCode"
+                }
+              ],
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]
+            },
+            children: [
+              {
+                path: "PixelCode",
+                name: "WebsitePixelCode",
+                component: () => import("pages/WebsiteSettings/TrackingCodeConfig/PixelCode.vue"),
+                meta: {}
+              }
+              // {
+              //   path: "FileUpload",
+              //   name: "WebsiteFileUpload",
+              //   component: () => import("pages/WebsiteSettings/SEO/FileUpload.vue"),
+              //   meta: {}
+              // }
             ]
           }
         ]
@@ -2625,7 +2683,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
           icon: "report",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+          menuShow: ["admin", "generalAgent", "agent", "anibetAgent", "amusevip"],
           permission: [
             PERMISSION.Enums.S_M_STATISTIC_REPORT,
             PERMISSION.Enums.M_M_STATISTIC_REPORT,
@@ -2712,7 +2770,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/" }],
               icon: "inventory",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_BET_REPORT,
                 PERMISSION.Enums.M_F_PRODUCT_BET_REPORT,
@@ -3115,9 +3173,9 @@ export const routes: RouteRecordRaw[] = [
           {
             path: "/MessageAgentCenter/MemberAnnouncement",
             meta: {
-              breadcrumb: [{ name: "會員公告", i18nKey: "menu.member_announcement", link: "/" }],
+              breadcrumb: [{ name: "公告中心", i18nKey: "menu.announcement_center", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent"],
+              menuShow: ["agent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
             },
             children: [

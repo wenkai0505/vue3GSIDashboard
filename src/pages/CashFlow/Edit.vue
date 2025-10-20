@@ -169,7 +169,7 @@
               />
             </div>
           </div>
-          <div v-if="isAgentMode">
+          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center" v-if="isAgentMode">
             <div class="row q-col-gutter-md items-center">
               <div class="col-6 row q-col-gutter-md items-center">
                 <div>{{ $t("common.deposit_limit") }}</div>
@@ -239,6 +239,22 @@
                   />
                 </div>
                 <div>{{ $t("edit_form.multiple") }}</div>
+              </div>
+              <div class="col-12 row q-col-gutter-md items-center">
+                <div>{{ $t("edit_form.minimum_first_deposit") }}</div>
+                <div class="row items-center">
+                  <q-number
+                    v-model="config.first_deposit_min"
+                    :disable="!config.enable_first_deposit_check"
+                    :options="generalOptions"
+                    dense
+                    square
+                    borderless
+                    class="edit-input"
+                  >
+                  </q-number>
+                  <q-toggle v-model="config.enable_first_deposit_check" color="primary" />
+                </div>
               </div>
               <div class="col-6 row q-col-gutter-md q-mt-md">
                 <div class="q-pt-lg">{{ $t("edit_form.management_fees") }}</div>
@@ -557,6 +573,7 @@
   type agentGatewayInfoKeys = keyof Request.SetAgentGatewayInfo
   const form = reactive<
     Response.GatewatItemDetail & {
+      support_bank: string[]
       originAgentIds: number[]
       resultAgentIds: number[]
       disable_agent_ids: number[]
@@ -583,6 +600,7 @@
     agent_count: 0,
     master_ids: [],
     agent_ids: [],
+    support_bank: [],
     originAgentIds: [],
     resultAgentIds: [],
     disable_agent_ids: [],
@@ -608,7 +626,9 @@
     fee_type: 1,
     fee_amount: "0.00",
     fee_rate: "0.00",
-    usdt_rate: "0.00"
+    usdt_rate: "0.00",
+    first_deposit_min: "0.00",
+    enable_first_deposit_check: false
   })
 
   const { addQrcodeDefault, addPaymentLogoDefault } = useImage()
@@ -873,7 +893,9 @@
       "fee_type",
       "fee_amount",
       "fee_rate",
-      "usdt_rate"
+      "usdt_rate",
+      "first_deposit_min",
+      "enable_first_deposit_check"
     ]
 
     const checkConfigEdit = configColumn.map((e) => config[e] !== tableData.value.config[e]).includes(true)
@@ -888,7 +910,9 @@
         fee_type: config.fee_type,
         fee_amount: config.fee_amount,
         fee_rate: config.fee_rate,
-        usdt_rate: config.usdt_rate
+        usdt_rate: config.usdt_rate,
+        first_deposit_min: config.first_deposit_min,
+        enable_first_deposit_check: config.enable_first_deposit_check
       }
       if (!virtualCurrencyPayment.value) {
         //虛擬幣才需要給usdt_rate
@@ -1026,6 +1050,8 @@
           config.fee_amount = tableData.value.config.fee_amount
           config.fee_rate = tableData.value.config.fee_rate
           config.usdt_rate = tableData.value.config.usdt_rate
+          config.first_deposit_min = tableData.value.config.first_deposit_min
+          config.enable_first_deposit_check = tableData.value.config.enable_first_deposit_check
           bankInfo.name = tableData.value.bank_info.name
           bankInfo.account = tableData.value.bank_info.account
           bankInfo.image_id = tableData.value.bank_info.image_id

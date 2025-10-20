@@ -11,5 +11,6 @@ declare global {
         process(): void
       }
     }
+    tinymce: any
   }
 }

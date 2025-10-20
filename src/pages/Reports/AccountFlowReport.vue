@@ -159,7 +159,7 @@
       useDatePicker: true,
       useTimePicker: true,
       initialDateRange: 0,
-      dateRangeLimit: 30
+      dateRangeLimit: 31
     }
 
     if (siteStore.is_bulk_data === 1) {

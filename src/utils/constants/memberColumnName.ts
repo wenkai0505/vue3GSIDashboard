@@ -22,5 +22,6 @@ export enum Enums {
   GAMING_SITE = "gaming_site",
   SELF_EXCLUSION_AT = "self_exclusion_at",
   MEMBER_LEVEL = "member_level",
-  SMS_OTP = "sms_otp"
+  SMS_OTP = "sms_otp",
+  UID = "uid"
 }

@@ -50,6 +50,7 @@ export const getGeneralAgentCashReportDetail = async (params: Request.GetCashRep
   const payload = {
     date: params.date,
     currency_id: params.currencyId,
+    agent_id: params.agentAccount,
     offset: params.offset,
     size: params.size
   }
@@ -733,6 +734,7 @@ export const getMemberBetReportList = async (params: Request.GetMemberBetReportL
     label: params.memberTag,
     not_label: params.not_label,
     wallet_type: params.wallet_type,
+    recommender: params.recommender,
     offset: params.offset,
     size: params.size,
     order_type: params.order_type,

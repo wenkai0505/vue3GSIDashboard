@@ -627,6 +627,7 @@
     } else {
       statisticsRange.value = statisticsRangeList.value[0]
     }
+
     search()
   })
 

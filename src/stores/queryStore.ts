@@ -4,6 +4,7 @@ import type * as CURRENCY_TYPE from "@/utils/constants/currency"
 import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
+import { getMemberAnnouncementType } from "@/api/announcement"
 import { getGameNameDropdown } from "@/api/game"
 import { getCurrencyList, getCustomerServiceList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
@@ -11,7 +12,7 @@ import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags, getGameSiteList } from "@/api/member"
-import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
+import { getCmsList, getCmsCustomPages, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
 import { getIntegrationList, getProductGameTypeV2, getProductV2Dropdown } from "@/api/productV2"
 import { getVoiceBotList } from "@/api/AIVoiceBot"
 /**
@@ -104,6 +105,7 @@ export const useQueryStore = defineStore("queryStore", {
       gameTypeList: [] as DropdownType[],
       customerServiceLinkList: [] as DropdownType[],
       cmsHomeList: [] as DropdownType[],
+      cmsCustomPageList: [] as DropdownType[],
       cmsInternalList: [] as DropdownType[],
       cmsWebIntroductionList: [] as DropdownType[],
       gameTypeIdMap: {} as GameTypeIdMap,
@@ -124,6 +126,7 @@ export const useQueryStore = defineStore("queryStore", {
       permissionList: {} as PermissionList,
       accountFlowType: [] as Array<{ label: string; value: string }>,
       memberTags: [] as Response.MemberTags[],
+      MemberAnnounceType: [] as Array<{ label: string; value: number }>,
       reloadIntervalDropdown: [
         {
           label: "no_reload",
@@ -362,6 +365,26 @@ export const useQueryStore = defineStore("queryStore", {
         }
       })
     },
+    async getCmsCustomPageList() {
+      if (this.cmsCustomPageList.length) {
+        return
+      }
+      const { data } = await getCmsCustomPages()
+      if (!data || !data.length) {
+        this.cmsCustomPageList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.cmsCustomPageList = sortedData.map((e) => {
+        const label = e.title
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
     async getCmsInternaslList() {
       if (this.cmsInternalList.length) {
         return
@@ -557,6 +580,25 @@ export const useQueryStore = defineStore("queryStore", {
       this.accountFlowType = data.map((e) => {
         const label = e.wallet_trans_type
         const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getMemberAnnounceType() {
+      if (this.MemberAnnounceType.length) {
+        return
+      }
+      const { data } = await getMemberAnnouncementType()
+      if (!data || !data.length) {
+        this.MemberAnnounceType.length = 0
+        return
+      }
+
+      this.MemberAnnounceType = data.map((e) => {
+        const label = String(e.name)
+        const value = e.type
         return {
           label,
           value

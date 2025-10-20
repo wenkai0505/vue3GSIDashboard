@@ -16,6 +16,17 @@
         </q-toolbar-title>
 
         <div class="q-gutter-md row items-center">
+          <!-- user info -->
+          <q-btn :ripple="false" text square flat>
+            <q-avatar>
+              <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
+            </q-avatar>
+            <div class="q-pl-sm column items-start">
+              <span class="text-left text-bold text-black user-name">{{ username }}</span>
+              <Clock />
+            </div>
+          </q-btn>
+
           <!-- notification(alert) -->
           <SoundNotify />
           <q-btn :ripple="false" unelevated text-color="white" size="md" class="country">

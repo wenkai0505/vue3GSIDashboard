@@ -129,6 +129,22 @@
             </div>
           </div>
         </div>
+        <div class="col-12 row q-col-gutter-md items-center">
+          <div>{{ $t("edit_form.minimum_first_deposit") }}</div>
+          <div class="row items-center">
+            <q-number
+              v-model="form.first_deposit_min"
+              :disable="!form.enable_first_deposit_check"
+              :options="generalOptions"
+              dense
+              square
+              borderless
+              class="edit-input"
+            >
+            </q-number>
+            <q-toggle v-model="form.enable_first_deposit_check" color="primary" />
+          </div>
+        </div>
       </div>
     </q-card-section>
     <q-card-section v-if="form.type === 3 || form.type === 7">

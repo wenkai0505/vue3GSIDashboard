@@ -76,6 +76,10 @@ instance.interceptors.request.use(
       config.headers.Authorization = auth
     }
 
+    if (config.directCallAWS) {
+      return config
+    }
+
     const { needTimeZone = true } = config
     if (!needTimeZone || !isAgentMode) {
       return config

@@ -200,6 +200,11 @@ export const enum Enums {
   A_A_CMS_SETTINGS_VIEW = 3120801,
   A_A_CMS_SETTINGS_EDIT = 3120802,
 
+  /** seo相關設定 */
+  A_M_WEBSITE_ANALYTICS_MANAGEMENT = 3120900,
+  A_M_WEBSITE_ANALYTICS_VIEW = 3120901,
+  A_M_WEBSITE_ANALYTICS_EDIT = 3120902,
+
   /** 產品熱門遊戲排序 */
   A_F_POPULAR_GAME_SORT = 3120300,
   A_A_POPULAR_GAME_SORT_VIEW = 3120301,
@@ -580,6 +585,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_WEB_SETTINGS]: "menu.website_settings",
   [Enums.A_F_WEBIMAGE_SETTINGS]: "menu.website_image_settings",
   [Enums.A_F_CMS_SETTINGS]: "menu.cms",
+  [Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]: "menu.tracking_code_configuration",
 
   [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
   [Enums.M_M_PRODUCT_MANAGEMENT]: "menu.product",
@@ -638,7 +644,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
-  [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.member_announcement",
+  [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.announcement_center",
   [Enums.A_F_MONITORING_SETTINGS]: "menu.monitoring_settings",
   [Enums.A_F_NOTIFICATION_RECORD]: "menu.notification_record",
   [Enums.A_F_WARNING_SETTINGS]: "menu.alert_settings",

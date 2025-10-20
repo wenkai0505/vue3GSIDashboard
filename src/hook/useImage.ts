@@ -1,5 +1,8 @@
 import { STATISTICS } from "@/utils/constants"
 import { ENV_MODE_ENUM, useEnv } from "src/hook/useEnv"
+import gameDefaultImg from "@/assets/images/default/game.png"
+import customPageGameDefaultImg from "@/assets/images/cms/custom-page/game-entrance.png"
+import productDefaultImg from "@/assets/images/default/product.png"
 
 export function useImage() {
   const { envData } = useEnv()
@@ -48,6 +51,20 @@ export function useImage() {
         return ""
     }
   }
+  const loginLogoImgBlack = (mode: ENV_MODE_ENUM) => {
+    switch (mode) {
+      case ENV_MODE_ENUM.ADMIN:
+        return new URL(`../assets/images/login/admin-logo-black.png`, import.meta.url).href
+      case ENV_MODE_ENUM.GENERAL_AGENT:
+        return new URL(`../assets/images/login/general-agent-logo-black.png`, import.meta.url).href
+      case ENV_MODE_ENUM.AGENT:
+      case ENV_MODE_ENUM.ANIBET_AGENT:
+      case ENV_MODE_ENUM.AMUSEVIP:
+        return new URL(`../assets/images/login/agent-logo-black.png`, import.meta.url).href
+      default:
+        return ""
+    }
+  }
 
   const successIcon = () => new URL(`../assets/images/common/success.png`, import.meta.url).href
 
@@ -83,6 +100,8 @@ export function useImage() {
   const btnAdd = () => new URL(`../assets/images/common/btn-add.png`, import.meta.url).href
 
   const cmsFooter = (url: number) => new URL(`../assets/images/common/footer_product/${url}.png`, import.meta.url).href
+  const cmsCustomPage = (fileName: string) =>
+    new URL(`../assets/images/cms/custom-page/${fileName}.png`, import.meta.url).href
   const addProductCustomTabDefault = () =>
     new URL(`../assets/images/common/add-product-custom-tab-default.png`, import.meta.url).href
   const addProductCustomSquareDefault = () =>
@@ -96,6 +115,9 @@ export function useImage() {
     const imageElement = e.target as HTMLImageElement
     imageElement.src = new URL(`../assets/images/common/default/game.png`, import.meta.url).href
   }
+  function getProductImg(gameType: string, productCode: number, siteKey = "okbet"): string {
+    return `${VITE_APP_STATIC_RESOURCE_URL}/images/products/${siteKey}/${gameType}/${productCode}.png`
+  }
   function getGametImg(gameType: string, productCode: number, gameCode: string): string {
     return `${VITE_APP_STATIC_RESOURCE_URL}/images/games/${productCode}/${gameType}/${gameCode}.png`
   }
@@ -108,6 +130,7 @@ export function useImage() {
     return `${VITE_APP_STATIC_RESOURCE_URL}/publics/images/games/${integrationId}/${productCode}/${gameType}/${gameCode}.png`
   }
   const dashboardImg = () => new URL(`../assets/images/common/dashboard.png`, import.meta.url).href
+  const svgImg = (file: string) => new URL(`../assets/svg/${file}.svg`, import.meta.url).href
   const commonImg = (file: string) => new URL(`../assets/images/common/${file}`, import.meta.url).href
   const aiImg = (file: string) => new URL(`../assets/images/ai/${file}`, import.meta.url).href
 
@@ -116,10 +139,26 @@ export function useImage() {
 
   const aiKol = () => new URL(`../assets/images/common/ai-kol.png`, import.meta.url).href
 
+  function setDefaultProductImg(e: Event) {
+    const image = e.target as HTMLImageElement
+    image.src = productDefaultImg
+  }
+
+  function setDefaultGameImg(e: Event) {
+    const image = e.target as HTMLImageElement
+    image.src = gameDefaultImg
+  }
+
+  function setCustomPageDefaultGameImg(e: Event) {
+    const image = e.target as HTMLImageElement
+    image.src = customPageGameDefaultImg
+  }
+
   return {
     statisticsImg,
     logoImg,
     loginLogoImg,
+    loginLogoImgBlack,
     successIcon,
     promotionEventBanner,
     addPaymentLogoDefault,
@@ -139,18 +178,30 @@ export function useImage() {
     btnTrash,
     btnAdd,
     cmsFooter,
+    cmsCustomPage,
     addProductCustomTabDefault,
     addProductCustomSquareDefault,
     addProductCustomWideDefault,
     addGameCustomDefault,
     setGameDefaultImg,
     getGametImg,
+    getProductImg,
     dashboardImg,
+    svgImg,
     commonImg,
     aiImg,
     adminLogo,
     adminFav,
     getGamePublicImg,
-    aiKol
+    aiKol,
+
+    /** 設定產品預設圖 */
+    setDefaultProductImg,
+    productDefaultImg,
+
+    /** 設定遊戲預設圖 */
+    setCustomPageDefaultGameImg,
+    setDefaultGameImg,
+    gameDefaultImg
   }
 }

@@ -1,6 +1,8 @@
 import {
   ANNOUNCEMENT_OBJECT,
   ANNOUNCEMENT_TYPE,
+  ANNOUNCEMENT_MEMBER_TYPE,
+  ANNOUNCEMENT_DISPLAY_TYPE,
   COMMISSION_GROUP,
   CURRENCY_TYPE,
   EVENT_TYPE,
@@ -16,6 +18,7 @@ import {
   CATEGORY_TYPE,
   PROMO_TIME,
   PROMOTION_REWARD_TYPE,
+  PIXEL_CODE_TYPE,
   MEMBER_TAG_TYPE,
   DISTRIBUTION_STATUS,
   GAME_TYPE,
@@ -26,6 +29,7 @@ import {
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
   CMS_ENTRANCE_TYPE,
+  CMS_PAGE_COMPONENT_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
@@ -82,8 +86,33 @@ export type UploadFileToS3 = {
   msg?: string | null
 }
 
+export type PostS3Download = {
+  download_url: string
+  expiresAt: string
+}
+
 export type GetCurrencyList = {
   [key: string]: number
+}
+
+export type PixelCode = {
+  type: PIXEL_CODE_TYPE.Enums
+  content: string
+  is_enabled: boolean
+}
+
+export type GetPixelCodes = {
+  list: PixelCode[]
+}
+
+export type SiteVerificationItem = {
+  file_name: string
+  id: number
+  storage_key: string
+  uploaded_at: string
+}
+export type GetSiteVerification = {
+  list: SiteVerificationItem[]
 }
 
 export type GetSettings = {
@@ -205,6 +234,10 @@ export type GetDashboard = {
   cash_rank: CashRankItem[]
   bet_rank: BetRankItem[]
   product_rank: ProductRankItem[]
+}
+
+export type AddEditImg = {
+  image: string
 }
 
 export type GetPendingTransactions = {
@@ -1392,18 +1425,50 @@ export type dayReportRegistDetailItem = {
 export type GetDayReportDateDetailList = dayReportDateDetailItem[]
 export type GetDayReportRegistDetailList = dayReportRegistDetailItem[]
 
+export type getMemberAnnouncementType = {
+  type: number
+  name: ANNOUNCEMENT_MEMBER_TYPE.Enums
+}
+
 export type announcementItem = {
+  agent_id: number
+  enable: boolean
+  end_time: string
   id: number
-  announcement_type: ANNOUNCEMENT_TYPE.Enums
-  title: string
-  desc: string
-  announcement_start_time: string
-  announcement_end_time: string
-  sequence?: number
-  enabled?: boolean
+  sorts: number
+  origin_sorts?: number
+  start_time: string
+  title: MemberLevelLangTitle
+  type: ANNOUNCEMENT_MEMBER_TYPE.Enums
 }
 
 export type GetAnnouncementList = announcementItem[]
+
+export type MemberAnnouncementDetailItem = {
+  lang: string
+  title: string
+  content: string
+  image: string
+  image_path: string
+  imageFileName?: string
+}
+
+export type TargetMemberItem = {
+  account: string
+  id: number
+  name: string
+}
+export type GetMemberAnnouncementDetail = {
+  id: number
+  agent_id: number
+  type: ANNOUNCEMENT_MEMBER_TYPE.Enums
+  start_time: number
+  end_time: number
+  enable: number
+  details: MemberAnnouncementDetailItem[]
+  target_members: TargetMemberItem[]
+  display_options: ANNOUNCEMENT_DISPLAY_TYPE.Enums[]
+}
 
 export type memberAnnouncementItem = {
   id: number
@@ -2181,6 +2246,7 @@ export type generalAgentItem = {
   agent_code?: string
   parent_id?: number
   display_name?: string
+  user_account?: string
   layer_id?: number
   title?: string
   contact?: string
@@ -2361,6 +2427,7 @@ export type CmsItem = {
   display_login: CMS_DISPLAY_LOGIN.Enums
   did: string
   is_editable: boolean
+  is_popup: boolean
 }
 
 export type CmsList = CmsItem[]
@@ -2405,11 +2472,19 @@ export type CmsSettingItem = {
 
 export type CmsEntranceItem = {
   lang: CmsLangTitle
+  img?: string
   img_path: string
   img_base64: string
-  type: CMS_ENTRANCE_TYPE.Enums
+  type: CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums
   updated_time: number
   payload: {
+    nested_entrance?: CmsEntranceItem[] // 嵌套 entrance
+    page?: CmsPageItem[] // 嵌套 page
+    row_show?: number // 每列數量
+    row_num?: number // 列數
+    alt_tag?: string
+    title?: string
+    game_type_entrance_type?: GAME_TYPE.ENTRANCE_TYPE // 呈現方式 , 1-供應商入口、 2-遊戲入口
     product_code?: number
     game_code?: string
     game_type?: GAME_TYPE.Enums | number

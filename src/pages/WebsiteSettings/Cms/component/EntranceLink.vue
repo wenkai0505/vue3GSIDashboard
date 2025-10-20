@@ -1,4 +1,26 @@
 <template>
+  <div
+    v-if="CMS_PAGE_COMPONENT_TYPE.OpeningMethod[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums] && entrance.type !== CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK"
+    class="entrance-link"
+  >
+    <div class="text-lg font-semibold">{{ $t("cms.link_opening_method") }}</div>
+    <q-select
+      v-model="entrance.payload.opening_method"
+      :options="openingMethodList"
+      dense
+      options-dense
+      outlined
+      map-options
+      emit-value
+      class="cms-form-input"
+      :disable="props.cardDisabled"
+    >
+    </q-select>
+  </div>
+  <div v-if="CMS_PAGE_COMPONENT_TYPE.AltTag[mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums]" class="entrance-link">
+    <div class="text-lg font-semibold">{{ $t("common.link") }}</div>
+    <q-input v-model="entrance.payload.alt_tag" dense outlined class="cms-form-input" placeholder="ALT TAG"> </q-input>
+  </div>
   <div class="entrance-link">
     <q-select
       v-model="modelValue"
@@ -220,6 +242,24 @@
       </q-select>
     </div>
   </template>
+  <!-- 自訂頁面 -->
+  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CUSTOM_PAGE">
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.link_id"
+        :options="queryStore.cmsCustomPageList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+        @update:model-value="changeCustomPageList()"
+        :disable="props.cardDisabled"
+      >
+      </q-select>
+    </div>
+  </template>
 </template>
 
 <script setup lang="ts">
@@ -227,7 +267,7 @@
   import { useCms } from "src/composables/useCms"
   import { useI18n } from "vue-i18n"
   import { useQueryStore, DropdownType } from "src/stores/queryStore"
-  import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE, CMS_TYPE } from "src/utils/constants"
+  import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE, CMS_TYPE, CMS_PAGE_COMPONENT_TYPE } from "src/utils/constants"
   import { getProductDropdown } from "src/api/product"
   import { GAME_TYPE } from "@/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
@@ -243,6 +283,7 @@
 
   import type * as Request from "src/api/request.type"
   import { useEnv } from "src/hook/useEnv"
+  import { useImage } from "src/hook/useImage"
 
   const {
     entranceTypeList,
@@ -257,7 +298,7 @@
     productGameTypeList
   } = useCms()
   const queryStore = useQueryStore()
-  const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums>()
+  const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums>()
   const siteStore = useSiteStore()
 
   const isOld = siteStore.product_v2_agent
@@ -265,7 +306,7 @@
   const { envData } = useEnv()
   //const { VITE_APP_BASE_API } = envData()
   const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
-
+  const { getGamePublicImg } = useImage()
   const props = defineProps({
     entrance: {
       type: Object as PropType<Request.CmsEntranceItem>,
@@ -279,6 +320,11 @@
       required: false,
       default: () => 0
     },
+    mainEntranceType: {
+      type: Number as PropType<CMS_ENTRANCE_TYPE.Enums | CMS_PAGE_COMPONENT_TYPE.Enums | 0>,
+      required: false,
+      default: () => 0
+    },
     cardDisabled: {
       type: Boolean,
       required: false,
@@ -286,6 +332,11 @@
     }
   })
   const { t } = useI18n()
+  const customPageOpenMethod = computed(
+    () =>
+      CMS_PAGE_COMPONENT_TYPE.OpeningMethod[props.mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums] &&
+      props.entrance.type !== CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK
+  )
   const productKeyword = ref("")
   const productList = ref<DropdownType[]>([])
   const filterProductList = computed(() => {
@@ -372,12 +423,20 @@
   }
 
   async function updateEntranceType(item: Request.CmsEntranceItem) {
+    const { opening_method } = item.payload
     await handleEntranceType(item)
     initGameLinkPayload()
+
+    if (CMS_PAGE_COMPONENT_TYPE.OpeningMethod[props.mainEntranceType as CMS_PAGE_COMPONENT_TYPE.Enums]) {
+      props.entrance.payload.opening_method = opening_method
+    }
   }
 
   async function initGameLinkPayload() {
-    if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
+    if (
+      props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK ||
+      props.entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY
+    ) {
       if (!props.entrance.payload.product_integration_id) {
         //舊資料沒有product_integration_id 預設給1
         props.entrance.payload.product_integration_id = 1
@@ -397,7 +456,11 @@
       } else {
         handleGameTypeV2()
       }
-    } /*else if (
+    }
+    if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY) {
+      await handleAgentGameTypeList()
+    }
+    /*else if (
       props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK &&
       !props.entrance.payload.product_integration_id
     ) {
@@ -415,6 +478,12 @@
   }
   async function changeHomeList() {
     const foundItem = queryStore.cmsHomeList.find((item) => item.value === props.entrance.payload.link_id)
+    if (foundItem) {
+      props.entrance.payload.did = foundItem.label
+    }
+  }
+  async function changeCustomPageList() {
+    const foundItem = queryStore.cmsCustomPageList.find((item) => item.value === props.entrance.payload.link_id)
     if (foundItem) {
       props.entrance.payload.did = foundItem.label
     }
@@ -504,6 +573,7 @@
   }
   async function handleGameCodeV2() {
     const game_type = props.entrance.payload.game_type
+    const gameTypeString = queryStore.gameTypeIdMap[game_type || 1]
     const product_code = props.entrance.payload.product_code
     const integration_id = props.entrance.payload.product_integration_id
     const game_code = props.entrance.payload.game_code
@@ -528,14 +598,16 @@
     const targetCustomize = data.customize.find(
       (item: { language_code: string; game_name: string }) => item.language_code === langKey
     )
-    if (targetCustomize) {
+    if (targetCustomize && targetCustomize.is_custom_image) {
       if (targetCustomize.custom_image) {
         props.entrance.img = getImageFullPath(targetCustomize.custom_image)
       } else {
-        props.entrance.img = ""
+        props.entrance.img = getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
       }
+      props.entrance.imgFileName = ""
     } else {
-      props.entrance.img = ""
+      props.entrance.img = getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
+      props.entrance.imgFileName = ""
     }
   }
 

@@ -446,6 +446,7 @@
         </div>
         <div class="col-12 col-sm-12">
           <q-select
+            v-if="dialogData.add.type === 'deposit'"
             v-model="dialogData.add.reason_id"
             :options="dropdownData.modifyReason"
             :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
@@ -454,6 +455,17 @@
             outlined
             @update:model-value="changeReason"
             class="default-input"
+          />
+          <q-select
+            v-else
+            v-model="dialogData.add.reason_id"
+            :options="dropdownData.modifyReason.filter((item) => item.value !== 6)"
+            :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+            emit-value
+            :label="`* ${$t('table_header.modify_reason')}`"
+            map-options
+            outlined
+            @update:model-value="changeReason"
           />
         </div>
       </div>
@@ -1225,6 +1237,7 @@
   const audit_turnover = ref(0)
   const setAccount = async (value: string) => {
     const member = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
+
     if (member !== undefined) {
       getMemberBalance(member["value"], dialogData.add.currency_id)
       const sendData = {
@@ -1367,6 +1380,8 @@
     const sendData = {
       id: id
     }
+    getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)
+
     const res = await getMemberDetail(sendData)
     Object.assign(memberData, res.data)
     dialogMemberData[0].id = memberData.id

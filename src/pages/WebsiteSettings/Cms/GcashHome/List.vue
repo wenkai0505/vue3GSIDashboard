@@ -5,6 +5,7 @@
         <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add") }}
       </q-btn>
+      <q-toggle v-model="isShowPopUp" color="primary" :label="$t('btn.pop_up_switch')" />
     </div>
     <div class="table-container">
       <q-table
@@ -105,6 +106,7 @@
     handleGetCmsList,
     handleCmsItemSort,
     handleCmsItemStatus,
+    handleUpdateCmsItemPopup,
     formatImg,
     handleDelCmsList
   } = useCms()
@@ -222,6 +224,17 @@
       handleCmsItemStatus(params)
     }
   }
+
+  const isShowPopUp = computed({
+    get: () => cmsList?.value[0]?.is_popup || false,
+    set: async (value: boolean) => {
+      await handleUpdateCmsItemPopup({
+        type: CMS_TYPE.Enums.GCASHHOME,
+        popup: value
+      })
+      await handleGetCmsList(CMS_TYPE.Enums.GCASHHOME)
+    }
+  })
 
   onMounted(() => {
     handleGetCmsList(CMS_TYPE.Enums.GCASHHOME)

@@ -5,7 +5,7 @@
     style="display: none"
     :max-file-size="maxFileSize"
     @update:model-value="handleImgUpload"
-    accept=".jpg, image/*"
+    :accept="acceptFileType"
     @rejected="onRejected"
   />
   <div
@@ -40,9 +40,11 @@
   import { QFile, useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useImage } from "@/hook/useImage"
+
   const $q = useQuasar()
   const { t } = useI18n()
   const { addQrcodeDefault } = useImage()
+
   const props = defineProps({
     parentImage: {
       type: String,
@@ -97,6 +99,11 @@
       type: Boolean,
       required: false,
       default: false
+    },
+    acceptFileType: {
+      type: String,
+      required: false,
+      default: "image/*"
     }
   })
   const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize, disabled, maxWidth } =

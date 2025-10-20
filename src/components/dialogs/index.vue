@@ -36,6 +36,8 @@
         />
       </q-card-section>
 
+      <!-- <q-separator v-if="props.configs.type !== DialogType.CONFIRM" /> -->
+
       <!-- 內文 -->
       <template v-if="props.configs.type !== DialogType.CONFIRM">
         <q-card-section class="scroll dialogMainWrapper" :class="hideScrolly ? 'hide-scrollY' : ''">
@@ -43,6 +45,8 @@
             <slot name="mainContent" />
           </q-form>
         </q-card-section>
+
+        <!-- <q-separator /> -->
       </template>
 
       <q-card-section v-if="!!slots['customerContent']" class="scroll dialogMainWrapper">
@@ -148,4 +152,25 @@
 
 <style lang="scss" scoped>
   @import "@/css/dialog.scss";
+
+  .dialogMainWrapper {
+    padding: 0.625rem 1.25rem;
+  }
+
+  .dialogFooterWrapper {
+    padding: 20px;
+
+    .q-btn {
+      padding: 0.4688rem 1.5625rem;
+
+      :deep(.q-btn__content) {
+        font-family: NotoSansTC;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 17px;
+        text-align: center;
+        text-transform: capitalize;
+      }
+    }
+  }
 </style>

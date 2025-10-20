@@ -45,14 +45,9 @@ export function useSearch(searchFunction?: any) {
       message.value = response.msg
       status.value = response.code === ERROR_CODE.Enums.SUCCESS
       resCode.value = response.code
+
       if (!isSuccess.value) {
         switch (response.code) {
-          case ERROR_CODE.Enums.WHITELIST_FOUND:
-            localStorage.removeItem("publicToken")
-            localStorage.removeItem("tabData")
-            localStorage.removeItem("userData")
-            go("Login")
-            break
           case ERROR_CODE.Enums.CORE_PERMISSION_IS_NOT_ALLOW:
             Notify.create({
               type: "negative",
@@ -63,6 +58,7 @@ export function useSearch(searchFunction?: any) {
             })
             go("Dashboard")
             break
+          case ERROR_CODE.Enums.WHITELIST_FOUND:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_PARSE_FAILED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_EXPIRED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_USER_NOT_FOUND:

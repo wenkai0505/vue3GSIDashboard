@@ -56,7 +56,7 @@
     // 之後改成撈api取得幣別清單
     data.list.forEach((item) => {
       dropdownData.list.push({
-        label: item.agent_code,
+        label: item.user_account ? `${item.user_account} (${item.agent_code})` : item.agent_code,
         value: item.id
       })
     })

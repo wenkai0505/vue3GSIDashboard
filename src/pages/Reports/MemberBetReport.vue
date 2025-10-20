@@ -131,7 +131,9 @@
       useDatePicker: true,
       useTimePicker: true,
       useMemberTag: true,
-      useExcludeMemberTag: true
+      useExcludeMemberTag: true,
+      useRecommender: true,
+      useExport: permission.value.export
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {

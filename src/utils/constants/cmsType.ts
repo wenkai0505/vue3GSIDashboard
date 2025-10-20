@@ -1,4 +1,7 @@
 export enum Enums {
+  /** 自訂頁面 */
+  CUSTOM_PAGE = 13,
+
   /** 首頁 */
   HOME = 1,
 
@@ -37,6 +40,7 @@ export enum Enums {
 }
 
 export const I18nKeys: Record<Enums, string> = {
+  [Enums.CUSTOM_PAGE]: "cms.custom_page",
   [Enums.HOME]: "menu.home",
   [Enums.NAVIGATION_BAR]: "menu.navigationBar",
   [Enums.MENU]: "menu.menu",
@@ -52,6 +56,7 @@ export const I18nKeys: Record<Enums, string> = {
 }
 
 export const RouterName: Record<Enums, string> = {
+  [Enums.CUSTOM_PAGE]: "CmsCustomPage",
   [Enums.HOME]: "CmsHome",
   [Enums.NAVIGATION_BAR]: "CmsNavigationBar",
   [Enums.MENU]: "CmsMenu",

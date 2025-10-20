@@ -6,7 +6,7 @@
           <div class="col-12 col-md-6">
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
               <div class="q-mx-auto text-center q-pa-lg logoWrapper" v-if="!siteLoading">
-                <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
+                <q-img class="logo" :src="loginLogoImgBlack(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
                 <q-img class="logo" :src="webSiteLogo" v-else />
               </div>
 
@@ -158,7 +158,7 @@
     agentId: ""
   })
 
-  const { loginLogoImg } = useImage()
+  const { loginLogoImgBlack } = useImage()
 
   const loading = ref(false)
   const siteLoading = ref(true)
