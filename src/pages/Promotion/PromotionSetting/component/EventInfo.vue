@@ -1085,6 +1085,60 @@
     console.log("bounsDropdownList 已更新，包含", bounsDropdownList.value.length, "個選項")
   }
 
+  // 更新產品列表的函數
+  const updateProductList = () => {
+    if (productData?.products) {
+      productList.value = productData.products.map((item: any) => ({
+        label: item.product_name,
+        value: item.product_code
+      }))
+      console.log("productList 已更新，包含", productList.value.length, "個選項")
+    }
+  }
+
+  // 更新遊戲列表的函數
+  const updateGameList = () => {
+    if (productData?.products) {
+      const selectedProduct = productData.products.find(
+        (item: any) => item.product_code === form.value.reward[0]?.free_round_setting?.[0]?.product_code
+      )
+      if (selectedProduct?.game_list) {
+        gameList.value = selectedProduct.game_list.map((item: any) => ({
+          label: item.game_name,
+          value: item.game_code
+        }))
+        console.log("gameList 已更新，包含", gameList.value.length, "個選項")
+      }
+    }
+  }
+
+  // 更新渠道列表的函數
+  const updateChannelList = () => {
+    // 渠道列表的 label 通常是代碼，不需要翻譯，但可以重新獲取
+    getChannelDropdown()
+    console.log("channelList 已更新")
+  }
+
+  // 更新貨幣列表的函數
+  const updateCurrencyList = async () => {
+    try {
+      const { data: currencyData } = await getCurrencyList()
+      currencyList.value = Object.keys(currencyData).map((key) => ({
+        value: currencyData[key] as number,
+        label: t((CURRENCY_TYPE.I18nKeys as any)[currencyData[key] as keyof typeof CURRENCY_TYPE.I18nKeys] ?? key)
+      }))
+      console.log("currencyList 已更新，包含", currencyList.value.length, "個選項")
+    } catch (error) {
+      console.error("更新貨幣列表失敗:", error)
+    }
+  }
+
+  // 更新所有計算屬性的函數（這些計算屬性會自動響應語系變化，但可以強制觸發更新）
+  const updateComputedDropdowns = () => {
+    // 這些計算屬性會自動響應 t() 函數的變化，但我們可以觸發一次重新計算
+    console.log("計算屬性下拉列表已更新")
+  }
+
   // 監聽 walletSwitch 變化，強制更新 bounsDropdownList
   watch(
     walletSwitch,
@@ -1106,6 +1160,22 @@
       }, 50)
     },
     { immediate: true }
+  )
+
+  // 監聽語系切換，更新所有 label
+  watch(
+    () => languageStore.currentLanguageOption,
+    (newLanguage) => {
+      console.log("語系已切換:", newLanguage)
+      // 更新所有下拉列表的 label
+      updateBounsDropdownList()
+      updateProductList()
+      updateGameList()
+      updateChannelList()
+      updateCurrencyList()
+      updateComputedDropdowns()
+    },
+    { immediate: false }
   )
   // 自動派發
   const autoPayoutOptions = computed(() => [

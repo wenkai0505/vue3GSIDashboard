@@ -1427,8 +1427,8 @@ export default {
     "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
     "order_locked_successfully": "Pesanan berhasil dikunci",
     "confirm_delete?": "Konfirmasi hapus?",
-    "free_round_tip_s": "Recordatorio: Si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito",
-    "free_round_tip_l": "Recordatorio: Al seleccionar el tipo de premio como juego gratis, si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito"
+    "free_round_tip_s": "Peringatan: Jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses",
+    "free_round_tip_l": "Peringatan: Saat memilih jenis hadiah permainan gratis, jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses"
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",

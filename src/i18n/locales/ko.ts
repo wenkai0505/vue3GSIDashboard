@@ -1427,8 +1427,8 @@ export default {
     "agent_quota_no_balance": "에이전트의 잔액이 부족하여 크레딧 작업을 완료할 수 없습니다.",
     "order_locked_successfully": "",
     "confirm_delete?": "삭제 확인?",
-    "free_round_tip_s": "Peringatan: Jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses",
-    "free_round_tip_l": "Peringatan: Saat memilih jenis hadiah permainan gratis, jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses"
+    "free_round_tip_s": "알림: 시스템 유지보수 또는 불안정한 연결이 발생하면 무료 스핀을 성공적으로 배포하지 못할 수 있습니다",
+    "free_round_tip_l": "알림: 상금 유형으로 무료 게임을 선택할 경우 시스템 유지보수 또는 불안정한 연결로 인해 무료 스핀을 성공적으로 배포하지 못할 수 있습니다"
   },
   "member_level": {
     "modify_by_single": "",

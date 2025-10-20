@@ -268,4 +268,8 @@
       background-color: #fff9e8 !important;
     }
   }
+
+  .text-right {
+    text-align: right!important;
+  }
 </style>

@@ -1427,8 +1427,8 @@ export default {
     "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
     "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว",
     "confirm_delete?": "ยืนยันการลบ?",
-    "free_round_tip_s": "Lưu ý: Nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
-    "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công"
+    "free_round_tip_s": "",
+    "free_round_tip_l": ""
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",

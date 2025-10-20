@@ -1427,8 +1427,8 @@ export default {
     "agent_quota_no_balance": "এজেন্ট কোটার ব্যালেন্স নেই",
     "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
     "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?",
-    "free_round_tip_s": "注意：システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります",
-    "free_round_tip_l": "注意：賞品タイプに無料ゲームを選択した場合、システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります"
+    "free_round_tip_s": "",
+    "free_round_tip_l": ""
   },
   "member_level": {
     "modify_by_single": "একক দ্বারা সংশোধন",

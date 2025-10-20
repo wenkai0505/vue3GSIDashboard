@@ -1427,8 +1427,8 @@ export default {
     "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng.",
     "order_locked_successfully": "Đã khóa đơn hàng thành công",
     "confirm_delete?": "Xác nhận xóa?",
-    "free_round_tip_s": "알림: 시스템 유지보수 또는 불안정한 연결이 발생하면 무료 스핀을 성공적으로 배포하지 못할 수 있습니다",
-    "free_round_tip_l": "알림: 상금 유형으로 무료 게임을 선택할 경우 시스템 유지보수 또는 불안정한 연결로 인해 무료 스핀을 성공적으로 배포하지 못할 수 있습니다"
+    "free_round_tip_s": "Lưu ý: Nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
+    "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",

@@ -188,4 +188,8 @@
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
   @import "../../../../css/cms.scss";
+
+  .icon-img {
+    margin: 0 auto;
+  }
 </style>
