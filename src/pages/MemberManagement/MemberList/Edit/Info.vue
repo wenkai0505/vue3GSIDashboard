@@ -125,7 +125,7 @@
           </q-card-actions>
         </q-card>
         <!-- 玩家自我排除 -->
-        <q-card class="col-4 bg-transparent q-pt-md">
+        <!-- <q-card class="col-4 bg-transparent q-pt-md">
           <div class="h7-bold q-pt-md">{{ $t("query_params.player_betting_status") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
@@ -136,7 +136,7 @@
               />
             </div>
           </q-card-actions>
-        </q-card>
+        </q-card> -->
       </div>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">

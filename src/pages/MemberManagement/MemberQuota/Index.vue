@@ -404,7 +404,7 @@
         </q-table>
       </div>
       <!--錢包類型-->
-      <div class="items-baseline q-mb-md">
+      <!-- <div class="items-baseline q-mb-md">
         <div class="col-12 col-sm-3 dialog_title2">{{ $t("query_params.wallet_type") }}</div>
         <div class="col-12 col-sm-12">
           <q-select
@@ -416,7 +416,7 @@
             class="default-input"
           />
         </div>
-      </div>
+      </div> -->
 
       <!-- 幣別 -->
       <div class="items-baseline q-mb-md">
