@@ -15,7 +15,7 @@
             :options="perPageList"
             dense
             outlined
-            style="min-width: 100px; width: 170px"
+            style="min-width: 100px; width: 175px"
             class="q-pl-md default-input"
             :display-value="`${$t('common.perpage_and_page', { perPage: perPageModel })}`"
           />
