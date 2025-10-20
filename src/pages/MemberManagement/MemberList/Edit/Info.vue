@@ -37,6 +37,27 @@
           </q-card-actions>
         </q-card>
 
+        <!-- 可否堤款 -->
+        <q-card class="my-card q-mt-sm bg-transparent">
+          <q-card-section class="text-black q-py-sm q-px-none">
+            <div>{{ $t("edit_form.withdraw_enabled") }}</div>
+          </q-card-section>
+          <q-card-actions class="q-px-none" align="left">
+            <div class="enable">
+              <q-toggle
+                v-model="formData.withdraw_enabled"
+                :color="formData.withdraw_enabled ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                stack-label
+                map-options
+                :loading="spinShow"
+                :label="formData.withdraw_enabled ? $t('common.enable') : $t('common.disable')"
+              />
+            </div>
+          </q-card-actions>
+        </q-card>
+
         <!-- 凍結 -->
         <q-card class="col-4 bg-transparent">
           <div class="h7-bold q-pt-md">{{ $t("query_params.member_frozen_status") }}</div>
@@ -581,6 +602,8 @@
       kycs: [],
       approval_status: 0,
       is_member_agent: 0,
+      deposit_enabled: false,
+      withdraw_enabled: false,
       is_sub_ad: false,
       member_exclusion_at: 0
     }
@@ -751,6 +774,8 @@
         // kyc 相關
         formData.kycs = data.kycs
         formData.approval_status = data.approval_status
+        formData.deposit_enabled = data.deposit_enabled
+        formData.withdraw_enabled = data.withdraw_enabled
 
         //圖片相關
         formData.img =
@@ -952,6 +977,8 @@
       approval_status: formData.approval_status,
       self_exclusion_at: formData.self_exclusion_at,
       is_member_agent: formData.is_member_agent,
+      deposit_enabled: formData.deposit_enabled,
+      withdraw_enabled: formData.withdraw_enabled,
       member_exclusion_at: formData.member_exclusion_at
     }
     //如果生日是空的就不要傳給後端
