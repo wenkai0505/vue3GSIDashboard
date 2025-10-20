@@ -8,7 +8,13 @@
         <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.currency") }}</span>
           <div class="col-6">
-            <CurrencySelect v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
+            <CurrencySelect
+              v-model="form.currency"
+              label=""
+              name="currency"
+              :hideLabel="true"
+              class="edit-input no-label q-ml-md"
+            />
           </div>
         </div>
         <div class="row items-center col-6 p_select" v-if="form.type === 3 || form.type === 7">

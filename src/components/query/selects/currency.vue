@@ -1,8 +1,8 @@
 <template>
   <!-- 幣別 -->
-  <!-- <p v-if="store.currencyList.length">
+  <p v-if="store.currencyList.length && !hideLabel">
     {{ t("query_params.currency") }}
-  </p> -->
+  </p>
   <querySelect
     v-if="store.currencyList.length"
     :hide-bottom-space="true"
@@ -11,8 +11,9 @@
     :name="name"
     borderless
     dense
+    outlined
+    hide-label
     standout="bg-white text-black"
-    rounded
     :list="store.currencyList"
   />
 </template>
@@ -30,6 +31,11 @@
       type: [String],
       required: true,
       default: () => ""
+    },
+    /** 是否隱藏標籤 */
+    hideLabel: {
+      type: Boolean,
+      default: false
     }
   })
   const store = useQueryStore()
