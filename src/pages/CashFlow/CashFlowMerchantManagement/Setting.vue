@@ -53,13 +53,33 @@
               <div v-if="field.is_show && field.is_editable" class="q-mb-md">
                 <div class="text-subtitle2 q-mb-xs">{{ field.column_name }}</div>
 
+                <!-- Payment Gateway Channel Code - 特殊处理为 select -->
+                <q-select
+                  v-if="key === 'payment_gateway_channel_code'"
+                  v-model="form.payload[key]"
+                  :options="gatewayChannelOptions"
+                  emit-value
+                  map-options
+                  outlined
+                  dense
+                  :readonly="!field.is_editable"
+                  :rules="[
+                    (val) => {
+                      if (field.is_required) {
+                        return !!val || $t('common.required')
+                      }
+                      return true
+                    }
+                  ]"
+                />
+
                 <!-- String -->
                 <q-input
-                  v-if="field.column_type === 'string' || field.column_type === 'string_array'"
+                  v-else-if="field.is_show && (field.column_type === 'string' || field.column_type === 'string_array')"
                   v-model="form.payload[key]"
                   outlined
                   dense
-                  :readonly="key === 'mch_id' && isEditMode"
+                  :readonly="key === 'mch_id' && isEditMode && !field.is_editable"
                   :rules="[
                     (val) => {
                       if (field.is_required) {
@@ -72,11 +92,12 @@
 
                 <!-- Int -->
                 <q-input
-                  v-else-if="field.column_type === 'int'"
+                  v-else-if="field.is_show && field.column_type === 'int'"
                   v-model.number="form.payload[key]"
                   type="number"
                   outlined
                   dense
+                  :readonly="!field.is_editable"
                   :rules="[
                     (val) => {
                       if (field.is_required) {
@@ -109,7 +130,7 @@
 
                 <!-- Int Array -->
                 <q-select
-                  v-else-if="field.column_type === 'int_array'"
+                  v-else-if="field.is_show && field.column_type === 'int_array'"
                   v-model="form.payload[key]"
                   outlined
                   dense
@@ -117,6 +138,7 @@
                   use-chips
                   use-input
                   new-value-mode="add-unique"
+                  :readonly="!field.is_editable"
                   :rules="[
                     (val) => {
                       if (field.is_required) {
@@ -151,7 +173,8 @@
     getGatewayConfig,
     postGatewayConnection,
     putGatewayConnection,
-    getGatewayConnectionByPaymentGatewayName
+    getGatewayConnectionByPaymentGatewayName,
+    getGatewayChannel
   } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
   import { FUND_METHOD_TYPE } from "@/utils/constants"
@@ -165,14 +188,13 @@
   const isEditMode = computed(() => route.name === "CashFlowMerchantManagementEdit")
 
   const cashFlowTypeOptions = computed(() => [
-    { label: t("edit_form.bank_transfer"), value: 1 },
     { label: t("edit_form.third_party_payment"), value: 2 },
-    { label: t("edit_form.crypto_transfer"), value: 3 },
     { label: t("edit_form.crypto_third_party"), value: 7 }
   ])
 
   const gatewayMerchantOptions = ref<{ label: string; value: string }[]>([])
   const gatewayConfig = ref<Response.GetGatewayConfig>({})
+  const gatewayChannelOptions = ref<{ label: string; value: string }[]>([])
   const showGatewayInfo = computed(() => form.payment_gateway_name && Object.keys(gatewayConfig.value).length > 0)
 
   const form = reactive<{
@@ -243,6 +265,7 @@
   const onPaymentGatewayChange = async () => {
     gatewayConfig.value = {}
     form.payload = {}
+    gatewayChannelOptions.value = []
 
     if (form.payment_gateway_name) {
       try {
@@ -255,6 +278,21 @@
         for (const [key, field] of Object.entries(gatewayConfig.value)) {
           form.payload[key] = convertDefaultValue(field, key)
         }
+
+        // 如果配置中包含 payment_gateway_channel_code 字段，获取渠道选项
+        if (gatewayConfig.value.payment_gateway_channel_code) {
+          try {
+            const channelResponse = await getGatewayChannel({
+              payment_gateway_name: form.payment_gateway_name
+            })
+            gatewayChannelOptions.value = channelResponse.data.map((item: any) => ({
+              label: `${item.name} (${item.code})`,
+              value: item.code
+            }))
+          } catch (error) {
+            console.error("Failed to load gateway channels:", error)
+          }
+        }
       } catch (error) {
         console.error("Failed to load gateway config:", error)
       }
@@ -266,11 +304,47 @@
   }
 
   const onSubmit = async () => {
+    // 检查基本字段
     if (!form.name || form.type === null || !form.payment_gateway_name) {
       $q.notify({
         type: "negative",
         message: t("common.required"),
         position: "top"
+      })
+      return
+    }
+
+    // 检查所有 is_required 为 true 的字段
+    const missingRequiredFields: string[] = []
+
+    for (const [key, field] of Object.entries(gatewayConfig.value)) {
+      if (field.is_required && field.is_show) {
+        const value = form.payload[key]
+
+        // 根据字段类型检查是否为空
+        if (field.column_type === "string" || field.column_type === "string_array") {
+          if (!value || (Array.isArray(value) && value.length === 0) || value === "") {
+            missingRequiredFields.push(field.column_name)
+          }
+        } else if (field.column_type === "int") {
+          if (value === null || value === undefined || value === "") {
+            missingRequiredFields.push(field.column_name)
+          }
+        } else if (field.column_type === "int_array") {
+          if (!value || !Array.isArray(value) || value.length === 0) {
+            missingRequiredFields.push(field.column_name)
+          }
+        }
+      }
+    }
+
+    // 如果有必填字段未填写，显示错误信息
+    if (missingRequiredFields.length > 0) {
+      $q.notify({
+        type: "negative",
+        message: `${t("common.required")}: ${missingRequiredFields.join(", ")}`,
+        position: "top",
+        timeout: 5000
       })
       return
     }
@@ -359,6 +433,20 @@
 
       form.payload.payment_gateway_channel_code = data.payment_gateway_channel_code
 
+      // 如果配置中包含 payment_gateway_channel_code 字段，获取渠道选项
+      if (gatewayConfig.value.payment_gateway_channel_code) {
+        try {
+          const channelResponse = await getGatewayChannel({
+            payment_gateway_name: payment_gateway_name
+          })
+          gatewayChannelOptions.value = channelResponse.data.map((item: any) => ({
+            label: `${item.name} (${item.code})`,
+            value: item.code
+          }))
+        } catch (error) {
+          console.error("Failed to load gateway channels:", error)
+        }
+      }
     } catch (error) {
       console.error("Failed to load edit data:", error)
     } finally {

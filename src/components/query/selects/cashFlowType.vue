@@ -45,9 +45,7 @@
 
   onMounted(() => {
     dropdownData.list = [
-      { label: t("edit_form.bank_transfer"), value: 1 },
       { label: t("edit_form.third_party_payment"), value: 2 },
-      { label: t("edit_form.crypto_transfer"), value: 3 },
       { label: t("edit_form.crypto_third_party"), value: 7 }
     ]
   })

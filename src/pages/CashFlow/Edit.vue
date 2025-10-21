@@ -710,6 +710,7 @@
     withdraw: false,
     currency: 0,
     remark: "",
+    payment_method: 0,
     master_count: 0,
     agent_count: 0,
     master_ids: [],
@@ -952,107 +953,65 @@
       }
       form.logo_image_id = data.image_id
     }
-    const tasks: Promise<any>[] = []
+    // 构建新的统一请求 payload
+    const payload: Request.SetAgentGatewayInfo = {
+      id: gatewayId.value,
+      display: form.display,
+      extra_remark: form.extra_remark || [] // 必填字段
+    }
 
-    const agentGatewayInfoColumn: agentGatewayInfoKeys[] = [
-      "name",
-      "currency",
-      "display",
-      "remark",
-      "logo_image_id",
-      "crypto",
-      "crypto_info",
-      "extra_remark"
-    ]
-    const checkFormEdit = agentGatewayInfoColumn.map((e) => form[e] !== tableData.value[e]).includes(true)
+    // 添加基本信息
+    if (customizePayment.value) {
+      payload.name = form.name
+      payload.remark = form.remark
+      payload.logo_image_id = form.logo_image_id
 
-    if (checkFormEdit) {
-      let payload: Request.SetAgentGatewayInfo = {
-        id: gatewayId.value,
-        display: form.display
-      }
-      if (customizePayment.value) {
-        payload.name = form.name
-        payload.currency = form.currency
-        payload.remark = form.remark
-        payload.logo_image_id = form.logo_image_id
-        if (virtualCurrencyPayment.value) {
-          //虛擬幣才需要給crypto
-          payload.crypto = form.crypto
-        }
+      if (virtualCurrencyPayment.value) {
         payload.crypto_info = {
-          id: virtualCurrencyPayment.value ? form.id : "",
           wallet_address: crypto_info.wallet_address,
           chain: crypto_info.chain,
           image_id: crypto_info.image_id
         }
-        payload.extra_remark = form.extra_remark
-      } else if (virtualCurrencyPayment.value && !customizePayment.value) {
-        //type是虛擬幣(三方)的時候
-        payload.remark = form.remark
-        payload.logo_image_id = form.logo_image_id
-        payload.crypto = form.crypto
-        payload.crypto_info = {
-          id: virtualCurrencyPayment.value ? form.id : "",
-          wallet_address: crypto_info.wallet_address,
-          chain: crypto_info.chain,
-          image_id: crypto_info.image_id
-        }
-        payload.extra_remark = form.extra_remark
       }
-      tasks.push(setAgentGatewayInfo(payload))
+    } else if (virtualCurrencyPayment.value && !customizePayment.value) {
+      // type是虛擬幣(三方)的時候
+      payload.remark = form.remark
+      payload.logo_image_id = form.logo_image_id
+      payload.crypto_info = {
+        wallet_address: crypto_info.wallet_address,
+        chain: crypto_info.chain,
+        image_id: crypto_info.image_id
+      }
     }
 
-    const configColumn: configKeys[] = [
-      "deposit_min",
-      "deposit_max",
-      "withdraw_min",
-      "withdraw_max",
-      "audit_rate",
-      "fee_type",
-      "fee_amount",
-      "fee_rate",
-      "usdt_rate",
-      "first_deposit_min",
-      "enable_first_deposit_check"
-    ]
+    // 添加配置信息
+    payload.deposit_min = config.deposit_min
+    payload.deposit_max = config.deposit_max
+    payload.withdraw_min = config.withdraw_min
+    payload.withdraw_max = config.withdraw_max
+    payload.audit_rate = Number(config.audit_rate)
+    payload.fee_type = Number(config.fee_type)
+    payload.fee_amount = Number(config.fee_amount)
+    payload.fee_rate = Number(config.fee_rate)
+    payload.first_deposit_min = config.first_deposit_min
+    payload.enable_first_deposit_check = config.enable_first_deposit_check
 
-    const checkConfigEdit = configColumn.map((e) => config[e] !== tableData.value.config[e]).includes(true)
-    if (checkConfigEdit) {
-      const payload: Request.GatewayConfig = {
-        id: form.id,
-        deposit_min: config.deposit_min,
-        deposit_max: config.deposit_max,
-        withdraw_min: config.withdraw_min,
-        withdraw_max: config.withdraw_max,
-        audit_rate: config.audit_rate,
-        fee_type: config.fee_type,
-        fee_amount: config.fee_amount,
-        fee_rate: config.fee_rate,
-        usdt_rate: config.usdt_rate,
-        first_deposit_min: config.first_deposit_min,
-        enable_first_deposit_check: config.enable_first_deposit_check
-      }
-      if (!virtualCurrencyPayment.value) {
-        //虛擬幣才需要給usdt_rate
-        delete payload.usdt_rate
-      }
-      tasks.push(setGatewayConfig(payload))
+    // 虛擬幣才需要給usdt_rate
+    if (virtualCurrencyPayment.value) {
+      payload.usdt_rate = Number(config.usdt_rate)
     }
+
+    // 添加银行信息（非虚拟币支付）
     if (!virtualCurrencyPayment.value) {
-      const bankInfoColumn: bankInfoKeys[] = ["name", "account", "image_id"]
-      const checkBankInfoEdit = bankInfoColumn.map((e) => bankInfo[e] !== tableData.value.bank_info[e]).includes(true)
-      if (checkBankInfoEdit) {
-        const payload: Request.GatewayBankInfo = {
-          id: form.id,
-          name: bankInfo.name,
-          account: bankInfo.account,
-          image_id: bankInfo.image_id
-        }
-        tasks.push(setGatewayBank(payload))
+      payload.bank_info = {
+        name: bankInfo.name,
+        account: bankInfo.account,
+        image_id: bankInfo.image_id
       }
     }
 
+    // 发送统一请求
+    const tasks: Promise<any>[] = [setAgentGatewayInfo(payload)]
     onSubmit(tasks)
   }
 

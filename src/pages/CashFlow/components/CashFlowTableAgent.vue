@@ -199,14 +199,11 @@
   })
 
   const transferServiceType = (item: Response.GatewayItem) => {
-    const { deposit, withdraw } = item
-    if (deposit && withdraw) {
-      return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositAndWithdrawalFlow]
-    }
-    if (deposit) {
+    const { payment_method } = item
+    if (payment_method === 1) {
       return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]
     }
-    if (withdraw) {
+    if (payment_method === 2) {
       return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]
     }
     return ""

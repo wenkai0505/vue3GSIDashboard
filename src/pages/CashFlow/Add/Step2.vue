@@ -26,7 +26,6 @@
             :val="2"
             :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow])"
             color="primary"
-            disable
           />
         </div>
       </div>
@@ -102,7 +101,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section v-if="form.type === 3 || form.type === 7">
+    <!-- <q-card-section v-if="form.type === 3 || form.type === 7">
       <div class="rounded-borders">
         <div class="q-pl-sm q-pb-md">{{ $t("edit_form.crypto_channel") }}</div>
         <div class="row">
@@ -118,7 +117,7 @@
           />
         </div>
       </div>
-    </q-card-section>
+    </q-card-section> -->
     <q-card-section>
       <div class="text-h6 text-bold">{{ $t("common.limit_settings") }}</div>
     </q-card-section>
@@ -402,7 +401,7 @@
       <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
       <div
         class="row q-col-gutter-md"
-        v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
+        v-for="(extra_remark, extra_remarkIndex) in form.extra_remark || []"
         :key="extra_remarkIndex"
       >
         <div class="col-1" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
@@ -423,7 +422,7 @@
             flat
             style="margin-top: 20px"
             color="red"
-            @click="form.extra_remark.splice(extra_remarkIndex, 1)"
+            @click="form.extra_remark?.splice(extra_remarkIndex, 1)"
           />
         </div>
       </div>
@@ -665,6 +664,9 @@
       type: dtype,
       titles
     }
+    if (!form.value.extra_remark) {
+      form.value.extra_remark = []
+    }
     form.value.extra_remark.push(newRemark)
   }
 
@@ -721,12 +723,12 @@
     }
 
     if (form.value.type === 3 || form.value.type === 7) {
-      if (!form.value.crypto_info.chain) {
+      if (!form.value.crypto_info?.chain) {
         const msg = `${t("table_header.please_enter")}${t("edit_form.protocol")}`
         showErrorMsg(msg)
         return false
       }
-      if (!form.value.crypto_info.wallet_address) {
+      if (!form.value.crypto_info?.wallet_address) {
         const msg = `${t("table_header.please_enter")}${t("table_header.wallet_address")}`
         showErrorMsg(msg)
         return false
@@ -742,10 +744,18 @@
   }
 
   const onSubmit = async () => {
-    console.log(form.value.crypto)
+    console.log("Step2 onSubmit - form data:", {
+      name: form.value.name,
+      logo_image_id: form.value.logo_image_id,
+      display: form.value.display,
+      type: form.value.type,
+      currency: form.value.currency
+    })
     if (!canSendApi()) {
       return
     }
+
+    // 上传二维码图片
     if (form.value.qrcodeImgFile) {
       const payload: Request.UploadPaymentImage = {
         image: form.value.qrcodeImgFile
@@ -761,20 +771,61 @@
         return
       }
       form.value.qrcode_image_id = data.image_id
-      form.value.crypto_info.image_id = data.image_id
     }
-    const payload: Request.GatewayItemDetail = {
-      ...form.value
-    }
-    delete payload.qrcodeImgUrl
-    delete payload.qrcodeImgFile
-    delete payload.logoImgUrl
-    delete payload.logoImgFile
 
-    if (form.value.type !== 3 && form.value.type !== 7) {
-      delete payload.crypto
-      delete payload.usdt_rate
+    // 构建新的统一请求 payload
+    const payload: Request.GatewayItemDetail = {
+      name: form.value.name,
+      type: form.value.type,
+      display: form.value.display,
+      currency: form.value.currency,
+      remark: form.value.remark,
+      support_method_type: form.value.support_method_type,
+      deposit_min: form.value.deposit_min,
+      deposit_max: form.value.deposit_max,
+      withdraw_min: form.value.withdraw_min,
+      withdraw_max: form.value.withdraw_max,
+      audit_rate: form.value.audit_rate,
+      fee_type: form.value.fee_type,
+      fee_amount: form.value.fee_amount,
+      fee_rate: form.value.fee_rate,
+      first_deposit_min: form.value.first_deposit_min,
+      enable_first_deposit_check: form.value.enable_first_deposit_check,
+      extra_remark: form.value.extra_remark || [],
+      logo_image_id: form.value.logo_image_id || 0
     }
+
+    // 添加支付网关信息（第三方支付）
+    if (form.value.type === 2) {
+      payload.payment_gateway_name = form.value.payment_gateway_name
+      payload.payment_gateway_channel_code = form.value.payment_gateway_channel_code
+    }
+
+    // 添加虚拟币信息
+    if (form.value.type === 3 || form.value.type === 7) {
+      payload.crypto = form.value.crypto
+      payload.usdt_rate = form.value.usdt_rate
+      payload.crypto_info = {
+        chain: form.value.crypto_info?.chain || "",
+        wallet_address: form.value.crypto_info?.wallet_address || "",
+        image_id: form.value.qrcode_image_id
+      }
+    }
+
+    // 添加银行信息（非虚拟币支付）
+    if (form.value.type !== 3 && form.value.type !== 7) {
+      payload.bank_info = {
+        name: form.value.bank_name,
+        account: form.value.bank_account,
+        image_id: form.value.qrcode_image_id
+      }
+    }
+
+    // 添加logo图片ID
+    if (form.value.logo_image_id) {
+      payload.logo_image_id = form.value.logo_image_id
+    }
+
     const { search, status } = useSearch(addGatewayItem)
     await search(payload)
     if (status.value) {
@@ -784,7 +835,7 @@
 
   const limitDecimalPlaces = (value: string | number | null) => {
     if (value === null || value === "") {
-      form.value.usdt_rate = 0
+      form.value.usdt_rate = "0"
       return
     }
 
@@ -799,7 +850,7 @@
     if (!isNaN(num)) {
       // 截斷小數點 6 位，不進位
       num = Math.floor(num * 1e6) / 1e6
-      form.value.usdt_rate = num
+      form.value.usdt_rate = num.toString()
     }
   }
 </script>

@@ -1034,16 +1034,55 @@ export type SetGatewayInfo = {
 
 export type SetAgentGatewayInfo = {
   id?: number
-  name?: string
-  deposit?: boolean
-  withdraw?: boolean
-  currency?: number
+  audit_rate?: number
+  bank_info?: BankInfo
+  crypto_info?: CryptoInfo
+  deposit_max?: string
+  deposit_min?: string
   display?: boolean
-  remark?: string
+  enable_first_deposit_check?: boolean
+  /**
+   * 不管有沒有改動都必填
+   */
+  extra_remark: ExtraRemark[]
+  fee_amount?: number
+  fee_rate?: number
+  fee_type?: number
+  first_deposit_min?: string
   logo_image_id?: number
-  crypto?: number
-  crypto_info?: GatewayCryptoInfo
-  extra_remark?: GatewayExtraItem[]
+  name?: string
+  remark?: string
+  usdt_rate?: number
+  withdraw_max?: string
+  withdraw_min?: string
+  [property: string]: any
+}
+
+export interface BankInfo {
+  account: string
+  image_id: number
+  name: string
+  [property: string]: any
+}
+
+export interface CryptoInfo {
+  chain: string
+  image_id: number
+  wallet_address: string
+  [property: string]: any
+}
+
+export interface ExtraRemark {
+  id?: number
+  titles?: Title[]
+  type?: number
+  [property: string]: any
+}
+
+export interface Title {
+  lang?: string
+  title?: string
+  [property: string]: any
 }
 
 export type SetGatewayMasterIds = {
@@ -1095,28 +1134,93 @@ export type GatewayExtraItem = {
   type: number
   titles: GatewayExtraContent[]
 }
-export type GatewayItemDetail = GatewayConfig & {
-  name: string
-  type: number
-  display: boolean
-  deposit: boolean
-  withdraw: boolean
-  currency: number
-  remark: string
-  bank_name: string
-  bank_account: string
-  qrcode_image_id: number
-  qrcodeImgUrl?: string
-  qrcodeImgFile?: File
-  logo_image_id?: number
-  logoImgUrl?: string
-  logoImgFile?: File
-  crypto_info: { wallet_address: string; chain: string; image_id: number }
+export type GatewayItemDetail = {
+  /**
+   * 稽核倍率
+   */
+  audit_rate: string
+  bank_info?: BankInfo
+  /**
+   * 虛擬幣幣別
+   */
   crypto?: number
-  extra_remark: GatewayExtraItem[]
-  support_method_type: number
-  payment_gateway_name?: string
+  crypto_info?: CryptoInfo
+  /**
+   * 支援幣別，參照 /v1/agent/payment/currency
+   */
+  currency: number
+  /**
+   * 最大存款限額，0 代表無限制
+   */
+  deposit_max: string
+  /**
+   * 最小存款限額
+   */
+  deposit_min: string
+  /**
+   * 是否在前端顯示
+   */
+  display: boolean
+  /**
+   * 是否開啟檢查最低首存，false 關閉 , true 開啟
+   */
+  enable_first_deposit_check?: boolean
+  extra_remark?: ExtraRemark[]
+  /**
+   * 手續費
+   */
+  fee_amount: string
+  /**
+   * 手續費倍率
+   */
+  fee_rate: string
+  /**
+   * 手續費類型，1. 手續費, 2. 手續費倍率
+   */
+  fee_type: number
+  /**
+   * 首存最小存款限額
+   */
+  first_deposit_min?: string
+  logo_image_id?: number
+  /**
+   * 支付通道名稱
+   */
+  name: string
+  /**
+   * 商戶渠道，非三方不帶
+   */
   payment_gateway_channel_code?: string
+  /**
+   * 商戶名稱，非三方不帶
+   */
+  payment_gateway_name?: string
+  /**
+   * 備註
+   */
+  remark: string
+  /**
+   * 服務
+   * 1=存款, 2=出款
+   */
+  support_method_type: number
+  /**
+   * 支付方式類型，1: 銀行轉帳 2:三方支付 3: 虛擬幣轉帳, 6: 額外通道, 7:虛擬幣三方
+   */
+  type: number
+  /**
+   * usdt匯率
+   */
+  usdt_rate?: string
+  /**
+   * 最小出款限額，0 代表無限制
+   */
+  withdraw_max: string
+  /**
+   * 最小出款限額
+   */
+  withdraw_min: string
+  [property: string]: any
 }
 
 export type cashFlowItem = {

@@ -151,13 +151,9 @@ export const postGatewayConnection = async (params: Request.PostGatewayConnectio
 
 export const putGatewayConnection = async (params: Request.PutGatewayConnection) => {
   const { payment_gateway_name, ...requestBody } = params
-  return put(
-    `payment/gateway/connection/${payment_gateway_name}`,
-    requestBody,
-    {
-      name: "putGatewayConnection"
-    }
-  )
+  return put(`payment/gateway/connection/${payment_gateway_name}`, requestBody, {
+    name: "putGatewayConnection"
+  })
 }
 
 export const getGatewayConnectionByPaymentGatewayName = async (
@@ -176,4 +172,7 @@ export const deleteGatewayConnection = async (params: Request.DeleteGatewayConne
   return post(`payment/gateway/connection/delete`, params, {
     name: "deleteGatewayConnection"
   })
+}
+export const getGatewayChannel = async (params: { payment_gateway_name: string }) => {
+  return get<Response.GetGatewayChannel>(`payment/gateway/channel`, params, { name: "getGatewayChannel" })
 }

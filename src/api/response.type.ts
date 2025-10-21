@@ -1464,6 +1464,7 @@ export type GatewayItem = {
   logo_image_id: number
   payment_gateway_name?: string
   payment_gateway_channel_code?: string
+  payment_method: number
 }
 
 export type GetGatewayList = GatewayItem[]
@@ -2862,3 +2863,14 @@ export type GatewayConnectionDetail = {
   payment_gateway_name: string
   type: number
 }
+
+export type GatewayChannelItem = {
+  code: string
+  currency_id: number
+  is_crypto: boolean
+  max_amount: string
+  min_amount: string
+  name: string
+}
+
+export type GetGatewayChannel = GatewayChannelItem[]
