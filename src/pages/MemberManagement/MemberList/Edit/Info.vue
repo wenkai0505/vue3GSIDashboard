@@ -37,6 +37,24 @@
           </q-card-actions>
         </q-card>
 
+        <!-- 可否存款 -->
+        <q-card class="col-4 bg-transparent">
+          <div class="h7-bold q-pt-md">{{ $t("edit_form.deposit_allowed") }}</div>
+          <q-card-actions class="q-px-none" align="left">
+            <q-btn-toggle
+              class="btn_toggle_style"
+              v-model="formData.deposit_enabled"
+              :options="[
+                { label: $t('common.enable'), value: true },
+                { label: $t('common.disable'), value: false }
+              ]"
+              toggle-color="primary"
+              unelevated
+              rounded
+            />
+          </q-card-actions>
+        </q-card>
+
         <!-- 可否出款 -->
         <q-card class="col-4 bg-transparent">
           <div class="h7-bold q-pt-md">{{ $t("edit_form.withdraw_enabled") }}</div>
