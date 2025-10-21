@@ -37,24 +37,21 @@
           </q-card-actions>
         </q-card>
 
-        <!-- 可否堤款 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("edit_form.withdraw_enabled") }}</div>
-          </q-card-section>
+        <!-- 可否出款 -->
+        <q-card class="col-4 bg-transparent">
+          <div class="h7-bold q-pt-md">{{ $t("edit_form.withdraw_enabled") }}</div>
           <q-card-actions class="q-px-none" align="left">
-            <div class="enable">
-              <q-toggle
-                v-model="formData.withdraw_enabled"
-                :color="formData.withdraw_enabled ? 'positive' : 'negative'"
-                :false-value="false"
-                :true-value="true"
-                stack-label
-                map-options
-                :loading="spinShow"
-                :label="formData.withdraw_enabled ? $t('common.enable') : $t('common.disable')"
-              />
-            </div>
+            <q-btn-toggle
+              class="btn_toggle_style"
+              v-model="formData.withdraw_enabled"
+              :options="[
+                { label: $t('common.enable'), value: true },
+                { label: $t('common.disable'), value: false }
+              ]"
+              toggle-color="primary"
+              unelevated
+              rounded
+            />
           </q-card-actions>
         </q-card>
 
