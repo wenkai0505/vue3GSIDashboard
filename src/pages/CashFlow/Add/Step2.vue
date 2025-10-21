@@ -238,7 +238,7 @@
     <q-card-section>
       <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
     </q-card-section>
-    <div v-if="form.type !== 3 && form.type !== 7">
+    <div v-if="form.type === 1">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">
