@@ -144,7 +144,7 @@
   }
   :deep(.table-total) {
     &.q-tr {
-      background-color: #FFF9E8 !important;
+      background-color: #fff9e8 !important;
     }
   }
 </style>

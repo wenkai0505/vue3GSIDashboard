@@ -356,6 +356,22 @@ export type GetCashReportDetail = BaseRequest & {
   trans_code: string
 }
 
+export type GetMemberOverviewPersonal = BaseRequest & {
+  currency: number
+  start: string
+  end: string
+  agentAccount: string
+}
+
+export type GetMemberOverviewList = BaseRequest & {
+  currency: number
+  start: string
+  end: string
+  offset: number
+  size: number
+  agentAccount: string
+}
+
 export type GetDepositReportList = BaseRequest & {
   id: number
   depositNumber: string

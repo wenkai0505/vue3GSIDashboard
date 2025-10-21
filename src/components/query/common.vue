@@ -19,7 +19,13 @@
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
             <template v-for="config in Object.keys(configs)">
-              <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
+              <div
+                v-if="selectFields.includes(getComponentName(config))"
+                :class="[
+                  initialEveryColumnClass,
+                  { hidden: route.name === 'TeamAgentReport' && store.currencyList.length === 1 }
+                ]"
+              >
                 <dynamicComponent
                   :hide-bottom-space="true"
                   :componentName="getComponentName(config)"
@@ -164,7 +170,16 @@
                 />
               </div>
             </template>
-            <div class="col-12 row d-flex justify-end q-mt-md">
+
+            <div
+              v-if="route.name === 'TeamAgentReport'"
+              class="text-[#E6A23C] w-full flex justify-end items-center mt-[1.46875rem] mb-[0.36875rem]"
+            >
+              <img src="~assets/images/common/remind.png" class="w-6 h-6" />
+              <span>{{ $t("common.team_data_large_time") }}</span>
+            </div>
+
+            <div class="col-12 row d-flex justify-end" :class="{ 'q-mt-md': route.name !== 'TeamAgentReport' }">
               <!-- 重設 -->
               <q-btn v-if="configs.useReset" color="grey" @click="onReset()" class="btns q-ml-xs">{{
                 $t("btn.reset")
