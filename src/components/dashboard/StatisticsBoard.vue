@@ -1,23 +1,25 @@
 <template>
   <!-- 統計板 -->
   <div class="statisticsWrapper" v-bind="attrs">
-    <q-card round class="no-shadow main-radius" :class="`bg-${datas.bgColor}`">
+    <q-card round class="no-shadow main-radius" :class="`bd-${datas.bgColor}`">
       <q-card-section class="statisticsCard">
-        <div class="q-mb-xs row items-center">
-          <q-img :src="statisticsImg(datas.icon)" width="1.875rem" ratio="1" />
-          <div class="text-subtitle2 text-bold q-ml-sm">{{ $t(datas.label || "common.unknow") }}</div>
+        <div class="q-mb-xs row items-center" style="justify-content: space-between">
+          <div>
+            <q-img :src="statisticsImg(datas.icon)" ratio="1" />
+          </div>
+          <div v-if="percentageMask !== undefined" class="q-px-xs percentageWrapper" :class="`text-${datas.color}`">
+            {{ percentageMask >= 0 ? "+" : "" }}
+            <span>{{ moneyFormat(percentageMask, 2) }}</span>
+            %
+          </div>
         </div>
-        <div class="text-h6 row" :class="`text-${datas.color}`">
+        <div class="text-subtitles">{{ $t(datas.label || "common.unknow") }}</div>
+        <div class="text-subtitles2 row">
           {{ quotaMask > 0 ? "+" : quotaMask < 0 ? "-" : "" }}{{ datas.prependString }}
           <span>
             {{ moneyFormat(Math.abs(quotaMask)) }}
           </span>
           <q-space style="min-width: 1.25rem" />
-          <div v-if="percentageMask !== undefined" class="q-px-xs percentageWrapper">
-            {{ percentageMask >= 0 ? "+" : "" }}
-            <span>{{ moneyFormat(percentageMask, 2) }}</span>
-            %
-          </div>
         </div>
       </q-card-section>
     </q-card>
@@ -107,8 +109,8 @@
     width: 100%;
 
     .percentageWrapper {
-      background: rgba(255, 255, 255, 0.6);
-      border-radius: 50em;
+      font-size: 0.875rem;
+      font-weight: bold;
     }
   }
 
@@ -119,5 +121,30 @@
 
   .statisticsCard {
     padding: 12px;
+  }
+
+  ::v-deep(.q-img) {
+    width: 1.25rem !important;
+  }
+  .text-subtitles {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #9e9e9e;
+  }
+  .text-subtitles2 {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+  .bd-purple {
+    border: 2px solid rgba(228, 213, 255, 1);
+  }
+  .bd-green {
+    border: 2px solid rgba(208, 236, 229, 1);
+  }
+  .bd-orange {
+    border: 2px solid rgba(255, 223, 212, 1);
+  }
+  .bd-pink {
+    border: 2px solid rgba(250, 222, 228, 1);
   }
 </style>

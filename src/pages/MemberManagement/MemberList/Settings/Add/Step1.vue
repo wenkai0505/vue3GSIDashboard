@@ -2,39 +2,8 @@
   <q-card class="no-shadow bg-transparent add_card">
     <q-form @submit="onSubmit">
       <q-card-section>
-        <div class="row q-col-gutter-md">
-          <!-- 起停用 -->
-          <div class="col-6">
-            <span>{{ $t("table_header.enable_or_disable") }}</span>
-            <div class="enable">
-              <q-toggle
-                :hide-bottom-space="true"
-                v-model="memberAddForm.enabled"
-                :color="memberAddForm.enabled ? 'positive' : 'negative'"
-                :false-value="false"
-                :true-value="true"
-                stack-label
-                map-options
-                :label="memberAddForm.enabled ? $t('common.allow') : $t('common.deny')"
-              />
-            </div>
-          </div>
-
-          <!-- 凍結 -->
-          <div class="col-6">
-            <span style="display: block">{{ $t("table_header.status") }}</span>
-            <q-btn-toggle
-              :hide-bottom-space="true"
-              v-model="memberAddForm.block"
-              toggle-color="main-color"
-              map-options
-              :options="[
-                { label: $t('common.un_frozen'), value: false },
-                { label: $t('common.frozen'), value: true }
-              ]"
-            />
-          </div>
-          <template v-for="item in memberColumnList" :key="item.column_name">
+        <div class="row q-col-gutter-lg">
+          <template v-for="item in memberColumnList" :key="item.column_name" class="q-mb-md">
             <!-- 國碼+號碼 -->
             <template
               v-if="
@@ -75,7 +44,43 @@
               <DateColumn :hide-bottom-space="true" v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
           </template>
+          <!-- 起停用 -->
+          <div class="col-6">
+            <span>{{ $t("table_header.enable_or_disable") }}</span>
+            <div class="q-mt-sm">
+              <q-btn-toggle
+                class="btn_toggle_style"
+                v-model="memberAddForm.enabled"
+                :options="[
+                  { label: $t('common.enable'), value: true },
+                  { label: $t('common.disable'), value: false }
+                ]"
+                toggle-color="primary"
+                unelevated
+                rounded
+              />
+            </div>
+          </div>
 
+          <!-- 凍結 -->
+          <div class="col-6">
+            <span style="display: block">{{ $t("table_header.status") }}</span>
+            <div class="q-mt-sm">
+              <q-btn-toggle
+                v-model="memberAddForm.block"
+                :hide-bottom-space="true"
+                class="btn_toggle_style"
+                toggle-color="primary"
+                unelevated
+                rounded
+                map-options
+                :options="[
+                  { label: $t('common.un_frozen'), value: false },
+                  { label: $t('common.frozen'), value: true }
+                ]"
+              />
+            </div>
+          </div>
           <!-- <div class="col-6">
           <q-select
             v-model="form.member_level"
@@ -91,7 +96,7 @@
       </q-card-section>
 
       <q-card-section align="center">
-        <q-btn color="main-color" type="submit">{{ $t("btn.next_step") }}</q-btn>
+        <q-btn color="main-color" type="submit" class="edit_btns">{{ $t("btn.next_step") }}</q-btn>
       </q-card-section>
     </q-form>
   </q-card>
@@ -128,16 +133,6 @@
 </script>
 
 <style lang="scss" scoped>
-  .enable {
-    width: 47%;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
-    padding-right: 20px;
-  }
-  .q-btn-group {
-    box-shadow: none;
-    border: 1px solid #6e39cb;
-  }
   .img_tool {
     display: flex;
     justify-content: space-between;

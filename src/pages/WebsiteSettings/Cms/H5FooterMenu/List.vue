@@ -1,11 +1,12 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" :to="{ name: 'CmsH5FooterMenuAdd' }" v-if="permission.edit">
+      <q-btn class="btns btn-blue" color="main-color" :to="{ name: 'CmsH5FooterMenuAdd' }" v-if="permission.edit">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
+    <div class="table-container">
     <q-table
       square
       hide-pagination
@@ -75,8 +76,9 @@
       <!-- 查無資料 -->
       <template #no-data>
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-      </template>
-    </q-table>
+        </template>
+      </q-table>
+    </div>
   </div>
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">

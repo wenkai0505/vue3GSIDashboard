@@ -1,5 +1,8 @@
 <template>
   <!-- 總代理帳號 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("table_header.agent_ID") }}
+  </p>
   <querySelect
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('table_header.agent_ID')"
     :list="dropdownData.list"
   />
 </template>
@@ -20,6 +22,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { useCommon } from "@/hook/useCommon"
   import { getAuroraAgentList } from "@/api/agencyManagement"
+  import { useI18n } from "vue-i18n"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -33,6 +36,8 @@
   const attrs = useAttrs()
 
   const model = defineModel<string | number | undefined>()
+
+  const { t } = useI18n()
 
   const dropdownData = reactive<{
     list: {

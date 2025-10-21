@@ -289,7 +289,7 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "../../../css/_variable.sass";
+  @import "../../../css/_variable_v2.sass";
   .form-container {
     .custom-select-box {
       display: flex;

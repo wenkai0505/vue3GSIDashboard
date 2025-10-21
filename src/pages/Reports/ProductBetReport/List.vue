@@ -1,7 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template v-slot:mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn v-if="!isAdminMode && permission.export" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <div :style="{ height: tableHeight }" class="table-container">
           <q-table
             square
@@ -109,8 +115,7 @@
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
-      usePagination: true,
-      useExport: permission.value.export
+      usePagination: true
     }
     // 區分環境
     if (isGeneralAgentMode) {
@@ -134,8 +139,9 @@
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getProductBetReportList)
 
   const { moneyFormat } = useCommon()
-
+  let catchQueryForm: GetProductBetReportList
   async function onSubmit(queryForm: GetProductBetReportList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -326,5 +332,11 @@
 
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
+  }
+
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
   }
 </style>

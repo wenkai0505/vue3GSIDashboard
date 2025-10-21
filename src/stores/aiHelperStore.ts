@@ -9,6 +9,8 @@ export const useAIHelperStore = defineStore("aiHelperStore", () => {
   const isAIHelperIframeShow = ref(false)
   const isAIHelperReady = ref(false)
   const aiHelperNoGreetingsYet = ref(true)
+  const isAIHelperNewMessage = ref(false)
+  const isAIHelperPromotionDetail = ref(false)
   const aiHelperIframeRef = ref<HTMLIFrameElement | null>(null)
   const aiHelperEventRouteIndex = ref(new Map<AI_HELPER_EVENT_ROUTES.Enums, number>())
 
@@ -28,11 +30,17 @@ export const useAIHelperStore = defineStore("aiHelperStore", () => {
     /** 銷售助手是否連線完成 */
     isAIHelperReady,
 
+    /** 是否有優惠設定 */
+    isAIHelperPromotionDetail,
+
     /** iframe vue ref */
     aiHelperIframeRef,
 
     /** 尚未問候 */
     aiHelperNoGreetingsYet,
+
+    /** 是否有新訊息 */
+    isAIHelperNewMessage,
 
     /** 銷售助手頁面發送次數 */
     aiHelperEventRouteIndex

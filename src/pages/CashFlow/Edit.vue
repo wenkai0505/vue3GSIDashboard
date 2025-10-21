@@ -191,6 +191,7 @@
                 :readonly="true"
                 label=""
                 name="currency"
+                :hideLabel="true"
                 class="edit-input no-label"
               />
             </div>

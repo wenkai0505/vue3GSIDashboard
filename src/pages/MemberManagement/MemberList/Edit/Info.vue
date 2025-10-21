@@ -1,78 +1,74 @@
 <template>
-  <q-card ref="observedElement" class="q-pt-sm no-shadow editWrapper">
+  <q-card ref="observedElement" class="q-pt-sm no-shadow editWrapper_v2">
     <q-form @submit="onSubmit" @reset="onCancel">
       <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
+        <div class="edit_title">{{ $t("common.account_info") }}</div>
       </q-card-section>
-      <div class="row justify-between q-mb-sm q-px-md">
+      <div class="row q-mb-sm q-col-gutter-md member_edit">
         <!-- 出款密碼 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("website_settings.withdrawal_password") }}</div>
-          </q-card-section>
+        <q-card class="col-4 bg-transparent">
+          <div class="h7-bold q-pt-md">{{ $t("website_settings.withdrawal_password") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
-            <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
+            <q-btn color="grey-7" class="btns q-mr-sm" v-if="!formData.has_withdrawal_pass">
               {{ $t("website_settings.not_set") }}
             </q-btn>
-            <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
+            <q-btn v-else class="btns btn-pink q-mr-md" @click="removeWithdrawalPw">
               {{ $t("website_settings.remove") }}
             </q-btn>
           </q-card-actions>
         </q-card>
 
         <!-- 可否投注 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("query_params.is_betting") }}</div>
-          </q-card-section>
+        <q-card class="col-4 bg-transparent">
+          <div class="h7-bold q-pt-md">{{ $t("query_params.is_betting") }}</div>
           <q-card-actions class="q-px-none" align="left">
-            <div class="enable">
-              <q-toggle
-                v-model="formData.enabled"
-                :color="formData.enabled ? 'positive' : 'negative'"
-                :false-value="false"
-                :true-value="true"
-                stack-label
-                map-options
-                :loading="spinShow"
-                :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-              />
-            </div>
+            <q-btn-toggle
+              class="btn_toggle_style"
+              v-model="formData.enabled"
+              :options="[
+                { label: $t('common.enable'), value: true },
+                { label: $t('common.disable'), value: false }
+              ]"
+              toggle-color="primary"
+              unelevated
+              rounded
+            />
           </q-card-actions>
         </q-card>
 
-        <!-- 可否存款 -->
+        <!-- 可否堤款 -->
         <q-card class="my-card q-mt-sm bg-transparent">
           <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("edit_form.deposit_allowed") }}</div>
+            <div>{{ $t("edit_form.withdraw_enabled") }}</div>
           </q-card-section>
           <q-card-actions class="q-px-none" align="left">
             <div class="enable">
               <q-toggle
-                v-model="formData.deposit_enabled"
-                :color="formData.deposit_enabled ? 'positive' : 'negative'"
+                v-model="formData.withdraw_enabled"
+                :color="formData.withdraw_enabled ? 'positive' : 'negative'"
                 :false-value="false"
                 :true-value="true"
                 stack-label
                 map-options
                 :loading="spinShow"
-                :label="formData.deposit_enabled ? $t('common.enable') : $t('common.disable')"
+                :label="formData.withdraw_enabled ? $t('common.enable') : $t('common.disable')"
               />
             </div>
           </q-card-actions>
         </q-card>
 
         <!-- 凍結 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("query_params.member_frozen_status") }}</div>
-          </q-card-section>
+        <q-card class="col-4 bg-transparent">
+          <div class="h7-bold q-pt-md">{{ $t("query_params.member_frozen_status") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
             <q-btn-toggle
               v-model="formData.is_ban"
-              toggle-color="main-color"
+              class="btn_toggle_style"
+              toggle-color="primary"
+              unelevated
+              rounded
               map-options
               :options="[
                 { label: t('common.un_frozen'), value: false },
@@ -82,70 +78,86 @@
           </q-card-actions>
         </q-card>
 
-        <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("table_header.active_status") }} ：</div>
-          </q-card-section>
-          <q-card-actions class="q-px-none" align="left">
-            {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}
+        <q-card class="col-4 bg-transparent q-pt-md">
+          <div class="h7-bold q-pt-md">{{ $t("table_header.active_status") }} ：</div>
+
+          <q-card-actions class="q-px-none" align="left" style="width: 60%">
+            <q-input
+              outlined
+              class="q-mr-sm default-input disable_bg"
+              :disable="true"
+              :model-value="$t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus])"
+            />
           </q-card-actions>
         </q-card>
 
         <!-- 自我排除 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("query_params.self_exclusion_status") }}</div>
-          </q-card-section>
+        <q-card class="col-4 bg-transparent q-pt-md">
+          <div class="h7-bold q-pt-md">{{ $t("query_params.self_exclusion_status") }}</div>
 
           <q-card-actions class="q-px-none" align="left">
-            <div class="flex items-center no-wrap">
-              <q-input class="q-mr-sm" dense filled :model-value="formattedDate">
-                <template v-slot:append>
-                  <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>
-              </q-input>
-
-              <q-btn-toggle
-                readonly
-                :model-value="isSelfExcluded()"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: $t('common.self_active'), value: false },
-                  { label: $t('common.self_excluded'), value: true }
-                ]"
+            <div class="flex items-center no-wrap date-input">
+              <exclusionDateTimePicker
+                :exclusion_at="formData.self_exclusion_at"
+                :returnMs="false"
+                @update:parentValue="formData.self_exclusion_at = $event"
               />
             </div>
           </q-card-actions>
         </q-card>
         <!-- 代理身分 -->
-        <q-card class="my-card q-mt-sm bg-transparent">
-          <q-card-section class="text-black q-py-sm q-px-none">
-            <div>{{ $t("edit_form.agent_identity") }}</div>
-          </q-card-section>
+        <q-card class="col-4 bg-transparent q-pt-md">
+          <div class="h7-bold q-pt-md">{{ $t("edit_form.agent_identity") }}</div>
+
           <q-card-actions class="q-px-none" align="left">
-            <div class="enable">
-              <q-toggle
-                v-model="formData.is_member_agent"
-                :color="formData.is_member_agent ? 'positive' : 'negative'"
-                :false-value="false"
-                :true-value="true"
-                stack-label
-                map-options
-                :loading="spinShow"
-                :label="formData.is_member_agent ? $t('common.enable') : $t('common.disable')"
+            <q-btn-toggle
+              v-model="formData.is_member_agent"
+              class="btn_toggle_style"
+              toggle-color="primary"
+              unelevated
+              rounded
+              map-options
+              :options="[
+                { label: t('common.disable'), value: false },
+                { label: t('common.enable'), value: true }
+              ]"
+            />
+          </q-card-actions>
+        </q-card>
+        <q-card class="col-4 bg-transparent q-pt-md">
+          <div class="h7-bold q-pt-md">{{ $t("edit_form.ad_options") }} ：</div>
+          <q-card-actions class="q-px-none" align="left" style="width: 60%">
+            <template v-if="formData.is_sub_ad">
+              <q-input
+                outlined
+                class="q-mr-sm default-input disable_bg"
+                :disable="true"
+                :model-value="t('edit_form.accept')"
+              />
+            </template>
+            <template v-else>
+              <q-input
+                outlined
+                class="q-mr-sm default-input disable_bg"
+                :disable="true"
+                :model-value="t('edit_form.do_not_accept')"
+              />
+            </template>
+          </q-card-actions>
+        </q-card>
+        <!-- 玩家自我排除 -->
+        <!-- <q-card class="col-4 bg-transparent q-pt-md">
+          <div class="h7-bold q-pt-md">{{ $t("query_params.player_betting_status") }}</div>
+
+          <q-card-actions class="q-px-none" align="left">
+            <div class="flex items-center no-wrap date-input">
+              <exclusionDateTimePicker
+                :exclusion_at="formData.member_exclusion_at"
+                @update:parentValue="formData.member_exclusion_at = $event"
               />
             </div>
           </q-card-actions>
-        </q-card>
+        </q-card> -->
       </div>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
@@ -194,239 +206,240 @@
         </div>
       </q-card-section>
 
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-
-      <!-- 會員標籤 -->
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="col-12" v-if="!spinShow">
-          <memberTagOption :parent-value="formData.label" @update:labelValue="handelBlockTags" />
+      <div class="member_edit" style="padding-left: 20px">
+        <!-- 會員標籤 -->
+        <div class="q-pt-lg">
+          <div class="edit_title">{{ $t("table_header.member_tag") }}</div>
         </div>
-      </q-card-section>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-
-      <q-card-section class="q-pb-xs">
-        <div class="row">
-          <div class="text-h6 text-bold q-mr-md">{{ $t("kyc_common.member_kyc_review") }}</div>
+        <div class="q-pt-xs">
+          <div class="col-12" v-if="!spinShow">
+            <memberTagOption :parent-value="formData.label" @update:labelValue="handelBlockTags" />
+          </div>
         </div>
-        <div class="row items-center q-mt-md">
-          <div class="text-subtitle1 text-bold q-mr-md">{{ $t("kyc_common.approve_status") }}</div>
-          <div class="col-grow">
-            <q-btn-toggle
-              v-model="formData.approval_status"
-              toggle-color="main-color"
-              map-options
-              :options="[
-                { label: `${t('kyc_common.unverified')}`, value: 0 },
-                { label: `${t('kyc_common.verified')}`, value: 1 },
-                { label: `${t('kyc_common.not_passed')}`, value: 2 }
-              ]"
+
+        <div class="q-pb-xs q-mt-xl q-mb-lg">
+          <div class="row q-mb-lg">
+            <div class="edit_title">{{ $t("kyc_common.member_kyc_review") }}</div>
+          </div>
+          <div class="items-center q-mt-md">
+            <div class="h7-bold q-mb-md">{{ $t("kyc_common.approve_status") }}</div>
+            <div class="col-grow">
+              <q-btn-toggle
+                v-model="formData.approval_status"
+                class="btn_toggle_style"
+                style="width: 50%"
+                toggle-color="primary"
+                unelevated
+                rounded
+                map-options
+                :options="[
+                  { label: `${t('kyc_common.unverified')}`, value: 0 },
+                  { label: `${t('kyc_common.verified')}`, value: 1 }
+                ]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="row q-col-gutter-md q-mb-lg">
+            <KycCard
+              v-for="kycSetting in kycSettings"
+              :key="formData.kycs.length"
+              :kycSetting="kycSetting"
+              :kycItems="formData.kycs"
             />
           </div>
         </div>
-      </q-card-section>
-
-      <q-card-section>
-        <div class="row q-col-gutter-md">
-          <KycCard
-            v-for="kycSetting in kycSettings"
-            :key="formData.kycs.length"
-            :kycSetting="kycSetting"
-            :kycItems="formData.kycs"
-          />
+        <div class="q-mb-sm q-mt-xl">
+          <div class="edit_title">{{ $t("kyc_common.backend_kyc_upload") }}</div>
         </div>
-      </q-card-section>
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("kyc_common.backend_kyc_upload") }}</div>
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md">
-          <div class="col-3" v-for="(imgitem, index) in formData.img" :key="index">
-            <div class="q-mr-md">
-              <PreviewImage
-                :parentImage="formData.img[index].img"
-                :defaultImage="addKycDefault()"
-                :aspectRatio="'212/120'"
-                :max-file-size="2097152"
-                @update:modelValue="updateListImgUrl($event, index)"
-                imageToBase64
-              />
-            </div>
-            <div class="col q-mr-md q-pt-md text-left">
-              <div class="img_tool">
-                <div class="left-btn">
-                  <span v-if="formData.img[index].img === ''">*{{ $t("common.Image2mb") }}</span>
-                  <q-btn v-else outline color="main-color" @click="onShow(index)">
-                    {{ $t("common.check") }}
-                    <q-icon class="q-ml-xs" size="xs" name="visibility" />
-                  </q-btn>
-                </div>
-                <div class="right-btn">
-                  <q-btn outline color="deep-orange" @click="removePic(index)">
-                    {{ $t("btn.remove") }}
-                    <q-icon class="q-ml-xs" size="xs" name="delete_outline" />
-                  </q-btn>
+        <div class="q-pt-md">
+          <div class="row">
+            <div class="col-3 kyc-edit" v-for="(imgitem, index) in formData.img" :key="index">
+              <div class="">
+                <PreviewImage
+                  :parentImage="formData.img[index].img"
+                  :defaultImage="addKycDefault()"
+                  :aspectRatio="'320/100'"
+                  :max-file-size="2097152"
+                  @update:modelValue="updateListImgUrl($event, index)"
+                  imageToBase64
+                  style="width: 340px"
+                />
+              </div>
+              <span v-if="formData.img[index].img === ''">*{{ $t("common.Image2mb") }}</span>
+
+              <div class="col q-mr-md q-pt-sm text-left">
+                <div class="img_tool">
+                  <div class="left-btn">
+                    <q-btn v-if="formData.img[index].img !== ''" class="q-mr-md btns btn-green" @click="onShow(index)">
+                      {{ $t("common.check") }}
+                    </q-btn>
+                    <q-btn class="btns btn-pink" @click="removePic(index)">
+                      {{ $t("btn.remove") }}
+                    </q-btn>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </q-card-section>
-
+      </div>
       <!-- 帳戶狀態表單 -->
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="form"
-        :columns="tableColumn"
-        row-key="id"
-        table-header-class="bg-success"
-      >
-        <template #header="props">
-          <q-tr>
-            <q-th>{{ props.cols[0].label }}</q-th>
+      <div class="member_table">
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="form"
+          :columns="tableColumn"
+          row-key="id"
+          class="table_v2"
+        >
+          <template #header="props">
+            <q-tr>
+              <q-th>{{ props.cols[0].label }}</q-th>
 
-            <q-th>{{ props.cols[1].label }}</q-th>
+              <q-th>{{ props.cols[1].label }}</q-th>
 
-            <q-th>{{ props.cols[2].label }}</q-th>
+              <q-th>{{ props.cols[2].label }}</q-th>
 
-            <q-th>{{ props.cols[3].label }}</q-th>
+              <q-th>{{ props.cols[3].label }}</q-th>
 
-            <q-th>{{ props.cols[4].label }}</q-th>
+              <q-th>{{ props.cols[4].label }}</q-th>
 
-            <q-th>{{ props.cols[5].label }}</q-th>
+              <q-th>{{ props.cols[5].label }}</q-th>
 
-            <q-th
-              >{{ props.cols[6].label }}<q-btn icon="content_copy" size="sm" flat dense @click="onCopy(props.cols[6])"
-            /></q-th>
-          </q-tr>
-        </template>
-        <template #body="props">
-          <q-tr>
-            <q-td key="registration_time" :props="props">
-              {{ props.row.registration_time }}
-            </q-td>
-            <q-td key="way_to_register" :props="props">
-              {{ props.row.way_to_register }}
-            </q-td>
-            <q-td key="last_login_time" :props="props">
-              {{ props.row.last_login_time }}
-            </q-td>
-            <q-td key="last_ip" :props="props">
-              {{ props.row.last_ip }}
-            </q-td>
-            <q-td key="last_deposit_time" :props="props">
-              {{ props.row.last_deposit_time }}
-            </q-td>
-            <q-td key="last_withdrawal_time" :props="props">
-              {{ props.row.last_withdrawal_time }}
-            </q-td>
-            <q-td key="referral_code" :props="props">
-              <span id="referral_code">{{ props.row.referral_code }}</span>
-            </q-td>
-          </q-tr>
-        </template>
-      </q-table>
-
+              <q-th
+                >{{ props.cols[6].label
+                }}<q-btn icon="content_copy" size="sm" flat dense @click="onCopy(props.cols[6])"
+              /></q-th>
+            </q-tr>
+          </template>
+          <template #body="props">
+            <q-tr>
+              <q-td key="registration_time" :props="props">
+                {{ props.row.registration_time }}
+              </q-td>
+              <q-td key="way_to_register" :props="props">
+                {{ props.row.way_to_register }}
+              </q-td>
+              <q-td key="last_login_time" :props="props">
+                {{ props.row.last_login_time }}
+              </q-td>
+              <q-td key="last_ip" :props="props">
+                {{ props.row.last_ip }}
+              </q-td>
+              <q-td key="last_deposit_time" :props="props">
+                {{ props.row.last_deposit_time }}
+              </q-td>
+              <q-td key="last_withdrawal_time" :props="props">
+                {{ props.row.last_withdrawal_time }}
+              </q-td>
+              <q-td key="referral_code" :props="props">
+                <span id="referral_code">{{ props.row.referral_code }}</span>
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
       <!-- 首存表單 -->
-      <q-table
-        class="q-mt-md"
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="firstDeposit"
-        :columns="firstDepositTableColumn"
-        row-key="id"
-        table-header-class="bg-success"
-      >
-        <template #body="props">
-          <q-tr>
-            <q-td key="currency_id" :props="props">
-              {{ CURRENCY_TYPE.Enums[props.row.currency_id as CURRENCY_TYPE.Enums] }}
-            </q-td>
-            <q-td key="first_deposit_at" :props="props">
-              {{ genTimeFormat(props.row.first_deposit_at, "yyyy-MM-dd HH:mm:ss") }}
-            </q-td>
-            <q-td key="actual_amount" :props="props">
-              {{ props.row.actual_amount }}
-            </q-td>
-          </q-tr>
-        </template>
-      </q-table>
-
+      <div class="member_table">
+        <q-table
+          class="q-mt-md table_v2"
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="firstDeposit"
+          :columns="firstDepositTableColumn"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td key="currency_id" :props="props">
+                {{ CURRENCY_TYPE.Enums[props.row.currency_id as CURRENCY_TYPE.Enums] }}
+              </q-td>
+              <q-td key="first_deposit_at" :props="props">
+                {{ genTimeFormat(props.row.first_deposit_at, "yyyy-MM-dd HH:mm:ss") }}
+              </q-td>
+              <q-td key="actual_amount" :props="props">
+                {{ props.row.actual_amount }}
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
       <!-- 當前餘額 -->
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("common.current_balance") }}</div>
-      </q-card-section>
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="currency"
-        :columns="balanceTableColumn"
-        row-key="currency"
-        table-header-class="bg-success"
-      >
-        <template #body="props">
-          <q-tr :props="props">
-            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
-            </q-td>
-          </q-tr>
-        </template>
-      </q-table>
-
+      <div class="member_table">
+        <q-card-section class="q-pb-xs">
+          <div class="edit_title q-mb-md">{{ $t("common.current_balance") }}</div>
+        </q-card-section>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="currency"
+          :columns="balanceTableColumn"
+          row-key="currency"
+          class="table_v2"
+        >
+          <template #body="props">
+            <q-tr :props="props">
+              <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+                {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
       <!-- 當前稽核 -->
-      <q-card-section class="q-pb-xs" v-if="!siteStore.isCredit">
-        <div class="text-h6 text-bold">{{ $t("common.current_audit") }}</div>
-      </q-card-section>
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="currentAuditcurrency"
-        :columns="balanceTableColumn"
-        row-key="currency"
-        table-header-class="bg-success"
-        v-if="!siteStore.isCredit"
-      >
-        <template #body="props">
-          <q-tr :props="props">
-            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
-            </q-td>
-          </q-tr>
-        </template>
-      </q-table>
-
+      <div class="member_table">
+        <q-card-section class="q-pb-xs" v-if="!siteStore.isCredit">
+          <div class="edit_title q-mb-md">{{ $t("common.current_audit") }}</div>
+        </q-card-section>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="currentAuditcurrency"
+          :columns="balanceTableColumn"
+          row-key="currency"
+          v-if="!siteStore.isCredit"
+          class="table_v2"
+        >
+          <template #body="props">
+            <q-tr :props="props">
+              <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+                {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
       <!-- 代理額度 -->
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("common.agent_quota") }}</div>
-      </q-card-section>
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="agentQuota"
-        :columns="balanceTableColumn"
-        row-key="currency"
-        table-header-class="bg-success"
-      >
-        <template #body="props">
-          <q-tr :props="props">
-            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
-              {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
-            </q-td>
-          </q-tr>
-        </template>
-      </q-table>
+      <div class="member_table">
+        <q-card-section class="q-pb-xs">
+          <div class="edit_title q-mb-md">{{ $t("common.agent_quota") }}</div>
+        </q-card-section>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="agentQuota"
+          :columns="balanceTableColumn"
+          row-key="currency"
+          class="table_v2"
+        >
+          <template #body="props">
+            <q-tr :props="props">
+              <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+                {{ col.name !== "wallet_type" ? moneyFormat(props.row[col.name]) : props.row[col.name] }}
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
 
       <q-card-actions class="action-btns" :style="{ width: elementWidth + 'px' }" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" type="reset">
@@ -461,7 +474,7 @@
               :rows="currency"
               :columns="optColumn"
               row-key="id"
-              table-header-class="bg-success"
+              class="table_v2"
             >
               <template #body="props">
                 <q-tr :props="props">
@@ -528,6 +541,7 @@
   import { useUserInfo } from "src/hook/useUserInfo"
 
   import { CURRENCY_TYPE } from "@/utils/constants"
+  import exclusionDateTimePicker from "./component/exclusionDateTimePicker.vue"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -588,7 +602,10 @@
       kycs: [],
       approval_status: 0,
       is_member_agent: 0,
-      deposit_enabled: false
+      deposit_enabled: false,
+      withdraw_enabled: false,
+      is_sub_ad: false,
+      member_exclusion_at: 0
     }
   ])
 
@@ -694,6 +711,8 @@
 
         formData.self_exclusion_at = data.self_exclusion_at
 
+        formData.member_exclusion_at = data.member_exclusion_at
+        //formData.member_exclusion_at = 1753070400000
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.referral_code = data?.referral_code ?? ""
@@ -756,6 +775,7 @@
         formData.kycs = data.kycs
         formData.approval_status = data.approval_status
         formData.deposit_enabled = data.deposit_enabled
+        formData.withdraw_enabled = data.withdraw_enabled
 
         //圖片相關
         formData.img =
@@ -775,6 +795,8 @@
             created_by: 0
           })
         }
+
+        formData.is_sub_ad = data.is_sub_ad ? data.is_sub_ad : ""
       })
       .catch((e: any) => {
         console.log(e)
@@ -955,7 +977,9 @@
       approval_status: formData.approval_status,
       self_exclusion_at: formData.self_exclusion_at,
       is_member_agent: formData.is_member_agent,
-      deposit_enabled: formData.deposit_enabled
+      deposit_enabled: formData.deposit_enabled,
+      withdraw_enabled: formData.withdraw_enabled,
+      member_exclusion_at: formData.member_exclusion_at
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
@@ -1078,7 +1102,7 @@
   }
 
   // 自主停用狀態時間
-  const formattedDate = computed<string>(() => {
+  /* const formattedDate = computed<string>(() => {
     return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY-MM-DD") : ""
   })
 
@@ -1094,6 +1118,37 @@
     maxDate.setHours(23, 59, 59, 0)
 
     return formData.self_exclusion_at ? formData.self_exclusion_at >= Math.floor(maxDate.getTime() / 1000) : false
+  }*/
+
+  // 玩家自我排除
+
+  const playerFormattedDateDisplay = computed(() => {
+    return formData.member_exclusion_at
+      ? date.formatDate(formData.member_exclusion_at * 1000, "YYYY-MM-DD HH:mm:ss")
+      : ""
+  })
+
+  // 控制元件綁定值
+  const selectedDate = ref<string>("")
+  const hour = ref<number>(23)
+  const minute = ref<number>(59)
+  const second = ref<number>(59)
+
+  const hours = Array.from({ length: 24 }, (_, i) => i)
+  const minutes = Array.from({ length: 60 }, (_, i) => i)
+  const seconds = Array.from({ length: 60 }, (_, i) => i)
+
+  const applyDateTime = () => {
+    if (!selectedDate.value) return
+    const [year, month, day] = selectedDate.value.split("-").map(Number)
+    const d = new Date(year, month - 1, day, hour.value, minute.value, second.value)
+    formData.member_exclusion_at = Math.floor(d.getTime() / 1000)
+  }
+  // 是否還在排除期內
+  const isPlayerSelfExcluded = () => {
+    let maxDate = new Date()
+    maxDate.setHours(23, 59, 59, 0)
+    return formData.member_exclusion_at ? formData.member_exclusion_at >= Math.floor(maxDate.getTime() / 1000) : false
   }
 </script>
 
@@ -1170,12 +1225,42 @@
     }
   }
   .action-btns {
-    background: #fff;
+    background: #eff7ff;
     position: fixed;
-    bottom: 1.875rem;
+    bottom: 0;
     z-index: 1;
   }
-  .editWrapper {
+  .editWrapper_v2 {
     padding-bottom: 72px;
+  }
+
+  .member_edit {
+    background: #fcf8ff;
+    border-radius: 10px;
+    width: 98%;
+    margin-left: 1%;
+    margin-top: 1%;
+    padding-bottom: 1%;
+    .q-card {
+      padding-top: 0px !important;
+    }
+    .kyc-edit {
+      width: 360px;
+      height: 190px;
+      padding: 10px;
+      gap: 10px;
+      border-radius: 4px;
+      border-width: 1px;
+      margin-right: 2%;
+      margin-bottom: 1%;
+    }
+  }
+  .member_table {
+    width: 98%;
+    margin-left: 1%;
+    margin-top: 1%;
+  }
+  .p-none {
+    padding: 0;
   }
 </style>

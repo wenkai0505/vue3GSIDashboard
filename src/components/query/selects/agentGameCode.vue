@@ -1,5 +1,8 @@
 <template>
   <!-- 會員標籤 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.product") }}
+  </p>
   <q-select
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
@@ -10,7 +13,6 @@
     rounded
     clearable
     emit-value
-    :label="$t('query_params.product')"
     :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
     :options="dropdownData.list"
     :option-disable="(item) => item.value === -1"
@@ -35,7 +37,9 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { GAME_TYPE } from "@/utils/constants"
   import { getAgentProductList } from "@/api/report"
+  import { useI18n } from "vue-i18n"
 
+  const { t } = useI18n()
   const queryStore = useQueryStore()
 
   const props = defineProps({

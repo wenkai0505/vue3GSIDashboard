@@ -2,8 +2,9 @@
   <div class="q-px-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-card-section class="q-pa-none">
-        <div class="text-h5 text-bold text-dark">
-          {{ $t("common.edit_member_account") }} <span style="color: blue">({{ memberAccount }})</span>
+        <div class="h1-bold bold text-center">
+          <span style="color: rgba(21, 42, 76, 1)">{{ $t("common.edit_member_account") }}</span>
+          <span style="color: rgba(8, 110, 255, 1)">({{ memberAccount }})</span>
         </div>
 
         <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
@@ -14,7 +15,7 @@
               content-class="tabsMenu"
               indicator-color="transparent"
               active-color="white"
-              active-bg-color="main-color"
+              active-bg-color="edit-color"
               align="left"
             >
               <q-route-tab

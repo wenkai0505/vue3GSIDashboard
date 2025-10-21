@@ -1,17 +1,18 @@
 <template>
-  <q-markup-table square>
-    <thead class="bg-success">
-      <tr>
-        <th v-for="item in tableColumn">{{ item.label }}</th>
-      </tr>
-    </thead>
-    <!-- disabled => 讓整行不能拉取 -->
-    <VueDraggableNext class="drag-container" :list="tableData" tag="tbody" :disabled="disabledDrag" @end="onDragEnd">
-      <tr v-for="item in tableData">
-        <td>
-          {{ item.id }}
-          <!-- TODO: 沒有api, 隱藏功能。事件判斷drag status -->
-          <!-- <q-icon
+  <div class="table-container">
+    <q-markup-table square>
+      <thead class="bg-success">
+        <tr>
+          <th v-for="item in tableColumn">{{ item.label }}</th>
+        </tr>
+      </thead>
+      <!-- disabled => 讓整行不能拉取 -->
+      <VueDraggableNext class="drag-container" :list="tableData" tag="tbody" :disabled="disabledDrag" @end="onDragEnd">
+        <tr v-for="item in tableData">
+          <td>
+            {{ item.id }}
+            <!-- TODO: 沒有api, 隱藏功能。事件判斷drag status -->
+            <!-- <q-icon
             name="menu"
             class="drag-icon"
             @mouseenter="disabledDrag = false"
@@ -19,16 +20,16 @@
             @touchstart="disabledDrag = false"
             @touchend="disabledDrag = true"
           /> -->
-        </td>
-        <td>{{ item.name }}</td>
-        <td>
-          {{ $t(FUND_METHOD_TYPE.I18nKeys[item.type as FUND_METHOD_TYPE.Enums]) }}
-        </td>
-        <td>{{ $t(CURRENCY_TYPE.I18nKeys[item.currency as CURRENCY_TYPE.Enums]) }}</td>
-        <td>
-          {{ $t(transferServiceType(item)) }}
-        </td>
-        <!-- <td>
+          </td>
+          <td>{{ item.name }}</td>
+          <td>
+            {{ $t(FUND_METHOD_TYPE.I18nKeys[item.type as FUND_METHOD_TYPE.Enums]) }}
+          </td>
+          <td>{{ $t(CURRENCY_TYPE.I18nKeys[item.currency as CURRENCY_TYPE.Enums]) }}</td>
+          <td>
+            {{ $t(transferServiceType(item)) }}
+          </td>
+          <!-- <td>
           <span
             v-if="
               [FUND_METHOD_TYPE.Enums.ThirdPartyPayment, FUND_METHOD_TYPE.Enums.CryptoWalletThird].includes(item.type)
@@ -38,42 +39,69 @@
           </span>
           <span v-else>-</span>
         </td> -->
-        <td>
-          <q-toggle
-            v-model="item.display"
-            :disable="!permission.edit"
-            color="green"
-            @update:model-value="updateGatewayStatus($event, item.id)"
-          />
-        </td>
-        <td v-if="permission.edit">
-          <div class="row">
-            <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
-              {{ $t("btn.edit") }}
-            </q-btn>
-            <q-btn
-              v-if="
-                item.type === FUND_METHOD_TYPE.Enums.MoneyTransfer || item.type === FUND_METHOD_TYPE.Enums.CryptoWallet
-              "
-              flat
-              fab-mini
-              color="red"
-              @click="onDelete(item)"
-            >
-              {{ $t("common.delete") }}
-            </q-btn>
-          </div>
-        </td>
-      </tr>
-    </VueDraggableNext>
-    <!-- 查無資料 -->
-    <template v-if="!tableData.length">
-      <tr>
-        <td colspan="8" class="text-center">{{ $t("common.no_data") }}</td>
-      </tr>
-      <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
-    </template>
-  </q-markup-table>
+          <td>
+            <q-toggle
+              v-model="item.display"
+              :disable="!permission.edit"
+              color="green"
+              @update:model-value="updateGatewayStatus($event, item.id)"
+            />
+          </td>
+          <td v-if="permission.edit">
+            <div class="row">
+              <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
+                {{ $t("btn.edit") }}
+              </q-btn>
+              <q-btn
+                v-if="
+                  [FUND_METHOD_TYPE.Enums.ThirdPartyPayment, FUND_METHOD_TYPE.Enums.CryptoWalletThird].includes(
+                    item.type
+                  )
+                "
+              >
+                {{ $t(item.operational_status ? "table_header.active" : "table_header.inactive") }}
+              </q-btn>
+              <span v-else>-</span>
+            </div>
+          </td>
+          <td>
+            <q-toggle
+              v-model="item.display"
+              :disable="!permission.edit"
+              color="green"
+              @update:model-value="updateGatewayStatus($event, item.id)"
+            />
+          </td>
+          <td v-if="permission.edit">
+            <div class="row">
+              <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
+                <q-icon name="edit" />
+              </q-btn>
+              <q-btn
+                v-if="
+                  item.type === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
+                  item.type === FUND_METHOD_TYPE.Enums.CryptoWallet
+                "
+                flat
+                fab-mini
+                color="red"
+                @click="onDelete(item)"
+              >
+                <q-icon name="delete" />
+              </q-btn>
+            </div>
+          </td>
+        </tr>
+      </VueDraggableNext>
+      <!-- 查無資料 -->
+      <template v-if="!tableData.length">
+        <tr>
+          <td colspan="8" class="text-center">{{ $t("common.no_data") }}</td>
+        </tr>
+        <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+      </template>
+    </q-markup-table>
+  </div>
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
 </template>

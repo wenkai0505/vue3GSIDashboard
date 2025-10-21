@@ -3,77 +3,80 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="amber-9" @click="onAddTimes()">
+          <q-btn class="add-times-btn" unelevated color="green" @click="onAddTimes()">
             {{ $t("btn.add_times") }}
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="bonus_code" :props="props">
-                {{ props.row.bonus_code }}
-              </q-td>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY.I18nKeys[props.row.currency_id as CURRENCY.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="status" :props="props">
-                {{ $t(FREE_ROUND_STATUS.I18nKeys[props.row.status as FREE_ROUND_STATUS.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="product_name" :props="props">
-                {{ props.row.product_name }}
-              </q-td>
-              <q-td key="game_name" :props="props">
-                {{ props.row.game_name }}
-              </q-td>
-              <q-td key="rounds" :props="props">
-                {{ props.row.rounds }}
-              </q-td>
-              <q-td key="rounds_played" :props="props">
-                {{ props.row.rounds_played }}
-              </q-td>
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
-              </q-td>
-              <q-td key="begin_date" :props="props">
-                {{ genTimeFormat(props.row.begin_date * 1000, "yyyy-MM-dd HH:mm:ss") }} ~ <br />
-                {{ genTimeFormat(props.row.end_date * 1000, "yyyy-MM-dd HH:mm:ss") }}
-              </q-td>
-              <q-td key="update_at" :props="props">
-                {{ props.row.update_at ? genTimeFormat(props.row.update_at * 1000, "yyyy-MM-dd HH:mm:ss") : "-" }}
-              </q-td>
-              <q-td key="created_at" :props="props">
-                {{ props.row.created_at ? genTimeFormat(props.row.created_at * 1000, "yyyy-MM-dd HH:mm:ss") : "-" }}
-              </q-td>
-              <q-td key="update_by" :props="props">
-                {{ props.row.update_by }}
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn
-                  :disable="props.row.status !== FREE_ROUND_STATUS.Enums.Active"
-                  color="negative"
-                  @click="handleDelete(props.row.bonus_code)"
-                  >{{ $t("btn.cancel") }}</q-btn
-                >
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="bonus_code" :props="props">
+                  {{ props.row.bonus_code }}
+                </q-td>
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY.I18nKeys[props.row.currency_id as CURRENCY.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="status" :props="props">
+                  {{ $t(FREE_ROUND_STATUS.I18nKeys[props.row.status as FREE_ROUND_STATUS.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="product_name" :props="props">
+                  {{ props.row.product_name }}
+                </q-td>
+                <q-td key="game_name" :props="props">
+                  {{ props.row.game_name }}
+                </q-td>
+                <q-td key="rounds" :props="props">
+                  {{ props.row.rounds }}
+                </q-td>
+                <q-td key="rounds_played" :props="props">
+                  {{ props.row.rounds_played }}
+                </q-td>
+                <q-td key="remark" :props="props">
+                  {{ props.row.remark }}
+                </q-td>
+                <q-td key="begin_date" :props="props">
+                  {{ genTimeFormat(props.row.begin_date * 1000, "yyyy-MM-dd HH:mm:ss") }} ~ <br />
+                  {{ genTimeFormat(props.row.end_date * 1000, "yyyy-MM-dd HH:mm:ss") }}
+                </q-td>
+                <q-td key="update_at" :props="props">
+                  {{ props.row.update_at ? genTimeFormat(props.row.update_at * 1000, "yyyy-MM-dd HH:mm:ss") : "-" }}
+                </q-td>
+                <q-td key="created_at" :props="props">
+                  {{ props.row.created_at ? genTimeFormat(props.row.created_at * 1000, "yyyy-MM-dd HH:mm:ss") : "-" }}
+                </q-td>
+                <q-td key="update_by" :props="props">
+                  {{ props.row.update_by }}
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn
+                    :disable="props.row.status !== FREE_ROUND_STATUS.Enums.Active"
+                    color="negative"
+                    flat
+                    @click="handleDelete(props.row.bonus_code)"
+                    >{{ $t("btn.cancel") }}</q-btn
+                  >
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
     <AddFreeRoundTimes />
@@ -278,3 +281,15 @@
     eventbus.emit("handleAddFreeRoundTimesShow", true)
   }
 </script>
+
+<style lang="scss" scoped>
+  .add-times-btn {
+    font-size: 14px;
+  }
+
+  .table-container {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #fff;
+  }
+</style>

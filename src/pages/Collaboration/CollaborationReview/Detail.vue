@@ -1,61 +1,63 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
+  <SubPage :action-label-i18n-key="'common.detail'" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- 帳號 -->
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 帳號 -->
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
 
-              <!-- 註冊時間 -->
-              <q-td key="registered_at" :props="props">
-                {{ genTimeFormat(props.row.registered_at, "yyyy-MM-dd HH:mm") }}
-              </q-td>
+                <!-- 註冊時間 -->
+                <q-td key="registered_at" :props="props">
+                  {{ genTimeFormat(props.row.registered_at, "yyyy-MM-dd HH:mm") }}
+                </q-td>
 
-              <!-- currency -->
-              <q-td key="currency_id" :props="props">
-                {{ props.row.currency_code }}
-              </q-td>
-              <!-- 累計存款金額 -->
-              <q-td key="deposit_amount" :props="props">
-                {{ moneyFormat(props.row.deposit_amount, 2) }}
-              </q-td>
-              <!-- 有效投注金額 -->
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }} {{ props.row.currency_code }}
-              </q-td>
-              <!-- 獲得返水 -->
-              <q-td key="rebate_amount" :props="props">
-                {{ moneyFormat(props.row.rebate_amount, 2) }}
-              </q-td>
-              <!-- 獲得優惠贈金 -->
-              <q-td key="promotion_amount" :props="props">
-                {{ moneyFormat(props.row.promotion_amount, 2) }}
-              </q-td>
-              <!-- 金流手續費 -->
-              <q-td key="payment_fee_amount" :props="props">
-                {{ moneyFormat(props.row.payment_fee_amount, 2) }}
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- currency -->
+                <q-td key="currency_id" :props="props">
+                  {{ props.row.currency_code }}
+                </q-td>
+                <!-- 累計存款金額 -->
+                <q-td key="deposit_amount" :props="props">
+                  {{ moneyFormat(props.row.deposit_amount, 2) }}
+                </q-td>
+                <!-- 有效投注金額 -->
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }} {{ props.row.currency_code }}
+                </q-td>
+                <!-- 獲得返水 -->
+                <q-td key="rebate_amount" :props="props">
+                  {{ moneyFormat(props.row.rebate_amount, 2) }}
+                </q-td>
+                <!-- 獲得優惠贈金 -->
+                <q-td key="promotion_amount" :props="props">
+                  {{ moneyFormat(props.row.promotion_amount, 2) }}
+                </q-td>
+                <!-- 金流手續費 -->
+                <q-td key="payment_fee_amount" :props="props">
+                  {{ moneyFormat(props.row.payment_fee_amount, 2) }}
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

@@ -14,25 +14,25 @@
           </q-btn>
           <span style="align-items: center" class="q-flex"> {{ $t("common.sure_to_distribute_all_tip") }}</span>
         </div> -->
-
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-        >
-          <!-- 勾選框 -->
-          <!-- <template #header-cell-checkbox v-if="permission.edit">
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+          >
+            <!-- 勾選框 -->
+            <!-- <template #header-cell-checkbox v-if="permission.edit">
             <q-th>
               <q-checkbox v-model="isSelectedAll" dense dark />
             </q-th>
           </template> -->
-          <template #body="props">
-            <q-tr>
-              <!-- 勾選框 -->
-              <!-- <q-td v-if="permission.edit" class="text-center">
+            <template #body="props">
+              <q-tr>
+                <!-- 勾選框 -->
+                <!-- <q-td v-if="permission.edit" class="text-center">
                 <q-checkbox
                   v-model="selection.list"
                   :val="props.row"
@@ -41,106 +41,107 @@
                   :disable="props.row.status !== COLLABORATION_DISTRIBUTION_STATUS.Enums.NotDistributed"
                 />
               </q-td> -->
-              <!-- 結算週期 -->
-              <q-td key="started_at" :props="props">
-                {{ genTimeFormat(props.row.started_at, "yyyy-MM-dd") }}~{{
-                  genTimeFormat(props.row.ended_at, "yyyy-MM-dd")
-                }}
-              </q-td>
-              <!-- 會員帳號 -->
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <!-- 等級 -->
-              <q-td key="level" :props="props"> LV {{ props.row.level }} </q-td>
+                <!-- 結算週期 -->
+                <q-td key="started_at" :props="props">
+                  {{ genTimeFormat(props.row.started_at, "yyyy-MM-dd") }}~{{
+                    genTimeFormat(props.row.ended_at, "yyyy-MM-dd")
+                  }}
+                </q-td>
+                <!-- 會員帳號 -->
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <!-- 等級 -->
+                <q-td key="level" :props="props"> LV {{ props.row.level }} </q-td>
 
-              <!-- 活躍會員人數 -->
-              <q-td key="active_member_count" :props="props">
-                <span
-                  v-if="props.row.active_member_count > 0"
-                  class="text-blue cursor-pointer"
-                  @click="onAction(props.row)"
-                  >{{ props.row.active_member_count }}</span
-                >
-                <span v-else>{{ props.row.active_member_count }}</span>
-              </q-td>
+                <!-- 活躍會員人數 -->
+                <q-td key="active_member_count" :props="props">
+                  <span
+                    v-if="props.row.active_member_count > 0"
+                    class="text-blue cursor-pointer"
+                    @click="onAction(props.row)"
+                    >{{ props.row.active_member_count }}</span
+                  >
+                  <span v-else>{{ props.row.active_member_count }}</span>
+                </q-td>
 
-              <!-- 幣別 -->
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <!-- 淨利 -->
-              <q-td key="net_profit" :props="props">
-                {{ moneyFormat(props.row.net_profit, 2) }}
-              </q-td>
-              <!-- 獲得返水 -->
-              <q-td key="rebate_amount" :props="props">
-                {{ moneyFormat(props.row.rebate_amount, 2) }}
-              </q-td>
-              <!-- 獲得優惠贈金 -->
-              <q-td key="promotion_amount" :props="props">
-                {{ moneyFormat(props.row.promotion_amount, 2) }}
-              </q-td>
-              <!-- 金流手續費 -->
-              <q-td key="payment_fee_amount" :props="props">
-                {{ moneyFormat(props.row.payment_fee_amount, 2) }}
-              </q-td>
-              <!-- 管理費 -->
-              <q-td key="platform_fee_amount" :props="props">
-                {{ moneyFormat(props.row.platform_fee_amount, 2) }}
-              </q-td>
-              <!-- 返佣 -->
-              <q-td key="collab_rebate_amount" :props="props">
-                {{ moneyFormat(props.row.collab_rebate_amount, 2) }}
-              </q-td>
-              <!-- 派發方式 -->
-              <q-td key="auto_payout" :props="props">
-                {{
-                  $t(
-                    COLLABORATION_REWARD_TYPE.I18nKeys[props.row.auto_payout as COLLABORATION_REWARD_TYPE.Enums] ||
-                      "common.unknow"
-                  )
-                }}
-              </q-td>
-              <!-- 標籤 -->
-              <q-td key="label_count" :props="props">
-                {{ props.row.label_count }}
-              </q-td>
-              <!-- 原因 -->
-              <q-td key="reason" :props="props">
-                {{ $t(AUTO_PAYOUT_REASON.I18nKeys[props.row.reason as AUTO_PAYOUT_REASON.Enums] || "") }}
-              </q-td>
-              <!-- 狀態 -->
-              <q-td key="status" :props="props">
-                {{
-                  $t(
-                    COLLABORATION_DISTRIBUTION_STATUS.I18nKeys[
-                      props.row.status as COLLABORATION_DISTRIBUTION_STATUS.Enums
-                    ] || "common.unknow"
-                  )
-                }}
-              </q-td>
-              <!-- 操作 -->
-              <q-td key="actions" :props="props" v-if="permission.edit">
-                <!-- Disabled when distrubution status not equal to not distributed  -->
-                <q-btn
-                  :disable="props.row.status !== 0"
-                  color="green"
-                  class="q-mr-xs"
-                  @click="onDistribute(props.row)"
-                  >{{ $t("btn.distribute") }}</q-btn
-                >
-                <q-btn color="red" :disable="props.row.status !== 0" @click="onReject(props.row)">{{
-                  $t("btn.reject")
-                }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+                <!-- 幣別 -->
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <!-- 淨利 -->
+                <q-td key="net_profit" :props="props">
+                  {{ moneyFormat(props.row.net_profit, 2) }}
+                </q-td>
+                <!-- 獲得返水 -->
+                <q-td key="rebate_amount" :props="props">
+                  {{ moneyFormat(props.row.rebate_amount, 2) }}
+                </q-td>
+                <!-- 獲得優惠贈金 -->
+                <q-td key="promotion_amount" :props="props">
+                  {{ moneyFormat(props.row.promotion_amount, 2) }}
+                </q-td>
+                <!-- 金流手續費 -->
+                <q-td key="payment_fee_amount" :props="props">
+                  {{ moneyFormat(props.row.payment_fee_amount, 2) }}
+                </q-td>
+                <!-- 管理費 -->
+                <q-td key="platform_fee_amount" :props="props">
+                  {{ moneyFormat(props.row.platform_fee_amount, 2) }}
+                </q-td>
+                <!-- 返佣 -->
+                <q-td key="collab_rebate_amount" :props="props">
+                  {{ moneyFormat(props.row.collab_rebate_amount, 2) }}
+                </q-td>
+                <!-- 派發方式 -->
+                <q-td key="auto_payout" :props="props">
+                  {{
+                    $t(
+                      COLLABORATION_REWARD_TYPE.I18nKeys[props.row.auto_payout as COLLABORATION_REWARD_TYPE.Enums] ||
+                        "common.unknow"
+                    )
+                  }}
+                </q-td>
+                <!-- 標籤 -->
+                <q-td key="label_count" :props="props">
+                  {{ props.row.label_count }}
+                </q-td>
+                <!-- 原因 -->
+                <q-td key="reason" :props="props">
+                  {{ $t(AUTO_PAYOUT_REASON.I18nKeys[props.row.reason as AUTO_PAYOUT_REASON.Enums] || "") }}
+                </q-td>
+                <!-- 狀態 -->
+                <q-td key="status" :props="props">
+                  {{
+                    $t(
+                      COLLABORATION_DISTRIBUTION_STATUS.I18nKeys[
+                        props.row.status as COLLABORATION_DISTRIBUTION_STATUS.Enums
+                      ] || "common.unknow"
+                    )
+                  }}
+                </q-td>
+                <!-- 操作 -->
+                <q-td key="actions" :props="props" v-if="permission.edit">
+                  <!-- Disabled when distrubution status not equal to not distributed  -->
+                  <q-btn
+                    :disable="props.row.status !== 0"
+                    color="green"
+                    class="q-mr-xs"
+                    @click="onDistribute(props.row)"
+                    >{{ $t("btn.distribute") }}</q-btn
+                  >
+                  <q-btn color="red" :disable="props.row.status !== 0" @click="onReject(props.row)">{{
+                    $t("btn.reject")
+                  }}</q-btn>
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

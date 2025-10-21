@@ -360,6 +360,8 @@ export type IQueryConfig = {
 
   /**總代產品*/
   useAgentGameCode?: boolean
+  /*啟用意象標籤 */
+  useIntent?: boolean
 
   [key: string]:
     | boolean
@@ -466,6 +468,7 @@ export type IQueryParams = {
   prizeType?: number
   warningStatus?: number
   warningType?: number
+  intent?: CONSTANTS.INTENT.Enums
   [key: string]:
     | string
     | string[]

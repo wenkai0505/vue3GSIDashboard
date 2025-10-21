@@ -1,63 +1,72 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
     <q-card-section align="center" class="add-account">
-      <div class="row q-col-gutter-md">
+      <div class="row q-col-gutter-lg">
         <div class="col-6">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.account") }}</div>
-          <q-input v-model="form.account" outlined square :placeholder="$t('common.please_enter_account')" />
+          <p class="text-left q-mb-xs">{{ $t("table_header.account") }}</p>
+          <q-input
+            v-model="form.account"
+            outlined
+            :placeholder="$t('common.please_enter_account')"
+            class="default-input"
+          />
         </div>
         <div class="col-6">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.password") }}</div>
+          <p class="text-left q-mb-xs">{{ $t("table_header.password") }}</p>
           <q-input
             v-model="form.password"
             outlined
-            square
             type="password"
             :placeholder="$t('step_input_tip.member_pw')"
+            class="default-input"
           />
         </div>
         <div class="col-6">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.name") }}</div>
-          <q-input v-model="form.name" outlined square :placeholder="$t('common.please_enter_name')" />
+          <p class="text-left q-mb-xs">{{ $t("table_header.name") }}</p>
+          <q-input v-model="form.name" outlined :placeholder="$t('common.please_enter_name')" class="default-input" />
         </div>
         <div class="col-6">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.phone_number") }}</div>
-          <q-input v-model="form.phone" outlined square :placeholder="$t('common.please_enter_phone')" />
+          <p class="text-left q-mb-xs">{{ $t("table_header.phone_number") }}</p>
+          <q-input v-model="form.phone" outlined :placeholder="$t('common.please_enter_phone')" class="default-input" />
         </div>
         <div class="col-6">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.email") }}</div>
-          <q-input v-model="form.email" outlined square :placeholder="$t('common.please_enter_email')" />
+          <p class="text-left q-mb-xs">{{ $t("table_header.email") }}</p>
+
+          <q-input v-model="form.email" outlined :placeholder="$t('common.please_enter_email')" class="default-input" />
         </div>
         <div class="col-12">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.remark") }}</div>
-          <q-input
-            v-model="form.remark"
-            outlined
-            square
-            type="textarea"
-            :placeholder="$t('common.please_enter_content')"
-          />
+          <p class="text-left q-mb-xs">{{ $t("table_header.remark") }}</p>
+
+          <q-input v-model="form.remark" outlined type="textarea" :placeholder="$t('common.please_enter_content')" />
         </div>
         <div class="col-4 column items-start">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.enable_or_disable") }}</div>
+          <p class="text-left q-mb-xs">{{ $t("table_header.enable_or_disable") }}</p>
+
           <q-btn-toggle
+            class="btn_toggle_style"
             v-model="form.enabled"
-            toggle-color="main-color"
             :options="[
               { label: $t('common.enable'), value: true },
               { label: $t('common.disable'), value: false }
             ]"
+            toggle-color="primary"
+            unelevated
+            rounded
           />
         </div>
         <div class="col-4 column items-start">
-          <div class="text-left q-pl-sm q-pb-sm">{{ $t("query_params.account_status") }}</div>
+          <p class="text-left q-mb-xs">{{ $t("query_params.account_status") }}</p>
+
           <q-btn-toggle
+            class="btn_toggle_style"
             v-model="form.is_ban"
-            toggle-color="main-color"
             :options="[
               { label: $t('common.un_frozen'), value: false },
               { label: $t('common.frozen'), value: true }
             ]"
+            toggle-color="primary"
+            unelevated
+            rounded
           />
         </div>
         <!-- <div class="col-4 column items-start">
@@ -74,7 +83,7 @@
       </div>
     </q-card-section>
     <q-card-section align="center" class="q-mt-xl">
-      <q-btn color="main-color q-px-xl" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn color="main-color" class="edit_btns" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>
 </template>
@@ -143,9 +152,4 @@
   }
 </script>
 
-<style lang="scss" scoped>
-  .add-account {
-    width: 600px;
-    margin: 0 auto;
-  }
-</style>
+<style lang="scss" scoped></style>

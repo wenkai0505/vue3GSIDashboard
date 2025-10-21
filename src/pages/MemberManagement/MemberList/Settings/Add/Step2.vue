@@ -9,8 +9,8 @@
       </div>
     </q-card-section>
     <q-card-section align="center">
-      <q-btn color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
-      <q-btn class="q-ml-md" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn color="main-color" outline @click="nextPrevStep(false)" class="edit_btns">{{ $t("btn.prev_step") }}</q-btn>
+      <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>
 </template>

@@ -3,6 +3,7 @@
     <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
     <query :configs="queryConfigs">
       <template #mainContent>
+        <div class="table-container">
         <q-table
           v-if="showTable"
           square
@@ -37,8 +38,9 @@
           <!-- 查無資料 -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -46,6 +48,7 @@
     <SubPage :action-label-i18n-key="subMessage" :custom-back-func="onBackTo" class="q-mb-md" />
     <query :configs="queryConfigs">
       <template #mainContent>
+        <div class="table-container">
         <q-table
           v-if="showTable"
           square
@@ -81,6 +84,7 @@
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
         </q-table>
+        </div>
       </template>
     </query>
   </div>

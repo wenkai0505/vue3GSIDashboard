@@ -1,15 +1,21 @@
 <template>
-  <q-select
-    v-model="model"
-    outlined
-    :options="SelectOptions"
-    map-options
-    emit-value
-    :hide-selected="!model"
-    :label="`${props.item.required ? '*' : ''} ${$t(`website_settings_reg.${props.item.column_name}`)}`"
-    :disable="!props.item.edit"
-    :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
-  />
+  <div class="column">
+    <p v-if="props.item.column_name">
+      {{ `${props.item.required ? "*" : ""} ${$t(`website_settings_reg.${props.item.column_name}`)}` }}
+    </p>
+
+    <q-select
+      v-model="model"
+      outlined
+      :options="SelectOptions"
+      map-options
+      emit-value
+      :hide-selected="!model"
+      :disable="!props.item.edit"
+      :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
+      class="default-input"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">

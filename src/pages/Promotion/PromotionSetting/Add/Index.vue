@@ -83,10 +83,19 @@
 
   import DoneComp from "@/components/stepper/Done.vue"
   import PromotionGuild from "../component/PromotionGuild.vue"
+  import { useAIHelperStore } from "@/stores/aiHelperStore"
 
   const router = useRouter()
   const promotionStore = usePromotionStore()
-  promotionStore.initPromotionItem()
+  const aiHelperStore = useAIHelperStore()
+
+  // 判斷是否是ai銷售助手傳過來的優惠設定
+  if (!aiHelperStore.isAIHelperPromotionDetail) {
+    promotionStore.initPromotionItem()
+  } else {
+    aiHelperStore.isAIHelperPromotionDetail = false
+  }
+
   const { promotionItem } = promotionStore
 
   const stepLabels = computed(() => {

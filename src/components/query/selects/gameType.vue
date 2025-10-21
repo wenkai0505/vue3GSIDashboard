@@ -1,5 +1,8 @@
 <template>
   <!-- 產品類型 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.product_type") }}
+  </p>
   <querySelect
     v-if="dropdownData.list.length"
     :hide-bottom-space="true"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.product_type')"
     :list="dropdownData.list"
   />
 </template>
@@ -22,6 +24,7 @@
   import { getProductGameType } from "@/api/product"
   import { useQueryStore } from "src/stores/queryStore"
   import { useSiteStore } from "src/stores/siteStore"
+  import { useI18n } from "vue-i18n"
 
   const siteStore = useSiteStore()
 
@@ -38,6 +41,8 @@
   const attrs = useAttrs()
 
   const model = defineModel<string | number | undefined>()
+
+  const { t } = useI18n()
 
   const dropdownData = reactive<{
     list: {

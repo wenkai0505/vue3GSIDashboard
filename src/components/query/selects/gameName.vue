@@ -1,17 +1,18 @@
 <template>
   <!-- 產品類型 -->
+  <p>
+    {{ t("query_params.game_name") }}
+  </p>
   <querySelect
     v-bind="attrs"
     v-model="model"
     :hide-bottom-space="true"
     :name="name"
-    borderless
-    dense
+    outlined
     standout="bg-white text-black"
-    rounded
-    :label="$t('query_params.game_name')"
     :list="dropdownData.list"
     multiple
+    class="default-input"
   />
 </template>
 
@@ -19,6 +20,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted, watchEffect } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useI18n } from "vue-i18n"
 
   const queryStore = useQueryStore()
 
@@ -44,6 +46,8 @@
   const attrs = useAttrs()
 
   const model = defineModel<string[] | number[] | undefined>()
+
+  const { t } = useI18n()
 
   const dropdownData = reactive<{
     list: {
