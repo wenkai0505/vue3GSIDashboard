@@ -54,7 +54,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section v-if="form.type === 2">
+    <q-card-section v-if="form.type === 2 || form.type === 7">
       <div class="rounded-borders">
         <div class="q-pl-sm q-pb-md">{{ $t("edit_form.third_party_channel") }}</div>
         <div class="row">
@@ -91,7 +91,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section v-if="form.type === 3 || form.type === 7">
+    <q-card-section v-if="form.type === 3 || form.type === 7 && form.support_method_type === 2">
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("table_header.exchange_rate") }}</span>
@@ -152,9 +152,6 @@
         </div>
         <div
           v-if="
-            form.type !== FUND_METHOD_TYPE.Enums.MoneyTransfer &&
-            form.type !== FUND_METHOD_TYPE.Enums.CryptoWallet &&
-            form.type !== FUND_METHOD_TYPE.Enums.CryptoWalletThird &&
             form.support_method_type === 2
           "
           class="items-center col-5 p_select q-flex"
@@ -183,7 +180,7 @@
 
     <q-card-section>
       <div class="row custom">
-        <div class="row items-center col-5 p_select">
+        <div v-if="form.support_method_type !== 2" class="row items-center col-5 p_select">
           <span>{{ $t("edit_form.audit_ratio") }}</span>
           <q-number
             v-model="form.audit_rate"
@@ -223,7 +220,7 @@
             </div>
           </div>
         </div>
-        <div class="col-12 row q-col-gutter-md items-center">
+        <div v-if="form.support_method_type !== 2" class="col-12 row q-col-gutter-md items-center">
           <div>{{ $t("edit_form.minimum_first_deposit") }}</div>
           <div class="row items-center">
             <q-number
@@ -245,7 +242,7 @@
     <!-- <q-card-section v-if="form.support_method_type === 1 && form.type === 2">
       <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
     </q-card-section> -->
-    <div v-if="form.type === 1">
+    <div v-if="form.type === 1 && form.support_method_type === 1">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">
@@ -297,7 +294,7 @@
       </q-card-section>
     </div>
     <!--虛擬幣-->
-    <div v-if="form.type === 3 || form.type === 7">
+    <div v-if="form.type === 3 || form.type === 7 && form.support_method_type !== 2">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">
@@ -409,7 +406,7 @@
         </div>
       </q-card-section>
     </div> -->
-    <q-card-section>
+    <q-card-section v-if="form.support_method_type !== 2">
       <span>{{ $t("edit_form.remark") }}</span>
       <q-input
         v-model="form.remark"
@@ -422,7 +419,7 @@
       />
     </q-card-section>
     <!--存款備註-->
-    <q-card-section>
+    <q-card-section v-if="form.support_method_type !== 2">
       <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
       <div
         class="row q-col-gutter-md"
@@ -536,15 +533,24 @@
 
   const fundMethods = computed(() => {
     const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
-    return methods.filter(
-      (method) =>
-        ![
+    return methods.filter((method) => {
+      if (form.value.support_method_type === 1) {
+        return ![
+          FUND_METHOD_TYPE.Enums.ApplePay,
+          FUND_METHOD_TYPE.Enums.Paypal,
+          // FUND_METHOD_TYPE.Enums.CryptoWallet,
+          FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+        ].includes(method as FUND_METHOD_TYPE.Enums)
+      } else {
+        return ![
+          FUND_METHOD_TYPE.Enums.MoneyTransfer,
           FUND_METHOD_TYPE.Enums.ApplePay,
           FUND_METHOD_TYPE.Enums.Paypal,
           FUND_METHOD_TYPE.Enums.CryptoWallet,
           FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
         ].includes(method as FUND_METHOD_TYPE.Enums)
-    )
+      }
+    })
   })
 
   // Gateway Settings
@@ -552,7 +558,7 @@
   const selectedGatewayKey = ref<string | null>(null)
 
   const loadGatewaySettings = async () => {
-    if (!form.value.currency || !form.value.support_method_type || form.value.type !== 2) {
+    if (!form.value.currency || !form.value.support_method_type || (form.value.type !== 2 && form.value.type !== 7)) {
       gatewaySettings.value = []
       selectedGatewayKey.value = null
       return
@@ -568,7 +574,8 @@
       const { code, data } = await getGatewaySetting(params)
       if (code === 0) {
         // 过滤掉 payment_gateway_channel_code 为 "default" 的项
-        gatewaySettings.value = data.filter((item) => item.payment_gateway_channel_code !== "default")
+        gatewaySettings.value = data
+        console.log("gatewaySettings", gatewaySettings.value)
       }
     } catch (error) {
       console.error("Failed to load gateway settings:", error)
@@ -706,27 +713,27 @@
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.deposit_min || !form.value.deposit_max) {
+    if (form.value.support_method_type === 1 && (!form.value.deposit_min || !form.value.deposit_max)) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.deposit_limit")}`
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.withdraw_min || !form.value.withdraw_max) {
+    if (form.value.support_method_type === 2 && (!form.value.withdraw_min || !form.value.withdraw_max)) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.withdrawal_limit")}`
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.fee_amount) {
+    if (form.value.support_method_type === 1 && !form.value.fee_amount) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.management_fees")}${t("edit_form.fixed_amount")}`
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.fee_rate) {
+    if (form.value.support_method_type === 1 && !form.value.fee_rate) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.management_fees")}${t("edit_form.ratio")}`
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.audit_rate) {
+    if (form.value.support_method_type === 1 && !form.value.audit_rate) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.audit_ratio")}`
       showErrorMsg(msg)
       return false

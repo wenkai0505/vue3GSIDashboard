@@ -52,7 +52,6 @@
               <!-- 只显示 is_show && is_editable 的字段 -->
               <div v-if="field.is_show && field.is_editable" class="q-mb-md">
                 <div class="text-subtitle2 q-mb-xs">{{ field.column_name }}</div>
-
                 <!-- Payment Gateway Channel Code - 特殊处理为 select -->
                 <q-select
                   v-if="key === 'payment_gateway_channel_code'"
@@ -306,6 +305,7 @@
   const onSubmit = async () => {
     // 检查基本字段
     if (!form.name || form.type === null || !form.payment_gateway_name) {
+      console.log(form.name, form.type, form.payment_gateway_name)
       $q.notify({
         type: "negative",
         message: t("common.required"),
@@ -337,9 +337,9 @@
         }
       }
     }
-
-    // 如果有必填字段未填写，显示错误信息
     if (missingRequiredFields.length > 0) {
+      console.log("missingRequiredFields", missingRequiredFields)
+      // 如果有必填字段未填写，显示错误信息
       $q.notify({
         type: "negative",
         message: `${t("common.required")}: ${missingRequiredFields.join(", ")}`,
@@ -348,23 +348,38 @@
       })
       return
     }
+    if (form.payload.payment_gateway_channel_code === 'default') {
+      form.payload.payment_gateway_channel_code = ''
+    }
 
     loading.value = true
     try {
       if (isEditMode.value) {
         const payment_gateway_channel_code = route.query.payment_gateway_channel_code as string
+        const payload = {
+          ...form.payload
+        }
+        if (form.payload.payment_gateway_channel_code) {
+          payload.payment_gateway_channel_code = String(form.payload.payment_gateway_channel_code)
+        }
         await putGatewayConnection({
           name: form.name,
           payment_gateway_name: form.payment_gateway_name,
           type: form.type,
-          payload: form.payload
+          payload: payload
         })
       } else {
+        const payload = {
+          ...form.payload
+        }
+        if (form.payload.payment_gateway_channel_code) {
+          payload.payment_gateway_channel_code = String(form.payload.payment_gateway_channel_code)
+        }
         await postGatewayConnection({
           name: form.name,
           payment_gateway_name: form.payment_gateway_name,
           type: form.type,
-          payload: form.payload
+          payload: payload
         })
       }
 
