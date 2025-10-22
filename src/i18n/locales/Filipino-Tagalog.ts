@@ -613,7 +613,9 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
+    "payment_type_management": "ödeme türü yönetimi",
+    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار"
   },
   "btn": {
     "query": "",

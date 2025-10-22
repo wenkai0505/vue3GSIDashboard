@@ -613,9 +613,9 @@ export default {
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",
     "kyc_verification": "Verificação KYC",
-    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto",
+    "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
-    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang"
+    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes"
   },
   "btn": {
     "query": "parâmetros",

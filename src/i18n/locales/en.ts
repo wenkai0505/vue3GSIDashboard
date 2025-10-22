@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Top Up Credit",
+    "team_data_large_time": "When the team data is large, it takes a long time to process",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -615,7 +616,10 @@ export default {
     "kyc_verification": "KYC Verification",
     "crypto_exchange_rate_settings": "Crypto Rate Settings",
     "payment_type_management": "Payment Type Management",
-    "cash_flow_merchant_management": "Cash Flow Merchant Management"
+    "cash_flow_merchant_management": "Cash Flow Merchant Management",
+    "team_agent_report": "Agent Report",
+    "self_data": "own data",
+    "team_data": "Team data"
   },
   "btn": {
     "query": "params",
@@ -1389,7 +1393,18 @@ export default {
     "alarm_type": "Alarm Type",
     "id_type": "ID Type",
     "lock_time": "Lock Time",
-    "locked_account": "Locked Account"
+    "locked_account": "Locked Account",
+    "team_member_count": "Team size",
+    "team_bet_count": "Team bet amount",
+    "team_deposit_amount": "Team deposit amount",
+    "team_withdrawal_amount": "Team payment amount",
+    "team_betting_amount": "Team betting amount",
+    "team_valid_bet_amount": "Team Valid Betting",
+    "team_payout_amount": "Team Payout",
+    "team_profit_amount": "Team profit and loss",
+    "team_profit_rate": "Team profit and loss ratio",
+    "team_activity_bonus": "Team activity bonus",
+    "order_quantity": "Bet quantity"
   },
   "seo": {
     "head": "Custom Code in Head Section",

@@ -487,7 +487,7 @@
             v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
             :key="extra_remarkIndex"
           >
-            <div class="col-1" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
+            <div class="col-2" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
               <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang as keyof typeof LANGUAGE_TYPE.Abbreviation] }}</span>
               <q-input
                 v-model="langItem.title"

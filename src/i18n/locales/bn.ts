@@ -613,8 +613,8 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC যাচাই",
-    "crypto_exchange_rate_settings": "ဗီဒီယိုငွေကြေးအလှည့်အပြောင်းအဆင့်များ",
-    "payment_type_management": "ငွေပေးချေမှုအမျိုးအစားစီမံခန့်ခွဲမှု",
+    "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
+    "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
   },
   "btn": {

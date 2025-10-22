@@ -614,8 +614,8 @@ export default {
     "tracking_code_configuration": "トラッキングコード設定",
     "kyc_verification": "KYC認証",
     "crypto_exchange_rate_settings": "仮想通貨の為替レート設定",
-    "payment_type_management": "การจัดการประเภทการชำระเงิน",
-    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า"
+    "payment_type_management": "支払いタイプ管理",
+    "cash_flow_merchant_management": "キャッシュフロー商人管理"
   },
   "btn": {
     "query": "フィルター",

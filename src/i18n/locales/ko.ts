@@ -614,8 +614,8 @@ export default {
     "tracking_code_configuration": "추적 코드 구성",
     "kyc_verification": "KYC 인증",
     "crypto_exchange_rate_settings": "암호화폐 환율 설정",
-    "payment_type_management": "Manajemen Jenis Pembayaran",
-    "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang"
+    "payment_type_management": "결제 유형 관리",
+    "cash_flow_merchant_management": "현금 흐름 상인 관리"
   },
   "btn": {
     "query": "",
@@ -2880,8 +2880,8 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP가 활성화되지 않았습니다",
     "TOTPInvalidCodeErrorCode": "TOTP 코드 오류",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "한계에 도달했습니다",
-    "start_time_cannot_be_greater_than_end_time": "Waktu mulai tidak boleh lebih besar dari atau sama dengan waktu akhir",
-    "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih kecil dari atau sama dengan waktu mulai",
+    "start_time_cannot_be_greater_than_end_time": "시작 시간은 종료 시간보다 클 수 없습니다",
+    "end_time_cannot_be_less_than_start_time": "종료 시간은 시작 시간보다 빠를 수 없습니다",
     "P_INVALID_REQUEST_TYPE": "잘못된 요청 유형입니다",
     "P_OTP_ALREADY_VERIFIED": "OTP 확인됨",
     "P_OTP_NOT_FOUND": "OTP를 찾을 수 없습니다",

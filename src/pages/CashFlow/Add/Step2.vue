@@ -4,7 +4,7 @@
       <div class="row items-center col-6 p_select">
         <span>{{ $t("edit_form.currency") }}</span>
         <div class="col-6">
-          <CurrencySelect v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
+          <CurrencySelect :hideLabel="true" v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
         </div>
       </div>
     </q-card-section>

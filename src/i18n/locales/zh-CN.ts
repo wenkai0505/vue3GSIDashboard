@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "当期额度低于<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "当期额度高于<span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "储值额度",
+    "team_data_large_time": "当团队资料庞大时，需较长时间处理",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -613,9 +614,12 @@ export default {
     "seo_settings": "SEO相关设置",
     "tracking_code_configuration": "追踪代码配置",
     "kyc_verification": "KYC验证",
-    "crypto_exchange_rate_settings": "虚拟货币汇率设置",
+    "crypto_exchange_rate_settings": "虚拟货币出款汇率设置",
     "payment_type_management": "支付类型管理",
-    "cash_flow_merchant_management": "金流商户管理"
+    "cash_flow_merchant_management": "金流商户管理",
+    "team_agent_report": "代理报表",
+    "self_data": "自身数据",
+    "team_data": "团队数据"
   },
   "btn": {
     "query": "筛选",
@@ -1389,7 +1393,18 @@ export default {
     "alarm_type": "告警类型",
     "id_type": "ID类型",
     "lock_time": "锁定时间",
-    "locked_account": "锁定帐号"
+    "locked_account": "锁定帐号",
+    "team_member_count": "团队人数",
+    "team_bet_count": "团队注单量",
+    "team_deposit_amount": "团队入款金额",
+    "team_withdrawal_amount": "团队出款金额",
+    "team_betting_amount": "团队投注金额",
+    "team_valid_bet_amount": "团队有效投注",
+    "team_payout_amount": "团队派彩",
+    "team_profit_amount": "团队盈亏",
+    "team_profit_rate": "团队盈亏比",
+    "team_activity_bonus": "团队活动奖金",
+    "order_quantity": "注单量"
   },
   "seo": {
     "head": "head区块自定义代码",

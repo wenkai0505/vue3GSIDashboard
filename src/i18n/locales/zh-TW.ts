@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "當前額度低於<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "當前額度高於<span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "儲值額度",
+    "team_data_large_time": "當團隊資料龐大時，需較長時間處理",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -613,9 +614,12 @@ export default {
     "seo_settings": "SEO相關設定",
     "tracking_code_configuration": "追蹤代碼配置",
     "kyc_verification": "KYC驗證",
-    "crypto_exchange_rate_settings": "虛擬貨幣匯率設定",
+    "crypto_exchange_rate_settings": "虛擬貨幣出款匯率設定",
     "payment_type_management": "支付類型管理",
-    "cash_flow_merchant_management": "金流商戶管理"
+    "cash_flow_merchant_management": "金流商戶管理",
+    "team_agent_report": "代理報表",
+    "self_data": "自身數據",
+    "team_data": "團隊數據"
   },
   "btn": {
     "query": "篩選",
@@ -1389,7 +1393,18 @@ export default {
     "alarm_type": "告警類型",
     "id_type": "ID類型",
     "lock_time": "鎖定時間",
-    "locked_account": "鎖定帳號"
+    "locked_account": "鎖定帳號",
+    "team_member_count": "團隊人數",
+    "team_bet_count": "團隊注單量",
+    "team_deposit_amount": "團隊入款金額",
+    "team_withdrawal_amount": "團隊出款金額",
+    "team_betting_amount": "團隊投注金額",
+    "team_valid_bet_amount": "團隊有效投注",
+    "team_payout_amount": "團隊派彩",
+    "team_profit_amount": "團隊盈虧",
+    "team_profit_rate": "團隊盈虧比",
+    "team_activity_bonus": "團隊活動獎金",
+    "order_quantity": "注單量"
   },
   "seo": {
     "head": "head區塊自訂代碼",

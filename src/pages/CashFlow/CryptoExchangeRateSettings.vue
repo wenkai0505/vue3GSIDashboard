@@ -20,6 +20,7 @@
                 square
                 borderless
                 class="edit-input"
+                @focus="onRateFocus(props.row)"
                 @blur="onRateBlur(props.row)"
               />
             </q-td>
@@ -44,7 +45,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
@@ -64,6 +65,9 @@
 
   const { search, spinShow, isSuccess, tableData, totalSize } = useSearch(getCryptoExchangeRateList)
 
+  // 保存原始汇率值
+  const originalRates = ref<Map<string, string | number>>(new Map())
+
   const rateOptions = {
     min: 0,
     minimumFractionDigits: "2",
@@ -75,29 +79,59 @@
       name: "currency_name",
       label: t("table_header.currency"),
       field: "currency_name",
-      align: "left"
+      align: "center"
     },
     {
       name: "crypto_name",
       label: t("table_header.crypto"),
       field: "crypto_name",
-      align: "left"
+      align: "center"
     },
     {
       name: "rate",
       label: t("table_header.exchange_rate"),
       field: "rate",
-      align: "left"
+      align: "center"
     },
     {
       name: "enabled",
       label: t("table_header.status"),
       field: "enabled",
-      align: "left"
+      align: "center"
     }
   ])
 
+  const onRateFocus = (row: Response.CryptoExchangeRateItem) => {
+    // 在编辑前保存当前值
+    const key = `${row.crypto_id}_${row.currency_id}`
+    if (!originalRates.value.has(key)) {
+      originalRates.value.set(key, row.rate)
+    }
+  }
+
   const onRateBlur = async (row: Response.CryptoExchangeRateItem) => {
+    // 检查汇率是否为 0（支持字符串和数字类型）
+    const rateValue = typeof row.rate === "string" ? parseFloat(row.rate) : row.rate
+
+    if (rateValue === 0 || isNaN(rateValue) || row.rate === null || row.rate === undefined) {
+      // 生成唯一键
+      const key = `${row.crypto_id}_${row.currency_id}`
+      const originalRate = originalRates.value.get(key)
+
+      // 恢复原始值
+      if (originalRate !== undefined) {
+        row.rate = originalRate as any
+      }
+
+      // 显示错误提示
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.the_amount_greater_than_0"),
+        position: "top"
+      })
+      return
+    }
+
     await saveCryptoExchangeRate(row)
   }
 
@@ -114,6 +148,10 @@
         enabled: row.enabled
       })
 
+      // 保存成功后更新原始值
+      const key = `${row.crypto_id}_${row.currency_id}`
+      originalRates.value.set(key, row.rate)
+
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -124,8 +162,17 @@
     }
   }
 
-  const onSubmit = () => {
-    search()
+  const onSubmit = async () => {
+    await search()
+
+    // 数据加载后保存原始汇率值
+    if (tableData.value && tableData.value.length > 0) {
+      originalRates.value.clear()
+      tableData.value.forEach((item: Response.CryptoExchangeRateItem) => {
+        const key = `${item.crypto_id}_${item.currency_id}`
+        originalRates.value.set(key, item.rate)
+      })
+    }
   }
 </script>
 

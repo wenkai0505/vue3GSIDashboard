@@ -32,7 +32,7 @@
             <q-checkbox
               v-model="form.payment_deposit_allowed_type"
               :val="7"
-              :label="$t('edit_form.crypto_third_party')"
+              :label="$t('fund_method_type.crypto_wallet_third')"
               color="primary"
             />
           </div>

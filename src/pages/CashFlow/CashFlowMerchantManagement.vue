@@ -75,19 +75,19 @@
       name: "name",
       label: t("table_header.name"),
       field: "name",
-      align: "left"
+      align: "center"
     },
     {
       name: "payment_gateway_name",
       label: t("table_header.payment_provider"),
       field: "payment_gateway_name",
-      align: "left"
+      align: "center"
     },
     {
       name: "type",
       label: t("edit_form.fund_method"),
       field: "type",
-      align: "left"
+      align: "center"
     },
     {
       name: "actions",

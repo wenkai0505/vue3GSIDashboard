@@ -613,7 +613,9 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "क्रिप्टोक्यूरेंसी विनिमय दर सेटिंग्स",
+    "payment_type_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "cash_flow_merchant_management": "नकद प्रवाह व्यापारी प्रबंधन"
   },
   "btn": {
     "query": "",

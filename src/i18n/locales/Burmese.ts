@@ -612,8 +612,7 @@ export default {
     "agent_commission_report": "အေးဂျင့်ကော်မရှင်အစီရင်ခံစာ",
     "seo_settings": "SEO ဆက်တင်များ",
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",
-    "kyc_verification": "KYC အတည်ပြုခြင်း။",
-    "crypto_exchange_rate_settings": "Cryptocurrency အစားထိုးနှုန်း ဆက်တင်များ"
+    "kyc_verification": "KYC အတည်ပြုခြင်း။"
   },
   "btn": {
     "query": "ဘောင်များ",

@@ -48,32 +48,7 @@
             />
           </td>
           <td v-if="permission.edit">
-            <div class="row">
-              <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
-                {{ $t("btn.edit") }}
-              </q-btn>
-              <q-btn
-                v-if="
-                  [FUND_METHOD_TYPE.Enums.ThirdPartyPayment, FUND_METHOD_TYPE.Enums.CryptoWalletThird].includes(
-                    item.type
-                  )
-                "
-              >
-                {{ $t(item.operational_status ? "table_header.active" : "table_header.inactive") }}
-              </q-btn>
-              <span v-else>-</span>
-            </div>
-          </td>
-          <td>
-            <q-toggle
-              v-model="item.display"
-              :disable="!permission.edit"
-              color="green"
-              @update:model-value="updateGatewayStatus($event, item.id)"
-            />
-          </td>
-          <td v-if="permission.edit">
-            <div class="row">
+            <div class="row justify-center">
               <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
                 <q-icon name="edit" />
               </q-btn>
@@ -215,7 +190,7 @@
         label: t("table_header.action"),
         field: "actions",
         sortable: false,
-        align: "center"
+        align: "left"
       }
     ]
     return permission.value.edit ? column : column.filter((column) => column.name !== "actions")

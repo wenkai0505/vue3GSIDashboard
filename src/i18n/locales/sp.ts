@@ -613,9 +613,9 @@ export default {
     "seo_settings": "Configuración relacionada con SEO",
     "tracking_code_configuration": "Configuración del código de seguimiento",
     "kyc_verification": "Verificación KYC",
-    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
-    "payment_type_management": "Gerenciamento de Tipos de Pagamento",
-    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes"
+    "crypto_exchange_rate_settings": "Gestão da Taxa de Câmbio de Criptomoedas",
+    "payment_type_management": "Gestión de Tipos de Pago",
+    "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes"
   },
   "btn": {
     "query": "parámetros",

@@ -613,9 +613,9 @@ export default {
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
     "kyc_verification": "KYC যাচাই",
-    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
-    "payment_type_management": "支払いタイプ管理",
-    "cash_flow_merchant_management": "キャッシュフロー商人管理"
+    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
+    "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
+    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা"
   },
   "btn": {
     "query": "অনুসন্ধান",

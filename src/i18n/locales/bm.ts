@@ -613,9 +613,9 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "Pengesahan KYC",
-    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
-    "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
-    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা"
+    "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
+    "payment_type_management": "Pengurusan Jenis Pembayaran",
+    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang"
   },
   "btn": {
     "query": "Parameter",

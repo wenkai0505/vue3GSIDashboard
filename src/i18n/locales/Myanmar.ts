@@ -614,7 +614,7 @@ export default {
     "tracking_code_configuration": "",
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
-    "payment_type_management": "Pamamahala ng Uri ng Bayad",
+    "payment_type_management": "",
     "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant"
   },
   "btn": {

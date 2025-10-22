@@ -613,7 +613,8 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC सत्यापन",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
   },
   "btn": {
     "query": "क्वेरी",

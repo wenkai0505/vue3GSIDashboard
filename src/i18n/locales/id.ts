@@ -613,9 +613,9 @@ export default {
     "seo_settings": "Pengaturan SEO",
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
     "kyc_verification": "Verifikasi KYC",
-    "crypto_exchange_rate_settings": "",
-    "payment_type_management": "Gestión de Tipos de Pago",
-    "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes"
+    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
+    "payment_type_management": "Gestão de Tipos de Pago",
+    "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang"
   },
   "btn": {
     "query": "parameter",

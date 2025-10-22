@@ -613,9 +613,9 @@ export default {
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
     "kyc_verification": "การยืนยัน KYC",
-    "crypto_exchange_rate_settings": "",
-    "payment_type_management": "Quản lý loại hình thanh toán",
-    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân"
+    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
+    "payment_type_management": "การจัดการประเภทการชำระเงิน",
+    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า"
   },
   "btn": {
     "query": "พารามิเตอร์",
