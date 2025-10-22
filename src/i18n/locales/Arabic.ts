@@ -1810,6 +1810,7 @@ export default {
     "entrance_required": "يجب وجود مدخل مخصص واحد على الأقل",
     "please_select_member_account": "يرجى اختيار حساب عضو",
     "the_amount_greater_than_0": "يجب أن يكون المبلغ أكبر من 0",
+    "the_rate_greater_than_0": "0'dan büyük olmalı",
     "please_check_permissions": "يرجى التحقق من الصلاحيات",
     "enter_account_four_characters_error": "يرجى إدخال رقم حساب يتكون من أكثر من أربعة أحرف",
     "enter_account_forbidden_error": "يُمنع إدخال رموز خاصة مثل ( ) / ' * #",

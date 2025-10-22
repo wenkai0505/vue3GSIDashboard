@@ -126,7 +126,7 @@
       // 显示错误提示
       $q.notify({
         type: "negative",
-        message: t("error_msg.the_amount_greater_than_0"),
+        message: t("error_msg.the_rate_greater_than_0"),
         position: "top"
       })
       return

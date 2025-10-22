@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "কমপক্ষে একটি কাস্টম প্রবেশ থাকতে হবে",
     "please_select_member_account": "অনুগ্রহ করে একটি সদস্য অ্যাকাউন্ট নির্বাচন করুন",
     "the_amount_greater_than_0": "পরিমাণ অবশ্যই ০ এর বেশি হতে হবে",
+    "the_rate_greater_than_0": "အစားထိုးနှုန်းသည် 0 ထက်ပိုရမည်",
     "please_check_permissions": "অনুগ্রহ করে অনুমতি যাচাই করুন",
     "enter_account_four_characters_error": "অ্যাকাউন্ট নম্বরের জন্য অনুগ্রহ করে চারটির বেশি অক্ষর লিখুন",
     "enter_account_forbidden_error": "( ) / ' * # এর মতো বিশেষ অক্ষর প্রবেশ নিষিদ্ধ",

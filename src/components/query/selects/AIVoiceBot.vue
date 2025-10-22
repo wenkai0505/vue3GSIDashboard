@@ -1,5 +1,4 @@
 <template>
-
   <p v-if="store.voiceBotList.length">
     {{ $t("table_header.voice_bot_name") }}
   </p>
@@ -17,6 +16,7 @@
     outlined
     standout="bg-white"
     :list="store.voiceBotList.map((item) => ({ label: item.voice_type, value: item }))"
+    :useI18n="false"
   />
 </template>
 
@@ -41,7 +41,6 @@
   const attrs = useAttrs()
 
   const model = defineModel<{ voice_type: string; example_voice_url: string }>()
-
 
   onMounted(async () => {
     await store.getVoiceBotList()

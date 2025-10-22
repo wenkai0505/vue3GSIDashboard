@@ -13,6 +13,7 @@
     :list="dropdownData.list"
     multiple
     class="default-input"
+    :useI18n="false"
   />
 </template>
 

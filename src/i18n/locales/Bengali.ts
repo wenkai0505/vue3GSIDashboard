@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "প্রবেশপথ প্রয়োজন",
     "please_select_member_account": "সদস্য অ্যাকাউন্ট নির্বাচন করুন",
     "the_amount_greater_than_0": "পরিমাণ ০ এর থেকে বড় হতে হবে",
+    "the_rate_greater_than_0": "এক্সচেঞ্জ রেট 0 এর বেশি হতে হবে",
     "please_check_permissions": "অনুগ্রহ করে অনুমতি যাচাই করুন",
     "enter_account_four_characters_error": "চার অক্ষরের অ্যাকাউন্ট প্রবেশ করুন ভুল",
     "enter_account_forbidden_error": "অ্যাকাউন্ট প্রবেশ নিষিদ্ধ",

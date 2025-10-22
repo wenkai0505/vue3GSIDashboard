@@ -79,6 +79,21 @@
             </q-card-actions>
           </q-card>
         </q-card-section>
+        <div class="row q-ml-md q-pt-md q-mb-md items-center">
+          <div>
+            {{ $t("common.supported_currencies") }}
+          </div>
+          <div class="col-3">
+            <CurrencySelect
+              v-model="form.currency"
+              :readonly="true"
+              label=""
+              name="currency"
+              :hideLabel="true"
+              class="edit-input no-label"
+            />
+          </div>
+        </div>
         <!-- 服務 -->
         <q-card-section>
           <div class="q-pb-xs">{{ $t("query_params.services") }}</div>
@@ -181,21 +196,7 @@
         <!-- 幣別及限額設定 -->
         <q-card-section class="q-pt-md">
           <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("common.limit_settings") }}</div>
-          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
-            <div>
-              {{ $t("common.supported_currencies") }}
-            </div>
-            <div class="col-3">
-              <CurrencySelect
-                v-model="form.currency"
-                :readonly="true"
-                label=""
-                name="currency"
-                :hideLabel="true"
-                class="edit-input no-label"
-              />
-            </div>
-          </div>
+
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center" v-if="virtualCurrencyPayment">
             <div>
               {{ $t("table_header.virtual_currency") }}
@@ -469,7 +470,9 @@
           </div>
         </q-card-section>
         <!-- 備註 -->
-        <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
+        <q-card-section
+          v-if="isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2"
+        >
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
@@ -479,7 +482,9 @@
         </q-card-section>
 
         <!--存款備註-->
-        <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
+        <q-card-section
+          v-if="isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2"
+        >
           <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
 
           <div
@@ -487,7 +492,7 @@
             v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
             :key="extra_remarkIndex"
           >
-            <div class="col-2" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
+            <div class="col-3" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
               <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang as keyof typeof LANGUAGE_TYPE.Abbreviation] }}</span>
               <q-input
                 v-model="langItem.title"
@@ -699,7 +704,8 @@
       payment_gateway_channel_code?: string
       crypto_info: { wallet_address: string; chain: string; image_id: number; id?: number | string }
       bank_info: { name: string; account: string; image_id: number }
-      config: Request.GatewayConfig
+      master_count: number
+      agent_count: number
     }
   >({
     id: 1,
@@ -745,6 +751,7 @@
       fee_amount: "0.00",
       fee_rate: "0.00",
       usdt_rate: "0.00",
+      quick_amounts: [],
       first_deposit_min: "0.00",
       enable_first_deposit_check: false
     }
@@ -756,11 +763,11 @@
     deposit_max: "0.00",
     withdraw_min: "0.00",
     withdraw_max: "0.00",
-    audit_rate: "0.00",
+    audit_rate: 0,
     fee_type: 1,
-    fee_amount: "0.00",
-    fee_rate: "0.00",
-    usdt_rate: "0.00",
+    fee_amount: 0,
+    fee_rate: 0,
+    usdt_rate: 0,
     first_deposit_min: "0.00",
     enable_first_deposit_check: false
   })
@@ -954,60 +961,44 @@
       }
       form.logo_image_id = data.image_id
     }
-    // 构建新的统一请求 payload
+    // 构建新的统一请求 payload - 按照新格式
     const payload: Request.SetAgentGatewayInfo = {
       id: gatewayId.value,
       display: form.display,
-      extra_remark: form.extra_remark || [] // 必填字段
+      name: form.name || "",
+      remark: form.remark || "",
+      logo_image_id: form.logo_image_id || 0,
+      config: {
+        deposit_min: config.deposit_min || "0.00",
+        deposit_max: config.deposit_max || "0.00",
+        withdraw_min: config.withdraw_min || "0.00",
+        withdraw_max: config.withdraw_max || "0.00",
+        audit_rate: Number(config.audit_rate) || 0,
+        fee_type: Number(config.fee_type) || 1,
+        fee_amount: Number(config.fee_amount) || 0,
+        fee_rate: Number(config.fee_rate) || 0,
+        first_deposit_min: config.first_deposit_min || "0.00",
+        enable_first_deposit_check: config.enable_first_deposit_check || false,
+        usdt_rate: Number(config.usdt_rate) || 0
+      },
+      extra_remark: form.extra_remark || []
     }
 
-    // 添加基本信息
-    if (customizePayment.value) {
-      payload.name = form.name
-      payload.remark = form.remark
-      payload.logo_image_id = form.logo_image_id
-
-      if (virtualCurrencyPayment.value) {
-        payload.crypto_info = {
-          wallet_address: crypto_info.wallet_address,
-          chain: crypto_info.chain,
-          image_id: crypto_info.image_id
-        }
-      }
-    } else if (virtualCurrencyPayment.value && !customizePayment.value) {
-      // type是虛擬幣(三方)的時候
-      payload.remark = form.remark
-      payload.logo_image_id = form.logo_image_id
-      payload.crypto_info = {
-        wallet_address: crypto_info.wallet_address,
-        chain: crypto_info.chain,
-        image_id: crypto_info.image_id
-      }
-    }
-
-    // 添加配置信息
-    payload.deposit_min = config.deposit_min
-    payload.deposit_max = config.deposit_max
-    payload.withdraw_min = config.withdraw_min
-    payload.withdraw_max = config.withdraw_max
-    payload.audit_rate = Number(config.audit_rate)
-    payload.fee_type = Number(config.fee_type)
-    payload.fee_amount = Number(config.fee_amount)
-    payload.fee_rate = Number(config.fee_rate)
-    payload.first_deposit_min = config.first_deposit_min
-    payload.enable_first_deposit_check = config.enable_first_deposit_check
-
-    // 虛擬幣才需要給usdt_rate
+    // 添加虚拟币信息（虚拟币类型）
     if (virtualCurrencyPayment.value) {
-      payload.usdt_rate = Number(config.usdt_rate)
+      payload.crypto_info = {
+        wallet_address: crypto_info.wallet_address || "",
+        chain: crypto_info.chain || "",
+        image_id: crypto_info.image_id || 0
+      }
     }
 
     // 添加银行信息（非虚拟币支付）
     if (!virtualCurrencyPayment.value) {
       payload.bank_info = {
-        name: bankInfo.name,
-        account: bankInfo.account,
-        image_id: bankInfo.image_id
+        name: bankInfo.name || "",
+        account: bankInfo.account || "",
+        image_id: bankInfo.image_id || 0
       }
     }
 
@@ -1016,7 +1007,7 @@
     onSubmit(tasks)
   }
 
-  const handleSubmitClick = () => {
+  const handleSubmitClick = async () => {
     const tasks: Promise<any>[] = []
 
     if (!equals(form.originAgentIds, form.resultAgentIds)) {
@@ -1036,14 +1027,95 @@
       }
     }
 
-    if (form.remark !== tableData.value.remark || form.enable !== tableData.value.enable) {
-      const payload: Request.SetGatewayInfo = {
-        id: gatewayId.value,
-        remark: form.remark,
-        enable: form.enable
+    // 上传图片
+    if (bankInfo.qrcodeImgFile) {
+      const imgPayload: Request.UploadPaymentImage = {
+        image: bankInfo.qrcodeImgFile
       }
-      tasks.push(setGatewayInfo(payload))
+      const { code, data, msg } = await uploadPaymentImage(imgPayload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      bankInfo.image_id = data.image_id
     }
+
+    // 上传虚拟币图片
+    if (crypto_info.qrcodeImgFile) {
+      const imgPayload: Request.UploadPaymentImage = {
+        image: crypto_info.qrcodeImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(imgPayload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      crypto_info.image_id = data.image_id
+    }
+
+    // 上传logo图片
+    if (form.logoImgFile) {
+      const imgPayload: Request.UploadPaymentImage = {
+        image: form.logoImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(imgPayload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      form.logo_image_id = data.image_id
+    }
+
+    // 构建新的统一请求 payload - 严格按照接口格式
+    const payload: Request.SetGatewayInfo = {
+      id: gatewayId.value,
+      name: form.name || "",
+      remark: form.remark || "",
+      display: form.display,
+      logo_image_id: form.logo_image_id || 0,
+      extra_remark: form.extra_remark || [],
+      enable: form.enable,
+      config: {
+        deposit_min: config.deposit_min || "0.00",
+        deposit_max: config.deposit_max || "0.00",
+        withdraw_min: config.withdraw_min || "0.00",
+        withdraw_max: config.withdraw_max || "0.00",
+        audit_rate: Number(config.audit_rate) || 0,
+        fee_type: Number(config.fee_type) || 1,
+        fee_amount: Number(config.fee_amount) || 0,
+        fee_rate: Number(config.fee_rate) || 0,
+        first_deposit_min: config.first_deposit_min || "0.00",
+        enable_first_deposit_check: config.enable_first_deposit_check || false,
+        usdt_rate: Number(config.usdt_rate) || 0
+      },
+      bank_info: {
+        name: bankInfo.name || "",
+        account: bankInfo.account || "",
+        image_id: String(bankInfo.image_id || 0)
+      },
+      crypto_info: {
+        wallet_address: crypto_info.wallet_address || "",
+        chain: crypto_info.chain || "",
+        image_id: crypto_info.image_id || 0
+      }
+    }
+
+    tasks.push(setGatewayInfo(payload))
     onSubmit(tasks)
   }
 
@@ -1109,6 +1181,7 @@
         form.currency = tableData.value.currency
         form.remark = tableData.value.remark
         form.crypto = tableData.value.crypto
+        form.support_method_type = tableData.value.support_method_type
         form.payment_gateway_name = tableData.value.payment_gateway_name
         form.payment_gateway_channel_code = tableData.value.payment_gateway_channel_code
 
@@ -1138,17 +1211,18 @@
         if (isAgentMode) {
           form.display = tableData.value.display
           form.logo_image_id = tableData.value.logo_image_id
+          // 从响应（字符串）转换到 config（数字）
           config.deposit_min = tableData.value.config.deposit_min
           config.deposit_max = tableData.value.config.deposit_max
           config.withdraw_min = tableData.value.config.withdraw_min
           config.withdraw_max = tableData.value.config.withdraw_max
-          config.audit_rate = tableData.value.config.audit_rate
+          config.audit_rate = parseFloat(tableData.value.config.audit_rate)
           config.fee_type = tableData.value.config.fee_type
-          config.fee_amount = tableData.value.config.fee_amount
-          config.fee_rate = tableData.value.config.fee_rate
-          config.usdt_rate = tableData.value.config.usdt_rate
-          config.first_deposit_min = tableData.value.config.first_deposit_min
-          config.enable_first_deposit_check = tableData.value.config.enable_first_deposit_check
+          config.fee_amount = parseFloat(tableData.value.config.fee_amount)
+          config.fee_rate = parseFloat(tableData.value.config.fee_rate)
+          config.usdt_rate = parseFloat(tableData.value.config.usdt_rate)
+          config.first_deposit_min = tableData.value.config.first_deposit_min || "0.00"
+          config.enable_first_deposit_check = tableData.value.config.enable_first_deposit_check || false
           bankInfo.name = tableData.value.bank_info.name
           bankInfo.account = tableData.value.bank_info.account
           bankInfo.image_id = tableData.value.bank_info.image_id

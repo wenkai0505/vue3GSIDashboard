@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "Deve existir pelo menos uma entrada personalizada",
     "please_select_member_account": "Por favor, selecione uma conta de membro",
     "the_amount_greater_than_0": "O valor deve ser superior a 0",
+    "the_rate_greater_than_0": "A taxa de câmbio deve ser maior que 0",
     "please_check_permissions": "Por favor, verifique as permissões",
     "enter_account_four_characters_error": "Por favor, insira mais de quatro caracteres para o número da conta",
     "enter_account_forbidden_error": "É proibido inserir caracteres especiais como ( ) / ' * #",

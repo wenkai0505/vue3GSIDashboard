@@ -1045,6 +1045,7 @@ export type GetGatewayList = BaseRequest & {
   service?: number
   adminAgentAccount?: number
   agentAccount?: number
+  support_method_type?: number
 }
 
 export type GetGatewayDetail = {
@@ -1053,53 +1054,147 @@ export type GetGatewayDetail = {
 
 export type SetGatewayInfo = {
   id: number
+  name: string
+  remark: string
+  display: boolean
+  logo_image_id: number
+  bank_info: BankInfo
+  config: Config
+  crypto_info: CryptoInfo
+  extra_remark: ExtraRemark[]
   enable?: boolean
-  remark?: string
 }
 
-export type SetAgentGatewayInfo = {
-  id?: number
+export interface Config {
+  audit_rate: number
+  deposit_max: string
+  deposit_min: string
+  enable_first_deposit_check: boolean
+  fee_amount: number
+  fee_rate: number
+  fee_type: number
+  first_deposit_min: string
+  usdt_rate: number
+  withdraw_max: string
+  withdraw_min: string
+  [property: string]: any
+}
+
+export interface GatewayConfig {
   audit_rate?: number
-  bank_info?: BankInfo
-  crypto_info?: CryptoInfo
   deposit_max?: string
   deposit_min?: string
-  display?: boolean
   enable_first_deposit_check?: boolean
-  /**
-   * 不管有沒有改動都必填
-   */
-  extra_remark: ExtraRemark[]
   fee_amount?: number
   fee_rate?: number
   fee_type?: number
   first_deposit_min?: string
-  logo_image_id?: number
-  name?: string
-  remark?: string
-  usdt_rate?: number
+  usdt_rate?: number | string
   withdraw_max?: string
   withdraw_min?: string
   [property: string]: any
 }
 
+export interface SetAgentGatewayInfoConfig {
+  deposit_min: string
+  deposit_max: string
+  withdraw_min: string
+  withdraw_max: string
+  audit_rate: number
+  fee_type: number
+  fee_amount: number
+  fee_rate: number
+  first_deposit_min: string
+  enable_first_deposit_check: boolean
+  usdt_rate: number
+  [property: string]: any
+}
+
+export type SetAgentGatewayInfo = {
+  id?: number
+  display: boolean
+  name: string
+  remark: string
+  logo_image_id: number
+  config: SetAgentGatewayInfoConfig
+  bank_info?: GatewayBankInfo
+  crypto_info?: GatewayCryptoInfo
+  /**
+   * 不管有沒有改動都必填
+   */
+  extra_remark: ExtraRemark[]
+  [property: string]: any
+}
+
 export interface BankInfo {
+  /**
+   * 銀行帳號
+   */
   account: string
-  image_id: number
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
+  image_id: number | string
+  /**
+   * 分行名稱
+   */
   name: string
   [property: string]: any
 }
 
+export interface GatewayBankInfo {
+  /**
+   * 銀行帳號
+   */
+  account?: string
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
+  image_id?: number
+  /**
+   * 分行名稱
+   */
+  name?: string
+  [property: string]: any
+}
+
 export interface CryptoInfo {
+  /**
+   * 協議
+   */
   chain: string
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
   image_id: number
+  /**
+   * 錢包地址
+   */
   wallet_address: string
   [property: string]: any
 }
 
+export interface GatewayCryptoInfo {
+  /**
+   * 協議
+   */
+  chain?: string
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
+  image_id?: number
+  /**
+   * 錢包地址
+   */
+  wallet_address?: string
+  [property: string]: any
+}
+
 export interface ExtraRemark {
-  id?: number
   titles?: Title[]
+  /**
+   * 1:存款備註, 2:提款備註
+   */
   type?: number
   [property: string]: any
 }
@@ -1120,33 +1215,6 @@ export type SetGatewayMasterIds = {
 
 export type UploadPaymentImage = {
   image: File
-}
-
-export type GatewayBankInfo = {
-  id?: number
-  name: string
-  account: string
-  image_id: number
-}
-export type GatewayCryptoInfo = {
-  id?: string | number
-  wallet_address: string
-  chain: string
-  image_id: number
-}
-export type GatewayConfig = {
-  id?: number
-  deposit_min: string
-  deposit_max: string
-  withdraw_min: string
-  withdraw_max: string
-  audit_rate: string
-  fee_type: number
-  fee_amount: string
-  fee_rate: string
-  usdt_rate?: string | number
-  first_deposit_min?: string
-  enable_first_deposit_check?: boolean
 }
 
 export type GatewayExtraContent = {
@@ -1236,7 +1304,7 @@ export type GatewayItemDetail = {
   /**
    * usdt匯率
    */
-  usdt_rate?: string
+  usdt_rate: string
   /**
    * 最小出款限額，0 代表無限制
    */

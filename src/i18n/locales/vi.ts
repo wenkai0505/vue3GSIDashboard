@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "Phải có ít nhất một lối vào tùy chỉnh",
     "please_select_member_account": "Vui lòng chọn tài khoản thành viên",
     "the_amount_greater_than_0": "Số tiền cần phải lớn hơn 0",
+    "the_rate_greater_than_0": "Tỷ giá phải lớn hơn 0",
     "please_check_permissions": "Vui lòng kiểm tra quyền",
     "enter_account_four_characters_error": "Vui lòng nhập nhiều hơn bốn ký tự cho số tài khoản",
     "enter_account_forbidden_error": "Cấm nhập các ký tự đặc biệt như ( ) / ' * #",

@@ -1809,6 +1809,7 @@ export default {
     "entrance_required": "प्रवेश बिंदु आवश्यक है",
     "please_select_member_account": "कृपया सदस्य खाता चुनें",
     "the_amount_greater_than_0": "राशि 0 से अधिक होनी चाहिए",
+    "the_rate_greater_than_0": "0 ထက်ပိုရမည်",
     "please_check_permissions": "कृपया अनुमतियाँ जांचें",
     "enter_account_four_characters_error": "खाता कम से कम 4 वर्णों का होना चाहिए",
     "enter_account_forbidden_error": "अवैध खाता प्रारूप",

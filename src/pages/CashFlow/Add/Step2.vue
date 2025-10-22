@@ -4,7 +4,13 @@
       <div class="row items-center col-6 p_select">
         <span>{{ $t("edit_form.currency") }}</span>
         <div class="col-6">
-          <CurrencySelect :hideLabel="true" v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
+          <CurrencySelect
+            :hideLabel="true"
+            v-model="form.currency"
+            label=""
+            name="currency"
+            class="edit-input no-label q-ml-md"
+          />
         </div>
       </div>
     </q-card-section>
@@ -124,7 +130,7 @@
 
     <q-card-section>
       <div class="row q-col-gutter-md">
-        <div class="items-center col-5 p_select q-flex">
+        <div v-if="form.support_method_type === 1" class="items-center col-5 p_select q-flex">
           <span>{{ $t("edit_form.deposit_limit") }}</span>
           <q-number
             v-model="form.deposit_min"
@@ -148,7 +154,8 @@
           v-if="
             form.type !== FUND_METHOD_TYPE.Enums.MoneyTransfer &&
             form.type !== FUND_METHOD_TYPE.Enums.CryptoWallet &&
-            form.type !== FUND_METHOD_TYPE.Enums.CryptoWalletThird
+            form.type !== FUND_METHOD_TYPE.Enums.CryptoWalletThird &&
+            form.support_method_type === 2
           "
           class="items-center col-5 p_select q-flex"
         >
@@ -235,9 +242,9 @@
       </div>
     </q-card-section>
 
-    <q-card-section>
+    <!-- <q-card-section v-if="form.support_method_type === 1 && form.type === 2">
       <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
-    </q-card-section>
+    </q-card-section> -->
     <div v-if="form.type === 1">
       <q-card-section>
         <div class="row">
@@ -296,7 +303,13 @@
           <div class="row items-center col-6 p_select">
             <span>{{ $t("edit_form.protocol") }}</span>
             <q-input
-              v-model="form.crypto_info.chain"
+              :model-value="form.crypto_info?.chain"
+              @update:model-value="
+                (val) => {
+                  if (!form.crypto_info) form.crypto_info = {}
+                  form.crypto_info.chain = val ? String(val) : undefined
+                }
+              "
               square
               borderless
               dense
@@ -311,7 +324,13 @@
           <div class="row items-center col-6 p_select">
             <span>{{ $t("table_header.wallet_address") }}</span>
             <q-input
-              v-model="form.crypto_info.wallet_address"
+              :model-value="form.crypto_info?.wallet_address"
+              @update:model-value="
+                (val) => {
+                  if (!form.crypto_info) form.crypto_info = {}
+                  form.crypto_info.wallet_address = val ? String(val) : undefined
+                }
+              "
               square
               borderless
               dense
@@ -341,7 +360,7 @@
         </div>
       </q-card-section>
     </div>
-    <div v-if="form.type === 2">
+    <!-- <div v-if="form.type === 2">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">
@@ -354,7 +373,13 @@
           <div class="row items-center col-6 p_select">
             <span>{{ $t("table_header.wallet_address") }}</span>
             <q-input
-              v-model="form.crypto_info.wallet_address"
+              :model-value="form.crypto_info?.wallet_address"
+              @update:model-value="
+                (val) => {
+                  if (!form.crypto_info) form.crypto_info = {}
+                  form.crypto_info.wallet_address = val ? String(val) : undefined
+                }
+              "
               square
               borderless
               dense
@@ -383,7 +408,7 @@
           </div>
         </div>
       </q-card-section>
-    </div>
+    </div> -->
     <q-card-section>
       <span>{{ $t("edit_form.remark") }}</span>
       <q-input
@@ -404,7 +429,7 @@
         v-for="(extra_remark, extra_remarkIndex) in form.extra_remark || []"
         :key="extra_remarkIndex"
       >
-        <div class="col-1" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
+        <div class="col-3" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
           <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang as keyof typeof LANGUAGE_TYPE.Abbreviation] }}</span>
           <q-input
             v-model="langItem.title"
@@ -516,7 +541,7 @@
         ![
           FUND_METHOD_TYPE.Enums.ApplePay,
           FUND_METHOD_TYPE.Enums.Paypal,
-          FUND_METHOD_TYPE.Enums.CryptoWalletThird,
+          FUND_METHOD_TYPE.Enums.CryptoWallet,
           FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
         ].includes(method as FUND_METHOD_TYPE.Enums)
     )
@@ -535,10 +560,10 @@
 
     try {
       const params: Request.GetGatewaySetting = {
-        currency_id: form.value.currency,
+        currency_id: form.value.type === 7 ? form.value.crypto : form.value.currency,
         method_type: form.value.support_method_type,
-        type: 2,
-        is_crypto: false
+        type: form.value.type,
+        is_crypto: form.value.type === 7 ? true : false
       }
       const { code, data } = await getGatewaySetting(params)
       if (code === 0) {
@@ -604,7 +629,7 @@
   watch(
     () => [form.value.currency, form.value.support_method_type, form.value.type],
     () => {
-      if (form.value.type === 2) {
+      if (form.value.type === 2 || form.value.type === 7) {
         loadGatewaySettings()
       } else {
         gatewaySettings.value = []
@@ -706,17 +731,18 @@
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.usdt_rate) {
-      const msg = `${t("table_header.please_enter")}${t("edit_form.usdt_rate")}`
+    // usdt_rate 对于虚拟币类型是必填的
+    if ((form.value.type === 3 || form.value.type === 7) && !form.value.usdt_rate) {
+      const msg = `${t("table_header.please_enter")}${t("table_header.exchange_rate")}`
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.bank_name && form.value.type !== 3 && form.value.type !== 7) {
+    if (!form.value.bank_name && form.value.type !== 3 && form.value.type !== 7 && form.value.type !== 2) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.branch_name")}`
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.bank_account && form.value.type !== 3 && form.value.type !== 7) {
+    if (!form.value.bank_account && form.value.type !== 3 && form.value.type !== 7 && form.value.type !== 2) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.bank_account")}`
       showErrorMsg(msg)
       return false
@@ -779,7 +805,7 @@
       type: form.value.type,
       display: form.value.display,
       currency: form.value.currency,
-      remark: form.value.remark,
+      remark: form.value.remark || "",
       support_method_type: form.value.support_method_type,
       deposit_min: form.value.deposit_min,
       deposit_max: form.value.deposit_max,
@@ -792,7 +818,9 @@
       first_deposit_min: form.value.first_deposit_min,
       enable_first_deposit_check: form.value.enable_first_deposit_check,
       extra_remark: form.value.extra_remark || [],
-      logo_image_id: form.value.logo_image_id || 0
+      logo_image_id: form.value.logo_image_id || 0,
+      // usdt_rate 是必填的 string 类型，确保转换为字符串
+      usdt_rate: form.value.usdt_rate?.toString() || "0"
     }
 
     // 添加支付网关信息（第三方支付）
@@ -804,16 +832,17 @@
     // 添加虚拟币信息
     if (form.value.type === 3 || form.value.type === 7) {
       payload.crypto = form.value.crypto
-      payload.usdt_rate = form.value.usdt_rate
+      // 虚拟币类型使用实际的汇率值
+      payload.usdt_rate = form.value.usdt_rate?.toString() || "0"
       payload.crypto_info = {
-        chain: form.value.crypto_info?.chain || "",
-        wallet_address: form.value.crypto_info?.wallet_address || "",
+        chain: form.value.crypto_info?.chain,
+        wallet_address: form.value.crypto_info?.wallet_address,
         image_id: form.value.qrcode_image_id
       }
     }
 
-    // 添加银行信息（非虚拟币支付）
-    if (form.value.type !== 3 && form.value.type !== 7) {
+    // 添加银行信息（非虚拟币支付且非第三方支付）
+    if (form.value.type !== 3 && form.value.type !== 7 && form.value.type !== 2) {
       payload.bank_info = {
         name: form.value.bank_name,
         account: form.value.bank_account,

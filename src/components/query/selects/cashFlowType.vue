@@ -16,9 +16,8 @@
 </template>
 
 <script lang="ts" setup>
-  import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
+  import { defineProps, defineModel, useAttrs, reactive } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { useI18n } from "vue-i18n"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -30,23 +29,13 @@
   })
 
   const attrs = useAttrs()
-  const { t } = useI18n()
 
   const model = defineModel<string | number | undefined>()
 
-  const dropdownData = reactive<{
-    list: {
-      label: string
-      value: number
-    }[]
-  }>({
-    list: []
-  })
-
-  onMounted(() => {
-    dropdownData.list = [
-      { label: t("fund_method_type.third_party_payment"), value: 2 },
-      { label: t("fund_method_type.crypto_wallet_third"), value: 7 }
+  const dropdownData = reactive({
+    list: [
+      { label: "fund_method_type.third_party_payment", value: 2 },
+      { label: "fund_method_type.crypto_wallet_third", value: 7 }
     ]
   })
 </script>

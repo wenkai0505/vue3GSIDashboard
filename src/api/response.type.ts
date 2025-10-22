@@ -1504,10 +1504,68 @@ export type GatewayItem = {
 
 export type GetGatewayList = GatewayItem[]
 
-export type GatewatItemDetail = GatewayItem & {
+export type GatewatItemDetail = {
+  id: number
+  name: string
+  type: number
+  enable: boolean
+  display: boolean
+  deposit: boolean
+  withdraw: boolean
+  currency: number
+  crypto: number
+  remark: string
   master_ids: number[]
   agent_ids: number[]
   support_bank: number[]
+  operational_status: boolean
+  logo_image_id: number
+  payment_gateway_name?: string
+  payment_gateway_channel_code?: string
+  payment_method: number
+  support_method_type: number
+  bank_info: ResponseGatewayBankInfo
+  crypto_info: ResponseGatewayCryptoInfo
+  config: GatewayDetailConfig
+  extra_remark: GatewayExtraItem[]
+}
+
+export type GatewayDetailConfig = {
+  audit_rate: string
+  deposit_max: string
+  deposit_min: string
+  fee_amount: string
+  fee_rate: string
+  fee_type: number
+  quick_amounts: string[]
+  usdt_rate: string
+  withdraw_max: string
+  withdraw_min: string
+  first_deposit_min?: string
+  enable_first_deposit_check?: boolean
+}
+
+export type ResponseGatewayBankInfo = {
+  account: string
+  image_id: number
+  name: string
+}
+
+export type ResponseGatewayCryptoInfo = {
+  chain: string
+  image_id: number
+  wallet_address: string
+}
+
+export type GatewayExtraItem = {
+  id?: number
+  titles?: GatewayExtraTitle[]
+  type?: number
+}
+
+export type GatewayExtraTitle = {
+  lang: string
+  title: string
 }
 
 export type PaymentImage = {

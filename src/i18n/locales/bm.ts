@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "Sekurang-kurangnya satu pintu masuk tersuai diperlukan",
     "please_select_member_account": "Sila pilih akaun ahli",
     "the_amount_greater_than_0": "Jumlah perlu lebih besar daripada 0",
+    "the_rate_greater_than_0": "Nilai tukar harus lebih dari 0",
     "please_check_permissions": "Sila semak kebenaran",
     "enter_account_four_characters_error": "Sila masukkan lebih daripada empat aksara untuk nombor akaun",
     "enter_account_forbidden_error": "Dilarang memasukkan aksara khas seperti ( ) / ' * #",

@@ -7,6 +7,7 @@ import { useEnv } from "@/hook/useEnv"
 const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
 export const getGatewayList = async (params: Request.GetGatewayList) => {
+  console.log("params", params)
   const payload: Request.GetGatewayList = {
     name: params.name,
     type: params.type,
@@ -14,19 +15,7 @@ export const getGatewayList = async (params: Request.GetGatewayList) => {
     offset: params.offset,
     size: params.size
   }
-
-  if (params.service === SERVICE_TYPE.Enums.DepositFlow) {
-    payload.deposit = true
-    payload.withdraw = false
-  }
-  if (params.service === SERVICE_TYPE.Enums.WithdrawalFlow) {
-    payload.deposit = false
-    payload.withdraw = true
-  }
-  if (params.service === SERVICE_TYPE.Enums.DepositAndWithdrawalFlow) {
-    payload.deposit = true
-    payload.withdraw = true
-  }
+  payload.support_method_type = params.service
 
   if (isAdminMode) {
     payload.master_id = params.adminAgentAccount

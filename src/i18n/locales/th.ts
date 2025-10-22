@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "ต้องมีทางเข้าที่กำหนดเองอย่างน้อยหนึ่งรายการ",
     "please_select_member_account": "กรุณาเลือกบัญชีสมาชิก",
     "the_amount_greater_than_0": "จำนวนต้องมากกว่า 0",
+    "the_rate_greater_than_0": "อัตราแลกเปลี่ยนต้องมากกว่า 0",
     "please_check_permissions": "กรุณาตรวจสอบสิทธิ์",
     "enter_account_four_characters_error": "โปรดป้อนอักขระมากกว่าสี่ตัวสำหรับหมายเลขบัญชี",
     "enter_account_forbidden_error": "ห้ามใส่อักขระพิเศษ เช่น ( ) / ' * #",

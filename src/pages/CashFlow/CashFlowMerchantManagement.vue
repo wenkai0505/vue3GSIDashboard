@@ -36,11 +36,13 @@
         </q-table>
       </template>
     </query>
+    <!-- 刪除確認彈窗 -->
+    <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { useRouter } from "vue-router"
@@ -53,12 +55,24 @@
   import { useEnv } from "@/hook/useEnv"
   import { usePermission } from "@/hook/usePermission"
   import { FUND_METHOD_TYPE } from "@/utils/constants"
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const { t } = useI18n()
   const $q = useQuasar()
   const router = useRouter()
   const { isAgentMode } = useEnv()
   const permission = usePermission()
+
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    closeDialog: closeDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
 
   const queryConfigs = computed<IQueryConfig>(() => ({
     submitOnLoaded: true,
@@ -97,6 +111,22 @@
     }
   ])
 
+  const dialogConfigs = reactive<{ delete: IDialogConfig }>({
+    delete: {
+      dialogLabelI18nKey: "common.sure_to_delete_payment_gateway",
+      type: DialogType.CONFIRM,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
+
+  const dialogData = reactive({
+    delete: {
+      payment_gateway_name: "",
+      payment_gateway_channel_code: ""
+    }
+  })
+
   const onSubmit = (queryForm: Request.GetGatewayConnection) => {
     search(queryForm)
   }
@@ -114,20 +144,42 @@
     })
   }
 
-  const onDelete = async (row: Response.GatewayConnectionItem) => {
-        await deleteGatewayConnection({
-          payment_gateway_name: row.payment_gateway_name,
-          payment_gateway_channel_code: row.payment_gateway_channel_code
-        })
-        // 重新查询列表
-        const currentQuery = {
-          offset: 0,
-          size: 10,
-          type: undefined,
-          payment_gateway_name: undefined
-        }
-        search(currentQuery)
+  const onDelete = (row: Response.GatewayConnectionItem) => {
+    dialogData.delete.payment_gateway_name = row.payment_gateway_name
+    dialogData.delete.payment_gateway_channel_code = row.payment_gateway_channel_code
+    openDeleteDialog(row)
+  }
+
+  async function handleDelete() {
+    openDeleteLoading()
+    try {
+      await deleteGatewayConnection({
+        payment_gateway_name: dialogData.delete.payment_gateway_name,
+        payment_gateway_channel_code: dialogData.delete.payment_gateway_channel_code
+      })
+
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 1000
+      })
+
+      // 重新查询列表
+      const currentQuery: Request.GetGatewayConnection = {
+        offset: 0,
+        size: 10,
+        type: undefined,
+        payment_gateway_name: undefined
       }
+      search(currentQuery)
+    } catch (error) {
+      console.error(error)
+    } finally {
+      closeDeleteLoading()
+      closeDeleteDialog()
+    }
+  }
 </script>
 
 <style lang="scss" scoped>

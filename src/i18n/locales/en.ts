@@ -1827,6 +1827,7 @@ export default {
     "entrance_required": "There must be at least one custom entrance",
     "please_select_member_account": "Please select a member account",
     "the_amount_greater_than_0": "The amount needs to be greater than 0",
+    "the_rate_greater_than_0": "Exchange rate must be greater than 0",
     "please_check_permissions": "Please check permissions",
     "enter_account_four_characters_error": "Please enter more than four characters for the account number",
     "enter_account_forbidden_error": "It is forbidden to enter special characters such as ( ) / ' * #",

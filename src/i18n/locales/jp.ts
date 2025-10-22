@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "カスタムエントランスは少なくとも1つ必要です",
     "please_select_member_account": "会員アカウントを選択してください",
     "the_amount_greater_than_0": "金額は0より大きくする必要があります",
+    "the_rate_greater_than_0": "為替レートは0より大きくなければなりません",
     "please_check_permissions": "権限にチェックを入れてください",
     "enter_account_four_characters_error": "アカウントは4文字以上で入力してください。特殊文字 ( ) / ' * # は使用できません",
     "enter_account_forbidden_error": "特殊文字 ( ) / ' * # などの入力禁止",

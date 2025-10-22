@@ -1827,6 +1827,7 @@ export default {
     "entrance_required": "最少要有一个自订入口",
     "please_select_member_account": "请选择会员帐号",
     "the_amount_greater_than_0": "金额需大于0",
+    "the_rate_greater_than_0": "汇率设置需大于0",
     "please_check_permissions": "请勾选权限",
     "enter_account_four_characters_error": "帐号请输入四个字以上",
     "enter_account_forbidden_error": "禁止输入( ) / ' * #等特殊字元",

@@ -1812,6 +1812,7 @@ export default {
     "entrance_required": "Harus ada setidaknya satu pintu masuk kustom",
     "please_select_member_account": "Harap pilih akun anggota",
     "the_amount_greater_than_0": "Jumlah harus lebih besar dari 0",
+    "the_rate_greater_than_0": "Kurs harus lebih dari 0",
     "please_check_permissions": "Harap periksa izin",
     "enter_account_four_characters_error": "Harap masukkan lebih dari empat karakter untuk nomor akun",
     "enter_account_forbidden_error": "Dilarang memasukkan karakter khusus seperti ( ) / ' * #",

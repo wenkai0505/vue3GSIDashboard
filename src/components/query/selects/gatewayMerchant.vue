@@ -14,6 +14,7 @@
     :list="dropdownData.list"
     :loading="loading"
     :disable="!cashFlowType || loading"
+    :useI18n="false"
   />
 </template>
 

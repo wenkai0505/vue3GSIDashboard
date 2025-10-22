@@ -1827,6 +1827,7 @@ export default {
     "entrance_required": "最少要有一個自訂入口",
     "please_select_member_account": "請選擇會員帳號",
     "the_amount_greater_than_0": "金額需大於0",
+    "the_rate_greater_than_0": "匯率設定需大於0",
     "please_check_permissions": "請勾選權限",
     "enter_account_four_characters_error": "帳號請輸入四個字以上 ",
     "enter_account_forbidden_error": "禁止輸入( ) / ' * #等特殊字元",
