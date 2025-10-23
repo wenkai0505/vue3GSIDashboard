@@ -1873,6 +1873,7 @@ export default {
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
     "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
     "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

@@ -1888,6 +1888,7 @@ export default {
     "the_event_period_overlaps": "The event period overlaps with an existing event",
     "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance.",
     "error_code_332002": "Please check again after the settlement is completed.",
+    "error_code_334002": "payment gateway connection already exist",
     "please_select_the_bet_amount": "Please select the bet amount",
     "please_select_product": "Please select product",
     "please_enter_the_number_of_gifts": "Please enter the number of gifts",

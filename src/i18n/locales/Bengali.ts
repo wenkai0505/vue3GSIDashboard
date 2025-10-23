@@ -1873,6 +1873,7 @@ export default {
     "the_event_period_overlaps": "ইভেন্ট সময়সীমা ওভারল্যাপ হয়েছে",
     "error_code_332001": "ত্রুটি কোড ৩৩২০০১",
     "error_code_332002": "ত্রুটি কোড ৩৩২০০২",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "দয়া করে বাজির পরিমাণ নির্বাচন করুন",
     "please_select_product": "দয়া করে পণ্য নির্বাচন করুন",
     "please_enter_the_number_of_gifts": "দয়া করে উপহার সংখ্যা লিখুন",

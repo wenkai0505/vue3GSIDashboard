@@ -1873,6 +1873,7 @@ export default {
     "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
     "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm.",
     "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán.",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "Vui lòng chọn số tiền đặt cược",
     "please_select_product": "Vui lòng chọn sản phẩm",
     "please_enter_the_number_of_gifts": "Vui lòng nhập số lượng quà tặng",

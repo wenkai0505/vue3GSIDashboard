@@ -375,12 +375,21 @@
         if (form.payload.payment_gateway_channel_code) {
           payload.payment_gateway_channel_code = String(form.payload.payment_gateway_channel_code)
         }
-        await postGatewayConnection({
+        const response = await postGatewayConnection({
           name: form.name,
           payment_gateway_name: form.payment_gateway_name,
           type: form.type,
           payload: payload
         })
+        console.log(response)
+        if (response.code === 334002) {
+          $q.notify({
+            type: "negative",
+            message: t("error_msg.error_code_334002"),
+            position: "top"
+          })
+          return
+        }
       }
 
       $q.notify({

@@ -1873,6 +1873,7 @@ export default {
     "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
     "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut.",
     "error_code_332002": "Sila semak semula selepas penyelesaian selesai.",
+    "error_code_334002": "La conexión del gateway de pago ya existe",
     "please_select_the_bet_amount": "Sila pilih jumlah pertaruhan",
     "please_select_product": "Sila pilih produk",
     "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",

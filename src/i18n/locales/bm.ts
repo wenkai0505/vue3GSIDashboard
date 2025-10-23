@@ -1873,6 +1873,7 @@ export default {
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
     "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
+    "error_code_334002": "পেমেন্ট গেটওয়ে সংযোগ ইতিমধ্যে বিদ্যমান ",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

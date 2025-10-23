@@ -1873,6 +1873,7 @@ export default {
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
     "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
     "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai.",
+    "error_code_334002": "Koneksi gateway pembayaran sudah ada",
     "please_select_the_bet_amount": "Por favor seleccione el monto de la apuesta",
     "please_select_product": "Por favor seleccione el producto",
     "please_enter_the_number_of_gifts": "Por favor ingrese el número de regalos",

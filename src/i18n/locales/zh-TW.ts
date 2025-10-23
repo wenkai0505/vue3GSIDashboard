@@ -1888,6 +1888,7 @@ export default {
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢",
     "error_code_332002": "請待結算完成後查看",
+    "error_code_334002": "支付通道關連已存在",
     "please_select_the_bet_amount": "請選擇投注金額",
     "please_select_product": "請選擇產品",
     "please_enter_the_number_of_gifts": "請輸入贈送次數",

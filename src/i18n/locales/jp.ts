@@ -1873,6 +1873,7 @@ export default {
     "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
     "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。",
     "error_code_332002": "決済が完了したら再度ご確認ください。",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "ベット金額を選択してください",
     "please_select_product": "製品を選択してください",
     "please_enter_the_number_of_gifts": "ギフトの数を入力してください",
