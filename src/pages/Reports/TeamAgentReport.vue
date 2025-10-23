@@ -74,7 +74,7 @@
                   {{ props.row.member_count }}
                 </q-td>
                 <q-td key="currency_id" :props="props">
-                  {{ getCurrencyLabel(props.row.currency_id) }}
+                  {{ getCurrencyLabel(Number(props.row.currency_id)) }}
                 </q-td>
                 <q-td key="bet_count" :props="props">
                   {{ props.row.bet_count }}
@@ -153,7 +153,8 @@
   })
 
   const currencyLabel = computed(() => {
-    return store.currencyList.find((item) => item.value === queryData.value?.currency)?.label ?? "-"
+    const label = store.currencyList.find((item) => item.value === Number(queryData.value?.currency))?.label ?? "-"
+    return t(label)
   })
 
   const agentReportTopAreaColumns = computed(() => {
@@ -161,7 +162,7 @@
       { label: t("table_header.member_account"), value: queryData.value?.agentAccount ?? "-" },
       {
         label: t("table_header.currency"),
-        value: t(currencyLabel.value)
+        value: currencyLabel.value
       },
       {
         label: t("table_header.order_quantity"),
