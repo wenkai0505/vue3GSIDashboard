@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "Jumlah melebihi batas maksimum dan minimum",
       "amountExceedMaxLimit": "Jumlah lebih tinggi dari batas maksimum",
       "amountExceedMinLimit": "Jumlah lebih rendah dari batas minimum",
-      "rulesForCreatingPasswords": "Aturan untuk Membuat Kata Sandi"
+      "rulesForCreatingPasswords": "Aturan untuk Membuat Kata Sandi",
+      "at_least_one": "Harus memilih setidaknya satu item"
     }
   },
   "pagination": {

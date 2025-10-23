@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "ပမာဏသည် အများဆုံးနှင့် အနိမ့်ဆုံးကန့်သတ်ချက်များကို ကျော်လွန်နေပါသည်။",
       "amountExceedMaxLimit": "ပမာဏသည် အများဆုံးကန့်သတ်ချက်ထက် ပိုများသည်။",
       "amountExceedMinLimit": "ပမာဏသည် အနိမ့်ဆုံးကန့်သတ်ချက်အောက်ဖြစ်သည်။",
-      "rulesForCreatingPasswords": "စကားဝှက်များဖန်တီးခြင်းအတွက် စည်းမျဉ်းများ"
+      "rulesForCreatingPasswords": "စကားဝှက်များဖန်တီးခြင်းအတွက် စည်းမျဉ်းများ",
+      "at_least_one": "အနည်းဆုံးတစ်ခုကိုရွေးချယ်ရမည်"
     }
   },
   "pagination": {

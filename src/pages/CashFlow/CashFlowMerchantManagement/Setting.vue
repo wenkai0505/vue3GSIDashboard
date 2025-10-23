@@ -348,9 +348,9 @@
       })
       return
     }
-    if (form.payload.payment_gateway_channel_code === 'default') {
-      form.payload.payment_gateway_channel_code = ''
-    }
+    // if (form.payload.payment_gateway_channel_code === 'default') {
+    //   form.payload.payment_gateway_channel_code = ''
+    // }
 
     loading.value = true
     try {

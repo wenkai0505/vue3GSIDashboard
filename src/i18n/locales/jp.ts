@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "金額が上限・下限内にする必要があります。",
       "amountExceedMaxLimit": "金額が上限を超えています",
       "amountExceedMinLimit": "金額が下限を下回っています",
-      "rulesForCreatingPasswords": "パスワード作成のルール"
+      "rulesForCreatingPasswords": "パスワード作成のルール",
+      "at_least_one": "少なくとも1つの項目を選択する必要があります"
     }
   },
   "pagination": {

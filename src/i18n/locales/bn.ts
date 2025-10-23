@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "পরিমাণ সর্বোচ্চ ও সর্বনিম্ন সীমা ছাড়িয়ে গেছে",
       "amountExceedMaxLimit": "পরিমাণ সর্বোচ্চ সীমার চেয়ে বেশি",
       "amountExceedMinLimit": "পরিমাণ সর্বনিম্ন সীমার চেয়ে কম",
-      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরি করার নিয়মাবলি"
+      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরি করার নিয়মাবলি",
+      "at_least_one": "অন্তত একটি আইটেম নির্বাচন করতে হবে"
     }
   },
   "pagination": {

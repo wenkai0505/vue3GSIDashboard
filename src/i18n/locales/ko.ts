@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": "최소한 하나의 항목을 선택해야 합니다"
     }
   },
   "pagination": {

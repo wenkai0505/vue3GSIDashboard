@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "المبلغ يتجاوز الحدود المسموحة",
       "amountExceedMaxLimit": "المبلغ أعلى من الحد الأقصى",
       "amountExceedMinLimit": "المبلغ أقل من الحد الأدنى",
-      "rulesForCreatingPasswords": "قواعد إنشاء كلمة المرور"
+      "rulesForCreatingPasswords": "قواعد إنشاء كلمة المرور",
+      "at_least_one": "يجب تحديد عنصر واحد على الأقل"
     }
   },
   "pagination": {

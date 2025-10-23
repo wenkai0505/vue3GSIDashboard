@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "राशि सीमा से अधिक है",
       "amountExceedMaxLimit": "राशि अधिकतम सीमा से अधिक है",
       "amountExceedMinLimit": "राशि न्यूनतम सीमा से कम है",
-      "rulesForCreatingPasswords": "पासवर्ड बनाने के नियम"
+      "rulesForCreatingPasswords": "पासवर्ड बनाने के नियम",
+      "at_least_one": "कम से कम एक आइटम का चयन होना चाहिए"
     }
   },
   "pagination": {

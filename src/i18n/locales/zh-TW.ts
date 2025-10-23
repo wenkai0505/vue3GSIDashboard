@@ -416,7 +416,8 @@ export default {
       "amountExceedLimit": "金額超出最大最小限制",
       "amountExceedMaxLimit": "金額高於最大限制",
       "amountExceedMinLimit": "金額低於最小限制",
-      "rulesForCreatingPasswords": "建立密碼的規則"
+      "rulesForCreatingPasswords": "建立密碼的規則",
+      "at_least_one": "須至少勾選一項"
     }
   },
   "pagination": {

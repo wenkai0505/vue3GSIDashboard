@@ -416,7 +416,8 @@ export default {
       "amountExceedLimit": "The amount exceeds the maximum and minimum limits",
       "amountExceedMaxLimit": "The amount is higher than the maximum limit",
       "amountExceedMinLimit": "The amount is below the minimum limit",
-      "rulesForCreatingPasswords": "Rules for Creating Passwords"
+      "rulesForCreatingPasswords": "Rules for Creating Passwords",
+      "at_least_one": "At least one item must be checked"
     }
   },
   "pagination": {

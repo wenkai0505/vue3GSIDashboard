@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "El importe supera los límites máximo y mínimo",
       "amountExceedMaxLimit": "El importe es superior al límite máximo",
       "amountExceedMinLimit": "El importe es inferior al límite mínimo",
-      "rulesForCreatingPasswords": "Reglas para crear contraseñas"
+      "rulesForCreatingPasswords": "Reglas para crear contraseñas",
+      "at_least_one": "Al menos un elemento debe ser seleccionado"
     }
   },
   "pagination": {

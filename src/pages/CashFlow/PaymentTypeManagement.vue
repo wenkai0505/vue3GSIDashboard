@@ -153,6 +153,25 @@
     try {
       loading.value = true
 
+      // 验证数组不为空
+      if (form.payment_deposit_allowed_type.length === 0) {
+        $q.notify({
+          type: "negative",
+          message: `${t("edit_form.deposit_type")} ${t("common.validate.at_least_one")}`,
+          position: "top"
+        })
+        return
+      }
+
+      if (form.payment_withdraw_allowed_type.length === 0) {
+        $q.notify({
+          type: "negative",
+          message: `${t("edit_form.withdrawal_type")} ${t("common.validate.at_least_one")}`,
+          position: "top"
+        })
+        return
+      }
+
       const payload: Record<string, any> = {
         payment_deposit_allowed_type: form.payment_deposit_allowed_type,
         payment_withdraw_allowed_type: form.payment_withdraw_allowed_type

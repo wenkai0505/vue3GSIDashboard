@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "จำนวนเงินเกินขีดจำกัดสูงสุดและต่ำสุด",
       "amountExceedMaxLimit": "จำนวนเงินสูงกว่าขีดจำกัดสูงสุด",
       "amountExceedMinLimit": "จำนวนเงินต่ำกว่าขีดจำกัดขั้นต่ำ",
-      "rulesForCreatingPasswords": "กฎสำหรับการสร้างรหัสผ่าน"
+      "rulesForCreatingPasswords": "กฎสำหรับการสร้างรหัสผ่าน",
+      "at_least_one": "ต้องเลือกอย่างน้อย 1 รายการ"
     }
   },
   "pagination": {

@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": "Dapat na mayroong kahit isang item na napili"
     }
   },
   "pagination": {

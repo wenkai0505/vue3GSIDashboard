@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "Số tiền vượt quá giới hạn tối đa và tối thiểu",
       "amountExceedMaxLimit": "Số tiền cao hơn giới hạn tối đa",
       "amountExceedMinLimit": "Số tiền thấp hơn giới hạn tối thiểu",
-      "rulesForCreatingPasswords": "Quy tắc tạo mật khẩu"
+      "rulesForCreatingPasswords": "Quy tắc tạo mật khẩu",
+      "at_least_one": "Ít nhất phải chọn một mục"
     }
   },
   "pagination": {

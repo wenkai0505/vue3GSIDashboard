@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "O valor excede os limites máximo e mínimo",
       "amountExceedMaxLimit": "O valor é maior do que o limite máximo",
       "amountExceedMinLimit": "O valor é inferior ao limite mínimo",
-      "rulesForCreatingPasswords": "Regras para a Criação de Senhas"
+      "rulesForCreatingPasswords": "Regras para a Criação de Senhas",
+      "at_least_one": "Pelo menos um item deve ser selecionado"
     }
   },
   "pagination": {
