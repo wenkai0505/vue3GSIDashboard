@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "ขีดจำกัดมูลค่าที่จัดเก็บ",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -616,7 +617,10 @@ export default {
     "kyc_verification": "การยืนยัน KYC",
     "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
     "payment_type_management": "การจัดการประเภทการชำระเงิน",
-    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า"
+    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": ""
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1390,7 +1394,18 @@ export default {
     "alarm_type": "ประเภทการแจ้งเตือน",
     "id_type": "ประเภท ID",
     "lock_time": "เวลาล็อก",
-    "locked_account": "บัญชีที่ล็อก"
+    "locked_account": "บัญชีที่ล็อก",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",

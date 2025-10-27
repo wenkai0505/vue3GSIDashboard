@@ -1978,6 +1978,7 @@ export default {
     "deposit": "ငွေသွင်းမည်။",
     "withdrawal": "ငွေထုတ်ခြင်း။",
     "fund_method": "ငွေပေးငွေယူ အမျိုးအစား",
+    "bank_transfer": "ဘဏ်လွှဲပြောင်းမှု",
     "qr_code": "QR ကုဒ်",
     "e_wallets": "အီလက်ထရောနစ်ပိုက်ဆံအိတ်",
     "apple_pay": "Apple Pay",
@@ -2111,7 +2112,15 @@ export default {
     "realtime": "အချိန်နှင့်တစ်ပြေးညီ",
     "agent_commission_ratio_setting": "ကော်မရှင်နှုန်းထားသတ်မှတ်မှု",
     "deposit_allowed": "ငွေသွင်းခွင့်ပြုသည်",
-    "withdraw_enabled": "ငွေထုတ်ခွင့်ပြုသည်"
+    "withdraw_enabled": "ငွေထုတ်ခွင့်ပြုသည်",
+    "deposit_type": "အပ်ငွေအမျိုးအစား",
+    "withdrawal_type": "ထုတ်ယူမှုအမျိုးအစား",
+    "third_party_payment": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_transfer": "ကရစ်ပတိုငွေပြောင်းလဲမှု",
+    "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
+    "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
+    "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ငွေသွင်းခြင်းကို တားမြစ်ထားသည်။",
@@ -2236,7 +2245,7 @@ export default {
     "paypal": "Paypal",
     "third_party_payment": "နောက်တမျိုး ငွေပေးချေမှု",
     "external_channel_transfer": "အပိုချန်နယ်",
-    "crypto_wallet_third": "Crypto ငွေပေးချေမှု"
+    "crypto_wallet_third": "ငွေပေးချေမှု"
   },
   "service_type": {
     "deposit_flow": "အပ်ငွေစီးဆင်းမှု",

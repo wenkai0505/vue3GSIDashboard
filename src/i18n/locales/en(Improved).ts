@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "",
     "waring_above_tip": "",
     "stored_value_limit": "",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -616,7 +617,10 @@ export default {
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings",
     "payment_type_management": "Management of Payment Types",
-    "cash_flow_merchant_management": "Management of Merchant Cash Flow"
+    "cash_flow_merchant_management": "Management of Merchant Cash Flow",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": ""
   },
   "btn": {
     "query": "",
@@ -1390,7 +1394,18 @@ export default {
     "alarm_type": "",
     "id_type": "",
     "lock_time": "",
-    "locked_account": ""
+    "locked_account": "",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "Custom Code for Head Block",

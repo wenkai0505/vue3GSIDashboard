@@ -1982,6 +1982,7 @@ export default {
     "deposit": "जमा करें",
     "withdrawal": "निकासी",
     "fund_method": "निधि विधि",
+    "bank_transfer": "การโอนเงินผ่านธนาคาร",
     "qr_code": "क्यूआर कोड",
     "e_wallets": "ई-वॉलेट्स",
     "apple_pay": "एप्पल पे",
@@ -2115,7 +2116,15 @@ export default {
     "realtime": "रीयल-टाइम",
     "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
     "deposit_allowed": "जमा किया जा सकता है या नहीं",
-    "withdraw_enabled": "देय किया जा सकता है या नहीं"
+    "withdraw_enabled": "देय किया जा सकता है या नहीं",
+    "deposit_type": "ประเภทการฝากเงิน",
+    "withdrawal_type": "ประเภทการถอนเงิน",
+    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
+    "crypto_transfer": "การโอนเงินดิจิทัล",
+    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
+    "gateway_info": "ข้อมูลเกตเวย์",
+    "third_party_channel": "ช่องทางบุคคลที่สาม",
+    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",

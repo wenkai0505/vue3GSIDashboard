@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "Hạn mức hiện tại dưới <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Hạn mức hiện tại trên <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Giới hạn giá trị được lưu trữ",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -616,7 +617,10 @@ export default {
     "kyc_verification": "Xác minh KYC",
     "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử",
     "payment_type_management": "Quản lý loại hình thanh toán",
-    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân"
+    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": ""
   },
   "btn": {
     "query": "thông số",
@@ -1390,7 +1394,18 @@ export default {
     "alarm_type": "Loại cảnh báo",
     "id_type": "Loại ID",
     "lock_time": "Thời gian khóa",
-    "locked_account": "Tài khoản bị khóa"
+    "locked_account": "Tài khoản bị khóa",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",

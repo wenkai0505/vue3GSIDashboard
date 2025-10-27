@@ -1983,6 +1983,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
+    "bank_transfer": "",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2116,7 +2117,15 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
-    "withdraw_enabled": ""
+    "withdraw_enabled": "",
+    "deposit_type": "",
+    "withdrawal_type": "",
+    "third_party_payment": "",
+    "crypto_transfer": "",
+    "crypto_third_party": "",
+    "gateway_info": "",
+    "third_party_channel": "",
+    "crypto_channel": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",

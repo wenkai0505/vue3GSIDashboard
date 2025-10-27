@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}未満です",
     "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
     "stored_value_limit": "保存価値の制限",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -616,7 +617,10 @@ export default {
     "kyc_verification": "KYC認証",
     "crypto_exchange_rate_settings": "仮想通貨の為替レート設定",
     "payment_type_management": "支払いタイプ管理",
-    "cash_flow_merchant_management": "キャッシュフロー商人管理"
+    "cash_flow_merchant_management": "キャッシュフロー商人管理",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": ""
   },
   "btn": {
     "query": "フィルター",
@@ -1390,7 +1394,18 @@ export default {
     "alarm_type": "警告タイプ",
     "id_type": "IDタイプ",
     "lock_time": "ロック時間",
-    "locked_account": "ロックされたアカウント"
+    "locked_account": "ロックされたアカウント",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "headセクションのカスタムコード",
@@ -1986,7 +2001,7 @@ export default {
     "deposit": "入金",
     "withdrawal": "出金",
     "fund_method": "決済タイプ",
-    "bank_transfer": "การโอนเงินผ่านธนาคาร",
+    "bank_transfer": "銀行振込",
     "qr_code": "QRコード",
     "e_wallets": "電子財布",
     "apple_pay": "Apple Pay",
@@ -2121,14 +2136,14 @@ export default {
     "agent_commission_ratio_setting": "手数料比率設定",
     "deposit_allowed": "入金可能か",
     "withdraw_enabled": "出金可能か",
-    "deposit_type": "ประเภทการฝากเงิน",
-    "withdrawal_type": "ประเภทการถอนเงิน",
-    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
-    "crypto_transfer": "การโอนเงินดิจิทัล",
-    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
-    "gateway_info": "ข้อมูลเกตเวย์",
-    "third_party_channel": "ช่องทางบุคคลที่สาม",
-    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
+    "deposit_type": "入金タイプ",
+    "withdrawal_type": "出金タイプ",
+    "third_party_payment": "サードパーティ決済",
+    "crypto_transfer": "暗号通貨振込",
+    "crypto_third_party": "暗号通貨のサードパーティ",
+    "gateway_info": "ゲートウェイ情報",
+    "third_party_channel": "サードパーティチャネル",
+    "crypto_channel": "暗号通貨チャネル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

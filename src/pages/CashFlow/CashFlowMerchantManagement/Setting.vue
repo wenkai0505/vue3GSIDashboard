@@ -61,7 +61,7 @@
                   map-options
                   outlined
                   dense
-                  :readonly="!field.is_editable"
+                  :readonly="!field.is_editable || isEditMode"
                   :rules="[
                     (val) => {
                       if (field.is_required) {

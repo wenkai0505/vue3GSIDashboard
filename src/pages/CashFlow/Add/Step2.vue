@@ -587,9 +587,9 @@
     if (setting) {
       form.value.payment_gateway_name = setting.payment_gateway_name || ""
       form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
-      if (setting.max_amount) {
-        form.value.deposit_max = setting.max_amount
-      }
+      // if (setting.max_amount) {
+      //   form.value.deposit_max = setting.max_amount
+      // }
     }
   }
 
@@ -626,9 +626,9 @@
     if (setting) {
       form.value.payment_gateway_name = setting.payment_gateway_name || ""
       form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
-      if (setting.max_amount) {
-        form.value.deposit_max = setting.max_amount
-      }
+      // if (setting.max_amount) {
+      //   form.value.deposit_max = setting.max_amount
+      // }
     }
   }
 
@@ -831,7 +831,7 @@
     }
 
     // 添加支付网关信息（第三方支付）
-    if (form.value.type === 2) {
+    if (form.value.type === 2 || form.value.type === 7) {
       payload.payment_gateway_name = form.value.payment_gateway_name
       payload.payment_gateway_channel_code = form.value.payment_gateway_channel_code
     }

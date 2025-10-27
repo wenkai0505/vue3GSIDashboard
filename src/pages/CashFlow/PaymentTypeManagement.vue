@@ -14,19 +14,19 @@
             <q-checkbox
               v-model="form.payment_deposit_allowed_type"
               :val="1"
-              :label="$t('edit_form.bank_transfer')"
+              :label="$t('fund_method_type.money_transfer')"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_deposit_allowed_type"
               :val="2"
-              :label="$t('edit_form.third_party_payment')"
+              :label="$t('fund_method_type.third_party_payment')"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_deposit_allowed_type"
               :val="3"
-              :label="$t('edit_form.crypto_transfer')"
+              :label="$t('fund_method_type.crypto_wallet_trans')"
               color="primary"
             />
             <q-checkbox
@@ -44,19 +44,19 @@
             <q-checkbox
               v-model="form.payment_withdraw_allowed_type"
               :val="1"
-              :label="$t('edit_form.bank_transfer')"
+              :label="$t('fund_method_type.money_transfer')"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_withdraw_allowed_type"
               :val="2"
-              :label="$t('edit_form.third_party_payment')"
+              :label="$t('fund_method_type.third_party_payment')"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_withdraw_allowed_type"
               :val="3"
-              :label="$t('edit_form.crypto_transfer')"
+              :label="$t('fund_method_type.crypto_wallet_trans')"
               color="primary"
             />
             <q-checkbox

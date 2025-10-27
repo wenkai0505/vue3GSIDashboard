@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
     "stored_value_limit": "সঞ্চিত মানের সীমা",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -616,7 +617,10 @@ export default {
     "kyc_verification": "KYC যাচাই",
     "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
     "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
-    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা"
+    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": ""
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1390,7 +1394,18 @@ export default {
     "alarm_type": "সতর্কতার ধরন",
     "id_type": "আইডি প্রকার",
     "lock_time": "লক সময়",
-    "locked_account": "লক করা অ্যাকাউন্ট"
+    "locked_account": "লক করা অ্যাকাউন্ট",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",
@@ -1986,7 +2001,7 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "অর্থ পদ্ধতি",
-    "bank_transfer": "銀行振込",
+    "bank_transfer": "ব্যাংক স্থানান্তর",
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -2121,14 +2136,14 @@ export default {
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
     "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
-    "deposit_type": "入金タイプ",
-    "withdrawal_type": "出金タイプ",
-    "third_party_payment": "サードパーティ決済",
-    "crypto_transfer": "暗号通貨振込",
-    "crypto_third_party": "暗号通貨のサードパーティ",
-    "gateway_info": "ゲートウェイ情報",
-    "third_party_channel": "サードパーティチャネル",
-    "crypto_channel": "暗号通貨チャネル"
+    "deposit_type": "জমা প্রকার",
+    "withdrawal_type": "প্রত্যাহার প্রকার",
+    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
+    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
+    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
+    "gateway_info": "গেটওয়ে তথ্য",
+    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
+    "crypto_channel": "ক্রিপ্টো চ্যানেল"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",

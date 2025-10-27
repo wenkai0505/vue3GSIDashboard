@@ -1983,6 +1983,7 @@ export default {
     "deposit": "إيداع",
     "withdrawal": "سحب",
     "fund_method": "نوع المعاملة",
+    "bank_transfer": "",
     "qr_code": "رمز QR",
     "e_wallets": "محافظ إلكترونية",
     "apple_pay": "Apple Pay",
@@ -2116,7 +2117,15 @@ export default {
     "realtime": "ချက်ချင်း",
     "agent_commission_ratio_setting": "إعداد نسبة العمولة",
     "deposit_allowed": "إمكانية الإيداع",
-    "withdraw_enabled": "إمكانية السحب"
+    "withdraw_enabled": "إمكانية السحب",
+    "deposit_type": "",
+    "withdrawal_type": "",
+    "third_party_payment": "",
+    "crypto_transfer": "",
+    "crypto_third_party": "",
+    "gateway_info": "",
+    "third_party_channel": "",
+    "crypto_channel": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
