@@ -56,7 +56,7 @@
     </q-card-section>
     <q-card-section v-if="form.type === 2 || form.type === 7">
       <div class="rounded-borders">
-        <div class="q-pl-sm q-pb-md">{{ $t("edit_form.third_party_channel") }}</div>
+        <div class="q-pl-sm q-pb-md">{{form.type === 2 ? $t("edit_form.third_party_channel") : $t("edit_form.crypto_channel") }}</div>
         <div class="row">
           <q-radio
             v-for="setting in gatewaySettings"
