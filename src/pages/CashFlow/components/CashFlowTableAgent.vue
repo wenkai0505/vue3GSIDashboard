@@ -53,11 +53,6 @@
                 <q-icon name="edit" />
               </q-btn>
               <q-btn
-                v-if="
-                  item.type === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
-                  item.type === FUND_METHOD_TYPE.Enums.CryptoWallet ||
-                  item.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment
-                "
                 flat
                 fab-mini
                 color="red"

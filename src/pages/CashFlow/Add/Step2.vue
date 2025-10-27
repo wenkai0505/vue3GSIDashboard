@@ -56,7 +56,9 @@
     </q-card-section>
     <q-card-section v-if="form.type === 2 || form.type === 7">
       <div class="rounded-borders">
-        <div class="q-pl-sm q-pb-md">{{form.type === 2 ? $t("edit_form.third_party_channel") : $t("edit_form.crypto_channel") }}</div>
+        <div class="q-pl-sm q-pb-md">
+          {{ form.type === 2 ? $t("edit_form.third_party_channel") : $t("edit_form.crypto_channel") }}
+        </div>
         <div class="row">
           <q-radio
             v-for="setting in gatewaySettings"
@@ -91,7 +93,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section v-if="form.type === 3 || form.type === 7 && form.support_method_type === 2">
+    <q-card-section v-if="form.type === 3 || (form.type === 7 && form.support_method_type === 2)">
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("table_header.exchange_rate") }}</span>
@@ -150,12 +152,7 @@
             class="edit-input input-w"
           />
         </div>
-        <div
-          v-if="
-            form.support_method_type === 2
-          "
-          class="items-center col-5 p_select q-flex"
-        >
+        <div v-if="form.support_method_type === 2" class="items-center col-5 p_select q-flex">
           <span>{{ $t("edit_form.withdrawal_limit") }}</span>
           <q-number
             v-model="form.withdraw_min"
@@ -294,7 +291,7 @@
       </q-card-section>
     </div>
     <!--虛擬幣-->
-    <div v-if="form.type === 3 || form.type === 7 && form.support_method_type !== 2">
+    <div v-if="form.type === 3 || (form.type === 7 && form.support_method_type !== 2)">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">
@@ -755,7 +752,7 @@
       return false
     }
 
-    if (form.value.type === 3 || form.value.type === 7 && form.value.support_method_type === 1) {
+    if (form.value.type === 3 || (form.value.type === 7 && form.value.support_method_type === 1)) {
       if (!form.value.crypto_info?.chain) {
         const msg = `${t("table_header.please_enter")}${t("edit_form.protocol")}`
         showErrorMsg(msg)
@@ -862,18 +859,22 @@
       payload.logo_image_id = form.value.logo_image_id
     }
 
-    const { search, status } = useSearch(addGatewayItem)
+    // const { search, status } = useSearch(addGatewayItem)
     const response = await addGatewayItem(payload)
     console.log(response)
     if (response.code === 334005) {
-          $q.notify({
-            type: "negative",
-            message: t("error_msg.error_code_334005"),
-            position: "top"
-          })
-          return
-        }
-    if (status.value) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.error_code_334005"),
+        position: "top"
+      })
+    } else {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
       nextPrevStep(true)
     }
   }
