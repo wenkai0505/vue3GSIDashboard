@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "المبلغ يتجاوز الحدود المسموحة",
       "amountExceedMaxLimit": "المبلغ أعلى من الحد الأقصى",
       "amountExceedMinLimit": "المبلغ أقل من الحد الأدنى",
-      "rulesForCreatingPasswords": "قواعد إنشاء كلمة المرور"
+      "rulesForCreatingPasswords": "قواعد إنشاء كلمة المرور",
+      "at_least_one": "يجب تحديد عنصر واحد على الأقل"
     }
   },
   "pagination": {
@@ -613,7 +614,10 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "تحقق KYC",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
+    "payment_type_management": "إدارة أنواع الدفع",
+    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
+    "history_records": "السجل التاريخي"
   },
   "btn": {
     "query": "المعلمات",
@@ -1808,6 +1812,7 @@ export default {
     "entrance_required": "يجب وجود مدخل مخصص واحد على الأقل",
     "please_select_member_account": "يرجى اختيار حساب عضو",
     "the_amount_greater_than_0": "يجب أن يكون المبلغ أكبر من 0",
+    "the_rate_greater_than_0": "0'dan büyük olmalı",
     "please_check_permissions": "يرجى التحقق من الصلاحيات",
     "enter_account_four_characters_error": "يرجى إدخال رقم حساب يتكون من أكثر من أربعة أحرف",
     "enter_account_forbidden_error": "يُمنع إدخال رموز خاصة مثل ( ) / ' * #",
@@ -1979,6 +1984,7 @@ export default {
     "deposit": "إيداع",
     "withdrawal": "سحب",
     "fund_method": "نوع المعاملة",
+    "bank_transfer": "",
     "qr_code": "رمز QR",
     "e_wallets": "محافظ إلكترونية",
     "apple_pay": "Apple Pay",
@@ -2112,7 +2118,15 @@ export default {
     "realtime": "ချက်ချင်း",
     "agent_commission_ratio_setting": "إعداد نسبة العمولة",
     "deposit_allowed": "إمكانية الإيداع",
-    "withdraw_enabled": "إمكانية السحب"
+    "withdraw_enabled": "إمكانية السحب",
+    "deposit_type": "",
+    "withdrawal_type": "",
+    "third_party_payment": "",
+    "crypto_transfer": "",
+    "crypto_third_party": "",
+    "gateway_info": "",
+    "third_party_channel": "",
+    "crypto_channel": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -2391,7 +2405,8 @@ export default {
     "note_settings": "إعدادات الملاحظات",
     "template_settings": "إعدادات القوالب",
     "website_management": "إعدادات الموقع",
-    "cms": "إعدادات إدارة المحتوى CMS"
+    "cms": "إعدادات إدارة المحتوى CMS",
+    "alert_management": "إدارة التنبيهات"
   },
   "chart_header": {
     "total_betting": "إجمالي الرهانات",
@@ -2959,5 +2974,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "أدوات الذكاء الاصطناعي",
+    "cash_flow": "الإدارة المالية",
+    "member_management": "إدارة الأعضاء",
+    "affiliate": "إدارة الوكلاء",
+    "promotions": "أنشطة التسويق",
+    "records": "سجلات المنصة",
+    "cms": "إدارة المحتوى",
+    "settings": "إعدادات النظام",
+    "documents": "مركز المستندات",
+    "home": "الرئيسية"
   }
 };

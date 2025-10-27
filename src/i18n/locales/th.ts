@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "วงเงินปัจจุบันต่ำกว่า <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "ขีดจำกัดมูลค่าที่จัดเก็บ",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -415,7 +416,8 @@ export default {
       "amountExceedLimit": "จำนวนเงินเกินขีดจำกัดสูงสุดและต่ำสุด",
       "amountExceedMaxLimit": "จำนวนเงินสูงกว่าขีดจำกัดสูงสุด",
       "amountExceedMinLimit": "จำนวนเงินต่ำกว่าขีดจำกัดขั้นต่ำ",
-      "rulesForCreatingPasswords": "กฎสำหรับการสร้างรหัสผ่าน"
+      "rulesForCreatingPasswords": "กฎสำหรับการสร้างรหัสผ่าน",
+      "at_least_one": "ต้องเลือกอย่างน้อย 1 รายการ"
     }
   },
   "pagination": {
@@ -613,9 +615,13 @@ export default {
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
     "kyc_verification": "การยืนยัน KYC",
-    "crypto_exchange_rate_settings": "",
-    "payment_type_management": "Quản lý loại hình thanh toán",
-    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân"
+    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
+    "payment_type_management": "การจัดการประเภทการชำระเงิน",
+    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": "",
+    "history_records": "ประวัติการบันทึก"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1389,7 +1395,18 @@ export default {
     "alarm_type": "ประเภทการแจ้งเตือน",
     "id_type": "ประเภท ID",
     "lock_time": "เวลาล็อก",
-    "locked_account": "บัญชีที่ล็อก"
+    "locked_account": "บัญชีที่ล็อก",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",
@@ -1812,6 +1829,7 @@ export default {
     "entrance_required": "ต้องมีทางเข้าที่กำหนดเองอย่างน้อยหนึ่งรายการ",
     "please_select_member_account": "กรุณาเลือกบัญชีสมาชิก",
     "the_amount_greater_than_0": "จำนวนต้องมากกว่า 0",
+    "the_rate_greater_than_0": "อัตราแลกเปลี่ยนต้องมากกว่า 0",
     "please_check_permissions": "กรุณาตรวจสอบสิทธิ์",
     "enter_account_four_characters_error": "โปรดป้อนอักขระมากกว่าสี่ตัวสำหรับหมายเลขบัญชี",
     "enter_account_forbidden_error": "ห้ามใส่อักขระพิเศษ เช่น ( ) / ' * #",
@@ -1871,6 +1889,7 @@ export default {
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
     "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
     "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2404,7 +2423,8 @@ export default {
     "note_settings": "หมายเหตุการตั้งค่า",
     "template_settings": "การตั้งค่าเทมเพลต",
     "website_management": "การตั้งค่าเว็บไซต์",
-    "cms": "การตั้งค่าซีเอ็มเอส"
+    "cms": "การตั้งค่าซีเอ็มเอส",
+    "alert_management": "การจัดการการแจ้งเตือน"
   },
   "chart_header": {
     "total_betting": "เดิมพันทั้งหมด",
@@ -2972,5 +2992,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "เครื่องมือ AI",
+    "cash_flow": "การจัดการการเงิน",
+    "member_management": "การจัดการสมาชิก",
+    "affiliate": "การจัดการตัวแทน",
+    "promotions": "กิจกรรมการตลาด",
+    "records": "บันทึกแพลตฟอร์ม",
+    "cms": "การจัดการเนื้อหา",
+    "settings": "การตั้งค่าระบบ",
+    "documents": "ศูนย์เอกสาร",
+    "home": "หน้าหลัก"
   }
 };

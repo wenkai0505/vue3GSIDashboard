@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "পরিমাণ সর্বোচ্চ ও সর্বনিম্ন সীমা ছাড়িয়ে গেছে",
       "amountExceedMaxLimit": "পরিমাণ সর্বোচ্চ সীমার চেয়ে বেশি",
       "amountExceedMinLimit": "পরিমাণ সর্বনিম্ন সীমার চেয়ে কম",
-      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরি করার নিয়মাবলি"
+      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরি করার নিয়মাবলি",
+      "at_least_one": "অন্তত একটি আইটেম নির্বাচন করতে হবে"
     }
   },
   "pagination": {
@@ -613,9 +614,10 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC যাচাই",
-    "crypto_exchange_rate_settings": "ဗီဒီယိုငွေကြေးအလှည့်အပြောင်းအဆင့်များ",
-    "payment_type_management": "ငွေပေးချေမှုအမျိုးအစားစီမံခန့်ခွဲမှု",
-    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
+    "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
+    "payment_type_management": "إدارة أنواع الدفع",
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "history_records": "ইতিহাস রেকর্ড"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1812,6 +1814,7 @@ export default {
     "entrance_required": "কমপক্ষে একটি কাস্টম প্রবেশ থাকতে হবে",
     "please_select_member_account": "অনুগ্রহ করে একটি সদস্য অ্যাকাউন্ট নির্বাচন করুন",
     "the_amount_greater_than_0": "পরিমাণ অবশ্যই ০ এর বেশি হতে হবে",
+    "the_rate_greater_than_0": "အစားထိုးနှုန်းသည် 0 ထက်ပိုရမည်",
     "please_check_permissions": "অনুগ্রহ করে অনুমতি যাচাই করুন",
     "enter_account_four_characters_error": "অ্যাকাউন্ট নম্বরের জন্য অনুগ্রহ করে চারটির বেশি অক্ষর লিখুন",
     "enter_account_forbidden_error": "( ) / ' * # এর মতো বিশেষ অক্ষর প্রবেশ নিষিদ্ধ",
@@ -1983,7 +1986,7 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "লেনদেনের ধরন",
-    "bank_transfer": "ဘဏ်လွှဲပြောင်းမှု",
+    "bank_transfer": "ব্যাংক স্থানান্তর",
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -2118,14 +2121,14 @@ export default {
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
     "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
-    "deposit_type": "အပ်ငွေအမျိုးအစား",
-    "withdrawal_type": "ထုတ်ယူမှုအမျိုးအစား",
-    "third_party_payment": "သုံးစွဲသူသုံးစွဲမှု",
-    "crypto_transfer": "ကရစ်ပတိုငွေပြောင်းလဲမှု",
-    "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
-    "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
-    "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
-    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
+    "deposit_type": "জমা প্রকার",
+    "withdrawal_type": "প্রত্যাহার প্রকার",
+    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
+    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
+    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
+    "gateway_info": "গেটওয়ে তথ্য",
+    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
+    "crypto_channel": "ক্রিপ্টো চ্যানেল"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2404,7 +2407,8 @@ export default {
     "note_settings": "নোট সেটিংস",
     "template_settings": "টেমপ্লেট সেটিংস",
     "website_management": "ওয়েবসাইট সেটিংস",
-    "cms": "CMS সেটিংস"
+    "cms": "CMS সেটিংস",
+    "alert_management": "সতর্কতা পরিচালনা"
   },
   "chart_header": {
     "total_betting": "মোট বাজি",
@@ -2972,5 +2976,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI সরঞ্জাম",
+    "cash_flow": "আর্থিক ব্যবস্থাপনা",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "affiliate": "এজেন্ট ব্যবস্থাপনা",
+    "promotions": "বিপণন কার্যক্রম",
+    "records": "প্ল্যাটফর্ম রেকর্ড",
+    "cms": "বিষয়বস্তু ব্যবস্থাপনা",
+    "settings": "সিস্টেম সেটিংস",
+    "documents": "নথি কেন্দ্র",
+    "home": "হোম"
   }
 };

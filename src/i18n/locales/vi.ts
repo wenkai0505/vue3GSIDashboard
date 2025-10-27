@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "Hạn mức hiện tại dưới <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Hạn mức hiện tại trên <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Giới hạn giá trị được lưu trữ",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -415,7 +416,8 @@ export default {
       "amountExceedLimit": "Số tiền vượt quá giới hạn tối đa và tối thiểu",
       "amountExceedMaxLimit": "Số tiền cao hơn giới hạn tối đa",
       "amountExceedMinLimit": "Số tiền thấp hơn giới hạn tối thiểu",
-      "rulesForCreatingPasswords": "Quy tắc tạo mật khẩu"
+      "rulesForCreatingPasswords": "Quy tắc tạo mật khẩu",
+      "at_least_one": "Ít nhất phải chọn một mục"
     }
   },
   "pagination": {
@@ -614,8 +616,12 @@ export default {
     "tracking_code_configuration": "Cấu hình mã theo dõi",
     "kyc_verification": "Xác minh KYC",
     "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử",
-    "payment_type_management": "결제 유형 관리",
-    "cash_flow_merchant_management": "현금 흐름 상인 관리"
+    "payment_type_management": "Quản lý loại hình thanh toán",
+    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": "",
+    "history_records": "Lịch sử ghi chép"
   },
   "btn": {
     "query": "thông số",
@@ -876,7 +882,7 @@ export default {
     "gift_name": "Tên quà tặng",
     "shareholder_level": "Cấp bậc cổ đông",
     "shareholder_account": "Tài khoản cổ đông",
-    "x_second": "{num} 초",
+    "x_second": "{num} giây",
     "no_reload": "Không tải lại",
     "is_betting": "Có thể đặt cược không",
     "aurora_admin_agent_account": "ID đại lý",
@@ -891,8 +897,8 @@ export default {
     "issue": "Số phát hành",
     "player_betting_status": "Trạng thái giới hạn cược tự đặt của người chơi",
     "betting_amount_per_line": "Số tiền cược mỗi dòng",
-    "end_time": "종료 시간",
-    "start_time": "시작 시간",
+    "end_time": "Thời gian kết thúc",
+    "start_time": "Thời gian bắt đầu",
     "uid": "UID"
   },
   "table_header": {
@@ -1382,14 +1388,25 @@ export default {
     "notification_content": "Nội dung thông báo",
     "exclusion_list": "Danh sách loại trừ",
     "prize_distribution_type": "Loại phân phối giải thưởng",
-    "wallet": "지갑",
+    "wallet": "Ví dụ",
     "freeze": "Đóng băng",
     "alarm_time": "Thời gian cảnh báo",
     "alarm_content": "Nội dung cảnh báo",
     "alarm_type": "Loại cảnh báo",
     "id_type": "Loại ID",
     "lock_time": "Thời gian khóa",
-    "locked_account": "Tài khoản bị khóa"
+    "locked_account": "Tài khoản bị khóa",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",
@@ -1812,6 +1829,7 @@ export default {
     "entrance_required": "Phải có ít nhất một lối vào tùy chỉnh",
     "please_select_member_account": "Vui lòng chọn tài khoản thành viên",
     "the_amount_greater_than_0": "Số tiền cần phải lớn hơn 0",
+    "the_rate_greater_than_0": "Tỷ giá phải lớn hơn 0",
     "please_check_permissions": "Vui lòng kiểm tra quyền",
     "enter_account_four_characters_error": "Vui lòng nhập nhiều hơn bốn ký tự cho số tài khoản",
     "enter_account_forbidden_error": "Cấm nhập các ký tự đặc biệt như ( ) / ' * #",
@@ -1871,6 +1889,7 @@ export default {
     "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
     "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm.",
     "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán.",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "Vui lòng chọn số tiền đặt cược",
     "please_select_product": "Vui lòng chọn sản phẩm",
     "please_enter_the_number_of_gifts": "Vui lòng nhập số lượng quà tặng",
@@ -1983,7 +2002,7 @@ export default {
     "deposit": "Tiền gửi",
     "withdrawal": "Rút tiền",
     "fund_method": "Loại giao dịch",
-    "bank_transfer": "은행 송금",
+    "bank_transfer": "Chuyển khoản ngân hàng",
     "qr_code": "Mã QR",
     "e_wallets": "Ví điện tử",
     "apple_pay": "Apple Pay",
@@ -2118,14 +2137,14 @@ export default {
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
     "deposit_allowed": "Có thể nạp không",
     "withdraw_enabled": "Có thể rút không",
-    "deposit_type": "입금 유형",
-    "withdrawal_type": "출금 유형",
-    "third_party_payment": "제3자 결제",
-    "crypto_transfer": "암호화폐 송금",
-    "crypto_third_party": "암호화폐 제3자",
-    "gateway_info": "게이트웨이 정보",
-    "third_party_channel": "제3자 채널",
-    "crypto_channel": "암호화폐 채널"
+    "deposit_type": "Loại hình gửi tiền",
+    "withdrawal_type": "Loại hình rút tiền",
+    "third_party_payment": "Thanh toán bên thứ ba",
+    "crypto_transfer": "Chuyển khoản tiền điện tử",
+    "crypto_third_party": "Bên thứ ba tiền điện tử",
+    "gateway_info": "Thông tin Cổng",
+    "third_party_channel": "Kênh bên thứ ba",
+    "crypto_channel": "Kênh tiền điện tử"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2404,7 +2423,8 @@ export default {
     "note_settings": "Cài đặt ghi chú",
     "template_settings": "Cài đặt mẫu",
     "website_management": "Cài đặt trang web",
-    "cms": "Cài đặt CMS"
+    "cms": "Cài đặt CMS",
+    "alert_management": "Quản lý cảnh báo"
   },
   "chart_header": {
     "total_betting": "Tổng cược",
@@ -2880,8 +2900,8 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP không được kích hoạt",
     "TOTPInvalidCodeErrorCode": "Lỗi mã TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Đã đạt đến giới hạn",
-    "start_time_cannot_be_greater_than_end_time": "시작 시간은 종료 시간보다 클 수 없습니다",
-    "end_time_cannot_be_less_than_start_time": "종료 시간은 시작 시간보다 빠를 수 없습니다",
+    "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
+    "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu",
     "P_INVALID_REQUEST_TYPE": "Loại yêu cầu không hợp lệ",
     "P_OTP_ALREADY_VERIFIED": "OTP đã được xác minh",
     "P_OTP_NOT_FOUND": "Không tìm thấy OTP",
@@ -2972,5 +2992,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Công cụ AI",
+    "cash_flow": "Quản lý tài chính",
+    "member_management": "Quản lý thành viên",
+    "affiliate": "Quản lý đại lý",
+    "promotions": "Hoạt động tiếp thị",
+    "records": "Hồ sơ nền tảng",
+    "cms": "Quản lý nội dung",
+    "settings": "Cài đặt hệ thống",
+    "documents": "Trung tâm tài liệu",
+    "home": "Trang chủ"
   }
 };

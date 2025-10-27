@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": "Dapat na mayroong kahit isang item na napili"
     }
   },
   "pagination": {
@@ -613,7 +614,10 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
+    "payment_type_management": "ödeme türü yönetimi",
+    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
+    "history_records": "Tala ng Kasaysayan"
   },
   "btn": {
     "query": "",
@@ -1808,6 +1812,7 @@ export default {
     "entrance_required": "",
     "please_select_member_account": "",
     "the_amount_greater_than_0": "",
+    "the_rate_greater_than_0": "يجب أن يكون سعر الصرف أكبر من 0",
     "please_check_permissions": "",
     "enter_account_four_characters_error": "",
     "enter_account_forbidden_error": "",
@@ -1979,6 +1984,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
+    "bank_transfer": "",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2112,7 +2118,15 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
-    "withdraw_enabled": ""
+    "withdraw_enabled": "",
+    "deposit_type": "",
+    "withdrawal_type": "",
+    "third_party_payment": "",
+    "crypto_transfer": "",
+    "crypto_third_party": "",
+    "gateway_info": "",
+    "third_party_channel": "",
+    "crypto_channel": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2391,7 +2405,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2959,5 +2974,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Mga kasangkapan sa AI",
+    "cash_flow": "Pamamahala sa pananalapi",
+    "member_management": "Pamamahala ng miyembro",
+    "affiliate": "Pamamahala ng ahente",
+    "promotions": "Mga aktibidad sa marketing",
+    "records": "Mga rekord ng plataporma",
+    "cms": "Pamamahala ng nilalaman",
+    "settings": "Mga setting ng sistema",
+    "documents": "Sentro ng dokumentো",
+    "home": ""
   }
 };

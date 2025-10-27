@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": ""
     }
   },
   "pagination": {
@@ -614,8 +615,9 @@ export default {
     "tracking_code_configuration": "",
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
-    "payment_type_management": "Pamamahala ng Uri ng Bayad",
-    "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant"
+    "payment_type_management": "",
+    "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant",
+    "history_records": ""
   },
   "btn": {
     "query": "",
@@ -1811,6 +1813,7 @@ export default {
     "entrance_required": "",
     "please_select_member_account": "",
     "the_amount_greater_than_0": "",
+    "the_rate_greater_than_0": "Ang rate ng palitan ay dapat higit sa 0",
     "please_check_permissions": "",
     "enter_account_four_characters_error": "",
     "enter_account_forbidden_error": "",
@@ -2403,7 +2406,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2971,5 +2975,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "",
+    "cash_flow": "",
+    "member_management": "",
+    "affiliate": "",
+    "promotions": "",
+    "records": "",
+    "cms": "",
+    "settings": "",
+    "documents": "",
+    "home": ""
   }
 };

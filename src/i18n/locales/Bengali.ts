@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
     "stored_value_limit": "সঞ্চিত মানের সীমা",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -415,7 +416,8 @@ export default {
       "amountExceedLimit": "পরিমাণ সীমা ছাড়িয়ে গেছে",
       "amountExceedMaxLimit": "সর্বোচ্চ সীমা ছাড়িয়ে গেছে",
       "amountExceedMinLimit": "ন্যূনতম সীমা ছাড়িয়ে গেছে",
-      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরির নিয়মাবলী"
+      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরির নিয়মাবলী",
+      "at_least_one": "অন্তত একটি আইটেম নির্বাচন করতে হবে"
     }
   },
   "pagination": {
@@ -613,9 +615,13 @@ export default {
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
     "kyc_verification": "KYC যাচাই",
-    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
-    "payment_type_management": "支払いタイプ管理",
-    "cash_flow_merchant_management": "キャッシュフロー商人管理"
+    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
+    "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
+    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": "",
+    "history_records": "ইতিহাস রেকর্ড"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1389,7 +1395,18 @@ export default {
     "alarm_type": "সতর্কতার ধরন",
     "id_type": "আইডি প্রকার",
     "lock_time": "লক সময়",
-    "locked_account": "লক করা অ্যাকাউন্ট"
+    "locked_account": "লক করা অ্যাকাউন্ট",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",
@@ -1812,6 +1829,7 @@ export default {
     "entrance_required": "প্রবেশপথ প্রয়োজন",
     "please_select_member_account": "সদস্য অ্যাকাউন্ট নির্বাচন করুন",
     "the_amount_greater_than_0": "পরিমাণ ০ এর থেকে বড় হতে হবে",
+    "the_rate_greater_than_0": "এক্সচেঞ্জ রেট 0 এর বেশি হতে হবে",
     "please_check_permissions": "অনুগ্রহ করে অনুমতি যাচাই করুন",
     "enter_account_four_characters_error": "চার অক্ষরের অ্যাকাউন্ট প্রবেশ করুন ভুল",
     "enter_account_forbidden_error": "অ্যাকাউন্ট প্রবেশ নিষিদ্ধ",
@@ -1871,6 +1889,7 @@ export default {
     "the_event_period_overlaps": "ইভেন্ট সময়সীমা ওভারল্যাপ হয়েছে",
     "error_code_332001": "ত্রুটি কোড ৩৩২০০১",
     "error_code_332002": "ত্রুটি কোড ৩৩২০০২",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "দয়া করে বাজির পরিমাণ নির্বাচন করুন",
     "please_select_product": "দয়া করে পণ্য নির্বাচন করুন",
     "please_enter_the_number_of_gifts": "দয়া করে উপহার সংখ্যা লিখুন",
@@ -1983,7 +2002,7 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "অর্থ পদ্ধতি",
-    "bank_transfer": "銀行振込",
+    "bank_transfer": "ব্যাংক স্থানান্তর",
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -2118,14 +2137,14 @@ export default {
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
     "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
-    "deposit_type": "入金タイプ",
-    "withdrawal_type": "出金タイプ",
-    "third_party_payment": "サードパーティ決済",
-    "crypto_transfer": "暗号通貨振込",
-    "crypto_third_party": "暗号通貨のサードパーティ",
-    "gateway_info": "ゲートウェイ情報",
-    "third_party_channel": "サードパーティチャネル",
-    "crypto_channel": "暗号通貨チャネル"
+    "deposit_type": "জমা প্রকার",
+    "withdrawal_type": "প্রত্যাহার প্রকার",
+    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
+    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
+    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
+    "gateway_info": "গেটওয়ে তথ্য",
+    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
+    "crypto_channel": "ক্রিপ্টো চ্যানেল"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2404,7 +2423,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": "সতর্কতা ব্যবস্থাপনা"
   },
   "chart_header": {
     "total_betting": "",
@@ -2972,5 +2992,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI সরঞ্জাম",
+    "cash_flow": "আর্থিক ব্যবস্থাপনা",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "affiliate": "এজেন্ট ব্যবস্থাপনা",
+    "promotions": "বিপণন কার্যক্রম",
+    "records": "প্ল্যাটফর্ম রেকর্ড",
+    "cms": "বিষয়বস্তু ব্যবস্থাপনা",
+    "settings": "সিস্টেম সেটিংস",
+    "documents": "নথি কেন্দ্র",
+    "home": "হোম"
   }
 };

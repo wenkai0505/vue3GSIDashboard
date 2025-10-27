@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}未満です",
     "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
     "stored_value_limit": "保存価値の制限",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -415,7 +416,8 @@ export default {
       "amountExceedLimit": "金額が上限・下限内にする必要があります。",
       "amountExceedMaxLimit": "金額が上限を超えています",
       "amountExceedMinLimit": "金額が下限を下回っています",
-      "rulesForCreatingPasswords": "パスワード作成のルール"
+      "rulesForCreatingPasswords": "パスワード作成のルール",
+      "at_least_one": "少なくとも1つの項目を選択する必要があります"
     }
   },
   "pagination": {
@@ -614,8 +616,12 @@ export default {
     "tracking_code_configuration": "トラッキングコード設定",
     "kyc_verification": "KYC認証",
     "crypto_exchange_rate_settings": "仮想通貨の為替レート設定",
-    "payment_type_management": "การจัดการประเภทการชำระเงิน",
-    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า"
+    "payment_type_management": "支払いタイプ管理",
+    "cash_flow_merchant_management": "キャッシュフロー商人管理",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": "",
+    "history_records": "履歴記録"
   },
   "btn": {
     "query": "フィルター",
@@ -1389,7 +1395,18 @@ export default {
     "alarm_type": "警告タイプ",
     "id_type": "IDタイプ",
     "lock_time": "ロック時間",
-    "locked_account": "ロックされたアカウント"
+    "locked_account": "ロックされたアカウント",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "headセクションのカスタムコード",
@@ -1812,6 +1829,7 @@ export default {
     "entrance_required": "カスタムエントランスは少なくとも1つ必要です",
     "please_select_member_account": "会員アカウントを選択してください",
     "the_amount_greater_than_0": "金額は0より大きくする必要があります",
+    "the_rate_greater_than_0": "為替レートは0より大きくなければなりません",
     "please_check_permissions": "権限にチェックを入れてください",
     "enter_account_four_characters_error": "アカウントは4文字以上で入力してください。特殊文字 ( ) / ' * # は使用できません",
     "enter_account_forbidden_error": "特殊文字 ( ) / ' * # などの入力禁止",
@@ -1871,6 +1889,7 @@ export default {
     "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
     "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。",
     "error_code_332002": "決済が完了したら再度ご確認ください。",
+    "error_code_334002": "",
     "please_select_the_bet_amount": "ベット金額を選択してください",
     "please_select_product": "製品を選択してください",
     "please_enter_the_number_of_gifts": "ギフトの数を入力してください",
@@ -1983,7 +2002,7 @@ export default {
     "deposit": "入金",
     "withdrawal": "出金",
     "fund_method": "決済タイプ",
-    "bank_transfer": "การโอนเงินผ่านธนาคาร",
+    "bank_transfer": "銀行振込",
     "qr_code": "QRコード",
     "e_wallets": "電子財布",
     "apple_pay": "Apple Pay",
@@ -2118,14 +2137,14 @@ export default {
     "agent_commission_ratio_setting": "手数料比率設定",
     "deposit_allowed": "入金可能か",
     "withdraw_enabled": "出金可能か",
-    "deposit_type": "ประเภทการฝากเงิน",
-    "withdrawal_type": "ประเภทการถอนเงิน",
-    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
-    "crypto_transfer": "การโอนเงินดิจิทัล",
-    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
-    "gateway_info": "ข้อมูลเกตเวย์",
-    "third_party_channel": "ช่องทางบุคคลที่สาม",
-    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
+    "deposit_type": "入金タイプ",
+    "withdrawal_type": "出金タイプ",
+    "third_party_payment": "サードパーティ決済",
+    "crypto_transfer": "暗号通貨振込",
+    "crypto_third_party": "暗号通貨のサードパーティ",
+    "gateway_info": "ゲートウェイ情報",
+    "third_party_channel": "サードパーティチャネル",
+    "crypto_channel": "暗号通貨チャネル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2404,7 +2423,8 @@ export default {
     "note_settings": "メモ設定",
     "template_settings": "レイアウト設定",
     "website_management": "ウェブサイト設定",
-    "cms": "CMS設定"
+    "cms": "CMS設定",
+    "alert_management": "アラート管理"
   },
   "chart_header": {
     "total_betting": "総投注額",
@@ -2972,5 +2992,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AIツール",
+    "cash_flow": "財務管理",
+    "member_management": "会員管理",
+    "affiliate": "エージェント管理",
+    "promotions": "マーケティング活動",
+    "records": "プラットフォーム記録",
+    "cms": "コンテンツ管理",
+    "settings": "システム設定",
+    "documents": "ドキュメントセンター",
+    "home": "首頁"
   }
 };

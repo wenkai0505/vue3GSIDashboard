@@ -13,7 +13,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
           icon: "home",
           menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-          permission: [PERMISSION.Enums.A_M_HOME_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_HOME_MANAGEMENT],
+          group: "home"
         },
         children: [
           {
@@ -37,7 +38,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
           icon: "ai",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT],
+          group: "ai_tools"
         },
         children: [
           {
@@ -198,7 +200,8 @@ export const routes: RouteRecordRaw[] = [
             PERMISSION.Enums.S_M_ACCOUNT_MANAGEMENT,
             PERMISSION.Enums.M_M_ACCOUNT_MANAGEMENT,
             PERMISSION.Enums.A_M_ACCOUNT_MANAGEMENT
-          ]
+          ],
+          group: "settings"
         },
         children: [
           {
@@ -284,20 +287,39 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
-            path: "/AccountManagement/UserActionLog",
-            name: "UserActionLog",
-            component: () => import("pages/AccountManagement/UserActionLog/UserActionLog.vue"),
+            path: "/AccountManagement/IpWhiteSettings",
+            component: () => import("pages/SystemSettings/IpWhiteSettings/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
-              icon: "article",
-              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
-              permission: [
-                PERMISSION.Enums.S_F_USER_ACTION_LOG,
-                PERMISSION.Enums.M_F_USER_ACTION_LOG,
-                PERMISSION.Enums.A_F_USER_ACTION_LOG
-              ],
-              name: "UserActionLog"
-            }
+              breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
+              permission: [PERMISSION.Enums.M_F_IP_WHITELIST_SETTINGS, PERMISSION.Enums.A_F_IP_WHITELIST_SETTINGS]
+            },
+            children: [
+              {
+                path: "",
+                name: "IpWhiteList",
+                component: () => import("pages/SystemSettings/IpWhiteSettings/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "IpWhiteEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/SystemSettings/IpWhiteSettings/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Add",
+                name: "IpWhiteListAdd",
+                components: {
+                  default: () => import("pages/SystemSettings/IpWhiteSettings/Add.vue")
+                },
+                meta: {}
+              }
+            ]
           }
         ]
       },
@@ -393,7 +415,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
           icon: "member manage",
           menuShow: ["agent", "anibetAgent", "amusevip"],
-          permission: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT],
+          group: "member_management"
         },
         children: [
           {
@@ -656,7 +679,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
           icon: "gift",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_GIFT]
+          permission: [PERMISSION.Enums.A_M_GIFT],
+          group: "promotions"
         },
         children: [
           {
@@ -695,7 +719,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "出入款審核", i18nKey: "menu.deposit_withdrawal_list", link: "/" }],
           icon: "money check",
           menuShow: ["agent", "anibetAgent"],
-          permission: [PERMISSION.Enums.A_M_TRANSACTION_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_TRANSACTION_MANAGEMENT],
+          group: "cash_flow"
         },
         children: [
           {
@@ -749,7 +774,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
           icon: "rebate_manage",
           menuShow: ["agent", "credit"],
-          permission: [PERMISSION.Enums.A_M_REBATE_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_REBATE_MANAGEMENT],
+          group: "promotions"
         },
         children: [
           {
@@ -823,7 +849,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "上級返佣", i18nKey: "menu.referral_commission_management", link: "/" }],
           icon: "referral_rebate_manage",
           menuShow: ["agent", "credit"],
-          permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT],
+          group: "affiliate"
         },
         children: [
           {
@@ -889,7 +916,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "優惠管理", i18nKey: "menu.promotion", link: "/" }],
           icon: "discount",
           menuShow: ["agent", "anibetAgent"],
-          permission: [PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT],
+          group: "promotions"
         },
         children: [
           {
@@ -950,7 +978,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "invitation_bonus", i18nKey: "menu.invitation_bonus", link: "/" }],
           icon: "invitationBonus",
           menuShow: ["agent", "credit"],
-          permission: [PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT],
+          group: "promotions"
         },
         children: [
           {
@@ -1047,7 +1076,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
           icon: "agent_member_manage",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT],
+          group: "affiliate"
         },
         children: [
           {
@@ -1227,7 +1257,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "合營代理", i18nKey: "menu.collaboration_management", link: "/" }],
           icon: "collaboration",
           menuShow: ["agent", "credit"],
-          permission: [PERMISSION.Enums.A_M_COLLABORATION]
+          permission: [PERMISSION.Enums.A_M_COLLABORATION],
+          group: "affiliate"
         },
         children: [
           {
@@ -1324,64 +1355,75 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system_settings",
           menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
-          permission: [PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT, PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT]
+          permission: [PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT, PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT],
+          group: "settings"
         },
         children: [
           {
-            path: "/SystemSettings/NoteSettings",
-            component: () => import("pages/SystemSettings/NoteSettings/Index.vue"),
+            path: "/SystemSettings/AlertSettings",
             meta: {
-              breadcrumb: [{ name: "備註設置", i18nKey: "menu.note_settings", link: "/SystemSettings/NoteSettings" }],
-              icon: "toggle_on",
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_NOTE_SETTINGS]
-            }
-          },
-          {
-            path: "/SystemSettings/IpWhiteSettings",
-            component: () => import("pages/SystemSettings/IpWhiteSettings/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
-              permission: [PERMISSION.Enums.M_F_IP_WHITELIST_SETTINGS, PERMISSION.Enums.A_F_IP_WHITELIST_SETTINGS]
+              breadcrumb: [{ name: "告警設定", i18nKey: "menu.alert_settings", link: "/" }],
+              icon: "warning_setting",
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_WARNING_SETTINGS]
             },
             children: [
               {
                 path: "",
-                name: "IpWhiteList",
-                component: () => import("pages/SystemSettings/IpWhiteSettings/List.vue"),
+                name: "AlertSettingsList",
+                component: () => import("pages/MessageCenter/AlertSettings/List.vue"),
                 meta: {}
               },
               {
                 path: "Edit/:id",
-                name: "IpWhiteEdit",
+                name: "AlertSettingsEdit",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/SystemSettings/IpWhiteSettings/Edit.vue")
+                  default: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue")
                 },
-                meta: {}
+                meta: {
+                  backRouteName: "AlertSettingsList",
+                  disableTabs: true
+                }
               },
               {
                 path: "Add",
-                name: "IpWhiteListAdd",
-                components: {
-                  default: () => import("pages/SystemSettings/IpWhiteSettings/Add.vue")
-                },
-                meta: {}
+                name: "AlertSettingsAdd",
+                component: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue"),
+                meta: {
+                  backRouteName: "AlertSettingsList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "Detail/:id",
+                name: "AlertSettingsDetail",
+                component: () => import("pages/MessageCenter/AlertSettings/Detail.vue"),
+                meta: {
+                  backRouteName: "AlertSettingsList"
+                }
               }
             ]
           },
           {
-            path: "/SystemSettings/TemplateSettings",
-            component: () => import("pages/SystemSettings/TemplateSettings/TemplateSettings.vue"),
+            path: "/SystemSettings/MonitoringSettings",
+            component: () => import("pages/MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
             meta: {
               breadcrumb: [
-                { name: "版型設定", i18nKey: "menu.template_settings", link: "/SystemSettings/TemplateSettings" }
+                { name: "監控設定", i18nKey: "menu.monitoring_settings", link: "/SystemSettings/MonitoringSettings" }
               ],
-              icon: "toggle_on",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_TEMPLATE_SETTINGS]
+              permission: [PERMISSION.Enums.A_F_MONITORING_SETTINGS]
+            }
+          },
+          {
+            path: "/SystemSettings/NotificationRecord",
+            component: () => import("pages/MessageCenter/NotificationRecord/NotificationRecord.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "通知記錄", i18nKey: "menu.notification_record", link: "/SystemSettings/NotificationRecord" }
+              ],
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_NOTIFICATION_RECORD]
             }
           }
         ]
@@ -1390,10 +1432,10 @@ export const routes: RouteRecordRaw[] = [
         path: "/WebsiteSettings",
         redirect: "/WebsiteSettings/BannerSettings",
         meta: {
-          breadcrumb: [{ name: "網站設定", i18nKey: "menu.website_settings", link: "/" }],
+          breadcrumb: [{ name: "版面設定", i18nKey: "menu.layout_settings", link: "/" }],
           icon: "website_settings",
           menuShow: ["agent", "anibetAgent", "amusevip"],
-          permission: [PERMISSION.Enums.A_M_WEBSITE_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_LAYOUT_SETTINGS]
         },
         children: [
           {
@@ -1444,7 +1486,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/CustomPage" }],
               menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_CMS_SETTINGS]
+              permission: [PERMISSION.Enums.A_F_CMS_SETTINGS],
+              group: "cms"
             },
             children: [
               {
@@ -1844,18 +1887,52 @@ export const routes: RouteRecordRaw[] = [
               permission: [PERMISSION.Enums.A_F_HOME_DYNAMIC_PANEL_SETTINGS]
             }
           },
-
           {
-            path: "/WebsiteSettings/WebsiteImageSettings",
+            path: "/SystemSettings/TemplateSettings",
+            component: () => import("pages/SystemSettings/TemplateSettings/TemplateSettings.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "版型設定", i18nKey: "menu.template_settings", link: "/SystemSettings/TemplateSettings" }
+              ],
+              icon: "toggle_on",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_TEMPLATE_SETTINGS]
+            }
+          }
+        ]
+      },
+      {
+        path: "/SiteSettings",
+        redirect: "/SiteSettings/NoteSettings",
+        meta: {
+          breadcrumb: [{ name: "網站設定", i18nKey: "menu.website_settings", link: "/" }],
+          icon: "website_settings",
+          menuShow: ["agent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.A_M_WEBSITE_MANAGEMENT],
+          group: "settings"
+        },
+        children: [
+          {
+            path: "/SiteSettings/NoteSettings",
+            component: () => import("pages/SystemSettings/NoteSettings/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "備註設置", i18nKey: "menu.note_settings", link: "/SiteSettings/NoteSettings" }],
+              icon: "toggle_on",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_NOTE_SETTINGS]
+            }
+          },
+          {
+            path: "/SiteSettings/WebsiteImageSettings",
             name: "WebsiteImageSettings",
             component: () => import("pages/WebsiteSettings/WebsiteImageSettings/Index.vue"),
-            redirect: "/WebsiteSettings/WebsiteImageSettings/WebsiteLogo",
+            redirect: "/SiteSettings/WebsiteImageSettings/WebsiteLogo",
             meta: {
               breadcrumb: [
                 {
                   name: "網站圖片設定",
                   i18nKey: "menu.website_image_settings",
-                  link: "/WebsiteSettings/WebsiteImageSettings/WebsiteLogo"
+                  link: "/SiteSettings/WebsiteImageSettings/WebsiteLogo"
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"],
@@ -1878,16 +1955,16 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
-            path: "/WebsiteSettings/ClinetSideSettings",
+            path: "/SiteSettings/ClinetSideSettings",
             name: "ClinetSideSettings",
             component: () => import("pages/WebsiteSettings/ClinetSideSettings/Index.vue"),
-            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
+            redirect: "/SiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
             meta: {
               breadcrumb: [
                 {
                   name: "網站設定",
                   i18nKey: "menu.website_settings",
-                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
+                  link: "/SiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"],
@@ -1915,16 +1992,16 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
-            path: "/WebsiteSettings/TrackingCodeConfig",
+            path: "/SiteSettings/TrackingCodeConfig",
             name: "WebsiteTrackingCodeConfig",
             component: () => import("pages/WebsiteSettings/TrackingCodeConfig/Index.vue"),
-            redirect: "/WebsiteSettings/TrackingCodeConfig/PixelCode",
+            redirect: "/SiteSettings/TrackingCodeConfig/PixelCode",
             meta: {
               breadcrumb: [
                 {
                   name: "追蹤代碼配置",
                   i18nKey: "menu.tracking_code_configuration",
-                  link: "/WebsiteSettings/TrackingCodeConfig/PixelCode"
+                  link: "/SiteSettings/TrackingCodeConfig/PixelCode"
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"],
@@ -1958,77 +2035,10 @@ export const routes: RouteRecordRaw[] = [
             PERMISSION.Enums.S_M_PRODUCT_MANAGEMENT,
             PERMISSION.Enums.M_M_PRODUCT_MANAGEMENT,
             PERMISSION.Enums.A_M_PRODUCT_MANAGEMENT
-          ]
+          ],
+          group: "cms"
         },
         children: [
-          /*{
-            path: "/Product",
-            component: () => import("pages/Product/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "產品管理", i18nKey: "menu.product", link: "/" }],
-              icon: "toggle_on",
-              menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [
-                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.A_F_PRODUCT_SWITCH
-              ],
-              name: "ProductControl"
-            },
-            children: [
-              {
-                path: "",
-                name: "ProductControl",
-                component: () => import("pages/Product/Index.vue"),
-                meta: {}
-              }
-            ]
-          },*/
-
-          /*舊版
-          {
-            path: "/Product/Manage",
-            component: () => import("pages/Product/Manage/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "產品管理", i18nKey: "menu.product", link: "/" }],
-              icon: "toggle_on",
-              menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [
-                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.A_F_PRODUCT_SWITCH
-              ],
-              name: "ProductManageList"
-            },
-            children: [
-              {
-                path: "",
-                name: "ProductManageList",
-                component: () => import("pages/Product/Manage/List.vue"),
-                meta: {}
-              },
-              {
-                path: "/Product/Manage/Setting",
-                name: "ProductManageSetting",
-                component: () => import("pages/Product/Manage/Setting.vue"),
-                meta: {
-                  permission: [
-                    PERMISSION.Enums.S_F_PRODUCT_SWITCH,
-                    PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-                    PERMISSION.Enums.A_F_PRODUCT_SWITCH
-                  ]
-                }
-              },
-              {
-                path: "/Product/Manage/GameSetting",
-                name: "ProductManageGameSetting",
-                component: () => import("pages/Product/Manage/GameSetting.vue"),
-                meta: {
-                  permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
-                }
-              }
-            ]
-          },*/
           {
             path: "/Product/Manage_v2",
             component: () => import("pages/Product/Manage_v2/Index.vue"),
@@ -2105,7 +2115,7 @@ export const routes: RouteRecordRaw[] = [
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.A_F_PRODUCT_SWITCH
+                PERMISSION.Enums.A_F_GAME_ENTRANCE_SORTS
               ],
               name: "SortSettingList"
             },
@@ -2491,7 +2501,8 @@ export const routes: RouteRecordRaw[] = [
             PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
             PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
             PERMISSION.Enums.A_M_PAYMENT_MANAGEMENT
-          ]
+          ],
+          group: "cash_flow"
         },
         children: [
           {
@@ -2561,7 +2572,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "邀請輪盤", i18nKey: "menu.invitation_roulette", link: "/InvitationRoulette" }],
           icon: "website_settings",
           menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
-          permission: [PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT],
+          group: "promotions"
         },
         children: [
           {
@@ -2678,6 +2690,60 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/HistoryRecord",
+        redirect: "/HistoryRecord/AccountFlowReport",
+        meta: {
+          breadcrumb: [{ name: "歷史報表", i18nKey: "menu.history_records", link: "/HistoryRecord" }],
+          icon: "report",
+          menuShow: ["admin", "generalAgent", "agent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.A_M_HISTORY_REPORT],
+          group: "records"
+        },
+        children: [
+          {
+            path: "/HistoryRecord/AccountFlowReport",
+            component: () => import("pages/Reports/AccountFlowReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/HistoryRecord/AccountFlowReport" }
+              ],
+              icon: "account_balance_wallet",
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_ACCOUNT_FLOW_REPORT]
+            }
+          },
+          {
+            path: "/HistoryRecord/BetRecord",
+            name: "BetRecord",
+            component: () => import("pages/Reports/BetRecord.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/HistoryRecord/BetRecord" }
+              ],
+              icon: "attach_money",
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_BET_RECORD_INQUIRY]
+            }
+          },
+          {
+            path: "/HistoryRecord/UserActionLog",
+            name: "UserActionLog",
+            component: () => import("pages/AccountManagement/UserActionLog/UserActionLog.vue"),
+            meta: {
+              breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
+              icon: "article",
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_USER_ACTION_LOG,
+                PERMISSION.Enums.M_F_USER_ACTION_LOG,
+                PERMISSION.Enums.A_F_USER_ACTION_LOG
+              ],
+              name: "UserActionLog"
+            }
+          }
+        ]
+      },
+      {
         path: "/Report",
         redirect: "/Report/CashReport",
         meta: {
@@ -2688,7 +2754,8 @@ export const routes: RouteRecordRaw[] = [
             PERMISSION.Enums.S_M_STATISTIC_REPORT,
             PERMISSION.Enums.M_M_STATISTIC_REPORT,
             PERMISSION.Enums.A_M_STATISTIC_REPORT
-          ]
+          ],
+          group: "records"
         },
 
         children: [
@@ -2752,18 +2819,7 @@ export const routes: RouteRecordRaw[] = [
           //     permission: [PERMISSION.Enums.A_F_WITHDRAWAL_RECORD_INQUIRY]
           //   }
           // },
-          {
-            path: "/Report/AccountFlowReport",
-            component: () => import("pages/Reports/AccountFlowReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }
-              ],
-              icon: "account_balance_wallet",
-              menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_ACCOUNT_FLOW_REPORT]
-            }
-          },
+
           {
             path: "/Report/ProductBetReport",
             component: () => import("pages/Reports/ProductBetReport/Index.vue"),
@@ -2881,17 +2937,7 @@ export const routes: RouteRecordRaw[] = [
               permission: [PERMISSION.Enums.M_F_AGENT_COMMISSION_REPORT]
             }
           },
-          {
-            path: "/Report/BetRecord",
-            name: "BetRecord",
-            component: () => import("pages/Reports/BetRecord.vue"),
-            meta: {
-              breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetRecord" }],
-              icon: "attach_money",
-              menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_BET_RECORD_INQUIRY]
-            }
-          },
+
           {
             path: "/Report/UserReport",
             name: "UserReport",
@@ -2971,25 +3017,8 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["admin"],
               permission: [PERMISSION.Enums.S_F_AURORA_OVERVIEW_REPORT]
             }
-          },
-          {
-            path: "/Report/FreeGameReport",
-            name: "FreeGameReport",
-            component: () => import("pages/Reports/FreeGameReport.vue"),
-            meta: {
-              breadcrumb: [
-                {
-                  name: "免費遊戲報表",
-                  i18nKey: "menu.free_game",
-                  link: "/Report/FreeGameReport"
-                }
-              ],
-              icon: "account_balance_wallet",
-              // TODO: menuShow、permission
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_FREE_ROUND_REPORT]
-            }
           }
+
           /*{
             path: "/Report/DayReport/list",
             component: () => import("pages/Reports/DayReport/Index.vue"),
@@ -3157,7 +3186,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
           icon: "announcement",
           menuShow: ["agent", "anibetAgent", "amusevip"],
-          permission: [PERMISSION.Enums.A_M_MESSAGE_CENTER]
+          permission: [PERMISSION.Enums.A_M_MESSAGE_CENTER],
+          group: "cms"
         },
         children: [
           {
@@ -3201,73 +3231,6 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
-          {
-            path: "/MessageAgentCenter/AlertSettings",
-            meta: {
-              breadcrumb: [{ name: "告警設定", i18nKey: "menu.alert_settings", link: "/" }],
-              icon: "warning_setting",
-              menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_WARNING_SETTINGS]
-            },
-            children: [
-              {
-                path: "",
-                name: "AlertSettingsList",
-                component: () => import("pages/MessageCenter/AlertSettings/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Edit/:id",
-                name: "AlertSettingsEdit",
-                components: {
-                  default: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue")
-                },
-                meta: {
-                  backRouteName: "AlertSettingsList",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "Add",
-                name: "AlertSettingsAdd",
-                component: () => import("pages/MessageCenter/AlertSettings/AddEdit.vue"),
-                meta: {
-                  backRouteName: "AlertSettingsList",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "Detail/:id",
-                name: "AlertSettingsDetail",
-                component: () => import("pages/MessageCenter/AlertSettings/Detail.vue"),
-                meta: {
-                  backRouteName: "AlertSettingsList"
-                }
-              }
-            ]
-          },
-          {
-            path: "/MessageAgentCenter/MonitoringSettings",
-            component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "監控設定", i18nKey: "menu.monitoring_settings", link: "/MessageCenter/MonitoringSettings" }
-              ],
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_MONITORING_SETTINGS]
-            }
-          },
-          {
-            path: "/MessageAgentCenter/NotificationRecord",
-            component: () => import("pages//MessageCenter/NotificationRecord/NotificationRecord.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "通知記錄", i18nKey: "menu.notification_record", link: "/MessageCenter/NotificationRecord" }
-              ],
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_NOTIFICATION_RECORD]
-            }
           }
         ]
       },
@@ -3333,7 +3296,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "免費旋轉", i18nKey: "menu.free_round", link: "/FreeRound" }],
           icon: "website_settings",
           menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
-          permission: [PERMISSION.Enums.A_M_FREE_ROUND_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_FREE_ROUND_MANAGEMENT],
+          group: "promotions"
         },
         children: [
           {
@@ -3357,6 +3321,24 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/FreeRound/List.vue")
               }
             ]
+          },
+          {
+            path: "/Report/FreeGameReport",
+            name: "FreeGameReport",
+            component: () => import("pages/Reports/FreeGameReport.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "免費遊戲報表",
+                  i18nKey: "menu.free_game",
+                  link: "/Report/FreeGameReport"
+                }
+              ],
+              icon: "account_balance_wallet",
+              // TODO: menuShow、permission
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_FREE_ROUND_REPORT]
+            }
           }
         ]
       }
