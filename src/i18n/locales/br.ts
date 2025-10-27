@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "O valor excede os limites máximo e mínimo",
       "amountExceedMaxLimit": "O valor é maior do que o limite máximo",
       "amountExceedMinLimit": "O valor é inferior ao limite mínimo",
-      "rulesForCreatingPasswords": "Regras para a Criação de Senhas"
+      "rulesForCreatingPasswords": "Regras para a Criação de Senhas",
+      "at_least_one": "Pelo menos um item deve ser selecionado"
     }
   },
   "pagination": {
@@ -530,7 +531,7 @@ export default {
     "ip_whitelist_settings": "Configurações da Lista Branca de IP",
     "note_settings": "Configurações das Observações",
     "website_settings": "Configurações do Site",
-    "language_settings": "Configurações do idioma",
+    "language_settings": "Configuração de idioma",
     "login_registration_settings": "Configurações de Login/Inscrição",
     "home_page_dynamic_column_settings": "Configurações da Coluna Dinâmica da Página Inicial",
     "product_entrance_picture_settings": "Configurações da Imagem de Entrada do Produto",
@@ -613,9 +614,16 @@ export default {
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",
     "kyc_verification": "Verificação KYC",
-    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto",
+    "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
-    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang"
+    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes",
+    "history_records": "Registro histórico",
+    "layout_settings": "Configurações de layout",
+    "free_game_details": "Detalhes de jogos grátis",
+    "backend_whitelist_settings": "Configuração de lista branca de IP do backend",
+    "page_management": "Gerenciamento de páginas",
+    "remark_settings": "Configuração de observações",
+    "website_information_settings": "Configuração de informações do site"
   },
   "btn": {
     "query": "parâmetros",
@@ -1812,6 +1820,7 @@ export default {
     "entrance_required": "Deve existir pelo menos uma entrada personalizada",
     "please_select_member_account": "Por favor, selecione uma conta de membro",
     "the_amount_greater_than_0": "O valor deve ser superior a 0",
+    "the_rate_greater_than_0": "A taxa de câmbio deve ser maior que 0",
     "please_check_permissions": "Por favor, verifique as permissões",
     "enter_account_four_characters_error": "Por favor, insira mais de quatro caracteres para o número da conta",
     "enter_account_forbidden_error": "É proibido inserir caracteres especiais como ( ) / ' * #",
@@ -1871,6 +1880,8 @@ export default {
     "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
     "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut.",
     "error_code_332002": "Sila semak semula selepas penyelesaian selesai.",
+    "error_code_334002": "O mesmo fluxo de pagamento e o mesmo número de canal não podem ser adicionados repetidamente",
+    "error_code_334005": "O mesmo tipo de configuração de pagamento (três partes/moeda virtual três partes) já existe",
     "please_select_the_bet_amount": "Sila pilih jumlah pertaruhan",
     "please_select_product": "Sila pilih produk",
     "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",
@@ -2404,7 +2415,8 @@ export default {
     "note_settings": "Configurações de Notas",
     "template_settings": "Configurações do Modelos",
     "website_management": "Configurações do Site",
-    "cms": "Configurações do CMS"
+    "cms": "Configurações do CMS",
+    "alert_management": "Gerenciamento de alertas"
   },
   "chart_header": {
     "total_betting": "Total de Apostas",
@@ -2972,5 +2984,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Ferramentas de IA",
+    "cash_flow": "Gestão financeira",
+    "member_management": "Gestão de membros",
+    "affiliate": "Gestão de agentes",
+    "promotions": "Atividades de marketing",
+    "records": "Registros da plataforma",
+    "cms": "Gestão de conteúdo",
+    "settings": "Configurações do sistema",
+    "documents": "Centro de documentos",
+    "home": "Inicial"
   }
 };

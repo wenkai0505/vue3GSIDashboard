@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": "Dapat na mayroong kahit isang item na napili"
     }
   },
   "pagination": {
@@ -530,7 +531,7 @@ export default {
     "ip_whitelist_settings": "",
     "note_settings": "",
     "website_settings": "",
-    "language_settings": "",
+    "language_settings": "Tetapan Bahasa",
     "login_registration_settings": "",
     "home_page_dynamic_column_settings": "",
     "product_entrance_picture_settings": "",
@@ -613,7 +614,16 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
+    "payment_type_management": "ödeme türü yönetimi",
+    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
+    "history_records": "Tala ng Kasaysayan",
+    "layout_settings": "Mga setting ng layout",
+    "free_game_details": "Butiran Permainan Percuma",
+    "backend_whitelist_settings": "Tetapan Senarai Putih IP Backend",
+    "page_management": "Pengurusan Halaman",
+    "remark_settings": "Tetapan Catatan",
+    "website_information_settings": "Tetapan Maklumat Laman Web"
   },
   "btn": {
     "query": "",
@@ -1808,6 +1818,7 @@ export default {
     "entrance_required": "",
     "please_select_member_account": "",
     "the_amount_greater_than_0": "",
+    "the_rate_greater_than_0": "يجب أن يكون سعر الصرف أكبر من 0",
     "please_check_permissions": "",
     "enter_account_four_characters_error": "",
     "enter_account_forbidden_error": "",
@@ -1867,6 +1878,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "",
     "error_code_332002": "",
+    "error_code_334002": "Ang parehong daloy ng pagbabayad at ang parehong numero ng channel ay hindi maaaring idagdag nang paulit-ulit",
+    "error_code_334005": "Ang parehong uri ng mga setting ng pagbabayad (three-party/virtual currency three-party) ay mayroon na",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -1979,6 +1992,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
+    "bank_transfer": "",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2112,7 +2126,15 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
-    "withdraw_enabled": ""
+    "withdraw_enabled": "",
+    "deposit_type": "",
+    "withdrawal_type": "",
+    "third_party_payment": "",
+    "crypto_transfer": "",
+    "crypto_third_party": "",
+    "gateway_info": "",
+    "third_party_channel": "",
+    "crypto_channel": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2391,7 +2413,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2959,5 +2982,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Mga kasangkapan sa AI",
+    "cash_flow": "Pamamahala sa pananalapi",
+    "member_management": "Pamamahala ng miyembro",
+    "affiliate": "Pamamahala ng ahente",
+    "promotions": "Mga aktibidad sa marketing",
+    "records": "Mga rekord ng plataporma",
+    "cms": "Pamamahala ng nilalaman",
+    "settings": "Mga setting ng sistema",
+    "documents": "Sentro ng dokumentো",
+    "home": ""
   }
 };

@@ -1190,6 +1190,7 @@ export type PromotionRewardItem = {
 export type FreeRoundSettingItem = {
   begin_date: number
   bet_per_line: string
+  total_bet_amount?: string
   channel_code: string
   currency_id: number
   end_date: number
@@ -1197,7 +1198,7 @@ export type FreeRoundSettingItem = {
   integration_id: number
   product_code: number
   remark?: string
-  rounds: number
+  rounds: string
 }
 
 export type PromotionLevelItem = {

@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "ပမာဏသည် အများဆုံးနှင့် အနိမ့်ဆုံးကန့်သတ်ချက်များကို ကျော်လွန်နေပါသည်။",
       "amountExceedMaxLimit": "ပမာဏသည် အများဆုံးကန့်သတ်ချက်ထက် ပိုများသည်။",
       "amountExceedMinLimit": "ပမာဏသည် အနိမ့်ဆုံးကန့်သတ်ချက်အောက်ဖြစ်သည်။",
-      "rulesForCreatingPasswords": "စကားဝှက်များဖန်တီးခြင်းအတွက် စည်းမျဉ်းများ"
+      "rulesForCreatingPasswords": "စကားဝှက်များဖန်တီးခြင်းအတွက် စည်းမျဉ်းများ",
+      "at_least_one": "အနည်းဆုံးတစ်ခုကိုရွေးချယ်ရမည်"
     }
   },
   "pagination": {
@@ -530,7 +531,6 @@ export default {
     "ip_whitelist_settings": "IP Whitelist ဆက်တင်များ",
     "note_settings": "မှတ်ချက် ဆက်တင်များ",
     "website_settings": "ဝဘ်ဆိုဒ် ဆက်တင်များ",
-    "language_settings": "ဘာသာစကား ဆက်တင်များ",
     "login_registration_settings": "လော့အင်/မှတ်ပုံတင်ခြင်း ဆက်တင်များ",
     "home_page_dynamic_column_settings": "ပင်မစာမျက်နှာ တက်ကြွသောကော်လံ ဆက်တင်များ",
     "product_entrance_picture_settings": "ထုတ်ကုန်ဝင်ပေါက် ရုပ်ပုံ ဆက်တင်များ",
@@ -613,7 +613,8 @@ export default {
     "seo_settings": "SEO ဆက်တင်များ",
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",
     "kyc_verification": "KYC အတည်ပြုခြင်း။",
-    "crypto_exchange_rate_settings": "Cryptocurrency အစားထိုးနှုန်း ဆက်တင်များ"
+    "history_records": "မှတ်တမ်းများ",
+    "layout_settings": "ပုံစံ ဆက်တင်"
   },
   "btn": {
     "query": "ဘောင်များ",
@@ -1978,6 +1979,7 @@ export default {
     "deposit": "ငွေသွင်းမည်။",
     "withdrawal": "ငွေထုတ်ခြင်း။",
     "fund_method": "ငွေပေးငွေယူ အမျိုးအစား",
+    "bank_transfer": "ဘဏ်လွှဲပြောင်းမှု",
     "qr_code": "QR ကုဒ်",
     "e_wallets": "အီလက်ထရောနစ်ပိုက်ဆံအိတ်",
     "apple_pay": "Apple Pay",
@@ -2111,7 +2113,15 @@ export default {
     "realtime": "အချိန်နှင့်တစ်ပြေးညီ",
     "agent_commission_ratio_setting": "ကော်မရှင်နှုန်းထားသတ်မှတ်မှု",
     "deposit_allowed": "ငွေသွင်းခွင့်ပြုသည်",
-    "withdraw_enabled": "ငွေထုတ်ခွင့်ပြုသည်"
+    "withdraw_enabled": "ငွေထုတ်ခွင့်ပြုသည်",
+    "deposit_type": "အပ်ငွေအမျိုးအစား",
+    "withdrawal_type": "ထုတ်ယူမှုအမျိုးအစား",
+    "third_party_payment": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_transfer": "ကရစ်ပတိုငွေပြောင်းလဲမှု",
+    "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
+    "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
+    "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ငွေသွင်းခြင်းကို တားမြစ်ထားသည်။",
@@ -2236,7 +2246,7 @@ export default {
     "paypal": "Paypal",
     "third_party_payment": "နောက်တမျိုး ငွေပေးချေမှု",
     "external_channel_transfer": "အပိုချန်နယ်",
-    "crypto_wallet_third": "Crypto ငွေပေးချေမှု"
+    "crypto_wallet_third": "ငွေပေးချေမှု"
   },
   "service_type": {
     "deposit_flow": "အပ်ငွေစီးဆင်းမှု",
@@ -2958,5 +2968,8 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "home": "ပင်မစာမျက်နှာ"
   }
 };

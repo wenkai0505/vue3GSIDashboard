@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "Jumlah melebihi had maksimum dan minimum",
       "amountExceedMaxLimit": "Jumlah melebihi had maksimum",
       "amountExceedMinLimit": "Jumlah di bawah had minimum",
-      "rulesForCreatingPasswords": "Peraturan Mencipta Kata Laluan"
+      "rulesForCreatingPasswords": "Peraturan Mencipta Kata Laluan",
+      "at_least_one": ""
     }
   },
   "pagination": {
@@ -530,7 +531,7 @@ export default {
     "ip_whitelist_settings": "Tetapan Senarai IP Putih",
     "note_settings": "Tetapan Catatan",
     "website_settings": "Tetapan Laman Web",
-    "language_settings": "Tetapan Bahasa",
+    "language_settings": "Tetapan bahasa",
     "login_registration_settings": "Tetapan Log Masuk/Pendaftaran",
     "home_page_dynamic_column_settings": "Tetapan Ruangan Dinamik Halaman Utama",
     "product_entrance_picture_settings": "Tetapan Gambar Pintu Masuk Produk",
@@ -613,9 +614,16 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "Pengesahan KYC",
-    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
-    "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
-    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা"
+    "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
+    "payment_type_management": "Pengurusan Jenis Pembayaran",
+    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang",
+    "history_records": "Rekod sejarah",
+    "layout_settings": "Tetapan Tata Letak",
+    "free_game_details": "Butiran permainan percuma",
+    "backend_whitelist_settings": "Tetapan senarai putih IP belakang",
+    "page_management": "Pengurusan halaman",
+    "remark_settings": "Tetapan catatan",
+    "website_information_settings": "Tetapan maklumat laman web"
   },
   "btn": {
     "query": "Parameter",
@@ -1812,6 +1820,7 @@ export default {
     "entrance_required": "Sekurang-kurangnya satu pintu masuk tersuai diperlukan",
     "please_select_member_account": "Sila pilih akaun ahli",
     "the_amount_greater_than_0": "Jumlah perlu lebih besar daripada 0",
+    "the_rate_greater_than_0": "Nilai tukar harus lebih dari 0",
     "please_check_permissions": "Sila semak kebenaran",
     "enter_account_four_characters_error": "Sila masukkan lebih daripada empat aksara untuk nombor akaun",
     "enter_account_forbidden_error": "Dilarang memasukkan aksara khas seperti ( ) / ' * #",
@@ -1871,6 +1880,8 @@ export default {
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
     "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
+    "error_code_334002": "Aliran pembayaran yang sama dan nombor saluran yang sama tidak boleh ditambah berulang kali",
+    "error_code_334005": "Jenis tetapan pembayaran yang sama (tiga pihak/mata wang maya tiga pihak) sudah wujud",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -1983,7 +1994,7 @@ export default {
     "deposit": "Deposit",
     "withdrawal": "Pengeluaran",
     "fund_method": "Jenis Transaksi",
-    "bank_transfer": "ব্যাংক স্থানান্তর",
+    "bank_transfer": "Pemindahan Bank",
     "qr_code": "Kod QR",
     "e_wallets": "E-Wallets",
     "apple_pay": "Apple Pay",
@@ -2118,14 +2129,14 @@ export default {
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
     "deposit_allowed": "Boleh deposit atau tidak",
     "withdraw_enabled": "Boleh withdraw atau tidak",
-    "deposit_type": "জমা প্রকার",
-    "withdrawal_type": "প্রত্যাহার প্রকার",
-    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
-    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
-    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
-    "gateway_info": "গেটওয়ে তথ্য",
-    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
-    "crypto_channel": "ক্রিপ্টো চ্যানেল"
+    "deposit_type": "Jenis Deposit",
+    "withdrawal_type": "Jenis Pengeluaran",
+    "third_party_payment": "Pembayaran Pihak Ketiga",
+    "crypto_transfer": "Pemindahan Kripto",
+    "crypto_third_party": "Pihak Ketiga Kripto",
+    "gateway_info": "Maklumat Gerbang",
+    "third_party_channel": "Saluran Pihak Ketiga",
+    "crypto_channel": "Saluran Kripto"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2404,7 +2415,8 @@ export default {
     "note_settings": "Tetapan Catatan",
     "template_settings": "Tetapan Templat",
     "website_management": "Tetapan Laman Web",
-    "cms": "Tetapan CMS"
+    "cms": "Tetapan CMS",
+    "alert_management": "Pengurusan amaran"
   },
   "chart_header": {
     "total_betting": "Jumlah Pertaruhan",
@@ -2972,5 +2984,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Alat AI",
+    "cash_flow": "Pengurusan kewangan",
+    "member_management": "Pengurusan ahli",
+    "affiliate": "Pengurusan ejen",
+    "promotions": "Aktiviti pemasaran",
+    "records": "Rekod platform",
+    "cms": "Pengurusan kandungan",
+    "settings": "Tetapan sistem",
+    "documents": "Pusat dokumen",
+    "home": "Laman Utama"
   }
 };

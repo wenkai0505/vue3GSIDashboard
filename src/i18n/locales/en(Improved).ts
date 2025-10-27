@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "",
     "waring_above_tip": "",
     "stored_value_limit": "",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -415,7 +416,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": "At least one option needs to be selected"
     }
   },
   "pagination": {
@@ -615,7 +617,17 @@ export default {
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings",
     "payment_type_management": "Management of Payment Types",
-    "cash_flow_merchant_management": "Management of Merchant Cash Flow"
+    "cash_flow_merchant_management": "Management of Merchant Cash Flow",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": "",
+    "history_records": "",
+    "layout_settings": "",
+    "free_game_details": "",
+    "backend_whitelist_settings": "",
+    "page_management": "",
+    "remark_settings": "",
+    "website_information_settings": ""
   },
   "btn": {
     "query": "",
@@ -1389,7 +1401,18 @@ export default {
     "alarm_type": "",
     "id_type": "",
     "lock_time": "",
-    "locked_account": ""
+    "locked_account": "",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": ""
   },
   "seo": {
     "head": "Custom Code for Head Block",
@@ -1812,6 +1835,7 @@ export default {
     "entrance_required": "",
     "please_select_member_account": "",
     "the_amount_greater_than_0": "",
+    "the_rate_greater_than_0": "Exchange rate should be over 0",
     "please_check_permissions": "",
     "enter_account_four_characters_error": "",
     "enter_account_forbidden_error": "",
@@ -1871,6 +1895,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "",
     "error_code_332002": "Please check again after the settlement is completed.",
+    "error_code_334002": "",
+    "error_code_334005": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2404,7 +2430,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2972,5 +2999,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "",
+    "cash_flow": "",
+    "member_management": "",
+    "affiliate": "",
+    "promotions": "",
+    "records": "",
+    "cms": "",
+    "settings": "",
+    "documents": "",
+    "home": ""
   }
 };

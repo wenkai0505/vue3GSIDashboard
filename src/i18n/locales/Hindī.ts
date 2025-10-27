@@ -415,7 +415,8 @@ export default {
       "amountExceedLimit": "राशि सीमा से अधिक है",
       "amountExceedMaxLimit": "राशि अधिकतम सीमा से अधिक है",
       "amountExceedMinLimit": "राशि न्यूनतम सीमा से कम है",
-      "rulesForCreatingPasswords": "पासवर्ड बनाने के नियम"
+      "rulesForCreatingPasswords": "पासवर्ड बनाने के नियम",
+      "at_least_one": "कम से कम एक आइटम का चयन होना चाहिए"
     }
   },
   "pagination": {
@@ -613,7 +614,15 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC सत्यापन",
-    "crypto_exchange_rate_settings": ""
+    "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "history_records": "ऐतिहासिक रिकॉर्ड",
+    "layout_settings": "लेआउट सेटिंग्स",
+    "free_game_details": "निःशुल्क खेल विवरण",
+    "backend_whitelist_settings": "बैकएंड IP व्हाइटलिस्ट सेटिंग्स",
+    "page_management": "पृष्ठ प्रबंधन",
+    "remark_settings": "टिप्पणी सेटिंग्स",
+    "website_information_settings": "वेबसाइट जानकारी सेटिंग्स"
   },
   "btn": {
     "query": "क्वेरी",
@@ -1808,6 +1817,7 @@ export default {
     "entrance_required": "प्रवेश बिंदु आवश्यक है",
     "please_select_member_account": "कृपया सदस्य खाता चुनें",
     "the_amount_greater_than_0": "राशि 0 से अधिक होनी चाहिए",
+    "the_rate_greater_than_0": "0 ထက်ပိုရမည်",
     "please_check_permissions": "कृपया अनुमतियाँ जांचें",
     "enter_account_four_characters_error": "खाता कम से कम 4 वर्णों का होना चाहिए",
     "enter_account_forbidden_error": "अवैध खाता प्रारूप",
@@ -1979,6 +1989,7 @@ export default {
     "deposit": "जमा करें",
     "withdrawal": "निकासी",
     "fund_method": "निधि विधि",
+    "bank_transfer": "การโอนเงินผ่านธนาคาร",
     "qr_code": "क्यूआर कोड",
     "e_wallets": "ई-वॉलेट्स",
     "apple_pay": "एप्पल पे",
@@ -2112,7 +2123,15 @@ export default {
     "realtime": "रीयल-टाइम",
     "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
     "deposit_allowed": "जमा किया जा सकता है या नहीं",
-    "withdraw_enabled": "देय किया जा सकता है या नहीं"
+    "withdraw_enabled": "देय किया जा सकता है या नहीं",
+    "deposit_type": "ประเภทการฝากเงิน",
+    "withdrawal_type": "ประเภทการถอนเงิน",
+    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
+    "crypto_transfer": "การโอนเงินดิจิทัล",
+    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
+    "gateway_info": "ข้อมูลเกตเวย์",
+    "third_party_channel": "ช่องทางบุคคลที่สาม",
+    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",
@@ -2391,7 +2410,8 @@ export default {
     "note_settings": "नोट सेटिंग्स",
     "template_settings": "टेम्पलेट सेटिंग्स",
     "website_management": "वेबसाइट प्रबंधन",
-    "cms": "सीएमएस"
+    "cms": "सीएमएस",
+    "alert_management": "अलर्ट प्रबंधन"
   },
   "chart_header": {
     "total_betting": "कुल शर्तें",
@@ -2959,5 +2979,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "एआई उपकरण",
+    "cash_flow": "वित्तीय प्रबंधन",
+    "member_management": "सदस्य प्रबंधन",
+    "affiliate": "एजेंट प्रबंधन",
+    "promotions": "विपणन गतिविधियाँ",
+    "records": "प्लेटफ़ॉर्म रिकॉर्ड",
+    "cms": "सामग्री प्रबंधन",
+    "settings": "सिस्टम सेटिंग्स",
+    "documents": "दस्तावेज़ केंद्र",
+    "home": "मुखपृष्ठ"
   }
 };

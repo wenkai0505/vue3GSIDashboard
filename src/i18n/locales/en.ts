@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "Current limit below <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Current limit above <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Top Up Credit",
+    "team_data_large_time": "When the team data is large, it takes a long time to process",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -415,7 +416,8 @@ export default {
       "amountExceedLimit": "The amount exceeds the maximum and minimum limits",
       "amountExceedMaxLimit": "The amount is higher than the maximum limit",
       "amountExceedMinLimit": "The amount is below the minimum limit",
-      "rulesForCreatingPasswords": "Rules for Creating Passwords"
+      "rulesForCreatingPasswords": "Rules for Creating Passwords",
+      "at_least_one": "At least one item must be checked"
     }
   },
   "pagination": {
@@ -615,7 +617,17 @@ export default {
     "kyc_verification": "KYC Verification",
     "crypto_exchange_rate_settings": "Crypto Rate Settings",
     "payment_type_management": "Payment Type Management",
-    "cash_flow_merchant_management": "Cash Flow Merchant Management"
+    "cash_flow_merchant_management": "Cash Flow Merchant Management",
+    "team_agent_report": "Agent Report",
+    "self_data": "own data",
+    "team_data": "Team data",
+    "history_records": "History Records",
+    "layout_settings": "Layout Settings",
+    "free_game_details": "Free Game Details",
+    "backend_whitelist_settings": "Backend IP Whitelist Settings",
+    "page_management": "Page Management",
+    "remark_settings": "Remark Settings",
+    "website_information_settings": "Website Information Settings"
   },
   "btn": {
     "query": "params",
@@ -1389,7 +1401,18 @@ export default {
     "alarm_type": "Alarm Type",
     "id_type": "ID Type",
     "lock_time": "Lock Time",
-    "locked_account": "Locked Account"
+    "locked_account": "Locked Account",
+    "team_member_count": "Team size",
+    "team_bet_count": "Team bet amount",
+    "team_deposit_amount": "Team deposit amount",
+    "team_withdrawal_amount": "Team payment amount",
+    "team_betting_amount": "Team betting amount",
+    "team_valid_bet_amount": "Team Valid Betting",
+    "team_payout_amount": "Team Payout",
+    "team_profit_amount": "Team profit and loss",
+    "team_profit_rate": "Team profit and loss ratio",
+    "team_activity_bonus": "Team activity bonus",
+    "order_quantity": "Bet quantity"
   },
   "seo": {
     "head": "Custom Code in Head Section",
@@ -1812,6 +1835,7 @@ export default {
     "entrance_required": "There must be at least one custom entrance",
     "please_select_member_account": "Please select a member account",
     "the_amount_greater_than_0": "The amount needs to be greater than 0",
+    "the_rate_greater_than_0": "Exchange rate must be greater than 0",
     "please_check_permissions": "Please check permissions",
     "enter_account_four_characters_error": "Please enter more than four characters for the account number",
     "enter_account_forbidden_error": "It is forbidden to enter special characters such as ( ) / ' * #",
@@ -1871,6 +1895,8 @@ export default {
     "the_event_period_overlaps": "The event period overlaps with an existing event",
     "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance.",
     "error_code_332002": "Please check again after the settlement is completed.",
+    "error_code_334002": "The same payment flow and the same channel number cannot be added repeatedly",
+    "error_code_334005": "The same type of payment settings (three-party/virtual currency three-party) already exist",
     "please_select_the_bet_amount": "Please select the bet amount",
     "please_select_product": "Please select product",
     "please_enter_the_number_of_gifts": "Please enter the number of gifts",
@@ -2404,7 +2430,8 @@ export default {
     "note_settings": "Note Settings",
     "template_settings": "Template Settings",
     "website_management": "Website Settings",
-    "cms": "CMS Settings"
+    "cms": "CMS Settings",
+    "alert_management": "Alert Management"
   },
   "chart_header": {
     "total_betting": "Total Bet",
@@ -2972,5 +2999,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI Tools",
+    "cash_flow": "Financial Management",
+    "member_management": "Member",
+    "affiliate": "Affiliate",
+    "promotions": "Promotions",
+    "records": "Records",
+    "cms": "CMS",
+    "settings": "System Settings",
+    "documents": "Document Center",
+    "home": "Home"
   }
 };

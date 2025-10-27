@@ -390,6 +390,7 @@ export default {
     "waring_below_tip": "當前額度低於<span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "當前額度高於<span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "儲值額度",
+    "team_data_large_time": "當團隊資料龐大時，需較長時間處理",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -415,7 +416,8 @@ export default {
       "amountExceedLimit": "金額超出最大最小限制",
       "amountExceedMaxLimit": "金額高於最大限制",
       "amountExceedMinLimit": "金額低於最小限制",
-      "rulesForCreatingPasswords": "建立密碼的規則"
+      "rulesForCreatingPasswords": "建立密碼的規則",
+      "at_least_one": "須至少勾選一項"
     }
   },
   "pagination": {
@@ -613,9 +615,19 @@ export default {
     "seo_settings": "SEO相關設定",
     "tracking_code_configuration": "追蹤代碼配置",
     "kyc_verification": "KYC驗證",
-    "crypto_exchange_rate_settings": "虛擬貨幣匯率設定",
+    "crypto_exchange_rate_settings": "虛擬貨幣出款匯率設定",
     "payment_type_management": "支付類型管理",
-    "cash_flow_merchant_management": "金流商戶管理"
+    "cash_flow_merchant_management": "金流商戶管理",
+    "team_agent_report": "代理報表",
+    "self_data": "自身數據",
+    "team_data": "團隊數據",
+    "history_records": "歷史紀錄",
+    "layout_settings": "版面設定",
+    "free_game_details": "免費遊戲明細",
+    "backend_whitelist_settings": "後台IP白名單設定",
+    "page_management": "頁面管理",
+    "remark_settings": "備註設置",
+    "website_information_settings": "網站資訊設定"
   },
   "btn": {
     "query": "篩選",
@@ -1389,7 +1401,18 @@ export default {
     "alarm_type": "告警類型",
     "id_type": "ID類型",
     "lock_time": "鎖定時間",
-    "locked_account": "鎖定帳號"
+    "locked_account": "鎖定帳號",
+    "team_member_count": "團隊人數",
+    "team_bet_count": "團隊注單量",
+    "team_deposit_amount": "團隊入款金額",
+    "team_withdrawal_amount": "團隊出款金額",
+    "team_betting_amount": "團隊投注金額",
+    "team_valid_bet_amount": "團隊有效投注",
+    "team_payout_amount": "團隊派彩",
+    "team_profit_amount": "團隊盈虧",
+    "team_profit_rate": "團隊盈虧比",
+    "team_activity_bonus": "團隊活動獎金",
+    "order_quantity": "注單量"
   },
   "seo": {
     "head": "head區塊自訂代碼",
@@ -1812,6 +1835,7 @@ export default {
     "entrance_required": "最少要有一個自訂入口",
     "please_select_member_account": "請選擇會員帳號",
     "the_amount_greater_than_0": "金額需大於0",
+    "the_rate_greater_than_0": "匯率設定需大於0",
     "please_check_permissions": "請勾選權限",
     "enter_account_four_characters_error": "帳號請輸入四個字以上 ",
     "enter_account_forbidden_error": "禁止輸入( ) / ' * #等特殊字元",
@@ -1871,6 +1895,8 @@ export default {
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢",
     "error_code_332002": "請待結算完成後查看",
+    "error_code_334002": "相同金流、相同渠道號，不可以重複新增",
+    "error_code_334005": "金流支付設定(三方/虛擬貨幣三方)已經有相同類型設定存在",
     "please_select_the_bet_amount": "請選擇投注金額",
     "please_select_product": "請選擇產品",
     "please_enter_the_number_of_gifts": "請輸入贈送次數",
@@ -2120,9 +2146,9 @@ export default {
     "withdraw_enabled": "可否出款",
     "deposit_type": "存款類型",
     "withdrawal_type": "出款類型",
-    "third_party_payment": "三方支付",
+    "third_party_payment": "第三方支付",
     "crypto_transfer": "虛擬幣轉帳",
-    "crypto_third_party": "虛擬幣三方",
+    "crypto_third_party": "虛擬幣三方支付",
     "gateway_info": "金流商資訊",
     "third_party_channel": "第三方渠道",
     "crypto_channel": "虛擬貨幣渠道"
@@ -2404,7 +2430,8 @@ export default {
     "note_settings": "備註設置",
     "template_settings": "版型設定",
     "website_management": "網站設定",
-    "cms": "管理系统設定"
+    "cms": "管理系统設定",
+    "alert_management": "告警管理"
   },
   "chart_header": {
     "total_betting": "總投注",
@@ -2972,5 +2999,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI 工具",
+    "cash_flow": "財務管理",
+    "member_management": "會員管理",
+    "affiliate": "代理管理",
+    "promotions": "行銷活動",
+    "records": "平台記錄",
+    "cms": "內容管理",
+    "settings": "系統設定",
+    "documents": "文件中心",
+    "home": "首頁"
   }
 };
