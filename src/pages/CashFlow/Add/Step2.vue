@@ -863,7 +863,16 @@
     }
 
     const { search, status } = useSearch(addGatewayItem)
-    await search(payload)
+    const response = await addGatewayItem(payload)
+    console.log(response)
+    if (response.code === 334005) {
+          $q.notify({
+            type: "negative",
+            message: t("error_msg.error_code_334005"),
+            position: "top"
+          })
+          return
+        }
     if (status.value) {
       nextPrevStep(true)
     }
