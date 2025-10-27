@@ -621,7 +621,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": "ইতিহাস রেকর্ড"
+    "history_records": "ইতিহাস রেকর্ড",
+    "layout_settings": "বিন্যাস সেটিংস",
+    "free_game_details": "ফ্রি গেম বিবরণ",
+    "backend_whitelist_settings": "ব্যাকএন্ড IP হোয়াইটলিস্ট সেটিংস",
+    "page_management": "পৃষ্ঠা ব্যবস্থাপনা",
+    "remark_settings": "মন্তব্য সেটিংস",
+    "website_information_settings": "ওয়েবসাইট তথ্য সেটিংস"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1889,7 +1895,8 @@ export default {
     "the_event_period_overlaps": "ইভেন্ট সময়সীমা ওভারল্যাপ হয়েছে",
     "error_code_332001": "ত্রুটি কোড ৩৩২০০১",
     "error_code_332002": "ত্রুটি কোড ৩৩২০০২",
-    "error_code_334002": "",
+    "error_code_334002": "একই পেমেন্ট ফ্লো এবং একই চ্যানেল নম্বর বারবার যোগ করা যাবে না।",
+    "error_code_334005": "একই ধরণের পেমেন্ট সেটিংস (ত্রি-পক্ষ/ভার্চুয়াল মুদ্রা তিন-পক্ষ) ইতিমধ্যেই বিদ্যমান।",
     "please_select_the_bet_amount": "দয়া করে বাজির পরিমাণ নির্বাচন করুন",
     "please_select_product": "দয়া করে পণ্য নির্বাচন করুন",
     "please_enter_the_number_of_gifts": "দয়া করে উপহার সংখ্যা লিখুন",

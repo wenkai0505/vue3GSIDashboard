@@ -622,7 +622,12 @@ export default {
     "self_data": "own data",
     "team_data": "Team data",
     "history_records": "History Records",
-    "layout_settings": "Layout Settings"
+    "layout_settings": "Layout Settings",
+    "free_game_details": "Free Game Details",
+    "backend_whitelist_settings": "Backend IP Whitelist Settings",
+    "page_management": "Page Management",
+    "remark_settings": "Remark Settings",
+    "website_information_settings": "Website Information Settings"
   },
   "btn": {
     "query": "params",
@@ -1890,7 +1895,8 @@ export default {
     "the_event_period_overlaps": "The event period overlaps with an existing event",
     "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance.",
     "error_code_332002": "Please check again after the settlement is completed.",
-    "error_code_334002": "payment gateway connection already exist",
+    "error_code_334002": "The same payment flow and the same channel number cannot be added repeatedly",
+    "error_code_334005": "The same type of payment settings (three-party/virtual currency three-party) already exist",
     "please_select_the_bet_amount": "Please select the bet amount",
     "please_select_product": "Please select product",
     "please_enter_the_number_of_gifts": "Please enter the number of gifts",

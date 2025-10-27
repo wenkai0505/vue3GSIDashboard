@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
-    "history_records": "السجل التاريخي"
+    "history_records": "السجل التاريخي",
+    "layout_settings": "إعدادات التخطيط",
+    "free_game_details": "تفاصيل الألعاب المجانية",
+    "backend_whitelist_settings": "إعداد قائمة السماح لعناوين IP في الواجهة الخلفية",
+    "page_management": "إدارة الصفحات",
+    "remark_settings": "إعدادات الملاحظات",
+    "website_information_settings": "إعدادات معلومات الموقع"
   },
   "btn": {
     "query": "المعلمات",
@@ -1872,6 +1878,8 @@ export default {
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
     "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
     "error_code_332002": "",
+    "error_code_334002": "لا يمكن إضافة نفس تدفق الدفع ونفس رقم القناة بشكل متكرر",
+    "error_code_334005": "نفس نوع إعدادات الدفع (ثلاثة أطراف/عملة افتراضية ثلاثية الأطراف) موجودة بالفعل",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2985,6 +2993,6 @@ export default {
     "cms": "إدارة المحتوى",
     "settings": "إعدادات النظام",
     "documents": "مركز المستندات",
-    "home": "الرئيسية"
+    "home": "الصفحة الرئيسية"
   }
 };

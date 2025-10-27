@@ -163,7 +163,58 @@
     parent_permission: [] as Permission[],
     permission_all: [] as Permission[]
   })
-
+  const groupedPermissions = ref([])
+  const menu = {
+    home: [PERMISSION.Enums.A_M_HOME_MANAGEMENT],
+    ai_tools: [PERMISSION.Enums.A_M_AI_MANAGEMENT],
+    cash_flow: [
+      PERMISSION.Enums.A_M_TRANSACTION_MANAGEMENT,
+      PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
+      PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
+      PERMISSION.Enums.A_M_PAYMENT_MANAGEMENT
+    ],
+    member_management: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT],
+    affiliate: [
+      PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT,
+      PERMISSION.Enums.A_M_SHAREHOLDER_MANAGEMENT,
+      PERMISSION.Enums.A_M_COLLABORATION
+    ],
+    promotions: [
+      PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT,
+      PERMISSION.Enums.A_M_FREE_ROUND_MANAGEMENT,
+      PERMISSION.Enums.A_M_GIFT,
+      PERMISSION.Enums.A_M_REBATE_MANAGEMENT
+    ],
+    records: [
+      PERMISSION.Enums.A_M_HISTORY_REPORT,
+      PERMISSION.Enums.S_M_STATISTIC_REPORT,
+      PERMISSION.Enums.M_M_STATISTIC_REPORT,
+      PERMISSION.Enums.A_M_STATISTIC_REPORT
+    ],
+    cms: [
+      PERMISSION.Enums.A_M_LAYOUT_SETTINGS,
+      PERMISSION.Enums.A_M_MESSAGE_CENTER,
+      PERMISSION.Enums.S_M_PRODUCT_MANAGEMENT,
+      PERMISSION.Enums.M_M_PRODUCT_MANAGEMENT,
+      PERMISSION.Enums.A_M_PRODUCT_MANAGEMENT
+    ],
+    settings: [
+      PERMISSION.Enums.S_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.M_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.A_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT,
+      PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT,
+      PERMISSION.Enums.A_M_WEBSITE_MANAGEMENT
+    ],
+    documents: [
+      PERMISSION.Enums.S_M_FILE_MANAGEMENT,
+      PERMISSION.Enums.M_M_FILE_MANAGEMENT,
+      PERMISSION.Enums.A_M_FILE_MANAGEMENT
+    ]
+  }
   onMounted(() => {
     const id = parseInt(route.params.id as string)
     const sendData = { name: "", offset: 0, size: 100 }
@@ -250,9 +301,23 @@
             })
           }
         })
+
+        Object.entries(menu).forEach(([group, ids]) => {
+          ids.forEach((id) => {
+            const found = form.permission_all?.find((p) => p.id === id)
+            if (found) {
+              groupedPermissions.value.push({
+                ...found,
+                group
+              })
+            }
+          })
+        })
+        console.log(form.permission_all)
+        console.log(groupedPermissions.value)
       })
       .catch((e: any) => {
-        goBack()
+        //goBack()
       })
   })
 

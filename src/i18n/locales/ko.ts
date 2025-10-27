@@ -621,7 +621,13 @@ export default {
     "team_agent_report": "대리점 보고서",
     "self_data": "내 데이터",
     "team_data": "팀 데이터",
-    "history_records": "기록 내역"
+    "history_records": "기록 내역",
+    "layout_settings": "레이아웃 설정",
+    "free_game_details": "무료 게임 내역",
+    "backend_whitelist_settings": "백엔드 IP 화이트리스트 설정",
+    "page_management": "페이지 관리",
+    "remark_settings": "비고 설정",
+    "website_information_settings": "웹사이트 정보 설정"
   },
   "btn": {
     "query": "필터",
@@ -1889,7 +1895,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "게임 제공자가 이 기능을 아직 지원하지 않습니다. 추가 지원이 필요하시면 고객 서비스에 문의하십시오.",
     "error_code_332002": "결제가 완료된 후 다시 확인해 주세요.",
-    "error_code_334002": "결제 게이트웨이 연결이 이미 존재합니다",
+    "error_code_334002": "동일한 결제 흐름과 동일한 채널 번호는 중복해서 추가할 수 없습니다.",
+    "error_code_334005": "동일한 유형의 결제 설정(3자/가상화폐 3자)이 이미 존재합니다.",
     "please_select_the_bet_amount": "베팅 금액을 선택하세요",
     "please_select_product": "제품을 선택하세요",
     "please_enter_the_number_of_gifts": "선물 수를 입력하세요",
@@ -3003,6 +3010,6 @@ export default {
     "cms": "콘텐츠 관리",
     "settings": "시스템 설정",
     "documents": "문서 센터",
-    "home": ""
+    "home": "홈"
   }
 };

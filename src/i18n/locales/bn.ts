@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
-    "history_records": "ইতিহাস রেকর্ড"
+    "history_records": "ইতিহাস রেকর্ড",
+    "layout_settings": "বিন্যাস সেটিংস",
+    "free_game_details": "ফ্রি গেম বিবরণ",
+    "backend_whitelist_settings": "ব্যাকএন্ড IP হোয়াইটলিস্ট সেটিংস",
+    "page_management": "পৃষ্ঠা ব্যবস্থাপনা",
+    "remark_settings": "মন্তব্য সেটিংস",
+    "website_information_settings": "ওয়েবসাইট তথ্য সেটিংস"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1874,6 +1880,8 @@ export default {
     "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
     "error_code_332001": "",
     "error_code_332002": "",
+    "error_code_334002": "",
+    "error_code_334005": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

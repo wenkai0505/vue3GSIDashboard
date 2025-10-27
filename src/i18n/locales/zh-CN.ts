@@ -532,7 +532,7 @@ export default {
     "ip_whitelist_settings": "IP白名单设定",
     "note_settings": "备注设置",
     "website_settings": "网站设定",
-    "language_settings": "语系设定",
+    "language_settings": "语言设置",
     "login_registration_settings": "登入/注册设定",
     "home_page_dynamic_column_settings": "首页动态列设置",
     "product_entrance_picture_settings": "产品入口图设置",
@@ -622,7 +622,12 @@ export default {
     "self_data": "自身数据",
     "team_data": "团队数据",
     "history_records": "历史记录",
-    "layout_settings": "版面设置"
+    "layout_settings": "版面设置",
+    "free_game_details": "免费游戏明细",
+    "backend_whitelist_settings": "后台IP白名单设置",
+    "page_management": "页面管理",
+    "remark_settings": "备注设置",
+    "website_information_settings": "网站信息设置"
   },
   "btn": {
     "query": "筛选",
@@ -1890,7 +1895,8 @@ export default {
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "游戏商尚未支援此功能，请联繫客服查询",
     "error_code_332002": "请待结算完成后查看",
-    "error_code_334002": "支付网关连接已存在",
+    "error_code_334002": "相同金流、相同渠道号，不可以重复新增",
+    "error_code_334005": "金流支付设定(三方/虚拟货币三方)已经有相同类型设定存在",
     "please_select_the_bet_amount": "请选投注金额",
     "please_select_product": "请选择产品",
     "please_enter_the_number_of_gifts": "请输入赠送次数",
@@ -3004,6 +3010,6 @@ export default {
     "cms": "内容管理",
     "settings": "系统设置",
     "documents": "文件中心",
-    "home": "首頁"
+    "home": "首页"
   }
 };

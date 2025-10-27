@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
     "payment_type_management": "",
     "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant",
-    "history_records": ""
+    "history_records": "",
+    "layout_settings": "",
+    "free_game_details": "",
+    "backend_whitelist_settings": "",
+    "page_management": "",
+    "remark_settings": "",
+    "website_information_settings": ""
   },
   "btn": {
     "query": "",
@@ -1873,6 +1879,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong.",
     "error_code_332002": "Mangyaring suriin muli pagkatapos makumpleto ang pag-aayos.",
+    "error_code_334002": "တူညီသောငွေပေးချေမှုစီးဆင်းမှုနှင့် တူညီသောချန်နယ်နံပါတ်ကို ထပ်ခါတလဲလဲ ထည့်၍မရပါ။",
+    "error_code_334005": "တူညီသောငွေပေးချေမှုဆက်တင်များ (သုံးပါတီ/အတုသုံးပါတီသုံးပါတီ) ရှိနှင့်ပြီးဖြစ်သည်။",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

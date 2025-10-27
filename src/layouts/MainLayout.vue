@@ -206,37 +206,39 @@
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
-        <template v-for="(items, group) in menuItems" :key="group">
-          <q-expansion-item
-            expand-separator
-            dense
-            header-class="text-bold text-main-deep-color"
-            :label="getGroupLabel(group)"
-            :default-opened="isGroupActive(group)"
-          >
-            <template v-for="menuItem in items" :key="menuItem.to">
-              <q-item
-                v-if="menuItem.menuShow"
-                v-ripple
-                dense
-                :to="menuItem.to"
-                clickable
-                active-class="q-item-no-link-highlighting text-white"
-                class="q-py-md text-main-deep-color text-bold main-radius"
-                style="max-height: 3.5rem"
-              >
-                <q-item-section avatar>
-                  <img
-                    :src="isActive(menuItem.to) ? useGetSvgAct(menuItem.icon) : useGetSvg(menuItem.icon)"
-                    style="width: 20px"
-                  />
-                </q-item-section>
-                <q-item-section>
-                  <q-item-label>{{ menuItem.label }}</q-item-label>
-                </q-item-section>
-              </q-item>
-            </template>
-          </q-expansion-item>
+        <template v-for="group in orderedGroups" :key="group">
+          <template v-if="menuItems[group] && menuItems[group].length">
+            <q-expansion-item
+              expand-separator
+              dense
+              header-class="text-bold text-main-deep-color"
+              :label="getGroupLabel(group)"
+              :default-opened="isGroupActive(group)"
+            >
+              <template v-for="menuItem in menuItems[group]" :key="menuItem.to">
+                <q-item
+                  v-if="menuItem.menuShow"
+                  v-ripple
+                  dense
+                  :to="menuItem.to"
+                  clickable
+                  active-class="q-item-no-link-highlighting text-white"
+                  class="q-py-md text-main-deep-color text-bold main-radius"
+                  style="max-height: 3.5rem"
+                >
+                  <q-item-section avatar>
+                    <img
+                      :src="isActive(menuItem.to) ? useGetSvgAct(menuItem.icon) : useGetSvg(menuItem.icon)"
+                      style="width: 20px"
+                    />
+                  </q-item-section>
+                  <q-item-section>
+                    <q-item-label>{{ menuItem.label }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </template>
+            </q-expansion-item>
+          </template>
         </template>
       </q-list>
     </q-drawer>
@@ -716,9 +718,20 @@
         cms: "cms",
         settings: "settings",
         documents: "documents",
-        home: "home",
-        others: "others"
+        home: "home"
       }
+      const orderedGroups = [
+        "home", // 首頁
+        "ai_tools", // AI 工具
+        "cash_flow", // 財務管理
+        "member_management", // 會員管理
+        "affiliate", // 代理管理
+        "promotions", // 行銷活動
+        "records", // 平台記錄
+        "cms", // 內容管理
+        "settings", // 系統設定
+        "documents" // 文件中心
+      ]
       const getGroupLabel = (group: string) => $t(`main_menu.${groupLabelMap[group]}`) || group
 
       const isGroupActive = (group: string) => {
@@ -769,7 +782,8 @@
         currencyOpen,
         currentParentPath,
         getGroupLabel,
-        isGroupActive
+        isGroupActive,
+        orderedGroups
       }
     }
   })

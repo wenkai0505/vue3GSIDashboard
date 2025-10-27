@@ -616,7 +616,13 @@ export default {
     "kyc_verification": "KYC सत्यापन",
     "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
-    "history_records": "ऐतिहासिक रिकॉर्ड"
+    "history_records": "ऐतिहासिक रिकॉर्ड",
+    "layout_settings": "लेआउट सेटिंग्स",
+    "free_game_details": "निःशुल्क खेल विवरण",
+    "backend_whitelist_settings": "बैकएंड IP व्हाइटलिस्ट सेटिंग्स",
+    "page_management": "पृष्ठ प्रबंधन",
+    "remark_settings": "टिप्पणी सेटिंग्स",
+    "website_information_settings": "वेबसाइट जानकारी सेटिंग्स"
   },
   "btn": {
     "query": "क्वेरी",
@@ -2984,6 +2990,6 @@ export default {
     "cms": "सामग्री प्रबंधन",
     "settings": "सिस्टम सेटिंग्स",
     "documents": "दस्तावेज़ केंद्र",
-    "home": "घर"
+    "home": "मुखपृष्ठ"
   }
 };

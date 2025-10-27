@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": "Gestão da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestión de Tipos de Pago",
     "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes",
-    "history_records": "Registro histórico"
+    "history_records": "Registro histórico",
+    "layout_settings": "Configuración de diseño",
+    "free_game_details": "Detalles de juegos gratuitos",
+    "backend_whitelist_settings": "Configuración de lista blanca de IP del backend",
+    "page_management": "Gestión de páginas",
+    "remark_settings": "Configuración de notas",
+    "website_information_settings": "Configuración de información del sitio web"
   },
   "btn": {
     "query": "parámetros",
@@ -1874,7 +1880,8 @@ export default {
     "the_event_period_overlaps": "El período del evento se superpone con un evento existente",
     "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência.",
     "error_code_332002": "Por favor, verifique novamente após a conclusão do pagamento.",
-    "error_code_334002": "La conexión del gateway de pago ya existe",
+    "error_code_334002": "No se pueden agregar repetidamente el mismo flujo de pago y el mismo número de canal",
+    "error_code_334005": "Ya existe el mismo tipo de configuración de pago (tres partes/moneda virtual tres partes)",
     "please_select_the_bet_amount": "Por favor, selecione o valor da aposta",
     "please_select_product": "Por favor, selecione o produto",
     "please_enter_the_number_of_gifts": "Por favor, insira o número de presentes",
@@ -2988,6 +2995,6 @@ export default {
     "cms": "Gestión de contenido",
     "settings": "Configuración del sistema",
     "documents": "Centro de documentos",
-    "home": "Inicio"
+    "home": "Página de inicio"
   }
 };

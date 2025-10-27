@@ -621,7 +621,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": "ประวัติการบันทึก"
+    "history_records": "ประวัติการบันทึก",
+    "layout_settings": "การตั้งค่าเลเอาท์",
+    "free_game_details": "รายละเอียดเกมฟรี",
+    "backend_whitelist_settings": "การตั้งค่ารายชื่อ IP ที่อนุญาตในระบบหลังบ้าน",
+    "page_management": "การจัดการหน้า",
+    "remark_settings": "การตั้งค่าหมายเหตุ",
+    "website_information_settings": "การตั้งค่าข้อมูลเว็บไซต์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1889,7 +1895,8 @@ export default {
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
     "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
     "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น",
-    "error_code_334002": "",
+    "error_code_334002": "ไม่สามารถเพิ่มช่องทางการชำระเงินและหมายเลขช่องทางเดียวกันซ้ำได้",
+    "error_code_334005": "การตั้งค่าการชำระเงินประเภทเดียวกัน (สามฝ่าย/สกุลเงินเสมือนสามฝ่าย) มีอยู่แล้ว",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

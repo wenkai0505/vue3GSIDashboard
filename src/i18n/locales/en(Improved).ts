@@ -621,7 +621,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": ""
+    "history_records": "",
+    "layout_settings": "",
+    "free_game_details": "",
+    "backend_whitelist_settings": "",
+    "page_management": "",
+    "remark_settings": "",
+    "website_information_settings": ""
   },
   "btn": {
     "query": "",
@@ -1890,6 +1896,7 @@ export default {
     "error_code_332001": "",
     "error_code_332002": "Please check again after the settlement is completed.",
     "error_code_334002": "",
+    "error_code_334005": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

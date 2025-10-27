@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestão de Tipos de Pago",
     "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang",
-    "history_records": "Riwayat"
+    "history_records": "Riwayat",
+    "layout_settings": "Pengaturan Tata Letak",
+    "free_game_details": "Detail Permainan Gratis",
+    "backend_whitelist_settings": "Pengaturan daftar putih IP backend",
+    "page_management": "Manajemen Halaman",
+    "remark_settings": "Pengaturan Catatan",
+    "website_information_settings": "Pengaturan Informasi Situs Web"
   },
   "btn": {
     "query": "parameter",
@@ -1874,7 +1880,8 @@ export default {
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
     "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
     "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai.",
-    "error_code_334002": "Koneksi gateway pembayaran sudah ada",
+    "error_code_334002": "Aliran pembayaran yang sama dan nomor saluran yang sama tidak dapat ditambahkan berulang kali",
+    "error_code_334005": "Jenis pengaturan pembayaran yang sama (tiga pihak/mata uang virtual tiga pihak) sudah ada",
     "please_select_the_bet_amount": "Por favor seleccione el monto de la apuesta",
     "please_select_product": "Por favor seleccione el producto",
     "please_enter_the_number_of_gifts": "Por favor ingrese el número de regalos",

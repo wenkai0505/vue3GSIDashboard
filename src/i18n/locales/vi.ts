@@ -621,7 +621,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": "Lịch sử ghi chép"
+    "history_records": "Lịch sử ghi chép",
+    "layout_settings": "Cài đặt bố cục",
+    "free_game_details": "Chi tiết trò chơi miễn phí",
+    "backend_whitelist_settings": "Cài đặt danh sách trắng IP backend",
+    "page_management": "Quản lý trang",
+    "remark_settings": "Cài đặt ghi chú",
+    "website_information_settings": "Cài đặt thông tin trang web"
   },
   "btn": {
     "query": "thông số",
@@ -1889,7 +1895,8 @@ export default {
     "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
     "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm.",
     "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán.",
-    "error_code_334002": "",
+    "error_code_334002": "Không thể thêm cùng một luồng thanh toán và cùng một số kênh nhiều lần",
+    "error_code_334005": "Các loại thiết lập thanh toán tương tự (ba bên/tiền ảo ba bên) đã tồn tại",
     "please_select_the_bet_amount": "Vui lòng chọn số tiền đặt cược",
     "please_select_product": "Vui lòng chọn sản phẩm",
     "please_enter_the_number_of_gifts": "Vui lòng nhập số lượng quà tặng",

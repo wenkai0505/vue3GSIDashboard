@@ -531,7 +531,7 @@ export default {
     "ip_whitelist_settings": "Configurações da Lista Branca de IP",
     "note_settings": "Configurações das Observações",
     "website_settings": "Configurações do Site",
-    "language_settings": "Configurações do idioma",
+    "language_settings": "Configuração de idioma",
     "login_registration_settings": "Configurações de Login/Inscrição",
     "home_page_dynamic_column_settings": "Configurações da Coluna Dinâmica da Página Inicial",
     "product_entrance_picture_settings": "Configurações da Imagem de Entrada do Produto",
@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
     "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes",
-    "history_records": "Registro histórico"
+    "history_records": "Registro histórico",
+    "layout_settings": "Configurações de layout",
+    "free_game_details": "Detalhes de jogos grátis",
+    "backend_whitelist_settings": "Configuração de lista branca de IP do backend",
+    "page_management": "Gerenciamento de páginas",
+    "remark_settings": "Configuração de observações",
+    "website_information_settings": "Configuração de informações do site"
   },
   "btn": {
     "query": "parâmetros",
@@ -1874,7 +1880,8 @@ export default {
     "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
     "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut.",
     "error_code_332002": "Sila semak semula selepas penyelesaian selesai.",
-    "error_code_334002": "La conexión del gateway de pago ya existe",
+    "error_code_334002": "O mesmo fluxo de pagamento e o mesmo número de canal não podem ser adicionados repetidamente",
+    "error_code_334005": "O mesmo tipo de configuração de pagamento (três partes/moeda virtual três partes) já existe",
     "please_select_the_bet_amount": "Sila pilih jumlah pertaruhan",
     "please_select_product": "Sila pilih produk",
     "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",

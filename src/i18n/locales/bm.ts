@@ -531,7 +531,7 @@ export default {
     "ip_whitelist_settings": "Tetapan Senarai IP Putih",
     "note_settings": "Tetapan Catatan",
     "website_settings": "Tetapan Laman Web",
-    "language_settings": "Tetapan Bahasa",
+    "language_settings": "Tetapan bahasa",
     "login_registration_settings": "Tetapan Log Masuk/Pendaftaran",
     "home_page_dynamic_column_settings": "Tetapan Ruangan Dinamik Halaman Utama",
     "product_entrance_picture_settings": "Tetapan Gambar Pintu Masuk Produk",
@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
     "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang",
-    "history_records": "Rekod sejarah"
+    "history_records": "Rekod sejarah",
+    "layout_settings": "Tetapan Tata Letak",
+    "free_game_details": "Butiran permainan percuma",
+    "backend_whitelist_settings": "Tetapan senarai putih IP belakang",
+    "page_management": "Pengurusan halaman",
+    "remark_settings": "Tetapan catatan",
+    "website_information_settings": "Tetapan maklumat laman web"
   },
   "btn": {
     "query": "Parameter",
@@ -1874,7 +1880,8 @@ export default {
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
     "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
-    "error_code_334002": "পেমেন্ট গেটওয়ে সংযোগ ইতিমধ্যে বিদ্যমান ",
+    "error_code_334002": "Aliran pembayaran yang sama dan nombor saluran yang sama tidak boleh ditambah berulang kali",
+    "error_code_334005": "Jenis tetapan pembayaran yang sama (tiga pihak/mata wang maya tiga pihak) sudah wujud",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

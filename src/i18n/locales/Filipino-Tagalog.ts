@@ -531,7 +531,7 @@ export default {
     "ip_whitelist_settings": "",
     "note_settings": "",
     "website_settings": "",
-    "language_settings": "",
+    "language_settings": "Tetapan Bahasa",
     "login_registration_settings": "",
     "home_page_dynamic_column_settings": "",
     "product_entrance_picture_settings": "",
@@ -617,7 +617,13 @@ export default {
     "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
     "payment_type_management": "ödeme türü yönetimi",
     "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
-    "history_records": "Tala ng Kasaysayan"
+    "history_records": "Tala ng Kasaysayan",
+    "layout_settings": "Mga setting ng layout",
+    "free_game_details": "Butiran Permainan Percuma",
+    "backend_whitelist_settings": "Tetapan Senarai Putih IP Backend",
+    "page_management": "Pengurusan Halaman",
+    "remark_settings": "Tetapan Catatan",
+    "website_information_settings": "Tetapan Maklumat Laman Web"
   },
   "btn": {
     "query": "",
@@ -1872,6 +1878,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "",
     "error_code_332002": "",
+    "error_code_334002": "Ang parehong daloy ng pagbabayad at ang parehong numero ng channel ay hindi maaaring idagdag nang paulit-ulit",
+    "error_code_334005": "Ang parehong uri ng mga setting ng pagbabayad (three-party/virtual currency three-party) ay mayroon na",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",

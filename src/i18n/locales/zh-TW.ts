@@ -622,7 +622,12 @@ export default {
     "self_data": "自身數據",
     "team_data": "團隊數據",
     "history_records": "歷史紀錄",
-    "layout_settings": "版面設定"
+    "layout_settings": "版面設定",
+    "free_game_details": "免費遊戲明細",
+    "backend_whitelist_settings": "後台IP白名單設定",
+    "page_management": "頁面管理",
+    "remark_settings": "備註設置",
+    "website_information_settings": "網站資訊設定"
   },
   "btn": {
     "query": "篩選",
@@ -1890,7 +1895,8 @@ export default {
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "遊戲商尚未支援此功能，請聯繫客服查詢",
     "error_code_332002": "請待結算完成後查看",
-    "error_code_334002": "支付通道關連已存在",
+    "error_code_334002": "相同金流、相同渠道號，不可以重複新增",
+    "error_code_334005": "金流支付設定(三方/虛擬貨幣三方)已經有相同類型設定存在",
     "please_select_the_bet_amount": "請選擇投注金額",
     "please_select_product": "請選擇產品",
     "please_enter_the_number_of_gifts": "請輸入贈送次數",

@@ -531,7 +531,6 @@ export default {
     "ip_whitelist_settings": "IP Whitelist ဆက်တင်များ",
     "note_settings": "မှတ်ချက် ဆက်တင်များ",
     "website_settings": "ဝဘ်ဆိုဒ် ဆက်တင်များ",
-    "language_settings": "ဘာသာစကား ဆက်တင်များ",
     "login_registration_settings": "လော့အင်/မှတ်ပုံတင်ခြင်း ဆက်တင်များ",
     "home_page_dynamic_column_settings": "ပင်မစာမျက်နှာ တက်ကြွသောကော်လံ ဆက်တင်များ",
     "product_entrance_picture_settings": "ထုတ်ကုန်ဝင်ပေါက် ရုပ်ပုံ ဆက်တင်များ",
@@ -614,7 +613,8 @@ export default {
     "seo_settings": "SEO ဆက်တင်များ",
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",
     "kyc_verification": "KYC အတည်ပြုခြင်း။",
-    "history_records": "မှတ်တမ်းများ"
+    "history_records": "မှတ်တမ်းများ",
+    "layout_settings": "ပုံစံ ဆက်တင်"
   },
   "btn": {
     "query": "ဘောင်များ",
