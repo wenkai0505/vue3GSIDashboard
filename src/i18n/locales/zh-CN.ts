@@ -620,7 +620,9 @@ export default {
     "cash_flow_merchant_management": "金流商户管理",
     "team_agent_report": "代理报表",
     "self_data": "自身数据",
-    "team_data": "团队数据"
+    "team_data": "团队数据",
+    "history_records": "历史记录",
+    "layout_settings": "版面设置"
   },
   "btn": {
     "query": "筛选",
@@ -1888,7 +1890,8 @@ export default {
     "the_event_period_overlaps": "活動期間與現有活動重疊",
     "error_code_332001": "游戏商尚未支援此功能，请联繫客服查询",
     "error_code_332002": "请待结算完成后查看",
-    "error_code_334002": "支付网关连接已存在",
+    "error_code_334002": "相同金流、相同渠道号，不可以重复新增",
+    "error_code_334005": "金流支付设定(三方/虚拟货币三方)已经有相同类型设定存在",
     "please_select_the_bet_amount": "请选投注金额",
     "please_select_product": "请选择产品",
     "please_enter_the_number_of_gifts": "请输入赠送次数",
@@ -2422,7 +2425,8 @@ export default {
     "note_settings": "备注设置",
     "template_settings": "版型设定",
     "website_management": "网站设定",
-    "cms": "管理系统设定"
+    "cms": "管理系统设定",
+    "alert_management": "告警管理"
   },
   "chart_header": {
     "total_betting": "总投注",
@@ -2990,5 +2994,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI 工具",
+    "cash_flow": "财务管理",
+    "member_management": "会员管理",
+    "affiliate": "代理管理",
+    "promotions": "行销活动",
+    "records": "平台记录",
+    "cms": "内容管理",
+    "settings": "系统设置",
+    "documents": "文件中心",
+    "home": "首頁"
   }
 };

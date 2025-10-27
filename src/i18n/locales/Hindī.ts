@@ -615,7 +615,8 @@ export default {
     "tracking_code_configuration": "",
     "kyc_verification": "KYC सत्यापन",
     "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
-    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "history_records": "ऐतिहासिक रिकॉर्ड"
   },
   "btn": {
     "query": "क्वेरी",
@@ -2403,7 +2404,8 @@ export default {
     "note_settings": "नोट सेटिंग्स",
     "template_settings": "टेम्पलेट सेटिंग्स",
     "website_management": "वेबसाइट प्रबंधन",
-    "cms": "सीएमएस"
+    "cms": "सीएमएस",
+    "alert_management": "अलर्ट प्रबंधन"
   },
   "chart_header": {
     "total_betting": "कुल शर्तें",
@@ -2971,5 +2973,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "एआई उपकरण",
+    "cash_flow": "वित्तीय प्रबंधन",
+    "member_management": "सदस्य प्रबंधन",
+    "affiliate": "एजेंट प्रबंधन",
+    "promotions": "विपणन गतिविधियाँ",
+    "records": "प्लेटफ़ॉर्म रिकॉर्ड",
+    "cms": "सामग्री प्रबंधन",
+    "settings": "सिस्टम सेटिंग्स",
+    "documents": "दस्तावेज़ केंद्र",
+    "home": "घर"
   }
 };

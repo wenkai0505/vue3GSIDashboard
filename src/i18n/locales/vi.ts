@@ -620,7 +620,8 @@ export default {
     "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân",
     "team_agent_report": "",
     "self_data": "",
-    "team_data": ""
+    "team_data": "",
+    "history_records": "Lịch sử ghi chép"
   },
   "btn": {
     "query": "thông số",
@@ -1888,7 +1889,8 @@ export default {
     "the_event_period_overlaps": "Thời gian sự kiện trùng với sự kiện hiện có",
     "error_code_332001": "Nhà cung cấp trò chơi chưa hỗ trợ tính năng này. Vui lòng liên hệ với chúng tôi để được hỗ trợ thêm.",
     "error_code_332002": "Vui lòng kiểm tra lại sau khi hoàn tất thanh toán.",
-    "error_code_334002": "",
+    "error_code_334002": "Không thể thêm cùng một luồng thanh toán và cùng một số kênh nhiều lần",
+    "error_code_334005": "Các loại thiết lập thanh toán tương tự (ba bên/tiền ảo ba bên) đã tồn tại",
     "please_select_the_bet_amount": "Vui lòng chọn số tiền đặt cược",
     "please_select_product": "Vui lòng chọn sản phẩm",
     "please_enter_the_number_of_gifts": "Vui lòng nhập số lượng quà tặng",
@@ -2422,7 +2424,8 @@ export default {
     "note_settings": "Cài đặt ghi chú",
     "template_settings": "Cài đặt mẫu",
     "website_management": "Cài đặt trang web",
-    "cms": "Cài đặt CMS"
+    "cms": "Cài đặt CMS",
+    "alert_management": "Quản lý cảnh báo"
   },
   "chart_header": {
     "total_betting": "Tổng cược",
@@ -2990,5 +2993,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Công cụ AI",
+    "cash_flow": "Quản lý tài chính",
+    "member_management": "Quản lý thành viên",
+    "affiliate": "Quản lý đại lý",
+    "promotions": "Hoạt động tiếp thị",
+    "records": "Hồ sơ nền tảng",
+    "cms": "Quản lý nội dung",
+    "settings": "Cài đặt hệ thống",
+    "documents": "Trung tâm tài liệu",
+    "home": "Trang chủ"
   }
 };

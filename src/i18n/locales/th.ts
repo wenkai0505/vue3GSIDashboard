@@ -620,7 +620,8 @@ export default {
     "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า",
     "team_agent_report": "",
     "self_data": "",
-    "team_data": ""
+    "team_data": "",
+    "history_records": "ประวัติการบันทึก"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1888,7 +1889,8 @@ export default {
     "the_event_period_overlaps": "ช่วงเวลากิจกรรมซ้ำกับกิจกรรมที่มีอยู่",
     "error_code_332001": "ผู้ให้บริการเกมยังไม่ได้สนับสนุนฟีเจอร์นี้ กรุณาติดต่อฝ่ายบริการลูกค้า",
     "error_code_332002": "กรุณาตรวจสอบอีกครั้งหลังจากการชำระเงินเสร็จสิ้น",
-    "error_code_334002": "",
+    "error_code_334002": "ไม่สามารถเพิ่มช่องทางการชำระเงินและหมายเลขช่องทางเดียวกันซ้ำได้",
+    "error_code_334005": "การตั้งค่าการชำระเงินประเภทเดียวกัน (สามฝ่าย/สกุลเงินเสมือนสามฝ่าย) มีอยู่แล้ว",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2422,7 +2424,8 @@ export default {
     "note_settings": "หมายเหตุการตั้งค่า",
     "template_settings": "การตั้งค่าเทมเพลต",
     "website_management": "การตั้งค่าเว็บไซต์",
-    "cms": "การตั้งค่าซีเอ็มเอส"
+    "cms": "การตั้งค่าซีเอ็มเอส",
+    "alert_management": "การจัดการการแจ้งเตือน"
   },
   "chart_header": {
     "total_betting": "เดิมพันทั้งหมด",
@@ -2990,5 +2993,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "เครื่องมือ AI",
+    "cash_flow": "การจัดการการเงิน",
+    "member_management": "การจัดการสมาชิก",
+    "affiliate": "การจัดการตัวแทน",
+    "promotions": "กิจกรรมการตลาด",
+    "records": "บันทึกแพลตฟอร์ม",
+    "cms": "การจัดการเนื้อหา",
+    "settings": "การตั้งค่าระบบ",
+    "documents": "ศูนย์เอกสาร",
+    "home": "หน้าหลัก"
   }
 };

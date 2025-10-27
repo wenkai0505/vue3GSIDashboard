@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "KYC যাচাই",
     "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
     "payment_type_management": "إدارة أنواع الدفع",
-    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "history_records": "ইতিহাস রেকর্ড"
   },
   "btn": {
     "query": "প্যারাম",
@@ -1873,6 +1874,8 @@ export default {
     "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
     "error_code_332001": "",
     "error_code_332002": "",
+    "error_code_334002": "",
+    "error_code_334005": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2406,7 +2409,8 @@ export default {
     "note_settings": "নোট সেটিংস",
     "template_settings": "টেমপ্লেট সেটিংস",
     "website_management": "ওয়েবসাইট সেটিংস",
-    "cms": "CMS সেটিংস"
+    "cms": "CMS সেটিংস",
+    "alert_management": "সতর্কতা পরিচালনা"
   },
   "chart_header": {
     "total_betting": "মোট বাজি",
@@ -2974,5 +2978,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI সরঞ্জাম",
+    "cash_flow": "আর্থিক ব্যবস্থাপনা",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "affiliate": "এজেন্ট ব্যবস্থাপনা",
+    "promotions": "বিপণন কার্যক্রম",
+    "records": "প্ল্যাটফর্ম রেকর্ড",
+    "cms": "বিষয়বস্তু ব্যবস্থাপনা",
+    "settings": "সিস্টেম সেটিংস",
+    "documents": "নথি কেন্দ্র",
+    "home": "হোম"
   }
 };

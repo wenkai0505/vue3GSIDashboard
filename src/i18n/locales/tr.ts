@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "क्रिप्टोक्यूरेंसी विनिमय दर सेटिंग्स",
     "payment_type_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
-    "cash_flow_merchant_management": "नकद प्रवाह व्यापारी प्रबंधन"
+    "cash_flow_merchant_management": "नकद प्रवाह व्यापारी प्रबंधन",
+    "history_records": ""
   },
   "btn": {
     "query": "",
@@ -2404,7 +2405,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2972,5 +2974,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "",
+    "cash_flow": "",
+    "member_management": "",
+    "affiliate": "",
+    "promotions": "",
+    "records": "",
+    "cms": "",
+    "settings": "",
+    "documents": "",
+    "home": ""
   }
 };

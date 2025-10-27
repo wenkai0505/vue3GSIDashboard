@@ -620,7 +620,8 @@ export default {
     "cash_flow_merchant_management": "Management of Merchant Cash Flow",
     "team_agent_report": "",
     "self_data": "",
-    "team_data": ""
+    "team_data": "",
+    "history_records": ""
   },
   "btn": {
     "query": "",
@@ -1889,6 +1890,7 @@ export default {
     "error_code_332001": "",
     "error_code_332002": "Please check again after the settlement is completed.",
     "error_code_334002": "",
+    "error_code_334005": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2422,7 +2424,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2990,5 +2993,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "",
+    "cash_flow": "",
+    "member_management": "",
+    "affiliate": "",
+    "promotions": "",
+    "records": "",
+    "cms": "",
+    "settings": "",
+    "documents": "",
+    "home": ""
   }
 };

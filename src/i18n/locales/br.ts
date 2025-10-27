@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "Verificação KYC",
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
-    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes"
+    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes",
+    "history_records": "Registro histórico"
   },
   "btn": {
     "query": "parâmetros",
@@ -1873,7 +1874,8 @@ export default {
     "the_event_period_overlaps": "O período do evento se sobrepõe a um evento existente",
     "error_code_332001": "Penyedia permainan belum menyokong ciri ini. Sila hubungi kami untuk bantuan lanjut.",
     "error_code_332002": "Sila semak semula selepas penyelesaian selesai.",
-    "error_code_334002": "La conexión del gateway de pago ya existe",
+    "error_code_334002": "O mesmo fluxo de pagamento e o mesmo número de canal não podem ser adicionados repetidamente",
+    "error_code_334005": "O mesmo tipo de configuração de pagamento (três partes/moeda virtual três partes) já existe",
     "please_select_the_bet_amount": "Sila pilih jumlah pertaruhan",
     "please_select_product": "Sila pilih produk",
     "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",
@@ -2407,7 +2409,8 @@ export default {
     "note_settings": "Configurações de Notas",
     "template_settings": "Configurações do Modelos",
     "website_management": "Configurações do Site",
-    "cms": "Configurações do CMS"
+    "cms": "Configurações do CMS",
+    "alert_management": "Gerenciamento de alertas"
   },
   "chart_header": {
     "total_betting": "Total de Apostas",
@@ -2975,5 +2978,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Ferramentas de IA",
+    "cash_flow": "Gestão financeira",
+    "member_management": "Gestão de membros",
+    "affiliate": "Gestão de agentes",
+    "promotions": "Atividades de marketing",
+    "records": "Registros da plataforma",
+    "cms": "Gestão de conteúdo",
+    "settings": "Configurações do sistema",
+    "documents": "Centro de documentos",
+    "home": "Inicial"
   }
 };

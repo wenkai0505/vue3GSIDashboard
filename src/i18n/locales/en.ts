@@ -620,7 +620,9 @@ export default {
     "cash_flow_merchant_management": "Cash Flow Merchant Management",
     "team_agent_report": "Agent Report",
     "self_data": "own data",
-    "team_data": "Team data"
+    "team_data": "Team data",
+    "history_records": "History Records",
+    "layout_settings": "Layout Settings"
   },
   "btn": {
     "query": "params",
@@ -1888,7 +1890,8 @@ export default {
     "the_event_period_overlaps": "The event period overlaps with an existing event",
     "error_code_332001": "The game provider hasn’t supported this feature yet. Please contact us for further assistance.",
     "error_code_332002": "Please check again after the settlement is completed.",
-    "error_code_334002": "payment gateway connection already exist",
+    "error_code_334002": "The same payment flow and the same channel number cannot be added repeatedly",
+    "error_code_334005": "The same type of payment settings (three-party/virtual currency three-party) already exist",
     "please_select_the_bet_amount": "Please select the bet amount",
     "please_select_product": "Please select product",
     "please_enter_the_number_of_gifts": "Please enter the number of gifts",
@@ -2422,7 +2425,8 @@ export default {
     "note_settings": "Note Settings",
     "template_settings": "Template Settings",
     "website_management": "Website Settings",
-    "cms": "CMS Settings"
+    "cms": "CMS Settings",
+    "alert_management": "Alert Management"
   },
   "chart_header": {
     "total_betting": "Total Bet",
@@ -2990,5 +2994,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI Tools",
+    "cash_flow": "Financial Management",
+    "member_management": "Member",
+    "affiliate": "Affiliate",
+    "promotions": "Promotions",
+    "records": "Records",
+    "cms": "CMS",
+    "settings": "System Settings",
+    "documents": "Document Center",
+    "home": "Home"
   }
 };

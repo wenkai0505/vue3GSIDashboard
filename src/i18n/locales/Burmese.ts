@@ -613,7 +613,8 @@ export default {
     "agent_commission_report": "အေးဂျင့်ကော်မရှင်အစီရင်ခံစာ",
     "seo_settings": "SEO ဆက်တင်များ",
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",
-    "kyc_verification": "KYC အတည်ပြုခြင်း။"
+    "kyc_verification": "KYC အတည်ပြုခြင်း။",
+    "history_records": "မှတ်တမ်းများ"
   },
   "btn": {
     "query": "ဘောင်များ",
@@ -2967,5 +2968,8 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "home": "ပင်မစာမျက်နှာ"
   }
 };

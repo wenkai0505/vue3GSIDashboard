@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "تحقق KYC",
     "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
     "payment_type_management": "إدارة أنواع الدفع",
-    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار"
+    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
+    "history_records": "السجل التاريخي"
   },
   "btn": {
     "query": "المعلمات",
@@ -1871,6 +1872,8 @@ export default {
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
     "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
     "error_code_332002": "",
+    "error_code_334002": "لا يمكن إضافة نفس تدفق الدفع ونفس رقم القناة بشكل متكرر",
+    "error_code_334005": "نفس نوع إعدادات الدفع (ثلاثة أطراف/عملة افتراضية ثلاثية الأطراف) موجودة بالفعل",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2404,7 +2407,8 @@ export default {
     "note_settings": "إعدادات الملاحظات",
     "template_settings": "إعدادات القوالب",
     "website_management": "إعدادات الموقع",
-    "cms": "إعدادات إدارة المحتوى CMS"
+    "cms": "إعدادات إدارة المحتوى CMS",
+    "alert_management": "إدارة التنبيهات"
   },
   "chart_header": {
     "total_betting": "إجمالي الرهانات",
@@ -2972,5 +2976,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "أدوات الذكاء الاصطناعي",
+    "cash_flow": "الإدارة المالية",
+    "member_management": "إدارة الأعضاء",
+    "affiliate": "إدارة الوكلاء",
+    "promotions": "أنشطة التسويق",
+    "records": "سجلات المنصة",
+    "cms": "إدارة المحتوى",
+    "settings": "إعدادات النظام",
+    "documents": "مركز المستندات",
+    "home": "الرئيسية"
   }
 };

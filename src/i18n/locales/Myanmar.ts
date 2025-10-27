@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
     "payment_type_management": "",
-    "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant"
+    "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant",
+    "history_records": ""
   },
   "btn": {
     "query": "",
@@ -1872,6 +1873,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong.",
     "error_code_332002": "Mangyaring suriin muli pagkatapos makumpleto ang pag-aayos.",
+    "error_code_334002": "တူညီသောငွေပေးချေမှုစီးဆင်းမှုနှင့် တူညီသောချန်နယ်နံပါတ်ကို ထပ်ခါတလဲလဲ ထည့်၍မရပါ။",
+    "error_code_334005": "တူညီသောငွေပေးချေမှုဆက်တင်များ (သုံးပါတီ/အတုသုံးပါတီသုံးပါတီ) ရှိနှင့်ပြီးဖြစ်သည်။",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2405,7 +2408,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2973,5 +2977,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "",
+    "cash_flow": "",
+    "member_management": "",
+    "affiliate": "",
+    "promotions": "",
+    "records": "",
+    "cms": "",
+    "settings": "",
+    "documents": "",
+    "home": ""
   }
 };

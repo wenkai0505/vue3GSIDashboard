@@ -755,7 +755,7 @@
       return false
     }
 
-    if (form.value.type === 3 || form.value.type === 7) {
+    if (form.value.type === 3 || form.value.type === 7 && form.value.support_method_type === 1) {
       if (!form.value.crypto_info?.chain) {
         const msg = `${t("table_header.please_enter")}${t("edit_form.protocol")}`
         showErrorMsg(msg)

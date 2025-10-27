@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "Pengesahan KYC",
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
-    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang"
+    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang",
+    "history_records": "Rekod sejarah"
   },
   "btn": {
     "query": "Parameter",
@@ -1873,7 +1874,8 @@ export default {
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
     "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
-    "error_code_334002": "পেমেন্ট গেটওয়ে সংযোগ ইতিমধ্যে বিদ্যমান ",
+    "error_code_334002": "Aliran pembayaran yang sama dan nombor saluran yang sama tidak boleh ditambah berulang kali",
+    "error_code_334005": "Jenis tetapan pembayaran yang sama (tiga pihak/mata wang maya tiga pihak) sudah wujud",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2407,7 +2409,8 @@ export default {
     "note_settings": "Tetapan Catatan",
     "template_settings": "Tetapan Templat",
     "website_management": "Tetapan Laman Web",
-    "cms": "Tetapan CMS"
+    "cms": "Tetapan CMS",
+    "alert_management": "Pengurusan amaran"
   },
   "chart_header": {
     "total_betting": "Jumlah Pertaruhan",
@@ -2975,5 +2978,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Alat AI",
+    "cash_flow": "Pengurusan kewangan",
+    "member_management": "Pengurusan ahli",
+    "affiliate": "Pengurusan ejen",
+    "promotions": "Aktiviti pemasaran",
+    "records": "Rekod platform",
+    "cms": "Pengurusan kandungan",
+    "settings": "Tetapan sistem",
+    "documents": "Pusat dokumen",
+    "home": "Laman Utama"
   }
 };

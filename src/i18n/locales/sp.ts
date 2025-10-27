@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "Verificación KYC",
     "crypto_exchange_rate_settings": "Gestão da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestión de Tipos de Pago",
-    "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes"
+    "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes",
+    "history_records": "Registro histórico"
   },
   "btn": {
     "query": "parámetros",
@@ -1873,7 +1874,8 @@ export default {
     "the_event_period_overlaps": "El período del evento se superpone con un evento existente",
     "error_code_332001": "O provedor de jogos ainda não suportou este recurso. Entre em contato conosco para obter mais assistência.",
     "error_code_332002": "Por favor, verifique novamente após a conclusão do pagamento.",
-    "error_code_334002": "La conexión del gateway de pago ya existe",
+    "error_code_334002": "No se pueden agregar repetidamente el mismo flujo de pago y el mismo número de canal",
+    "error_code_334005": "Ya existe el mismo tipo de configuración de pago (tres partes/moneda virtual tres partes)",
     "please_select_the_bet_amount": "Por favor, selecione o valor da aposta",
     "please_select_product": "Por favor, selecione o produto",
     "please_enter_the_number_of_gifts": "Por favor, insira o número de presentes",
@@ -2407,7 +2409,8 @@ export default {
     "note_settings": "Configuración de notas",
     "template_settings": "Configuración de plantillas",
     "website_management": "Configuración del sitio web",
-    "cms": "Configuración del CMS"
+    "cms": "Configuración del CMS",
+    "alert_management": "Gestión de alertas"
   },
   "chart_header": {
     "total_betting": "Apuesta Total",
@@ -2975,5 +2978,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Herramientas de IA",
+    "cash_flow": "Gestión financiera",
+    "member_management": "Gestión de miembros",
+    "affiliate": "Gestión de agentes",
+    "promotions": "Actividades de marketing",
+    "records": "Registros de plataforma",
+    "cms": "Gestión de contenido",
+    "settings": "Configuración del sistema",
+    "documents": "Centro de documentos",
+    "home": "Inicio"
   }
 };

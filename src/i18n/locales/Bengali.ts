@@ -620,7 +620,8 @@ export default {
     "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা",
     "team_agent_report": "",
     "self_data": "",
-    "team_data": ""
+    "team_data": "",
+    "history_records": "ইতিহাস রেকর্ড"
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1888,7 +1889,8 @@ export default {
     "the_event_period_overlaps": "ইভেন্ট সময়সীমা ওভারল্যাপ হয়েছে",
     "error_code_332001": "ত্রুটি কোড ৩৩২০০১",
     "error_code_332002": "ত্রুটি কোড ৩৩২০০২",
-    "error_code_334002": "",
+    "error_code_334002": "একই পেমেন্ট ফ্লো এবং একই চ্যানেল নম্বর বারবার যোগ করা যাবে না।",
+    "error_code_334005": "একই ধরণের পেমেন্ট সেটিংস (ত্রি-পক্ষ/ভার্চুয়াল মুদ্রা তিন-পক্ষ) ইতিমধ্যেই বিদ্যমান।",
     "please_select_the_bet_amount": "দয়া করে বাজির পরিমাণ নির্বাচন করুন",
     "please_select_product": "দয়া করে পণ্য নির্বাচন করুন",
     "please_enter_the_number_of_gifts": "দয়া করে উপহার সংখ্যা লিখুন",
@@ -2422,7 +2424,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": "সতর্কতা ব্যবস্থাপনা"
   },
   "chart_header": {
     "total_betting": "",
@@ -2990,5 +2993,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI সরঞ্জাম",
+    "cash_flow": "আর্থিক ব্যবস্থাপনা",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "affiliate": "এজেন্ট ব্যবস্থাপনা",
+    "promotions": "বিপণন কার্যক্রম",
+    "records": "প্ল্যাটফর্ম রেকর্ড",
+    "cms": "বিষয়বস্তু ব্যবস্থাপনা",
+    "settings": "সিস্টেম সেটিংস",
+    "documents": "নথি কেন্দ্র",
+    "home": "হোম"
   }
 };

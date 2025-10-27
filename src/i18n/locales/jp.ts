@@ -620,7 +620,8 @@ export default {
     "cash_flow_merchant_management": "キャッシュフロー商人管理",
     "team_agent_report": "",
     "self_data": "",
-    "team_data": ""
+    "team_data": "",
+    "history_records": "履歴記録"
   },
   "btn": {
     "query": "フィルター",
@@ -1888,7 +1889,8 @@ export default {
     "the_event_period_overlaps": "イベント期間が既存のイベントと重複しています",
     "error_code_332001": "ゲームプロバイダーはまだこの機能をサポートしていません。カスタマーサービスにお問い合わせください。",
     "error_code_332002": "決済が完了したら再度ご確認ください。",
-    "error_code_334002": "",
+    "error_code_334002": "同じ支払いフローとチャネル番号を繰り返し追加することはできません",
+    "error_code_334005": "同様の決済設定（三者間決済/仮想通貨三者間決済）が既に存在する",
     "please_select_the_bet_amount": "ベット金額を選択してください",
     "please_select_product": "製品を選択してください",
     "please_enter_the_number_of_gifts": "ギフトの数を入力してください",
@@ -2422,7 +2424,8 @@ export default {
     "note_settings": "メモ設定",
     "template_settings": "レイアウト設定",
     "website_management": "ウェブサイト設定",
-    "cms": "CMS設定"
+    "cms": "CMS設定",
+    "alert_management": "アラート管理"
   },
   "chart_header": {
     "total_betting": "総投注額",
@@ -2990,5 +2993,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AIツール",
+    "cash_flow": "財務管理",
+    "member_management": "会員管理",
+    "affiliate": "エージェント管理",
+    "promotions": "マーケティング活動",
+    "records": "プラットフォーム記録",
+    "cms": "コンテンツ管理",
+    "settings": "システム設定",
+    "documents": "ドキュメントセンター",
+    "home": "首頁"
   }
 };

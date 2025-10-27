@@ -616,7 +616,8 @@ export default {
     "kyc_verification": "Verifikasi KYC",
     "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestão de Tipos de Pago",
-    "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang"
+    "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang",
+    "history_records": "Riwayat"
   },
   "btn": {
     "query": "parameter",
@@ -1873,7 +1874,8 @@ export default {
     "the_event_period_overlaps": "Periode acara tumpang tindih dengan acara yang ada",
     "error_code_332001": "Penyedia permainan belum mendukung fitur ini. Silakan hubungi kami untuk bantuan lebih lanjut.",
     "error_code_332002": "Silakan periksa lagi setelah penyelesaian selesai.",
-    "error_code_334002": "Koneksi gateway pembayaran sudah ada",
+    "error_code_334002": "Aliran pembayaran yang sama dan nomor saluran yang sama tidak dapat ditambahkan berulang kali",
+    "error_code_334005": "Jenis pengaturan pembayaran yang sama (tiga pihak/mata uang virtual tiga pihak) sudah ada",
     "please_select_the_bet_amount": "Por favor seleccione el monto de la apuesta",
     "please_select_product": "Por favor seleccione el producto",
     "please_enter_the_number_of_gifts": "Por favor ingrese el número de regalos",
@@ -2407,7 +2409,8 @@ export default {
     "note_settings": "Pengaturan Catatan",
     "template_settings": "Pengaturan Template",
     "website_management": "Pengaturan Situs Web",
-    "cms": "Pengaturan CMS"
+    "cms": "Pengaturan CMS",
+    "alert_management": "Manajemen Peringatan"
   },
   "chart_header": {
     "total_betting": "Total Taruhan",
@@ -2975,5 +2978,17 @@ export default {
     "mer_no": "mer_no",
     "app_id": "app_id",
     "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Alat AI",
+    "cash_flow": "Manajemen Keuangan",
+    "member_management": "Manajemen Anggota",
+    "affiliate": "Manajemen Agen",
+    "promotions": "Kegiatan Pemasaran",
+    "records": "Catatan Platform",
+    "cms": "Manajemen Konten",
+    "settings": "Pengaturan Sistem",
+    "documents": "Pusat Dokumen",
+    "home": "Beranda"
   }
 };
