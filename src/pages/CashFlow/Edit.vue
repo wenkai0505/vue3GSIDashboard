@@ -134,7 +134,7 @@
         </q-card-section>
         <!-- 幣別及限額設定 -->
         <q-card-section class="q-pt-md">
-          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("common.currency_and_limit_settings") }}</div>
+          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("edit_form.currency_and_limit_settings") }}</div>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
             <div>
               {{ $t("common.supported_currencies") }}
@@ -145,6 +145,7 @@
                 :readonly="!customizePayment"
                 label=""
                 name="currency"
+                :hideLabel="true"
                 class="edit-input no-label"
               />
             </div>

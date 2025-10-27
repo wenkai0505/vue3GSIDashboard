@@ -34,4 +34,7 @@ export type Events = {
 
   /** 免費旋轉次數新增完成 */
   handleAddFreeRoundTimesFinish: () => void
+
+  /** AI事件 - 完成優惠設定 */
+  handleAIAddPromotionDetail: (data: Response.AICompletePromotionDetail) => void
 }

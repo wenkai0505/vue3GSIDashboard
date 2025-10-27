@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md">
+  <q-card class="q-pa-md no-shadow editWrapper_v2">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
@@ -8,8 +8,8 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
-          table-header-class="bg-success"
           row-key="id"
+          class="table_v2"
         >
           <template #body="props">
             <q-tr>
@@ -70,7 +70,10 @@
 
           <!-- 查無資料 -->
           <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            <div class="full-width row flex-center q-gutter-sm column no_data">
+              <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+              <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+            </div>
           </template>
 
           <!-- 本頁總計/搜尋結果總計 -->
@@ -86,7 +89,7 @@
         </q-table>
       </template>
     </query>
-  </div>
+  </q-card>
 </template>
 
 <script lang="ts" setup>
@@ -129,6 +132,7 @@
     baseConfig.useDatePicker = true
     baseConfig.useVisibleBtn = true
     baseConfig.useDateType = true
+    baseConfig.useVisibleTitle = false
 
     return baseConfig
   })
@@ -284,7 +288,7 @@
       const content = (response.data as any).content
 
       // 檢查是否為 HTTP 或 HTTPS URL
-      if (content && (content.startsWith("http://") || content.startsWith("https://")) || content.startsWith("//")) {
+      if ((content && (content.startsWith("http://") || content.startsWith("https://"))) || content.startsWith("//")) {
         // 如果是 URL，直接在新分頁開啟
         window.open(content, "_blank")
       } else {
@@ -299,7 +303,10 @@
       Notify.create({
         type: "negative",
         position: "top",
-        message: response.code !== 999 ? t(`error_msg.error_code_${response.code}`) : `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        message:
+          response.code !== 999
+            ? t(`error_msg.error_code_${response.code}`)
+            : `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
         icon: "warning",
         timeout: 3000
       })

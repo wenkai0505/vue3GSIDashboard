@@ -29,11 +29,12 @@ export function useSearch(searchFunction?: any) {
       console.warn("search function not available")
       return
     }
-
+    console.log(store.spinShow)
     spinShow.value = true
     store.toggleSpinner()
     try {
       const response = await searchFunction(params)
+      console.log(response)
       isSuccess.value = response.status
       tableData.value = response.data?.list || response.data || []
       totalSize.value = response.data?.pagination?.total || response.data?.total || undefined
@@ -118,6 +119,7 @@ export function useSearch(searchFunction?: any) {
     } finally {
       spinShow.value = false
       store.toggleSpinner()
+      console.log(store.spinShow)
     }
   }
 

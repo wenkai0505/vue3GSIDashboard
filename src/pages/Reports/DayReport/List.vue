@@ -123,3 +123,11 @@
 
   function onExport() {}
 </script>
+
+<style lang="scss" scoped>
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
+  }
+</style>

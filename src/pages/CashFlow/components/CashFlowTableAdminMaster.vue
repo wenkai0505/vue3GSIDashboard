@@ -1,68 +1,70 @@
 <template>
-  <q-table
-    square
-    hide-pagination
-    :rows-per-page-options="[0]"
-    :rows="props.tableData"
-    :columns="tableColumn"
-    table-header-class="bg-success"
-    row-key="id"
-  >
-    <template #body="props">
-      <q-tr>
-        <q-td key="id" :props="props">
-          {{ props.row.id }}
-        </q-td>
-        <q-td key="name" :props="props">
-          {{ props.row.name }}
-        </q-td>
-        <q-td key="type" :props="props">
-          <!-- {{ props.row.type }} -->
-          {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.type as FUND_METHOD_TYPE.Enums]) }}
-        </q-td>
-        <q-td key="currency" :props="props">
-          {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency as CURRENCY_TYPE.Enums]) }}
-        </q-td>
-        <q-td key="service" :props="props">
-          {{ $t(transferServiceType(props.row)) }}
-        </q-td>
-        <q-td key="operational_status" :props="props">
-          <span v-if="props.row.operational_status">{{ $t("table_header.active") }}</span>
-          <span v-else>{{ $t("table_header.inactive") }}</span>
-        </q-td>
-        <q-td key="master_count" :props="props">
-          <q-btn color="main-color" @click="onDialogOpen(props.row)">
-            <span>{{ props.row.master_count }}</span>
-          </q-btn>
-        </q-td>
-        <q-td key="agent_count" :props="props">
-          <q-btn color="main-color" @click="onDialogOpen(props.row)">
-            <span>{{ props.row.agent_count }}</span>
-          </q-btn>
-        </q-td>
-        <q-td key="enable" :props="props">
-          <q-toggle
-            v-model="props.row.enable"
-            color="green"
-            :disable="!permission.edit"
-            @update:model-value="updateGatewayStatus($event, props.row.id)"
-          />
-        </q-td>
-        <q-td key="actions" :props="props" v-if="permission.edit">
-          <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
-            {{ $t("btn.edit") }}
-          </q-btn>
-        </q-td>
-        <q-td key="remark" :props="props">
-          {{ props.row.remark }}
-        </q-td>
-      </q-tr>
-    </template>
-    <!-- 查無資料 -->
-    <template #no-data>
-      <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-    </template>
-  </q-table>
+  <div class="table-container">
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="props.tableData"
+      :columns="tableColumn"
+      table-header-class="bg-success"
+      row-key="id"
+    >
+      <template #body="props">
+        <q-tr>
+          <q-td key="id" :props="props">
+            {{ props.row.id }}
+          </q-td>
+          <q-td key="name" :props="props">
+            {{ props.row.name }}
+          </q-td>
+          <q-td key="type" :props="props">
+            <!-- {{ props.row.type }} -->
+            {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.type as FUND_METHOD_TYPE.Enums]) }}
+          </q-td>
+          <q-td key="currency" :props="props">
+            {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency as CURRENCY_TYPE.Enums]) }}
+          </q-td>
+          <q-td key="service" :props="props">
+            {{ $t(transferServiceType(props.row)) }}
+          </q-td>
+          <q-td key="operational_status" :props="props">
+            <span v-if="props.row.operational_status">{{ $t("table_header.active") }}</span>
+            <span v-else>{{ $t("table_header.inactive") }}</span>
+          </q-td>
+          <q-td key="master_count" :props="props">
+            <q-btn color="main-color" @click="onDialogOpen(props.row)">
+              <span>{{ props.row.master_count }}</span>
+            </q-btn>
+          </q-td>
+          <q-td key="agent_count" :props="props">
+            <q-btn color="main-color" @click="onDialogOpen(props.row)">
+              <span>{{ props.row.agent_count }}</span>
+            </q-btn>
+          </q-td>
+          <q-td key="enable" :props="props">
+            <q-toggle
+              v-model="props.row.enable"
+              color="green"
+              :disable="!permission.edit"
+              @update:model-value="updateGatewayStatus($event, props.row.id)"
+            />
+          </q-td>
+          <q-td key="actions" :props="props" v-if="permission.edit">
+            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+              {{ $t("btn.edit") }}
+            </q-btn>
+          </q-td>
+          <q-td key="remark" :props="props">
+            {{ props.row.remark }}
+          </q-td>
+        </q-tr>
+      </template>
+      <!-- 查無資料 -->
+      <template #no-data>
+        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+      </template>
+    </q-table>
+  </div>
 </template>
 
 <script lang="ts" setup>

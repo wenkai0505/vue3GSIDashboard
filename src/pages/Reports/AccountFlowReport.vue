@@ -1,7 +1,13 @@
 <template>
   <div class="q-pa-md" v-if="isShow">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport()">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <div :style="{ height: tableHeight }" class="table-container">
           <q-table
             square
@@ -165,15 +171,15 @@
     }
     baseConfig.useAccountFlowType = true
 
-    baseConfig.useExport = false
     return baseConfig
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAccountFlowList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
-
+  let catchQueryForm: GetDepositReportList
   async function onSubmit(queryForm: GetDepositReportList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
@@ -453,6 +459,11 @@
   .button-area {
     span {
       padding-top: 0.2rem;
+    }
+  }
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
     }
   }
 </style>

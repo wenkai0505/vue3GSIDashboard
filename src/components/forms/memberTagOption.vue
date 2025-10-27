@@ -173,31 +173,3 @@
     emit("update:labelValue", mergedTags)
   }
 </script>
-
-<style lang="scss" scoped>
-  @import "../../css/_variable.sass";
-  ::v-deep(.button-style) {
-    margin-top: 1.25rem;
-    .q-checkbox__inner {
-      display: none;
-    }
-    .q-checkbox__label {
-      display: flex;
-      flex-direction: row-reverse;
-      align-items: center;
-      justify-content: center;
-      border: 0.0625rem solid #3f3c4433;
-      padding: 0.5rem 32px;
-      border-radius: 62.4375rem;
-      img {
-        margin-right: 0.5rem;
-      }
-    }
-    &[aria-checked="true"] {
-      .q-checkbox__label {
-        border-color: $mainColor;
-        border-width: 0.125rem;
-      }
-    }
-  }
-</style>

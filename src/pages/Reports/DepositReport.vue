@@ -9,76 +9,80 @@
           </q-btn>
         </div> -->
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="deposit_number" :props="props">
-                {{ props.row.id }}
-              </q-td>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="submit_date" :props="props">
-                {{ genTimeFormat(props.row.submit_date) }}
-              </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency }}
-              </q-td>
-              <q-td key="payment_gateway_name" :props="props">
-                {{ props.row.payment_gateway_name }}
-              </q-td>
-              <q-td key="payment_type" :props="props">
-                {{ t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="amount" :props="props">
-                {{ props.row.amount }}
-              </q-td>
-              <q-td key="deduction_fee" :props="props">
-                {{ props.row.deduction_fee }}
-              </q-td>
-              <q-td key="discount" :props="props">
-                {{ props.row.discount }}
-              </q-td>
-              <q-td key="promotion_amount" :props="props">
-                {{ props.row.promotion_amount }}
-              </q-td>
-              <q-td key="audit_amount" :props="props">
-                {{ props.row.audit_amount }}
-              </q-td>
-              <q-td key="actual_amount" :props="props">
-                {{ props.row.actual_amount }}
-              </q-td>
-              <q-td key="status" :props="props">
-                {{ t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="verified_date" :props="props">
-                {{ props.row.verified_date ? genTimeFormat(props.row.verified_date) : "-" }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="deposit_number" :props="props">
+                  {{ props.row.id }}
+                </q-td>
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="submit_date" :props="props">
+                  {{ genTimeFormat(props.row.submit_date) }}
+                </q-td>
+                <q-td key="currency" :props="props">
+                  {{ props.row.currency }}
+                </q-td>
+                <q-td key="payment_gateway_name" :props="props">
+                  {{ props.row.payment_gateway_name }}
+                </q-td>
+                <q-td key="payment_type" :props="props">
+                  {{
+                    t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow")
+                  }}
+                </q-td>
+                <q-td key="amount" :props="props">
+                  {{ props.row.amount }}
+                </q-td>
+                <q-td key="deduction_fee" :props="props">
+                  {{ props.row.deduction_fee }}
+                </q-td>
+                <q-td key="discount" :props="props">
+                  {{ props.row.discount }}
+                </q-td>
+                <q-td key="promotion_amount" :props="props">
+                  {{ props.row.promotion_amount }}
+                </q-td>
+                <q-td key="audit_amount" :props="props">
+                  {{ props.row.audit_amount }}
+                </q-td>
+                <q-td key="actual_amount" :props="props">
+                  {{ props.row.actual_amount }}
+                </q-td>
+                <q-td key="status" :props="props">
+                  {{ t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="verified_date" :props="props">
+                  {{ props.row.verified_date ? genTimeFormat(props.row.verified_date) : "-" }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -238,6 +242,11 @@
   .button-area {
     span {
       padding-top: 0.2rem;
+    }
+  }
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
     }
   }
 </style>

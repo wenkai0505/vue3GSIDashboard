@@ -1,4 +1,5 @@
 <template>
+  <p>{{ `${props.item.required ? "*" : ""} ${$t(`website_settings_reg.${props.item.column_name}`)}` }}</p>
   <q-select
     v-model="model"
     outlined
@@ -10,9 +11,9 @@
     emit-value
     input-debounce="0"
     @filter="filterAccount"
-    :label="`${props.item.required ? '*' : ''} ${$t(`website_settings_reg.${props.item.column_name}`)}`"
     :disable="!props.item.edit"
     :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
+    class="default-input"
   />
 </template>
 

@@ -1,12 +1,13 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
-  <div class="q-pa-md">
+  <SubPage :action-label-i18n-key="'common.detail'" class="q-pt-xs" :custom-back-func="onBackTo" />
+  <div class="q-pa-md q-pt-none">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start m-12-t" v-if="permission.export">
-          <q-btn outline color="main-color" @click="onExport" class="q-mr-md">
+        <div class="row q-mb-md justify-start q-gutter-xs" v-if="permission.export">
+          <q-space />
+          <q-btn @click="onExport" class="q-ml-md btns btn-export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
             {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
         </div>
         <q-table

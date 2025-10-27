@@ -3,32 +3,33 @@
     <query :configs="queryConfigs" @query-update="onSubmit" :class="{ isDetail: isDetail }">
       <template #mainContent>
         <template v-if="!isDetail">
-          <q-table
-            square
-            hide-pagination
-            :rows-per-page-options="[0]"
-            :rows="tableData"
-            :columns="tableColumn"
-            row-key="id"
-          >
-            <template #body="props">
-              <q-tr>
-                <!-- 異動日期 -->
-                <q-td key="modify_date" :props="props">
-                  {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
-                </q-td>
+          <div class="table-white-bg">
+            <q-table
+              square
+              hide-pagination
+              :rows-per-page-options="[0]"
+              :rows="tableData"
+              :columns="tableColumn"
+              row-key="id"
+            >
+              <template #body="props">
+                <q-tr>
+                  <!-- 異動日期 -->
+                  <q-td key="modify_date" :props="props">
+                    {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
+                  </q-td>
 
-                <!-- 操作人 -->
-                <q-td key="creater_title" :props="props">
-                  {{ props.row.creater_title === "" ? "-" : props.row.creater_title }}
-                </q-td>
-                <!-- 異動後等級 -->
-                <q-td key="new_level" :props="props">{{ props.row.new_level }} </q-td>
-                <!-- 異動後層級 -->
-                <q-td key="new_level_lang" :props="props"> {{ getDynamicLangValue(props.row.new_level_lang) }} </q-td>
+                  <!-- 操作人 -->
+                  <q-td key="creater_title" :props="props">
+                    {{ props.row.creater_title === "" ? "-" : props.row.creater_title }}
+                  </q-td>
+                  <!-- 異動後等級 -->
+                  <q-td key="new_level" :props="props">{{ props.row.new_level }} </q-td>
+                  <!-- 異動後層級 -->
+                  <q-td key="new_level_lang" :props="props"> {{ getDynamicLangValue(props.row.new_level_lang) }} </q-td>
 
-                <!-- 異動方式 -->
-                <!-- <q-td key="modify_type" :props="props">
+                  <!-- 異動方式 -->
+                  <!-- <q-td key="modify_type" :props="props">
                   {{
                     $t(
                       MEMBER_LEVEL_MODIFY_TYPE.I18nKeys[props.row.type as MEMBER_LEVEL_MODIFY_TYPE.Enums] ||
@@ -37,25 +38,29 @@
                   }}
                 </q-td>-->
 
-                <!-- 生日 -->
-                <q-td key="modify_reason" :props="props">
-                  {{ props.row.reason }}
-                </q-td>
+                  <!-- 生日 -->
+                  <q-td key="modify_reason" :props="props">
+                    {{ props.row.reason }}
+                  </q-td>
 
-                <!-- 異動明細 -->
-                <q-td key="actions" :props="props">
-                  <q-btn flat fab-mini color="blue" @click="onAction(props.row.id)">
-                    {{ $t("btn.modify_detail") }}
-                  </q-btn>
-                </q-td>
-              </q-tr>
-            </template>
+                  <!-- 異動明細 -->
+                  <q-td key="actions" :props="props">
+                    <q-btn flat fab-mini icon="visibility" class="edit_pen" @click="onAction(props.row.id)">
+                      <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.modify_detail") }}</q-tooltip>
+                    </q-btn>
+                  </q-td>
+                </q-tr>
+              </template>
 
-            <!-- 查無資料 -->
-            <template #no-data>
-              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-            </template>
-          </q-table>
+              <!-- 查無資料 -->
+              <template #no-data>
+                <div class="full-width row flex-center q-gutter-sm column no_data">
+                  <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                  <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+                </div>
+              </template>
+            </q-table>
+          </div>
         </template>
 
         <template v-else>
@@ -63,64 +68,70 @@
           <!-- <component :is="detailsComp" :table-data="detailTableData" @change-id="changeId" />
           <Pagination v-bind="pagination.details" />-->
           <SubPage
-            action-label-i18n-key="btn.modify_detail"
+            :action-label-i18n-key="'btn.modify_detail'"
             back-label-i18n-key="menu.member_level_history"
+            class="q-pt-xs"
             :custom-back-func="onBack"
           />
-          <q-table
-            square
-            hide-pagination
-            :rows-per-page-options="[0]"
-            :rows="tableDataDetail"
-            :columns="tableColumnDetail"
-            row-key="id"
-            class="q-mt-md"
-          >
-            <template #body="props">
-              <q-tr>
-                <!-- 會員帳號 -->
-                <q-td key="username" :props="props">
-                  {{ props.row.username }}
-                </q-td>
+          <div class="table-white-bg">
+            <q-table
+              square
+              hide-pagination
+              :rows-per-page-options="[0]"
+              :rows="tableDataDetail"
+              :columns="tableColumnDetail"
+              row-key="id"
+              class="q-mt-md"
+            >
+              <template #body="props">
+                <q-tr>
+                  <!-- 會員帳號 -->
+                  <q-td key="username" :props="props">
+                    {{ props.row.username }}
+                  </q-td>
 
-                <!-- 推薦人 -->
-                <q-td key="ref_member" :props="props">
-                  {{ props.row.ref_member === "" ? "-" : props.row.ref_member }}
-                </q-td>
+                  <!-- 推薦人 -->
+                  <q-td key="ref_member" :props="props">
+                    {{ props.row.ref_member === "" ? "-" : props.row.ref_member }}
+                  </q-td>
 
-                <!-- 會員層級 -->
-                <q-td key="old_level" :props="props"> {{ props.row.old_level }} </q-td>
+                  <!-- 會員層級 -->
+                  <q-td key="old_level" :props="props"> {{ props.row.old_level }} </q-td>
 
-                <!-- 異動後層級 -->
-                <q-td key="old_level_lang" :props="props">
-                  {{ getDynamicLangValue(props.row.old_level_lang) }}
-                </q-td>
+                  <!-- 異動後層級 -->
+                  <q-td key="old_level_lang" :props="props">
+                    {{ getDynamicLangValue(props.row.old_level_lang) }}
+                  </q-td>
 
-                <!-- 會員層級 -->
-                <q-td key="new_level" :props="props"> LV{{ props.row.new_level }} </q-td>
+                  <!-- 會員層級 -->
+                  <q-td key="new_level" :props="props"> LV{{ props.row.new_level }} </q-td>
 
-                <!-- 異動後層級 -->
-                <q-td key="new_level_lang" :props="props">
-                  {{ getDynamicLangValue(props.row.new_level_lang) }}
-                </q-td>
+                  <!-- 異動後層級 -->
+                  <q-td key="new_level_lang" :props="props">
+                    {{ getDynamicLangValue(props.row.new_level_lang) }}
+                  </q-td>
 
-                <!-- 生日 -->
-                <q-td key="date_of_birth" :props="props">
-                  {{ props.row.date_of_birth === "" ? "-" : props.row.date_of_birth }}
-                </q-td>
+                  <!-- 生日 -->
+                  <q-td key="date_of_birth" :props="props">
+                    {{ props.row.date_of_birth === "" ? "-" : props.row.date_of_birth }}
+                  </q-td>
 
-                <!-- 會員標籤 -->
-                <q-td key="label_count" :props="props">
-                  {{ props.row.label_count }}
-                </q-td>
-              </q-tr>
-            </template>
+                  <!-- 會員標籤 -->
+                  <q-td key="label_count" :props="props">
+                    {{ props.row.label_count }}
+                  </q-td>
+                </q-tr>
+              </template>
 
-            <!-- 查無資料 -->
-            <template #no-data>
-              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-            </template>
-          </q-table>
+              <!-- 查無資料 -->
+              <template #no-data>
+                <div class="full-width row flex-center q-gutter-sm column no_data">
+                  <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                  <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+                </div>
+              </template>
+            </q-table>
+          </div>
         </template>
       </template>
     </query>

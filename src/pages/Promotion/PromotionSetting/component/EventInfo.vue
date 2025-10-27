@@ -38,22 +38,25 @@
     <q-card-section v-if="!!slots['title']">
       <slot name="title"></slot>
     </q-card-section>
-    <q-card-section>
-      <q-separator />
-    </q-card-section>
 
     <!-- 前端資訊tabs -->
     <q-card-section class="q-pb-xs">
       <div class="row tab-container">
         <div class="col-6">
-          <q-tabs v-model="language.current" class="justify-start">
+          <q-tabs
+            v-model="language.current"
+            class="justify-start lang-tabs q-ml-md text-grey bg-transparent"
+            indicator-color="light-blue-1"
+            active-color="black"
+            dense
+          >
             <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.label" :label="lang.label" />
           </q-tabs>
         </div>
 
-        <div class="q-pl-lg col-6 row items-center q-col-gutter-md">
-          <span>{{ $t("edit_form.apply_to_other_languages") }}</span>
-          <div class="col-4">
+        <div class="q-pl-lg col-6 row items-center q-col-gutter-md justify-end">
+          <span class="q-pt-none">{{ $t("edit_form.apply_to_other_languages") }}</span>
+          <div class="q-pt-none">
             <q-select
               v-model="language.apply"
               :options="language.list"
@@ -65,12 +68,14 @@
               standout="bg-white text-black"
             />
           </div>
-          <div>
-            <q-btn color="primary" size="16px" outline @click="applyToOtherLanguage">{{ $t("btn.apply") }}</q-btn>
+          <div class="q-pt-none">
+            <q-btn class="apply-btn" unelevated color="primary" size="16px" @click="applyToOtherLanguage">{{
+              $t("btn.apply")
+            }}</q-btn>
           </div>
         </div>
       </div>
-      <q-tab-panels v-model="language.current" animated class="q-mt-md">
+      <q-tab-panels v-model="language.current" animated class="bg-edit-color q-pa-sm rounded-borders">
         <q-tab-panel v-for="item in form.info" :name="item.lang" class="q-px-none">
           <div class="row q-col-gutter-xl">
             <div class="col-6">
@@ -105,11 +110,8 @@
         </q-tab-panel>
       </q-tab-panels>
     </q-card-section>
-    <q-card-section>
-      <q-separator />
-    </q-card-section>
     <!-- 活動資訊 -->
-    <q-card-section class="q-pt-s">
+    <q-card-section class="q-pa-md q-ma-md rounded-borders activity-info" style="background-color: #fcf8ff">
       <div class="row q-col-gutter-md">
         <!-- 活動類型 -->
         <div class="col-3">
@@ -150,6 +152,9 @@
             toggle-color="primary"
             text-color="primary"
             size="16px"
+            unelevated
+            rounded
+            class="btn_toggle_style"
             :options="[
               { label: $t('edit_form.show'), value: true },
               { label: $t('edit_form.do_not_show'), value: false }
@@ -198,11 +203,13 @@
           <div class="q-pb-xs">{{ $t("edit_form.allow_same_ip") }}</div>
           <q-toggle
             v-model="form.allow_same_ip"
-            color="green"
+            class="toggle"
+            color="blue"
+            keep-color
+            size="lg"
             :label="$t('edit_form.prohibit')"
             :true-value="false"
             :false-value="true"
-            size="xl"
           />
         </div>
       </div>
@@ -1107,6 +1114,60 @@
     console.log("bounsDropdownList 已更新，包含", bounsDropdownList.value.length, "個選項")
   }
 
+  // 更新產品列表的函數
+  const updateProductList = () => {
+    if (productData?.products) {
+      productList.value = productData.products.map((item: any) => ({
+        label: item.product_name,
+        value: item.product_code
+      }))
+      console.log("productList 已更新，包含", productList.value.length, "個選項")
+    }
+  }
+
+  // 更新遊戲列表的函數
+  const updateGameList = () => {
+    if (productData?.products) {
+      const selectedProduct = productData.products.find(
+        (item: any) => item.product_code === form.value.reward[0]?.free_round_setting?.[0]?.product_code
+      )
+      if (selectedProduct?.game_list) {
+        gameList.value = selectedProduct.game_list.map((item: any) => ({
+          label: item.game_name,
+          value: item.game_code
+        }))
+        console.log("gameList 已更新，包含", gameList.value.length, "個選項")
+      }
+    }
+  }
+
+  // 更新渠道列表的函數
+  const updateChannelList = () => {
+    // 渠道列表的 label 通常是代碼，不需要翻譯，但可以重新獲取
+    getChannelDropdown()
+    console.log("channelList 已更新")
+  }
+
+  // 更新貨幣列表的函數
+  const updateCurrencyList = async () => {
+    try {
+      const { data: currencyData } = await getCurrencyList()
+      currencyList.value = Object.keys(currencyData).map((key) => ({
+        value: currencyData[key] as number,
+        label: t((CURRENCY_TYPE.I18nKeys as any)[currencyData[key] as keyof typeof CURRENCY_TYPE.I18nKeys] ?? key)
+      }))
+      console.log("currencyList 已更新，包含", currencyList.value.length, "個選項")
+    } catch (error) {
+      console.error("更新貨幣列表失敗:", error)
+    }
+  }
+
+  // 更新所有計算屬性的函數（這些計算屬性會自動響應語系變化，但可以強制觸發更新）
+  const updateComputedDropdowns = () => {
+    // 這些計算屬性會自動響應 t() 函數的變化，但我們可以觸發一次重新計算
+    console.log("計算屬性下拉列表已更新")
+  }
+
   // 監聽 walletSwitch 變化，強制更新 bounsDropdownList
   watch(
     walletSwitch,
@@ -1128,6 +1189,22 @@
       }, 50)
     },
     { immediate: true }
+  )
+
+  // 監聽語系切換，更新所有 label
+  watch(
+    () => languageStore.currentLanguageOption,
+    (newLanguage) => {
+      console.log("語系已切換:", newLanguage)
+      // 更新所有下拉列表的 label
+      updateBounsDropdownList()
+      updateProductList()
+      updateGameList()
+      updateChannelList()
+      updateCurrencyList()
+      updateComputedDropdowns()
+    },
+    { immediate: false }
   )
   // 自動派發
   const autoPayoutOptions = computed(() => [
@@ -1732,8 +1809,26 @@
 
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
+
+  .lang-tabs {
+    ::v-deep(.q-tabs__content) {
+      justify-content: flex-start;
+      padding-left: 0.5rem;
+      .q-tab {
+        padding-top: 0;
+        padding-bottom: 0;
+        border-radius: 10px 10px 0 0;
+        border-top: 1px solid #f0f2f5;
+        border-left: 1px solid #f0f2f5;
+        border-right: 1px solid #f0f2f5;
+        &--active {
+          border: none;
+        }
+      }
+    }
+  }
+
   .tab-container {
-    border-bottom: 0.0313rem solid #999;
     ::v-deep(.q-tabs__content) {
       justify-content: flex-start;
     }
@@ -1741,13 +1836,25 @@
       color: $mainColor;
     }
   }
-  .q-tab-panels {
-    background-color: transparent !important;
-  }
   .edit-input {
     border: 0.0625rem solid #c2c2ca;
     border-radius: 0.25rem;
     padding: 0.0313rem 0.625rem;
+    background-color: #fff;
+    ::v-deep(.q-field__control) {
+      box-shadow: none;
+      min-height: 32px;
+      height: 32px;
+    }
+    ::v-deep(.q-field__native) {
+      height: 32px;
+      min-height: 32px;
+    }
+
+    ::v-deep(.q-field__append) {
+      height: 32px;
+      min-height: 32px;
+    }
   }
   .preview-image {
     aspect-ratio: 236/132;
@@ -1761,22 +1868,52 @@
       height: auto;
     }
   }
-  ::v-deep(.q-field__control) {
-    background-color: transparent !important;
-  }
   .audit-multiple-container {
-    border: 0.0625rem solid #999;
+    background-color: #fcf8ff;
     .q-btn {
       height: 1.25rem;
-      background-color: #f3f4ff;
+      background-color: #fff;
       font-size: 0.625rem;
     }
     .audit-multiple {
-      border-left: 0.0625rem solid #999;
-      border-right: 0.0625rem solid #999;
+      min-height: 36px;
+      height: 36px;
+      background-color: #fff;
+      border-top: 0.0625rem solid #999;
+      border-bottom: 0.0625rem solid #999;
       ::v-deep(input.q-field__input) {
         text-align: center;
       }
+    }
+    :deep(.q-field--dense) {
+      min-height: 36px;
+      height: 36px;
+    }
+  }
+
+  :deep(.q-tab--active) {
+    background-color: #eff7ff;
+  }
+  :deep(.q-tab__indicator) {
+    display: none;
+  }
+  .apply-btn {
+    min-height: 32px;
+    height: 32px;
+    font-size: 12px !important;
+  }
+
+  .activity-info {
+  }
+
+  .audit-multiple {
+    ::v-deep(.q-field__control) {
+      height: 34px;
+      min-height: 34px;
+    }
+    :deep(.q-field__native) {
+      height: 34px;
+      min-height: 34px;
     }
   }
 </style>

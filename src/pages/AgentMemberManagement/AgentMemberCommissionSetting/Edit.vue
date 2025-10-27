@@ -2,12 +2,9 @@
   <div class="q-pa-md">
     <q-card class="q-pa-md editLevelWrapper">
       <q-card-section>
-        <div class="text-h6 text-bold">{{ $t("common.edit_commission_group") }}</div>
+        <div class="text-h6 text-bold text-center">{{ $t("common.edit_commission_group") }}</div>
       </q-card-section>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-      <div style="width: 800px">
+      <div class="q-mt-lg q-px-lg rounded-borders">
         <EventInfo :readOnly="true" :accountOption="accountOption"></EventInfo>
       </div>
       <RebateRatio :readOnly="true" v-if="showComponent" />

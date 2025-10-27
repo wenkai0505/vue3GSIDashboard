@@ -3,68 +3,72 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="amber-9" @click="onAdd()" v-if="permission.edit">
+          <q-btn class="q-mr-sm btns btn-green" @click="onAdd()" v-if="permission.edit">
+            <q-icon class="q-mr-xs" size="xs" name="savings" />
             {{ $t("btn.add_gift_money") }}
-            <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{
-                  props.row.wallet_type
-                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
-                    : "-"
-                }}
-              </q-td>
-              <q-td key="currency_ids" :props="props">
-                <template v-if="props.row.currency_ids.length">
-                  <div v-for="(id, index) in props.row.currency_ids" :key="id">
-                    {{ $t(CURRENCY_TYPE.I18nKeys[id as CURRENCY_TYPE.Enums]) || "" }}
-                  </div>
-                </template>
-                <template v-else>-</template>
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="name" :props="props">
+                  {{ props.row.name }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{
+                    props.row.wallet_type
+                      ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                      : "-"
+                  }}
+                </q-td>
+                <q-td key="currency_ids" :props="props">
+                  <template v-if="props.row.currency_ids.length">
+                    <div v-for="(id, index) in props.row.currency_ids" :key="id">
+                      {{ $t(CURRENCY_TYPE.I18nKeys[id as CURRENCY_TYPE.Enums]) || "" }}
+                    </div>
+                  </template>
+                  <template v-else>-</template>
+                </q-td>
 
-              <q-td key="amounts" :props="props">
-                <template v-if="props.row.amounts.length">
-                  <div v-for="(amt, index) in props.row.amounts" :key="index">
-                    {{ moneyFormat(amt) }}
-                  </div>
-                </template>
-                <template v-else>-</template>
-              </q-td>
-              <!--
+                <q-td key="amounts" :props="props">
+                  <template v-if="props.row.amounts.length">
+                    <div v-for="(amt, index) in props.row.amounts" :key="index">
+                      {{ moneyFormat(amt) }}
+                    </div>
+                  </template>
+                  <template v-else>-</template>
+                </q-td>
+                <!--
               <q-td key="status" :props="props">
                 {{ $t(GIFT_RECEIVE_STATUS.I18nKeys[props.row.status as GIFT_RECEIVE_STATUS.Enums] || "common.unknow") }}
               </q-td>-->
-              <q-td key="created_at" :props="props">
-                {{ genTimeFormat(props.row.created_at) }}
-              </q-td>
+                <q-td key="created_at" :props="props">
+                  {{ genTimeFormat(props.row.created_at) }}
+                </q-td>
 
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn  flat fab-mini color="blue" @click="onAction(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="visibility" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

@@ -1,60 +1,64 @@
 <template>
   <SubPage action-label-i18n-key="btn.modify_detail" :custom-back-func="onBack" />
+  <div class="table-white-bg">
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="tableData"
+      :columns="tableColumn"
+      row-key="id"
+      class="q-mt-md"
+    >
+      <template #body="props">
+        <q-tr>
+          <!-- 會員帳號 -->
+          <q-td key="member_account" :props="props">
+            {{ props.row.member_account }}
+          </q-td>
 
-  <q-table
-    square
-    hide-pagination
-    :rows-per-page-options="[0]"
-    :rows="tableData"
-    :columns="tableColumn"
-    row-key="id"
-    class="q-mt-md"
-  >
-    <template #body="props">
-      <q-tr>
-        <!-- 會員帳號 -->
-        <q-td key="member_account" :props="props">
-          {{ props.row.member_account }}
-        </q-td>
+          <!-- 推薦人 -->
+          <q-td key="recommender" :props="props">
+            {{ props.row.recommender }}
+          </q-td>
 
-        <!-- 推薦人 -->
-        <q-td key="recommender" :props="props">
-          {{ props.row.recommender }}
-        </q-td>
+          <!-- 會員層級 -->
+          <q-td key="member_origin_level" :props="props">
+            {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_origin_level] || "common.unknow") }}
+          </q-td>
 
-        <!-- 會員層級 -->
-        <q-td key="member_origin_level" :props="props">
-          {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_origin_level] || "common.unknow") }}
-        </q-td>
+          <!-- 異動後層級 -->
+          <q-td key="member_level" :props="props">
+            {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_level] || "common.unknow") }}
+          </q-td>
 
-        <!-- 異動後層級 -->
-        <q-td key="member_level" :props="props">
-          {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_level] || "common.unknow") }}
-        </q-td>
+          <!-- 生日 -->
+          <q-td key="birthday" :props="props">
+            {{ genTimeFormat(props.row.birthday, "yyyy-MM-dd") }}
+          </q-td>
 
-        <!-- 生日 -->
-        <q-td key="birthday" :props="props">
-          {{ genTimeFormat(props.row.birthday, "yyyy-MM-dd") }}
-        </q-td>
+          <!-- 會員標籤 -->
+          <q-td key="member_tag" :props="props">
+            {{ props.row.member_tag }}
+          </q-td>
 
-        <!-- 會員標籤 -->
-        <q-td key="member_tag" :props="props">
-          {{ props.row.member_tag }}
-        </q-td>
+          <!-- 啟/停用 -->
+          <q-td key="status" :props="props">
+            <span v-if="props.row.status" class="text-blue">{{ $t("common.enable") }}</span>
+            <span v-else class="text-negative">{{ $t("common.disable") }}</span>
+          </q-td>
+        </q-tr>
+      </template>
 
-        <!-- 啟/停用 -->
-        <q-td key="status" :props="props">
-          <span v-if="props.row.status" class="text-blue">{{ $t("common.enable") }}</span>
-          <span v-else class="text-negative">{{ $t("common.disable") }}</span>
-        </q-td>
-      </q-tr>
-    </template>
-
-    <!-- 查無資料 -->
-    <template #no-data>
-      <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-    </template>
-  </q-table>
+      <!-- 查無資料 -->
+      <template #no-data>
+        <div class="full-width row flex-center q-gutter-sm column no_data">
+          <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+          <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+        </div>
+      </template>
+    </q-table>
+  </div>
 </template>
 
 <script lang="ts" setup>

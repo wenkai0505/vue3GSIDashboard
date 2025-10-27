@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pl-md q-pt-md q-pr-md">
+  <div class="q-pl-md q-pr-md">
     <SubPage action-label-i18n-key="btn.add" />
   </div>
 
