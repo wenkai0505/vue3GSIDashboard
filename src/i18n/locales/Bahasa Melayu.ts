@@ -356,6 +356,16 @@ export default {
     "member": "Ahli",
     "call_success": "Panggilan berjaya",
     "call_duration": "Tempoh panggilan",
+<<<<<<< HEAD
+    "call_failed": "Panggilan gagal",
+    "external_information": "Maklumat luar",
+    "unpublished": "Belum diterbitkan",
+    "published": "Telah diterbitkan",
+    "current_version": "Versi Semasa",
+    "calculating": "Sedang mengira",
+    "scheduling": "Menjadualkan",
+=======
+>>>>>>> main
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -542,7 +552,19 @@ export default {
     "ai_kol_post_gen": "Penjana Pos AI KOL",
     "task_list": "Senarai Tugas",
     "single_call": "Panggilan Tunggal",
+<<<<<<< HEAD
+    "gash_daily_report": "Laporan Penyesuaian Harian",
+    "ai_agent": "Ejen AI",
+    "ads_marketing_service": "perkhidmatan pemasaran ADS",
+    "social_marketing": "pemasaran sosial",
+    "ai_settings": "Tetapan AI",
+    "proxy_settings": "Tetapan Proksi",
+    "agent_report": "Laporan Ejen",
+    "sales_assistant": "Pembantu Jualan",
+    "ai_kol_post_schedule": "Jadual Siaran AI KOL"
+=======
     "gash_daily_report": "Laporan Penyesuaian Harian"
+>>>>>>> main
   },
   "btn": {
     "query": "Parameter",
@@ -621,7 +643,19 @@ export default {
     "batch_delete": "Penghapusan batch",
     "call": "Panggilan",
     "play": "Main",
+<<<<<<< HEAD
+    "pop_up_switch": "",
+    "unpublish": "Batalkan penerbitan",
+    "publish": "Terbitkan",
+    "data_adjustment": "Pelarasan data",
+    "check_the_details": "Semak butiran",
+    "add_call_tasks": "Tambah tugas panggilan",
+    "translate": "Butang Terjemahan",
+    "recalculate": "Kira semula",
+    "add_schedule": "Tambah Jadual"
+=======
     "pop_up_switch": ""
+>>>>>>> main
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1226,7 +1260,27 @@ export default {
     "engagement_rate": "Kadar Interaksi",
     "voice_bot_name": "Pembantu suara",
     "dial_out_time": "Masa panggilan",
+<<<<<<< HEAD
+    "intent": "Status niat",
+    "betting_method": "Kaedah Pertaruhan",
+    "kol_message_center": "Pusat Mesej KOL",
+    "publication_status": "Status Penerbitan",
+    "product _category": "Kategori Produk",
+    "win_or_lose": "Menang atau Kalah",
+    "task_name": "Panggil Nama Tugas",
+    "import_number": "Jumlah Import Berjaya",
+    "answer_number": "Bilangan Jawaban",
+    "other_fees": "Caj lain",
+    "post_type": "Jenis Siaran",
+    "post_schedule": "Jadual Siaran",
+    "platform_selection": "Pilihan Platform",
+    "repeat_schedule": "Jadual Berulang",
+    "publish_date": "Tarikh & Masa Siaran",
+    "created_by": "Dicipta oleh",
+    "language": "Bahasa"
+=======
     "intend_status": "Status niat"
+>>>>>>> main
   },
   "message": {
     "success": "Berjaya",

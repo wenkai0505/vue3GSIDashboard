@@ -1,14 +1,15 @@
 <template>
-  <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
+  <q-splitter v-model="splitterModel" horizontal separator-class="hidden" class="q-px-md">
     <template #before>
       <div v-if="!route.meta.disableTabs" class="q-px-md">
         <q-tabs
           v-model="tabs.selector"
-          class="q-pt-md text-grey bg-transparent"
+          dense
+          class="q-pt-md text-grey bg-transparent game-type-tabs q-px-md"
           content-class="tabsMenu"
-          indicator-color="transparent"
-          active-color="white"
-          active-bg-color="main-color"
+          indicator-color="light-blue-1"
+          active-color="black"
+          active-bg-color="light-blue-1"
           align="left"
         >
           <q-route-tab
@@ -18,7 +19,6 @@
             :label="tab.i18nKey"
             :name="tab.gameType"
             content-class="q-py-xs tabLabel"
-            class="tabItem q-mx-xs"
             :ripple="false"
           />
         </q-tabs>
@@ -26,7 +26,7 @@
     </template>
 
     <template #after v-if="loading">
-      <BannerTable :position="2" :gameCode="gameCode" />
+      <BannerTable :position="2" :gameCode="gameCode" backgroundColor="bg-light-blue-1" />
     </template>
   </q-splitter>
 </template>
@@ -86,6 +86,39 @@
     .tabItem {
       border-radius: 1.5rem;
       margin-right: 0.5rem;
+    }
+  }
+
+  .game-type-tabs {
+    ::v-deep(.q-tabs__content) {
+      justify-content: flex-start;
+      padding-left: 0.5rem;
+      .q-tab {
+        padding-top: 0;
+        padding-bottom: 0;
+        border-radius: 10px 10px 0 0;
+        border-top: 1px solid #f0f2f5;
+        border-left: 1px solid #f0f2f5;
+        border-right: 1px solid #f0f2f5;
+        &--active {
+          border: none;
+        }
+      }
+    }
+  }
+
+  .q-splitter {
+    &:before {
+      content: ""; /* 必須設置內容 */
+      position: absolute; /* 絕對定位 */
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: white; /* 設定包圍空間的背景色 */
+      border-radius: 10px;
+      z-index: -1; /* 確保偽元素在內容下方 */
+      margin: 0 16px; /* 調整大小以包括 padding */
     }
   }
 </style>

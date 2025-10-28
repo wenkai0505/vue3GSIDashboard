@@ -1,5 +1,15 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section
+    v-if="
+      depositTags.length > 0 ||
+      withdrawalTags.length > 0 ||
+      promotionTags.length > 0 ||
+      betTags.length > 0 ||
+      otherTags.length > 0
+    "
+    class="q-pa-md q-ma-md rounded-borders activity-info"
+    style="background-color: #fcf8ff"
+  >
     <!-- 阻擋派發標籤 -->
     <SelectAllOptionGroup
       v-if="depositTags.length > 0"

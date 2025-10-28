@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md">
+  <q-card class="q-pa-md no-shadow editWrapper_v2">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="tip bg-orange-1 q-py-xs q-px-sm q-mb-md text-orange-8">
@@ -11,8 +11,8 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
-          table-header-class="bg-success"
           row-key="id"
+          class="table_v2"
         >
           <template #body="props">
             <q-tr>
@@ -28,7 +28,9 @@
               <q-td key="total_bet" :props="props">
                 {{ moneyFormat(props.row.total_bet) }}
               </q-td>
-
+              <q-td key="total_valid_bet" :props="props">
+                {{ moneyFormat(props.row.total_valid_bet) }}
+              </q-td>
               <q-td key="total_profit" :props="props">
                 {{ moneyFormat(props.row.total_profit) }}
               </q-td>
@@ -40,12 +42,15 @@
 
           <!-- 查無資料 -->
           <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            <div class="full-width row flex-center q-gutter-sm column no_data">
+              <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+              <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+            </div>
           </template>
         </q-table>
       </template>
     </query>
-  </div>
+  </q-card>
 </template>
 
 <script lang="ts" setup>
@@ -107,6 +112,13 @@
       name: "total_bet",
       label: t("table_header.total_bet"),
       field: "total_bet",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "total_valid_bet",
+      label: t("table_header.total_effective_bet"),
+      field: "total_valid_bet",
       sortable: false,
       align: "center"
     },

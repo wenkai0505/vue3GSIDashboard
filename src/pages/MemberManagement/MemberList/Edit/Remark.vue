@@ -1,9 +1,9 @@
 <template>
-  <div class="q-pa-md">
+  <q-card class="q-pa-md no-shadow editWrapper_v2">
     <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" @click="onAdd">
+      <q-btn @click="onAdd" class="btns btn-blue">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
     <q-table
@@ -12,7 +12,7 @@
       :rows-per-page-options="[0]"
       :rows="tableData"
       :columns="tableColumn"
-      table-header-class="bg-success"
+      class="table_v2"
       row-key="id"
     >
       <template #body="props">
@@ -37,17 +37,19 @@
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
       </template>
     </q-table>
-  </div>
+  </q-card>
 
   <!-- 編輯彈窗 -->
-  <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+  <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="600px">
     <template #label>
-      <div>{{ $t("btn.add_note") }}</div>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("btn.add_note") }}</div>
+      </div>
     </template>
     <template #mainContent>
       <!-- 標題 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("table_header.content") }}</div>
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("table_header.content") }}</div>
         <div class="col-12 col-sm-9">
           <q-input v-model="dialogData.edit.content" type="textarea" outlined />
         </div>
@@ -56,14 +58,16 @@
   </dialog-comp>
 
   <!-- 新增彈窗 -->
-  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading" max-width="600px">
     <template #label>
-      <div>{{ $t("btn.add_note") }}</div>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("btn.add_note") }}</div>
+      </div>
     </template>
     <template #mainContent>
       <!-- 內容 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("table_header.content") }}</div>
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("table_header.content") }}</div>
         <div class="col-12 col-sm-9">
           <q-input v-model="dialogData.add.content" type="textarea" outlined />
         </div>
@@ -72,9 +76,9 @@
   </dialog-comp>
 
   <!-- 刪除彈窗 -->
-  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading" max-width="600px">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_permission_content") }}</div>
+      <div class="text-red q-mb-lg">{{ $t("table_header.delete_permission_content") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -270,5 +274,9 @@
     span {
       padding-top: 0.2rem;
     }
+  }
+  ::v-deep(.q-table__container) {
+    border-top-left-radius: inherit !important;
+    border-top-right-radius: inherit !important;
   }
 </style>

@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.modify_reason") }}
+  </p>
   <!-- 額度異動原因 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.modify_reason')"
     :list="dropdownData.list"
   />
 </template>
@@ -20,6 +22,9 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { QUOTA_MODIFY_REASON } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useI18n } from "vue-i18n"
+
+  const { t } = useI18n()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */

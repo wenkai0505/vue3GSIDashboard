@@ -29,6 +29,144 @@ export const routes: RouteRecordRaw[] = [
           }
         ]
       },
+      {
+        path: "/AiManagement",
+        name: "AiManagement",
+        redirect: "/AiManagement/AiKol/",
+        meta: {
+          breadcrumb: [{ name: "AI功能", i18nKey: "menu.ai_features", link: "/" }],
+          icon: "ai",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_AI_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/AiManagement/AiKol/",
+            component: () => import("pages/AiManagement/AiKol/Index.vue"),
+            name: "AiKol",
+            redirect: "/AiManagement/AiKol/Detail",
+            meta: {
+              breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_KOL]
+            },
+            children: [
+              {
+                path: "",
+                name: "AiKolOverview",
+                component: () => import("pages/AiManagement/AiKol/Detail/Instagram.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolFb",
+                name: "AiKolFb",
+                component: () => import("pages/AiManagement/AiKol/Detail/Facebook.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolTiktok",
+                name: "AiKolTiktok",
+                component: () => import("pages/AiManagement/AiKol/Detail/Tiktok.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolTwitter",
+                name: "AiKolTwitter",
+                component: () => import("pages/AiManagement/AiKol/Detail/Twitter.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolDetail/:id",
+                name: "AiKolDetail",
+                component: () => import("pages/AiManagement/AiKol/Detail/Detail.vue"),
+                meta: {
+                  breadcrumb: [{ name: "", i18nKey: "menu.ai_kol_overview", link: "/" }],
+                  backRouteName: "AiKolOverview",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "AiKolPostGeneration",
+                name: "AiKolPostGeneration",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostGeneration/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "AiKolPostScheduling",
+                name: "AiKolPostScheduling",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/Index.vue"),
+                redirect: "/AiManagement/AiKol/AiKolPostScheduling/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/List.vue"),
+                    name: "AiKolPostSchedulingList",
+                    meta: {}
+                  } /*,
+                  {
+                    path: "Add",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
+                    name: "AiKolPostSchedulingAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/AiManagement/AiKol/AiKolPostScheduling/AddEdit.vue"),
+                    name: "AiKolPostSchedulingEdit",
+                    meta: {}
+                  }*/
+                ]
+              }
+            ]
+          },
+          {
+            path: "/AiManagement/AiVoiceBot/",
+            component: () => import("pages/AiManagement/AiVoiceBot/Index.vue"),
+            redirect: "/AiManagement/AiVoiceBot/TaskList",
+            meta: {
+              breadcrumb: [{ name: "AI語音助手", i18nKey: "menu.ai_voice_bot", link: "/" }],
+              icon: "robot",
+              menuShow: ["admin", "agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_AI_VOICE_BOT]
+            },
+            children: [
+              {
+                path: "TaskList",
+                name: "TaskList",
+                component: () => import("pages/AiManagement/AiVoiceBot/List.vue"),
+                meta: {}
+              },
+              {
+                path: "SingleCall",
+                name: "SingleCall",
+                component: () => import("pages/AiManagement/AiVoiceBot/SingleCall.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/AiManagement/SocialMarketing/",
+            component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
+            meta: {
+              breadcrumb: [{ name: "ADS行銷服務", i18nKey: "AI ADS", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AI_ADS]
+            },
+            children: [
+              {
+                path: "SocialMarketingSetting",
+                name: "SocialMarketingSetting",
+                component: () => import("pages/AiManagement/SocialMarketing/Edit.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+
       // {
       //   path: '/Credit',
       //   component: () => import('pages/Credit.vue'),
@@ -152,7 +290,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
               permission: [
                 PERMISSION.Enums.S_F_USER_ACTION_LOG,
                 PERMISSION.Enums.M_F_USER_ACTION_LOG,
@@ -478,7 +616,6 @@ export const routes: RouteRecordRaw[] = [
                 path: "Edit/:id",
                 name: "MemberTagListEdit",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/MemberManagement/MemberTag/Edit.vue")
                 },
                 meta: {}
@@ -487,7 +624,6 @@ export const routes: RouteRecordRaw[] = [
                 path: "Add",
                 name: "MemberTagListAdd",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/MemberManagement/MemberTag/Add.vue")
                 },
                 meta: {}
@@ -2547,7 +2683,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
           icon: "report",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+          menuShow: ["admin", "generalAgent", "agent", "anibetAgent", "amusevip"],
           permission: [
             PERMISSION.Enums.S_M_STATISTIC_REPORT,
             PERMISSION.Enums.M_M_STATISTIC_REPORT,
@@ -2634,7 +2770,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/" }],
               icon: "inventory",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_BET_REPORT,
                 PERMISSION.Enums.M_F_PRODUCT_BET_REPORT,
@@ -3037,9 +3173,9 @@ export const routes: RouteRecordRaw[] = [
           {
             path: "/MessageAgentCenter/MemberAnnouncement",
             meta: {
-              breadcrumb: [{ name: "會員公告", i18nKey: "menu.member_announcement", link: "/" }],
+              breadcrumb: [{ name: "公告中心", i18nKey: "menu.announcement_center", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent"],
+              menuShow: ["agent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
             },
             children: [

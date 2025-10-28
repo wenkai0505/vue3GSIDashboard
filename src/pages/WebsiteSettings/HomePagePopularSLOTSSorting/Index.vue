@@ -1,117 +1,125 @@
 <template>
   <div class="q-pa-md">
     <div class="row justify-start q-mb-md">
-      <q-btn outline color="main-color" @click="onAction" v-if="permission.edit">
+      <q-btn class="btns btn-blue" color="main-color" @click="onAction" v-if="permission.edit">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
-    <q-markup-table square>
-      <thead class="bg-success">
-        <tr>
-          <th v-for="item in tableColumn">{{ item.label }}</th>
-        </tr>
-      </thead>
-      <!-- disabled => 讓整行不能拉取 -->
-      <VueDraggableNext class="drag-container" :list="tableData" tag="tbody" :disabled="disabledDrag" @end="onDragEnd">
-        <tr v-if="showNewBanner">
-          <td key="id" />
-          <td key="product_name">
-            <q-select
-              v-model="addInfo.product_name"
-              dense
-              outlined
-              :options="filteredGameTypeDropdownList"
-              class="custom-form-control"
-            />
-          </td>
-          <td key="game">
-            <q-select
-              v-model="addInfo.game"
-              dense
-              outlined
-              :options="filteredGameTypeDropdownList"
-              class="custom-form-control"
-            />
-          </td>
-          <td key="image_preview" class="image-preview_expanded_row">
-            <div v-for="items in languageArray" :key="items" class="row no-wrap">
-              <span class="uploader-language-code">{{ items }}</span>
-              <div @click="setBannerImgPosition(addInfo.id, items)">
-                <PreviewImage
-                  :parentImage="addInfo.bannerImg[items]"
-                  :aspectRatio="'70/70'"
-                  @update:modelValue="updateImgUrl"
-                  :maxFileSize="512000"
-                />
+    <div class="table-container">
+      <q-markup-table square>
+        <thead class="bg-success">
+          <tr>
+            <th v-for="item in tableColumn">{{ item.label }}</th>
+          </tr>
+        </thead>
+        <!-- disabled => 讓整行不能拉取 -->
+        <VueDraggableNext
+          class="drag-container"
+          :list="tableData"
+          tag="tbody"
+          :disabled="disabledDrag"
+          @end="onDragEnd"
+        >
+          <tr v-if="showNewBanner">
+            <td key="id" />
+            <td key="product_name">
+              <q-select
+                v-model="addInfo.product_name"
+                dense
+                outlined
+                :options="filteredGameTypeDropdownList"
+                class="custom-form-control"
+              />
+            </td>
+            <td key="game">
+              <q-select
+                v-model="addInfo.game"
+                dense
+                outlined
+                :options="filteredGameTypeDropdownList"
+                class="custom-form-control"
+              />
+            </td>
+            <td key="image_preview" class="image-preview_expanded_row">
+              <div v-for="items in languageArray" :key="items" class="row no-wrap">
+                <span class="uploader-language-code">{{ items }}</span>
+                <div @click="setBannerImgPosition(addInfo.id, items)">
+                  <PreviewImage
+                    :parentImage="addInfo.bannerImg[items]"
+                    :aspectRatio="'70/70'"
+                    @update:modelValue="updateImgUrl"
+                    :maxFileSize="512000"
+                  />
+                </div>
+                <div class="q-ml-sm column justify-center">
+                  <q-icon
+                    name="restart_alt"
+                    size="xs"
+                    color="green"
+                    class="cursor-pointer"
+                    @click="removeBanner(addInfo.id, items)"
+                  />
+                  <q-icon
+                    name="delete_outline"
+                    size="xs"
+                    color="red"
+                    class="q-mt-sm cursor-pointer"
+                    @click="removeBanner(addInfo.id, items)"
+                  />
+                </div>
               </div>
-              <div class="q-ml-sm column justify-center">
-                <q-icon
-                  name="restart_alt"
-                  size="xs"
-                  color="green"
-                  class="cursor-pointer"
-                  @click="removeBanner(addInfo.id, items)"
-                />
-                <q-icon
-                  name="delete_outline"
-                  size="xs"
-                  color="red"
-                  class="q-mt-sm cursor-pointer"
-                  @click="removeBanner(addInfo.id, items)"
-                />
+            </td>
+            <td key="actions">
+              <q-btn color="green" class="q-mr-xs" @click="onSave">{{ $t("btn.save") }}</q-btn>
+            </td>
+          </tr>
+          <tr v-for="item in tableData">
+            <td>
+              {{ item.id }}
+              <!-- 事件判斷drag status -->
+              <q-icon
+                name="menu"
+                class="drag-icon"
+                @mouseenter="disabledDrag = false"
+                @mouseleave="disabledDrag = true"
+                @touchstart="disabledDrag = false"
+                @touchend="disabledDrag = true"
+              />
+            </td>
+            <td>
+              <q-select
+                v-model="item.product_name"
+                dense
+                outlined
+                :options="filteredGameTypeDropdownList"
+                class="custom-form-control"
+                readonly
+              />
+            </td>
+            <td key="game">
+              <q-select
+                v-model="item.game"
+                dense
+                outlined
+                :options="filteredGameTypeDropdownList"
+                class="custom-form-control"
+                readonly
+              />
+            </td>
+            <td key="image_preview" class="image-preview_expanded_row">
+              <div class="row no-wrap">
+                <span class="uploader-language-code">EN</span>
+                <PreviewImage :parentImage="item.bannerImg.EN" :aspectRatio="'70/70'" disabled />
               </div>
-            </div>
-          </td>
-          <td key="actions">
-            <q-btn color="green" class="q-mr-xs" @click="onSave">{{ $t("btn.save") }}</q-btn>
-          </td>
-        </tr>
-        <tr v-for="item in tableData">
-          <td>
-            {{ item.id }}
-            <!-- 事件判斷drag status -->
-            <q-icon
-              name="menu"
-              class="drag-icon"
-              @mouseenter="disabledDrag = false"
-              @mouseleave="disabledDrag = true"
-              @touchstart="disabledDrag = false"
-              @touchend="disabledDrag = true"
-            />
-          </td>
-          <td>
-            <q-select
-              v-model="item.product_name"
-              dense
-              outlined
-              :options="filteredGameTypeDropdownList"
-              class="custom-form-control"
-              readonly
-            />
-          </td>
-          <td key="game">
-            <q-select
-              v-model="item.game"
-              dense
-              outlined
-              :options="filteredGameTypeDropdownList"
-              class="custom-form-control"
-              readonly
-            />
-          </td>
-          <td key="image_preview" class="image-preview_expanded_row">
-            <div class="row no-wrap">
-              <span class="uploader-language-code">EN</span>
-              <PreviewImage :parentImage="item.bannerImg.EN" :aspectRatio="'70/70'" disabled />
-            </div>
-          </td>
-          <td key="actions" v-if="permission.edit">
-            <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
-          </td>
-        </tr>
-      </VueDraggableNext>
-    </q-markup-table>
+            </td>
+            <td key="actions" v-if="permission.edit">
+              <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
+            </td>
+          </tr>
+        </VueDraggableNext>
+      </q-markup-table>
+    </div>
   </div>
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">

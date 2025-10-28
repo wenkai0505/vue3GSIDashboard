@@ -1,5 +1,9 @@
 <template>
-  <q-card-section class="q-pb-xs" v-if="isLoading">
+  <q-card-section
+    class="q-pa-md q-ma-md rounded-borders activity-info"
+    style="background-color: #fcf8ff"
+    v-if="isLoading"
+  >
     <!-- 綁定會員層級 -->
     <SelectAllOptionGroup
       :parentValue="form.member_levels"

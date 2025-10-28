@@ -2,46 +2,50 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="period_start_at" :props="props">
-                {{ genTimeFormat(props.row.period_start_at, "yyyy-MM-dd") }} ~
-                {{ genTimeFormat(props.row.period_end_at, "yyyy-MM-dd") }}
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="period_start_at" :props="props">
+                  {{ genTimeFormat(props.row.period_start_at, "yyyy-MM-dd") }} ~
+                  {{ genTimeFormat(props.row.period_end_at, "yyyy-MM-dd") }}
+                </q-td>
 
-              <q-td key="payout_count" :props="props">
-                {{ props.row.payout_count }}
-              </q-td>
-              <q-td key="blocked_count" :props="props">
-                {{ props.row.blocked_count }}
-              </q-td>
-              <q-td key="payout_method" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.payout_method as REWARD_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="status" :props="props">
-                {{ $t(PROCESS_STATUS.I18nKeys[props.row.status as PROCESS_STATUS.Enums] || "common.unknow") }}
-              </q-td>
-              <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn color="light-blue" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <q-td key="payout_count" :props="props">
+                  {{ props.row.payout_count }}
+                </q-td>
+                <q-td key="blocked_count" :props="props">
+                  {{ props.row.blocked_count }}
+                </q-td>
+                <q-td key="payout_method" :props="props">
+                  {{ $t(REWARD_TYPE.I18nKeys[props.row.payout_method as REWARD_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="status" :props="props">
+                  {{ $t(PROCESS_STATUS.I18nKeys[props.row.status as PROCESS_STATUS.Enums] || "common.unknow") }}
+                </q-td>
+                <!-- 明細 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini color="main-color" class="q-mr-xs" @click="onAction(props.row)">
+                    <q-icon name="visibility" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

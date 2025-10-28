@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white text-h5 text-center q-py-md q-mb-md stepperLabelWrapper text-weight-bolder">
+  <div class="bg-white text-center q-py-md stepperLabelWrapper q-pt-xl h1-bold bold">
     {{
       stepLabelsI18nKey && stepLabelsI18nKey[selector - 1]
         ? $t(stepLabelsI18nKey[selector - 1])

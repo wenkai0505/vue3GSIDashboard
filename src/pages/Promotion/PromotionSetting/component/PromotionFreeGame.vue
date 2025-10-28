@@ -76,11 +76,26 @@
     <!-- 投注額度 -->
     <div class="col-12">
       <q-select
-        v-if="isFormReady"
+        v-if="isFormReady && form.reward[0].free_round_setting[0].product_code === 1006"
         v-model="form.reward[0].free_round_setting[0].bet_per_line"
         :options="betPerLineList"
         emit-value
         :label="`* ${$t('query_params.betting_amount_per_line')}`"
+        map-options
+        outlined
+        :loading="betPerLineLoading"
+        :disable="
+          !form.reward[0].free_round_setting[0].currency_id ||
+          !form.reward[0].free_round_setting[0].product_code ||
+          !form.reward[0].free_round_setting[0].game_code
+        "
+      />
+      <q-select
+        v-if="isFormReady && form.reward[0].free_round_setting[0].product_code === 1148"
+        v-model="form.reward[0].free_round_setting[0].total_bet_amount"
+        :options="totalBetScalesList"
+        emit-value
+        :label="`* ${$t('table_header.total_bet_amount')}`"
         map-options
         outlined
         :loading="betPerLineLoading"
@@ -183,13 +198,14 @@
     form.value.reward[0].free_round_setting[0] = {
       begin_date: 0,
       end_date: 0,
-      bet_per_line: "",
-      channel_code: null,
-      currency_id: null,
+      bet_per_line: "0",
+      total_bet_amount: "0",
+      channel_code: "",
+      currency_id: 0,
       game_code: "",
-      integration_id: null,
-      product_code: null,
-      rounds: null,
+      integration_id: 0,
+      product_code: 1006,
+      rounds: "0",
       remark: ""
     }
   }
@@ -217,8 +233,12 @@
   console.log("channel", channel.value)
   const productList = ref<{ label: string; value: number }[]>([
     {
-      label: "",
-      value: 0
+      label: "PragmaticPlay",
+      value: 1006
+    },
+    {
+      label: "WOW Gaming",
+      value: 1148
     }
   ])
   const gameList = ref<{ label: string; value: string }[]>([
@@ -228,6 +248,7 @@
     }
   ])
   const betPerLineList = ref<{ label: string; value: number }[]>([])
+  const totalBetScalesList = ref<{ label: string; value: number }[]>([])
   const currencyList = ref<{ label: string; value: number }[]>([])
   const channelList = ref<{ label: string; value: { integration_id: number; channel_code: string } }[]>([])
   const accountOption = ref<{ label: string; value: number }[]>([])
@@ -287,7 +308,6 @@
     const seconds = String(date.getSeconds()).padStart(2, "0")
     const fromHms = `${hours}:${minutes}:${seconds}`
 
-
     console.log("timestamp", timestamp, date, from, fromHms)
     return { from, fromHms, dateTime: `${from} ${fromHms}` }
   }
@@ -330,42 +350,54 @@
     }
   }
 
-  // 獲取產品列表
-  const getFreeRoundProductList = async (currencyId: number) => {
-    productLoading.value = true
-    try {
-      const response = await getFreeRoundProduct(currencyId)
-      if (response?.data) {
-        productData = response.data
-        productList.value = response.data.products.map((item: any) => ({
-          label: item.product_name,
-          value: item.product_code
-        }))
-      }
-    } catch (error) {
-      console.error("获取产品列表失败:", error)
-    } finally {
-      productLoading.value = false
-    }
-  }
-
-  // 獲取遊戲列表
-  const getFreeRoundGameList = async (productCode: number) => {
-    if (!productData) return
-
+  // 加载游戏列表的公共函数
+  const loadGameList = async (currencyId: number, productCode: number) => {
     gameLoading.value = true
     try {
-      const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
-      if (selectedProduct?.game_list) {
-        gameList.value = selectedProduct.game_list.map((item: any) => ({
-          label: item.game_name,
-          value: item.game_code
-        }))
+      const response = await getFreeRoundProduct(currencyId, productCode)
+      if (response?.data) {
+        productData = response.data
+        const selectedProduct = response.data.products.find((item: any) => item.product_code === productCode)
+        if (selectedProduct?.game_list) {
+          gameList.value = selectedProduct.game_list.map((item: any) => ({
+            label: item.game_name,
+            value: item.game_code
+          }))
+        }
       }
     } catch (error) {
       console.error("获取游戏列表失败:", error)
     } finally {
       gameLoading.value = false
+    }
+  }
+
+  // 獲取產品列表（已改为固定列表）
+  const getFreeRoundProductList = async (currencyId: number) => {
+    // 固定产品列表
+    productList.value = [
+      {
+        label: "PragmaticPlay",
+        value: 1006
+      },
+      {
+        label: "WOW Gaming",
+        value: 1148
+      }
+    ]
+
+    // 如果币别和产品都有值，则获取游戏列表
+    const productCode = form.value.reward[0]?.free_round_setting?.[0]?.product_code
+    if (currencyId && productCode) {
+      await loadGameList(currencyId, productCode)
+    }
+  }
+
+  // 獲取遊戲列表
+  const getFreeRoundGameList = async (productCode: number) => {
+    const currencyId = form.value.reward[0]?.free_round_setting?.[0]?.currency_id
+    if (productCode && currencyId) {
+      await loadGameList(currencyId, productCode)
     }
   }
 
@@ -381,6 +413,12 @@
       })
       if (response?.data?.betPerLineScales) {
         betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
+          label: item.toString(),
+          value: item
+        }))
+      }
+      if (response?.data?.totalBetScales) {
+        totalBetScalesList.value = response.data.totalBetScales.map((item: any) => ({
           label: item.toString(),
           value: item
         }))
@@ -474,7 +512,15 @@
       form.value.reward = []
     }
     if (!form.value.reward[0]) {
-      form.value.reward[0] = {}
+      form.value.reward[0] = {
+        amount: 0,
+        condition: 0,
+        currency: "",
+        level: 0,
+        type: 2,
+        limit: 0,
+        free_round_setting: []
+      }
     }
     if (!form.value.reward[0].free_round_setting) {
       form.value.reward[0].free_round_setting = []
@@ -484,16 +530,10 @@
   }
 
   const onCurrencyChange = async (currencyId: number) => {
-    // 重置产品和游戏选择
-    form.value.reward[0].free_round_setting[0].product_code = 0
+    // 重置游戏选择
     form.value.reward[0].free_round_setting[0].game_code = ""
     form.value.reward[0].free_round_setting[0].bet_per_line = ""
-    productList.value = [
-      {
-        label: "",
-        value: 0
-      }
-    ]
+    form.value.reward[0].free_round_setting[0].total_bet_amount = ""
     gameList.value = [
       {
         label: "",
@@ -501,10 +541,24 @@
       }
     ]
     betPerLineList.value = []
+    totalBetScalesList.value = []
     productData = null
 
-    if (currencyId) {
-      await getFreeRoundProductList(currencyId)
+    // 固定产品列表
+    productList.value = [
+      {
+        label: "PragmaticPlay",
+        value: 1006
+      },
+      {
+        label: "WOW Gaming",
+        value: 1148
+      }
+    ]
+
+    // 如果币别和产品都有值，则获取游戏列表
+    if (currencyId && form.value.reward[0].free_round_setting[0].product_code) {
+      await loadGameList(currencyId, form.value.reward[0].free_round_setting[0].product_code)
     }
   }
 
@@ -512,18 +566,24 @@
     // 重置游戏和投注额度选择
     form.value.reward[0].free_round_setting[0].game_code = ""
     form.value.reward[0].free_round_setting[0].bet_per_line = ""
+    form.value.reward[0].free_round_setting[0].total_bet_amount = ""
     gameList.value = []
     betPerLineList.value = []
+    totalBetScalesList.value = []
 
-    if (productCode) {
-      await getFreeRoundGameList(productCode)
+    // 如果产品和币别都有值，则获取游戏列表
+    const currencyId = form.value.reward[0]?.free_round_setting?.[0]?.currency_id
+    if (productCode && currencyId) {
+      await loadGameList(currencyId, productCode)
     }
   }
 
   const onGameChange = async (gameCode: string) => {
     // 重置投注额度选择
     form.value.reward[0].free_round_setting[0].bet_per_line = ""
+    form.value.reward[0].free_round_setting[0].total_bet_amount = ""
     betPerLineList.value = []
+    totalBetScalesList.value = []
     console.log("gameCode", gameCode)
     console.log(
       "form.value.reward[0].free_round_setting.currency_id",

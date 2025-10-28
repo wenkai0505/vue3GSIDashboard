@@ -5,13 +5,15 @@
     style="display: none"
     :max-file-size="maxFileSize"
     @update:model-value="handleImgUpload"
-    accept=".jpg, image/*"
+    :accept="acceptFileType"
     @rejected="onRejected"
   />
   <div
     ref="previewImage"
     class="preview-image"
-    :class="`${className} ${isDragIn ? 'drag-in' : ''} ${disabled ? 'disabled' : ''}`"
+    :class="`${className} ${isDragIn ? 'drag-in' : ''} ${disabled ? 'disabled' : ''} ${
+      previewFullHeight ? 'previewFullHeight ' : ''
+    }`"
     :style="{ 'aspect-ratio': aspectRatio, 'max-width': maxWidth }"
     @click="selectFile"
   >
@@ -92,6 +94,16 @@
       type: String,
       required: false,
       default: ""
+    },
+    previewFullHeight: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    acceptFileType: {
+      type: String,
+      required: false,
+      default: "image/*"
     }
   })
   const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize, disabled, maxWidth } =
@@ -242,5 +254,8 @@
   [disabled],
   [disabled] * {
     cursor: pointer !important;
+  }
+  .previewFullHeight {
+    height: 100%;
   }
 </style>

@@ -54,6 +54,9 @@
         <q-btn-toggle
           v-model="platform"
           toggle-color="primary"
+          class="btn_toggle_style"
+          unelevated
+          rounded
           :options="[
             { label: $t('common.desktop'), value: 'desktop' },
             { label: $t('common.mobile'), value: 'mobile' }

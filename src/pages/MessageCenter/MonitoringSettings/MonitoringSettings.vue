@@ -1,73 +1,76 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+      <q-btn color="main-color" @click="onAdd" v-if="permission.edit">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="sequence" :props="props">
-                {{ props.row.id }}
-              </q-td>
-              <q-td key="monitoring_type" :props="props">
-                {{
-                  $t(MONITORING_TYPE.I18nKeys[props.row.monitoring_type as MONITORING_TYPE.Enums] || "common.unknow")
-                }}
-              </q-td>
-              <q-td key="monitoring_cycle" :props="props">
-                {{
-                  $t(MONITORING_CYCLE.I18nKeys[props.row.monitoring_cycle as MONITORING_CYCLE.Enums] || "common.unknow")
-                }}
-              </q-td>
-              <q-td key="time" :props="props">
-                {{ genTimeFormat(props.row.time) }}
-              </q-td>
-              <q-td key="enable_disable" :props="props">
-                <q-toggle
-                  v-model="props.row.enable_disable"
-                  color="green"
-                  disable
-                  :false-value="0"
-                  :true-value="1"
-                  keep-color
-                />
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="function" :props="props">
-                <q-btn
-                  flat
-                  fab-mini
-                  icon="settings"
-                  color="secondary"
-                  @click="onAction(props.row)"
-                  v-if="permission.edit"
-                >
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)" v-if="permission.edit">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="sequence" :props="props">
+                  {{ props.row.id }}
+                </q-td>
+                <q-td key="monitoring_type" :props="props">
+                  {{
+                    $t(MONITORING_TYPE.I18nKeys[props.row.monitoring_type as MONITORING_TYPE.Enums] || "common.unknow")
+                  }}
+                </q-td>
+                <q-td key="monitoring_cycle" :props="props">
+                  {{
+                    $t(
+                      MONITORING_CYCLE.I18nKeys[props.row.monitoring_cycle as MONITORING_CYCLE.Enums] || "common.unknow"
+                    )
+                  }}
+                </q-td>
+                <q-td key="time" :props="props">
+                  {{ genTimeFormat(props.row.time) }}
+                </q-td>
+                <q-td key="enable_disable" :props="props">
+                  <q-toggle
+                    v-model="props.row.enable_disable"
+                    color="green"
+                    disable
+                    :false-value="0"
+                    :true-value="1"
+                    keep-color
+                  />
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="function" :props="props">
+                  <q-btn
+                    flat
+                    fab-mini
+                    color="main-color"
+                    @click="onAction(props.row)"
+                    v-if="permission.edit"
+                  >
+                    <q-icon class="q-mr-xs" size="xs" name="edit" />
+                  </q-btn>
+                  <q-btn flat fab-mini color="red-4" @click="onRemove(props.row)" v-if="permission.edit">
+                    <q-icon class="q-mr-xs" size="xs" name="delete" />
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

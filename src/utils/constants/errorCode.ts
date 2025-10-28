@@ -226,6 +226,8 @@ export enum Enums {
   CORE_SEARCH_RANGE_EXCEED = 907001,
   /** 會員不可入款 */
   P_DEPOSIT_DISABLED = 407023,
+  /** 會員不可出款 */
+  P_WITHDRAWAL_DISABLED = 407025,
 
   /*會員端*/
   /** 用戶已停用 */

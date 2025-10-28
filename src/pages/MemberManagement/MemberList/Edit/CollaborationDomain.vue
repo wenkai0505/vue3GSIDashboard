@@ -1,11 +1,11 @@
 <template>
-  <div class="q-pa-md">
+  <q-card class="q-pa-md no-shadow editWrapper_v2">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn @click="onAdd" class="btns btn-blue">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
         <q-table
@@ -14,7 +14,7 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
-          table-header-class="bg-success"
+          class="table_v2"
           row-key="trans_code"
         >
           <template #body="props">
@@ -56,7 +56,7 @@
         </q-table>
       </template>
     </query>
-  </div>
+  </q-card>
 
   <!-- 編輯彈窗 -->
   <!--<dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
@@ -74,27 +74,32 @@
   </dialog-comp> -->
 
   <!-- 新增彈窗 -->
-  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading" max-width="600px">
     <template #label>
-      <div>{{ $t("common.add_domain") }}</div>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("common.add_domain") }}</div>
+      </div>
     </template>
     <template #mainContent>
-      <!-- 內容 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">{{ $t("common.pointing_location") }}</div>
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("common.pointing_location") }}</div>
         <div class="col-12 col-sm-9">
           <span style="display: inline-block" class="q-mr-md" id="pointingLocation">{{
             dialogData.add.pointingLocation
           }}</span>
           <q-btn round dense flat icon="content_copy" @click="onCopy()" />
         </div>
-        <div class="col-12 col-sm-3">{{ $t("table_header.domain_name") }}</div>
+      </div>
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("table_header.domain") }}</div>
         <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.title" type="text" outlined />
+          <q-input v-model="dialogData.add.title" type="text" outlined class="default-input" />
         </div>
-        <div class="col-12 col-sm-3">{{ $t("table_header.domain") }}</div>
+      </div>
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("common.pointing_location") }}</div>
         <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.name" type="text" outlined />
+          <q-input v-model="dialogData.add.name" type="text" outlined class="default-input" />
         </div>
       </div>
     </template>

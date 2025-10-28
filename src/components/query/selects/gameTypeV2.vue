@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.product_type") }}
+  </p>
   <!-- 產品類型V2 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.product_type')"
     :list="dropdownData.list"
   />
 </template>
@@ -22,10 +24,13 @@
   import { getProductGameType } from "@/api/product"
   import { useQueryStore } from "src/stores/queryStore"
   import { useSiteStore } from "src/stores/siteStore"
+  import { useI18n } from "vue-i18n"
 
   const siteStore = useSiteStore()
 
   const queryStore = useQueryStore()
+  const { t } = useI18n()
+
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
     name: {

@@ -1,13 +1,19 @@
 <template>
-  <q-input
-    v-model="model"
-    outlined
-    :type="isPassword ? 'password' : 'text'"
-    :label="`${props.item.required ? '*' : ''} ${$t(`website_settings_reg.${props.item.column_name}`)}`"
-    :disable="!props.item.edit"
-    :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
-    :autocomplete="isPassword ? 'current-password' : props.item.column_name"
-  />
+  <div class="column">
+    <p v-if="props.item.column_name !== 'phone'">
+      {{ `${props.item.required ? "*" : ""} ${$t(`website_settings_reg.${props.item.column_name}`)}` }}
+    </p>
+    <p v-else class="p_text"></p>
+    <q-input
+      v-model="model"
+      outlined
+      :type="isPassword ? 'password' : 'text'"
+      :disable="!props.item.edit"
+      :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
+      :autocomplete="isPassword ? 'current-password' : props.item.column_name"
+      class="default-input"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -57,4 +63,8 @@
   const Rules = useRule()
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+  .p_text {
+    height: 1.25rem;
+  }
+</style>

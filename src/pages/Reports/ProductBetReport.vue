@@ -183,4 +183,10 @@
       padding-top: 0.2rem;
     }
   }
+
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #FFF9E8 !important;
+    }
+  }
 </style>
