@@ -2304,7 +2304,8 @@ export const routes: RouteRecordRaw[] = [
           ],
           icon: "member manage",
           menuShow: ["admin"],
-          permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT]
+          permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT],
+          group: "settings"
         },
         children: [
           {
@@ -2416,7 +2417,8 @@ export const routes: RouteRecordRaw[] = [
           ],
           icon: "agent_member_manage",
           menuShow: ["admin"],
-          permission: [PERMISSION.Enums.S_M_AGENT_MANAGEMENT]
+          permission: [PERMISSION.Enums.S_M_AGENT_MANAGEMENT],
+          group: "settings"
         },
         children: [
           {
@@ -2449,7 +2451,8 @@ export const routes: RouteRecordRaw[] = [
           ],
           icon: "proxy manage",
           menuShow: ["generalAgent"],
-          permission: [PERMISSION.Enums.M_M_AGENT_MANAGEMENT]
+          permission: [PERMISSION.Enums.M_M_AGENT_MANAGEMENT],
+          group: "settings"
         },
         children: [
           /*{
@@ -2704,7 +2707,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
           icon: "announcement",
           menuShow: ["admin"],
-          permission: [PERMISSION.Enums.S_M_ANNOUCEMENT_MANAGEMENT]
+          permission: [PERMISSION.Enums.S_M_ANNOUCEMENT_MANAGEMENT],
+          group: "cms"
         },
         children: [
           {
@@ -2750,7 +2754,8 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
           icon: "announcement",
           menuShow: ["generalAgent"],
-          permission: [PERMISSION.Enums.M_M_ANNOUCEMENT_MANAGEMENT]
+          permission: [PERMISSION.Enums.M_M_ANNOUCEMENT_MANAGEMENT],
+          group: "cms"
         },
         children: [
           {
@@ -3148,7 +3153,8 @@ export const routes: RouteRecordRaw[] = [
           ],
           icon: "member manage",
           menuShow: ["admin"],
-          permission: [PERMISSION.Enums.S_M_AURORA_AGENT_MANAGEMENT]
+          permission: [PERMISSION.Enums.S_M_AURORA_AGENT_MANAGEMENT],
+          group: "settings"
         },
         children: [
           {

@@ -211,7 +211,8 @@
             <q-expansion-item
               expand-separator
               dense
-              header-class="text-bold text-main-deep-color"
+              header-class="text-bold text-main-deep-color bg-black expansion-header-text"
+              class="q-mb-xs"
               :label="getGroupLabel(group)"
               :default-opened="isGroupActive(group)"
             >
@@ -223,8 +224,8 @@
                   :to="menuItem.to"
                   clickable
                   active-class="q-item-no-link-highlighting text-white"
-                  class="q-py-md text-main-deep-color text-bold main-radius"
-                  style="max-height: 3.5rem"
+                  class="q-py-md text-main-deep-color text-bold bg-black"
+                  style="max-height: 3.5rem; padding-left: 30px"
                 >
                   <q-item-section avatar>
                     <img
@@ -1020,5 +1021,12 @@
 
   .custom-bg {
     background: linear-gradient(91.83deg, #f1f7ff 0.57%, #fff6ff 50.28%, #f3f3fe 100%);
+  }
+  .expansion-header-text {
+    .q-item__label {
+      font-size: 0.9375rem;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
   }
 </style>

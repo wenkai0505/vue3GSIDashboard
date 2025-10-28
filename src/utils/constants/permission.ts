@@ -194,9 +194,9 @@ export const enum Enums {
   A_A_WEB_SETTINGS_EDIT = 3520302,
 
   /** 網站圖片設定 */
-  A_F_WEBIMAGE_SETTINGS = 3120700,
-  A_A_WEBIMAGE_SETTINGS_VIEW = 3120701,
-  A_A_WEBIMAGE_SETTINGS_EDIT = 3120702,
+  A_F_WEBIMAGE_SETTINGS = 3520400,
+  A_A_WEBIMAGE_SETTINGS_VIEW = 3520401,
+  A_A_WEBIMAGE_SETTINGS_EDIT = 3520402,
 
   /** CMS設定 */
   A_F_CMS_SETTINGS = 3470200,
@@ -204,9 +204,9 @@ export const enum Enums {
   A_A_CMS_SETTINGS_EDIT = 3470202,
 
   /** seo相關設定 */
-  A_M_WEBSITE_ANALYTICS_MANAGEMENT = 3120900,
-  A_M_WEBSITE_ANALYTICS_VIEW = 3120901,
-  A_M_WEBSITE_ANALYTICS_EDIT = 3120902,
+  A_M_WEBSITE_ANALYTICS_MANAGEMENT = 3520500,
+  A_M_WEBSITE_ANALYTICS_VIEW = 3520501,
+  A_M_WEBSITE_ANALYTICS_EDIT = 3520502,
 
   /** 產品熱門遊戲排序 */
   A_F_POPULAR_GAME_SORT = 3470400,
@@ -582,8 +582,8 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_M_SYSTEM_MANAGEMENT]: "permission_menu.alert_management",
   [Enums.M_F_LOCALIZATION_SETTINGS]: "permission_menu.localization_settings",
   [Enums.A_F_LOCALIZATION_SETTINGS]: "permission_menu.localization_settings",
-  [Enums.M_F_IP_WHITELIST_SETTINGS]: "permission_menu.ip_whitelist_settings",
-  [Enums.A_F_IP_WHITELIST_SETTINGS]: "permission_menu.ip_whitelist_settings",
+  [Enums.M_F_IP_WHITELIST_SETTINGS]: "menu.backend_whitelist_settings",
+  [Enums.A_F_IP_WHITELIST_SETTINGS]: "menu.backend_whitelist_settings",
   [Enums.A_F_NOTE_SETTINGS]: "permission_menu.note_settings",
   [Enums.A_F_TEMPLATE_SETTINGS]: "permission_menu.template_settings",
 
@@ -594,9 +594,9 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_POPULAR_GAME_SORT]: "menu.popular_games_sort",
   [Enums.A_F_HOME_POP_SLOT_SETTINGS]: "menu.home_page_popular_slots_sorting",
   [Enums.A_F_HOME_DYNAMIC_PANEL_SETTINGS]: "menu.home_page_dynamic_column_settings",
-  [Enums.A_F_WEB_SETTINGS]: "menu.website_settings",
+  [Enums.A_F_WEB_SETTINGS]: "menu.website_information_settings",
   [Enums.A_F_WEBIMAGE_SETTINGS]: "menu.website_image_settings",
-  [Enums.A_F_CMS_SETTINGS]: "menu.cms",
+  [Enums.A_F_CMS_SETTINGS]: "menu.page_management",
   [Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT]: "menu.tracking_code_configuration",
 
   [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
@@ -608,6 +608,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.S_F_GAME_ENTRANCE_SETTINGS]: "menu.game_entrance_settings",
   [Enums.A_F_GAME_ENTRANCE_SETTINGS]: "menu.game_entrance_settings",
   [Enums.S_F_PRODUCT_MAINTENANCE_SETTINGS]: "menu.game_entrance_settings",
+  [Enums.A_F_GAME_ENTRANCE_SORTS]: "menu.sort_settings",
 
   [Enums.S_M_MASTER_MANAGEMENT]: "menu.general_agency_management",
   [Enums.S_F_MASTER_MANAGEMENT]: "menu.general_agency_management",
@@ -633,6 +634,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.S_M_STATISTIC_REPORT]: "account_management.statistic_report",
   [Enums.M_M_STATISTIC_REPORT]: "account_management.statistic_report",
   [Enums.A_M_STATISTIC_REPORT]: "account_management.statistic_report",
+  [Enums.A_M_HISTORY_REPORT]: "menu.history_records",
   [Enums.S_F_CASH_REPORT]: "account_management.cash_report",
   [Enums.M_F_CASH_REPORT]: "account_management.cash_report",
   [Enums.A_F_CASH_REPORT]: "account_management.cash_report",
@@ -652,7 +654,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_BET_RECORD_INQUIRY]: "account_management.bet_record_inquiry",
   [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
   [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
-  [Enums.A_F_FREE_ROUND_REPORT]: "menu.free_game",
+  [Enums.A_F_FREE_ROUND_REPORT]: "menu.free_game_details",
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
