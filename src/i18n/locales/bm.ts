@@ -151,6 +151,7 @@ export default {
     "mobile": "Mudah Alih",
     "desktop": "Desktop",
     "please_enter_content": "Sila Masukkan Kandungan",
+    "please_enter_alt_tag": "Sila Masukkan Alt tag",
     "please_enter_the_image_url": "",
     "please_enter_link": "Sila masukkan pautan:",
     "withdrawal_method": "Kaedah Pengeluaran",

@@ -151,6 +151,7 @@ export default {
     "mobile": "جوال",
     "desktop": "سطح المكتب",
     "please_enter_content": "يرجى إدخال المحتوى",
+    "please_enter_alt_tag": "يرجى إدخال Alt tag",
     "please_enter_the_image_url": "",
     "please_enter_link": "يرجى إدخال الرابط:",
     "withdrawal_method": "طريقة السحب",

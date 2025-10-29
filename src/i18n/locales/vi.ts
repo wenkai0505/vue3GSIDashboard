@@ -151,6 +151,7 @@ export default {
     "mobile": "bản điện thoại",
     "desktop": "bản pc",
     "please_enter_content": "Vui lòng nhập nội dung",
+    "please_enter_alt_tag": "Vui lòng nhập Alt tag",
     "please_enter_the_image_url": "Vui lòng nhập URL hình ảnh",
     "please_enter_link": "Vui lòng nhập liên kết:",
     "withdrawal_method": "cài đặt phương thức rút tiền",

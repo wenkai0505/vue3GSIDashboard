@@ -151,6 +151,7 @@ export default {
     "mobile": "Móvel",
     "desktop": "Desktop",
     "please_enter_content": "Por favor, insira o Conteúdo",
+    "please_enter_alt_tag": "Por favor, insira o Alt tag",
     "please_enter_the_image_url": "Por favor insira a URL da imagem",
     "please_enter_link": "Por favor, insira o link:",
     "withdrawal_method": "Método de Retirada",

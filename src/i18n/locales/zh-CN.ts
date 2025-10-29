@@ -151,6 +151,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_alt_tag": "请输入Alt tag",
     "please_enter_the_image_url": "请输入图片网址",
     "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",

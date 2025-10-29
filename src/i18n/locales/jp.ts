@@ -151,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_alt_tag": "Alt tag を入力",
     "please_enter_the_image_url": "画像URLを入力してください",
     "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",

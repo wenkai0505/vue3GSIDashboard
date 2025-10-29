@@ -151,6 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_alt_tag": "অনুগ্রহ করে Alt tag লিখুন",
     "please_enter_the_image_url": "",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন:",
     "withdrawal_method": "উত্তোলন পদ্ধতি",

@@ -151,6 +151,7 @@ export default {
     "mobile": "Seluler",
     "desktop": "Desktop",
     "please_enter_content": "Silakan Masukkan Konten",
+    "please_enter_alt_tag": "Silakan Masukkan Alt tag",
     "please_enter_the_image_url": "Masukkan URL gambar",
     "please_enter_link": "Silakan Masukkan Tautan",
     "withdrawal_method": "Metode Penarikan",

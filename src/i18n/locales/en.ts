@@ -151,6 +151,7 @@ export default {
     "mobile": "Mobile",
     "desktop": "Desktop",
     "please_enter_content": "Please Enter Content",
+    "please_enter_alt_tag": "Please Enter Alt Tag",
     "please_enter_the_image_url": "Please enter the image URL",
     "please_enter_link": "Please enter the link:",
     "withdrawal_method": "Withdrawal Method",
@@ -3002,14 +3003,14 @@ export default {
   },
   "main_menu": {
     "ai_tools": "AI Tools",
-    "cash_flow": "Financial Management",
+    "cash_flow": "Cash Flow",
     "member_management": "Member",
     "affiliate": "Affiliate",
     "promotions": "Promotions",
     "records": "Records",
     "cms": "CMS",
-    "settings": "System Settings",
-    "documents": "Document Center",
+    "settings": "Settings",
+    "documents": "Documents",
     "home": "Home"
   }
 };

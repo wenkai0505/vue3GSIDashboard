@@ -151,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "請輸入內容",
+    "please_enter_alt_tag": "請輸入Alt tag",
     "please_enter_the_image_url": "請輸入圖片網址",
     "please_enter_link": "請輸入連結:",
     "withdrawal_method": "取款方式設置",

@@ -151,6 +151,7 @@ export default {
     "mobile": "မိုဘိုင်း",
     "desktop": "Desktop",
     "please_enter_content": "ကျေးဇူးပြု၍ အကြောင်းအရာကို ထည့်သွင်းပါ။",
+    "please_enter_alt_tag": "ကျေးဇူးပြု၍ Alt tag ကို ထည့်သွင်းပါ။",
     "please_enter_the_image_url": "ပုံ URL ကို ထည့်ပါ။",
     "please_enter_link": "ကျေးဇူးပြု၍ လင့်ခ်ကို ထည့်ပါ-",
     "withdrawal_method": "ငွေထုတ်နည်း",

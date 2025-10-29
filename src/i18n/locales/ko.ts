@@ -151,6 +151,7 @@ export default {
     "mobile": "모바일",
     "desktop": "데스크톱",
     "please_enter_content": "내용을 입력해주세요",
+    "please_enter_alt_tag": "Alt 태그를 입력하세요",
     "please_enter_the_image_url": "이미지 URL을 입력하세요",
     "please_enter_link": "링크를 입력하세요:",
     "withdrawal_method": "출금 방법",

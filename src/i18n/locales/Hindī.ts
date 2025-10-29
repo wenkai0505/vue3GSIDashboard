@@ -151,6 +151,7 @@ export default {
     "mobile": "मोबाइल",
     "desktop": "डेस्कटॉप",
     "please_enter_content": "कृपया सामग्री दर्ज करें",
+    "please_enter_alt_tag": "कृपया Alt टैग दर्ज करें",
     "please_enter_the_image_url": "",
     "please_enter_link": "कृपया लिंक दर्ज करें",
     "withdrawal_method": "निकासी विधि",
