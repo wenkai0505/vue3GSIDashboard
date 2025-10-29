@@ -153,9 +153,17 @@
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="setting in gatewaySettings" :key="setting.payment_gateway_name">
+                <q-item
+                  v-for="setting in gatewaySettings"
+                  :key="`${setting.payment_gateway_name}-${setting.payment_gateway_channel_code}`"
+                >
                   <q-item-section avatar>
-                    <q-radio v-model="selectedGatewayKey" :val="setting.payment_gateway_name" color="primary" disable />
+                    <q-radio
+                      v-model="selectedGatewayKey"
+                      :val="`${setting.payment_gateway_name}|${setting.payment_gateway_channel_code}`"
+                      color="primary"
+                      disable
+                    />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ setting.name }}</q-item-label>
@@ -171,11 +179,14 @@
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="setting in cryptoGatewaySettings" :key="setting.payment_gateway_name">
+                <q-item
+                  v-for="setting in cryptoGatewaySettings"
+                  :key="`${setting.payment_gateway_name}-${setting.payment_gateway_channel_code}`"
+                >
                   <q-item-section avatar>
                     <q-radio
                       v-model="selectedCryptoGatewayKey"
-                      :val="setting.payment_gateway_name"
+                      :val="`${setting.payment_gateway_name}|${setting.payment_gateway_channel_code}`"
                       color="primary"
                       disable
                     />
@@ -238,7 +249,7 @@
                 </div>
               </div>
               <div
-                class="col-6 row q-col-gutter-md items-center"
+                class="col-12 row q-col-gutter-md items-center"
                 v-if="
                   (form.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
                     form.type === FUND_METHOD_TYPE.Enums.CryptoWalletThird) &&
@@ -268,7 +279,7 @@
                   />
                 </div>
               </div>
-              <div class="col-6 row q-col-gutter-md items-center">
+              <div class="col-6 row q-col-gutter-md items-center" v-if="form.support_method_type === 1">
                 <div>{{ $t("edit_form.audit_ratio") }}</div>
                 <div>
                   <q-number
@@ -282,7 +293,7 @@
                 </div>
                 <div>{{ $t("edit_form.multiple") }}</div>
               </div>
-              <div class="col-12 row q-col-gutter-md items-center">
+              <div class="col-12 row q-col-gutter-md items-center" v-if="form.support_method_type === 1">
                 <div>{{ $t("edit_form.minimum_first_deposit") }}</div>
                 <div class="row items-center">
                   <q-number
@@ -298,7 +309,7 @@
                   <q-toggle v-model="config.enable_first_deposit_check" color="primary" />
                 </div>
               </div>
-              <div class="col-6 row q-col-gutter-md q-mt-md">
+              <div class="col-12 row q-col-gutter-md q-mt-md">
                 <div class="q-pt-lg">{{ $t("edit_form.management_fees") }}</div>
                 <div class="col-10">
                   <div class="row item-center">
@@ -1197,16 +1208,16 @@
         // Load gateway settings for type 2 (third party)
         if (form.type === 2 && form.currency && form.support_method_type) {
           await loadGatewaySettings()
-          if (form.payment_gateway_name) {
-            selectedGatewayKey.value = form.payment_gateway_name
+          if (form.payment_gateway_name && form.payment_gateway_channel_code) {
+            selectedGatewayKey.value = `${form.payment_gateway_name}|${form.payment_gateway_channel_code}`
           }
         }
 
         // Load crypto gateway settings for type 7 (crypto third party)
         if (form.type === 7 && form.crypto && form.support_method_type) {
           await loadCryptoGatewaySettings()
-          if (form.payment_gateway_name) {
-            selectedCryptoGatewayKey.value = form.payment_gateway_name
+          if (form.payment_gateway_name && form.payment_gateway_channel_code) {
+            selectedCryptoGatewayKey.value = `${form.payment_gateway_name}|${form.payment_gateway_channel_code}`
           }
         }
         if (isAdminMode) {

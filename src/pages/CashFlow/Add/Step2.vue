@@ -62,9 +62,9 @@
         <div class="row">
           <q-radio
             v-for="setting in gatewaySettings"
-            :key="`gateway-${setting.payment_gateway_name}`"
+            :key="`gateway-${setting.payment_gateway_name}-${setting.payment_gateway_channel_code}`"
             v-model="selectedGatewayKey"
-            :val="setting.payment_gateway_name"
+            :val="`${setting.payment_gateway_name}|${setting.payment_gateway_channel_code}`"
             :label="setting.name"
             color="primary"
             class="q-mr-xl"
@@ -579,8 +579,12 @@
     }
   }
 
-  const onGatewaySettingChange = (gatewayName: string) => {
-    const setting = gatewaySettings.value.find((item) => item.payment_gateway_name === gatewayName)
+  const onGatewaySettingChange = (combinedKey: string) => {
+    // 解析组合键: "payment_gateway_name|payment_gateway_channel_code"
+    const [gatewayName, channelCode] = combinedKey.split("|")
+    const setting = gatewaySettings.value.find(
+      (item) => item.payment_gateway_name === gatewayName && item.payment_gateway_channel_code === channelCode
+    )
     if (setting) {
       form.value.payment_gateway_name = setting.payment_gateway_name || ""
       form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
@@ -618,8 +622,12 @@
     }
   }
 
-  const onCryptoGatewaySettingChange = (gatewayName: string) => {
-    const setting = cryptoGatewaySettings.value.find((item) => item.payment_gateway_name === gatewayName)
+  const onCryptoGatewaySettingChange = (combinedKey: string) => {
+    // 解析组合键: "payment_gateway_name|payment_gateway_channel_code"
+    const [gatewayName, channelCode] = combinedKey.split("|")
+    const setting = cryptoGatewaySettings.value.find(
+      (item) => item.payment_gateway_name === gatewayName && item.payment_gateway_channel_code === channelCode
+    )
     if (setting) {
       form.value.payment_gateway_name = setting.payment_gateway_name || ""
       form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
