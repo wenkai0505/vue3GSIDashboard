@@ -151,6 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_alt_tag": "অনুগ্রহ করে Alt tag লিখুন",
     "please_enter_the_image_url": "",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন:",
     "withdrawal_method": "উত্তোলন পদ্ধতি",
@@ -617,7 +618,13 @@ export default {
     "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
-    "history_records": "ইতিহাস রেকর্ড"
+    "history_records": "ইতিহাস রেকর্ড",
+    "layout_settings": "বিন্যাস সেটিংস",
+    "free_game_details": "ফ্রি গেম বিবরণ",
+    "backend_whitelist_settings": "ব্যাকএন্ড IP হোয়াইটলিস্ট সেটিংস",
+    "page_management": "পৃষ্ঠা ব্যবস্থাপনা",
+    "remark_settings": "মন্তব্য সেটিংস",
+    "website_information_settings": "ওয়েবসাইট তথ্য সেটিংস"
   },
   "btn": {
     "query": "প্যারাম",
@@ -2002,6 +2009,7 @@ export default {
     "ratio": "হার",
     "usdt_rate": "USDT রেট",
     "deposit_information": "জমার তথ্য",
+    "exchange_rate_setting": "বিনিময় হার সেটিং",
     "branch_name": "শাখার নাম",
     "bank_account": "ব্যাংক অ্যাকাউন্ট",
     "remark": "মন্তব্য",

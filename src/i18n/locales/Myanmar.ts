@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_alt_tag": "",
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -617,7 +618,13 @@ export default {
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
     "payment_type_management": "",
     "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant",
-    "history_records": ""
+    "history_records": "",
+    "layout_settings": "",
+    "free_game_details": "",
+    "backend_whitelist_settings": "",
+    "page_management": "",
+    "remark_settings": "",
+    "website_information_settings": ""
   },
   "btn": {
     "query": "",
@@ -2001,6 +2008,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "ငွေလဲနှုန်း သတ်မှတ်ခြင်း",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

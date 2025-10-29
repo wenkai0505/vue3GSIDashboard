@@ -151,6 +151,7 @@ export default {
     "mobile": "มือถือ",
     "desktop": "เดสก์ท็อป",
     "please_enter_content": "กรุณากรอกเนื้อหา",
+    "please_enter_alt_tag": "กรุณากรอก Alt tag",
     "please_enter_the_image_url": "กรุณากรอก URL ของรูปภาพ",
     "please_enter_link": "กรุณาใส่ลิงค์:",
     "withdrawal_method": "วิธีการถอนเงิน",
@@ -621,7 +622,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": "ประวัติการบันทึก"
+    "history_records": "ประวัติการบันทึก",
+    "layout_settings": "การตั้งค่าเลเอาท์",
+    "free_game_details": "รายละเอียดเกมฟรี",
+    "backend_whitelist_settings": "การตั้งค่ารายชื่อ IP ที่อนุญาตในระบบหลังบ้าน",
+    "page_management": "การจัดการหน้า",
+    "remark_settings": "การตั้งค่าหมายเหตุ",
+    "website_information_settings": "การตั้งค่าข้อมูลเว็บไซต์"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -2017,6 +2024,7 @@ export default {
     "ratio": "อัตราส่วน",
     "usdt_rate": "อัตรา USDT",
     "deposit_information": "ข้อมูลการฝากเงิน",
+    "exchange_rate_setting": "อัตราแลกเปลี่ยนการตั้งค่า",
     "branch_name": "ชื่อสาขา",
     "bank_account": "บัญชีธนาคาร",
     "remark": "หมายเหตุ",

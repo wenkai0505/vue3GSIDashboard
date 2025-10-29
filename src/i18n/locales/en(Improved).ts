@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_alt_tag": "",
     "please_enter_the_image_url": "Enter the image link",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -621,7 +622,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": ""
+    "history_records": "",
+    "layout_settings": "",
+    "free_game_details": "",
+    "backend_whitelist_settings": "",
+    "page_management": "",
+    "remark_settings": "",
+    "website_information_settings": ""
   },
   "btn": {
     "query": "",
@@ -2017,6 +2024,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "Exchange Rate Configuration",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

@@ -151,6 +151,7 @@ export default {
     "mobile": "모바일",
     "desktop": "데스크톱",
     "please_enter_content": "내용을 입력해주세요",
+    "please_enter_alt_tag": "Alt 태그를 입력하세요",
     "please_enter_the_image_url": "이미지 URL을 입력하세요",
     "please_enter_link": "링크를 입력하세요:",
     "withdrawal_method": "출금 방법",
@@ -621,7 +622,13 @@ export default {
     "team_agent_report": "대리점 보고서",
     "self_data": "내 데이터",
     "team_data": "팀 데이터",
-    "history_records": "기록 내역"
+    "history_records": "기록 내역",
+    "layout_settings": "레이아웃 설정",
+    "free_game_details": "무료 게임 내역",
+    "backend_whitelist_settings": "백엔드 IP 화이트리스트 설정",
+    "page_management": "페이지 관리",
+    "remark_settings": "비고 설정",
+    "website_information_settings": "웹사이트 정보 설정"
   },
   "btn": {
     "query": "필터",
@@ -2017,6 +2024,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "환율 설정",
     "branch_name": "",
     "bank_account": "",
     "remark": "",
@@ -3004,6 +3012,6 @@ export default {
     "cms": "콘텐츠 관리",
     "settings": "시스템 설정",
     "documents": "문서 센터",
-    "home": ""
+    "home": "홈"
   }
 };

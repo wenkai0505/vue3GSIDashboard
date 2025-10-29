@@ -151,6 +151,7 @@ export default {
     "mobile": "मोबाइल",
     "desktop": "डेस्कटॉप",
     "please_enter_content": "कृपया सामग्री दर्ज करें",
+    "please_enter_alt_tag": "कृपया Alt टैग दर्ज करें",
     "please_enter_the_image_url": "",
     "please_enter_link": "कृपया लिंक दर्ज करें",
     "withdrawal_method": "निकासी विधि",
@@ -616,7 +617,13 @@ export default {
     "kyc_verification": "KYC सत्यापन",
     "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
-    "history_records": "ऐतिहासिक रिकॉर्ड"
+    "history_records": "ऐतिहासिक रिकॉर्ड",
+    "layout_settings": "लेआउट सेटिंग्स",
+    "free_game_details": "निःशुल्क खेल विवरण",
+    "backend_whitelist_settings": "बैकएंड IP व्हाइटलिस्ट सेटिंग्स",
+    "page_management": "पृष्ठ प्रबंधन",
+    "remark_settings": "टिप्पणी सेटिंग्स",
+    "website_information_settings": "वेबसाइट जानकारी सेटिंग्स"
   },
   "btn": {
     "query": "क्वेरी",
@@ -1997,6 +2004,7 @@ export default {
     "ratio": "अनुपात",
     "usdt_rate": "यूएसडीटी दर",
     "deposit_information": "जमा जानकारी",
+    "exchange_rate_setting": "विनिमय दर सेटिंग",
     "branch_name": "शाखा का नाम",
     "bank_account": "बैंक खाता",
     "remark": "टिप्पणी",
@@ -2984,6 +2992,6 @@ export default {
     "cms": "सामग्री प्रबंधन",
     "settings": "सिस्टम सेटिंग्स",
     "documents": "दस्तावेज़ केंद्र",
-    "home": "घर"
+    "home": "मुखपृष्ठ"
   }
 };

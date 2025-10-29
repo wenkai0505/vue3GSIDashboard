@@ -151,6 +151,7 @@ export default {
     "mobile": "မိုဘိုင်း",
     "desktop": "Desktop",
     "please_enter_content": "ကျေးဇူးပြု၍ အကြောင်းအရာကို ထည့်သွင်းပါ။",
+    "please_enter_alt_tag": "ကျေးဇူးပြု၍ Alt tag ကို ထည့်သွင်းပါ။",
     "please_enter_the_image_url": "ပုံ URL ကို ထည့်ပါ။",
     "please_enter_link": "ကျေးဇူးပြု၍ လင့်ခ်ကို ထည့်ပါ-",
     "withdrawal_method": "ငွေထုတ်နည်း",
@@ -531,7 +532,6 @@ export default {
     "ip_whitelist_settings": "IP Whitelist ဆက်တင်များ",
     "note_settings": "မှတ်ချက် ဆက်တင်များ",
     "website_settings": "ဝဘ်ဆိုဒ် ဆက်တင်များ",
-    "language_settings": "ဘာသာစကား ဆက်တင်များ",
     "login_registration_settings": "လော့အင်/မှတ်ပုံတင်ခြင်း ဆက်တင်များ",
     "home_page_dynamic_column_settings": "ပင်မစာမျက်နှာ တက်ကြွသောကော်လံ ဆက်တင်များ",
     "product_entrance_picture_settings": "ထုတ်ကုန်ဝင်ပေါက် ရုပ်ပုံ ဆက်တင်များ",
@@ -614,7 +614,8 @@ export default {
     "seo_settings": "SEO ဆက်တင်များ",
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",
     "kyc_verification": "KYC အတည်ပြုခြင်း။",
-    "history_records": "မှတ်တမ်းများ"
+    "history_records": "မှတ်တမ်းများ",
+    "layout_settings": "ပုံစံ ဆက်တင်"
   },
   "btn": {
     "query": "ဘောင်များ",
@@ -1993,6 +1994,7 @@ export default {
     "ratio": "အချိုးအစား",
     "usdt_rate": "USDT အချိုးနှုန်း",
     "deposit_information": "သိုလှောင်ငွေသတင်းအချက်အလက်",
+    "exchange_rate_setting": "ငွေလဲနှုန်း သတ်မှတ်ခြင်း",
     "branch_name": "ခွဲရုံးအမည်",
     "bank_account": "ဘဏ်အကောင့်",
     "remark": "မှတ်ချက်",

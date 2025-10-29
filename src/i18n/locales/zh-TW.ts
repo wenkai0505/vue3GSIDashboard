@@ -151,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "請輸入內容",
+    "please_enter_alt_tag": "請輸入Alt tag",
     "please_enter_the_image_url": "請輸入圖片網址",
     "please_enter_link": "請輸入連結:",
     "withdrawal_method": "取款方式設置",
@@ -622,7 +623,12 @@ export default {
     "self_data": "自身數據",
     "team_data": "團隊數據",
     "history_records": "歷史紀錄",
-    "layout_settings": "版面設定"
+    "layout_settings": "版面設定",
+    "free_game_details": "免費遊戲明細",
+    "backend_whitelist_settings": "後台IP白名單設定",
+    "page_management": "頁面管理",
+    "remark_settings": "備註設置",
+    "website_information_settings": "網站資訊設定"
   },
   "btn": {
     "query": "篩選",
@@ -2018,6 +2024,7 @@ export default {
     "ratio": "依比率",
     "usdt_rate": "泰達幣率",
     "deposit_information": "存款資訊",
+    "exchange_rate_setting": "匯率設定",
     "branch_name": "分行名稱",
     "bank_account": "銀行帳號",
     "remark": "備註",

@@ -151,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_alt_tag": "Alt tag を入力",
     "please_enter_the_image_url": "画像URLを入力してください",
     "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",
@@ -621,7 +622,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": "履歴記録"
+    "history_records": "履歴記録",
+    "layout_settings": "レイアウト設定",
+    "free_game_details": "無料ゲーム明細",
+    "backend_whitelist_settings": "バックエンドIPホワイトリスト設定",
+    "page_management": "ページ管理",
+    "remark_settings": "備考設定",
+    "website_information_settings": "ウェブサイト情報設定"
   },
   "btn": {
     "query": "フィルター",
@@ -2017,6 +2024,7 @@ export default {
     "ratio": "比率に基づく",
     "usdt_rate": "USDTレート",
     "deposit_information": "入金情報",
+    "exchange_rate_setting": "為替レート設定",
     "branch_name": "支店名",
     "bank_account": "銀行口座番号",
     "remark": "備考",
@@ -3004,6 +3012,6 @@ export default {
     "cms": "コンテンツ管理",
     "settings": "システム設定",
     "documents": "ドキュメントセンター",
-    "home": "首頁"
+    "home": "ホームページ"
   }
 };

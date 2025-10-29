@@ -73,6 +73,10 @@
         </div>
       </div>
     </q-card-section>
+
+    <q-card-section v-if="(form.support_method_type === 1 && form.type === 3) || (form.type === 7)">
+      <div class="text-h6 text-bold">{{ $t("edit_form.exchange_rate_setting") }}</div>
+    </q-card-section>
     <q-card-section>
       <div class="row q-col-gutter-md">
         <div class="row items-center col-6 p_select" v-if="form.type === 3 || form.type === 7">
@@ -93,7 +97,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section v-if="form.type === 3 || (form.type === 7 && form.support_method_type === 2)">
+    <q-card-section v-if="form.type === 3 || (form.type === 7)">
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("table_header.exchange_rate") }}</span>
@@ -236,9 +240,9 @@
       </div>
     </q-card-section>
 
-    <!-- <q-card-section v-if="form.support_method_type === 1 && form.type === 2">
+    <q-card-section v-if="form.support_method_type === 1 && form.type === 1 || form.type === 7">
       <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
-    </q-card-section> -->
+    </q-card-section>
     <div v-if="form.type === 1 && form.support_method_type === 1">
       <q-card-section>
         <div class="row">
@@ -270,7 +274,7 @@
           </div>
         </div>
       </q-card-section>
-      <q-card-section>
+      <q-card-section >
         <div>QR Code</div>
         <div class="row">
           <div class="col-2">
@@ -291,7 +295,7 @@
       </q-card-section>
     </div>
     <!--虛擬幣-->
-    <div v-if="form.type === 3 || (form.type === 7 && form.support_method_type !== 2)">
+    <div v-if="(form.type === 7 && form.support_method_type !== 2)">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">

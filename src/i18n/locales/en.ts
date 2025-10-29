@@ -151,6 +151,7 @@ export default {
     "mobile": "Mobile",
     "desktop": "Desktop",
     "please_enter_content": "Please Enter Content",
+    "please_enter_alt_tag": "Please Enter Alt Tag",
     "please_enter_the_image_url": "Please enter the image URL",
     "please_enter_link": "Please enter the link:",
     "withdrawal_method": "Withdrawal Method",
@@ -622,7 +623,12 @@ export default {
     "self_data": "own data",
     "team_data": "Team data",
     "history_records": "History Records",
-    "layout_settings": "Layout Settings"
+    "layout_settings": "Layout Settings",
+    "free_game_details": "Free Game Details",
+    "backend_whitelist_settings": "Backend IP Whitelist Settings",
+    "page_management": "Page Management",
+    "remark_settings": "Remark Settings",
+    "website_information_settings": "Website Information Settings"
   },
   "btn": {
     "query": "params",
@@ -2018,6 +2024,7 @@ export default {
     "ratio": "Ratio",
     "usdt_rate": "USDT Rate",
     "deposit_information": "Deposit Information",
+    "exchange_rate_setting": "Exchange Rate Setting",
     "branch_name": "Branch Name",
     "bank_account": "Bank Account",
     "remark": "Remark",
@@ -2997,14 +3004,14 @@ export default {
   },
   "main_menu": {
     "ai_tools": "AI Tools",
-    "cash_flow": "Financial Management",
+    "cash_flow": "Cash Flow",
     "member_management": "Member",
     "affiliate": "Affiliate",
     "promotions": "Promotions",
     "records": "Records",
     "cms": "CMS",
-    "settings": "System Settings",
-    "documents": "Document Center",
+    "settings": "Settings",
+    "documents": "Documents",
     "home": "Home"
   }
 };

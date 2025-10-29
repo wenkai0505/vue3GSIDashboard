@@ -151,6 +151,7 @@ export default {
     "mobile": "bản điện thoại",
     "desktop": "bản pc",
     "please_enter_content": "Vui lòng nhập nội dung",
+    "please_enter_alt_tag": "Vui lòng nhập Alt tag",
     "please_enter_the_image_url": "Vui lòng nhập URL hình ảnh",
     "please_enter_link": "Vui lòng nhập liên kết:",
     "withdrawal_method": "cài đặt phương thức rút tiền",
@@ -621,7 +622,13 @@ export default {
     "team_agent_report": "",
     "self_data": "",
     "team_data": "",
-    "history_records": "Lịch sử ghi chép"
+    "history_records": "Lịch sử ghi chép",
+    "layout_settings": "Cài đặt bố cục",
+    "free_game_details": "Chi tiết trò chơi miễn phí",
+    "backend_whitelist_settings": "Cài đặt danh sách trắng IP backend",
+    "page_management": "Quản lý trang",
+    "remark_settings": "Cài đặt ghi chú",
+    "website_information_settings": "Cài đặt thông tin trang web"
   },
   "btn": {
     "query": "thông số",
@@ -2017,6 +2024,7 @@ export default {
     "ratio": "Tỷ lệ",
     "usdt_rate": "Tỷ giá USDT",
     "deposit_information": "Thông tin tiền gửi",
+    "exchange_rate_setting": "Cài đặt tỷ giá hối đoái",
     "branch_name": "Tên chi nhánh",
     "bank_account": "Tài khoản ngân hàng",
     "remark": "Nhận xét",

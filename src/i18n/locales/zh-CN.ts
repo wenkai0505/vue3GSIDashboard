@@ -151,6 +151,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_alt_tag": "请输入Alt tag",
     "please_enter_the_image_url": "请输入图片网址",
     "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",
@@ -532,7 +533,7 @@ export default {
     "ip_whitelist_settings": "IP白名单设定",
     "note_settings": "备注设置",
     "website_settings": "网站设定",
-    "language_settings": "语系设定",
+    "language_settings": "语言设置",
     "login_registration_settings": "登入/注册设定",
     "home_page_dynamic_column_settings": "首页动态列设置",
     "product_entrance_picture_settings": "产品入口图设置",
@@ -622,7 +623,12 @@ export default {
     "self_data": "自身数据",
     "team_data": "团队数据",
     "history_records": "历史记录",
-    "layout_settings": "版面设置"
+    "layout_settings": "版面设置",
+    "free_game_details": "免费游戏明细",
+    "backend_whitelist_settings": "后台IP白名单设置",
+    "page_management": "页面管理",
+    "remark_settings": "备注设置",
+    "website_information_settings": "网站信息设置"
   },
   "btn": {
     "query": "筛选",
@@ -2018,6 +2024,7 @@ export default {
     "ratio": "依比率",
     "usdt_rate": "泰达币率",
     "deposit_information": "存款资讯",
+    "exchange_rate_setting": "匯率設定",
     "branch_name": "分行名称",
     "bank_account": "银行账号",
     "remark": "备注",
@@ -3005,6 +3012,6 @@ export default {
     "cms": "内容管理",
     "settings": "系统设置",
     "documents": "文件中心",
-    "home": "首頁"
+    "home": "首页"
   }
 };

@@ -151,6 +151,7 @@ export default {
     "mobile": "Móvil",
     "desktop": "Desktop",
     "please_enter_content": "Introduzca el contenido",
+    "please_enter_alt_tag": "Introduzca el Alt tag",
     "please_enter_the_image_url": "Por favor ingrese la URL de la imagen",
     "please_enter_link": "Introduzca el enlace:",
     "withdrawal_method": "Método de retirada",
@@ -617,7 +618,13 @@ export default {
     "crypto_exchange_rate_settings": "Gestão da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestión de Tipos de Pago",
     "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes",
-    "history_records": "Registro histórico"
+    "history_records": "Registro histórico",
+    "layout_settings": "Configuración de diseño",
+    "free_game_details": "Detalles de juegos gratuitos",
+    "backend_whitelist_settings": "Configuración de lista blanca de IP del backend",
+    "page_management": "Gestión de páginas",
+    "remark_settings": "Configuración de notas",
+    "website_information_settings": "Configuración de información del sitio web"
   },
   "btn": {
     "query": "parámetros",
@@ -2002,6 +2009,7 @@ export default {
     "ratio": "Ratio",
     "usdt_rate": "Tasa de USDT",
     "deposit_information": "Información del depósito",
+    "exchange_rate_setting": "Configuración de la tasa de cambio",
     "branch_name": "Nombre de la sucursal",
     "bank_account": "Cuenta bancaria",
     "remark": "Observación",
@@ -2989,6 +2997,6 @@ export default {
     "cms": "Gestión de contenido",
     "settings": "Configuración del sistema",
     "documents": "Centro de documentos",
-    "home": "Inicio"
+    "home": "Página de inicio"
   }
 };

@@ -151,6 +151,7 @@ export default {
     "mobile": "جوال",
     "desktop": "سطح المكتب",
     "please_enter_content": "يرجى إدخال المحتوى",
+    "please_enter_alt_tag": "يرجى إدخال Alt tag",
     "please_enter_the_image_url": "",
     "please_enter_link": "يرجى إدخال الرابط:",
     "withdrawal_method": "طريقة السحب",
@@ -617,7 +618,13 @@ export default {
     "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
-    "history_records": "السجل التاريخي"
+    "history_records": "السجل التاريخي",
+    "layout_settings": "إعدادات التخطيط",
+    "free_game_details": "تفاصيل الألعاب المجانية",
+    "backend_whitelist_settings": "إعداد قائمة السماح لعناوين IP في الواجهة الخلفية",
+    "page_management": "إدارة الصفحات",
+    "remark_settings": "إعدادات الملاحظات",
+    "website_information_settings": "إعدادات معلومات الموقع"
   },
   "btn": {
     "query": "المعلمات",
@@ -2000,6 +2007,7 @@ export default {
     "ratio": "النسبة",
     "usdt_rate": "سعر USDT",
     "deposit_information": "معلومات الإيداع",
+    "exchange_rate_setting": "إعداد سعر الصرف",
     "branch_name": "اسم الفرع",
     "bank_account": "رقم الحساب البنكي",
     "remark": "ملاحظة",
@@ -2987,6 +2995,6 @@ export default {
     "cms": "إدارة المحتوى",
     "settings": "إعدادات النظام",
     "documents": "مركز المستندات",
-    "home": "الرئيسية"
+    "home": "الصفحة الرئيسية"
   }
 };

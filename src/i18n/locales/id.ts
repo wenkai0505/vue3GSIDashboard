@@ -151,6 +151,7 @@ export default {
     "mobile": "Seluler",
     "desktop": "Desktop",
     "please_enter_content": "Silakan Masukkan Konten",
+    "please_enter_alt_tag": "Silakan Masukkan Alt tag",
     "please_enter_the_image_url": "Masukkan URL gambar",
     "please_enter_link": "Silakan Masukkan Tautan",
     "withdrawal_method": "Metode Penarikan",
@@ -617,7 +618,13 @@ export default {
     "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestão de Tipos de Pago",
     "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang",
-    "history_records": "Riwayat"
+    "history_records": "Riwayat",
+    "layout_settings": "Pengaturan Tata Letak",
+    "free_game_details": "Detail Permainan Gratis",
+    "backend_whitelist_settings": "Pengaturan daftar putih IP backend",
+    "page_management": "Manajemen Halaman",
+    "remark_settings": "Pengaturan Catatan",
+    "website_information_settings": "Pengaturan Informasi Situs Web"
   },
   "btn": {
     "query": "parameter",
@@ -2002,6 +2009,7 @@ export default {
     "ratio": "Rasio",
     "usdt_rate": "Kurs USDT",
     "deposit_information": "Informasi Deposit",
+    "exchange_rate_setting": "Pengaturan nilai tukar",
     "branch_name": "Nama Cabang",
     "bank_account": "Rekening Bank",
     "remark": "Catatan",
