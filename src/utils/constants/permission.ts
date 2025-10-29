@@ -79,6 +79,12 @@ export const enum Enums {
   A_A_MEMBER_TAGS_VIEW = 3340101,
   A_A_MEMBER_TAGS_EDIT = 3340102,
 
+  /** 會員KYC管理 */
+  A_F_MEMBER_KYC = 3340600,
+  A_A_MEMBER_KYC_VIEW = 3340601,
+  A_A_MEMBER_KYC_EDIT = 3340602,
+  A_A_MEMBER_KYC_UNLOCK = 3340603,
+
   /** 禮金明細 */
   A_M_GIFT = 3430000,
   A_F_GIFT_DETAIL = 3430100,
@@ -558,6 +564,8 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_MEMBER_LEVEL]: "permission_menu.member_level",
   [Enums.A_F_MEMBER_QUOTA]: "permission_menu.member_quota",
   [Enums.A_F_MEMBER_TAGS]: "permission_menu.member_tags",
+  [Enums.A_F_MEMBER_KYC]: "menu.kyc_verification",
+
   [Enums.A_M_GIFT]: "permission_menu.gift",
   [Enums.A_F_GIFT_DETAIL]: "permission_menu.gift_detail",
 

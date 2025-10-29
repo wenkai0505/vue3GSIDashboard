@@ -2157,6 +2157,61 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/MessageAgentCenter",
+        redirect: "/MessageAgentCenter/AgentNewestAnnouncement/",
+        meta: {
+          breadcrumb: [{ name: "訊息中心", i18nKey: "menu.announcement_management", link: "/MessageCenter" }],
+          icon: "announcement",
+          menuShow: ["agent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.A_M_MESSAGE_CENTER],
+          group: "cms"
+        },
+        children: [
+          {
+            path: "/MessageAgentCenter/AgentNewestAnnouncement/",
+            component: () => import("pages/MessageCenter/AgentNewestAnnouncement/List.vue"),
+            meta: {
+              breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
+              icon: "announcement",
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_NEWEST_ANNOUCEMENT]
+            }
+          },
+          {
+            path: "/MessageAgentCenter/MemberAnnouncement",
+            meta: {
+              breadcrumb: [{ name: "公告中心", i18nKey: "menu.announcement_center", link: "/" }],
+              icon: "announcement",
+              menuShow: ["agent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
+            },
+            children: [
+              {
+                path: "",
+                name: "MemberAnnouncementList",
+                component: () => import("pages/MessageCenter/MemberAnnouncement/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "MemberAnnouncementEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/MessageCenter/MemberAnnouncement/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "MemberAnnouncementAdd",
+                name: "MemberAnnouncementAdd",
+                component: () => import("pages/MessageCenter/MemberAnnouncement/Add.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/Product",
         redirect: "/Product/Manage_v2",
         meta: {
@@ -3263,61 +3318,7 @@ export const routes: RouteRecordRaw[] = [
       //     menuShow: ["admin", "generalAgent"]
       //   }
       // },
-      {
-        path: "/MessageAgentCenter",
-        redirect: "/MessageAgentCenter/AgentNewestAnnouncement/",
-        meta: {
-          breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
-          icon: "announcement",
-          menuShow: ["agent", "anibetAgent", "amusevip"],
-          permission: [PERMISSION.Enums.A_M_MESSAGE_CENTER],
-          group: "cms"
-        },
-        children: [
-          {
-            path: "/MessageAgentCenter/AgentNewestAnnouncement/",
-            component: () => import("pages/MessageCenter/AgentNewestAnnouncement/List.vue"),
-            meta: {
-              breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
-              icon: "announcement",
-              menuShow: ["agent", "anibetAgent"],
-              permission: [PERMISSION.Enums.A_F_NEWEST_ANNOUCEMENT]
-            }
-          },
-          {
-            path: "/MessageAgentCenter/MemberAnnouncement",
-            meta: {
-              breadcrumb: [{ name: "公告中心", i18nKey: "menu.announcement_center", link: "/" }],
-              icon: "announcement",
-              menuShow: ["agent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
-            },
-            children: [
-              {
-                path: "",
-                name: "MemberAnnouncementList",
-                component: () => import("pages/MessageCenter/MemberAnnouncement/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Edit/:id",
-                name: "MemberAnnouncementEdit",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/MessageCenter/MemberAnnouncement/Edit.vue")
-                },
-                meta: {}
-              },
-              {
-                path: "MemberAnnouncementAdd",
-                name: "MemberAnnouncementAdd",
-                component: () => import("pages/MessageCenter/MemberAnnouncement/Add.vue"),
-                meta: {}
-              }
-            ]
-          }
-        ]
-      },
+
       {
         path: "/DocumentDownload",
         component: () => import("pages/DocumentDownload/Index.vue"),
