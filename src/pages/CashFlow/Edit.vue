@@ -153,14 +153,9 @@
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="setting in gatewaySettings" :key="setting.payment_gateway_channel_code">
+                <q-item v-for="setting in gatewaySettings" :key="setting.payment_gateway_name">
                   <q-item-section avatar>
-                    <q-radio
-                      v-model="selectedGatewayKey"
-                      :val="setting.payment_gateway_channel_code"
-                      color="primary"
-                      disable
-                    />
+                    <q-radio v-model="selectedGatewayKey" :val="setting.payment_gateway_name" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ setting.name }}</q-item-label>
@@ -176,11 +171,11 @@
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="setting in cryptoGatewaySettings" :key="setting.payment_gateway_channel_code">
+                <q-item v-for="setting in cryptoGatewaySettings" :key="setting.payment_gateway_name">
                   <q-item-section avatar>
                     <q-radio
                       v-model="selectedCryptoGatewayKey"
-                      :val="setting.payment_gateway_channel_code"
+                      :val="setting.payment_gateway_name"
                       color="primary"
                       disable
                     />
@@ -218,7 +213,7 @@
           </div>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center" v-if="isAgentMode">
             <div class="row q-col-gutter-md items-center">
-              <div class="col-6 row q-col-gutter-md items-center">
+              <div class="col-6 row q-col-gutter-md items-center" v-if="form.support_method_type === 1">
                 <div>{{ $t("common.deposit_limit") }}</div>
                 <div class="col-4">
                   <q-number
@@ -642,7 +637,7 @@
       const { code, data } = await getGatewaySetting(params)
       if (code === 0) {
         // 过滤掉 payment_gateway_channel_code 为 "default" 的项
-        gatewaySettings.value = data.filter((item) => item.payment_gateway_channel_code !== "default")
+        gatewaySettings.value = data
       }
     } catch (error) {
       console.error("Failed to load gateway settings:", error)
@@ -669,7 +664,7 @@
       const { code, data } = await getGatewaySetting(params)
       if (code === 0) {
         // 过滤掉 payment_gateway_channel_code 为 "default" 的项
-        cryptoGatewaySettings.value = data.filter((item) => item.payment_gateway_channel_code !== "default")
+        cryptoGatewaySettings.value = data
       }
     } catch (error) {
       console.error("Failed to load crypto gateway settings:", error)
@@ -1202,16 +1197,16 @@
         // Load gateway settings for type 2 (third party)
         if (form.type === 2 && form.currency && form.support_method_type) {
           await loadGatewaySettings()
-          if (form.payment_gateway_channel_code) {
-            selectedGatewayKey.value = form.payment_gateway_channel_code
+          if (form.payment_gateway_name) {
+            selectedGatewayKey.value = form.payment_gateway_name
           }
         }
 
         // Load crypto gateway settings for type 7 (crypto third party)
         if (form.type === 7 && form.crypto && form.support_method_type) {
           await loadCryptoGatewaySettings()
-          if (form.payment_gateway_channel_code) {
-            selectedCryptoGatewayKey.value = form.payment_gateway_channel_code
+          if (form.payment_gateway_name) {
+            selectedCryptoGatewayKey.value = form.payment_gateway_name
           }
         }
         if (isAdminMode) {

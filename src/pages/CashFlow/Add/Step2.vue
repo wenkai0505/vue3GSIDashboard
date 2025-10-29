@@ -62,9 +62,9 @@
         <div class="row">
           <q-radio
             v-for="setting in gatewaySettings"
-            :key="`gateway-${setting.payment_gateway_channel_code}`"
+            :key="`gateway-${setting.payment_gateway_name}`"
             v-model="selectedGatewayKey"
-            :val="setting.payment_gateway_channel_code"
+            :val="setting.payment_gateway_name"
             :label="setting.name"
             color="primary"
             class="q-mr-xl"
@@ -579,8 +579,8 @@
     }
   }
 
-  const onGatewaySettingChange = (channelCode: string) => {
-    const setting = gatewaySettings.value.find((item) => item.payment_gateway_channel_code === channelCode)
+  const onGatewaySettingChange = (gatewayName: string) => {
+    const setting = gatewaySettings.value.find((item) => item.payment_gateway_name === gatewayName)
     if (setting) {
       form.value.payment_gateway_name = setting.payment_gateway_name || ""
       form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
@@ -618,8 +618,8 @@
     }
   }
 
-  const onCryptoGatewaySettingChange = (channelCode: string) => {
-    const setting = cryptoGatewaySettings.value.find((item) => item.payment_gateway_channel_code === channelCode)
+  const onCryptoGatewaySettingChange = (gatewayName: string) => {
+    const setting = cryptoGatewaySettings.value.find((item) => item.payment_gateway_name === gatewayName)
     if (setting) {
       form.value.payment_gateway_name = setting.payment_gateway_name || ""
       form.value.payment_gateway_channel_code = setting.payment_gateway_channel_code || ""
