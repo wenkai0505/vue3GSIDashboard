@@ -16,7 +16,7 @@
             <!-- 支付商名稱 -->
             <div class="col-4 q-mr-xl">
               <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
-              <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
+              <q-input v-model="form.name" dense square borderless class="edit-input" />
             </div>
             <!-- LOGO -->
             <div v-if="isAgentMode && customizePayment" class="col-4">
