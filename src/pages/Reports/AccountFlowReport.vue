@@ -2,12 +2,6 @@
   <div class="q-pa-md" v-if="isShow">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-end">
-          <q-btn v-if="permission.export" class="btns q-ml-xs btn-export" @click="() => onExport()">
-            <q-icon size="xs" name="archive" />
-            {{ $t("btn.export") }}
-          </q-btn>
-        </div>
         <div :style="{ height: tableHeight }" class="table-container">
           <q-table
             square
@@ -432,13 +426,13 @@
   }
 
   onMounted(async () => {
+    isShow.value = true
     await store.getProductDropdownList()
     await store.getGameDropdownList()
     const { code, data } = await getPromotionList()
     if (code === 0) {
       promotionList.value = [...data.list]
     }
-    isShow.value = true
   })
 
   const tableHeight = computed(() => {
@@ -463,7 +457,7 @@
   }
   :deep(.table-total) {
     &.q-tr {
-      background-color: #FFF9E8 !important;
+      background-color: #fff9e8 !important;
     }
   }
 </style>
