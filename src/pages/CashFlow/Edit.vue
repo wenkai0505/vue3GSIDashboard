@@ -199,10 +199,10 @@
             </div>
           </div>
         </q-card-section>
-        <!-- 幣別及限額設定 -->
-        <q-card-section class="q-pt-md">
-          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("common.limit_settings") }}</div>
-
+        <q-card-section v-if="(form.support_method_type === 1 && form.type === 3) || form.type === 7">
+          <div class="text-h6 text-bold">{{ $t("edit_form.exchange_rate_setting") }}</div>
+        </q-card-section>
+        <q-card-section>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center" v-if="virtualCurrencyPayment">
             <div>
               {{ $t("table_header.virtual_currency") }}
@@ -222,6 +222,27 @@
               />
             </div>
           </div>
+        </q-card-section>
+        <q-card-section v-if="form.type === 3 || form.type === 7">
+          <div class="row">
+            <div class="row items-center col-6 p_select">
+              <span>{{ $t("table_header.exchange_rate") }}</span>
+              <q-input
+                type="number"
+                v-model="config.usdt_rate"
+                dense
+                square
+                borderless
+                class="edit-input q-ml-md"
+                @update:model-value="limitDecimalPlaces"
+              />
+            </div>
+          </div>
+        </q-card-section>
+        <!-- 幣別及限額設定 -->
+        <q-card-section class="q-pt-md">
+          <div class="text-h6 text-bold">{{ $t("common.limit_settings") }}</div>
+
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center" v-if="isAgentMode">
             <div class="row q-col-gutter-md items-center">
               <div class="col-6 row q-col-gutter-md items-center" v-if="form.support_method_type === 1">
@@ -337,20 +358,7 @@
                   </div>
                 </div>
               </div>
-              <div v-if="virtualCurrencyPayment" class="col-6 row q-col-gutter-md items-center">
-                <div class="q-mr-sm">{{ $t("edit_form.usdt_rate") }}</div>
-                <div>
-                  <q-input
-                    type="number"
-                    v-model="config.usdt_rate"
-                    dense
-                    square
-                    borderless
-                    class="edit-input"
-                    @update:model-value="limitDecimalPlaces"
-                  />
-                </div>
-              </div>
+              
             </div>
           </div>
         </q-card-section>
