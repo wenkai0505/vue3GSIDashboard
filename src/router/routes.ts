@@ -1397,10 +1397,10 @@ export const routes: RouteRecordRaw[] = [
             path: "/Collaboration/Review",
             component: () => import("pages/Collaboration/CollaborationReview/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "合營計畫審核", i18nKey: "menu.collaboration_detail", link: "/" }],
+              breadcrumb: [{ name: "合營計畫詳細", i18nKey: "menu.collaboration_detail", link: "/" }],
               icon: "description",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT]
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]
             },
             children: [
               {
