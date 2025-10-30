@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "Authorized Agent",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_alt_tag": "",
     "please_enter_the_image_url": "Enter the image link",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "Personal Identity",
+    "quota": "Allocation Quota"
   },
   "seo": {
     "head": "Custom Code for Head Block",
@@ -2023,6 +2026,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "Exchange Rate Configuration",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "အာမခံသူ",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_alt_tag": "",
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "",
     "id_type": "",
     "lock_time": "",
-    "locked_account": ""
+    "locked_account": "",
+    "identity": "",
+    "quota": ""
   },
   "seo": {
     "head": "",
@@ -2007,6 +2010,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "ငွေလဲနှုန်း သတ်မှတ်ခြင်း",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

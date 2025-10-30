@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "代理帳號管理",
+    "agent": "代理",
     "general_agent": "總代帳號管理",
     "money_report": "現金報表",
     "user_report": "會員管理",
@@ -151,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "請輸入內容",
+    "please_enter_alt_tag": "請輸入Alt tag",
     "please_enter_the_image_url": "請輸入圖片網址",
     "please_enter_link": "請輸入連結:",
     "withdrawal_method": "取款方式設置",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "AI 設定",
     "proxy_settings": "代理設定",
     "agent_report": "代理報表",
-    "sales_assistant": "銷售助手",
+    "sales_assistant": "Operator Intelligence",
     "ai_kol_post_schedule": "AI KOL貼文排程",
     "invitation_bonus": "邀請禮金",
     "invitation_bonus_settings": "邀請禮金設定",
@@ -755,7 +756,7 @@ export default {
     "product_setting": "產品設定",
     "available_currencies": "可開幣別",
     "add_new_payment": "新增支付",
-    "currency_limit_deposit_information": "幣別及限額、存款資訊",
+    "currency_limit_deposit_information": "幣別及限額、資訊",
     "effective_betting": "有效投注門檻及獎金",
     "rebate_ratio": "返水比例設定，會員平台盈利(輸錢)*返水%",
     "single_commission_limit": "單次結算佣金上限",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "團隊盈虧",
     "team_profit_rate": "團隊盈虧比",
     "team_activity_bonus": "團隊活動獎金",
-    "order_quantity": "注單量"
+    "order_quantity": "注單量",
+    "identity": "身份",
+    "quota": "額度"
   },
   "seo": {
     "head": "head區塊自訂代碼",
@@ -2023,6 +2026,7 @@ export default {
     "ratio": "依比率",
     "usdt_rate": "泰達幣率",
     "deposit_information": "存款資訊",
+    "exchange_rate_setting": "匯率設定",
     "branch_name": "分行名稱",
     "bank_account": "銀行帳號",
     "remark": "備註",

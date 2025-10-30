@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Conta do Agente",
+    "agent": "Agente",
     "general_agent": "Conta do Agente Geral",
     "money_report": "Relatório do Dinheiro",
     "user_report": "Relatório do Usuário",
@@ -151,6 +151,7 @@ export default {
     "mobile": "Móvel",
     "desktop": "Desktop",
     "please_enter_content": "Por favor, insira o Conteúdo",
+    "please_enter_alt_tag": "Por favor, insira o Alt tag",
     "please_enter_the_image_url": "Por favor insira a URL da imagem",
     "please_enter_link": "Por favor, insira o link:",
     "withdrawal_method": "Método de Retirada",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "Configurações de IA",
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
-    "sales_assistant": "Assistente de vendas",
+    "sales_assistant": "Inteligência do Operador",
     "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
     "invitation_bonus": "Bônus de convite",
     "invitation_bonus_settings": "Configuração do bônus de convite",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "Tipo de Alarme",
     "id_type": "Tipo de ID",
     "lock_time": "Hora de bloqueio",
-    "locked_account": "Conta bloqueada"
+    "locked_account": "Conta bloqueada",
+    "identity": "Identidade",
+    "quota": "Cota"
   },
   "seo": {
     "head": "Código personalizado na seção head",
@@ -2008,6 +2011,7 @@ export default {
     "ratio": "Porcentagem",
     "usdt_rate": "Porcentagem de USDT",
     "deposit_information": "Informações de Depósitos",
+    "exchange_rate_setting": "Configuração da taxa de câmbio",
     "branch_name": "Nome da Agência",
     "bank_account": "Conta bancária",
     "remark": "Observação",

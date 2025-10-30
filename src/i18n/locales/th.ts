@@ -151,6 +151,7 @@ export default {
     "mobile": "มือถือ",
     "desktop": "เดสก์ท็อป",
     "please_enter_content": "กรุณากรอกเนื้อหา",
+    "please_enter_alt_tag": "กรุณากรอก Alt tag",
     "please_enter_the_image_url": "กรุณากรอก URL ของรูปภาพ",
     "please_enter_link": "กรุณาใส่ลิงค์:",
     "withdrawal_method": "วิธีการถอนเงิน",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "การตั้งค่า AI",
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
-    "sales_assistant": "ผู้ช่วยฝ่ายขาย",
+    "sales_assistant": "ปัญญาของผู้ให้บริการ",
     "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
     "invitation_bonus": "โบนัสเชิญชวน",
     "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "อัตลักษณ์",
+    "quota": "โควต้า"
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",
@@ -2023,6 +2026,7 @@ export default {
     "ratio": "อัตราส่วน",
     "usdt_rate": "อัตรา USDT",
     "deposit_information": "ข้อมูลการฝากเงิน",
+    "exchange_rate_setting": "อัตราแลกเปลี่ยนการตั้งค่า",
     "branch_name": "ชื่อสาขา",
     "bank_account": "บัญชีธนาคาร",
     "remark": "หมายเหตุ",

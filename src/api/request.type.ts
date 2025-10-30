@@ -82,6 +82,7 @@ export type GetMemberList = BaseRequest & {
   currency_id?: number
   phone?: string
   uid?: string
+  identity?: number
 }
 
 export type GetMemberLevelSettings = BaseRequest

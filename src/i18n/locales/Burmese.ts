@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "အေးဂျင့်အကောင့်",
+    "agent": "အာမခံသူ",
     "general_agent": "မာစတာ အကောင့်",
     "money_report": "ငွေစာရင်း",
     "user_report": "အသုံးပြုသူအစီရင်ခံစာ",
@@ -151,6 +151,7 @@ export default {
     "mobile": "မိုဘိုင်း",
     "desktop": "Desktop",
     "please_enter_content": "ကျေးဇူးပြု၍ အကြောင်းအရာကို ထည့်သွင်းပါ။",
+    "please_enter_alt_tag": "ကျေးဇူးပြု၍ Alt tag ကို ထည့်သွင်းပါ။",
     "please_enter_the_image_url": "ပုံ URL ကို ထည့်ပါ။",
     "please_enter_link": "ကျေးဇူးပြု၍ လင့်ခ်ကို ထည့်ပါ-",
     "withdrawal_method": "ငွေထုတ်နည်း",
@@ -592,7 +593,7 @@ export default {
     "ai_settings": "AI ဆက်တင်များ",
     "proxy_settings": "ပရောက်စီ ဆက်တင်များ",
     "agent_report": "အေးဂျင့်အစီရင်ခံစာ",
-    "sales_assistant": "အရောင်းလက်ထောက်",
+    "sales_assistant": "အော်ပရေတာ အင်တယ်လစ်ဂျင်စ်",
     "ai_kol_post_schedule": "AI KOL ပို့စ်အချိန်ဇယား",
     "invitation_bonus": "ဖိတ်ခေါ်လက်ဆောင်",
     "invitation_bonus_settings": "ဖိတ်ကြားချက် ဘောနပ်စ် ဆက်တင်များ",
@@ -1388,7 +1389,9 @@ export default {
     "alarm_type": "နှိုးစက်အမျိုးအစား",
     "id_type": "ID အမျိုးအစား",
     "lock_time": "လော့ခ်ချချိန်",
-    "locked_account": "သော့ခတ်ထားသောအကောင့်"
+    "locked_account": "သော့ခတ်ထားသောအကောင့်",
+    "identity": "အကြောင်းအရာ",
+    "quota": "ကွိုတား"
   },
   "seo": {
     "head": "Head Section ရှိ စိတ်ကြိုက်ကုဒ်",
@@ -1631,7 +1634,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -1993,6 +1996,7 @@ export default {
     "ratio": "အချိုးအစား",
     "usdt_rate": "USDT အချိုးနှုန်း",
     "deposit_information": "သိုလှောင်ငွေသတင်းအချက်အလက်",
+    "exchange_rate_setting": "ငွေလဲနှုန်း သတ်မှတ်ခြင်း",
     "branch_name": "ခွဲရုံးအမည်",
     "bank_account": "ဘဏ်အကောင့်",
     "remark": "မှတ်ချက်",

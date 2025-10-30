@@ -556,7 +556,8 @@
     "prizeType",
     "warningStatus",
     "warningType",
-    "agentGameCode"
+    "agentGameCode",
+    "identity"
   ]
 
   // 映射配置和相應的name值
@@ -678,7 +679,8 @@
     usePrizeType: "prizeType",
     useWarningStatus: "status",
     useWarningType: "reason_type",
-    useAgentGameCode: "product_code"
+    useAgentGameCode: "product_code",
+    useIdentity: "identity"
   }
 
   const resetFields = Object.keys(configToNameMap)
