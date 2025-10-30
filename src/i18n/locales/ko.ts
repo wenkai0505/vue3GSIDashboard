@@ -1658,7 +1658,7 @@ export default {
     "VND2": "베트남 동2 (VND2)",
     "ZAR": "남아프리카 랜드 (ZAR)",
     "ZMW": "잠비아 콰차 (ZMW)",
-    "COP2": "콜롬비아 페소2 (COP)",
+    "COP2": "콜롬비아 페소2 (COP2)",
     "AOA": "앙골라 콴자 (AOA)",
     "CRC": "코스타리카 콜론 (CRC)",
     "DZD": "알제리 디나르 (DZD)",

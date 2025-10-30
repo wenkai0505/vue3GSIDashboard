@@ -1643,7 +1643,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
