@@ -2833,7 +2833,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "歷史報表", i18nKey: "menu.history_records", link: "/HistoryRecord" }],
           icon: "report",
           menuShow: ["admin", "generalAgent", "agent", "anibetAgent", "amusevip"],
-          permission: [PERMISSION.Enums.A_M_HISTORY_REPORT],
+          permission: [PERMISSION.Enums.A_M_HISTORY_MANAGEMENT],
           group: "records"
         },
         children: [

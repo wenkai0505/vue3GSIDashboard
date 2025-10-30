@@ -319,7 +319,7 @@ export const enum Enums {
   M_A_NEWEST_ANNOUCEMENT_EDIT = 2030102,
 
   /**歷史紀錄 */
-  A_M_HISTORY_REPORT = 3450000,
+  A_M_HISTORY_MANAGEMENT = 3450000,
 
   /** 統計報表 */
   S_M_STATISTIC_REPORT = 1040000,
@@ -642,7 +642,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.S_M_STATISTIC_REPORT]: "account_management.statistic_report",
   [Enums.M_M_STATISTIC_REPORT]: "account_management.statistic_report",
   [Enums.A_M_STATISTIC_REPORT]: "account_management.statistic_report",
-  [Enums.A_M_HISTORY_REPORT]: "menu.history_records",
+  [Enums.A_M_HISTORY_MANAGEMENT]: "menu.history_records",
   [Enums.S_F_CASH_REPORT]: "account_management.cash_report",
   [Enums.M_F_CASH_REPORT]: "account_management.cash_report",
   [Enums.A_F_CASH_REPORT]: "account_management.cash_report",
@@ -664,19 +664,19 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
   [Enums.A_F_FREE_ROUND_REPORT]: "menu.free_game_details",
 
-  [Enums.A_M_MESSAGE_CENTER]: "menu.announcement_center",
+  [Enums.A_M_MESSAGE_CENTER]: "menu.announcement_management",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
-  [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.announcement_center",
+  [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.announcement_management",
   [Enums.A_F_MONITORING_SETTINGS]: "menu.monitoring_settings",
   [Enums.A_F_NOTIFICATION_RECORD]: "menu.notification_record",
   [Enums.A_F_WARNING_SETTINGS]: "menu.alert_settings",
 
-  [Enums.S_M_FILE_MANAGEMENT]: "account_management.file_management",
-  [Enums.S_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
-  [Enums.M_M_FILE_MANAGEMENT]: "account_management.file_management",
-  [Enums.M_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
-  [Enums.A_M_FILE_MANAGEMENT]: "account_management.file_management",
-  [Enums.A_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
+  [Enums.S_M_FILE_MANAGEMENT]: "account_management.file_download",
+  [Enums.S_F_DOCUMENT_DOWNLOAD]: "account_management.file_download",
+  [Enums.M_M_FILE_MANAGEMENT]: "account_management.file_download",
+  [Enums.M_F_DOCUMENT_DOWNLOAD]: "account_management.file_download",
+  [Enums.A_M_FILE_MANAGEMENT]: "account_management.file_download",
+  [Enums.A_F_DOCUMENT_DOWNLOAD]: "account_management.file_download",
 
   [Enums.A_F_COLLABORATION_SETTING]: "menu.collaboration_setting",
   [Enums.A_F_COLLABORATION_SETTLEMENT]: "menu.collaboration_review",
