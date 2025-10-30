@@ -756,7 +756,7 @@ export default {
     "product_setting": "产品设定",
     "available_currencies": "可开币别",
     "add_new_payment": "新增支付",
-    "currency_limit_deposit_information": "币别及限额、存款资讯",
+    "currency_limit_deposit_information": "币别及限额、资讯",
     "effective_betting": "有效投注门槛及奖金",
     "rebate_ratio": "返水比例设置，会员平台盈利(输钱)*返水%",
     "single_commission_limit": "单次结算佣金上限",
