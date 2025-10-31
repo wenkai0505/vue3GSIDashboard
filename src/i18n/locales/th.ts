@@ -151,6 +151,7 @@ export default {
     "mobile": "มือถือ",
     "desktop": "เดสก์ท็อป",
     "please_enter_content": "กรุณากรอกเนื้อหา",
+    "please_enter_alt_tag": "กรุณากรอก Alt tag",
     "please_enter_the_image_url": "กรุณากรอก URL ของรูปภาพ",
     "please_enter_link": "กรุณาใส่ลิงค์:",
     "withdrawal_method": "วิธีการถอนเงิน",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "การตั้งค่า AI",
     "proxy_settings": "การตั้งค่า Proxy",
     "agent_report": "รายงานตัวแทน",
-    "sales_assistant": "ผู้ช่วยฝ่ายขาย",
+    "sales_assistant": "ปัญญาของผู้ให้บริการ",
     "ai_kol_post_schedule": "AI KOL ตารางโพสต์",
     "invitation_bonus": "โบนัสเชิญชวน",
     "invitation_bonus_settings": "การตั้งค่าโบนัสเชิญชวน",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "อัตลักษณ์",
+    "quota": "โควต้า"
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "เพิ่มบล็อก",
     "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
     "text_editor": "เครื่องมือแก้ไขข้อความ",
-    "main_floating_icon": "ไอคอนลอยหลัก"
+    "main_floating_icon": "ไอคอนลอยหลัก",
+    "recommended_template": "เทมเพลตที่แนะนำ",
+    "apply_this_template": "ต้องการใช้เทมเพลตนี้หรือไม่？"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "อัตราส่วน",
     "usdt_rate": "อัตรา USDT",
     "deposit_information": "ข้อมูลการฝากเงิน",
+    "exchange_rate_setting": "อัตราแลกเปลี่ยนการตั้งค่า",
     "branch_name": "ชื่อสาขา",
     "bank_account": "บัญชีธนาคาร",
     "remark": "หมายเหตุ",
@@ -2801,6 +2807,11 @@ export default {
     "AgentNotFoundErrorCode": "ไม่พบตัวแทน",
     "AiVoiceBotNotFoundErrorCode": "ไม่พบหุ่นยนต์เสียง AI",
     "AiVoiceBotPhoneNumberParseErrorCode": "ข้อผิดพลาดการแยกวิเคราะห์หมายเลขโทรศัพท์หุ่นยนต์เสียง AI",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "การตั้งค่าอัตราแลกเปลี่ยนจะต้องมากกว่า 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "การตั้งค่าพารามิเตอร์การเชื่อมต่อผู้ค้าไม่ถูกต้อง",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "ไม่สามารถเพิ่มวิธีการชำระเงินและหมายเลขช่องรายการเดียวกันซ้ำได้",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "ข้อผิดพลาดประเภทวิธีการชำระเงินของผู้ค้า",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "มีการตั้งค่าที่คล้ายกันอยู่แล้วสำหรับการทำธุรกรรมการชำระเงิน (บุคคลที่สาม/สกุลเงินเสมือนบุคคลที่สาม)",
     "CORE_INVALID_AUTHORIZATION": "โทเค็นไม่ถูกต้อง",
     "CORE_JWT_TOKEN_EXPIRED": "โทเค็น JWT หมดอายุ",
     "CORE_JWT_TOKEN_PARSE_FAILED": "การแยกวิเคราะห์โทเค็น JWT ล้มเหลว",
@@ -2907,6 +2918,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP ไม่ได้เปิดใช้งาน",
     "TOTPInvalidCodeErrorCode": "ข้อผิดพลาดรหัส TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "ถึงขีดจำกัดแล้ว",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "อัตราแลกเปลี่ยนของสกุลเงินเสมือนนี้ยังไม่ได้กำหนด กรุณาติดต่อฝ่ายบริการลูกค้า",
     "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
     "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu",
     "P_INVALID_REQUEST_TYPE": "ประเภทคำขอไม่ถูกต้อง",
@@ -2915,6 +2927,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "รหัส OTP ไม่ตรงกัน",
     "CORE_SEARCH_RANGE_EXCEED": "ช่วงวันที่ค้นหาเกินขีดจำกัด ? เดือน",
     "P_DEPOSIT_DISABLED": "สมาชิกไม่สามารถฝากเงินได้",
+    "P_WITHDRAW_DISABLED": "บัญชีของคุณไม่สามารถทำการถอนเงินได้ชั่วคราว กรุณาติดต่อฝ่ายบริการลูกค้า",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "จำนวนภาพ KYC ถึงขีดจำกัดสูงสุดแล้ว",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "จำนวนเงินฝากครั้งแรกไม่ตรงตามข้อกำหนด",
     "P_WITHDRAWAL_DISABLED": "สมาชิกไม่สามารถถอนเงินได้"

@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "एजेंट ",
+    "agent": "एजेंट",
     "general_agent": "जनरल एजेंट ",
     "money_report": "धन रिपोर्ट ",
     "user_report": "उपयोगकर्ता रिपोर्ट ",
@@ -151,6 +151,7 @@ export default {
     "mobile": "मोबाइल",
     "desktop": "डेस्कटॉप",
     "please_enter_content": "कृपया सामग्री दर्ज करें",
+    "please_enter_alt_tag": "कृपया Alt टैग दर्ज करें",
     "please_enter_the_image_url": "",
     "please_enter_link": "कृपया लिंक दर्ज करें",
     "withdrawal_method": "निकासी विधि",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "एआई सेटिंग्स",
     "proxy_settings": "प्रॉक्सी सेटिंग्स",
     "agent_report": "एजेंट रिपोर्ट",
-    "sales_assistant": "बिक्री सहायक",
+    "sales_assistant": "संचालन बुद्धिमत्ता",
     "ai_kol_post_schedule": "एआई KOL पोस्ट अनुसूची",
     "invitation_bonus": "निमंत्रण बोनस",
     "invitation_bonus_settings": "निमंत्रण बोनस सेटिंग्स",
@@ -1396,7 +1397,9 @@ export default {
     "alarm_type": "चेतावनी प्रकार",
     "id_type": "आईडी प्रकार",
     "lock_time": "लॉक समय",
-    "locked_account": "लॉक किया गया खाता"
+    "locked_account": "लॉक किया गया खाता",
+    "identity": "पहचान",
+    "quota": "कोटा"
   },
   "seo": {
     "head": "",
@@ -1640,7 +1643,7 @@ export default {
     "VND2": "वियतनामी डोंग 2",
     "ZAR": "दक्षिण अफ़्रीकी रैंड",
     "ZMW": "जाम्बियन क्वाचा",
-    "COP2": "कोलंबियाई पेसो",
+    "COP2": "कोलंबियाई पेसो2",
     "AOA": "अंगोला",
     "CRC": "कोस्टा रिका",
     "DZD": "अल्जीरिया",
@@ -2003,6 +2006,7 @@ export default {
     "ratio": "अनुपात",
     "usdt_rate": "यूएसडीटी दर",
     "deposit_information": "जमा जानकारी",
+    "exchange_rate_setting": "विनिमय दर सेटिंग",
     "branch_name": "शाखा का नाम",
     "bank_account": "बैंक खाता",
     "remark": "टिप्पणी",

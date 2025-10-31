@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "Ahente",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_alt_tag": "",
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "AI mga setting",
     "proxy_settings": "",
     "agent_report": "",
-    "sales_assistant": "",
+    "sales_assistant": "Katalinuhan sa Operasyon",
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "",
     "id_type": "Uri ng ID",
     "lock_time": "Oras ng Pag-lock",
-    "locked_account": "Nakalock na Account"
+    "locked_account": "Nakalock na Account",
+    "identity": "Pagkakakilanlan",
+    "quota": "Quota"
   },
   "seo": {
     "head": "",
@@ -2006,6 +2009,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "Pagtatakda ng rate ng palitan",
     "branch_name": "",
     "bank_account": "",
     "remark": "",
@@ -2784,6 +2788,11 @@ export default {
     "AgentNotFoundErrorCode": "",
     "AiVoiceBotNotFoundErrorCode": "",
     "AiVoiceBotPhoneNumberParseErrorCode": "",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "Dapat na mas malaki sa 0 ang setting ng exchange rate",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Maling setting ng parameter ng koneksyon ng merchant",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "Ang parehong paraan ng pagbabayad at ang parehong numero ng channel ay hindi maaaring idagdag nang paulit-ulit.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Error sa Uri ng Pamamaraan ng Payment Merchant",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Mayroon nang mga katulad na setting para sa mga transaksyon sa pagbabayad (third-party/virtual currency third-party) na umiiral.",
     "CORE_INVALID_AUTHORIZATION": "",
     "CORE_JWT_TOKEN_EXPIRED": "",
     "CORE_JWT_TOKEN_PARSE_FAILED": "",
@@ -2890,6 +2899,7 @@ export default {
     "TOTPNotEnabledErrorCode": "Hindi pinagana ang TOTP",
     "TOTPInvalidCodeErrorCode": "Error sa TOTP Code",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Naabot na ang limitasyon",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Ang halaga ng palitan ng virtual na pera na ito ay hindi pa naitakda, mangyaring makipag-ugnayan sa customer service",
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "Di-wastong uri ng kahilingan",
@@ -2898,6 +2908,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "Hindi tugma ang OTP code",
     "CORE_SEARCH_RANGE_EXCEED": "Ang hanay ng petsa ng paghahanap ay lumampas sa ? limitasyon ng buwan",
     "P_DEPOSIT_DISABLED": "Ang mga miyembro ay hindi maaaring magdeposito",
+    "P_WITHDRAW_DISABLED": "Pansamantalang hindi makapag-apply ang iyong account para sa mga withdrawal, mangyaring makipag-ugnayan sa customer service",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Ang bilang ng mga larawan ng KYC ay umabot sa pinakamataas na limitasyon",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan",
     "P_WITHDRAWAL_DISABLED": "Ang mga miyembro ay hindi maaaring magwithdraw"
