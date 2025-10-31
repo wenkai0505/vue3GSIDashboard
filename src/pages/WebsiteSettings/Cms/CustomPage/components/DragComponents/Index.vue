@@ -18,8 +18,6 @@
       <template v-else-if="props.id === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE">
         <div class="page-component-item-game-entrance">
           <q-img
-            v-for="item in 9"
-            :key="item"
             :src="cmsCustomPage(CMS_PAGE_COMPONENT_TYPE.ImageName[props.id])"
             class="page-component-item-game-entrance-img"
           ></q-img>
@@ -51,12 +49,14 @@
 
     .page-component-item-content {
       .page-component-item-img {
+        border-radius: 0.625rem;
         box-shadow: 0px 0px 16px 0px #0000001a;
       }
       .page-component-item-text {
         @apply flex items-center;
         width: 100%;
         height: 3.75rem;
+        border-radius: 4px;
         border: 1px dashed #e5e5e5;
         padding: 0.625rem 1rem;
         background-color: #fff;
@@ -70,10 +70,10 @@
       }
 
       .page-component-item-game-entrance {
-        @apply grid grid-cols-3 gap-1.5;
+        // @apply grid grid-cols-3 gap-1.5;
 
         .page-component-item-game-entrance-img {
-          box-shadow: 0px 0px 16px 0px #0000001a;
+          // box-shadow: 0px 0px 16px 0px #0000001a;
         }
       }
     }
