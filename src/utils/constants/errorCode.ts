@@ -94,6 +94,16 @@ export enum Enums {
   AiVoiceBotNotFoundErrorCode = 30001001,
   /** 人工智慧語音機器人電話號碼解析錯誤 */
   AiVoiceBotPhoneNumberParseErrorCode = 30001002,
+  /** 匯率設置需大於0 */
+  A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO = 334004,
+  /** 金流商戶連線參數設定錯誤 */
+  A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID = 334001,
+  /** 已有該金流商戶類型設定存在 */
+  A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING = 334002,
+  /** 金流商戶方法類型錯誤 */
+  A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID = 334003,
+  /** 金流支付設定(三方/虛擬貨幣三方)已經有相同類型設定存在 */
+  A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING = 334005,
 
   /*核心*/
   /** 令牌無效 */
@@ -227,7 +237,7 @@ export enum Enums {
   /** 會員不可入款 */
   P_DEPOSIT_DISABLED = 407023,
   /** 會員不可出款 */
-  P_WITHDRAWAL_DISABLED = 407025,
+  P_WITHDRAW_DISABLED = 407025,
 
   /*會員端*/
   /** 用戶已停用 */
@@ -323,7 +333,9 @@ export enum Enums {
   /** TOTP Code 錯誤 */
   TOTPInvalidCodeErrorCode = 40002002,
   /** 額度已達限制額度上限 */
-  P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT = 409010
+  P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT = 409010,
+  /** 該虛擬貨幣匯率尚未設定，請聯繫客服 */
+  P_WITHDRAW_CURRENCY_RATE_NOT_SET = 410002
 }
 
 export const I18nKeys: Partial<Record<Enums, string>> = {
@@ -372,6 +384,14 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.AgentNotFoundErrorCode]: "error_message.AgentNotFoundErrorCode",
   [Enums.AiVoiceBotNotFoundErrorCode]: "error_message.AiVoiceBotNotFoundErrorCode",
   [Enums.AiVoiceBotPhoneNumberParseErrorCode]: "error_message.AiVoiceBotPhoneNumberParseErrorCode",
+  [Enums.A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO]:
+    "error_message.A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO",
+  [Enums.A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID]: "error_message.A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID",
+  [Enums.A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING]:
+    "error_message.A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING",
+  [Enums.A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID]: "error_message.A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID",
+  [Enums.A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING]:
+    "error_message.A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING",
 
   [Enums.CORE_INVALID_AUTHORIZATION]: "error_message.CORE_INVALID_AUTHORIZATION",
   [Enums.CORE_JWT_TOKEN_EXPIRED]: "error_message.CORE_JWT_TOKEN_EXPIRED",
@@ -446,6 +466,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.P_OTP_CODE_NOT_MATCH]: "error_message.P_OTP_CODE_NOT_MATCH",
   [Enums.CORE_SEARCH_RANGE_EXCEED]: "error_message.CORE_SEARCH_RANGE_EXCEED",
   [Enums.P_DEPOSIT_DISABLED]: "error_message.P_DEPOSIT_DISABLED",
+  [Enums.P_WITHDRAW_DISABLED]: "error_message.P_WITHDRAW_DISABLED",
 
   [Enums.P_USER_IS_DISABLE]: "error_message.P_USER_IS_DISABLE",
   [Enums.P_USER_IS_BAN]: "error_message.P_USER_IS_BAN",
@@ -499,5 +520,6 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.TOTPNotEnabledErrorCode]: "error_message.TOTPNotEnabledErrorCode",
   [Enums.TOTPInvalidCodeErrorCode]: "error_message.TOTPInvalidCodeErrorCode",
   [Enums.P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT]:
-    "error_message.P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT"
+    "error_message.P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT",
+  [Enums.P_WITHDRAW_CURRENCY_RATE_NOT_SET]: "error_message.P_WITHDRAW_CURRENCY_RATE_NOT_SET"
 }
