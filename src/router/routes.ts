@@ -2558,7 +2558,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "虛擬貨幣匯率設定", i18nKey: "menu.crypto_exchange_rate_settings", link: "/" }],
               icon: "currency_exchange",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_CASH_FLOW]
+              permission: [PERMISSION.Enums.A_F_CRYPTO_EXCHANGE_SETTING]
             },
             children: [
               {
@@ -2576,7 +2576,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "支付類型管理", i18nKey: "menu.payment_type_management", link: "/" }],
               icon: "settings",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_CASH_FLOW]
+              permission: [PERMISSION.Enums.A_F_PAYMENT_TYPE_SETTING]
             },
             children: [
               {
@@ -2594,7 +2594,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "金流商戶管理", i18nKey: "menu.cash_flow_merchant_management", link: "/" }],
               icon: "store",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_CASH_FLOW]
+              permission: [PERMISSION.Enums.A_F_GATEWAY_CONNECTION]
             },
             children: [
               {
