@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Cuenta de Agente",
+    "agent": "Agente",
     "general_agent": "Cuenta General de Agente",
     "money_report": "Informe de monetario",
     "user_report": "Informe de usuario",
@@ -151,6 +151,7 @@ export default {
     "mobile": "Móvil",
     "desktop": "Desktop",
     "please_enter_content": "Introduzca el contenido",
+    "please_enter_alt_tag": "Introduzca el Alt tag",
     "please_enter_the_image_url": "Por favor ingrese la URL de la imagen",
     "please_enter_link": "Introduzca el enlace:",
     "withdrawal_method": "Método de retirada",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "Configuración de IA",
     "proxy_settings": "Configuración de proxy",
     "agent_report": "Informe del Agente",
-    "sales_assistant": "Asistente de ventas",
+    "sales_assistant": "Inteligencia Operativa",
     "ai_kol_post_schedule": "Calendario de publicaciones AI KOL",
     "invitation_bonus": "Bono de invitación",
     "invitation_bonus_settings": "Configuración del bono de invitación",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "Tipo de alarma",
     "id_type": "Tipo de ID",
     "lock_time": "Hora de bloqueo",
-    "locked_account": "Cuenta bloqueada"
+    "locked_account": "Cuenta bloqueada",
+    "identity": "Identidad",
+    "quota": "Cuota"
   },
   "seo": {
     "head": "Código personalizado en la sección head",
@@ -1563,7 +1566,9 @@ export default {
     "add_block": "Añadir bloque",
     "click_or_drag_to_add": "Haz clic o arrastra para añadir",
     "text_editor": "Editor de texto",
-    "main_floating_icon": "Icono flotante principal"
+    "main_floating_icon": "Icono flotante principal",
+    "recommended_template": "Plantilla recomendada",
+    "apply_this_template": "¿Deseas aplicar esta plantilla? Al confirmar, sobrescribirá el contenido actual. Asegúrate de que el contenido editado cumpla con tus requisitos."
   },
   "action_type": {
     "deposit": "Depósito",
@@ -2008,6 +2013,7 @@ export default {
     "ratio": "Ratio",
     "usdt_rate": "Tasa de USDT",
     "deposit_information": "Información del depósito",
+    "exchange_rate_setting": "Configuración de la tasa de cambio",
     "branch_name": "Nombre de la sucursal",
     "bank_account": "Cuenta bancaria",
     "remark": "Observación",

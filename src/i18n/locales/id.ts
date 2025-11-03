@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Manajemen Akun Perwakilan",
+    "agent": "agen",
     "general_agent": "Manajemen Akun Agen Utama",
     "money_report": "Laporan Kas",
     "user_report": "Manajemen Anggota",
@@ -151,6 +151,7 @@ export default {
     "mobile": "Seluler",
     "desktop": "Desktop",
     "please_enter_content": "Silakan Masukkan Konten",
+    "please_enter_alt_tag": "Silakan Masukkan Alt tag",
     "please_enter_the_image_url": "Masukkan URL gambar",
     "please_enter_link": "Silakan Masukkan Tautan",
     "withdrawal_method": "Metode Penarikan",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "Pengaturan AI",
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
-    "sales_assistant": "Asisten Penjualan",
+    "sales_assistant": "Kecerdasan Operator",
     "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
     "invitation_bonus": "Bonus Undangan",
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "Jenis Alarm",
     "id_type": "Jenis ID",
     "lock_time": "Waktu Kunci",
-    "locked_account": "Akun Terkunci"
+    "locked_account": "Akun Terkunci",
+    "identity": "identitas",
+    "quota": "kuota"
   },
   "seo": {
     "head": "Kode Kustom di Bagian Head",
@@ -1563,7 +1566,9 @@ export default {
     "add_block": "Tambah Blok",
     "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
     "text_editor": "Editor Teks",
-    "main_floating_icon": "Ikon mengambang utama"
+    "main_floating_icon": "Ikon mengambang utama",
+    "recommended_template": "Template yang Disarankan",
+    "apply_this_template": "Apakah Anda yakin ingin menerapkan template ini? Setelah konfirmasi, itu akan menimpa konten saat ini. Pastikan konten yang diedit memenuhi kebutuhan Anda."
   },
   "action_type": {
     "deposit": "deposit",
@@ -2008,6 +2013,7 @@ export default {
     "ratio": "Rasio",
     "usdt_rate": "Kurs USDT",
     "deposit_information": "Informasi Deposit",
+    "exchange_rate_setting": "Pengaturan nilai tukar",
     "branch_name": "Nama Cabang",
     "bank_account": "Rekening Bank",
     "remark": "Catatan",

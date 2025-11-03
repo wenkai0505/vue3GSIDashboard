@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "প্রতিনিধি",
+    "agent": "এজেন্ট",
     "general_agent": "সাধারণ প্রতিনিধি",
     "money_report": "অর্থ রিপোর্ট",
     "user_report": "ব্যবহারকারী রিপোর্ট",
@@ -151,6 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_alt_tag": "অনুগ্রহ করে Alt tag লিখুন",
     "please_enter_the_image_url": "অনুগ্রহ করে ছবির ইউআরএল লিখুন",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন",
     "withdrawal_method": "উত্তোলনের পদ্ধতি",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "এআই সেটিংস",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "sales_assistant": "বিক্রয় সহকারী",
+    "sales_assistant": "অপারেটর বুদ্ধিমত্তা",
     "ai_kol_post_schedule": "এআই কেওএল পোস্ট সূচি",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিংস",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "পরিচয়",
+    "quota": "কোটা"
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "নতুন ব্লক যোগ করুন",
     "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
     "text_editor": "টেক্সট এডিটর",
-    "main_floating_icon": "প্রধান ভাসমান আইকন"
+    "main_floating_icon": "প্রধান ভাসমান আইকন",
+    "recommended_template": "প্রস্তাবিত টেমপ্লেট",
+    "apply_this_template": "আপনি কি এই টেমপ্লেটটি প্রয়োগ করতে চান? নিশ্চিত করার পর এটি বর্তমান বিষয়বস্তু সরাসরি প্রতিস্থাপন করবে। অনুগ্রহ করে সম্পাদিত বিষয়বস্তু আপনার প্রয়োজন অনুযায়ী রয়েছে কিনা তা নিশ্চিত করুন।"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "হার",
     "usdt_rate": "USDT হার",
     "deposit_information": "জমার তথ্য",
+    "exchange_rate_setting": "বিনিময় হার সেটিং",
     "branch_name": "শাখার নাম",
     "bank_account": "ব্যাংক অ্যাকাউন্ট",
     "remark": "মন্তব্য",

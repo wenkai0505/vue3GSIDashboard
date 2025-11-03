@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "quản lý tài khoản đại lý",
+    "agent": "Đại lý",
     "general_agent": "quản lý tài khoản tổng đại lý",
     "money_report": "báo cáo tiền mặt",
     "user_report": "quản lý hội viên",
@@ -151,6 +151,7 @@ export default {
     "mobile": "bản điện thoại",
     "desktop": "bản pc",
     "please_enter_content": "Vui lòng nhập nội dung",
+    "please_enter_alt_tag": "Vui lòng nhập Alt tag",
     "please_enter_the_image_url": "Vui lòng nhập URL hình ảnh",
     "please_enter_link": "Vui lòng nhập liên kết:",
     "withdrawal_method": "cài đặt phương thức rút tiền",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "Cài đặt AI",
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
-    "sales_assistant": "Trợ lý bán hàng",
+    "sales_assistant": "Trí tuệ vận hành",
     "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
     "invitation_bonus": "Tiền thưởng mời",
     "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "Danh tính",
+    "quota": "Hạn ngạch"
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "Thêm khối mới",
     "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
     "text_editor": "Trình chỉnh sửa văn bản",
-    "main_floating_icon": "Biểu tượng nổi chính"
+    "main_floating_icon": "Biểu tượng nổi chính",
+    "recommended_template": "Mẫu bố cục được đề xuất",
+    "apply_this_template": "Chắc chắn bạn muốn áp dụng mẫu này không? Sau khi xác nhận, nó sẽ thay thế nội dung hiện tại. Vui lòng đảm bảo nội dung đã chỉnh sửa đáp ứng yêu cầu của bạn."
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "Tỷ lệ",
     "usdt_rate": "Tỷ giá USDT",
     "deposit_information": "Thông tin tiền gửi",
+    "exchange_rate_setting": "Cài đặt tỷ giá hối đoái",
     "branch_name": "Tên chi nhánh",
     "bank_account": "Tài khoản ngân hàng",
     "remark": "Nhận xét",

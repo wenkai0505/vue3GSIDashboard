@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "এজেন্ট অ্যাকাউন্ট",
+    "agent": "এজেন্ট",
     "general_agent": "মাস্টার অ্যাকাউন্ট",
     "money_report": "নগদ প্রতিবেদন",
     "user_report": "ব্যবহারকারীর প্রতিবেদন",
@@ -151,6 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_alt_tag": "অনুগ্রহ করে Alt tag লিখুন",
     "please_enter_the_image_url": "",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন:",
     "withdrawal_method": "উত্তোলন পদ্ধতি",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "sales_assistant": "",
+    "sales_assistant": "অপারেটর বুদ্ধিমত্তা",
     "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "সতর্কবার্তার ধরন",
     "id_type": "আইডির ধরন",
     "lock_time": "লক সময়",
-    "locked_account": "লক করা অ্যাকাউন্ট"
+    "locked_account": "লক করা অ্যাকাউন্ট",
+    "identity": "পরিচয়",
+    "quota": "কোটা"
   },
   "seo": {
     "head": "",
@@ -2008,6 +2011,7 @@ export default {
     "ratio": "হার",
     "usdt_rate": "USDT রেট",
     "deposit_information": "জমার তথ্য",
+    "exchange_rate_setting": "বিনিময় হার সেটিং",
     "branch_name": "শাখার নাম",
     "bank_account": "ব্যাংক অ্যাকাউন্ট",
     "remark": "মন্তব্য",

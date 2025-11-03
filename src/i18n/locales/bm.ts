@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Akaun Ejen",
+    "agent": "Agente",
     "general_agent": "Akaun Master",
     "money_report": "Laporan Tunai",
     "user_report": "Laporan Pengguna",
@@ -151,6 +151,7 @@ export default {
     "mobile": "Mudah Alih",
     "desktop": "Desktop",
     "please_enter_content": "Sila Masukkan Kandungan",
+    "please_enter_alt_tag": "Sila Masukkan Alt tag",
     "please_enter_the_image_url": "",
     "please_enter_link": "Sila masukkan pautan:",
     "withdrawal_method": "Kaedah Pengeluaran",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "Tetapan AI",
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
-    "sales_assistant": "Pembantu Jualan",
+    "sales_assistant": "Kecerdasan Operator",
     "ai_kol_post_schedule": "Jadual Siaran AI KOL",
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "Jenis Amaran",
     "id_type": "Jenis ID",
     "lock_time": "Waktu Kunci",
-    "locked_account": "Akaun Terkunci"
+    "locked_account": "Akaun Terkunci",
+    "identity": "Identidade",
+    "quota": "Cota"
   },
   "seo": {
     "head": "",
@@ -2008,6 +2011,7 @@ export default {
     "ratio": "Nisbah",
     "usdt_rate": "Kadar USDT",
     "deposit_information": "Maklumat Deposit",
+    "exchange_rate_setting": "设置汇率",
     "branch_name": "Nama Cawangan",
     "bank_account": "Akaun Bank",
     "remark": "Catatan",

@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "حساب الوكيل",
+    "agent": "وكيل",
     "general_agent": "الحساب الرئيسي",
     "money_report": "تقرير النقدية",
     "user_report": "تقرير المستخدم",
@@ -151,6 +151,7 @@ export default {
     "mobile": "جوال",
     "desktop": "سطح المكتب",
     "please_enter_content": "يرجى إدخال المحتوى",
+    "please_enter_alt_tag": "يرجى إدخال Alt tag",
     "please_enter_the_image_url": "",
     "please_enter_link": "يرجى إدخال الرابط:",
     "withdrawal_method": "طريقة السحب",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "إعدادات الذكاء الاصطناعي",
     "proxy_settings": "إعدادات الوكالة",
     "agent_report": "تقرير الوكيل",
-    "sales_assistant": "مساعد المبيعات",
+    "sales_assistant": "ذكاء المُشغّل",
     "ai_kol_post_schedule": "جدولة منشورات AI KOL",
     "invitation_bonus": "مكافأة الدعوة",
     "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "نوع التنبيه",
     "id_type": "نوع الهوية",
     "lock_time": "وقت القفل",
-    "locked_account": "الحساب المقفل"
+    "locked_account": "الحساب المقفل",
+    "identity": "الهوية",
+    "quota": "حصة"
   },
   "seo": {
     "head": "",
@@ -2006,6 +2009,7 @@ export default {
     "ratio": "النسبة",
     "usdt_rate": "سعر USDT",
     "deposit_information": "معلومات الإيداع",
+    "exchange_rate_setting": "إعداد سعر الصرف",
     "branch_name": "اسم الفرع",
     "bank_account": "رقم الحساب البنكي",
     "remark": "ملاحظة",

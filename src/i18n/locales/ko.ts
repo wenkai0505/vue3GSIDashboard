@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "대리점 계정",
+    "agent": "에이전트",
     "general_agent": "총판 계정",
     "money_report": "현금 보고서",
     "user_report": "사용자 보고서",
@@ -151,6 +151,7 @@ export default {
     "mobile": "모바일",
     "desktop": "데스크톱",
     "please_enter_content": "내용을 입력해주세요",
+    "please_enter_alt_tag": "Alt 태그를 입력하세요",
     "please_enter_the_image_url": "이미지 URL을 입력하세요",
     "please_enter_link": "링크를 입력하세요:",
     "withdrawal_method": "출금 방법",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "AI 설정",
     "proxy_settings": "프록시 설정",
     "agent_report": "대리점 보고서",
-    "sales_assistant": "영업 도우미",
+    "sales_assistant": "운영 인텔리전스",
     "ai_kol_post_schedule": "AI KOL 게시물 예약",
     "invitation_bonus": "초대 보너스",
     "invitation_bonus_settings": "초대 보너스 설정",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "팀 손익",
     "team_profit_rate": "팀 손익 비율",
     "team_activity_bonus": "팀 이벤트 보너스",
-    "order_quantity": "베팅 수"
+    "order_quantity": "베팅 수",
+    "identity": "신원",
+    "quota": "할당량"
   },
   "seo": {
     "head": "head 영역 사용자 지정 코드",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "블록 추가",
     "click_or_drag_to_add": "클릭하거나 드래그하여 추가",
     "text_editor": "텍스트 편집기",
-    "main_floating_icon": "메인 플로팅 아이콘"
+    "main_floating_icon": "메인 플로팅 아이콘",
+    "recommended_template": "추천 템플릿",
+    "apply_this_template": "이 템플릿을 적용하시겠습니까? 확인 후 현재 내용을 덮어씁니다. 편집된 내용이 요구 사항에 맞는지 확인하세요."
   },
   "action_type": {
     "deposit": "입금",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "환율 설정",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

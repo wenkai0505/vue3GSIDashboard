@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "Ahente",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_alt_tag": "",
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -593,7 +594,7 @@ export default {
     "ai_settings": "AI mga setting",
     "proxy_settings": "",
     "agent_report": "",
-    "sales_assistant": "",
+    "sales_assistant": "Katalinuhan sa Operasyon",
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
@@ -1397,7 +1398,9 @@ export default {
     "alarm_type": "",
     "id_type": "Uri ng ID",
     "lock_time": "Oras ng Pag-lock",
-    "locked_account": "Nakalock na Account"
+    "locked_account": "Nakalock na Account",
+    "identity": "Pagkakakilanlan",
+    "quota": "Quota"
   },
   "seo": {
     "head": "",
@@ -2006,6 +2009,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "Pagtatakda ng rate ng palitan",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

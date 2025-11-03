@@ -10,12 +10,7 @@
       <div class="product-grid" :style="{ 'grid-template-columns': `repeat(${payload.row_show ?? 2}, 1fr)` }">
         <div v-for="product in displayProductList" :key="product.product_code" class="product-item">
           <div class="img-container">
-            <img
-              :src="product.img"
-              :alt="product.product_name"
-              class="product-img"
-              @error="setCustomPageDefaultGameImg"
-            />
+            <img :src="product.img" :alt="product.product_name" class="product-img" @error="setDefaultProductImg" />
           </div>
           <!-- <div class="product-name">{{ product.product_name }}</div> -->
         </div>
@@ -29,7 +24,7 @@
       <div class="game-grid" :style="{ 'grid-template-columns': `repeat(${payload.row_show ?? 2}, 1fr)` }">
         <div v-for="game in displayGamesList" :key="game.game_id" class="game-item">
           <div class="img-container">
-            <img :src="game.img" :alt="game.game_code" class="game-img" @error="setCustomPageDefaultGameImg" />
+            <img :src="game.img" :alt="game.game_code" class="game-img" @error="setDefaultGameImg" />
           </div>
           <!-- <div class="game-name">{{ game.game_name }}</div> -->
         </div>
@@ -37,8 +32,6 @@
     </div>
     <div v-else class="page-component-item-game-entrance">
       <q-img
-        v-for="item in 9"
-        :key="item"
         :src="cmsCustomPage(CMS_PAGE_COMPONENT_TYPE.ImageName[CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE])"
         class="page-component-item-game-entrance-img"
       ></q-img>
@@ -68,8 +61,7 @@
   })
 
   const { getLanguage } = useLanguage()
-  const { cmsCustomPage, getGamePublicImg, setCustomPageDefaultGameImg, getProductImg, setDefaultProductImg } =
-    useImage()
+  const { cmsCustomPage, getGamePublicImg, setDefaultGameImg, getProductImg, setDefaultProductImg } = useImage()
   const queryStore = useQueryStore()
   const { envData } = useEnv()
   const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
@@ -267,10 +259,10 @@
     }
   }
   .page-component-item-game-entrance {
-    @apply grid grid-cols-3 gap-1.5;
+    // @apply grid grid-cols-3 gap-1.5;
 
-    .page-component-item-game-entrance-img {
-      box-shadow: 0px 0px 16px 0px #0000001a;
-    }
+    // .page-component-item-game-entrance-img {
+    //   box-shadow: 0px 0px 16px 0px #0000001a;
+    // }
   }
 </style>

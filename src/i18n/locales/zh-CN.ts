@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "代理帐号管理",
+    "agent": "代理",
     "general_agent": "总代帐号管理",
     "money_report": "现金报表",
     "user_report": "会员管理",
@@ -151,6 +151,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_alt_tag": "请输入Alt tag",
     "please_enter_the_image_url": "请输入图片网址",
     "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "AI 設定",
     "proxy_settings": "代理设置",
     "agent_report": "代理報表",
-    "sales_assistant": "销售助手",
+    "sales_assistant": "Operator Intelligence",
     "ai_kol_post_schedule": "AI KOL贴文排程",
     "invitation_bonus": "邀请礼金",
     "invitation_bonus_settings": "邀请礼金设置",
@@ -755,7 +756,7 @@ export default {
     "product_setting": "产品设定",
     "available_currencies": "可开币别",
     "add_new_payment": "新增支付",
-    "currency_limit_deposit_information": "币别及限额、存款资讯",
+    "currency_limit_deposit_information": "币别及限额、资讯",
     "effective_betting": "有效投注门槛及奖金",
     "rebate_ratio": "返水比例设置，会员平台盈利(输钱)*返水%",
     "single_commission_limit": "单次结算佣金上限",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "团队盈亏",
     "team_profit_rate": "团队盈亏比",
     "team_activity_bonus": "团队活动奖金",
-    "order_quantity": "注单量"
+    "order_quantity": "注单量",
+    "identity": "身份",
+    "quota": "额度"
   },
   "seo": {
     "head": "head区块自定义代码",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "新增区块",
     "click_or_drag_to_add": "点击或拖曳即可新增",
     "text_editor": "文字编辑器",
-    "main_floating_icon": "主悬浮图标"
+    "main_floating_icon": "主悬浮图标",
+    "recommended_template": "推荐版型",
+    "apply_this_template": "是否套用此版型，確認後將直接覆蓋當前內容。記得確認編輯內容是否符合需求。"
   },
   "action_type": {
     "deposit": "存款",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "依比率",
     "usdt_rate": "泰达币率",
     "deposit_information": "存款资讯",
+    "exchange_rate_setting": "匯率設定",
     "branch_name": "分行名称",
     "bank_account": "银行账号",
     "remark": "备注",

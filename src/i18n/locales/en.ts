@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Agent Account",
+    "agent": "Agent",
     "general_agent": "Master Account",
     "money_report": "Cash Report",
     "user_report": "User Report",
@@ -151,6 +151,7 @@ export default {
     "mobile": "Mobile",
     "desktop": "Desktop",
     "please_enter_content": "Please Enter Content",
+    "please_enter_alt_tag": "Please Enter Alt Tag",
     "please_enter_the_image_url": "Please enter the image URL",
     "please_enter_link": "Please enter the link:",
     "withdrawal_method": "Withdrawal Method",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "AI settings",
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
-    "sales_assistant": "Sales Assistant",
+    "sales_assistant": "Operator Intelligence",
     "ai_kol_post_schedule": "AI KOL Post Schedule",
     "invitation_bonus": "Invitation Bonus",
     "invitation_bonus_settings": "Invitation Bonus Settings",
@@ -755,7 +756,7 @@ export default {
     "product_setting": "Product setting",
     "available_currencies": "Available currencies",
     "add_new_payment": "Add new payment",
-    "currency_limit_deposit_information": "Currency and limit, deposit information",
+    "currency_limit_deposit_information": "Currency and limit, information",
     "effective_betting": "Effective betting thresholds and bonuses",
     "rebate_ratio": "Rebate Percentage Settings, Member Platform Profit (Loss) * Rebate %",
     "single_commission_limit": "Single settlement commission limit",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "Team profit and loss",
     "team_profit_rate": "Team profit and loss ratio",
     "team_activity_bonus": "Team activity bonus",
-    "order_quantity": "Bet quantity"
+    "order_quantity": "Bet quantity",
+    "identity": "Identity",
+    "quota": "Quota"
   },
   "seo": {
     "head": "Custom Code in Head Section",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "Add Block",
     "click_or_drag_to_add": "Click or drag to add",
     "text_editor": "Text Editor",
-    "main_floating_icon": "Main floating icon"
+    "main_floating_icon": "Main floating icon",
+    "recommended_template": "Recommended Template",
+    "apply_this_template": "Do you want to apply this template? After confirmation, it will directly overwrite the current content. Please make sure the edited content meets your needs."
   },
   "action_type": {
     "deposit": "deposit",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "Ratio",
     "usdt_rate": "USDT Rate",
     "deposit_information": "Deposit Information",
+    "exchange_rate_setting": "Exchange Rate Setting",
     "branch_name": "Branch Name",
     "bank_account": "Bank Account",
     "remark": "Remark",
@@ -3009,14 +3015,14 @@ export default {
   },
   "main_menu": {
     "ai_tools": "AI Tools",
-    "cash_flow": "Financial Management",
+    "cash_flow": "Cash Flow",
     "member_management": "Member",
     "affiliate": "Affiliate",
     "promotions": "Promotions",
     "records": "Records",
     "cms": "CMS",
-    "settings": "System Settings",
-    "documents": "Document Center",
+    "settings": "Settings",
+    "documents": "Documents",
     "home": "Home"
   }
 };

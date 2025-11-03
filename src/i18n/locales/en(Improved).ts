@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "Authorized Agent",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -151,6 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+    "please_enter_alt_tag": "",
     "please_enter_the_image_url": "Enter the image link",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "Personal Identity",
+    "quota": "Allocation Quota"
   },
   "seo": {
     "head": "Custom Code for Head Block",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "Add a New Section",
     "click_or_drag_to_add": "Click or drag to create",
     "text_editor": "Rich Text Editor",
-    "main_floating_icon": ""
+    "main_floating_icon": "",
+    "recommended_template": "Recommended Layout",
+    "apply_this_template": "Are you sure you want to apply this layout? It will overwrite the current content. Be sure to check if the edited content meets your requirements."
   },
   "action_type": {
     "deposit": "",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "Exchange Rate Configuration",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

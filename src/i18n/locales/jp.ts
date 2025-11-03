@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "代理アカウント管理",
+    "agent": "エージェント",
     "general_agent": "総代理アカウント管理",
     "money_report": "現金報告書",
     "user_report": "会員管理",
@@ -151,6 +151,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_alt_tag": "Alt tag を入力",
     "please_enter_the_image_url": "画像URLを入力してください",
     "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",
@@ -594,7 +595,7 @@ export default {
     "ai_settings": "AI設定",
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
-    "sales_assistant": "セールスアシスタント",
+    "sales_assistant": "運用インテリジェンス",
     "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
     "invitation_bonus": "招待ボーナス",
     "invitation_bonus_settings": "招待ボーナス設定",
@@ -755,7 +756,7 @@ export default {
     "product_setting": "製品設定",
     "available_currencies": "通貨種別を開始できます",
     "add_new_payment": "新規支払い",
-    "currency_limit_deposit_information": "通貨種別と制限額、入金情報",
+    "currency_limit_deposit_information": "通貨種別と制限額、情報",
     "effective_betting": "有効なベット閾値とボーナス",
     "rebate_ratio": "リベート割合設定、メンバープラットフォームの利益（損失）* リベート%",
     "single_commission_limit": "一度の清算の最高コミッション上限",
@@ -1412,7 +1413,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "身分",
+    "quota": "割り当て"
   },
   "seo": {
     "head": "headセクションのカスタムコード",
@@ -1578,7 +1581,9 @@ export default {
     "add_block": "新しいブロックを追加",
     "click_or_drag_to_add": "クリックまたはドラッグして追加",
     "text_editor": "テキストエディタ",
-    "main_floating_icon": "メインフローティングアイコン"
+    "main_floating_icon": "メインフローティングアイコン",
+    "recommended_template": "おすすめのテンプレート",
+    "apply_this_template": "このテンプレートを適用しますか？確認後、現在の内容が上書きされます。編集内容が要件に合っているか確認してください。"
   },
   "action_type": {
     "deposit": "入金",
@@ -2023,6 +2028,7 @@ export default {
     "ratio": "比率に基づく",
     "usdt_rate": "USDTレート",
     "deposit_information": "入金情報",
+    "exchange_rate_setting": "為替レート設定",
     "branch_name": "支店名",
     "bank_account": "銀行口座番号",
     "remark": "備考",
