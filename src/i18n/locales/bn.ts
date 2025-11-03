@@ -151,10 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
-<<<<<<< HEAD
-=======
     "please_enter_alt_tag": "অনুগ্রহ করে Alt tag লিখুন",
->>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন:",
     "withdrawal_method": "উত্তোলন পদ্ধতি",
@@ -618,11 +615,6 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC যাচাই",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "ဗီဒီယိုငွေကြေးအလှည့်အပြောင်းအဆင့်များ",
-    "payment_type_management": "ငွေပေးချေမှုအမျိုးအစားစီမံခန့်ခွဲမှု",
-    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
-=======
     "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
@@ -633,7 +625,6 @@ export default {
     "page_management": "পৃষ্ঠা ব্যবস্থাপনা",
     "remark_settings": "মন্তব্য সেটিংস",
     "website_information_settings": "ওয়েবসাইট তথ্য সেটিংস"
->>>>>>> main
   },
   "btn": {
     "query": "প্যারাম",
@@ -1425,23 +1416,6 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
-<<<<<<< HEAD
-  "seo": {
-    "head": "",
-    "body_start": "",
-    "body_end": "",
-    "event_homepage": "",
-    "event_deposit": "",
-    "global": "",
-    "warning_text": "",
-    "website_title": "",
-    "website_description": "",
-    "website_thumbnail": "",
-    "seo_configuration": "",
-    "seo_configuration_reminder": ""
-  },
-=======
->>>>>>> main
   "message": {
     "success": "সফল হয়েছে",
     "edit_success": "সম্পাদনা সফল হয়েছে",
@@ -1909,11 +1883,8 @@ export default {
     "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
     "error_code_332001": "",
     "error_code_332002": "",
-<<<<<<< HEAD
-=======
     "error_code_334002": "",
     "error_code_334005": "",
->>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2026,11 +1997,7 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "লেনদেনের ধরন",
-<<<<<<< HEAD
-    "bank_transfer": "ဘဏ်လွှဲပြောင်းမှု",
-=======
     "bank_transfer": "ব্যাংক স্থানান্তর",
->>>>>>> main
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -2166,16 +2133,6 @@ export default {
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
     "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
-<<<<<<< HEAD
-    "deposit_type": "အပ်ငွေအမျိုးအစား",
-    "withdrawal_type": "ထုတ်ယူမှုအမျိုးအစား",
-    "third_party_payment": "သုံးစွဲသူသုံးစွဲမှု",
-    "crypto_transfer": "ကရစ်ပတိုငွေပြောင်းလဲမှု",
-    "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
-    "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
-    "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
-    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
-=======
     "deposit_type": "জমা প্রকার",
     "withdrawal_type": "প্রত্যাহার প্রকার",
     "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
@@ -2184,7 +2141,6 @@ export default {
     "gateway_info": "গেটওয়ে তথ্য",
     "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
     "crypto_channel": "ক্রিপ্টো চ্যানেল"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2958,8 +2914,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3053,6 +3007,5 @@ export default {
     "settings": "সিস্টেম সেটিংস",
     "documents": "নথি কেন্দ্র",
     "home": "হোম"
->>>>>>> main
   }
 };

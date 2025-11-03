@@ -618,9 +618,6 @@ export default {
     "kyc_verification": "KYC Verification",
     "crypto_exchange_rate_settings": "Crypto Rate Settings",
     "payment_type_management": "Payment Type Management",
-<<<<<<< HEAD
-    "cash_flow_merchant_management": "Cash Flow Merchant Management"
-=======
     "cash_flow_merchant_management": "Cash Flow Merchant Management",
     "team_agent_report": "Agent Report",
     "self_data": "own data",
@@ -632,7 +629,6 @@ export default {
     "page_management": "Page Management",
     "remark_settings": "Remark Settings",
     "website_information_settings": "Website Information Settings"
->>>>>>> main
   },
   "btn": {
     "query": "params",
@@ -1585,13 +1581,9 @@ export default {
     "add_block": "Add Block",
     "click_or_drag_to_add": "Click or drag to add",
     "text_editor": "Text Editor",
-<<<<<<< HEAD
-    "main_floating_icon": "Main floating icon"
-=======
     "main_floating_icon": "Main floating icon",
     "recommended_template": "Recommended Template",
     "apply_this_template": "Do you want to apply this template? After confirmation, it will directly overwrite the current content. Please make sure the edited content meets your needs."
->>>>>>> main
   },
   "action_type": {
     "deposit": "deposit",
@@ -2939,8 +2931,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "The number of KYC images has reached the upper limit",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "The first deposit amount does not meet the requirements",
     "P_WITHDRAWAL_DISABLED": "Members cannot withdraw"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3034,6 +3024,5 @@ export default {
     "settings": "Settings",
     "documents": "Documents",
     "home": "Home"
->>>>>>> main
   }
 };

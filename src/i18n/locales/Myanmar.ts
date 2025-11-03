@@ -151,10 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
-<<<<<<< HEAD
-=======
     "please_enter_alt_tag": "",
->>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -619,10 +616,6 @@ export default {
     "tracking_code_configuration": "",
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
-<<<<<<< HEAD
-    "payment_type_management": "Pamamahala ng Uri ng Bayad",
-    "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant"
-=======
     "payment_type_management": "",
     "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant",
     "history_records": "",
@@ -632,7 +625,6 @@ export default {
     "page_management": "",
     "remark_settings": "",
     "website_information_settings": ""
->>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1424,23 +1416,6 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
-<<<<<<< HEAD
-  "seo": {
-    "head": "",
-    "body_start": "",
-    "body_end": "",
-    "event_homepage": "",
-    "event_deposit": "",
-    "global": "",
-    "warning_text": "",
-    "website_title": "",
-    "website_description": "",
-    "website_thumbnail": "",
-    "seo_configuration": "",
-    "seo_configuration_reminder": ""
-  },
-=======
->>>>>>> main
   "message": {
     "success": "",
     "edit_success": "",
@@ -1907,11 +1882,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong.",
     "error_code_332002": "Mangyaring suriin muli pagkatapos makumpleto ang pag-aayos.",
-<<<<<<< HEAD
-=======
     "error_code_334002": "တူညီသောငွေပေးချေမှုစီးဆင်းမှုနှင့် တူညီသောချန်နယ်နံပါတ်ကို ထပ်ခါတလဲလဲ ထည့်၍မရပါ။",
     "error_code_334005": "တူညီသောငွေပေးချေမှုဆက်တင်များ (သုံးပါတီ/အတုသုံးပါတီသုံးပါတီ) ရှိနှင့်ပြီးဖြစ်သည်။",
->>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2941,8 +2913,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ပုံအရေအတွက်သည် အထက်ကန့်သတ်ချက်သို့ ရောက်ရှိသွားပါပြီ။",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။",
     "P_WITHDRAWAL_DISABLED": "အဖွဲ့ဝင်များသည် ငွေဖြည့်၍မရပါ။"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3036,6 +3006,5 @@ export default {
     "settings": "",
     "documents": "",
     "home": ""
->>>>>>> main
   }
 };

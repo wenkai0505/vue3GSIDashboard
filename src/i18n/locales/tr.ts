@@ -151,10 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
-<<<<<<< HEAD
-=======
     "please_enter_alt_tag": "",
->>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -618,9 +615,6 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": ""
-=======
     "crypto_exchange_rate_settings": "क्रिप्टोक्यूरेंसी विनिमय दर सेटिंग्स",
     "payment_type_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "नकद प्रवाह व्यापारी प्रबंधन",
@@ -631,7 +625,6 @@ export default {
     "page_management": "",
     "remark_settings": "",
     "website_information_settings": ""
->>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1423,23 +1416,6 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
-<<<<<<< HEAD
-  "seo": {
-    "head": "",
-    "body_start": "",
-    "body_end": "",
-    "event_homepage": "",
-    "event_deposit": "",
-    "global": "",
-    "warning_text": "",
-    "website_title": "",
-    "website_description": "",
-    "website_thumbnail": "",
-    "seo_configuration": "",
-    "seo_configuration_reminder": ""
-  },
-=======
->>>>>>> main
   "message": {
     "success": "",
     "edit_success": "",
@@ -2017,6 +1993,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
+    "bank_transfer": "",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2151,9 +2128,6 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
-<<<<<<< HEAD
-    "withdraw_enabled": ""
-=======
     "withdraw_enabled": "",
     "deposit_type": "",
     "withdrawal_type": "",
@@ -2163,7 +2137,6 @@ export default {
     "gateway_info": "",
     "third_party_channel": "",
     "crypto_channel": ""
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2930,8 +2903,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3025,6 +2996,5 @@ export default {
     "settings": "",
     "documents": "",
     "home": ""
->>>>>>> main
   }
 };

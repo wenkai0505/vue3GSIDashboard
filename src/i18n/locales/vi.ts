@@ -617,10 +617,6 @@ export default {
     "tracking_code_configuration": "Cấu hình mã theo dõi",
     "kyc_verification": "Xác minh KYC",
     "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử",
-<<<<<<< HEAD
-    "payment_type_management": "결제 유형 관리",
-    "cash_flow_merchant_management": "현금 흐름 상인 관리"
-=======
     "payment_type_management": "Quản lý loại hình thanh toán",
     "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân",
     "team_agent_report": "",
@@ -633,7 +629,6 @@ export default {
     "page_management": "Quản lý trang",
     "remark_settings": "Cài đặt ghi chú",
     "website_information_settings": "Cài đặt thông tin trang web"
->>>>>>> main
   },
   "btn": {
     "query": "thông số",
@@ -1458,13 +1453,8 @@ export default {
     "agent_quota_no_balance": "Đại lý không đủ số dư. Không thể hoàn thành thao tác tín dụng.",
     "order_locked_successfully": "Đã khóa đơn hàng thành công",
     "confirm_delete?": "Xác nhận xóa?",
-<<<<<<< HEAD
-    "free_round_tip_s": "알림: 시스템 유지보수 또는 불안정한 연결이 발생하면 무료 스핀을 성공적으로 배포하지 못할 수 있습니다",
-    "free_round_tip_l": "알림: 상금 유형으로 무료 게임을 선택할 경우 시스템 유지보수 또는 불안정한 연결로 인해 무료 스핀을 성공적으로 배포하지 못할 수 있습니다"
-=======
     "free_round_tip_s": "Lưu ý: Nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
     "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công"
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1591,13 +1581,9 @@ export default {
     "add_block": "Thêm khối mới",
     "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
     "text_editor": "Trình chỉnh sửa văn bản",
-<<<<<<< HEAD
-    "main_floating_icon": "Biểu tượng nổi chính"
-=======
     "main_floating_icon": "Biểu tượng nổi chính",
     "recommended_template": "Mẫu bố cục được đề xuất",
     "apply_this_template": "Chắc chắn bạn muốn áp dụng mẫu này không? Sau khi xác nhận, nó sẽ thay thế nội dung hiện tại. Vui lòng đảm bảo nội dung đã chỉnh sửa đáp ứng yêu cầu của bạn."
->>>>>>> main
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2028,7 +2014,7 @@ export default {
     "deposit": "Tiền gửi",
     "withdrawal": "Rút tiền",
     "fund_method": "Loại giao dịch",
-    "bank_transfer": "은행 송금",
+    "bank_transfer": "Chuyển khoản ngân hàng",
     "qr_code": "Mã QR",
     "e_wallets": "Ví điện tử",
     "apple_pay": "Apple Pay",
@@ -2164,16 +2150,6 @@ export default {
     "agent_commission_ratio_setting": "Cài đặt tỷ lệ hoa hồng",
     "deposit_allowed": "Có thể nạp không",
     "withdraw_enabled": "Có thể rút không",
-<<<<<<< HEAD
-    "deposit_type": "입금 유형",
-    "withdrawal_type": "출금 유형",
-    "third_party_payment": "제3자 결제",
-    "crypto_transfer": "암호화폐 송금",
-    "crypto_third_party": "암호화폐 제3자",
-    "gateway_info": "게이트웨이 정보",
-    "third_party_channel": "제3자 채널",
-    "crypto_channel": "암호화폐 채널"
-=======
     "deposit_type": "Loại hình gửi tiền",
     "withdrawal_type": "Loại hình rút tiền",
     "third_party_payment": "Thanh toán bên thứ ba",
@@ -2182,7 +2158,6 @@ export default {
     "gateway_info": "Thông tin Cổng",
     "third_party_channel": "Kênh bên thứ ba",
     "crypto_channel": "Kênh tiền điện tử"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2956,8 +2931,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Số lượng hình ảnh KYC đã đạt đến giới hạn trên",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu",
     "P_WITHDRAWAL_DISABLED": "Thành viên không thể rút tiền"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3051,6 +3024,5 @@ export default {
     "settings": "Cài đặt hệ thống",
     "documents": "Trung tâm tài liệu",
     "home": "Trang chủ"
->>>>>>> main
   }
 };

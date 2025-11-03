@@ -615,11 +615,6 @@ export default {
     "seo_settings": "Configuración relacionada con SEO",
     "tracking_code_configuration": "Configuración del código de seguimiento",
     "kyc_verification": "Verificación KYC",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
-    "payment_type_management": "Gerenciamento de Tipos de Pagamento",
-    "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes"
-=======
     "crypto_exchange_rate_settings": "Gestão da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestión de Tipos de Pago",
     "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes",
@@ -630,7 +625,6 @@ export default {
     "page_management": "Gestión de páginas",
     "remark_settings": "Configuración de notas",
     "website_information_settings": "Configuración de información del sitio web"
->>>>>>> main
   },
   "btn": {
     "query": "parámetros",
@@ -1572,13 +1566,9 @@ export default {
     "add_block": "Añadir bloque",
     "click_or_drag_to_add": "Haz clic o arrastra para añadir",
     "text_editor": "Editor de texto",
-<<<<<<< HEAD
-    "main_floating_icon": "Icono flotante principal"
-=======
     "main_floating_icon": "Icono flotante principal",
     "recommended_template": "Plantilla recomendada",
     "apply_this_template": "¿Deseas aplicar esta plantilla? Al confirmar, sobrescribirá el contenido actual. Asegúrate de que el contenido editado cumpla con tus requisitos."
->>>>>>> main
   },
   "action_type": {
     "deposit": "Depósito",
@@ -2926,8 +2916,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "El número de imágenes KYC ha alcanzado el límite superior",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "El monto del primer depósito no cumple con los requisitos",
     "P_WITHDRAWAL_DISABLED": "Los miembros no pueden retirar"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3021,6 +3009,5 @@ export default {
     "settings": "Configuración del sistema",
     "documents": "Centro de documentos",
     "home": "Página de inicio"
->>>>>>> main
   }
 };

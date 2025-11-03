@@ -616,11 +616,6 @@ export default {
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
     "kyc_verification": "KYC যাচাই",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
-    "payment_type_management": "支払いタイプ管理",
-    "cash_flow_merchant_management": "キャッシュフロー商人管理"
-=======
     "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
     "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
     "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা",
@@ -634,7 +629,6 @@ export default {
     "page_management": "পৃষ্ঠা ব্যবস্থাপনা",
     "remark_settings": "মন্তব্য সেটিংস",
     "website_information_settings": "ওয়েবসাইট তথ্য সেটিংস"
->>>>>>> main
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1459,13 +1453,8 @@ export default {
     "agent_quota_no_balance": "এজেন্ট কোটার ব্যালেন্স নেই",
     "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
     "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?",
-<<<<<<< HEAD
-    "free_round_tip_s": "注意：システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります",
-    "free_round_tip_l": "注意：賞品タイプに無料ゲームを選択した場合、システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります"
-=======
     "free_round_tip_s": "",
     "free_round_tip_l": ""
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "একক দ্বারা সংশোধন",
@@ -1592,13 +1581,9 @@ export default {
     "add_block": "নতুন ব্লক যোগ করুন",
     "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
     "text_editor": "টেক্সট এডিটর",
-<<<<<<< HEAD
-    "main_floating_icon": "প্রধান ভাসমান আইকন"
-=======
     "main_floating_icon": "প্রধান ভাসমান আইকন",
     "recommended_template": "প্রস্তাবিত টেমপ্লেট",
     "apply_this_template": "আপনি কি এই টেমপ্লেটটি প্রয়োগ করতে চান? নিশ্চিত করার পর এটি বর্তমান বিষয়বস্তু সরাসরি প্রতিস্থাপন করবে। অনুগ্রহ করে সম্পাদিত বিষয়বস্তু আপনার প্রয়োজন অনুযায়ী রয়েছে কিনা তা নিশ্চিত করুন।"
->>>>>>> main
   },
   "action_type": {
     "deposit": "জমা",
@@ -2029,7 +2014,7 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "অর্থ পদ্ধতি",
-    "bank_transfer": "銀行振込",
+    "bank_transfer": "ব্যাংক স্থানান্তর",
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -2165,16 +2150,6 @@ export default {
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
     "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
-<<<<<<< HEAD
-    "deposit_type": "入金タイプ",
-    "withdrawal_type": "出金タイプ",
-    "third_party_payment": "サードパーティ決済",
-    "crypto_transfer": "暗号通貨振込",
-    "crypto_third_party": "暗号通貨のサードパーティ",
-    "gateway_info": "ゲートウェイ情報",
-    "third_party_channel": "サードパーティチャネル",
-    "crypto_channel": "暗号通貨チャネル"
-=======
     "deposit_type": "জমা প্রকার",
     "withdrawal_type": "প্রত্যাহার প্রকার",
     "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
@@ -2183,7 +2158,6 @@ export default {
     "gateway_info": "গেটওয়ে তথ্য",
     "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
     "crypto_channel": "ক্রিপ্টো চ্যানেল"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2912,17 +2886,6 @@ export default {
     "GS1APIErrorCode": "বাহ্যিক GS1 API কল করা ব্যর্থ হয়েছে",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "অধস্তন সদস্যের এজেন্ট কোটা অপর্যাপ্ত",
     "BAD_REQUEST": "অনুরোধ ত্রুটি",
-<<<<<<< HEAD
-    "INVALID_PAYLOAD": "অবৈধ পেলোড",
-    "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই",
-    "INVALID_TOKEN": "অবৈধ টোকেন",
-    "RESOURCE_LOCKED": "রিসোর্স লক করা আছে",
-    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
-    "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান পরীক্ষা",
-    "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ জমার পরিমাণ: অনুমোদিত সীমা অতিক্রম করেছে",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
-=======
     "INVALID_PAYLOAD": "লোড অবৈধ",
     "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই।",
     "INVALID_TOKEN": "অবৈধ টোকেন",
@@ -2932,7 +2895,6 @@ export default {
     "P_MAX_IMAGE_QUANTITY": "আপলোড করা ছবির সর্বোচ্চ সংখ্যা",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ জমার পরিমাণ: অনুমোদিত সীমা অতিক্রম করে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "পর্যাপ্ত সংখ্যক সদস্য যাচাই করা হয়নি এবং ক্যাপচা সমাধান করা হয়েছে",
->>>>>>> main
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
     "CODE_DATABASE_ABNORMAL": "ডেটা অসঙ্গতি",
     "CODE_DATABASE_NOT_FIND_DATA": "ডেটা বিদ্যমান নেই",
@@ -2969,8 +2931,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ছবির সংখ্যা ঊর্ধ্বসীমায় পৌঁছেছে",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না",
     "P_WITHDRAWAL_DISABLED": "সদস্যরা উত্তোলন করতে পারবেন না"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3064,6 +3024,5 @@ export default {
     "settings": "সিস্টেম সেটিংস",
     "documents": "নথি কেন্দ্র",
     "home": "হোম"
->>>>>>> main
   }
 };

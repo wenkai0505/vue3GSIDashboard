@@ -615,11 +615,6 @@ export default {
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",
     "kyc_verification": "Verificação KYC",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "Tetapan Kadar Pertukaran Kripto",
-    "payment_type_management": "Pengurusan Jenis Pembayaran",
-    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang"
-=======
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
     "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes",
@@ -630,7 +625,6 @@ export default {
     "page_management": "Gerenciamento de páginas",
     "remark_settings": "Configuração de observações",
     "website_information_settings": "Configuração de informações do site"
->>>>>>> main
   },
   "btn": {
     "query": "parâmetros",
@@ -1572,13 +1566,9 @@ export default {
     "add_block": "Adicionar bloco",
     "click_or_drag_to_add": "Clique ou arraste para adicionar",
     "text_editor": "Editor de texto",
-<<<<<<< HEAD
-    "main_floating_icon": "Ícone flutuante principal"
-=======
     "main_floating_icon": "Ícone flutuante principal",
     "recommended_template": "Modelo recomendado",
     "apply_this_template": "Deseja aplicar este modelo? Após a confirmação, ele substituirá o conteúdo atual. Certifique-se de que o conteúdo editado atenda às suas necessidades."
->>>>>>> main
   },
   "action_type": {
     "deposit": "depositar",
@@ -2926,8 +2916,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "O número de imagens KYC atingiu o limite superior",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "O valor do primeiro depósito não atende aos requisitos",
     "P_WITHDRAWAL_DISABLED": "Os membros não podem sacar"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3021,6 +3009,5 @@ export default {
     "settings": "Configurações do sistema",
     "documents": "Centro de documentos",
     "home": "Inicial"
->>>>>>> main
   }
 };

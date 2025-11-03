@@ -151,10 +151,7 @@ export default {
     "mobile": "मोबाइल",
     "desktop": "डेस्कटॉप",
     "please_enter_content": "कृपया सामग्री दर्ज करें",
-<<<<<<< HEAD
-=======
     "please_enter_alt_tag": "कृपया Alt टैग दर्ज करें",
->>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "कृपया लिंक दर्ज करें",
     "withdrawal_method": "निकासी विधि",
@@ -618,9 +615,6 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC सत्यापन",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": ""
-=======
     "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "history_records": "ऐतिहासिक रिकॉर्ड",
@@ -630,7 +624,6 @@ export default {
     "page_management": "पृष्ठ प्रबंधन",
     "remark_settings": "टिप्पणी सेटिंग्स",
     "website_information_settings": "वेबसाइट जानकारी सेटिंग्स"
->>>>>>> main
   },
   "btn": {
     "query": "क्वेरी",
@@ -1422,23 +1415,6 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
-<<<<<<< HEAD
-  "seo": {
-    "head": "",
-    "body_start": "",
-    "body_end": "",
-    "event_homepage": "",
-    "event_deposit": "",
-    "global": "",
-    "warning_text": "",
-    "website_title": "",
-    "website_description": "",
-    "website_thumbnail": "",
-    "seo_configuration": "",
-    "seo_configuration_reminder": ""
-  },
-=======
->>>>>>> main
   "message": {
     "success": "सफल",
     "edit_success": "संपादन सफल",
@@ -2016,10 +1992,7 @@ export default {
     "deposit": "जमा करें",
     "withdrawal": "निकासी",
     "fund_method": "निधि विधि",
-<<<<<<< HEAD
-=======
     "bank_transfer": "การโอนเงินผ่านธนาคาร",
->>>>>>> main
     "qr_code": "क्यूआर कोड",
     "e_wallets": "ई-वॉलेट्स",
     "apple_pay": "एप्पल पे",
@@ -2154,9 +2127,6 @@ export default {
     "realtime": "रीयल-टाइम",
     "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
     "deposit_allowed": "जमा किया जा सकता है या नहीं",
-<<<<<<< HEAD
-    "withdraw_enabled": "देय किया जा सकता है या नहीं"
-=======
     "withdraw_enabled": "देय किया जा सकता है या नहीं",
     "deposit_type": "ประเภทการฝากเงิน",
     "withdrawal_type": "ประเภทการถอนเงิน",
@@ -2166,7 +2136,6 @@ export default {
     "gateway_info": "ข้อมูลเกตเวย์",
     "third_party_channel": "ช่องทางบุคคลที่สาม",
     "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",
@@ -2933,8 +2902,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3028,6 +2995,5 @@ export default {
     "settings": "सिस्टम सेटिंग्स",
     "documents": "दस्तावेज़ केंद्र",
     "home": "मुखपृष्ठ"
->>>>>>> main
   }
 };

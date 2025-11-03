@@ -616,11 +616,6 @@ export default {
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",
     "kyc_verification": "การยืนยัน KYC",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "",
-    "payment_type_management": "Quản lý loại hình thanh toán",
-    "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân"
-=======
     "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
     "payment_type_management": "การจัดการประเภทการชำระเงิน",
     "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า",
@@ -634,7 +629,6 @@ export default {
     "page_management": "การจัดการหน้า",
     "remark_settings": "การตั้งค่าหมายเหตุ",
     "website_information_settings": "การตั้งค่าข้อมูลเว็บไซต์"
->>>>>>> main
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1459,13 +1453,8 @@ export default {
     "agent_quota_no_balance": "ตัวแทนมียอดคงเหลือไม่เพียงพอ ไม่สามารถดำเนินการเครดิตได้",
     "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว",
     "confirm_delete?": "ยืนยันการลบ?",
-<<<<<<< HEAD
-    "free_round_tip_s": "Lưu ý: Nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
-    "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công"
-=======
     "free_round_tip_s": "",
     "free_round_tip_l": ""
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1592,13 +1581,9 @@ export default {
     "add_block": "เพิ่มบล็อก",
     "click_or_drag_to_add": "คลิกหรือลากเพื่อเพิ่ม",
     "text_editor": "เครื่องมือแก้ไขข้อความ",
-<<<<<<< HEAD
-    "main_floating_icon": "ไอคอนลอยหลัก"
-=======
     "main_floating_icon": "ไอคอนลอยหลัก",
     "recommended_template": "เทมเพลตที่แนะนำ",
     "apply_this_template": "คุณต้องการใช้เทมเพลตนี้หรือไม่? หลังจากยืนยันจะทับเนื้อหาปัจจุบัน โปรดตรวจสอบว่าเนื้อหาที่แก้ไขตรงตามความต้องการของคุณหรือไม่"
->>>>>>> main
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -2946,8 +2931,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "จำนวนภาพ KYC ถึงขีดจำกัดสูงสุดแล้ว",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "จำนวนเงินฝากครั้งแรกไม่ตรงตามข้อกำหนด",
     "P_WITHDRAWAL_DISABLED": "สมาชิกไม่สามารถถอนเงินได้"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3041,6 +3024,5 @@ export default {
     "settings": "การตั้งค่าระบบ",
     "documents": "ศูนย์เอกสาร",
     "home": "หน้าหลัก"
->>>>>>> main
   }
 };

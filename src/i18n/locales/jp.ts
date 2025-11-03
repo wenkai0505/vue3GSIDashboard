@@ -617,10 +617,6 @@ export default {
     "tracking_code_configuration": "トラッキングコード設定",
     "kyc_verification": "KYC認証",
     "crypto_exchange_rate_settings": "仮想通貨の為替レート設定",
-<<<<<<< HEAD
-    "payment_type_management": "การจัดการประเภทการชำระเงิน",
-    "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า"
-=======
     "payment_type_management": "支払いタイプ管理",
     "cash_flow_merchant_management": "キャッシュフロー商人管理",
     "team_agent_report": "",
@@ -633,7 +629,6 @@ export default {
     "page_management": "ページ管理",
     "remark_settings": "備考設定",
     "website_information_settings": "ウェブサイト情報設定"
->>>>>>> main
   },
   "btn": {
     "query": "フィルター",
@@ -1458,13 +1453,8 @@ export default {
     "agent_quota_no_balance": "エージェントの残高が不足しているため、クレジット操作を完了できません。",
     "order_locked_successfully": "ロックが成功しました",
     "confirm_delete?": "削除してもよろしいですか？",
-<<<<<<< HEAD
-    "free_round_tip_s": "แจ้งเตือน: หากพบการบำรุงรักษาระบบหรือการเชื่อมต่อไม่เสถียร การหมุนฟรีอาจไม่สามารถแจกจ่ายได้สำเร็จ",
-    "free_round_tip_l": "แจ้งเตือน: เมื่อเลือกประเภทการจ่ายรางวัลเป็นเกมฟรี หากพบการบำรุงรักษาระบบหรือการเชื่อมต่อไม่เสถียร การหมุนฟรีอาจไม่สามารถแจกจ่ายได้สำเร็จ"
-=======
     "free_round_tip_s": "注意：システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります",
     "free_round_tip_l": "注意：賞品タイプに無料ゲームを選択した場合、システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります"
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1591,13 +1581,9 @@ export default {
     "add_block": "新しいブロックを追加",
     "click_or_drag_to_add": "クリックまたはドラッグして追加",
     "text_editor": "テキストエディタ",
-<<<<<<< HEAD
-    "main_floating_icon": "メインフローティングアイコン"
-=======
     "main_floating_icon": "メインフローティングアイコン",
     "recommended_template": "おすすめのテンプレート",
     "apply_this_template": "このテンプレートを適用しますか？確認後、現在の内容が上書きされます。編集内容が要件に合っているか確認してください。"
->>>>>>> main
   },
   "action_type": {
     "deposit": "入金",
@@ -2028,7 +2014,7 @@ export default {
     "deposit": "入金",
     "withdrawal": "出金",
     "fund_method": "決済タイプ",
-    "bank_transfer": "การโอนเงินผ่านธนาคาร",
+    "bank_transfer": "銀行振込",
     "qr_code": "QRコード",
     "e_wallets": "電子財布",
     "apple_pay": "Apple Pay",
@@ -2164,16 +2150,6 @@ export default {
     "agent_commission_ratio_setting": "手数料比率設定",
     "deposit_allowed": "入金可能か",
     "withdraw_enabled": "出金可能か",
-<<<<<<< HEAD
-    "deposit_type": "ประเภทการฝากเงิน",
-    "withdrawal_type": "ประเภทการถอนเงิน",
-    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
-    "crypto_transfer": "การโอนเงินดิจิทัล",
-    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
-    "gateway_info": "ข้อมูลเกตเวย์",
-    "third_party_channel": "ช่องทางบุคคลที่สาม",
-    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
-=======
     "deposit_type": "入金タイプ",
     "withdrawal_type": "出金タイプ",
     "third_party_payment": "サードパーティ決済",
@@ -2182,7 +2158,6 @@ export default {
     "gateway_info": "ゲートウェイ情報",
     "third_party_channel": "サードパーティチャネル",
     "crypto_channel": "暗号通貨チャネル"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2956,8 +2931,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC画像の数が上限に達しました",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "初回入金額が要件を満たしていません",
     "P_WITHDRAWAL_DISABLED": "会員は出金できません"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3051,6 +3024,5 @@ export default {
     "settings": "システム設定",
     "documents": "ドキュメントセンター",
     "home": "ホームページ"
->>>>>>> main
   }
 };

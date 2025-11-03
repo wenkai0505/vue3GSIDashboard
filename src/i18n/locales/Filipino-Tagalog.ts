@@ -151,10 +151,7 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
-<<<<<<< HEAD
-=======
     "please_enter_alt_tag": "",
->>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -618,9 +615,6 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": ""
-=======
     "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
     "payment_type_management": "ödeme türü yönetimi",
     "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
@@ -631,7 +625,6 @@ export default {
     "page_management": "Pengurusan Halaman",
     "remark_settings": "Tetapan Catatan",
     "website_information_settings": "Tetapan Maklumat Laman Web"
->>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1423,23 +1416,6 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
-<<<<<<< HEAD
-  "seo": {
-    "head": "",
-    "body_start": "",
-    "body_end": "",
-    "event_homepage": "",
-    "event_deposit": "",
-    "global": "",
-    "warning_text": "",
-    "website_title": "",
-    "website_description": "",
-    "website_thumbnail": "",
-    "seo_configuration": "",
-    "seo_configuration_reminder": ""
-  },
-=======
->>>>>>> main
   "message": {
     "success": "",
     "edit_success": "",
@@ -1905,11 +1881,8 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "",
     "error_code_332002": "",
-<<<<<<< HEAD
-=======
     "error_code_334002": "Ang parehong daloy ng pagbabayad at ang parehong numero ng channel ay hindi maaaring idagdag nang paulit-ulit",
     "error_code_334005": "Ang parehong uri ng mga setting ng pagbabayad (three-party/virtual currency three-party) ay mayroon na",
->>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2022,6 +1995,7 @@ export default {
     "deposit": "",
     "withdrawal": "",
     "fund_method": "",
+    "bank_transfer": "",
     "qr_code": "",
     "e_wallets": "",
     "apple_pay": "",
@@ -2156,9 +2130,6 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
-<<<<<<< HEAD
-    "withdraw_enabled": ""
-=======
     "withdraw_enabled": "",
     "deposit_type": "",
     "withdrawal_type": "",
@@ -2168,7 +2139,6 @@ export default {
     "gateway_info": "",
     "third_party_channel": "",
     "crypto_channel": ""
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2929,10 +2899,7 @@ export default {
     "TOTPNotEnabledErrorCode": "Hindi pinagana ang TOTP",
     "TOTPInvalidCodeErrorCode": "Error sa TOTP Code",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Naabot na ang limitasyon",
-<<<<<<< HEAD
-=======
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Ang halaga ng palitan ng virtual na pera na ito ay hindi pa naitakda, mangyaring makipag-ugnayan sa customer service",
->>>>>>> main
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "Di-wastong uri ng kahilingan",
@@ -2945,8 +2912,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Ang bilang ng mga larawan ng KYC ay umabot sa pinakamataas na limitasyon",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan",
     "P_WITHDRAWAL_DISABLED": "Ang mga miyembro ay hindi maaaring magwithdraw"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3040,6 +3005,5 @@ export default {
     "settings": "Mga setting ng sistema",
     "documents": "Sentro ng dokumentো",
     "home": ""
->>>>>>> main
   }
 };

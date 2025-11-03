@@ -618,9 +618,6 @@ export default {
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings",
     "payment_type_management": "Management of Payment Types",
-<<<<<<< HEAD
-    "cash_flow_merchant_management": "Management of Merchant Cash Flow"
-=======
     "cash_flow_merchant_management": "Management of Merchant Cash Flow",
     "team_agent_report": "",
     "self_data": "",
@@ -632,7 +629,6 @@ export default {
     "page_management": "",
     "remark_settings": "",
     "website_information_settings": ""
->>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1585,13 +1581,9 @@ export default {
     "add_block": "Add a New Section",
     "click_or_drag_to_add": "Click or drag to create",
     "text_editor": "Rich Text Editor",
-<<<<<<< HEAD
-    "main_floating_icon": ""
-=======
     "main_floating_icon": "",
     "recommended_template": "Recommended Layout",
     "apply_this_template": "Are you sure you want to apply this layout? It will overwrite the current content. Be sure to check if the edited content meets your requirements."
->>>>>>> main
   },
   "action_type": {
     "deposit": "",
@@ -2939,8 +2931,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3034,6 +3024,5 @@ export default {
     "settings": "",
     "documents": "",
     "home": ""
->>>>>>> main
   }
 };

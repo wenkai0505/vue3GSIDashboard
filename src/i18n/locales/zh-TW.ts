@@ -616,11 +616,6 @@ export default {
     "seo_settings": "SEO相關設定",
     "tracking_code_configuration": "追蹤代碼配置",
     "kyc_verification": "KYC驗證",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "虛擬貨幣匯率設定",
-    "payment_type_management": "支付類型管理",
-    "cash_flow_merchant_management": "金流商戶管理"
-=======
     "crypto_exchange_rate_settings": "虛擬貨幣出款匯率設定",
     "payment_type_management": "支付類型管理",
     "cash_flow_merchant_management": "金流商戶管理",
@@ -634,7 +629,6 @@ export default {
     "page_management": "頁面管理",
     "remark_settings": "備註設置",
     "website_information_settings": "網站資訊設定"
->>>>>>> main
   },
   "btn": {
     "query": "篩選",
@@ -1587,13 +1581,9 @@ export default {
     "add_block": "新增區塊",
     "click_or_drag_to_add": "點擊或拖曳即可新增",
     "text_editor": "文字編輯器",
-<<<<<<< HEAD
-    "main_floating_icon": "主懸浮icon"
-=======
     "main_floating_icon": "主懸浮icon",
     "recommended_template": "推薦版型",
     "apply_this_template": "是否套用此版型，確認後將直接覆蓋當前內容。記得確認編輯內容是否符合需求。"
->>>>>>> main
   },
   "action_type": {
     "deposit": "存款",
@@ -2162,15 +2152,9 @@ export default {
     "withdraw_enabled": "可否出款",
     "deposit_type": "存款類型",
     "withdrawal_type": "出款類型",
-<<<<<<< HEAD
-    "third_party_payment": "三方支付",
-    "crypto_transfer": "虛擬幣轉帳",
-    "crypto_third_party": "虛擬幣三方",
-=======
     "third_party_payment": "第三方支付",
     "crypto_transfer": "虛擬幣轉帳",
     "crypto_third_party": "虛擬幣三方支付",
->>>>>>> main
     "gateway_info": "金流商資訊",
     "third_party_channel": "第三方渠道",
     "crypto_channel": "虛擬貨幣渠道"
@@ -2947,8 +2931,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 圖片數量達到上限",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金額不符合要求",
     "P_WITHDRAWAL_DISABLED": "您的帳號暫時無法申請出款，請聯繫客服"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3042,6 +3024,5 @@ export default {
     "settings": "系統設定",
     "documents": "文件中心",
     "home": "首頁"
->>>>>>> main
   }
 };

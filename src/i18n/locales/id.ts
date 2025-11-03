@@ -615,11 +615,6 @@ export default {
     "seo_settings": "Pengaturan SEO",
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
     "kyc_verification": "Verifikasi KYC",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "",
-    "payment_type_management": "Gestión de Tipos de Pago",
-    "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes"
-=======
     "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestão de Tipos de Pago",
     "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang",
@@ -630,7 +625,6 @@ export default {
     "page_management": "Manajemen Halaman",
     "remark_settings": "Pengaturan Catatan",
     "website_information_settings": "Pengaturan Informasi Situs Web"
->>>>>>> main
   },
   "btn": {
     "query": "parameter",
@@ -1444,13 +1438,8 @@ export default {
     "agent_quota_no_balance": "Agen tidak memiliki saldo yang cukup. Tidak dapat menyelesaikan operasi kredit.",
     "order_locked_successfully": "Pesanan berhasil dikunci",
     "confirm_delete?": "Konfirmasi hapus?",
-<<<<<<< HEAD
-    "free_round_tip_s": "Recordatorio: Si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito",
-    "free_round_tip_l": "Recordatorio: Al seleccionar el tipo de premio como juego gratis, si hay mantenimiento del sistema o conexiones inestables, los giros gratis pueden no distribuirse con éxito"
-=======
     "free_round_tip_s": "Peringatan: Jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses",
     "free_round_tip_l": "Peringatan: Saat memilih jenis hadiah permainan gratis, jika terjadi pemeliharaan sistem atau koneksi tidak stabil, putaran gratis mungkin tidak dapat diberikan dengan sukses"
->>>>>>> main
   },
   "member_level": {
     "modify_by_single": "Perubahan Tunggal",
@@ -1577,13 +1566,9 @@ export default {
     "add_block": "Tambah Blok",
     "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
     "text_editor": "Editor Teks",
-<<<<<<< HEAD
-    "main_floating_icon": "Ikon mengambang utama"
-=======
     "main_floating_icon": "Ikon mengambang utama",
     "recommended_template": "Template yang Disarankan",
     "apply_this_template": "Apakah Anda yakin ingin menerapkan template ini? Setelah konfirmasi, itu akan menimpa konten saat ini. Pastikan konten yang diedit memenuhi kebutuhan Anda."
->>>>>>> main
   },
   "action_type": {
     "deposit": "deposit",
@@ -2885,7 +2870,7 @@ export default {
     "GS1NoSuchConfigErrorCode": "Berkas konfigurasi GS1 tidak ditemukan",
     "GS1APIErrorCode": "Pemanggilan API GS1 eksternal gagal",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota agen anggota bawahan tidak mencukupi",
-    "BAD_REQUEST": "Permintaan kesalahan",
+    "BAD_REQUEST": "Kesalahan permintaan",
     "INVALID_PAYLOAD": "Muatan tidak valid",
     "RECORD_NOT_EXISTS": "Rekamannya tidak ada.",
     "INVALID_TOKEN": "Token tidak valid",
@@ -2931,8 +2916,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Jumlah gambar KYC telah mencapai batas atas",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan",
     "P_WITHDRAWAL_DISABLED": "Anggota tidak dapat menarik"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3026,6 +3009,5 @@ export default {
     "settings": "Pengaturan Sistem",
     "documents": "Pusat Dokumen",
     "home": "Beranda"
->>>>>>> main
   }
 };

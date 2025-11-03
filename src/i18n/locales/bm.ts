@@ -151,10 +151,7 @@ export default {
     "mobile": "Mudah Alih",
     "desktop": "Desktop",
     "please_enter_content": "Sila Masukkan Kandungan",
-<<<<<<< HEAD
-=======
     "please_enter_alt_tag": "Sila Masukkan Alt tag",
->>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "Sila masukkan pautan:",
     "withdrawal_method": "Kaedah Pengeluaran",
@@ -618,11 +615,6 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "Pengesahan KYC",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
-    "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
-    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা"
-=======
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
     "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang",
@@ -633,7 +625,6 @@ export default {
     "page_management": "Pengurusan halaman",
     "remark_settings": "Tetapan catatan",
     "website_information_settings": "Tetapan maklumat laman web"
->>>>>>> main
   },
   "btn": {
     "query": "Parameter",
@@ -1425,23 +1416,6 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
-<<<<<<< HEAD
-  "seo": {
-    "head": "",
-    "body_start": "",
-    "body_end": "",
-    "event_homepage": "",
-    "event_deposit": "",
-    "global": "",
-    "warning_text": "",
-    "website_title": "",
-    "website_description": "",
-    "website_thumbnail": "",
-    "seo_configuration": "",
-    "seo_configuration_reminder": ""
-  },
-=======
->>>>>>> main
   "message": {
     "success": "Berjaya",
     "edit_success": "Edit Berjaya",
@@ -1909,11 +1883,8 @@ export default {
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
     "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
-<<<<<<< HEAD
-=======
     "error_code_334002": "Aliran pembayaran yang sama dan nombor saluran yang sama tidak boleh ditambah berulang kali",
     "error_code_334005": "Jenis tetapan pembayaran yang sama (tiga pihak/mata wang maya tiga pihak) sudah wujud",
->>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2026,11 +1997,7 @@ export default {
     "deposit": "Deposit",
     "withdrawal": "Pengeluaran",
     "fund_method": "Jenis Transaksi",
-<<<<<<< HEAD
-    "bank_transfer": "ব্যাংক স্থানান্তর",
-=======
     "bank_transfer": "Pemindahan Bank",
->>>>>>> main
     "qr_code": "Kod QR",
     "e_wallets": "E-Wallets",
     "apple_pay": "Apple Pay",
@@ -2166,16 +2133,6 @@ export default {
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
     "deposit_allowed": "Boleh deposit atau tidak",
     "withdraw_enabled": "Boleh withdraw atau tidak",
-<<<<<<< HEAD
-    "deposit_type": "জমা প্রকার",
-    "withdrawal_type": "প্রত্যাহার প্রকার",
-    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
-    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
-    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
-    "gateway_info": "গেটওয়ে তথ্য",
-    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
-    "crypto_channel": "ক্রিপ্টো চ্যানেল"
-=======
     "deposit_type": "Jenis Deposit",
     "withdrawal_type": "Jenis Pengeluaran",
     "third_party_payment": "Pembayaran Pihak Ketiga",
@@ -2184,7 +2141,6 @@ export default {
     "gateway_info": "Maklumat Gerbang",
     "third_party_channel": "Saluran Pihak Ketiga",
     "crypto_channel": "Saluran Kripto"
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2958,8 +2914,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Bilangan imej KYC telah mencapai had atas",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan",
     "P_WITHDRAWAL_DISABLED": "Ahli tidak boleh tarik"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3053,6 +3007,5 @@ export default {
     "settings": "Tetapan sistem",
     "documents": "Pusat dokumen",
     "home": "Laman Utama"
->>>>>>> main
   }
 };

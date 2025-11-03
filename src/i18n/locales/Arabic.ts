@@ -151,10 +151,7 @@ export default {
     "mobile": "جوال",
     "desktop": "سطح المكتب",
     "please_enter_content": "يرجى إدخال المحتوى",
-<<<<<<< HEAD
-=======
     "please_enter_alt_tag": "يرجى إدخال Alt tag",
->>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "يرجى إدخال الرابط:",
     "withdrawal_method": "طريقة السحب",
@@ -618,9 +615,6 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "تحقق KYC",
-<<<<<<< HEAD
-    "crypto_exchange_rate_settings": ""
-=======
     "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
@@ -631,7 +625,6 @@ export default {
     "page_management": "إدارة الصفحات",
     "remark_settings": "إعدادات الملاحظات",
     "website_information_settings": "إعدادات معلومات الموقع"
->>>>>>> main
   },
   "btn": {
     "query": "المعلمات",
@@ -1423,23 +1416,6 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
-<<<<<<< HEAD
-  "seo": {
-    "head": "",
-    "body_start": "",
-    "body_end": "",
-    "event_homepage": "",
-    "event_deposit": "",
-    "global": "",
-    "warning_text": "",
-    "website_title": "",
-    "website_description": "",
-    "website_thumbnail": "",
-    "seo_configuration": "",
-    "seo_configuration_reminder": ""
-  },
-=======
->>>>>>> main
   "message": {
     "success": "تمت العملية بنجاح",
     "edit_success": "تم التعديل بنجاح",
@@ -1905,11 +1881,8 @@ export default {
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
     "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
     "error_code_332002": "",
-<<<<<<< HEAD
-=======
     "error_code_334002": "لا يمكن إضافة نفس تدفق الدفع ونفس رقم القناة بشكل متكرر",
     "error_code_334005": "نفس نوع إعدادات الدفع (ثلاثة أطراف/عملة افتراضية ثلاثية الأطراف) موجودة بالفعل",
->>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2022,10 +1995,7 @@ export default {
     "deposit": "إيداع",
     "withdrawal": "سحب",
     "fund_method": "نوع المعاملة",
-<<<<<<< HEAD
-=======
     "bank_transfer": "",
->>>>>>> main
     "qr_code": "رمز QR",
     "e_wallets": "محافظ إلكترونية",
     "apple_pay": "Apple Pay",
@@ -2160,9 +2130,6 @@ export default {
     "realtime": "ချက်ချင်း",
     "agent_commission_ratio_setting": "إعداد نسبة العمولة",
     "deposit_allowed": "إمكانية الإيداع",
-<<<<<<< HEAD
-    "withdraw_enabled": "إمكانية السحب"
-=======
     "withdraw_enabled": "إمكانية السحب",
     "deposit_type": "",
     "withdrawal_type": "",
@@ -2172,7 +2139,6 @@ export default {
     "gateway_info": "",
     "third_party_channel": "",
     "crypto_channel": ""
->>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -2933,10 +2899,7 @@ export default {
     "TOTPNotEnabledErrorCode": "لم يتم تمكين TOTP",
     "TOTPInvalidCodeErrorCode": "خطأ رمز TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "لقد تم الوصول إلى الحد الأقصى",
-<<<<<<< HEAD
-=======
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "لم يتم تحديد سعر صرف هذه العملة الافتراضية بعد، يرجى الاتصال بخدمة العملاء",
->>>>>>> main
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "نوع الطلب غير صالح",
@@ -2949,8 +2912,6 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "وصل عدد صور KYC إلى الحد الأقصى",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات",
     "P_WITHDRAWAL_DISABLED": "لا يمكن للأعضاء السحب"
-<<<<<<< HEAD
-=======
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",
@@ -3044,6 +3005,5 @@ export default {
     "settings": "إعدادات النظام",
     "documents": "مركز المستندات",
     "home": "الصفحة الرئيسية"
->>>>>>> main
   }
 };
