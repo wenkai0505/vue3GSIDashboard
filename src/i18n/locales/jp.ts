@@ -1583,7 +1583,7 @@ export default {
     "text_editor": "テキストエディタ",
     "main_floating_icon": "メインフローティングアイコン",
     "recommended_template": "おすすめのテンプレート",
-    "apply_this_template": "このテンプレートを適用しますか？"
+    "apply_this_template": "このテンプレートを適用しますか？確認後、現在の内容が上書きされます。編集内容が要件に合っているか確認してください。"
   },
   "action_type": {
     "deposit": "入金",

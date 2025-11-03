@@ -1583,7 +1583,7 @@ export default {
     "text_editor": "Trình chỉnh sửa văn bản",
     "main_floating_icon": "Biểu tượng nổi chính",
     "recommended_template": "Mẫu bố cục được đề xuất",
-    "apply_this_template": "Bạn có muốn áp dụng mẫu bố cục này không?"
+    "apply_this_template": "Chắc chắn bạn muốn áp dụng mẫu này không? Sau khi xác nhận, nó sẽ thay thế nội dung hiện tại. Vui lòng đảm bảo nội dung đã chỉnh sửa đáp ứng yêu cầu của bạn."
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -2887,7 +2887,7 @@ export default {
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
     "INVALID_PAYLOAD": "Tải không hợp lệ",
-    "RECORD_NOT_EXISTS": "Bản ghi không tồn tại.",
+    "RECORD_NOT_EXISTS": "Không có hồ sơ nào tồn tại.",
     "INVALID_TOKEN": "Mã thông báo không hợp lệ",
     "RESOURCE_LOCKED": "Tài nguyên bị khóa",
     "INTERNAL_SERVER_ERROR": "Lỗi nội bộ máy chủ",

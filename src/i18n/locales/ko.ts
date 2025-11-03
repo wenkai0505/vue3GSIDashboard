@@ -1583,7 +1583,7 @@ export default {
     "text_editor": "텍스트 편집기",
     "main_floating_icon": "메인 플로팅 아이콘",
     "recommended_template": "추천 템플릿",
-    "apply_this_template": "이 템플릿을 적용하시겠습니까?"
+    "apply_this_template": "이 템플릿을 적용하시겠습니까? 확인 후 현재 내용을 덮어씁니다. 편집된 내용이 요구 사항에 맞는지 확인하세요."
   },
   "action_type": {
     "deposit": "입금",

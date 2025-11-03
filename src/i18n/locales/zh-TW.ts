@@ -1583,7 +1583,7 @@ export default {
     "text_editor": "文字編輯器",
     "main_floating_icon": "主懸浮icon",
     "recommended_template": "推薦版型",
-    "apply_this_template": "是否套用此版型"
+    "apply_this_template": "是否套用此版型，確認後將直接覆蓋當前內容。記得確認編輯內容是否符合需求。"
   },
   "action_type": {
     "deposit": "存款",

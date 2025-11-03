@@ -1583,7 +1583,7 @@ export default {
     "text_editor": "Rich Text Editor",
     "main_floating_icon": "",
     "recommended_template": "Recommended Layout",
-    "apply_this_template": "Would you like to apply this layout?"
+    "apply_this_template": "Are you sure you want to apply this layout? It will overwrite the current content. Be sure to check if the edited content meets your requirements."
   },
   "action_type": {
     "deposit": "",

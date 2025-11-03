@@ -1583,7 +1583,7 @@ export default {
     "text_editor": "Text Editor",
     "main_floating_icon": "Main floating icon",
     "recommended_template": "Recommended Template",
-    "apply_this_template": "Apply this template?"
+    "apply_this_template": "Do you want to apply this template? After confirmation, it will directly overwrite the current content. Please make sure the edited content meets your needs."
   },
   "action_type": {
     "deposit": "deposit",

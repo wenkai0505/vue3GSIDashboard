@@ -1568,7 +1568,7 @@ export default {
     "text_editor": "Editor de texto",
     "main_floating_icon": "Icono flotante principal",
     "recommended_template": "Plantilla recomendada",
-    "apply_this_template": "¿Deseas aplicar esta plantilla?"
+    "apply_this_template": "¿Deseas aplicar esta plantilla? Al confirmar, sobrescribirá el contenido actual. Asegúrate de que el contenido editado cumpla con tus requisitos."
   },
   "action_type": {
     "deposit": "Depósito",

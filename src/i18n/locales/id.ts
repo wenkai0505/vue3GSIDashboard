@@ -1568,7 +1568,7 @@ export default {
     "text_editor": "Editor Teks",
     "main_floating_icon": "Ikon mengambang utama",
     "recommended_template": "Template yang Disarankan",
-    "apply_this_template": "Terapkan template ini?"
+    "apply_this_template": "Apakah Anda yakin ingin menerapkan template ini? Setelah konfirmasi, itu akan menimpa konten saat ini. Pastikan konten yang diedit memenuhi kebutuhan Anda."
   },
   "action_type": {
     "deposit": "deposit",
@@ -2870,7 +2870,7 @@ export default {
     "GS1NoSuchConfigErrorCode": "Berkas konfigurasi GS1 tidak ditemukan",
     "GS1APIErrorCode": "Pemanggilan API GS1 eksternal gagal",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota agen anggota bawahan tidak mencukupi",
-    "BAD_REQUEST": "Kesalahan permintaan",
+    "BAD_REQUEST": "Permintaan kesalahan",
     "INVALID_PAYLOAD": "Muatan tidak valid",
     "RECORD_NOT_EXISTS": "Rekamannya tidak ada.",
     "INVALID_TOKEN": "Token tidak valid",
