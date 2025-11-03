@@ -83,7 +83,7 @@
   import { ref, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
-  import { putSettings, getSettings } from "@/api/common"
+  import { getAvailableTypeSettings, putAvailableTypeSettings } from "@/api/common"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -104,7 +104,7 @@
   const loadSettings = async () => {
     try {
       loading.value = true
-      const { code, data } = await getSettings()
+      const { code, data } = await getAvailableTypeSettings()
 
       if (code === 0 && data) {
         // 解析返回的数据
@@ -177,7 +177,7 @@
         payment_withdraw_allowed_type: form.payment_withdraw_allowed_type
       }
 
-      const { code, msg } = await putSettings(payload as any)
+      const { code, msg } = await putAvailableTypeSettings(payload as any)
 
       if (code === 0) {
         // 更新原始数据为当前保存的数据
