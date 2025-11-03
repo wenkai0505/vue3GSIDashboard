@@ -19,7 +19,7 @@
               <q-input v-model="form.name" dense square borderless class="edit-input" />
             </div>
             <!-- LOGO -->
-            <div v-if="isAgentMode && customizePayment" class="col-4">
+            <div v-if="isAgentMode" class="col-4">
               <div class="q-pb-xs">LOGO</div>
               <PreviewImage
                 :parentImage="form.logoImgUrl"
@@ -358,7 +358,7 @@
                   </div>
                 </div>
               </div>
-              
+
             </div>
           </div>
         </q-card-section>
