@@ -3,59 +3,61 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="amber-6" @click="onEdit('add')" v-if="permission.edit">
+          <q-btn color="light-green" @click="onEdit('add')" v-if="permission.edit">
             {{ $t("btn.add_times") }}
           </q-btn>
-          <q-btn outline class="q-ml-md" color="red-6" @click="onEdit('remove')" v-if="permission.edit">
+          <q-btn class="q-ml-md" color="red-4" @click="onEdit('remove')" v-if="permission.edit">
             {{ $t("btn.remove_times") }}
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="start_time" :props="props">
-                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss") }} ~
-                {{ genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm:ss") }}
-              </q-td>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="action" :props="props">
-                {{ $t(`${SPIN_COUNT_TYPE.I18nKeys[props.row.action as SPIN_COUNT_TYPE.Enums]}`) }}
-              </q-td>
-              <q-td key="spin_count_before" :props="props">
-                {{ props.row.spin_count_before }}
-              </q-td>
-              <q-td key="spin_count" :props="props">
-                {{ props.row.spin_count }}
-              </q-td>
-              <q-td key="spin_count_after" :props="props">
-                {{ props.row.spin_count_after }}
-              </q-td>
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
-              </q-td>
-              <q-td key="created_at" :props="props">
-                {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
-              </q-td>
-              <q-td key="created_by" :props="props">
-                {{ props.row.created_by }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="start_time" :props="props">
+                  {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm:ss") }} ~
+                  {{ genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm:ss") }}
+                </q-td>
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="action" :props="props">
+                  {{ $t(`${SPIN_COUNT_TYPE.I18nKeys[props.row.action as SPIN_COUNT_TYPE.Enums]}`) }}
+                </q-td>
+                <q-td key="spin_count_before" :props="props">
+                  {{ props.row.spin_count_before }}
+                </q-td>
+                <q-td key="spin_count" :props="props">
+                  {{ props.row.spin_count }}
+                </q-td>
+                <q-td key="spin_count_after" :props="props">
+                  {{ props.row.spin_count_after }}
+                </q-td>
+                <q-td key="remark" :props="props">
+                  {{ props.row.remark }}
+                </q-td>
+                <q-td key="created_at" :props="props">
+                  {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
+                </q-td>
+                <q-td key="created_by" :props="props">
+                  {{ props.row.created_by }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

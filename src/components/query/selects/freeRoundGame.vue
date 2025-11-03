@@ -1,5 +1,8 @@
 <template>
   <!-- 帳號狀態凍結/非凍結 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("table_header.game") }}
+  </p>
   <querySelect
     :hide-bottom-space="true"
     v-bind="attrs"
@@ -9,7 +12,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('table_header.game')"
     :list="dropdownData.list"
     :loading="loading"
   />
@@ -19,6 +21,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted, watch, ref } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { useCommon } from "@/hook/useCommon"
+  import { useI18n } from "vue-i18n"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -38,6 +41,8 @@
   const attrs = useAttrs()
 
   const model = defineModel<string | number | undefined>()
+
+  const { t } = useI18n()
 
   const dropdownData = reactive<{
     list: {

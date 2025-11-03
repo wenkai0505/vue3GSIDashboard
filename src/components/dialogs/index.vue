@@ -3,7 +3,7 @@
     <q-card
       :style="`
         width: ${attrs['width'] ? attrs['width'] : '100%'};
-        max-width: ${attrs['max-width'] ? attrs['max-width'] : '50rem'}
+        max-width: ${attrs['max-width'] ? attrs['max-width'] : '600px'}
       `"
     >
       <!-- 關閉按鈕 -->
@@ -12,12 +12,20 @@
       </q-card-section>
 
       <!-- 標頭 -->
-      <q-card-section v-if="!!slots['label']">
+      <div v-if="!!slots['label']" class="row justify-between">
         <slot name="label" />
-      </q-card-section>
+        <q-icon
+          size="sm"
+          name="close"
+          color="grey"
+          @click="onCancel"
+          class="cursor-pointer"
+          style="padding-right: 1rem; padding-top: 1rem"
+        />
+      </div>
 
       <q-card-section v-else-if="configs.dialogLabelI18nKey" class="row justify-between">
-        <div class="text-h6">{{ $t(configs.dialogLabelI18nKey) }}</div>
+        <div class="bold h4-bold grey">{{ $t(configs.dialogLabelI18nKey) }}</div>
         <q-icon
           v-if="props.configs.showLabelCloseBtn"
           size="sm"
@@ -32,7 +40,7 @@
 
       <!-- 內文 -->
       <template v-if="props.configs.type !== DialogType.CONFIRM">
-        <q-card-section class="scroll dialogMainWrapper">
+        <q-card-section class="scroll dialogMainWrapper" :class="hideScrolly ? 'hide-scrollY' : ''">
           <q-form ref="dialogFormRef">
             <slot name="mainContent" />
           </q-form>
@@ -51,10 +59,24 @@
       <q-card-actions
         v-if="configs.useActions || props.configs.type === DialogType.CONFIRM"
         align="right"
-        class="dialogFooterWrapper"
+        class="q-pb-md"
       >
-        <q-btn v-close-popup outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
-        <q-btn :label="$t('btn.check')" color="primary" :loading="loading" :disable="disable" @click="onSubmit" />
+        <q-btn
+          v-close-popup
+          outline
+          :label="$t('btn.cancel')"
+          color="primary"
+          @click="onCancel"
+          class="btns detail-btn"
+        />
+        <q-btn
+          :label="$t('btn.check')"
+          color="primary"
+          :loading="loading"
+          :disable="disable"
+          @click="onSubmit"
+          class="btns btn-blue"
+        />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -89,6 +111,11 @@
       default: false
     },
     disable: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    hideScrolly: {
       type: Boolean,
       required: false,
       default: false

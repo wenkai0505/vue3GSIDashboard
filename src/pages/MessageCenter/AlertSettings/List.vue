@@ -3,12 +3,13 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+          <q-btn class="btns btn-blue" color="main-color" @click="onAdd" v-if="permission.edit">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-table
+        <div class="table-container">
+          <q-table
           square
           hide-pagination
           :rows-per-page-options="[0]"
@@ -48,7 +49,9 @@
               <q-td key="is_enabled" :props="props">
                 <q-toggle
                   v-model="props.row.is_enabled"
-                  color="green"
+                  color="main-color"
+                  class="toggle"
+                  size="lg"
                   :false-value="false"
                   :true-value="true"
                   :disable="!permission.edit"
@@ -67,13 +70,13 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props">
                 <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
-                  {{ $t("btn.edit") }}
+                  <q-icon class="q-mr-xs" size="xs" name="edit" />
                 </q-btn>
                 <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
-                  {{ $t("btn.detail") }}
+                  <q-icon class="q-mr-xs" size="xs" name="visibility" />
                 </q-btn>
                 <q-btn flat fab-mini color="red" @click="onDelete(props.row)">
-                  {{ $t("btn.remove") }}
+                  <q-icon class="q-mr-xs" size="xs" name="delete" />
                 </q-btn>
               </q-td>
             </q-tr>
@@ -83,6 +86,8 @@
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
         </q-table>
+        </div>
+
       </template>
     </query>
   </div>

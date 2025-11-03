@@ -1,59 +1,67 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="product_name" :props="props">
-                {{ props.row.product_name }}
-              </q-td>
-              <q-td key="game_type" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
-              </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
-              </q-td>
-              <q-td key="payout_amount" :props="props">
-                {{ moneyFormat(props.row.payout_amount, 2) }}
-              </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
-              </q-td>
-              <q-td key="commission_amount" :props="props">
-                {{ moneyFormat(props.row.commission_amount, 2) }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :sub-total-data="tableSubTotal"
-              :total-data="tableTotal"
-            />
-          </template>
-        </q-table>
+        <div class="row q-mb-md justify-end">
+          <q-btn class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="product_name" :props="props">
+                  {{ props.row.product_name }}
+                </q-td>
+                <q-td key="game_type" :props="props">
+                  {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="bet_amount" :props="props">
+                  {{ moneyFormat(props.row.bet_amount, 2) }}
+                </q-td>
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                </q-td>
+                <q-td key="payout_amount" :props="props">
+                  {{ moneyFormat(props.row.payout_amount, 2) }}
+                </q-td>
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit, 2) }}
+                </q-td>
+                <q-td key="commission_amount" :props="props">
+                  {{ moneyFormat(props.row.commission_amount, 2) }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :sub-total-data="tableSubTotal"
+                :total-data="tableTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -85,11 +93,10 @@
     useCurrency: true,
     useGameType: true,
     useAgentGameCode: true,
-    useDatePicker: true,
-    useExport: true
+    useDatePicker: true
   })
   const agent_id = ref(0)
-
+  let catchQueryForm: GetAgentBetReportList
   onMounted(async () => {
     getFirstAgent()
   })
@@ -98,6 +105,7 @@
 
   const router = useRouter()
   async function onSubmit(queryForm: GetAgentBetReportList) {
+    catchQueryForm = queryForm
     if (agent_id.value === 0) {
       await getFirstAgent()
       queryForm.agentAccount = agent_id.value
@@ -211,5 +219,10 @@
   }
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
+  }
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
+    }
   }
 </style>

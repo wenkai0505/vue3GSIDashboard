@@ -35,6 +35,13 @@
       :select-all-label="$t('member_tag_type.other')"
       @update:parentValue="handelBlockOtherTags"
     />
+    <SelectAllOptionGroup
+      v-if="aiTags.length > 0"
+      :parent-value="blockAiTags"
+      :group-options="aiTags"
+      :select-all-label="$t('member_tag_type.ai')"
+      @update:parentValue="handelBlockAiTags"
+    />
   </div>
 </template>
 
@@ -69,6 +76,7 @@
   const promotionTags = ref<Tag[]>([])
   const betTags = ref<Tag[]>([])
   const otherTags = ref<Tag[]>([])
+  const aiTags = ref<Tag[]>([])
 
   //記錄勾選的tag
   const blockDepositTags = ref<number[]>([])
@@ -76,6 +84,8 @@
   const blockPromotionTags = ref<number[]>([])
   const blockBetTags = ref<number[]>([])
   const blockOtherTags = ref<number[]>([])
+  const blockAiTags = ref<number[]>([])
+
   onMounted(() => {
     //取得會員標籤
     getTagList()
@@ -107,6 +117,9 @@
         case 5:
           otherTags.value.push({ label: tagItem.name, value: tagItem.id })
           break
+        case 6:
+          aiTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
         default:
           break
       }
@@ -132,6 +145,9 @@
             break
           case 5:
             blockOtherTags.value.push(labelValue)
+            break
+          case 6:
+            blockAiTags.value.push(labelValue)
             break
           default:
             break
@@ -161,6 +177,10 @@
     blockOtherTags.value = value
     handelMergeTags()
   }
+  const handelBlockAiTags = (value: []) => {
+    blockAiTags.value = value
+    handelMergeTags()
+  }
   //把勾選的合併起來
   const handelMergeTags = () => {
     const mergedTags = [
@@ -168,36 +188,9 @@
       ...blockWithdrawalTags.value,
       ...blockPromotionTags.value,
       ...blockBetTags.value,
-      ...blockOtherTags.value
+      ...blockOtherTags.value,
+      ...blockAiTags.value
     ]
     emit("update:labelValue", mergedTags)
   }
 </script>
-
-<style lang="scss" scoped>
-  @import "../../css/_variable.sass";
-  ::v-deep(.button-style) {
-    margin-top: 1.25rem;
-    .q-checkbox__inner {
-      display: none;
-    }
-    .q-checkbox__label {
-      display: flex;
-      flex-direction: row-reverse;
-      align-items: center;
-      justify-content: center;
-      border: 0.0625rem solid #3f3c4433;
-      padding: 0.5rem 32px;
-      border-radius: 62.4375rem;
-      img {
-        margin-right: 0.5rem;
-      }
-    }
-    &[aria-checked="true"] {
-      .q-checkbox__label {
-        border-color: $mainColor;
-        border-width: 0.125rem;
-      }
-    }
-  }
-</style>

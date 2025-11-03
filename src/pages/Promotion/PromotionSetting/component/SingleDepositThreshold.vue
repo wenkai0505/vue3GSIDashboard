@@ -1,5 +1,5 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section class="edit_area_bg p-3 q-mb-md q-ma-md">
     <div class="text-subtitle2 text-bold">{{ $t("edit_form.single_deposit_threshold") }}</div>
     <q-markup-table square separator="none">
       <thead class="bg-success">

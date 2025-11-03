@@ -1,4 +1,7 @@
 <template>
+  <p v-if="store.memberLevel.length">
+    {{ t("query_params.post_change_level") }}
+  </p>
   <!-- 會員層級 -->
   <querySelect
     v-if="store.memberLevel.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.post_change_level')"
     :list="store.memberLevel"
   />
 </template>
@@ -21,6 +23,9 @@
   import { MEMBER_LEVEL } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useI18n } from "vue-i18n"
+
+  const { t } = useI18n()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */

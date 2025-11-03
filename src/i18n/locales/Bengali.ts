@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "প্রতিনিধি",
+    "agent": "এজেন্ট",
     "general_agent": "সাধারণ প্রতিনিধি",
     "money_report": "অর্থ রিপোর্ট",
     "user_report": "ব্যবহারকারী রিপোর্ট",
@@ -151,6 +151,7 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+    "please_enter_alt_tag": "অনুগ্রহ করে Alt tag লিখুন",
     "please_enter_the_image_url": "অনুগ্রহ করে ছবির ইউআরএল লিখুন",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন",
     "withdrawal_method": "উত্তোলনের পদ্ধতি",
@@ -383,13 +384,14 @@ export default {
     "free_round_active": "সক্রিয়",
     "free_round_closed": "বন্ধ",
     "betting_threshold": "বাজির থRESHOLD",
-    "reward": "報酬",
-    "deposit_threshold": "入金の閾値",
+    "reward": "",
+    "deposit_threshold": "",
     "below_limit": "সীমার নিচে",
     "above_limit": "সীমার উপরে",
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
     "stored_value_limit": "সঞ্চিত মানের সীমা",
+    "team_data_large_time": "",
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -415,7 +417,8 @@ export default {
       "amountExceedLimit": "পরিমাণ সীমা ছাড়িয়ে গেছে",
       "amountExceedMaxLimit": "সর্বোচ্চ সীমা ছাড়িয়ে গেছে",
       "amountExceedMinLimit": "ন্যূনতম সীমা ছাড়িয়ে গেছে",
-      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরির নিয়মাবলী"
+      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরির নিয়মাবলী",
+      "at_least_one": "অন্তত একটি আইটেম নির্বাচন করতে হবে"
     }
   },
   "pagination": {
@@ -592,7 +595,7 @@ export default {
     "ai_settings": "এআই সেটিংস",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "sales_assistant": "বিক্রয় সহকারী",
+    "sales_assistant": "অপারেটর বুদ্ধিমত্তা",
     "ai_kol_post_schedule": "এআই কেওএল পোস্ট সূচি",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিংস",
@@ -613,9 +616,25 @@ export default {
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",
     "kyc_verification": "KYC যাচাই",
+<<<<<<< HEAD
     "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
     "payment_type_management": "支払いタイプ管理",
     "cash_flow_merchant_management": "キャッシュフロー商人管理"
+=======
+    "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
+    "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
+    "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা",
+    "team_agent_report": "",
+    "self_data": "",
+    "team_data": "",
+    "history_records": "ইতিহাস রেকর্ড",
+    "layout_settings": "বিন্যাস সেটিংস",
+    "free_game_details": "ফ্রি গেম বিবরণ",
+    "backend_whitelist_settings": "ব্যাকএন্ড IP হোয়াইটলিস্ট সেটিংস",
+    "page_management": "পৃষ্ঠা ব্যবস্থাপনা",
+    "remark_settings": "মন্তব্য সেটিংস",
+    "website_information_settings": "ওয়েবসাইট তথ্য সেটিংস"
+>>>>>>> main
   },
   "btn": {
     "query": "অনুসন্ধান",
@@ -1389,7 +1408,20 @@ export default {
     "alarm_type": "সতর্কতার ধরন",
     "id_type": "আইডি প্রকার",
     "lock_time": "লক সময়",
-    "locked_account": "লক করা অ্যাকাউন্ট"
+    "locked_account": "লক করা অ্যাকাউন্ট",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": "",
+    "identity": "পরিচয়",
+    "quota": "কোটা"
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",
@@ -1427,8 +1459,13 @@ export default {
     "agent_quota_no_balance": "এজেন্ট কোটার ব্যালেন্স নেই",
     "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
     "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?",
+<<<<<<< HEAD
     "free_round_tip_s": "注意：システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります",
     "free_round_tip_l": "注意：賞品タイプに無料ゲームを選択した場合、システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります"
+=======
+    "free_round_tip_s": "",
+    "free_round_tip_l": ""
+>>>>>>> main
   },
   "member_level": {
     "modify_by_single": "একক দ্বারা সংশোধন",
@@ -1555,7 +1592,13 @@ export default {
     "add_block": "নতুন ব্লক যোগ করুন",
     "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
     "text_editor": "টেক্সট এডিটর",
+<<<<<<< HEAD
     "main_floating_icon": "প্রধান ভাসমান আইকন"
+=======
+    "main_floating_icon": "প্রধান ভাসমান আইকন",
+    "recommended_template": "প্রস্তাবিত টেমপ্লেট",
+    "apply_this_template": "আপনি কি এই টেমপ্লেটটি প্রয়োগ করতে চান? নিশ্চিত করার পর এটি বর্তমান বিষয়বস্তু সরাসরি প্রতিস্থাপন করবে। অনুগ্রহ করে সম্পাদিত বিষয়বস্তু আপনার প্রয়োজন অনুযায়ী রয়েছে কিনা তা নিশ্চিত করুন।"
+>>>>>>> main
   },
   "action_type": {
     "deposit": "জমা",
@@ -1812,6 +1855,7 @@ export default {
     "entrance_required": "প্রবেশপথ প্রয়োজন",
     "please_select_member_account": "সদস্য অ্যাকাউন্ট নির্বাচন করুন",
     "the_amount_greater_than_0": "পরিমাণ ০ এর থেকে বড় হতে হবে",
+    "the_rate_greater_than_0": "এক্সচেঞ্জ রেট 0 এর বেশি হতে হবে",
     "please_check_permissions": "অনুগ্রহ করে অনুমতি যাচাই করুন",
     "enter_account_four_characters_error": "চার অক্ষরের অ্যাকাউন্ট প্রবেশ করুন ভুল",
     "enter_account_forbidden_error": "অ্যাকাউন্ট প্রবেশ নিষিদ্ধ",
@@ -1871,6 +1915,8 @@ export default {
     "the_event_period_overlaps": "ইভেন্ট সময়সীমা ওভারল্যাপ হয়েছে",
     "error_code_332001": "ত্রুটি কোড ৩৩২০০১",
     "error_code_332002": "ত্রুটি কোড ৩৩২০০২",
+    "error_code_334002": "একই পেমেন্ট ফ্লো এবং একই চ্যানেল নম্বর বারবার যোগ করা যাবে না।",
+    "error_code_334005": "একই ধরণের পেমেন্ট সেটিংস (ত্রি-পক্ষ/ভার্চুয়াল মুদ্রা তিন-পক্ষ) ইতিমধ্যেই বিদ্যমান।",
     "please_select_the_bet_amount": "দয়া করে বাজির পরিমাণ নির্বাচন করুন",
     "please_select_product": "দয়া করে পণ্য নির্বাচন করুন",
     "please_enter_the_number_of_gifts": "দয়া করে উপহার সংখ্যা লিখুন",
@@ -1997,6 +2043,7 @@ export default {
     "ratio": "হার",
     "usdt_rate": "USDT হার",
     "deposit_information": "জমার তথ্য",
+    "exchange_rate_setting": "বিনিময় হার সেটিং",
     "branch_name": "শাখার নাম",
     "bank_account": "ব্যাংক অ্যাকাউন্ট",
     "remark": "মন্তব্য",
@@ -2118,6 +2165,7 @@ export default {
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
     "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
+<<<<<<< HEAD
     "deposit_type": "入金タイプ",
     "withdrawal_type": "出金タイプ",
     "third_party_payment": "サードパーティ決済",
@@ -2126,6 +2174,16 @@ export default {
     "gateway_info": "ゲートウェイ情報",
     "third_party_channel": "サードパーティチャネル",
     "crypto_channel": "暗号通貨チャネル"
+=======
+    "deposit_type": "জমা প্রকার",
+    "withdrawal_type": "প্রত্যাহার প্রকার",
+    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
+    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
+    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
+    "gateway_info": "গেটওয়ে তথ্য",
+    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
+    "crypto_channel": "ক্রিপ্টো চ্যানেল"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2404,7 +2462,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": "সতর্কতা ব্যবস্থাপনা"
   },
   "chart_header": {
     "total_betting": "",
@@ -2774,6 +2833,11 @@ export default {
     "AgentNotFoundErrorCode": "এজেন্ট পাওয়া যায়নি",
     "AiVoiceBotNotFoundErrorCode": "এআই ভয়েস রোবট পাওয়া যায়নি",
     "AiVoiceBotPhoneNumberParseErrorCode": "এআই ভয়েস রোবট ফোন নম্বর পার্সিং ত্রুটি",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "বিনিময় হার সেটিং অবশ্যই 0 এর বেশি হতে হবে",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "মার্চেন্ট কানেকশন প্যারামিটার সেটিংস ভুল",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "একই পেমেন্ট পদ্ধতি এবং একই চ্যানেল নম্বর বারবার যোগ করা যাবে না।",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "পেমেন্ট মার্চেন্ট মেথড টাইপ ত্রুটি",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "পেমেন্ট লেনদেনের জন্য ইতিমধ্যেই একই ধরণের সেটিংস (তৃতীয় পক্ষ/ভার্চুয়াল মুদ্রা তৃতীয় পক্ষ) বিদ্যমান।",
     "CORE_INVALID_AUTHORIZATION": "অবৈধ টোকেন",
     "CORE_JWT_TOKEN_EXPIRED": "JWT টোকেনের মেয়াদ শেষ",
     "CORE_JWT_TOKEN_PARSE_FAILED": "JWT টোকেন পার্সিং ব্যর্থ",
@@ -2848,6 +2912,7 @@ export default {
     "GS1APIErrorCode": "বাহ্যিক GS1 API কল করা ব্যর্থ হয়েছে",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "অধস্তন সদস্যের এজেন্ট কোটা অপর্যাপ্ত",
     "BAD_REQUEST": "অনুরোধ ত্রুটি",
+<<<<<<< HEAD
     "INVALID_PAYLOAD": "অবৈধ পেলোড",
     "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
@@ -2857,8 +2922,19 @@ export default {
     "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
     "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ জমার পরিমাণ: অনুমোদিত সীমা অতিক্রম করেছে",
     "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
+=======
+    "INVALID_PAYLOAD": "লোড অবৈধ",
+    "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই।",
+    "INVALID_TOKEN": "অবৈধ টোকেন",
+    "RESOURCE_LOCKED": "রিসোর্স লক করা আছে",
+    "INTERNAL_SERVER_ERROR": "সার্ভারের অভ্যন্তরীণ ত্রুটি",
+    "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থানটি পরীক্ষা করুন।",
+    "P_MAX_IMAGE_QUANTITY": "আপলোড করা ছবির সর্বোচ্চ সংখ্যা",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ জমার পরিমাণ: অনুমোদিত সীমা অতিক্রম করে",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "পর্যাপ্ত সংখ্যক সদস্য যাচাই করা হয়নি এবং ক্যাপচা সমাধান করা হয়েছে",
+>>>>>>> main
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
-    "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
+    "CODE_DATABASE_ABNORMAL": "ডেটা অসঙ্গতি",
     "CODE_DATABASE_NOT_FIND_DATA": "ডেটা বিদ্যমান নেই",
     "P_EMAIL_NOT_EXIST": "সদস্য ইমেল বিদ্যমান নেই",
     "P_PHONE_NOT_EXIST": "সদস্য মোবাইল নম্বর বিদ্যমান নেই",
@@ -2880,6 +2956,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP সক্ষম নয়৷",
     "TOTPInvalidCodeErrorCode": "TOTP কোড ত্রুটি৷",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "সীমা ছুঁয়ে গেছে",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "এই ভার্চুয়াল মুদ্রার বিনিময় হার এখনও নির্ধারণ করা হয়নি, অনুগ্রহ করে গ্রাহক পরিষেবার সাথে যোগাযোগ করুন।",
     "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
     "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น",
     "P_INVALID_REQUEST_TYPE": "অবৈধ অনুরোধের ধরন",
@@ -2888,8 +2965,105 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTP কোড মেলে না",
     "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
     "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না",
+    "P_WITHDRAW_DISABLED": "আপনার অ্যাকাউন্ট থেকে অস্থায়ীভাবে টাকা তোলার জন্য আবেদন করা যাচ্ছে না, অনুগ্রহ করে গ্রাহক পরিষেবার সাথে যোগাযোগ করুন।",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ছবির সংখ্যা ঊর্ধ্বসীমায় পৌঁছেছে",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না",
     "P_WITHDRAWAL_DISABLED": "সদস্যরা উত্তোলন করতে পারবেন না"
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI সরঞ্জাম",
+    "cash_flow": "আর্থিক ব্যবস্থাপনা",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "affiliate": "এজেন্ট ব্যবস্থাপনা",
+    "promotions": "বিপণন কার্যক্রম",
+    "records": "প্ল্যাটফর্ম রেকর্ড",
+    "cms": "বিষয়বস্তু ব্যবস্থাপনা",
+    "settings": "সিস্টেম সেটিংস",
+    "documents": "নথি কেন্দ্র",
+    "home": "হোম"
+>>>>>>> main
   }
 };

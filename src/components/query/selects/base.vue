@@ -1,6 +1,7 @@
 <template>
   <!-- 下拉選單基底元件 -->
   <q-select
+    ref="selectRef"
     v-bind="attrs"
     v-model="model"
     :hide-bottom-space="true"
@@ -13,8 +14,15 @@
 </template>
 
 <script lang="ts" setup>
-  import { defineProps, PropType, defineModel, useAttrs, onMounted, watchEffect } from "vue"
+  import { defineProps, PropType, defineModel, useAttrs, onMounted, watchEffect, ref } from "vue"
   import { useRoute } from "vue-router"
+
+  const selectRef = ref()
+
+  defineExpose({
+    validate: () => selectRef.value?.validate(),
+    hasError: selectRef.value?.hasError
+  })
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -31,7 +39,7 @@
      * }[]
      */
     list: {
-      type: Array as PropType<Array<{ label: string; value: number | string | boolean }>>,
+      type: Array as PropType<Array<{ label: string; value: number | string | boolean | object }>>,
       required: true,
       default: () => []
     },
@@ -44,7 +52,7 @@
 
   const attrs = useAttrs()
 
-  let model = defineModel<(typeof props.list)[number]["value"] | string[] | number[]>()
+  let model = defineModel<(typeof props.list)[number]["value"] | string[] | number[] | object>()
 
   const route = useRoute()
 
@@ -65,5 +73,6 @@
       return
     }
     //console.warn("The select of query element does not exist.")
+    console.log(props.list)
   })
 </script>

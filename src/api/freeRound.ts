@@ -32,10 +32,10 @@ export const getFreeRoundStatus = () => {
   )
 }
 
-export const getFreeRoundProduct = (currency_id: number) => {
+export const getFreeRoundProduct = (currency_id: number, product_code: number) => {
   return get<Response.GetFreeRoundProduct>(
     "/free_round/product",
-    { currency_id },
+    { currency_id, product_code },
     {
       name: "getFreeRoundProduct"
     }

@@ -1,8 +1,14 @@
 <template>
-  <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" :custom-back-func="onBackTo" />
+  <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn v-if="Boolean(route.query.export)" class="btns q-ml-xs btn-export" @click="() => onExport(catchQueryForm)">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -76,8 +82,7 @@
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: true,
-    useExport: Boolean(route.query.export)
+    usePagination: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(
@@ -139,9 +144,11 @@
       totalColumn: "profit"
     }
   ])
+  let catchQueryForm: GetCashReportDetail
   async function onSubmit(queryForm: GetCashReportDetail) {
     const params = route.params
     const payload = { ...queryForm, ...params }
+    catchQueryForm = payload
     await search(payload)
   }
 

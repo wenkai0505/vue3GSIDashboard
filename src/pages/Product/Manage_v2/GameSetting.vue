@@ -3,102 +3,110 @@
   <div class="q-pa-md">
     <onlyPagination v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableList"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!--  排序  -->
-              <q-td key="sequence" :props="props">
-                <q-number
-                  v-model="props.row.sort"
-                  :options="{
-                    min: 1,
-                    minimumFractionDigits: '0',
-                    precision: '0',
-                    nullValue: '',
-                    separator: ''
-                  }"
-                  dense
-                  outlined
-                  class="sort-input"
-                  @blur="handlePositionInput(props.row)"
-                  placeholder=""
-                />
-              </q-td>
-              <!--  產品代碼 -->
-              <q-td key="product_code" :props="props">
-                {{ props.row.product_code }}
-              </q-td>
-              <!--  產品名稱 -->
-              <q-td key="product_name" :props="props">
-                {{ props.row.product_name }}
-              </q-td>
-              <!--  產品類型 -->
-              <q-td key="product_type" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
-              </q-td>
-              <!--  遊戲名稱 -->
-              <q-td key="game_name" :props="props">
-                {{ props.row.name }}
-              </q-td>
-              <!--  遊戲代碼 -->
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
-              </q-td>
-              <!--hot -->
-              <q-td key="hot" :props="props">
-                <q-toggle
-                  v-model="props.row.hot"
-                  :disable="!permission.edit"
-                  color="green"
-                  :false-value="0"
-                  :true-value="1"
-                  @update:model-value="updateGameHotStatus($event, props.row)"
-                />
-              </q-td>
-              <!--newly -->
-              <q-td key="status" :props="props">
-                <q-toggle
-                  v-model="props.row.newly"
-                  :disable="!permission.edit"
-                  color="green"
-                  :false-value="0"
-                  :true-value="1"
-                  @update:model-value="updateGameNewStatus($event, props.row)"
-                />
-              </q-td>
-              <!--入口開關 -->
-              <q-td key="status" :props="props">
-                <q-toggle
-                  v-model="props.row.status"
-                  :disable="!permission.edit"
-                  color="green"
-                  :false-value="0"
-                  :true-value="1"
-                  @update:model-value="updateGameStatus($event, [props.row.id])"
-                />
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
-                  {{ $t("btn.entrance_image") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableList"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!--  排序  -->
+                <q-td key="sequence" :props="props">
+                  <q-number
+                    v-model="props.row.sort"
+                    :options="{
+                      min: 1,
+                      minimumFractionDigits: '0',
+                      precision: '0',
+                      nullValue: '',
+                      separator: ''
+                    }"
+                    dense
+                    outlined
+                    class="sort-input"
+                    @blur="handlePositionInput(props.row)"
+                    placeholder=""
+                  />
+                </q-td>
+                <!--  產品代碼 -->
+                <q-td key="product_code" :props="props">
+                  {{ props.row.product_code }}
+                </q-td>
+                <!--  產品名稱 -->
+                <q-td key="product_name" :props="props">
+                  {{ props.row.product_name }}
+                </q-td>
+                <!--  產品類型 -->
+                <q-td key="product_type" :props="props">
+                  {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
+                </q-td>
+                <!--  遊戲名稱 -->
+                <q-td key="game_name" :props="props">
+                  {{ props.row.name }}
+                </q-td>
+                <!--  遊戲代碼 -->
+                <q-td key="code" :props="props">
+                  {{ props.row.code }}
+                </q-td>
+                <!--hot -->
+                <q-td key="hot" :props="props">
+                  <q-toggle
+                    class="toggle"
+                    size="lg"
+                    v-model="props.row.hot"
+                    :disable="!permission.edit"
+                    color="green"
+                    :false-value="0"
+                    :true-value="1"
+                    @update:model-value="updateGameHotStatus($event, props.row)"
+                  />
+                </q-td>
+                <!--newly -->
+                <q-td key="status" :props="props">
+                  <q-toggle
+                    class="toggle"
+                    size="lg"
+                    v-model="props.row.newly"
+                    :disable="!permission.edit"
+                    color="green"
+                    :false-value="0"
+                    :true-value="1"
+                    @update:model-value="updateGameNewStatus($event, props.row)"
+                  />
+                </q-td>
+                <!--入口開關 -->
+                <q-td key="status" :props="props">
+                  <q-toggle
+                    class="toggle"
+                    size="lg"
+                    v-model="props.row.status"
+                    :disable="!permission.edit"
+                    color="green"
+                    :false-value="0"
+                    :true-value="1"
+                    @update:model-value="updateGameStatus($event, [props.row.id])"
+                  />
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
+                    {{ $t("btn.entrance_image") }}
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </onlyPagination>
     <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="26.1875rem">

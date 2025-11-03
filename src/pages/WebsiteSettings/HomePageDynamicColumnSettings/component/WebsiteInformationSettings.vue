@@ -8,13 +8,14 @@
     </q-card-section>
   </div>
   <div class="q-pa-md">
-    <div class="row justify-end q-mb-md">
-      <q-btn outline color="main-color" @click="onAction" v-if="permission.edit">
+    <div class="row justify-start q-mb-md">
+      <q-btn class="btns btn-blue" color="main-color" @click="onAction" v-if="permission.edit">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
-    <q-markup-table square>
+    <div class="table-container">
+      <q-markup-table square>
       <thead class="bg-success">
         <tr>
           <th v-for="item in tableColumn">{{ item.label }}</th>
@@ -99,7 +100,8 @@
           </td>
         </tr>
       </VueDraggableNext>
-    </q-markup-table>
+      </q-markup-table>
+    </div>
   </div>
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">

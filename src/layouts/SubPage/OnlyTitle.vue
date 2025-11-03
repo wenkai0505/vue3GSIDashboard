@@ -2,8 +2,8 @@
   <div class="globalSubPageWrapper">
     <div class="row q-col-gutter-md">
       <div class="col">
-        <q-btn flat color="grey-8" size="lg" @click="onBack">
-          <q-icon name="arrow_back" size="sm" class="q-mr-sm" />
+        <q-btn flat color="grey-8" size="lg" @click="onBack" class="sub-btns">
+          <q-icon name="arrow_left" size="sm" class="q-mr-sm" />
           <div>{{ $t((breadcrumbList[0] && breadcrumbList[0].name) || "btn.back_page") }}</div>
         </q-btn>
       </div>

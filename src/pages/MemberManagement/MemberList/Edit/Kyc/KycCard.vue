@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="col-2"
-    style="min-width: 23.8rem"
-  >
+  <div class="col-2" style="min-width: 23.8rem">
     <q-card bordered flat class="q-pa-md">
       <div class="row">
         <div class="col-grow">
@@ -13,7 +10,7 @@
             flat
             dense
           >
-            <q-tooltip class="text-caption" :class="{ 'bg-purple': kycSetting.display }">
+            <q-tooltip class="text-caption" :class="{ 'bg-success2': kycSetting.display }">
               {{ kycSetting.display ? $t("kyc_common.frontend_display") : $t("kyc_common.frontend_hidden") }}
             </q-tooltip>
           </q-btn>

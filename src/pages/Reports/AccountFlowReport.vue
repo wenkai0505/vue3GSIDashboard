@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md" v-if="isShow">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div :style="{ height: tableHeight }" class="table-container">
           <q-table
@@ -165,15 +165,15 @@
     }
     baseConfig.useAccountFlowType = true
 
-    baseConfig.useExport = false
     return baseConfig
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAccountFlowList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
-
+  let catchQueryForm: GetDepositReportList
   async function onSubmit(queryForm: GetDepositReportList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
@@ -426,13 +426,13 @@
   }
 
   onMounted(async () => {
+    isShow.value = true
     await store.getProductDropdownList()
     await store.getGameDropdownList()
     const { code, data } = await getPromotionList()
     if (code === 0) {
       promotionList.value = [...data.list]
     }
-    isShow.value = true
   })
 
   const tableHeight = computed(() => {
@@ -453,6 +453,11 @@
   .button-area {
     span {
       padding-top: 0.2rem;
+    }
+  }
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
     }
   }
 </style>

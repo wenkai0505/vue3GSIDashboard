@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "एजेंट ",
+    "agent": "एजेंट",
     "general_agent": "जनरल एजेंट ",
     "money_report": "धन रिपोर्ट ",
     "user_report": "उपयोगकर्ता रिपोर्ट ",
@@ -151,6 +151,10 @@ export default {
     "mobile": "मोबाइल",
     "desktop": "डेस्कटॉप",
     "please_enter_content": "कृपया सामग्री दर्ज करें",
+<<<<<<< HEAD
+=======
+    "please_enter_alt_tag": "कृपया Alt टैग दर्ज करें",
+>>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "कृपया लिंक दर्ज करें",
     "withdrawal_method": "निकासी विधि",
@@ -415,7 +419,8 @@ export default {
       "amountExceedLimit": "राशि सीमा से अधिक है",
       "amountExceedMaxLimit": "राशि अधिकतम सीमा से अधिक है",
       "amountExceedMinLimit": "राशि न्यूनतम सीमा से कम है",
-      "rulesForCreatingPasswords": "पासवर्ड बनाने के नियम"
+      "rulesForCreatingPasswords": "पासवर्ड बनाने के नियम",
+      "at_least_one": "कम से कम एक आइटम का चयन होना चाहिए"
     }
   },
   "pagination": {
@@ -592,7 +597,7 @@ export default {
     "ai_settings": "एआई सेटिंग्स",
     "proxy_settings": "प्रॉक्सी सेटिंग्स",
     "agent_report": "एजेंट रिपोर्ट",
-    "sales_assistant": "बिक्री सहायक",
+    "sales_assistant": "संचालन बुद्धिमत्ता",
     "ai_kol_post_schedule": "एआई KOL पोस्ट अनुसूची",
     "invitation_bonus": "निमंत्रण बोनस",
     "invitation_bonus_settings": "निमंत्रण बोनस सेटिंग्स",
@@ -613,7 +618,19 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC सत्यापन",
+<<<<<<< HEAD
     "crypto_exchange_rate_settings": ""
+=======
+    "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "history_records": "ऐतिहासिक रिकॉर्ड",
+    "layout_settings": "लेआउट सेटिंग्स",
+    "free_game_details": "निःशुल्क खेल विवरण",
+    "backend_whitelist_settings": "बैकएंड IP व्हाइटलिस्ट सेटिंग्स",
+    "page_management": "पृष्ठ प्रबंधन",
+    "remark_settings": "टिप्पणी सेटिंग्स",
+    "website_information_settings": "वेबसाइट जानकारी सेटिंग्स"
+>>>>>>> main
   },
   "btn": {
     "query": "क्वेरी",
@@ -1387,7 +1404,9 @@ export default {
     "alarm_type": "चेतावनी प्रकार",
     "id_type": "आईडी प्रकार",
     "lock_time": "लॉक समय",
-    "locked_account": "लॉक किया गया खाता"
+    "locked_account": "लॉक किया गया खाता",
+    "identity": "पहचान",
+    "quota": "कोटा"
   },
   "seo": {
     "head": "",
@@ -1403,6 +1422,23 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
+<<<<<<< HEAD
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
+=======
+>>>>>>> main
   "message": {
     "success": "सफल",
     "edit_success": "संपादन सफल",
@@ -1631,7 +1667,7 @@ export default {
     "VND2": "वियतनामी डोंग 2",
     "ZAR": "दक्षिण अफ़्रीकी रैंड",
     "ZMW": "जाम्बियन क्वाचा",
-    "COP2": "कोलंबियाई पेसो",
+    "COP2": "कोलंबियाई पेसो2",
     "AOA": "अंगोला",
     "CRC": "कोस्टा रिका",
     "DZD": "अल्जीरिया",
@@ -1808,6 +1844,7 @@ export default {
     "entrance_required": "प्रवेश बिंदु आवश्यक है",
     "please_select_member_account": "कृपया सदस्य खाता चुनें",
     "the_amount_greater_than_0": "राशि 0 से अधिक होनी चाहिए",
+    "the_rate_greater_than_0": "0 ထက်ပိုရမည်",
     "please_check_permissions": "कृपया अनुमतियाँ जांचें",
     "enter_account_four_characters_error": "खाता कम से कम 4 वर्णों का होना चाहिए",
     "enter_account_forbidden_error": "अवैध खाता प्रारूप",
@@ -1979,6 +2016,10 @@ export default {
     "deposit": "जमा करें",
     "withdrawal": "निकासी",
     "fund_method": "निधि विधि",
+<<<<<<< HEAD
+=======
+    "bank_transfer": "การโอนเงินผ่านธนาคาร",
+>>>>>>> main
     "qr_code": "क्यूआर कोड",
     "e_wallets": "ई-वॉलेट्स",
     "apple_pay": "एप्पल पे",
@@ -1992,6 +2033,7 @@ export default {
     "ratio": "अनुपात",
     "usdt_rate": "यूएसडीटी दर",
     "deposit_information": "जमा जानकारी",
+    "exchange_rate_setting": "विनिमय दर सेटिंग",
     "branch_name": "शाखा का नाम",
     "bank_account": "बैंक खाता",
     "remark": "टिप्पणी",
@@ -2112,7 +2154,19 @@ export default {
     "realtime": "रीयल-टाइम",
     "agent_commission_ratio_setting": "कमीशन अनुपात सेटिंग",
     "deposit_allowed": "जमा किया जा सकता है या नहीं",
+<<<<<<< HEAD
     "withdraw_enabled": "देय किया जा सकता है या नहीं"
+=======
+    "withdraw_enabled": "देय किया जा सकता है या नहीं",
+    "deposit_type": "ประเภทการฝากเงิน",
+    "withdrawal_type": "ประเภทการถอนเงิน",
+    "third_party_payment": "การชำระเงินผ่านบุคคลที่สาม",
+    "crypto_transfer": "การโอนเงินดิจิทัล",
+    "crypto_third_party": "บุคคลที่สามของสกุลเงินดิจิทัล",
+    "gateway_info": "ข้อมูลเกตเวย์",
+    "third_party_channel": "ช่องทางบุคคลที่สาม",
+    "crypto_channel": "ช่องทางสกุลเงินดิจิทัล"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "जमा निषिद्ध",
@@ -2391,7 +2445,8 @@ export default {
     "note_settings": "नोट सेटिंग्स",
     "template_settings": "टेम्पलेट सेटिंग्स",
     "website_management": "वेबसाइट प्रबंधन",
-    "cms": "सीएमएस"
+    "cms": "सीएमएस",
+    "alert_management": "अलर्ट प्रबंधन"
   },
   "chart_header": {
     "total_betting": "कुल शर्तें",
@@ -2878,5 +2933,101 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "एआई उपकरण",
+    "cash_flow": "वित्तीय प्रबंधन",
+    "member_management": "सदस्य प्रबंधन",
+    "affiliate": "एजेंट प्रबंधन",
+    "promotions": "विपणन गतिविधियाँ",
+    "records": "प्लेटफ़ॉर्म रिकॉर्ड",
+    "cms": "सामग्री प्रबंधन",
+    "settings": "सिस्टम सेटिंग्स",
+    "documents": "दस्तावेज़ केंद्र",
+    "home": "मुखपृष्ठ"
+>>>>>>> main
   }
 };

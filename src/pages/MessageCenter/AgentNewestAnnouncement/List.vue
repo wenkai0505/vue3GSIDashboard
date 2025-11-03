@@ -2,47 +2,49 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData.value?.list || []"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="id" :props="props">
-                {{ props.row.id }}
-              </q-td>
-              <q-td key="announcement_type" :props="props">
-                {{
-                  $t(
-                    ANNOUNCEMENT_TYPE.I18nKeys[props.row.announcement_type as ANNOUNCEMENT_TYPE.Enums] ||
-                      "common.unknow"
-                  )
-                }}
-              </q-td>
-              <q-td key="title" :props="props">
-                {{ props.row.title }}
-              </q-td>
-              <q-td key="desc" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onRemove(props.row)">
-                  {{ props.row.desc }}
-                </q-btn>
-              </q-td>
-              <q-td key="time" :props="props">
-                {{ genTimeFormat(props.row.announcement_start_time) }} ~
-                {{ genTimeFormat(props.row.announcement_end_time) }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData.value?.list || []"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="id" :props="props">
+                  {{ props.row.id }}
+                </q-td>
+                <q-td key="announcement_type" :props="props">
+                  {{
+                    $t(
+                      ANNOUNCEMENT_TYPE.I18nKeys[props.row.announcement_type as ANNOUNCEMENT_TYPE.Enums] ||
+                        "common.unknow"
+                    )
+                  }}
+                </q-td>
+                <q-td key="title" :props="props">
+                  {{ props.row.title }}
+                </q-td>
+                <q-td key="desc" :props="props">
+                  <q-btn flat fab-mini color="blue" @click="onRemove(props.row)">
+                    {{ props.row.desc }}
+                  </q-btn>
+                </q-td>
+                <q-td key="time" :props="props">
+                  {{ genTimeFormat(props.row.announcement_start_time) }} ~
+                  {{ genTimeFormat(props.row.announcement_end_time) }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -186,5 +188,11 @@
         text-align: right;
       }
     }
+  }
+
+  .table-container {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #fff;
   }
 </style>

@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Akaun Ejen",
+    "agent": "Agente",
     "general_agent": "Akaun Master",
     "money_report": "Laporan Tunai",
     "user_report": "Laporan Pengguna",
@@ -151,6 +151,10 @@ export default {
     "mobile": "Mudah Alih",
     "desktop": "Desktop",
     "please_enter_content": "Sila Masukkan Kandungan",
+<<<<<<< HEAD
+=======
+    "please_enter_alt_tag": "Sila Masukkan Alt tag",
+>>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "Sila masukkan pautan:",
     "withdrawal_method": "Kaedah Pengeluaran",
@@ -415,7 +419,8 @@ export default {
       "amountExceedLimit": "Jumlah melebihi had maksimum dan minimum",
       "amountExceedMaxLimit": "Jumlah melebihi had maksimum",
       "amountExceedMinLimit": "Jumlah di bawah had minimum",
-      "rulesForCreatingPasswords": "Peraturan Mencipta Kata Laluan"
+      "rulesForCreatingPasswords": "Peraturan Mencipta Kata Laluan",
+      "at_least_one": ""
     }
   },
   "pagination": {
@@ -530,7 +535,7 @@ export default {
     "ip_whitelist_settings": "Tetapan Senarai IP Putih",
     "note_settings": "Tetapan Catatan",
     "website_settings": "Tetapan Laman Web",
-    "language_settings": "Tetapan Bahasa",
+    "language_settings": "Tetapan bahasa",
     "login_registration_settings": "Tetapan Log Masuk/Pendaftaran",
     "home_page_dynamic_column_settings": "Tetapan Ruangan Dinamik Halaman Utama",
     "product_entrance_picture_settings": "Tetapan Gambar Pintu Masuk Produk",
@@ -592,7 +597,7 @@ export default {
     "ai_settings": "Tetapan AI",
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
-    "sales_assistant": "Pembantu Jualan",
+    "sales_assistant": "Kecerdasan Operator",
     "ai_kol_post_schedule": "Jadual Siaran AI KOL",
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
@@ -613,9 +618,22 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "Pengesahan KYC",
+<<<<<<< HEAD
     "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
     "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
     "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা"
+=======
+    "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
+    "payment_type_management": "Pengurusan Jenis Pembayaran",
+    "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang",
+    "history_records": "Rekod sejarah",
+    "layout_settings": "Tetapan Tata Letak",
+    "free_game_details": "Butiran permainan percuma",
+    "backend_whitelist_settings": "Tetapan senarai putih IP belakang",
+    "page_management": "Pengurusan halaman",
+    "remark_settings": "Tetapan catatan",
+    "website_information_settings": "Tetapan maklumat laman web"
+>>>>>>> main
   },
   "btn": {
     "query": "Parameter",
@@ -1389,7 +1407,9 @@ export default {
     "alarm_type": "Jenis Amaran",
     "id_type": "Jenis ID",
     "lock_time": "Waktu Kunci",
-    "locked_account": "Akaun Terkunci"
+    "locked_account": "Akaun Terkunci",
+    "identity": "Identidade",
+    "quota": "Cota"
   },
   "seo": {
     "head": "",
@@ -1405,6 +1425,23 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
+<<<<<<< HEAD
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
+=======
+>>>>>>> main
   "message": {
     "success": "Berjaya",
     "edit_success": "Edit Berjaya",
@@ -1635,7 +1672,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -1812,6 +1849,7 @@ export default {
     "entrance_required": "Sekurang-kurangnya satu pintu masuk tersuai diperlukan",
     "please_select_member_account": "Sila pilih akaun ahli",
     "the_amount_greater_than_0": "Jumlah perlu lebih besar daripada 0",
+    "the_rate_greater_than_0": "Nilai tukar harus lebih dari 0",
     "please_check_permissions": "Sila semak kebenaran",
     "enter_account_four_characters_error": "Sila masukkan lebih daripada empat aksara untuk nombor akaun",
     "enter_account_forbidden_error": "Dilarang memasukkan aksara khas seperti ( ) / ' * #",
@@ -1871,6 +1909,11 @@ export default {
     "the_event_period_overlaps": "Tempoh acara bertindih dengan acara sedia ada",
     "error_code_332001": "এই গেম সরবরাহকারী এখনও এই বৈশিষ্ট্যটি সমর্থন করেনি। দয়া করে আরও সাহায্যের জন্য আমাদের সাথে যোগাযোগ করুন।",
     "error_code_332002": "দয়া করে নিষ্পত্তি সম্পন্ন হলে আবার পরীক্ষা করুন।",
+<<<<<<< HEAD
+=======
+    "error_code_334002": "Aliran pembayaran yang sama dan nombor saluran yang sama tidak boleh ditambah berulang kali",
+    "error_code_334005": "Jenis tetapan pembayaran yang sama (tiga pihak/mata wang maya tiga pihak) sudah wujud",
+>>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -1983,7 +2026,11 @@ export default {
     "deposit": "Deposit",
     "withdrawal": "Pengeluaran",
     "fund_method": "Jenis Transaksi",
+<<<<<<< HEAD
     "bank_transfer": "ব্যাংক স্থানান্তর",
+=======
+    "bank_transfer": "Pemindahan Bank",
+>>>>>>> main
     "qr_code": "Kod QR",
     "e_wallets": "E-Wallets",
     "apple_pay": "Apple Pay",
@@ -1997,6 +2044,7 @@ export default {
     "ratio": "Nisbah",
     "usdt_rate": "Kadar USDT",
     "deposit_information": "Maklumat Deposit",
+    "exchange_rate_setting": "设置汇率",
     "branch_name": "Nama Cawangan",
     "bank_account": "Akaun Bank",
     "remark": "Catatan",
@@ -2118,6 +2166,7 @@ export default {
     "agent_commission_ratio_setting": "Pengaturan Rasio Komisi",
     "deposit_allowed": "Boleh deposit atau tidak",
     "withdraw_enabled": "Boleh withdraw atau tidak",
+<<<<<<< HEAD
     "deposit_type": "জমা প্রকার",
     "withdrawal_type": "প্রত্যাহার প্রকার",
     "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
@@ -2126,6 +2175,16 @@ export default {
     "gateway_info": "গেটওয়ে তথ্য",
     "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
     "crypto_channel": "ক্রিপ্টো চ্যানেল"
+=======
+    "deposit_type": "Jenis Deposit",
+    "withdrawal_type": "Jenis Pengeluaran",
+    "third_party_payment": "Pembayaran Pihak Ketiga",
+    "crypto_transfer": "Pemindahan Kripto",
+    "crypto_third_party": "Pihak Ketiga Kripto",
+    "gateway_info": "Maklumat Gerbang",
+    "third_party_channel": "Saluran Pihak Ketiga",
+    "crypto_channel": "Saluran Kripto"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Dilarang",
@@ -2404,7 +2463,8 @@ export default {
     "note_settings": "Tetapan Catatan",
     "template_settings": "Tetapan Templat",
     "website_management": "Tetapan Laman Web",
-    "cms": "Tetapan CMS"
+    "cms": "Tetapan CMS",
+    "alert_management": "Pengurusan amaran"
   },
   "chart_header": {
     "total_betting": "Jumlah Pertaruhan",
@@ -2774,6 +2834,11 @@ export default {
     "AgentNotFoundErrorCode": "Ejen tidak ditemui",
     "AiVoiceBotNotFoundErrorCode": "Robot suara AI tidak ditemui",
     "AiVoiceBotPhoneNumberParseErrorCode": "Ralat penghuraian nombor telefon robot suara AI",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "Tetapan kadar pertukaran mestilah lebih besar daripada 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Tetapan parameter sambungan pedagang yang salah",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "Kaedah pembayaran yang sama dan nombor saluran yang sama tidak boleh ditambah berulang kali.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Ralat Jenis Kaedah Pedagang Pembayaran",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Sudah terdapat tetapan yang serupa untuk transaksi pembayaran (pihak ketiga/mata wang maya pihak ketiga) yang wujud.",
     "CORE_INVALID_AUTHORIZATION": "Token tidak sah",
     "CORE_JWT_TOKEN_EXPIRED": "Token JWT tamat tempoh",
     "CORE_JWT_TOKEN_PARSE_FAILED": "Penghuraian token JWT gagal",
@@ -2847,18 +2912,18 @@ export default {
     "GS1NoSuchConfigErrorCode": "Fail konfigurasi GS1 tidak ditemui",
     "GS1APIErrorCode": "Memanggil API GS1 luaran gagal",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota ejen ahli bawahan tidak mencukupi",
-    "BAD_REQUEST": "Ralat Permintaan",
-    "INVALID_PAYLOAD": "Muatan tidak sah",
-    "RECORD_NOT_EXISTS": "Rekod tidak wujud",
+    "BAD_REQUEST": "Ralat permintaan",
+    "INVALID_PAYLOAD": "Muatkan tidak sah",
+    "RECORD_NOT_EXISTS": "Rekod itu tidak wujud.",
     "INVALID_TOKEN": "Token tidak sah",
     "RESOURCE_LOCKED": "Sumber dikunci",
-    "INTERNAL_SERVER_ERROR": "Ralat pelayan dalaman",
-    "P_CHECK_DECIMAL_PLACES": "Semakan tempat perpuluhan kedua",
-    "P_MAX_IMAGE_QUANTITY": "Muat naik gambar terbanyak",
-    "P_INVALID_DEPOSIT_AMOUNT": "Amaun deposit tidak sah: melebihi julat yang dibenarkan",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Semakan dan pengekodan ahli tidak mencukupi",
+    "INTERNAL_SERVER_ERROR": "Ralat dalaman pelayan",
+    "P_CHECK_DECIMAL_PLACES": "Semak tempat perpuluhan kedua.",
+    "P_MAX_IMAGE_QUANTITY": "Bilangan maksimum imej yang dimuat naik",
+    "P_INVALID_DEPOSIT_AMOUNT": "Amaun deposit tidak sah: Melebihi julat yang dibenarkan",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Bilangan ahli yang disahkan tidak mencukupi dan captcha diselesaikan",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Kata laluan asal tidak betul.",
-    "CODE_DATABASE_ABNORMAL": "Data tidak normal",
+    "CODE_DATABASE_ABNORMAL": "Anomali data",
     "CODE_DATABASE_NOT_FIND_DATA": "Data tidak wujud",
     "P_EMAIL_NOT_EXIST": "E-mel ahli tidak wujud",
     "P_PHONE_NOT_EXIST": "Nombor mudah alih ahli tidak wujud",
@@ -2880,6 +2945,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP tidak didayakan",
     "TOTPInvalidCodeErrorCode": "Ralat Kod TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Had telah dicapai",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Kadar pertukaran mata wang maya ini belum ditetapkan lagi, sila hubungi khidmat pelanggan",
     "start_time_cannot_be_greater_than_end_time": "শুরু সময় শেষ সময়ের চেয়ে বেশি হতে পারে না",
     "end_time_cannot_be_less_than_start_time": "শেষ সময় শুরু সময়ের চেয়ে কম হতে পারে না",
     "P_INVALID_REQUEST_TYPE": "Jenis permintaan tidak sah",
@@ -2888,8 +2954,105 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "Kod OTP tidak sepadan",
     "CORE_SEARCH_RANGE_EXCEED": "Julat tarikh carian melebihi ? had bulan",
     "P_DEPOSIT_DISABLED": "Ahli tidak boleh deposit",
+    "P_WITHDRAW_DISABLED": "Akaun anda tidak dapat memohon pengeluaran buat sementara waktu, sila hubungi perkhidmatan pelanggan",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Bilangan imej KYC telah mencapai had atas",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan",
     "P_WITHDRAWAL_DISABLED": "Ahli tidak boleh tarik"
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Alat AI",
+    "cash_flow": "Pengurusan kewangan",
+    "member_management": "Pengurusan ahli",
+    "affiliate": "Pengurusan ejen",
+    "promotions": "Aktiviti pemasaran",
+    "records": "Rekod platform",
+    "cms": "Pengurusan kandungan",
+    "settings": "Tetapan sistem",
+    "documents": "Pusat dokumen",
+    "home": "Laman Utama"
+>>>>>>> main
   }
 };

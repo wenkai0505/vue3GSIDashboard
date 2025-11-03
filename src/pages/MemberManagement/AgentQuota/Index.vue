@@ -3,106 +3,120 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md">
-          <q-btn class="q-mr-auto" outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-          <q-btn class="q-mr-md" color="positive" @click="handleOpenDialog(1)">
+          <q-btn class="btns btn-green q-mr-sm" @click="handleOpenDialog(1)">
             {{ $t("btn.add_quota") }}
           </q-btn>
-          <q-btn color="negative" @click="handleOpenDialog(2)">
+          <q-btn class="btns btn-pink" @click="handleOpenDialog(2)">
             {{ $t("btn.remove_quota") }}
           </q-btn>
+
+          <q-space />
+          <q-btn @click="onExport" class="btns btn-export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
         </div>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- NO. -->
+                <q-td key="code" :props="props">
+                  {{ props.row.code }}
+                </q-td>
+                <!--建立時間-->
+                <q-td key="created_at" :props="props">
+                  {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
+                </q-td>
+                <!--帳號-->
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <!--類型-->
+                <q-td key="type" :props="props">
+                  {{ $t(AGENT_QUOTA_ADJUST_TYPE.I18nKeys[props.row.type as AGENT_QUOTA_ADJUST_TYPE.Enums]) }}
+                </q-td>
+                <!--幣別-->
+                <q-td key="currency_id" :props="props">
+                  {{ CURRENCY_TYPE.Enums[props.row.currency_id as CURRENCY_TYPE.Enums] }}
+                </q-td>
+                <!--金額-->
+                <q-td key="amount" :props="props">
+                  {{ moneyFormat(props.row.amount) }}
+                </q-td>
+                <!--建立者-->
+                <q-td key="created_by_account" :props="props">
+                  {{ props.row.created_by_account }}
+                </q-td>
+              </q-tr>
+            </template>
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- NO. -->
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
-              </q-td>
-              <!--建立時間-->
-              <q-td key="created_at" :props="props">
-                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
-              </q-td>
-              <!--帳號-->
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <!--類型-->
-              <q-td key="type" :props="props">
-                {{ $t(AGENT_QUOTA_ADJUST_TYPE.I18nKeys[props.row.type as AGENT_QUOTA_ADJUST_TYPE.Enums]) }}
-              </q-td>
-              <!--幣別-->
-              <q-td key="currency_id" :props="props">
-                {{ CURRENCY_TYPE.Enums[props.row.currency_id as CURRENCY_TYPE.Enums] }}
-              </q-td>
-              <!--金額-->
-              <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount) }}
-              </q-td>
-              <!--建立者-->
-              <q-td key="created_by_account" :props="props">
-                {{ props.row.created_by_account }}
-              </q-td>
-            </q-tr>
-          </template>
-
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
   <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
     <template #mainContent>
-      <q-form @submit="handleSubmit" @reset="handleReset" class="q-gutter-md">
-        <q-input
-          outlined
-          dense
-          :hide-bottom-space="true"
-          v-model="editData.member_account"
-          :label="`${$t('query_params.account')} *`"
-          :rules="[Rules.required()]"
-          @blur="handleGetMemberAgentQuota"
-          @focus="memberAgentQuota = null"
-        />
-        <currency
-          class="required"
-          outlined
-          :rounded="false"
-          dense
-          v-model="editData.currency_id"
-          :rules="[Rules.required()]"
-          @blur="handleGetMemberAgentQuota"
-          @focus="memberAgentQuota = null"
-        />
-        <span class="text-info" v-if="memberAgentQuota !== null">{{
-          `${$t("table_header.level_quota")}: ${moneyFormat(memberAgentQuota)}`
-        }}</span>
-        <q-input
-          outlined
-          dense
-          :hide-bottom-space="true"
-          v-model="editData.amount"
-          type="number"
-          :label="`${$t('table_header.amount')} *`"
-          :rules="[Rules.required()]"
-        />
-        <div class="row justify-end">
-          <q-btn type="reset" outline color="primary" class="" :label="$t('btn.cancel')" />
-          <q-btn type="submit" color="primary" class="q-ml-sm" :label="$t('btn.confirm')" />
+      <q-form class="q-gutter-md">
+        <!-- 會員帳號 -->
+        <div class="items-baseline q-mb-md">
+          <div class="col-12 col-sm-3 dialog_title2">
+            {{ $t("query_params.account") }}<span class="required-dot"></span>
+          </div>
+          <div class="col-12 col-sm-12">
+            <q-input
+              outlined
+              dense
+              :hide-bottom-space="true"
+              v-model="editData.member_account"
+              @blur="handleGetMemberAgentQuota"
+              class="default-input"
+            />
+          </div>
+        </div>
+        <!-- 幣別 -->
+        <div class="items-baseline q-mb-md">
+          <div class="col-12 col-sm-3 dialog_title2">{{ $t("common.currency") }}<span class="required-dot"></span></div>
+          <div class="col-12 col-sm-12">
+            <q-select
+              v-if="store.currencyList.length"
+              v-model="editData.currency_id"
+              :options="store.currencyList"
+              emit-value
+              map-options
+              outlined
+              :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+              @update:model-value="handleGetMemberAgentQuota"
+              class="default-input"
+            />
+            <span class="text-info" v-if="memberAgentQuota !== null">{{
+              `${$t("table_header.level_quota")}: ${moneyFormat(memberAgentQuota)}`
+            }}</span>
+          </div>
+        </div>
+        <div class="items-baseline q-mb-md">
+          <div class="col-12 col-sm-3 dialog_title2">
+            {{ $t("table_header.amount") }}<span class="required-dot"></span>
+          </div>
+          <div class="col-12 col-sm-12">
+            <q-input v-model.trim="editData.amount" type="number" outlined class="default-input" />
+          </div>
         </div>
       </q-form>
     </template>
@@ -135,6 +149,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { format } from "date-fns"
+  import { useQueryStore } from "@/stores/queryStore"
 
   import { CURRENCY_TYPE, AGENT_QUOTA_ADJUST_TYPE } from "@/utils/constants"
 
@@ -151,7 +166,7 @@
   const Rules = useRule()
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
-
+  const store = useQueryStore()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -281,7 +296,8 @@
         return `${AGENT_QUOTA_ADJUST_TYPE.I18nKeys[editData.value.type as AGENT_QUOTA_ADJUST_TYPE.Enums]}`
       },
       type: DialogType.EDIT,
-      useActions: false,
+      submitFunction: handleSubmit,
+      useActions: true,
       showLabelCloseBtn: true
     }
   })
@@ -297,13 +313,31 @@
 
   const handleOpenDialog = (type: number) => {
     console.log(type)
+
+    editData.value = {
+      type: 0,
+      currency_id: undefined,
+      amount: undefined,
+      member_account: ""
+    }
     editData.value.type = type
+    memberAgentQuota.value = null
     openEditDialog()
   }
 
-  const handleSubmit = async () => {
+  async function handleSubmit() {
     console.log("Submit form data:", editData.value)
-
+    if (!editData.value.member_account) {
+      errorMsg("common.please_enter_account")
+      return
+    } else if (!editData.value.currency_id) {
+      errorMsg("error_msg.please_select_currency")
+      return
+    } else if (!editData.value.amount || editData.value.amount <= 0) {
+      errorMsg("error_msg.the_amount_greater_than_0")
+      return
+    }
+    openEditLoading()
     const sendData = {
       member_account: editData.value.member_account,
       currency_id: editData.value.currency_id as number,
@@ -336,6 +370,7 @@
       }
       memberAgentQuota.value = null
     }
+    closeEditLoading()
   }
 
   const handleReset = () => {
@@ -347,6 +382,14 @@
     }
     memberAgentQuota.value = null
     closeEdit()
+  }
+  const errorMsg = (msg: string) => {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 2000
+    })
   }
 </script>
 

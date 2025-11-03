@@ -3,71 +3,75 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn class="btns btn-blue" color="main-color" @click="onAdd">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!--傭金名稱-->
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
-              </q-td>
-              <!--會員數量-->
-              <q-td key="zero_level_count" :props="props">
-                {{ props.row.zero_level_count }}
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!--傭金名稱-->
+                <q-td key="name" :props="props">
+                  {{ props.row.name }}
+                </q-td>
+                <!--會員數量-->
+                <q-td key="zero_level_count" :props="props">
+                  {{ props.row.zero_level_count }}
+                </q-td>
 
-              <!--結算週期-->
-              <q-td key="billing_type" :props="props">
-                <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
-                <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
-              </q-td>
-              <!-- 啟/停用 -->
-              <q-td key="enabled" :props="props">
-                <q-toggle
-                  v-model="props.row.enabled"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  :disable="!permission.edit"
-                  keep-color
-                  @update:model-value="updateEnable(props.row)"
-                />
-              </q-td>
+                <!--結算週期-->
+                <q-td key="billing_type" :props="props">
+                  <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
+                  <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
+                </q-td>
+                <!-- 啟/停用 -->
+                <q-td key="enabled" :props="props">
+                  <q-toggle
+                    v-model="props.row.enabled"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
+                    :false-value="false"
+                    :true-value="true"
+                    :disable="!permission.edit"
+                    keep-color
+                    @update:model-value="updateEnable(props.row)"
+                  />
+                </q-td>
 
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" v-if="permission.edit" @click="onAction(props.row)">
-                  {{ $t("btn.edit") }}
-                </q-btn>
-                <q-btn flat fab-mini color="blue" v-if="props.row.zero_level_count > 0" @click="onDetail(props.row)">
-                  {{ $t("btn.details") }}
-                </q-btn>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini color="blue" v-if="permission.edit" @click="onAction(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="edit" />
+                  </q-btn>
+                  <q-btn flat fab-mini color="blue" v-if="props.row.zero_level_count > 0" @click="onDetail(props.row)">
+                    <q-icon class="q-mr-xs" size="xs" name="visibility" />
+                  </q-btn>
 
-                <!--<q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
+                  <!--<q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>-->
-              </q-td>
-            </q-tr>
-          </template>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

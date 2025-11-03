@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "Ahente",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -151,6 +151,10 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+<<<<<<< HEAD
+=======
+    "please_enter_alt_tag": "",
+>>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -415,7 +419,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": "Dapat na mayroong kahit isang item na napili"
     }
   },
   "pagination": {
@@ -530,7 +535,7 @@ export default {
     "ip_whitelist_settings": "",
     "note_settings": "",
     "website_settings": "",
-    "language_settings": "",
+    "language_settings": "Tetapan Bahasa",
     "login_registration_settings": "",
     "home_page_dynamic_column_settings": "",
     "product_entrance_picture_settings": "",
@@ -592,7 +597,7 @@ export default {
     "ai_settings": "AI mga setting",
     "proxy_settings": "",
     "agent_report": "",
-    "sales_assistant": "",
+    "sales_assistant": "Katalinuhan sa Operasyon",
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
@@ -613,7 +618,20 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "",
+<<<<<<< HEAD
     "crypto_exchange_rate_settings": ""
+=======
+    "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
+    "payment_type_management": "ödeme türü yönetimi",
+    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
+    "history_records": "Tala ng Kasaysayan",
+    "layout_settings": "Mga setting ng layout",
+    "free_game_details": "Butiran Permainan Percuma",
+    "backend_whitelist_settings": "Tetapan Senarai Putih IP Backend",
+    "page_management": "Pengurusan Halaman",
+    "remark_settings": "Tetapan Catatan",
+    "website_information_settings": "Tetapan Maklumat Laman Web"
+>>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1387,7 +1405,9 @@ export default {
     "alarm_type": "",
     "id_type": "Uri ng ID",
     "lock_time": "Oras ng Pag-lock",
-    "locked_account": "Nakalock na Account"
+    "locked_account": "Nakalock na Account",
+    "identity": "Pagkakakilanlan",
+    "quota": "Quota"
   },
   "seo": {
     "head": "",
@@ -1403,6 +1423,23 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
+<<<<<<< HEAD
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
+=======
+>>>>>>> main
   "message": {
     "success": "",
     "edit_success": "",
@@ -1808,6 +1845,7 @@ export default {
     "entrance_required": "",
     "please_select_member_account": "",
     "the_amount_greater_than_0": "",
+    "the_rate_greater_than_0": "يجب أن يكون سعر الصرف أكبر من 0",
     "please_check_permissions": "",
     "enter_account_four_characters_error": "",
     "enter_account_forbidden_error": "",
@@ -1867,6 +1905,11 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "",
     "error_code_332002": "",
+<<<<<<< HEAD
+=======
+    "error_code_334002": "Ang parehong daloy ng pagbabayad at ang parehong numero ng channel ay hindi maaaring idagdag nang paulit-ulit",
+    "error_code_334005": "Ang parehong uri ng mga setting ng pagbabayad (three-party/virtual currency three-party) ay mayroon na",
+>>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -1992,6 +2035,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "Pagtatakda ng rate ng palitan",
     "branch_name": "",
     "bank_account": "",
     "remark": "",
@@ -2112,7 +2156,19 @@ export default {
     "realtime": "",
     "agent_commission_ratio_setting": "",
     "deposit_allowed": "",
+<<<<<<< HEAD
     "withdraw_enabled": ""
+=======
+    "withdraw_enabled": "",
+    "deposit_type": "",
+    "withdrawal_type": "",
+    "third_party_payment": "",
+    "crypto_transfer": "",
+    "crypto_third_party": "",
+    "gateway_info": "",
+    "third_party_channel": "",
+    "crypto_channel": ""
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2391,7 +2447,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2761,6 +2818,11 @@ export default {
     "AgentNotFoundErrorCode": "",
     "AiVoiceBotNotFoundErrorCode": "",
     "AiVoiceBotPhoneNumberParseErrorCode": "",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "Dapat na mas malaki sa 0 ang setting ng exchange rate",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Maling setting ng parameter ng koneksyon ng merchant",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "Ang parehong paraan ng pagbabayad at ang parehong numero ng channel ay hindi maaaring idagdag nang paulit-ulit.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Error sa Uri ng Pamamaraan ng Payment Merchant",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Mayroon nang mga katulad na setting para sa mga transaksyon sa pagbabayad (third-party/virtual currency third-party) na umiiral.",
     "CORE_INVALID_AUTHORIZATION": "",
     "CORE_JWT_TOKEN_EXPIRED": "",
     "CORE_JWT_TOKEN_PARSE_FAILED": "",
@@ -2867,6 +2929,10 @@ export default {
     "TOTPNotEnabledErrorCode": "Hindi pinagana ang TOTP",
     "TOTPInvalidCodeErrorCode": "Error sa TOTP Code",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Naabot na ang limitasyon",
+<<<<<<< HEAD
+=======
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Ang halaga ng palitan ng virtual na pera na ito ay hindi pa naitakda, mangyaring makipag-ugnayan sa customer service",
+>>>>>>> main
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "Di-wastong uri ng kahilingan",
@@ -2875,8 +2941,105 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "Hindi tugma ang OTP code",
     "CORE_SEARCH_RANGE_EXCEED": "Ang hanay ng petsa ng paghahanap ay lumampas sa ? limitasyon ng buwan",
     "P_DEPOSIT_DISABLED": "Ang mga miyembro ay hindi maaaring magdeposito",
+    "P_WITHDRAW_DISABLED": "Pansamantalang hindi makapag-apply ang iyong account para sa mga withdrawal, mangyaring makipag-ugnayan sa customer service",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Ang bilang ng mga larawan ng KYC ay umabot sa pinakamataas na limitasyon",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Ang halaga ng unang deposito ay hindi nakakatugon sa mga kinakailangan",
     "P_WITHDRAWAL_DISABLED": "Ang mga miyembro ay hindi maaaring magwithdraw"
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "Mga kasangkapan sa AI",
+    "cash_flow": "Pamamahala sa pananalapi",
+    "member_management": "Pamamahala ng miyembro",
+    "affiliate": "Pamamahala ng ahente",
+    "promotions": "Mga aktibidad sa marketing",
+    "records": "Mga rekord ng plataporma",
+    "cms": "Pamamahala ng nilalaman",
+    "settings": "Mga setting ng sistema",
+    "documents": "Sentro ng dokumentো",
+    "home": ""
+>>>>>>> main
   }
 };

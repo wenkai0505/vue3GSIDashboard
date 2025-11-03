@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "এজেন্ট অ্যাকাউন্ট",
+    "agent": "এজেন্ট",
     "general_agent": "মাস্টার অ্যাকাউন্ট",
     "money_report": "নগদ প্রতিবেদন",
     "user_report": "ব্যবহারকারীর প্রতিবেদন",
@@ -151,6 +151,10 @@ export default {
     "mobile": "মোবাইল",
     "desktop": "ডেস্কটপ",
     "please_enter_content": "অনুগ্রহ করে বিষয়বস্তু লিখুন",
+<<<<<<< HEAD
+=======
+    "please_enter_alt_tag": "অনুগ্রহ করে Alt tag লিখুন",
+>>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "অনুগ্রহ করে লিঙ্ক লিখুন:",
     "withdrawal_method": "উত্তোলন পদ্ধতি",
@@ -415,7 +419,8 @@ export default {
       "amountExceedLimit": "পরিমাণ সর্বোচ্চ ও সর্বনিম্ন সীমা ছাড়িয়ে গেছে",
       "amountExceedMaxLimit": "পরিমাণ সর্বোচ্চ সীমার চেয়ে বেশি",
       "amountExceedMinLimit": "পরিমাণ সর্বনিম্ন সীমার চেয়ে কম",
-      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরি করার নিয়মাবলি"
+      "rulesForCreatingPasswords": "পাসওয়ার্ড তৈরি করার নিয়মাবলি",
+      "at_least_one": "অন্তত একটি আইটেম নির্বাচন করতে হবে"
     }
   },
   "pagination": {
@@ -592,7 +597,7 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "sales_assistant": "",
+    "sales_assistant": "অপারেটর বুদ্ধিমত্তা",
     "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
@@ -613,9 +618,22 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "KYC যাচাই",
+<<<<<<< HEAD
     "crypto_exchange_rate_settings": "ဗီဒီယိုငွေကြေးအလှည့်အပြောင်းအဆင့်များ",
     "payment_type_management": "ငွေပေးချေမှုအမျိုးအစားစီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု"
+=======
+    "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
+    "payment_type_management": "إدارة أنواع الدفع",
+    "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "history_records": "ইতিহাস রেকর্ড",
+    "layout_settings": "বিন্যাস সেটিংস",
+    "free_game_details": "ফ্রি গেম বিবরণ",
+    "backend_whitelist_settings": "ব্যাকএন্ড IP হোয়াইটলিস্ট সেটিংস",
+    "page_management": "পৃষ্ঠা ব্যবস্থাপনা",
+    "remark_settings": "মন্তব্য সেটিংস",
+    "website_information_settings": "ওয়েবসাইট তথ্য সেটিংস"
+>>>>>>> main
   },
   "btn": {
     "query": "প্যারাম",
@@ -1389,7 +1407,9 @@ export default {
     "alarm_type": "সতর্কবার্তার ধরন",
     "id_type": "আইডির ধরন",
     "lock_time": "লক সময়",
-    "locked_account": "লক করা অ্যাকাউন্ট"
+    "locked_account": "লক করা অ্যাকাউন্ট",
+    "identity": "পরিচয়",
+    "quota": "কোটা"
   },
   "seo": {
     "head": "",
@@ -1405,6 +1425,23 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
+<<<<<<< HEAD
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
+=======
+>>>>>>> main
   "message": {
     "success": "সফল হয়েছে",
     "edit_success": "সম্পাদনা সফল হয়েছে",
@@ -1635,7 +1672,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -1812,6 +1849,7 @@ export default {
     "entrance_required": "কমপক্ষে একটি কাস্টম প্রবেশ থাকতে হবে",
     "please_select_member_account": "অনুগ্রহ করে একটি সদস্য অ্যাকাউন্ট নির্বাচন করুন",
     "the_amount_greater_than_0": "পরিমাণ অবশ্যই ০ এর বেশি হতে হবে",
+    "the_rate_greater_than_0": "အစားထိုးနှုန်းသည် 0 ထက်ပိုရမည်",
     "please_check_permissions": "অনুগ্রহ করে অনুমতি যাচাই করুন",
     "enter_account_four_characters_error": "অ্যাকাউন্ট নম্বরের জন্য অনুগ্রহ করে চারটির বেশি অক্ষর লিখুন",
     "enter_account_forbidden_error": "( ) / ' * # এর মতো বিশেষ অক্ষর প্রবেশ নিষিদ্ধ",
@@ -1871,6 +1909,11 @@ export default {
     "the_event_period_overlaps": "ইভেন্টের সময় বিদ্যমান ইভেন্টের সাথে ওভারল্যাপ করছে",
     "error_code_332001": "",
     "error_code_332002": "",
+<<<<<<< HEAD
+=======
+    "error_code_334002": "",
+    "error_code_334005": "",
+>>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -1983,7 +2026,11 @@ export default {
     "deposit": "জমা",
     "withdrawal": "উত্তোলন",
     "fund_method": "লেনদেনের ধরন",
+<<<<<<< HEAD
     "bank_transfer": "ဘဏ်လွှဲပြောင်းမှု",
+=======
+    "bank_transfer": "ব্যাংক স্থানান্তর",
+>>>>>>> main
     "qr_code": "QR কোড",
     "e_wallets": "ই-ওয়ালেট",
     "apple_pay": "অ্যাপল পে",
@@ -1997,6 +2044,7 @@ export default {
     "ratio": "হার",
     "usdt_rate": "USDT রেট",
     "deposit_information": "জমার তথ্য",
+    "exchange_rate_setting": "বিনিময় হার সেটিং",
     "branch_name": "শাখার নাম",
     "bank_account": "ব্যাংক অ্যাকাউন্ট",
     "remark": "মন্তব্য",
@@ -2118,6 +2166,7 @@ export default {
     "agent_commission_ratio_setting": "কমিশন অনুপাত সেটিং",
     "deposit_allowed": "জমা দেওয়া যাবে কিনা",
     "withdraw_enabled": "তুলনা করে দেওয়া যাবে কিনা",
+<<<<<<< HEAD
     "deposit_type": "အပ်ငွေအမျိုးအစား",
     "withdrawal_type": "ထုတ်ယူမှုအမျိုးအစား",
     "third_party_payment": "သုံးစွဲသူသုံးစွဲမှု",
@@ -2126,6 +2175,16 @@ export default {
     "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
     "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
     "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
+=======
+    "deposit_type": "জমা প্রকার",
+    "withdrawal_type": "প্রত্যাহার প্রকার",
+    "third_party_payment": "তৃতীয় পক্ষের পেমেন্ট",
+    "crypto_transfer": "ক্রিপ্টো স্থানান্তর",
+    "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
+    "gateway_info": "গেটওয়ে তথ্য",
+    "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
+    "crypto_channel": "ক্রিপ্টো চ্যানেল"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2404,7 +2463,8 @@ export default {
     "note_settings": "নোট সেটিংস",
     "template_settings": "টেমপ্লেট সেটিংস",
     "website_management": "ওয়েবসাইট সেটিংস",
-    "cms": "CMS সেটিংস"
+    "cms": "CMS সেটিংস",
+    "alert_management": "সতর্কতা পরিচালনা"
   },
   "chart_header": {
     "total_betting": "মোট বাজি",
@@ -2774,6 +2834,11 @@ export default {
     "AgentNotFoundErrorCode": "",
     "AiVoiceBotNotFoundErrorCode": "",
     "AiVoiceBotPhoneNumberParseErrorCode": "",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "",
     "CORE_INVALID_AUTHORIZATION": "",
     "CORE_JWT_TOKEN_EXPIRED": "",
     "CORE_JWT_TOKEN_PARSE_FAILED": "",
@@ -2880,6 +2945,7 @@ export default {
     "TOTPNotEnabledErrorCode": "",
     "TOTPInvalidCodeErrorCode": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "",
     "start_time_cannot_be_greater_than_end_time": "အစပိုင်းအချိန်သည် အဆုံးအချိန်ထက် ပိုကြီးမဟုတ်ရပါဘူး",
     "end_time_cannot_be_less_than_start_time": "အဆုံးအချိန်သည် အစပိုင်းအချိန်ထက် ပိုလျော့မရပါဘူး",
     "P_INVALID_REQUEST_TYPE": "",
@@ -2888,8 +2954,105 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "",
     "CORE_SEARCH_RANGE_EXCEED": "",
     "P_DEPOSIT_DISABLED": "",
+    "P_WITHDRAW_DISABLED": "",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "AI সরঞ্জাম",
+    "cash_flow": "আর্থিক ব্যবস্থাপনা",
+    "member_management": "সদস্য ব্যবস্থাপনা",
+    "affiliate": "এজেন্ট ব্যবস্থাপনা",
+    "promotions": "বিপণন কার্যক্রম",
+    "records": "প্ল্যাটফর্ম রেকর্ড",
+    "cms": "বিষয়বস্তু ব্যবস্থাপনা",
+    "settings": "সিস্টেম সেটিংস",
+    "documents": "নথি কেন্দ্র",
+    "home": "হোম"
+>>>>>>> main
   }
 };

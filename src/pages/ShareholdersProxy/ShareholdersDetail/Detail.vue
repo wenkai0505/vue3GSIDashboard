@@ -1,5 +1,6 @@
 <template>
-  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
+  <SubPage :action-label-i18n-key="'common.detail'" class="q-pt-xs" :custom-back-func="onBackTo" />
+
   <div class="row q-pl-md justify-start">
     <p style="font-size: 20px">
       {{ $t("common.current_version") }} : {{ version }}
@@ -12,20 +13,21 @@
     </p>
   </div>
 
-  <div class="q-pa-md">
+  <div class="q-pa-md q-pt-none">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start m-12-t">
-          <q-btn outline color="main-color" @click="onExport" class="q-mr-sm" v-if="permission.export">
+        <div class="row q-mb-md justify-start q-gutter-xs">
+          <q-btn color="red" class="q-mr-sm btns" @click="onCancellAll()">{{ $t("btn.cancel_all2") }}</q-btn>
+
+          <q-btn color="green" class="q-mr-sm btns" @click="onBatchAll()">{{ $t("btn.distribute_all") }}</q-btn>
+
+          <q-btn color="brown" @click="onEdit()" class="btns">{{ $t("btn.data_adjustment") }}</q-btn>
+          <q-space />
+
+          <q-btn @click="onExport" class="q-ml-md btns btn-export" v-if="permission.export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
             {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
-
-          <q-btn color="red" class="q-mr-sm" @click="onCancellAll()">{{ $t("btn.cancel_all2") }}</q-btn>
-
-          <q-btn color="green" class="q-mr-sm" @click="onBatchAll()">{{ $t("btn.distribute_all") }}</q-btn>
-
-          <q-btn color="brown" @click="onEdit()">{{ $t("btn.data_adjustment") }}</q-btn>
         </div>
         <q-table
           square
@@ -96,7 +98,7 @@
                   <q-btn
                     :color="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : 'green'"
                     :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
-                    class="q-mr-md"
+                    class="q-mr-md btns"
                     @click="onDistributionSingle(props.row)"
                   >
                     {{ $t("btn.distribute") }}
@@ -105,7 +107,7 @@
                   <q-btn
                     :color="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED ? 'grey' : 'red'"
                     :disable="props.row.status !== PROCESS_STATUS.Enums.PROCESS_STATUS_SETTLED"
-                    class="q-mr-md"
+                    class="q-mr-md btns"
                     @click="onCancel(props.row)"
                   >
                     {{ $t("btn.cancel") }}
@@ -129,15 +131,19 @@
                   </q-btn>-->
                 </template>
                 <template v-else>
-                  <q-btn :color="'grey'" :disable="true" class="q-mr-md">
+                  <q-btn :color="'grey'" :disable="true" class="q-mr-md btns">
                     {{ $t("btn.distribute") }}
                   </q-btn>
-                  <q-btn :color="'grey'" :disable="true" class="q-mr-md">
+                  <q-btn :color="'grey'" :disable="true" class="q-mr-md btns">
                     {{ $t("btn.cancel") }}
                   </q-btn>
                 </template>
 
-                <q-btn style="background-color: #2196f3; color: white" class="q-mr-md" @click="onAction(props.row)">
+                <q-btn
+                  style="background-color: #2196f3; color: white"
+                  class="q-mr-md btns"
+                  @click="onAction(props.row)"
+                >
                   {{ $t("common.detail") }}
                 </q-btn>
               </q-td>

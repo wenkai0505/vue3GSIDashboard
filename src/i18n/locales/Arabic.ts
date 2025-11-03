@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "حساب الوكيل",
+    "agent": "وكيل",
     "general_agent": "الحساب الرئيسي",
     "money_report": "تقرير النقدية",
     "user_report": "تقرير المستخدم",
@@ -151,6 +151,10 @@ export default {
     "mobile": "جوال",
     "desktop": "سطح المكتب",
     "please_enter_content": "يرجى إدخال المحتوى",
+<<<<<<< HEAD
+=======
+    "please_enter_alt_tag": "يرجى إدخال Alt tag",
+>>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "يرجى إدخال الرابط:",
     "withdrawal_method": "طريقة السحب",
@@ -415,7 +419,8 @@ export default {
       "amountExceedLimit": "المبلغ يتجاوز الحدود المسموحة",
       "amountExceedMaxLimit": "المبلغ أعلى من الحد الأقصى",
       "amountExceedMinLimit": "المبلغ أقل من الحد الأدنى",
-      "rulesForCreatingPasswords": "قواعد إنشاء كلمة المرور"
+      "rulesForCreatingPasswords": "قواعد إنشاء كلمة المرور",
+      "at_least_one": "يجب تحديد عنصر واحد على الأقل"
     }
   },
   "pagination": {
@@ -592,7 +597,7 @@ export default {
     "ai_settings": "إعدادات الذكاء الاصطناعي",
     "proxy_settings": "إعدادات الوكالة",
     "agent_report": "تقرير الوكيل",
-    "sales_assistant": "مساعد المبيعات",
+    "sales_assistant": "ذكاء المُشغّل",
     "ai_kol_post_schedule": "جدولة منشورات AI KOL",
     "invitation_bonus": "مكافأة الدعوة",
     "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
@@ -613,7 +618,20 @@ export default {
     "seo_settings": "",
     "tracking_code_configuration": "",
     "kyc_verification": "تحقق KYC",
+<<<<<<< HEAD
     "crypto_exchange_rate_settings": ""
+=======
+    "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
+    "payment_type_management": "إدارة أنواع الدفع",
+    "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
+    "history_records": "السجل التاريخي",
+    "layout_settings": "إعدادات التخطيط",
+    "free_game_details": "تفاصيل الألعاب المجانية",
+    "backend_whitelist_settings": "إعداد قائمة السماح لعناوين IP في الواجهة الخلفية",
+    "page_management": "إدارة الصفحات",
+    "remark_settings": "إعدادات الملاحظات",
+    "website_information_settings": "إعدادات معلومات الموقع"
+>>>>>>> main
   },
   "btn": {
     "query": "المعلمات",
@@ -1387,7 +1405,9 @@ export default {
     "alarm_type": "نوع التنبيه",
     "id_type": "نوع الهوية",
     "lock_time": "وقت القفل",
-    "locked_account": "الحساب المقفل"
+    "locked_account": "الحساب المقفل",
+    "identity": "الهوية",
+    "quota": "حصة"
   },
   "seo": {
     "head": "",
@@ -1403,6 +1423,23 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
+<<<<<<< HEAD
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
+=======
+>>>>>>> main
   "message": {
     "success": "تمت العملية بنجاح",
     "edit_success": "تم التعديل بنجاح",
@@ -1631,7 +1668,7 @@ export default {
     "VND2": "دونغ فيتنامي (VND2)",
     "ZAR": "راند جنوب أفريقي – ZAR",
     "ZMW": "كواتشا زامبي – ZMW",
-    "COP2": "بيزو كولومبي – COP",
+    "COP2": "بيزو كولومبي – 2COP",
     "AOA": "أAOA-نغولا",
     "CRC": "كوستاريكا",
     "DZD": "الجزائر",
@@ -1808,6 +1845,7 @@ export default {
     "entrance_required": "يجب وجود مدخل مخصص واحد على الأقل",
     "please_select_member_account": "يرجى اختيار حساب عضو",
     "the_amount_greater_than_0": "يجب أن يكون المبلغ أكبر من 0",
+    "the_rate_greater_than_0": "0'dan büyük olmalı",
     "please_check_permissions": "يرجى التحقق من الصلاحيات",
     "enter_account_four_characters_error": "يرجى إدخال رقم حساب يتكون من أكثر من أربعة أحرف",
     "enter_account_forbidden_error": "يُمنع إدخال رموز خاصة مثل ( ) / ' * #",
@@ -1867,6 +1905,11 @@ export default {
     "the_event_period_overlaps": "فترة الحدث تتداخل مع حدث آخر موجود",
     "error_code_332001": "مزود اللعبة لا يدعم هذه الميزة حاليًا. يرجى التواصل معنا للحصول على المساعدة.",
     "error_code_332002": "",
+<<<<<<< HEAD
+=======
+    "error_code_334002": "لا يمكن إضافة نفس تدفق الدفع ونفس رقم القناة بشكل متكرر",
+    "error_code_334005": "نفس نوع إعدادات الدفع (ثلاثة أطراف/عملة افتراضية ثلاثية الأطراف) موجودة بالفعل",
+>>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -1979,6 +2022,10 @@ export default {
     "deposit": "إيداع",
     "withdrawal": "سحب",
     "fund_method": "نوع المعاملة",
+<<<<<<< HEAD
+=======
+    "bank_transfer": "",
+>>>>>>> main
     "qr_code": "رمز QR",
     "e_wallets": "محافظ إلكترونية",
     "apple_pay": "Apple Pay",
@@ -1992,6 +2039,7 @@ export default {
     "ratio": "النسبة",
     "usdt_rate": "سعر USDT",
     "deposit_information": "معلومات الإيداع",
+    "exchange_rate_setting": "إعداد سعر الصرف",
     "branch_name": "اسم الفرع",
     "bank_account": "رقم الحساب البنكي",
     "remark": "ملاحظة",
@@ -2112,7 +2160,19 @@ export default {
     "realtime": "ချက်ချင်း",
     "agent_commission_ratio_setting": "إعداد نسبة العمولة",
     "deposit_allowed": "إمكانية الإيداع",
+<<<<<<< HEAD
     "withdraw_enabled": "إمكانية السحب"
+=======
+    "withdraw_enabled": "إمكانية السحب",
+    "deposit_type": "",
+    "withdrawal_type": "",
+    "third_party_payment": "",
+    "crypto_transfer": "",
+    "crypto_third_party": "",
+    "gateway_info": "",
+    "third_party_channel": "",
+    "crypto_channel": ""
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ممنوع الإيداع",
@@ -2391,7 +2451,8 @@ export default {
     "note_settings": "إعدادات الملاحظات",
     "template_settings": "إعدادات القوالب",
     "website_management": "إعدادات الموقع",
-    "cms": "إعدادات إدارة المحتوى CMS"
+    "cms": "إعدادات إدارة المحتوى CMS",
+    "alert_management": "إدارة التنبيهات"
   },
   "chart_header": {
     "total_betting": "إجمالي الرهانات",
@@ -2761,6 +2822,11 @@ export default {
     "AgentNotFoundErrorCode": "لم يتم العثور على الوكيل.",
     "AiVoiceBotNotFoundErrorCode": "لم يتم العثور على روبوت الصوت الذكي.",
     "AiVoiceBotPhoneNumberParseErrorCode": "خطأ في تحليل رقم هاتف روبوت الصوت الذكي.",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "يجب أن يكون إعداد سعر الصرف أكبر من 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "إعدادات معلمات اتصال التاجر غير صحيحة",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "لا يمكن إضافة نفس طريقة الدفع ونفس رقم القناة بشكل متكرر.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "خطأ في نوع طريقة الدفع للتاجر",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "توجد بالفعل إعدادات مماثلة لمعاملات الدفع (طرف ثالث/عملة افتراضية طرف ثالث).",
     "CORE_INVALID_AUTHORIZATION": "رمز غير صالح",
     "CORE_JWT_TOKEN_EXPIRED": "انتهت صلاحية رمز JWT",
     "CORE_JWT_TOKEN_PARSE_FAILED": "فشل تحليل رمز JWT",
@@ -2867,6 +2933,10 @@ export default {
     "TOTPNotEnabledErrorCode": "لم يتم تمكين TOTP",
     "TOTPInvalidCodeErrorCode": "خطأ رمز TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "لقد تم الوصول إلى الحد الأقصى",
+<<<<<<< HEAD
+=======
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "لم يتم تحديد سعر صرف هذه العملة الافتراضية بعد، يرجى الاتصال بخدمة العملاء",
+>>>>>>> main
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "نوع الطلب غير صالح",
@@ -2875,8 +2945,105 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "رمز OTP غير متطابق",
     "CORE_SEARCH_RANGE_EXCEED": "يتجاوز نطاق تاريخ البحث الحد الأقصى للشهر",
     "P_DEPOSIT_DISABLED": "لا يمكن للأعضاء الإيداع",
+    "P_WITHDRAW_DISABLED": "حسابك غير قادر مؤقتًا على التقدم بطلبات السحب، يرجى الاتصال بخدمة العملاء",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "وصل عدد صور KYC إلى الحد الأقصى",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات",
     "P_WITHDRAWAL_DISABLED": "لا يمكن للأعضاء السحب"
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "أدوات الذكاء الاصطناعي",
+    "cash_flow": "الإدارة المالية",
+    "member_management": "إدارة الأعضاء",
+    "affiliate": "إدارة الوكلاء",
+    "promotions": "أنشطة التسويق",
+    "records": "سجلات المنصة",
+    "cms": "إدارة المحتوى",
+    "settings": "إعدادات النظام",
+    "documents": "مركز المستندات",
+    "home": "الصفحة الرئيسية"
+>>>>>>> main
   }
 };

@@ -158,11 +158,12 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
             channel_code: freeRoundSetting.channel_code,
             product_code: freeRoundSetting.product_code,
             game_code: freeRoundSetting.game_code,
-            bet_per_line: freeRoundSetting.bet_per_line,
+            bet_per_line: freeRoundSetting.bet_per_line || "0",
             begin_date: parseToUnixSeconds(freeRoundSetting.begin_date),
             end_date: parseToUnixSeconds(freeRoundSetting.end_date),
             rounds: freeRoundSetting.rounds,
-            remark: freeRoundSetting.remark || ""
+            remark: freeRoundSetting.remark || "",
+            total_bet_amount: freeRoundSetting.total_bet_amount || "0",
           }
         ]
       }
@@ -227,6 +228,7 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
             product_code: freeRoundSetting.product_code,
             game_code: freeRoundSetting.game_code,
             bet_per_line: freeRoundSetting.bet_per_line,
+            total_bet_amount: freeRoundSetting.total_bet_amount,
             begin_date: parseToUnixSeconds(freeRoundSetting.begin_date),
             end_date: parseToUnixSeconds(freeRoundSetting.end_date),
             rounds: freeRoundSetting.rounds,

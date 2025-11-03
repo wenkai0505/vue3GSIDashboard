@@ -1,6 +1,10 @@
 export default {
   "common": {
+<<<<<<< HEAD
     "agent": "အေးဂျင့်အကောင့်",
+=======
+    "agent": "အာမခံသူ",
+>>>>>>> main
     "general_agent": "မာစတာ အကောင့်",
     "money_report": "ငွေစာရင်း",
     "user_report": "အသုံးပြုသူအစီရင်ခံစာ",
@@ -151,6 +155,10 @@ export default {
     "mobile": "မိုဘိုင်း",
     "desktop": "Desktop",
     "please_enter_content": "ကျေးဇူးပြု၍ အကြောင်းအရာကို ထည့်သွင်းပါ။",
+<<<<<<< HEAD
+=======
+    "please_enter_alt_tag": "ကျေးဇူးပြု၍ Alt tag ကို ထည့်သွင်းပါ။",
+>>>>>>> main
     "please_enter_the_image_url": "ပုံ URL ကို ထည့်ပါ။",
     "please_enter_link": "ကျေးဇူးပြု၍ လင့်ခ်ကို ထည့်ပါ-",
     "withdrawal_method": "ငွေထုတ်နည်း",
@@ -415,7 +423,12 @@ export default {
       "amountExceedLimit": "ပမာဏသည် အများဆုံးနှင့် အနိမ့်ဆုံးကန့်သတ်ချက်များကို ကျော်လွန်နေပါသည်။",
       "amountExceedMaxLimit": "ပမာဏသည် အများဆုံးကန့်သတ်ချက်ထက် ပိုများသည်။",
       "amountExceedMinLimit": "ပမာဏသည် အနိမ့်ဆုံးကန့်သတ်ချက်အောက်ဖြစ်သည်။",
+<<<<<<< HEAD
       "rulesForCreatingPasswords": "စကားဝှက်များဖန်တီးခြင်းအတွက် စည်းမျဉ်းများ"
+=======
+      "rulesForCreatingPasswords": "စကားဝှက်များဖန်တီးခြင်းအတွက် စည်းမျဉ်းများ",
+      "at_least_one": "အနည်းဆုံးတစ်ခုကိုရွေးချယ်ရမည်"
+>>>>>>> main
     }
   },
   "pagination": {
@@ -530,7 +543,10 @@ export default {
     "ip_whitelist_settings": "IP Whitelist ဆက်တင်များ",
     "note_settings": "မှတ်ချက် ဆက်တင်များ",
     "website_settings": "ဝဘ်ဆိုဒ် ဆက်တင်များ",
+<<<<<<< HEAD
     "language_settings": "ဘာသာစကား ဆက်တင်များ",
+=======
+>>>>>>> main
     "login_registration_settings": "လော့အင်/မှတ်ပုံတင်ခြင်း ဆက်တင်များ",
     "home_page_dynamic_column_settings": "ပင်မစာမျက်နှာ တက်ကြွသောကော်လံ ဆက်တင်များ",
     "product_entrance_picture_settings": "ထုတ်ကုန်ဝင်ပေါက် ရုပ်ပုံ ဆက်တင်များ",
@@ -592,7 +608,11 @@ export default {
     "ai_settings": "AI ဆက်တင်များ",
     "proxy_settings": "ပရောက်စီ ဆက်တင်များ",
     "agent_report": "အေးဂျင့်အစီရင်ခံစာ",
+<<<<<<< HEAD
     "sales_assistant": "အရောင်းလက်ထောက်",
+=======
+    "sales_assistant": "လုပ်ငန်းဆောင်ရွက်မှု ဉာဏ်ရည်",
+>>>>>>> main
     "ai_kol_post_schedule": "AI KOL ပို့စ်အချိန်ဇယား",
     "invitation_bonus": "ဖိတ်ခေါ်လက်ဆောင်",
     "invitation_bonus_settings": "ဖိတ်ကြားချက် ဘောနပ်စ် ဆက်တင်များ",
@@ -613,7 +633,12 @@ export default {
     "seo_settings": "SEO ဆက်တင်များ",
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",
     "kyc_verification": "KYC အတည်ပြုခြင်း။",
+<<<<<<< HEAD
     "crypto_exchange_rate_settings": "Cryptocurrency အစားထိုးနှုန်း ဆက်တင်များ"
+=======
+    "history_records": "မှတ်တမ်းများ",
+    "layout_settings": "ပုံစံ ဆက်တင်"
+>>>>>>> main
   },
   "btn": {
     "query": "ဘောင်များ",
@@ -1387,7 +1412,13 @@ export default {
     "alarm_type": "နှိုးစက်အမျိုးအစား",
     "id_type": "ID အမျိုးအစား",
     "lock_time": "လော့ခ်ချချိန်",
+<<<<<<< HEAD
     "locked_account": "သော့ခတ်ထားသောအကောင့်"
+=======
+    "locked_account": "သော့ခတ်ထားသောအကောင့်",
+    "identity": "အကြောင်းအရာ",
+    "quota": "ကွိုတား"
+>>>>>>> main
   },
   "seo": {
     "head": "Head Section ရှိ စိတ်ကြိုက်ကုဒ်",
@@ -1630,7 +1661,11 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
+<<<<<<< HEAD
     "COP2": "COP",
+=======
+    "COP2": "COP2",
+>>>>>>> main
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -1978,6 +2013,10 @@ export default {
     "deposit": "ငွေသွင်းမည်။",
     "withdrawal": "ငွေထုတ်ခြင်း။",
     "fund_method": "ငွေပေးငွေယူ အမျိုးအစား",
+<<<<<<< HEAD
+=======
+    "bank_transfer": "ဘဏ်လွှဲပြောင်းမှု",
+>>>>>>> main
     "qr_code": "QR ကုဒ်",
     "e_wallets": "အီလက်ထရောနစ်ပိုက်ဆံအိတ်",
     "apple_pay": "Apple Pay",
@@ -1991,6 +2030,10 @@ export default {
     "ratio": "အချိုးအစား",
     "usdt_rate": "USDT အချိုးနှုန်း",
     "deposit_information": "သိုလှောင်ငွေသတင်းအချက်အလက်",
+<<<<<<< HEAD
+=======
+    "exchange_rate_setting": "ငွေလဲနှုန်း သတ်မှတ်ခြင်း",
+>>>>>>> main
     "branch_name": "ခွဲရုံးအမည်",
     "bank_account": "ဘဏ်အကောင့်",
     "remark": "မှတ်ချက်",
@@ -2111,7 +2154,19 @@ export default {
     "realtime": "အချိန်နှင့်တစ်ပြေးညီ",
     "agent_commission_ratio_setting": "ကော်မရှင်နှုန်းထားသတ်မှတ်မှု",
     "deposit_allowed": "ငွေသွင်းခွင့်ပြုသည်",
+<<<<<<< HEAD
     "withdraw_enabled": "ငွေထုတ်ခွင့်ပြုသည်"
+=======
+    "withdraw_enabled": "ငွေထုတ်ခွင့်ပြုသည်",
+    "deposit_type": "အပ်ငွေအမျိုးအစား",
+    "withdrawal_type": "ထုတ်ယူမှုအမျိုးအစား",
+    "third_party_payment": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_transfer": "ကရစ်ပတိုငွေပြောင်းလဲမှု",
+    "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
+    "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
+    "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
+    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
+>>>>>>> main
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ငွေသွင်းခြင်းကို တားမြစ်ထားသည်။",
@@ -2236,7 +2291,11 @@ export default {
     "paypal": "Paypal",
     "third_party_payment": "နောက်တမျိုး ငွေပေးချေမှု",
     "external_channel_transfer": "အပိုချန်နယ်",
+<<<<<<< HEAD
     "crypto_wallet_third": "Crypto ငွေပေးချေမှု"
+=======
+    "crypto_wallet_third": "ငွေပေးချေမှု"
+>>>>>>> main
   },
   "service_type": {
     "deposit_flow": "အပ်ငွေစီးဆင်းမှု",
@@ -2877,5 +2936,92 @@ export default {
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ပုံရိပ် အများဆုံး ရောက်ရှိပြီး",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမဆုံးအပ်နှံမှု ပမာဏ လိုအပ်ချက်နှင့် ကိုက်ညီမှုမရှိ",
     "P_WITHDRAWAL_DISABLED": "အဖွဲ့ဝင်များ ထုတ်ယူနိုင်ခြင်း မရှိပါ"
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "home": "ပင်မစာမျက်နှာ"
+>>>>>>> main
   }
 };

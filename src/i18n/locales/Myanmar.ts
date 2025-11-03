@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "အာမခံသူ",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -151,6 +151,10 @@ export default {
     "mobile": "",
     "desktop": "",
     "please_enter_content": "",
+<<<<<<< HEAD
+=======
+    "please_enter_alt_tag": "",
+>>>>>>> main
     "please_enter_the_image_url": "",
     "please_enter_link": "",
     "withdrawal_method": "",
@@ -415,7 +419,8 @@ export default {
       "amountExceedLimit": "",
       "amountExceedMaxLimit": "",
       "amountExceedMinLimit": "",
-      "rulesForCreatingPasswords": ""
+      "rulesForCreatingPasswords": "",
+      "at_least_one": ""
     }
   },
   "pagination": {
@@ -592,7 +597,7 @@ export default {
     "ai_settings": "",
     "proxy_settings": "",
     "agent_report": "",
-    "sales_assistant": "",
+    "sales_assistant": "လုပ်ငန်းဆောင်ရွက်မှု ဉာဏ်ရည်",
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
@@ -614,8 +619,20 @@ export default {
     "tracking_code_configuration": "",
     "kyc_verification": "",
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
+<<<<<<< HEAD
     "payment_type_management": "Pamamahala ng Uri ng Bayad",
     "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant"
+=======
+    "payment_type_management": "",
+    "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant",
+    "history_records": "",
+    "layout_settings": "",
+    "free_game_details": "",
+    "backend_whitelist_settings": "",
+    "page_management": "",
+    "remark_settings": "",
+    "website_information_settings": ""
+>>>>>>> main
   },
   "btn": {
     "query": "",
@@ -1389,7 +1406,9 @@ export default {
     "alarm_type": "",
     "id_type": "",
     "lock_time": "",
-    "locked_account": ""
+    "locked_account": "",
+    "identity": "",
+    "quota": ""
   },
   "seo": {
     "head": "",
@@ -1405,6 +1424,23 @@ export default {
     "seo_configuration": "",
     "seo_configuration_reminder": ""
   },
+<<<<<<< HEAD
+  "seo": {
+    "head": "",
+    "body_start": "",
+    "body_end": "",
+    "event_homepage": "",
+    "event_deposit": "",
+    "global": "",
+    "warning_text": "",
+    "website_title": "",
+    "website_description": "",
+    "website_thumbnail": "",
+    "seo_configuration": "",
+    "seo_configuration_reminder": ""
+  },
+=======
+>>>>>>> main
   "message": {
     "success": "",
     "edit_success": "",
@@ -1811,6 +1847,7 @@ export default {
     "entrance_required": "",
     "please_select_member_account": "",
     "the_amount_greater_than_0": "",
+    "the_rate_greater_than_0": "Ang rate ng palitan ay dapat higit sa 0",
     "please_check_permissions": "",
     "enter_account_four_characters_error": "",
     "enter_account_forbidden_error": "",
@@ -1870,6 +1907,11 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "Ang tagapagbigay ng laro ay hindi pa sinuportahan ang tampok na ito. Mangyaring makipag-ugnay sa amin para sa karagdagang tulong.",
     "error_code_332002": "Mangyaring suriin muli pagkatapos makumpleto ang pag-aayos.",
+<<<<<<< HEAD
+=======
+    "error_code_334002": "တူညီသောငွေပေးချေမှုစီးဆင်းမှုနှင့် တူညီသောချန်နယ်နံပါတ်ကို ထပ်ခါတလဲလဲ ထည့်၍မရပါ။",
+    "error_code_334005": "တူညီသောငွေပေးချေမှုဆက်တင်များ (သုံးပါတီ/အတုသုံးပါတီသုံးပါတီ) ရှိနှင့်ပြီးဖြစ်သည်။",
+>>>>>>> main
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -1996,6 +2038,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "ငွေလဲနှုန်း သတ်မှတ်ခြင်း",
     "branch_name": "",
     "bank_account": "",
     "remark": "",
@@ -2403,7 +2446,8 @@ export default {
     "note_settings": "",
     "template_settings": "",
     "website_management": "",
-    "cms": ""
+    "cms": "",
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",
@@ -2773,6 +2817,11 @@ export default {
     "AgentNotFoundErrorCode": "",
     "AiVoiceBotNotFoundErrorCode": "",
     "AiVoiceBotPhoneNumberParseErrorCode": "",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "ငွေလဲနှုန်းသတ်မှတ်မှုသည် 0 ထက်ကြီးနေရပါမည်။",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "ကုန်သည်ချိတ်ဆက်မှု ကန့်သတ်ဘောင်ဆက်တင်များ မမှန်ကန်ပါ။",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "တူညီသောငွေပေးချေမှုနည်းလမ်းနှင့် တူညီသောချန်နယ်နံပါတ်ကို ထပ်ခါတလဲလဲ ထည့်၍မရပါ။",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "ငွေပေးချေမှု ကုန်သည်နည်းလမ်း အမျိုးအစား အမှား",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "ငွေပေးချေမှုကိစ္စများ (တတိယအဖွဲ့အစည်း/အတုအယောင်ငွေကြေး ပြင်ပအဖွဲ့အစည်း) အတွက် အလားတူဆက်တင်များ ရှိနှင့်ပြီးဖြစ်သည်။",
     "CORE_INVALID_AUTHORIZATION": "",
     "CORE_JWT_TOKEN_EXPIRED": "",
     "CORE_JWT_TOKEN_PARSE_FAILED": "",
@@ -2879,6 +2928,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP ကို ​​ဖွင့်မထားပါ။",
     "TOTPInvalidCodeErrorCode": "TOTP ကုဒ်အမှား",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "ကန့်သတ်ချက် ပြည့်သွားပါပြီ။",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "ဤ virtual ငွေကြေး၏ ငွေလဲနှုန်းကို မသတ်မှတ်ရသေးပါ၊ ကျေးဇူးပြု၍ ဖောက်သည်ဝန်ဆောင်မှုကို ဆက်သွယ်ပါ။",
     "start_time_cannot_be_greater_than_end_time": "Ang oras ng pagsisimula ay hindi maaaring lumampas o maging katumbas ng oras ng pagtatapos",
     "end_time_cannot_be_less_than_start_time": "Ang oras ng pagtatapos ay hindi maaaring mas maaga kaysa sa oras ng pagsisimula",
     "P_INVALID_REQUEST_TYPE": "မမှန်ကန်သော တောင်းဆိုမှုအမျိုးအစား",
@@ -2887,8 +2937,105 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTP ကုဒ် မကိုက်ညီပါ။",
     "CORE_SEARCH_RANGE_EXCEED": "ရှာဖွေသည့်ရက်စွဲအပိုင်းအခြားသည် ? လကန့်သတ်ချက်",
     "P_DEPOSIT_DISABLED": "အဖွဲ့ဝင်များသည် ငွေသွင်း၍မရပါ။",
+    "P_WITHDRAW_DISABLED": "သင့်အကောင့်သည် ငွေထုတ်ခြင်းအတွက် ခေတ္တလျှောက်ထား၍မရပါ၊ ကျေးဇူးပြု၍ ဖောက်သည်ဝန်ဆောင်မှုကို ဆက်သွယ်ပါ။",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ပုံအရေအတွက်သည် အထက်ကန့်သတ်ချက်သို့ ရောက်ရှိသွားပါပြီ။",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။",
     "P_WITHDRAWAL_DISABLED": "အဖွဲ့ဝင်များသည် ငွေဖြည့်၍မရပါ။"
+<<<<<<< HEAD
+=======
+  },
+  "payment_gateway_config": {
+    "apiKey": "apiKey",
+    "auth_url": "auth_url",
+    "username": "username",
+    "secretKey": "secretKey",
+    "payment_url": "payment_url",
+    "currency_url": "currency_url",
+    "withdraw_url": "withdraw_url",
+    "payment_status_url": "payment_status_url",
+    "withdraw_status_url": "withdraw_status_url",
+    "withdraw_bank_list_url": "withdraw_bank_list_url",
+    "host": "host",
+    "secret": "secret",
+    "merchant": "merchant",
+    "merchant_id": "merchant_id",
+    "merchant_code": "merchant_code",
+    "api_key": "api_key",
+    "pg_code": "pg_code",
+    "auth_key": "auth_key",
+    "secret_key": "secret_key",
+    "currency": "currency",
+    "mch_id": "mch_id",
+    "product_id": "product_id",
+    "merchantCode": "merchantCode",
+    "merchantPublicKey": "merchantPublicKey",
+    "platformPublicKey": "platformPublicKey",
+    "merchantPrivateKey": "merchantPrivateKey",
+    "private_key": "private_key",
+    "merchant_secret": "merchant_secret",
+    "platform_public_key": "platform_public_key",
+    "email": "email",
+    "password": "password",
+    "platform": "platform",
+    "checkout_url": "checkout_url",
+    "balance_url": "balance_url",
+    "payment_app_id": "payment_app_id",
+    "withdraw_app_id": "withdraw_app_id",
+    "payment_secret_key": "payment_secret_key",
+    "withdraw_secret_key": "withdraw_secret_key",
+    "openId": "openId",
+    "appId": "appId",
+    "mchNo": "mchNo",
+    "mchId": "mchId",
+    "public_key": "public_key",
+    "client_id": "client_id",
+    "client_secret": "client_secret",
+    "sub_merchant_id": "sub_merchant_id",
+    "submerchant_name": "submerchant_name",
+    "mid": "mid",
+    "version": "version",
+    "uid": "uid",
+    "partnerId": "partnerId",
+    "project_id": "project_id",
+    "webhook_access_key": "webhook_access_key",
+    "webhook_private_key": "webhook_private_key",
+    "account": "account",
+    "userCode": "userCode",
+    "md5_key": "md5_key",
+    "merch_id": "merch_id",
+    "gateway_name": "gateway_name",
+    "payment_type": "payment_type",
+    "switch_key_host": "switch_key_host",
+    "check_status_url": "check_status_url",
+    "payment_bank_code": "payment_bank_code",
+    "bank_id": "bank_id",
+    "bank_name": "bank_name",
+    "payment_code": "payment_code",
+    "payment_name": "payment_name",
+    "payment_pay_type_no": "payment_pay_type_no",
+    "payout_pay_type_sub_no": "payout_pay_type_sub_no",
+    "app_secret": "app_secret",
+    "clientID": "clientID",
+    "token": "token",
+    "prefix": "prefix",
+    "bank_web": "bank_web",
+    "token_web": "token_web",
+    "payment_status_web": "payment_status_web",
+    "mer_no": "mer_no",
+    "app_id": "app_id",
+    "product_code": "product_code"
+  },
+  "main_menu": {
+    "ai_tools": "",
+    "cash_flow": "",
+    "member_management": "",
+    "affiliate": "",
+    "promotions": "",
+    "records": "",
+    "cms": "",
+    "settings": "",
+    "documents": "",
+    "home": ""
+>>>>>>> main
   }
 };
