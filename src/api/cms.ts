@@ -57,3 +57,12 @@ export const delCmsItem = async (id: number) => {
 export const getCmsCustomPages = async () => {
   return get<Response.CmsList>("custom_page/dropdown", {}, { name: "getCmsCustomPageList" })
 }
+
+export const getFloaticon = (type: string) =>
+  get<Response.CmsList>(`cms/features/floating-icon/main`, undefined, {
+    usePlatform: true
+  })
+
+export const updateFloaticon = async (params: Request.CmsForm) => {
+  return put(`cms/features/floating-icon/main`, params, { usePlatform: true })
+}
