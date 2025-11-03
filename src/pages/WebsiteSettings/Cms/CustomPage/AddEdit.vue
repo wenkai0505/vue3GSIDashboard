@@ -570,10 +570,15 @@
 
   .recommend-template-wrapper {
     @apply flex flex-col justify-between gap-[.625rem];
-    width: 18.625rem;
+    width: 31.25rem;
 
     .recommend-template-content {
       @apply flex-1 rounded-[.625rem] p-5 bg-[#FCF8FF] flex flex-col gap-[.625rem];
+      font-family: NotoSansTC;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 22px;
+      color: #535252;
 
       .recommend-templates {
         @apply grid grid-cols-2 gap-[.625rem];

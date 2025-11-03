@@ -210,11 +210,10 @@
 <style scoped lang="scss">
   .custom-game-entrance {
     .entrance-title {
-      font-family: NotoSansTC;
-      font-weight: 400;
-      font-style: Regular;
-      font-size: 14px;
-      line-height: 17px;
+      font-family: OpenSans;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #2a354b;
       margin-bottom: 0.375rem;
     }
 
