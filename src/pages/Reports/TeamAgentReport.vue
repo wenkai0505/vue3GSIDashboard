@@ -37,12 +37,7 @@
                 {{ item.label }}
               </div>
               <div class="data-item">
-                <template v-if="!index">
-                  {{ agentTotalTeamMember }}
-                </template>
-                <template v-else>
-                  {{ item.value }}
-                </template>
+                {{ item.value }}
               </div>
             </div>
           </div>
@@ -71,37 +66,37 @@
                   {{ props.row.member_account }}
                 </q-td>
                 <q-td key="member_count" :props="props">
-                  {{ props.row.member_count }}
+                  {{ moneyFormat(props.row.member_count) }}
                 </q-td>
                 <q-td key="currency_id" :props="props">
                   {{ getCurrencyLabel(Number(props.row.currency_id)) }}
                 </q-td>
                 <q-td key="bet_count" :props="props">
-                  {{ props.row.bet_count }}
+                  {{ moneyFormat(props.row.bet_count) }}
                 </q-td>
                 <q-td key="deposit" :props="props">
-                  {{ props.row.deposit }}
+                  {{ moneyFormat(props.row.deposit) }}
                 </q-td>
                 <q-td key="withdraw" :props="props">
-                  {{ props.row.withdraw }}
+                  {{ moneyFormat(props.row.withdraw) }}
                 </q-td>
                 <q-td key="bet_amount" :props="props">
-                  {{ props.row.bet_amount }}
+                  {{ moneyFormat(props.row.bet_amount) }}
                 </q-td>
                 <q-td key="valid_bet" :props="props">
-                  {{ props.row.valid_bet }}
+                  {{ moneyFormat(props.row.valid_bet) }}
                 </q-td>
                 <q-td key="prize" :props="props">
-                  {{ props.row.prize }}
+                  {{ moneyFormat(props.row.prize) }}
                 </q-td>
                 <q-td key="profit" :props="props">
-                  {{ props.row.profit }}
+                  {{ moneyFormat(props.row.profit) }}
                 </q-td>
                 <q-td key="rate" :props="props">
-                  {{ props.row.rate }}
+                  {{ `${props.row.rate}%` }}
                 </q-td>
                 <q-td key="bonus" :props="props">
-                  {{ props.row.bonus }}
+                  {{ moneyFormat(props.row.bonus) }}
                 </q-td>
               </q-tr>
             </template>
@@ -123,7 +118,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { computed, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { getMemberOverviewPersonal, getMemberOverviewList } from "@/api/report"
@@ -133,11 +128,14 @@
   import { useSearch } from "@/hook/useSearch"
   import { useQueryStore } from "@/stores/queryStore"
   import { useRouter, useRoute } from "vue-router"
+  import { useCommon } from "@/hook/useCommon"
 
+  const $q = useQuasar()
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
   const store = useQueryStore()
+  const { moneyFormat } = useCommon()
   const { search, tableData, totalSize, tableTotal } = useSearch(getMemberOverviewList)
 
   const queryData = ref<GetMemberOverviewList>()
@@ -166,61 +164,74 @@
       },
       {
         label: t("table_header.order_quantity"),
-        value: agentReportOwnData.value?.personal?.bet_count ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.personal?.bet_count) ?? "-"
       },
-      { label: t("table_header.deposit_amount"), value: agentReportOwnData.value?.personal?.deposit ?? "-" },
-      { label: t("table_header.withdrawal_amount"), value: agentReportOwnData.value?.personal?.withdraw ?? "-" },
-      { label: t("table_header.bet_amount"), value: agentReportOwnData.value?.personal?.bet_amount ?? "-" },
-      { label: t("table_header.valid_bet"), value: agentReportOwnData.value?.personal?.valid_bet ?? "-" },
-      { label: t("table_header.payout"), value: agentReportOwnData.value?.personal?.prize ?? "-" },
-      { label: t("table_header.winlose"), value: agentReportOwnData.value?.personal?.profit ?? "-" },
-      { label: t("table_header.winrate_count"), value: agentReportOwnData.value?.personal?.rate ?? "-" },
-      { label: t("table_header.event_amount"), value: agentReportOwnData.value?.personal?.bonus ?? "-" }
+      {
+        label: t("table_header.deposit_amount"),
+        value: moneyFormat(agentReportOwnData.value?.personal?.deposit) ?? "-"
+      },
+      {
+        label: t("table_header.withdrawal_amount"),
+        value: moneyFormat(agentReportOwnData.value?.personal?.withdraw) ?? "-"
+      },
+      {
+        label: t("table_header.bet_amount"),
+        value: moneyFormat(agentReportOwnData.value?.personal?.bet_amount) ?? "-"
+      },
+      { label: t("table_header.valid_bet"), value: moneyFormat(agentReportOwnData.value?.personal?.valid_bet) ?? "-" },
+      { label: t("table_header.payout"), value: moneyFormat(agentReportOwnData.value?.personal?.prize) ?? "-" },
+      { label: t("table_header.winlose"), value: moneyFormat(agentReportOwnData.value?.personal?.profit) ?? "-" },
+      {
+        label: t("table_header.winrate_count"),
+        value: agentReportOwnData.value?.personal?.rate ? `${agentReportOwnData.value?.personal?.rate}%` : "-"
+      },
+      { label: t("table_header.event_amount"), value: moneyFormat(agentReportOwnData.value?.personal?.bonus) ?? "-" }
     ]
   })
 
   const agentReportBottomAreaColumns = computed(() => {
     return [
-      { label: t("table_header.team_member_count"), value: 0 },
+      {
+        label: t("table_header.team_member_count"),
+        value: moneyFormat(agentReportOwnData.value?.team?.member_count) ?? "-"
+      },
       {
         label: t("table_header.team_bet_count"),
-        value: agentReportOwnData.value?.team?.bet_count ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.team?.bet_count) ?? "-"
       },
       {
         label: t("table_header.team_deposit_amount"),
-        value: agentReportOwnData.value?.team?.deposit ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.team?.deposit) ?? "-"
       },
       {
         label: t("table_header.team_withdrawal_amount"),
-        value: agentReportOwnData.value?.team?.withdraw ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.team?.withdraw) ?? "-"
       },
       {
         label: t("table_header.team_betting_amount"),
-        value: agentReportOwnData.value?.team?.bet_amount ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.team?.bet_amount) ?? "-"
       },
       {
         label: t("table_header.team_valid_bet_amount"),
-        value: agentReportOwnData.value?.team?.valid_bet ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.team?.valid_bet) ?? "-"
       },
       {
         label: t("table_header.team_payout_amount"),
-        value: agentReportOwnData.value?.team?.prize ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.team?.prize) ?? "-"
       },
-      { label: t("table_header.team_profit_amount"), value: agentReportOwnData.value?.team?.profit ?? "-" },
+      {
+        label: t("table_header.team_profit_amount"),
+        value: moneyFormat(agentReportOwnData.value?.team?.profit) ?? "-"
+      },
       {
         label: t("table_header.team_profit_rate"),
-        value: agentReportOwnData.value?.team?.rate ?? "-"
+        value: agentReportOwnData.value?.team?.rate ? `${agentReportOwnData.value?.team?.rate}%` : "-"
       },
       {
         label: t("table_header.team_activity_bonus"),
-        value: agentReportOwnData.value?.team?.bonus ?? "-"
+        value: moneyFormat(agentReportOwnData.value?.team?.bonus) ?? "-"
       }
     ]
-  })
-
-  const agentTotalTeamMember = computed(() => {
-    if (!tableData.value.length) return "-"
-    return tableData.value.reduce((acc: number, curr: any) => acc + curr.member_count, 1)
   })
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
@@ -311,8 +322,26 @@
   ])
 
   const onSubmit = async (queryForm: GetMemberOverviewList) => {
+    if (!queryForm.agentAccount) {
+      return $q.notify({
+        type: "negative",
+        message: t("common.please_enter_agency_account_number"),
+        position: "top",
+        timeout: 2000
+      })
+    }
+
+    if (!queryForm.currency) {
+      return $q.notify({
+        type: "negative",
+        message: t("common.please_enter_currency_brand"),
+        position: "top",
+        timeout: 2000
+      })
+    }
+
     queryData.value = queryForm
-    Promise.all([await search(queryForm), getMemberOverviewPersonalData(queryForm)])
+    await Promise.all([search(queryForm), getMemberOverviewPersonalData(queryForm)])
   }
 
   const getMemberOverviewPersonalData = async (queryForm: GetMemberOverviewList) => {
