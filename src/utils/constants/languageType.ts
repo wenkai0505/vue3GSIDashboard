@@ -42,7 +42,6 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.BR]: "common.br",
   [Enums.BM]: "common.bm",
   [Enums.AR]: "common.ar",
-  [Enums.KO]: "common.ko"
 }
 
 export const Labels: Record<Enums, string> = {

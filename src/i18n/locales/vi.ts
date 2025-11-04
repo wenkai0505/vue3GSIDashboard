@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "quản lý tài khoản đại lý",
+    "agent": "Đại lý",
     "general_agent": "quản lý tài khoản tổng đại lý",
     "money_report": "báo cáo tiền mặt",
     "user_report": "quản lý hội viên",
@@ -45,6 +45,8 @@ export default {
     "delete": "xóa",
     "unlock": "Mở khóa",
     "lock": "Khóa",
+    "hide_filter": "Ẩn bộ lọc",
+    "show_filter": "Hiển thị bộ lọc",
     "hide": "ẩn",
     "edit": "Biên tập",
     "normal": "Bình thường",
@@ -595,7 +597,7 @@ export default {
     "ai_settings": "Cài đặt AI",
     "proxy_settings": "Cài đặt proxy",
     "agent_report": "Báo cáo đại lý",
-    "sales_assistant": "Trợ lý bán hàng",
+    "sales_assistant": "Trí tuệ vận hành",
     "ai_kol_post_schedule": "Lịch đăng bài AI KOL",
     "invitation_bonus": "Tiền thưởng mời",
     "invitation_bonus_settings": "Cài đặt tiền thưởng mời",
@@ -1413,7 +1415,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "Danh tính",
+    "quota": "Hạn ngạch"
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",
@@ -1579,7 +1583,9 @@ export default {
     "add_block": "Thêm khối mới",
     "click_or_drag_to_add": "Nhấn hoặc kéo để thêm",
     "text_editor": "Trình chỉnh sửa văn bản",
-    "main_floating_icon": "Biểu tượng nổi chính"
+    "main_floating_icon": "Biểu tượng nổi chính",
+    "recommended_template": "Mẫu bố cục được đề xuất",
+    "apply_this_template": "Chắc chắn bạn muốn áp dụng mẫu này không? Sau khi xác nhận, nó sẽ thay thế nội dung hiện tại. Vui lòng đảm bảo nội dung đã chỉnh sửa đáp ứng yêu cầu của bạn."
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1659,7 +1665,7 @@ export default {
     "VND2": "đồng2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -2803,6 +2809,11 @@ export default {
     "AgentNotFoundErrorCode": "Không tìm thấy đại lý",
     "AiVoiceBotNotFoundErrorCode": "Không tìm thấy robot giọng nói AI",
     "AiVoiceBotPhoneNumberParseErrorCode": "Lỗi phân tích số điện thoại của robot giọng nói AI",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "Cài đặt tỷ giá hối đoái phải lớn hơn 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Cài đặt tham số kết nối thương gia không chính xác",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "Không thể thêm cùng một phương thức thanh toán và cùng một số kênh nhiều lần.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Lỗi loại phương thức thanh toán của người bán",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Đã có những thiết lập tương tự cho các giao dịch thanh toán (bên thứ ba/tiền ảo của bên thứ ba).",
     "CORE_INVALID_AUTHORIZATION": "Mã thông báo không hợp lệ",
     "CORE_JWT_TOKEN_EXPIRED": "Mã thông báo JWT đã hết hạn",
     "CORE_JWT_TOKEN_PARSE_FAILED": "Phân tích mã thông báo JWT không thành công",
@@ -2909,6 +2920,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP không được kích hoạt",
     "TOTPInvalidCodeErrorCode": "Lỗi mã TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Đã đạt đến giới hạn",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Tỷ giá hối đoái của loại tiền ảo này vẫn chưa được thiết lập, vui lòng liên hệ với bộ phận chăm sóc khách hàng",
     "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
     "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu",
     "P_INVALID_REQUEST_TYPE": "Loại yêu cầu không hợp lệ",
@@ -2917,6 +2929,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "Mã OTP không khớp",
     "CORE_SEARCH_RANGE_EXCEED": "Phạm vi ngày tìm kiếm vượt quá giới hạn tháng ?",
     "P_DEPOSIT_DISABLED": "Thành viên không thể gửi tiền",
+    "P_WITHDRAW_DISABLED": "Tài khoản của bạn tạm thời không thể thực hiện lệnh rút tiền, vui lòng liên hệ bộ phận chăm sóc khách hàng",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Số lượng hình ảnh KYC đã đạt đến giới hạn trên",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Số tiền gửi đầu tiên không đáp ứng yêu cầu",
     "P_WITHDRAWAL_DISABLED": "Thành viên không thể rút tiền"

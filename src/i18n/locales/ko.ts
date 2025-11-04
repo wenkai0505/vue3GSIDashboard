@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "대리점 계정",
+    "agent": "에이전트",
     "general_agent": "총판 계정",
     "money_report": "현금 보고서",
     "user_report": "사용자 보고서",
@@ -45,6 +45,8 @@ export default {
     "delete": "삭제",
     "unlock": "잠금해제",
     "lock": "잠그기",
+    "hide_filter": "필터 숨기기",
+    "show_filter": "필터 표시",
     "hide": "숨기기",
     "edit": "편집",
     "normal": "정상",
@@ -595,7 +597,7 @@ export default {
     "ai_settings": "AI 설정",
     "proxy_settings": "프록시 설정",
     "agent_report": "대리점 보고서",
-    "sales_assistant": "영업 도우미",
+    "sales_assistant": "운영 인텔리전스",
     "ai_kol_post_schedule": "AI KOL 게시물 예약",
     "invitation_bonus": "초대 보너스",
     "invitation_bonus_settings": "초대 보너스 설정",
@@ -1413,7 +1415,9 @@ export default {
     "team_profit_amount": "팀 손익",
     "team_profit_rate": "팀 손익 비율",
     "team_activity_bonus": "팀 이벤트 보너스",
-    "order_quantity": "베팅 수"
+    "order_quantity": "베팅 수",
+    "identity": "신원",
+    "quota": "할당량"
   },
   "seo": {
     "head": "head 영역 사용자 지정 코드",
@@ -1579,7 +1583,9 @@ export default {
     "add_block": "블록 추가",
     "click_or_drag_to_add": "클릭하거나 드래그하여 추가",
     "text_editor": "텍스트 편집기",
-    "main_floating_icon": "메인 플로팅 아이콘"
+    "main_floating_icon": "메인 플로팅 아이콘",
+    "recommended_template": "추천 템플릿",
+    "apply_this_template": "이 템플릿을 적용하시겠습니까? 확인 후 현재 내용을 덮어씁니다. 편집된 내용이 요구 사항에 맞는지 확인하세요."
   },
   "action_type": {
     "deposit": "입금",
@@ -1659,7 +1665,7 @@ export default {
     "VND2": "베트남 동2 (VND2)",
     "ZAR": "남아프리카 랜드 (ZAR)",
     "ZMW": "잠비아 콰차 (ZMW)",
-    "COP2": "콜롬비아 페소2 (COP)",
+    "COP2": "콜롬비아 페소2 (COP2)",
     "AOA": "앙골라 콴자 (AOA)",
     "CRC": "코스타리카 콜론 (CRC)",
     "DZD": "알제리 디나르 (DZD)",
@@ -2803,6 +2809,11 @@ export default {
     "AgentNotFoundErrorCode": "대리점를 찾을 수 없습니다.",
     "AiVoiceBotNotFoundErrorCode": "AI 음성 로봇을 찾을 수 없습니다.",
     "AiVoiceBotPhoneNumberParseErrorCode": "AI 음성 로봇 전화번호 구문 분석 오류",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "환율 설정은 0보다 커야 합니다.",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "잘못된 판매자 연결 매개변수 설정",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "동일한 결제수단과 동일한 채널번호는 중복해서 추가할 수 없습니다.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "결제 가맹점 결제 수단 유형 오류",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "결제 거래(제3자/가상화폐 제3자)에 대해서는 이미 유사한 설정이 존재합니다.",
     "CORE_INVALID_AUTHORIZATION": "잘못된 토큰",
     "CORE_JWT_TOKEN_EXPIRED": "JWT 토큰이 만료되었습니다.",
     "CORE_JWT_TOKEN_PARSE_FAILED": "JWT 토큰 구문 분석에 실패했습니다.",
@@ -2909,6 +2920,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP가 활성화되지 않았습니다",
     "TOTPInvalidCodeErrorCode": "TOTP 코드 오류",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "한계에 도달했습니다",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "해당 가상화폐의 환율은 아직 정해지지 않았습니다. 고객센터로 문의해주세요.",
     "start_time_cannot_be_greater_than_end_time": "시작 시간은 종료 시간보다 클 수 없습니다",
     "end_time_cannot_be_less_than_start_time": "종료 시간은 시작 시간보다 빠를 수 없습니다",
     "P_INVALID_REQUEST_TYPE": "잘못된 요청 유형입니다",
@@ -2917,6 +2929,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTP 코드가 일치하지 않습니다",
     "CORE_SEARCH_RANGE_EXCEED": "검색 날짜 범위가 ?월 제한을 초과했습니다.",
     "P_DEPOSIT_DISABLED": "회원은 입금이 불가능합니다",
+    "P_WITHDRAW_DISABLED": "귀하의 계정은 일시적으로 출금을 신청할 수 없습니다. 고객센터로 문의해 주세요.",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 이미지 개수가 상한에 도달했습니다.",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "첫 입금 금액이 요구 사항을 충족하지 않습니다.",
     "P_WITHDRAWAL_DISABLED": "회원은 출금이 불가능합니다"

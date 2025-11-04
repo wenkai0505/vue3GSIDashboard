@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "အာမခံသူ",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -45,6 +45,8 @@ export default {
     "delete": "",
     "unlock": "",
     "lock": "",
+    "hide_filter": "ဖျောက်ထားသော စစ်ထုတ်မှု",
+    "show_filter": "စစ်ထုတ်မှုကို ပြပါ",
     "hide": "",
     "edit": "",
     "normal": "",
@@ -594,7 +596,7 @@ export default {
     "ai_settings": "",
     "proxy_settings": "",
     "agent_report": "",
-    "sales_assistant": "",
+    "sales_assistant": "လုပ်ငန်းဆောင်ရွက်မှု ဉာဏ်ရည်",
     "ai_kol_post_schedule": "",
     "invitation_bonus": "",
     "invitation_bonus_settings": "",
@@ -1398,7 +1400,9 @@ export default {
     "alarm_type": "",
     "id_type": "",
     "lock_time": "",
-    "locked_account": ""
+    "locked_account": "",
+    "identity": "",
+    "quota": ""
   },
   "seo": {
     "head": "",
@@ -2787,6 +2791,11 @@ export default {
     "AgentNotFoundErrorCode": "",
     "AiVoiceBotNotFoundErrorCode": "",
     "AiVoiceBotPhoneNumberParseErrorCode": "",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "ငွေလဲနှုန်းသတ်မှတ်မှုသည် 0 ထက်ကြီးနေရပါမည်။",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "ကုန်သည်ချိတ်ဆက်မှု ကန့်သတ်ဘောင်ဆက်တင်များ မမှန်ကန်ပါ။",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "တူညီသောငွေပေးချေမှုနည်းလမ်းနှင့် တူညီသောချန်နယ်နံပါတ်ကို ထပ်ခါတလဲလဲ ထည့်၍မရပါ။",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "ငွေပေးချေမှု ကုန်သည်နည်းလမ်း အမျိုးအစား အမှား",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "ငွေပေးချေမှုကိစ္စများ (တတိယအဖွဲ့အစည်း/အတုအယောင်ငွေကြေး ပြင်ပအဖွဲ့အစည်း) အတွက် အလားတူဆက်တင်များ ရှိနှင့်ပြီးဖြစ်သည်။",
     "CORE_INVALID_AUTHORIZATION": "",
     "CORE_JWT_TOKEN_EXPIRED": "",
     "CORE_JWT_TOKEN_PARSE_FAILED": "",
@@ -2893,6 +2902,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP ကို ​​ဖွင့်မထားပါ။",
     "TOTPInvalidCodeErrorCode": "TOTP ကုဒ်အမှား",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "ကန့်သတ်ချက် ပြည့်သွားပါပြီ။",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "ဤ virtual ငွေကြေး၏ ငွေလဲနှုန်းကို မသတ်မှတ်ရသေးပါ၊ ကျေးဇူးပြု၍ ဖောက်သည်ဝန်ဆောင်မှုကို ဆက်သွယ်ပါ။",
     "start_time_cannot_be_greater_than_end_time": "Ang oras ng pagsisimula ay hindi maaaring lumampas o maging katumbas ng oras ng pagtatapos",
     "end_time_cannot_be_less_than_start_time": "Ang oras ng pagtatapos ay hindi maaaring mas maaga kaysa sa oras ng pagsisimula",
     "P_INVALID_REQUEST_TYPE": "မမှန်ကန်သော တောင်းဆိုမှုအမျိုးအစား",
@@ -2901,6 +2911,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTP ကုဒ် မကိုက်ညီပါ။",
     "CORE_SEARCH_RANGE_EXCEED": "ရှာဖွေသည့်ရက်စွဲအပိုင်းအခြားသည် ? လကန့်သတ်ချက်",
     "P_DEPOSIT_DISABLED": "အဖွဲ့ဝင်များသည် ငွေသွင်း၍မရပါ။",
+    "P_WITHDRAW_DISABLED": "သင့်အကောင့်သည် ငွေထုတ်ခြင်းအတွက် ခေတ္တလျှောက်ထား၍မရပါ၊ ကျေးဇူးပြု၍ ဖောက်သည်ဝန်ဆောင်မှုကို ဆက်သွယ်ပါ။",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ပုံအရေအတွက်သည် အထက်ကန့်သတ်ချက်သို့ ရောက်ရှိသွားပါပြီ။",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "ပထမအပ်ငွေပမာဏသည် လိုအပ်ချက်များနှင့် မကိုက်ညီပါ။",
     "P_WITHDRAWAL_DISABLED": "အဖွဲ့ဝင်များသည် ငွေဖြည့်၍မရပါ။"

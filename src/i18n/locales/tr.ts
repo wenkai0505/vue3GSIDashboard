@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "ajan",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -45,6 +45,8 @@ export default {
     "delete": "",
     "unlock": "",
     "lock": "",
+    "hide_filter": "Filtreyi Gizle",
+    "show_filter": "Filtreyi Göster",
     "hide": "",
     "edit": "",
     "normal": "",
@@ -1398,7 +1400,9 @@ export default {
     "alarm_type": "",
     "id_type": "",
     "lock_time": "",
-    "locked_account": ""
+    "locked_account": "",
+    "identity": "kimlik",
+    "quota": "kota"
   },
   "seo": {
     "head": "",

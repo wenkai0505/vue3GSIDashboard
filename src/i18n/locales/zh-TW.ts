@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "代理帳號管理",
+    "agent": "代理",
     "general_agent": "總代帳號管理",
     "money_report": "現金報表",
     "user_report": "會員管理",
@@ -45,6 +45,8 @@ export default {
     "delete": "刪除",
     "unlock": "解鎖",
     "lock": "鎖",
+    "hide_filter": "隱藏篩選",
+    "show_filter": "顯示篩選",
     "hide": "隱藏",
     "edit": "編輯",
     "normal": "正常",
@@ -595,7 +597,7 @@ export default {
     "ai_settings": "AI 設定",
     "proxy_settings": "代理設定",
     "agent_report": "代理報表",
-    "sales_assistant": "銷售助手",
+    "sales_assistant": "Operator Intelligence",
     "ai_kol_post_schedule": "AI KOL貼文排程",
     "invitation_bonus": "邀請禮金",
     "invitation_bonus_settings": "邀請禮金設定",
@@ -1413,7 +1415,9 @@ export default {
     "team_profit_amount": "團隊盈虧",
     "team_profit_rate": "團隊盈虧比",
     "team_activity_bonus": "團隊活動獎金",
-    "order_quantity": "注單量"
+    "order_quantity": "注單量",
+    "identity": "身份",
+    "quota": "額度"
   },
   "seo": {
     "head": "head區塊自訂代碼",
@@ -1579,7 +1583,9 @@ export default {
     "add_block": "新增區塊",
     "click_or_drag_to_add": "點擊或拖曳即可新增",
     "text_editor": "文字編輯器",
-    "main_floating_icon": "主懸浮icon"
+    "main_floating_icon": "主懸浮icon",
+    "recommended_template": "推薦版型",
+    "apply_this_template": "是否套用此版型，確認後將直接覆蓋當前內容。記得確認編輯內容是否符合需求。"
   },
   "action_type": {
     "deposit": "存款",
@@ -2803,6 +2809,11 @@ export default {
     "AgentNotFoundErrorCode": "未搜尋到代理",
     "AiVoiceBotNotFoundErrorCode": "未搜尋到人工智慧語音機器人",
     "AiVoiceBotPhoneNumberParseErrorCode": "人工智慧語音機器人電話號碼解析錯誤",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "匯率設置需大於0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "金流商戶連線參數設定錯誤",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "相同金流、相同渠道號，不可以重複新增",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "金流商戶方法類型錯誤",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "金流支付設定(三方/虛擬貨幣三方)已經有相同類型設定存在",
     "CORE_INVALID_AUTHORIZATION": "令牌无效",
     "CORE_JWT_TOKEN_EXPIRED": "JWT 令牌已过期",
     "CORE_JWT_TOKEN_PARSE_FAILED": "JWT 令牌解析失败",
@@ -2909,6 +2920,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP 未啟用",
     "TOTPInvalidCodeErrorCode": "TOTP Code 錯誤",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "額度已達限制額度上限",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "該虛擬貨幣匯率尚未設定，請聯繫客服",
     "start_time_cannot_be_greater_than_end_time": "開始時間不能大於或等於結束時間",
     "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間",
     "P_INVALID_REQUEST_TYPE": "請求類型無效",
@@ -2917,6 +2929,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTP 代碼不符",
     "CORE_SEARCH_RANGE_EXCEED": "搜尋日期區間超過?月限制",
     "P_DEPOSIT_DISABLED": "會員不可入款",
+    "P_WITHDRAW_DISABLED": "您的帳號暫時無法申請出款，請聯繫客服",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC 圖片數量達到上限",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "首次存款金額不符合要求",
     "P_WITHDRAWAL_DISABLED": "您的帳號暫時無法申請出款，請聯繫客服"

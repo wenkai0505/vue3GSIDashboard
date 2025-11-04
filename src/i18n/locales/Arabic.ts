@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "حساب الوكيل",
+    "agent": "وكيل",
     "general_agent": "الحساب الرئيسي",
     "money_report": "تقرير النقدية",
     "user_report": "تقرير المستخدم",
@@ -45,6 +45,8 @@ export default {
     "delete": "حذف",
     "unlock": "فتح القفل",
     "lock": "قفل",
+    "hide_filter": "إخفاء عامل التصفية",
+    "show_filter": "عرض عامل التصفية",
     "hide": "إخفاء",
     "edit": "تعديل",
     "normal": "عادي",
@@ -594,7 +596,7 @@ export default {
     "ai_settings": "إعدادات الذكاء الاصطناعي",
     "proxy_settings": "إعدادات الوكالة",
     "agent_report": "تقرير الوكيل",
-    "sales_assistant": "مساعد المبيعات",
+    "sales_assistant": "ذكاء المُشغّل",
     "ai_kol_post_schedule": "جدولة منشورات AI KOL",
     "invitation_bonus": "مكافأة الدعوة",
     "invitation_bonus_settings": "إعدادات مكافأة الدعوة",
@@ -1398,7 +1400,9 @@ export default {
     "alarm_type": "نوع التنبيه",
     "id_type": "نوع الهوية",
     "lock_time": "وقت القفل",
-    "locked_account": "الحساب المقفل"
+    "locked_account": "الحساب المقفل",
+    "identity": "الهوية",
+    "quota": "حصة"
   },
   "seo": {
     "head": "",
@@ -1642,7 +1646,7 @@ export default {
     "VND2": "دونغ فيتنامي (VND2)",
     "ZAR": "راند جنوب أفريقي – ZAR",
     "ZMW": "كواتشا زامبي – ZMW",
-    "COP2": "بيزو كولومبي – COP",
+    "COP2": "بيزو كولومبي – 2COP",
     "AOA": "أAOA-نغولا",
     "CRC": "كوستاريكا",
     "DZD": "الجزائر",
@@ -2786,6 +2790,11 @@ export default {
     "AgentNotFoundErrorCode": "لم يتم العثور على الوكيل.",
     "AiVoiceBotNotFoundErrorCode": "لم يتم العثور على روبوت الصوت الذكي.",
     "AiVoiceBotPhoneNumberParseErrorCode": "خطأ في تحليل رقم هاتف روبوت الصوت الذكي.",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "يجب أن يكون إعداد سعر الصرف أكبر من 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "إعدادات معلمات اتصال التاجر غير صحيحة",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "لا يمكن إضافة نفس طريقة الدفع ونفس رقم القناة بشكل متكرر.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "خطأ في نوع طريقة الدفع للتاجر",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "توجد بالفعل إعدادات مماثلة لمعاملات الدفع (طرف ثالث/عملة افتراضية طرف ثالث).",
     "CORE_INVALID_AUTHORIZATION": "رمز غير صالح",
     "CORE_JWT_TOKEN_EXPIRED": "انتهت صلاحية رمز JWT",
     "CORE_JWT_TOKEN_PARSE_FAILED": "فشل تحليل رمز JWT",
@@ -2892,6 +2901,7 @@ export default {
     "TOTPNotEnabledErrorCode": "لم يتم تمكين TOTP",
     "TOTPInvalidCodeErrorCode": "خطأ رمز TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "لقد تم الوصول إلى الحد الأقصى",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "لم يتم تحديد سعر صرف هذه العملة الافتراضية بعد، يرجى الاتصال بخدمة العملاء",
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "نوع الطلب غير صالح",
@@ -2900,6 +2910,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "رمز OTP غير متطابق",
     "CORE_SEARCH_RANGE_EXCEED": "يتجاوز نطاق تاريخ البحث الحد الأقصى للشهر",
     "P_DEPOSIT_DISABLED": "لا يمكن للأعضاء الإيداع",
+    "P_WITHDRAW_DISABLED": "حسابك غير قادر مؤقتًا على التقدم بطلبات السحب، يرجى الاتصال بخدمة العملاء",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "وصل عدد صور KYC إلى الحد الأقصى",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "مبلغ الإيداع الأول لا يفي بالمتطلبات",
     "P_WITHDRAWAL_DISABLED": "لا يمكن للأعضاء السحب"

@@ -4,6 +4,7 @@
       <div class="row q-col-gutter-md">
         <div class="col-12 q-mb-sm">
           <div class="q-pb-md q-pt-md">{{ $t("btn.add_times") }}</div>
+          <div class="q-pb-md q-pt-md text-red-14">{{ $t("message.free_round_tip_s") }}</div>
           <q-card-section style="padding: 0">
             <q-separator />
           </q-card-section>
@@ -137,10 +138,22 @@
         <!-- 投注額度 -->
         <div class="col-12">
           <q-select
+            v-if="dialogData.add.product_code === 1006"
             v-model="dialogData.add.bet_per_line"
             :options="betPerLineList"
             emit-value
             :label="`* ${$t('query_params.betting_amount_per_line')}`"
+            map-options
+            outlined
+            :loading="betPerLineLoading"
+            :disable="!dialogData.add.currency_id || !dialogData.add.product_code || !dialogData.add.game_code"
+          />
+          <q-select
+            v-if="dialogData.add.product_code === 1148"
+            v-model="dialogData.add.total_bet_amount"
+            :options="totalBetScalesList"
+            emit-value
+            :label="`* ${$t('table_header.total_bet_amount')}`"
             map-options
             outlined
             :loading="betPerLineLoading"
@@ -233,8 +246,12 @@
 
   const productList = ref<{ label: string; value: number }[]>([
     {
-      label: "",
-      value: 0
+      label: "PragmaticPlay",
+      value: 1006
+    },
+    {
+      label: "WOW Gaming",
+      value: 1148
     }
   ])
   const gameList = ref<{ label: string; value: string }[]>([
@@ -244,6 +261,7 @@
     }
   ])
   const betPerLineList = ref<{ label: string; value: number }[]>([])
+  const totalBetScalesList = ref<{ label: string; value: number }[]>([])
   const channelList = ref<{ label: string; value: string }[]>([])
   let productData: any = null
 
@@ -350,9 +368,10 @@
     add: {
       member_id: 0,
       currency_id: 0,
-      product_code: 0,
+      product_code: 1006,
       game_code: "",
       bet_per_line: "",
+      total_bet_amount: "",
       rounds: 0,
       remark: "",
       channel_code: "",
@@ -378,10 +397,11 @@
     getMember("")
     dialogData.add.member_id = 0
     dialogData.add.currency_id = 0
-    dialogData.add.product_code = 0
+    dialogData.add.product_code = 1006
     dialogData.add.game_code = ""
     dialogData.add.rounds = 0
     dialogData.add.bet_per_line = ""
+    dialogData.add.total_bet_amount = ""
     dialogData.add.remark = ""
     dialogData.add.channel_code = ""
     dialogData.add.begin_date.from = ""
@@ -444,7 +464,8 @@
       currency_id: dialogData.add.currency_id || 0,
       product_code: dialogData.add.product_code || 0,
       game_code: dialogData.add.game_code,
-      bet_per_line: `${dialogData.add.bet_per_line}`,
+      bet_per_line: `${dialogData.add.bet_per_line}` || '0',
+      total_bet_amount: `${dialogData.add.total_bet_amount}` || '0',
       rounds: dialogData.add.rounds ? Number(dialogData.add.rounds) : 0,
       remark: dialogData.add.remark,
       channel_code: dialogData.add.channel_code,
@@ -467,7 +488,10 @@
     } else if (!sendData.game_code) {
       errorMsg("error_msg.please_select_game")
       return
-    } else if (sendData.bet_per_line === "") {
+    } else if (sendData.product_code === 1006 && !sendData.bet_per_line) {
+      errorMsg("error_msg.please_select_the_bet_amount")
+      return
+    } else if (sendData.product_code === 1148 && !sendData.total_bet_amount) {
       errorMsg("error_msg.please_select_the_bet_amount")
       return
     } else if (!sendData.rounds) {
@@ -530,8 +554,12 @@
       closeAddLoading()
       productList.value = [
         {
-          label: "",
-          value: 0
+          label: "PragmaticPlay",
+          value: 1006
+        },
+        {
+          label: "WOW Gaming",
+          value: 1148
         }
       ]
       gameList.value = [
@@ -604,16 +632,10 @@
   }
 
   const onCurrencyChange = async (currencyId: number) => {
-    // 重置产品和游戏选择
-    dialogData.add.product_code = 0
+    // 重置游戏选择
     dialogData.add.game_code = ""
     dialogData.add.bet_per_line = ""
-    productList.value = [
-      {
-        label: "",
-        value: 0
-      }
-    ]
+    dialogData.add.total_bet_amount = ""
     gameList.value = [
       {
         label: "",
@@ -623,22 +645,21 @@
     betPerLineList.value = []
     productData = null
 
-    if (currencyId) {
-      productLoading.value = true
-      try {
-        const response = await getFreeRoundProduct(currencyId)
-        if (response?.data) {
-          productData = response.data
-          productList.value = response.data.products.map((item: any) => ({
-            label: item.product_name,
-            value: item.product_code
-          }))
-        }
-      } catch (error) {
-        console.error("获取产品列表失败:", error)
-      } finally {
-        productLoading.value = false
+    // 固定产品列表
+    productList.value = [
+      {
+        label: "PragmaticPlay",
+        value: 1006
+      },
+      {
+        label: "WOW Gaming",
+        value: 1148
       }
+    ]
+
+    // 如果币别和产品都有值，则获取游戏列表
+    if (currencyId && dialogData.add.product_code) {
+      await loadGameList(currencyId, dialogData.add.product_code)
     }
   }
 
@@ -646,42 +667,61 @@
     // 重置游戏和投注额度选择
     dialogData.add.game_code = ""
     dialogData.add.bet_per_line = ""
+    dialogData.add.total_bet_amount = ""
     gameList.value = []
     betPerLineList.value = []
 
-    if (productCode && productData) {
-      gameLoading.value = true
-      try {
-        const selectedProduct = productData.products.find((item: any) => item.product_code === productCode)
+    // 如果币别和产品都有值，则获取游戏列表
+    if (productCode && dialogData.add.currency_id) {
+      await loadGameList(dialogData.add.currency_id, productCode)
+    }
+  }
+
+  // 加载游戏列表的公共函数
+  const loadGameList = async (currencyId: number, productCode: number) => {
+    gameLoading.value = true
+    try {
+      const response = await getFreeRoundProduct(currencyId, productCode)
+      if (response?.data) {
+        productData = response.data
+        const selectedProduct = response.data.products.find((item: any) => item.product_code === productCode)
         if (selectedProduct?.game_list) {
           gameList.value = selectedProduct.game_list.map((item: any) => ({
             label: item.game_name,
             value: item.game_code
           }))
         }
-      } catch (error) {
-        console.error("获取游戏列表失败:", error)
-      } finally {
-        gameLoading.value = false
       }
+    } catch (error) {
+      console.error("获取游戏列表失败:", error)
+    } finally {
+      gameLoading.value = false
     }
   }
 
   const onGameChange = async (gameCode: string) => {
     // 重置投注额度选择
     dialogData.add.bet_per_line = ""
+    dialogData.add.total_bet_amount = ""
     betPerLineList.value = []
-
-    if (gameCode && dialogData.add.currency_id && dialogData.add.product_code) {
+    totalBetScalesList.value = []
+    if (gameCode && dialogData.add.currency_id && dialogData.add.product_code && dialogData.add.channel_code) {
       betPerLineLoading.value = true
       try {
         const response = await getFreeRoundGamesBetScales({
           currency_id: dialogData.add.currency_id,
           product_code: dialogData.add.product_code,
-          game_code: gameCode
+          game_code: gameCode,
+          channel_code: dialogData.add.channel_code
         })
         if (response?.data?.betPerLineScales) {
           betPerLineList.value = response.data.betPerLineScales.map((item: any) => ({
+            label: item.toString(),
+            value: item
+          }))
+        }
+        if (response?.data?.totalBetScales) {
+          totalBetScalesList.value = response.data.totalBetScales.map((item: any) => ({
             label: item.toString(),
             value: item
           }))

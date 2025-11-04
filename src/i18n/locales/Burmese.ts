@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "အေးဂျင့်အကောင့်",
+    "agent": "အာမခံသူ",
     "general_agent": "မာစတာ အကောင့်",
     "money_report": "ငွေစာရင်း",
     "user_report": "အသုံးပြုသူအစီရင်ခံစာ",
@@ -45,6 +45,8 @@ export default {
     "delete": "ဖျက်ပါ",
     "unlock": "သော့ဖွင့်ပါ။",
     "lock": "သော့ခတ်",
+    "hide_filter": "ဖျောက်ထားသော စစ်ထုတ်မှု",
+    "show_filter": "စစ်ထုတ်မှုကို ပြပါ",
     "hide": "ဖွက်ပါ။",
     "edit": "တည်းဖြတ်ပါ။",
     "normal": "ပုံမှန်",
@@ -593,7 +595,7 @@ export default {
     "ai_settings": "AI ဆက်တင်များ",
     "proxy_settings": "ပရောက်စီ ဆက်တင်များ",
     "agent_report": "အေးဂျင့်အစီရင်ခံစာ",
-    "sales_assistant": "အရောင်းလက်ထောက်",
+    "sales_assistant": "လုပ်ငန်းဆောင်ရွက်မှု ဉာဏ်ရည်",
     "ai_kol_post_schedule": "AI KOL ပို့စ်အချိန်ဇယား",
     "invitation_bonus": "ဖိတ်ခေါ်လက်ဆောင်",
     "invitation_bonus_settings": "ဖိတ်ကြားချက် ဘောနပ်စ် ဆက်တင်များ",
@@ -1389,7 +1391,9 @@ export default {
     "alarm_type": "နှိုးစက်အမျိုးအစား",
     "id_type": "ID အမျိုးအစား",
     "lock_time": "လော့ခ်ချချိန်",
-    "locked_account": "သော့ခတ်ထားသောအကောင့်"
+    "locked_account": "သော့ခတ်ထားသောအကောင့်",
+    "identity": "အကြောင်းအရာ",
+    "quota": "ကွိုတား"
   },
   "seo": {
     "head": "Head Section ရှိ စိတ်ကြိုက်ကုဒ်",
@@ -1632,7 +1636,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",

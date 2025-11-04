@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Manajemen Akun Perwakilan",
+    "agent": "agen",
     "general_agent": "Manajemen Akun Agen Utama",
     "money_report": "Laporan Kas",
     "user_report": "Manajemen Anggota",
@@ -45,6 +45,8 @@ export default {
     "delete": "Hapus",
     "unlock": "Buka Kunci",
     "lock": "Kunci",
+    "hide_filter": "Sembunyikan Filter",
+    "show_filter": "Tampilkan Filter",
     "hide": "Sembunyikan",
     "edit": "Edit",
     "normal": "Normal",
@@ -594,7 +596,7 @@ export default {
     "ai_settings": "Pengaturan AI",
     "proxy_settings": "Pengaturan Proxy",
     "agent_report": "Laporan Agen",
-    "sales_assistant": "Asisten Penjualan",
+    "sales_assistant": "Kecerdasan Operator",
     "ai_kol_post_schedule": "Jadwal Postingan AI KOL",
     "invitation_bonus": "Bonus Undangan",
     "invitation_bonus_settings": "Pengaturan Bonus Undangan",
@@ -1398,7 +1400,9 @@ export default {
     "alarm_type": "Jenis Alarm",
     "id_type": "Jenis ID",
     "lock_time": "Waktu Kunci",
-    "locked_account": "Akun Terkunci"
+    "locked_account": "Akun Terkunci",
+    "identity": "identitas",
+    "quota": "kuota"
   },
   "seo": {
     "head": "Kode Kustom di Bagian Head",
@@ -1564,7 +1568,9 @@ export default {
     "add_block": "Tambah Blok",
     "click_or_drag_to_add": "Klik atau seret untuk menambahkan",
     "text_editor": "Editor Teks",
-    "main_floating_icon": "Ikon mengambang utama"
+    "main_floating_icon": "Ikon mengambang utama",
+    "recommended_template": "Template yang Disarankan",
+    "apply_this_template": "Apakah Anda yakin ingin menerapkan template ini? Setelah konfirmasi, itu akan menimpa konten saat ini. Pastikan konten yang diedit memenuhi kebutuhan Anda."
   },
   "action_type": {
     "deposit": "deposit",
@@ -1644,7 +1650,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -2788,6 +2794,11 @@ export default {
     "AgentNotFoundErrorCode": "Agen tidak ditemukan.",
     "AiVoiceBotNotFoundErrorCode": "Robot suara AI tidak ditemukan.",
     "AiVoiceBotPhoneNumberParseErrorCode": "Nomor telepon robot suara AI mengalami kesalahan penguraian.",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "Pengaturan nilai tukar harus lebih besar dari 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Pengaturan parameter koneksi pedagang salah",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "Metode pembayaran yang sama dan nomor saluran yang sama tidak dapat ditambahkan berulang kali.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Kesalahan Jenis Metode Pembayaran Merchant",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Sudah ada pengaturan serupa untuk transaksi pembayaran (pihak ketiga/mata uang virtual pihak ketiga).",
     "CORE_INVALID_AUTHORIZATION": "Token tidak valid",
     "CORE_JWT_TOKEN_EXPIRED": "Token JWT kedaluwarsa",
     "CORE_JWT_TOKEN_PARSE_FAILED": "Penguraian token JWT gagal",
@@ -2861,7 +2872,7 @@ export default {
     "GS1NoSuchConfigErrorCode": "Berkas konfigurasi GS1 tidak ditemukan",
     "GS1APIErrorCode": "Pemanggilan API GS1 eksternal gagal",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota agen anggota bawahan tidak mencukupi",
-    "BAD_REQUEST": "Permintaan kesalahan",
+    "BAD_REQUEST": "Kesalahan permintaan",
     "INVALID_PAYLOAD": "Muatan tidak valid",
     "RECORD_NOT_EXISTS": "Rekamannya tidak ada.",
     "INVALID_TOKEN": "Token tidak valid",
@@ -2894,6 +2905,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP tidak diaktifkan",
     "TOTPInvalidCodeErrorCode": "Kesalahan Kode TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Batasnya telah tercapai",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Nilai tukar mata uang virtual ini belum ditetapkan, silakan hubungi layanan pelanggan",
     "start_time_cannot_be_greater_than_end_time": "El tiempo de inicio no puede ser mayor o igual al tiempo de finalización",
     "end_time_cannot_be_less_than_start_time": "El tiempo de finalización no puede ser menor o igual al tiempo de inicio",
     "P_INVALID_REQUEST_TYPE": "Jenis permintaan tidak valid",
@@ -2902,6 +2914,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "Kode OTP tidak cocok",
     "CORE_SEARCH_RANGE_EXCEED": "Rentang tanggal pencarian melebihi batas ? bulan",
     "P_DEPOSIT_DISABLED": "Anggota tidak dapat menyetor",
+    "P_WITHDRAW_DISABLED": "Akun Anda untuk sementara tidak dapat mengajukan penarikan, silakan hubungi layanan pelanggan",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Jumlah gambar KYC telah mencapai batas atas",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah setoran pertama tidak memenuhi persyaratan",
     "P_WITHDRAWAL_DISABLED": "Anggota tidak dapat menarik"

@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "এজেন্ট অ্যাকাউন্ট",
+    "agent": "এজেন্ট",
     "general_agent": "মাস্টার অ্যাকাউন্ট",
     "money_report": "নগদ প্রতিবেদন",
     "user_report": "ব্যবহারকারীর প্রতিবেদন",
@@ -45,6 +45,8 @@ export default {
     "delete": "মুছে ফেলুন",
     "unlock": "আনলক করুন",
     "lock": "লক করুন",
+    "hide_filter": "ဖျောက်ထားသော စစ်ထုတ်မှု",
+    "show_filter": "စစ်ထုတ်မှုကို ပြပါ",
     "hide": "লুকান",
     "edit": "সম্পাদনা করুন",
     "normal": "সাধারণ",
@@ -594,7 +596,7 @@ export default {
     "ai_settings": "",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "sales_assistant": "",
+    "sales_assistant": "অপারেটর বুদ্ধিমত্তা",
     "ai_kol_post_schedule": "AI KOL পোস্টের সময়সূচী",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিং",
@@ -1398,7 +1400,9 @@ export default {
     "alarm_type": "সতর্কবার্তার ধরন",
     "id_type": "আইডির ধরন",
     "lock_time": "লক সময়",
-    "locked_account": "লক করা অ্যাকাউন্ট"
+    "locked_account": "লক করা অ্যাকাউন্ট",
+    "identity": "পরিচয়",
+    "quota": "কোটা"
   },
   "seo": {
     "head": "",
@@ -1644,7 +1648,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -2788,6 +2792,11 @@ export default {
     "AgentNotFoundErrorCode": "",
     "AiVoiceBotNotFoundErrorCode": "",
     "AiVoiceBotPhoneNumberParseErrorCode": "",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "",
     "CORE_INVALID_AUTHORIZATION": "",
     "CORE_JWT_TOKEN_EXPIRED": "",
     "CORE_JWT_TOKEN_PARSE_FAILED": "",
@@ -2894,6 +2903,7 @@ export default {
     "TOTPNotEnabledErrorCode": "",
     "TOTPInvalidCodeErrorCode": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "",
     "start_time_cannot_be_greater_than_end_time": "အစပိုင်းအချိန်သည် အဆုံးအချိန်ထက် ပိုကြီးမဟုတ်ရပါဘူး",
     "end_time_cannot_be_less_than_start_time": "အဆုံးအချိန်သည် အစပိုင်းအချိန်ထက် ပိုလျော့မရပါဘူး",
     "P_INVALID_REQUEST_TYPE": "",
@@ -2902,6 +2912,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "",
     "CORE_SEARCH_RANGE_EXCEED": "",
     "P_DEPOSIT_DISABLED": "",
+    "P_WITHDRAW_DISABLED": "",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""

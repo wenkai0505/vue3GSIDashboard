@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "Authorized Agent",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -45,6 +45,8 @@ export default {
     "delete": "",
     "unlock": "",
     "lock": "",
+    "hide_filter": "hide filter",
+    "show_filter": "show filter",
     "hide": "",
     "edit": "",
     "normal": "",
@@ -1413,7 +1415,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "Personal Identity",
+    "quota": "Allocation Quota"
   },
   "seo": {
     "head": "Custom Code for Head Block",
@@ -1579,7 +1583,9 @@ export default {
     "add_block": "Add a New Section",
     "click_or_drag_to_add": "Click or drag to create",
     "text_editor": "Rich Text Editor",
-    "main_floating_icon": ""
+    "main_floating_icon": "",
+    "recommended_template": "Recommended Layout",
+    "apply_this_template": "Are you sure you want to apply this layout? It will overwrite the current content. Be sure to check if the edited content meets your requirements."
   },
   "action_type": {
     "deposit": "",
@@ -2803,6 +2809,11 @@ export default {
     "AgentNotFoundErrorCode": "",
     "AiVoiceBotNotFoundErrorCode": "",
     "AiVoiceBotPhoneNumberParseErrorCode": "",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "",
     "CORE_INVALID_AUTHORIZATION": "",
     "CORE_JWT_TOKEN_EXPIRED": "",
     "CORE_JWT_TOKEN_PARSE_FAILED": "",
@@ -2909,6 +2920,7 @@ export default {
     "TOTPNotEnabledErrorCode": "",
     "TOTPInvalidCodeErrorCode": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot exceed the end time",
     "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time",
     "P_INVALID_REQUEST_TYPE": "",
@@ -2917,6 +2929,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "",
     "CORE_SEARCH_RANGE_EXCEED": "",
     "P_DEPOSIT_DISABLED": "",
+    "P_WITHDRAW_DISABLED": "",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
     "P_WITHDRAWAL_DISABLED": ""

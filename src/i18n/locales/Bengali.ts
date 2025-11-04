@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "প্রতিনিধি",
+    "agent": "এজেন্ট",
     "general_agent": "সাধারণ প্রতিনিধি",
     "money_report": "অর্থ রিপোর্ট",
     "user_report": "ব্যবহারকারী রিপোর্ট",
@@ -45,6 +45,8 @@ export default {
     "delete": "মুছে ফেলা",
     "unlock": "আনলক",
     "lock": "লক",
+    "hide_filter": "ফিল্টার লুকান",
+    "show_filter": "ফিল্টার দেখান",
     "hide": "লুকান",
     "edit": "সম্পাদনা",
     "normal": "স্বাভাবিক",
@@ -595,7 +597,7 @@ export default {
     "ai_settings": "এআই সেটিংস",
     "proxy_settings": "প্রক্সি সেটিংস",
     "agent_report": "এজেন্ট রিপোর্ট",
-    "sales_assistant": "বিক্রয় সহকারী",
+    "sales_assistant": "অপারেটর বুদ্ধিমত্তা",
     "ai_kol_post_schedule": "এআই কেওএল পোস্ট সূচি",
     "invitation_bonus": "আমন্ত্রণ বোনাস",
     "invitation_bonus_settings": "আমন্ত্রণ বোনাস সেটিংস",
@@ -1413,7 +1415,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "পরিচয়",
+    "quota": "কোটা"
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",
@@ -1579,7 +1583,9 @@ export default {
     "add_block": "নতুন ব্লক যোগ করুন",
     "click_or_drag_to_add": "ক্লিক বা ড্র্যাগ করে যোগ করুন",
     "text_editor": "টেক্সট এডিটর",
-    "main_floating_icon": "প্রধান ভাসমান আইকন"
+    "main_floating_icon": "প্রধান ভাসমান আইকন",
+    "recommended_template": "প্রস্তাবিত টেমপ্লেট",
+    "apply_this_template": "আপনি কি এই টেমপ্লেটটি প্রয়োগ করতে চান? নিশ্চিত করার পর এটি বর্তমান বিষয়বস্তু সরাসরি প্রতিস্থাপন করবে। অনুগ্রহ করে সম্পাদিত বিষয়বস্তু আপনার প্রয়োজন অনুযায়ী রয়েছে কিনা তা নিশ্চিত করুন।"
   },
   "action_type": {
     "deposit": "জমা",
@@ -2803,6 +2809,11 @@ export default {
     "AgentNotFoundErrorCode": "এজেন্ট পাওয়া যায়নি",
     "AiVoiceBotNotFoundErrorCode": "এআই ভয়েস রোবট পাওয়া যায়নি",
     "AiVoiceBotPhoneNumberParseErrorCode": "এআই ভয়েস রোবট ফোন নম্বর পার্সিং ত্রুটি",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "বিনিময় হার সেটিং অবশ্যই 0 এর বেশি হতে হবে",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "মার্চেন্ট কানেকশন প্যারামিটার সেটিংস ভুল",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "একই পেমেন্ট পদ্ধতি এবং একই চ্যানেল নম্বর বারবার যোগ করা যাবে না।",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "পেমেন্ট মার্চেন্ট মেথড টাইপ ত্রুটি",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "পেমেন্ট লেনদেনের জন্য ইতিমধ্যেই একই ধরণের সেটিংস (তৃতীয় পক্ষ/ভার্চুয়াল মুদ্রা তৃতীয় পক্ষ) বিদ্যমান।",
     "CORE_INVALID_AUTHORIZATION": "অবৈধ টোকেন",
     "CORE_JWT_TOKEN_EXPIRED": "JWT টোকেনের মেয়াদ শেষ",
     "CORE_JWT_TOKEN_PARSE_FAILED": "JWT টোকেন পার্সিং ব্যর্থ",
@@ -2909,6 +2920,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP সক্ষম নয়৷",
     "TOTPInvalidCodeErrorCode": "TOTP কোড ত্রুটি৷",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "সীমা ছুঁয়ে গেছে",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "এই ভার্চুয়াল মুদ্রার বিনিময় হার এখনও নির্ধারণ করা হয়নি, অনুগ্রহ করে গ্রাহক পরিষেবার সাথে যোগাযোগ করুন।",
     "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
     "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น",
     "P_INVALID_REQUEST_TYPE": "অবৈধ অনুরোধের ধরন",
@@ -2917,6 +2929,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTP কোড মেলে না",
     "CORE_SEARCH_RANGE_EXCEED": "অনুসন্ধান তারিখ পরিসীমা অতিক্রম করেছে? মাসের সীমা",
     "P_DEPOSIT_DISABLED": "সদস্যরা জমা দিতে পারবেন না",
+    "P_WITHDRAW_DISABLED": "আপনার অ্যাকাউন্ট থেকে অস্থায়ীভাবে টাকা তোলার জন্য আবেদন করা যাচ্ছে না, অনুগ্রহ করে গ্রাহক পরিষেবার সাথে যোগাযোগ করুন।",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC ছবির সংখ্যা ঊর্ধ্বসীমায় পৌঁছেছে",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "প্রথম জমার পরিমাণ প্রয়োজনীয়তা পূরণ করে না",
     "P_WITHDRAWAL_DISABLED": "সদস্যরা উত্তোলন করতে পারবেন না"

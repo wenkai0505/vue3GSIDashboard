@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Akaun Ejen",
+    "agent": "Agente",
     "general_agent": "Akaun Master",
     "money_report": "Laporan Tunai",
     "user_report": "Laporan Pengguna",
@@ -45,6 +45,8 @@ export default {
     "delete": "Padam",
     "unlock": "Buka Kunci",
     "lock": "Kunci",
+    "hide_filter": "Penyaring Sembunyi",
+    "show_filter": "Tunjukkan Penapis",
     "hide": "Sembunyi",
     "edit": "Edit",
     "normal": "Biasa",
@@ -594,7 +596,7 @@ export default {
     "ai_settings": "Tetapan AI",
     "proxy_settings": "Tetapan Proksi",
     "agent_report": "Laporan Ejen",
-    "sales_assistant": "Pembantu Jualan",
+    "sales_assistant": "Kecerdasan Operator",
     "ai_kol_post_schedule": "Jadual Siaran AI KOL",
     "invitation_bonus": "Bonus Jemputan",
     "invitation_bonus_settings": "Tetapan Bonus Jemputan",
@@ -1398,7 +1400,9 @@ export default {
     "alarm_type": "Jenis Amaran",
     "id_type": "Jenis ID",
     "lock_time": "Waktu Kunci",
-    "locked_account": "Akaun Terkunci"
+    "locked_account": "Akaun Terkunci",
+    "identity": "Identidade",
+    "quota": "Cota"
   },
   "seo": {
     "head": "",
@@ -1644,7 +1648,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -2788,6 +2792,11 @@ export default {
     "AgentNotFoundErrorCode": "Ejen tidak ditemui",
     "AiVoiceBotNotFoundErrorCode": "Robot suara AI tidak ditemui",
     "AiVoiceBotPhoneNumberParseErrorCode": "Ralat penghuraian nombor telefon robot suara AI",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "Tetapan kadar pertukaran mestilah lebih besar daripada 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Tetapan parameter sambungan pedagang yang salah",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "Kaedah pembayaran yang sama dan nombor saluran yang sama tidak boleh ditambah berulang kali.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Ralat Jenis Kaedah Pedagang Pembayaran",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Sudah terdapat tetapan yang serupa untuk transaksi pembayaran (pihak ketiga/mata wang maya pihak ketiga) yang wujud.",
     "CORE_INVALID_AUTHORIZATION": "Token tidak sah",
     "CORE_JWT_TOKEN_EXPIRED": "Token JWT tamat tempoh",
     "CORE_JWT_TOKEN_PARSE_FAILED": "Penghuraian token JWT gagal",
@@ -2894,6 +2903,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP tidak didayakan",
     "TOTPInvalidCodeErrorCode": "Ralat Kod TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Had telah dicapai",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Kadar pertukaran mata wang maya ini belum ditetapkan lagi, sila hubungi khidmat pelanggan",
     "start_time_cannot_be_greater_than_end_time": "শুরু সময় শেষ সময়ের চেয়ে বেশি হতে পারে না",
     "end_time_cannot_be_less_than_start_time": "শেষ সময় শুরু সময়ের চেয়ে কম হতে পারে না",
     "P_INVALID_REQUEST_TYPE": "Jenis permintaan tidak sah",
@@ -2902,6 +2912,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "Kod OTP tidak sepadan",
     "CORE_SEARCH_RANGE_EXCEED": "Julat tarikh carian melebihi ? had bulan",
     "P_DEPOSIT_DISABLED": "Ahli tidak boleh deposit",
+    "P_WITHDRAW_DISABLED": "Akaun anda tidak dapat memohon pengeluaran buat sementara waktu, sila hubungi perkhidmatan pelanggan",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "Bilangan imej KYC telah mencapai had atas",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "Jumlah deposit pertama tidak memenuhi keperluan",
     "P_WITHDRAWAL_DISABLED": "Ahli tidak boleh tarik"

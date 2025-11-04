@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Cuenta de Agente",
+    "agent": "Agente",
     "general_agent": "Cuenta General de Agente",
     "money_report": "Informe de monetario",
     "user_report": "Informe de usuario",
@@ -45,6 +45,8 @@ export default {
     "delete": "Borrar",
     "unlock": "Desbloquear",
     "lock": "Bloquear",
+    "hide_filter": "Ocultar filtro",
+    "show_filter": "Mostrar filtro",
     "hide": "Ocultar",
     "edit": "Editar",
     "normal": "Normal",
@@ -594,7 +596,7 @@ export default {
     "ai_settings": "Configuración de IA",
     "proxy_settings": "Configuración de proxy",
     "agent_report": "Informe del Agente",
-    "sales_assistant": "Asistente de ventas",
+    "sales_assistant": "Inteligencia Operativa",
     "ai_kol_post_schedule": "Calendario de publicaciones AI KOL",
     "invitation_bonus": "Bono de invitación",
     "invitation_bonus_settings": "Configuración del bono de invitación",
@@ -1398,7 +1400,9 @@ export default {
     "alarm_type": "Tipo de alarma",
     "id_type": "Tipo de ID",
     "lock_time": "Hora de bloqueo",
-    "locked_account": "Cuenta bloqueada"
+    "locked_account": "Cuenta bloqueada",
+    "identity": "Identidad",
+    "quota": "Cuota"
   },
   "seo": {
     "head": "Código personalizado en la sección head",
@@ -1564,7 +1568,9 @@ export default {
     "add_block": "Añadir bloque",
     "click_or_drag_to_add": "Haz clic o arrastra para añadir",
     "text_editor": "Editor de texto",
-    "main_floating_icon": "Icono flotante principal"
+    "main_floating_icon": "Icono flotante principal",
+    "recommended_template": "Plantilla recomendada",
+    "apply_this_template": "¿Deseas aplicar esta plantilla? Al confirmar, sobrescribirá el contenido actual. Asegúrate de que el contenido editado cumpla con tus requisitos."
   },
   "action_type": {
     "deposit": "Depósito",
@@ -1644,7 +1650,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -2788,6 +2794,11 @@ export default {
     "AgentNotFoundErrorCode": "No se encontró el agente.",
     "AiVoiceBotNotFoundErrorCode": "No se encontró el robot de voz de IA.",
     "AiVoiceBotPhoneNumberParseErrorCode": "Error de análisis del número de teléfono del robot de voz de IA.",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "El valor del tipo de cambio debe ser mayor que 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Configuración incorrecta de los parámetros de conexión del comercio",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "No se puede agregar repetidamente el mismo método de pago ni el mismo número de canal.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Error en el tipo de método de pago del comerciante",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Ya existen configuraciones similares para transacciones de pago (terceros/terceros con moneda virtual).",
     "CORE_INVALID_AUTHORIZATION": "Token no válido",
     "CORE_JWT_TOKEN_EXPIRED": "Token JWT caducado",
     "CORE_JWT_TOKEN_PARSE_FAILED": "Error al analizar el token JWT",
@@ -2894,6 +2905,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP no habilitado",
     "TOTPInvalidCodeErrorCode": "Error de código TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Se ha alcanzado el límite",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "El tipo de cambio de esta moneda virtual aún no se ha establecido, comuníquese con el servicio de atención al cliente.",
     "start_time_cannot_be_greater_than_end_time": "O horário de início não pode ser maior ou igual ao horário de término",
     "end_time_cannot_be_less_than_start_time": "O horário de término não pode ser menor ou igual ao horário de início",
     "P_INVALID_REQUEST_TYPE": "Tipo de solicitud no válido",
@@ -2902,6 +2914,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "El código OTP no coincide",
     "CORE_SEARCH_RANGE_EXCEED": "El rango de fechas de búsqueda excede el límite de ? meses",
     "P_DEPOSIT_DISABLED": "Los miembros no pueden depositar",
+    "P_WITHDRAW_DISABLED": "Su cuenta no puede solicitar retiros temporalmente, comuníquese con el servicio de atención al cliente.",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "El número de imágenes KYC ha alcanzado el límite superior",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "El monto del primer depósito no cumple con los requisitos",
     "P_WITHDRAWAL_DISABLED": "Los miembros no pueden retirar"

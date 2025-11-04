@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Agent Account",
+    "agent": "Agent",
     "general_agent": "Master Account",
     "money_report": "Cash Report",
     "user_report": "User Report",
@@ -45,6 +45,8 @@ export default {
     "delete": "Delete",
     "unlock": "Unlock",
     "lock": "Lock",
+    "hide_filter": "hide filter",
+    "show_filter": "show filter",
     "hide": "Hide",
     "edit": "Edit",
     "normal": "Normal",
@@ -595,7 +597,7 @@ export default {
     "ai_settings": "AI settings",
     "proxy_settings": "Proxy Settings",
     "agent_report": "Agent Report",
-    "sales_assistant": "Sales Assistant",
+    "sales_assistant": "Operator Intelligence",
     "ai_kol_post_schedule": "AI KOL Post Schedule",
     "invitation_bonus": "Invitation Bonus",
     "invitation_bonus_settings": "Invitation Bonus Settings",
@@ -1413,7 +1415,9 @@ export default {
     "team_profit_amount": "Team profit and loss",
     "team_profit_rate": "Team profit and loss ratio",
     "team_activity_bonus": "Team activity bonus",
-    "order_quantity": "Bet quantity"
+    "order_quantity": "Bet quantity",
+    "identity": "Identity",
+    "quota": "Quota"
   },
   "seo": {
     "head": "Custom Code in Head Section",
@@ -1579,7 +1583,9 @@ export default {
     "add_block": "Add Block",
     "click_or_drag_to_add": "Click or drag to add",
     "text_editor": "Text Editor",
-    "main_floating_icon": "Main floating icon"
+    "main_floating_icon": "Main floating icon",
+    "recommended_template": "Recommended Template",
+    "apply_this_template": "Do you want to apply this template? After confirmation, it will directly overwrite the current content. Please make sure the edited content meets your needs."
   },
   "action_type": {
     "deposit": "deposit",
@@ -1659,7 +1665,7 @@ export default {
     "VND2": "VND2",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
-    "COP2": "COP",
+    "COP2": "COP2",
     "AOA": "AOA",
     "CRC": "CRC",
     "DZD": "DZD",
@@ -2803,6 +2809,11 @@ export default {
     "AgentNotFoundErrorCode": "Agent Not Found",
     "AiVoiceBotNotFoundErrorCode": "Ai Voice Bot Not Found",
     "AiVoiceBotPhoneNumberParseErrorCode": "Ai Voice Bot Phone Number Parse Error",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "The exchange rate setting must be greater than 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Incorrect merchant connection parameter settings",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "The same payment method and the same channel number cannot be added repeatedly.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Payment Merchant Method Type Error",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "There are already similar settings for payment transactions (third-party/virtual currency third-party) that exist.",
     "CORE_INVALID_AUTHORIZATION": "Invalid token",
     "CORE_JWT_TOKEN_EXPIRED": "JWT token has expired",
     "CORE_JWT_TOKEN_PARSE_FAILED": "JWT token parse failed",
@@ -2909,6 +2920,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP not enabled",
     "TOTPInvalidCodeErrorCode": "TOTP Code Error",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "The limit has been reached",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "The exchange rate of this virtual currency has not been set yet, please contact customer service",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot be greater than or equal to the end time",
     "end_time_cannot_be_less_than_start_time": "The end time cannot be less than or equal to the start time",
     "P_INVALID_REQUEST_TYPE": "Invalid request type",
@@ -2917,6 +2929,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTP code does not match",
     "CORE_SEARCH_RANGE_EXCEED": "The search date range exceeds the ? month limit",
     "P_DEPOSIT_DISABLED": "Members cannot deposit",
+    "P_WITHDRAW_DISABLED": "Your account is temporarily unable to apply for withdrawals, please contact customer service",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "The number of KYC images has reached the upper limit",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "The first deposit amount does not meet the requirements",
     "P_WITHDRAWAL_DISABLED": "Members cannot withdraw"

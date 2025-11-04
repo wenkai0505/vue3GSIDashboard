@@ -1692,6 +1692,7 @@ export type FreeRoundSettingItem = {
   product_code: number
   game_code: string
   bet_per_line: string
+  total_bet_amount?: string
   begin_date: number
   end_date: number
   rounds: number
@@ -2962,7 +2963,8 @@ export type GetFreeRoundProduct = {
 }
 
 export type GetFreeRoundGamesBetScales = {
-  betPerLineScales: number[]
+  betPerLineScales: string[]
+  totalBetScales: string[]
 }
 
 export type GetFreeRoundChannelCode = {

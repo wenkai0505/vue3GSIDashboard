@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "代理アカウント管理",
+    "agent": "エージェント",
     "general_agent": "総代理アカウント管理",
     "money_report": "現金報告書",
     "user_report": "会員管理",
@@ -45,6 +45,8 @@ export default {
     "delete": "削除",
     "unlock": "解除",
     "lock": "ロック",
+    "hide_filter": "フィルターを非表示",
+    "show_filter": "フィルターを表示",
     "hide": "非表示",
     "edit": "編集",
     "normal": "通常",
@@ -595,7 +597,7 @@ export default {
     "ai_settings": "AI設定",
     "proxy_settings": "プロキシ設定",
     "agent_report": "エージェントレポート",
-    "sales_assistant": "セールスアシスタント",
+    "sales_assistant": "運用インテリジェンス",
     "ai_kol_post_schedule": "AI KOL 投稿スケジュール",
     "invitation_bonus": "招待ボーナス",
     "invitation_bonus_settings": "招待ボーナス設定",
@@ -1413,7 +1415,9 @@ export default {
     "team_profit_amount": "",
     "team_profit_rate": "",
     "team_activity_bonus": "",
-    "order_quantity": ""
+    "order_quantity": "",
+    "identity": "身分",
+    "quota": "割り当て"
   },
   "seo": {
     "head": "headセクションのカスタムコード",
@@ -1579,7 +1583,9 @@ export default {
     "add_block": "新しいブロックを追加",
     "click_or_drag_to_add": "クリックまたはドラッグして追加",
     "text_editor": "テキストエディタ",
-    "main_floating_icon": "メインフローティングアイコン"
+    "main_floating_icon": "メインフローティングアイコン",
+    "recommended_template": "おすすめのテンプレート",
+    "apply_this_template": "このテンプレートを適用しますか？確認後、現在の内容が上書きされます。編集内容が要件に合っているか確認してください。"
   },
   "action_type": {
     "deposit": "入金",
@@ -1659,7 +1665,7 @@ export default {
     "VND2": "ベトナムドン2",
     "ZAR": "南アフリカランド",
     "ZMW": "ザンビアクワチャ",
-    "COP2": "中国人民元",
+    "COP2": "中国人民元2",
     "AOA": "アンゴラ",
     "CRC": "コスタリカ",
     "DZD": "アルジェリア",
@@ -2803,6 +2809,11 @@ export default {
     "AgentNotFoundErrorCode": "エージェントが見つかりません",
     "AiVoiceBotNotFoundErrorCode": "AI音声ロボットが見つかりません",
     "AiVoiceBotPhoneNumberParseErrorCode": "AI音声ロボットの電話番号解析エラー",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "為替レート設定は0より大きくなければなりません",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "加盟店接続パラメータの設定が正しくありません",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "同じ支払い方法、同じチャンネル番号を重複して追加することはできません。",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "支払い方法の種類エラー",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "決済取引（第三者/仮想通貨第三者）にも同様の設定が既に存在します。",
     "CORE_INVALID_AUTHORIZATION": "無効なトークン",
     "CORE_JWT_TOKEN_EXPIRED": "JWTトークンの有効期限が切れています",
     "CORE_JWT_TOKEN_PARSE_FAILED": "JWTトークンの解析に失敗しました",
@@ -2909,6 +2920,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTPが有効になっていません",
     "TOTPInvalidCodeErrorCode": "TOTPコードエラー",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "制限に達しました",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "この仮想通貨の為替レートはまだ設定されていません。カスタマーサービスにお問い合わせください。",
     "start_time_cannot_be_greater_than_end_time": "開始時間は終了時間を超えてはいけません",
     "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません",
     "P_INVALID_REQUEST_TYPE": "無効なリクエストタイプ",
@@ -2917,6 +2929,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "OTPコードが一致しません",
     "CORE_SEARCH_RANGE_EXCEED": "検索期間が?か月の制限を超えています",
     "P_DEPOSIT_DISABLED": "会員は入金できません",
+    "P_WITHDRAW_DISABLED": "お客様のアカウントは一時的に出金申請ができません。カスタマーサービスにお問い合わせください。",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "KYC画像の数が上限に達しました",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "初回入金額が要件を満たしていません",
     "P_WITHDRAWAL_DISABLED": "会員は出金できません"
