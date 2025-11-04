@@ -786,7 +786,7 @@ export default {
     "general_agent_basic_information_settings": "総代理店の基本情報設定",
     "set_general_agent_currencies": "総代理店のサイトで開放できる通貨を設定する",
     "set_name_setting": "名前とサービス設定を設定する",
-    "set_currency_deposit_information": "通貨、入金情報を設定する",
+    "set_currency_deposit_information": "通貨、情報を設定する",
     "set_tags_prohibit_distribution": "派遣禁止のタグを設定する",
     "betting_thresholds_and_bonuses": "有効ベット閾値とボーナスを設定する",
     "set_betting_thresholds_and_bonuses": "有効ベット閾値とボーナスを設定する",

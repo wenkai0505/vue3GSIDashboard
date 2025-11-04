@@ -786,7 +786,7 @@ export default {
     "general_agent_basic_information_settings": "總代理基本資訊設置",
     "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別",
     "set_name_setting": "設定名稱及服務設定",
-    "set_currency_deposit_information": "設定幣別、存款資訊",
+    "set_currency_deposit_information": "設定幣別、資訊",
     "set_tags_prohibit_distribution": "設定要禁止派發的標籤",
     "betting_thresholds_and_bonuses": "有效投注門檻及獎金",
     "set_betting_thresholds_and_bonuses": "設定有效投注門檻及獎金",

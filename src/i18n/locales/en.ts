@@ -786,7 +786,7 @@ export default {
     "general_agent_basic_information_settings": "General Agent Basic Information Settings",
     "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites",
     "set_name_setting": "Set name and service settings",
-    "set_currency_deposit_information": "Set currency and deposit information",
+    "set_currency_deposit_information": "Set currency and information",
     "set_tags_prohibit_distribution": "Set tags to prohibit distribution",
     "betting_thresholds_and_bonuses": "Effective betting thresholds and bonuses",
     "set_betting_thresholds_and_bonuses": "Set Effective betting thresholds and bonuses",
