@@ -747,6 +747,13 @@
       showErrorMsg(msg)
       return false
     }
+    if (form.value.type === 2 || form.value.type === 7) {
+      if (!form.value.payment_gateway_name) {
+        const msg = `${t("table_header.please_enter")}${form.value.type === 2 ? $t("edit_form.third_party_channel") : $t("edit_form.crypto_channel")}`
+        showErrorMsg(msg)
+        return false
+      }
+    }
     // usdt_rate 对于虚拟币类型是必填的
     if ((form.value.type === 3 || form.value.type === 7) && !form.value.usdt_rate) {
       const msg = `${t("table_header.please_enter")}${t("table_header.exchange_rate")}`
@@ -880,7 +887,7 @@
         message: t("error_msg.error_code_334005"),
         position: "top"
       })
-    } else {
+    } else if (response.code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
