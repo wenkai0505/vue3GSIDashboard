@@ -45,6 +45,8 @@ export default {
     "delete": "ลบ",
     "unlock": "ปลดล็อค",
     "lock": "ล็อค",
+    "hide_filter": "ซ่อนตัวกรอง",
+    "show_filter": "แสดงตัวกรอง",
     "hide": "ซ่อน",
     "edit": "แก้ไข",
     "normal": "ปกติ",

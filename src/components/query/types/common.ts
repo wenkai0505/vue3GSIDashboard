@@ -4,6 +4,9 @@ export type IQueryConfig = {
   /** 每個篩選器的class，便於設定欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-2") */
   everyColumnsClass?: string
 
+  /** 首次進入業麵食使否顯示filter */
+  filterShowOnLoaded?: boolean
+
   /** 首次進入頁面時是否自動查詢一次 */
   submitOnLoaded?: boolean
 

@@ -45,6 +45,8 @@ export default {
     "delete": "",
     "unlock": "",
     "lock": "",
+    "hide_filter": "ဖျောက်ထားသော စစ်ထုတ်မှု",
+    "show_filter": "စစ်ထုတ်မှုကို ပြပါ",
     "hide": "",
     "edit": "",
     "normal": "",

@@ -45,6 +45,8 @@ export default {
     "delete": "মুছে ফেলা",
     "unlock": "আনলক",
     "lock": "লক",
+    "hide_filter": "ফিল্টার লুকান",
+    "show_filter": "ফিল্টার দেখান",
     "hide": "লুকান",
     "edit": "সম্পাদনা",
     "normal": "স্বাভাবিক",

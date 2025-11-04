@@ -45,6 +45,8 @@ export default {
     "delete": "حذف",
     "unlock": "فتح القفل",
     "lock": "قفل",
+    "hide_filter": "إخفاء عامل التصفية",
+    "show_filter": "عرض عامل التصفية",
     "hide": "إخفاء",
     "edit": "تعديل",
     "normal": "عادي",

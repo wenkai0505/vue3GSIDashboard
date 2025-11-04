@@ -45,6 +45,8 @@ export default {
     "delete": "Deletar",
     "unlock": "Desbloquear",
     "lock": "Bloquear",
+    "hide_filter": "Ocultar filtro",
+    "show_filter": "Mostrar filtro",
     "hide": "Ocultar",
     "edit": "Editar",
     "normal": "Normal",

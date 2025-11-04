@@ -45,6 +45,8 @@ export default {
     "delete": "刪除",
     "unlock": "解鎖",
     "lock": "鎖",
+    "hide_filter": "隱藏篩選",
+    "show_filter": "顯示篩選",
     "hide": "隱藏",
     "edit": "編輯",
     "normal": "正常",

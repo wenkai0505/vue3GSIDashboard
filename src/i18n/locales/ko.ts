@@ -45,6 +45,8 @@ export default {
     "delete": "삭제",
     "unlock": "잠금해제",
     "lock": "잠그기",
+    "hide_filter": "필터 숨기기",
+    "show_filter": "필터 표시",
     "hide": "숨기기",
     "edit": "편집",
     "normal": "정상",

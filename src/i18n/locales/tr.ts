@@ -45,6 +45,8 @@ export default {
     "delete": "",
     "unlock": "",
     "lock": "",
+    "hide_filter": "Filtreyi Gizle",
+    "show_filter": "Filtreyi Göster",
     "hide": "",
     "edit": "",
     "normal": "",

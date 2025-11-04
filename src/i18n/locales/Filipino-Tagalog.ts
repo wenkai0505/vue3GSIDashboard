@@ -45,6 +45,8 @@ export default {
     "delete": "",
     "unlock": "",
     "lock": "",
+    "hide_filter": "I-tagò ang filter",
+    "show_filter": "Ipakita ang filter",
     "hide": "",
     "edit": "",
     "normal": "",

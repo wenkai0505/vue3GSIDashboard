@@ -45,6 +45,8 @@ export default {
     "delete": "删除",
     "unlock": "解锁",
     "lock": "锁",
+    "hide_filter": "隐藏筛选",
+    "show_filter": "显示筛选",
     "hide": "隐藏",
     "edit": "编辑",
     "normal": "正常",

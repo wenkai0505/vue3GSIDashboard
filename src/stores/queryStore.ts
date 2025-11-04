@@ -98,7 +98,7 @@ type PermissionList = {
 export const useQueryStore = defineStore("queryStore", {
   state: () => {
     return {
-      visible: true,
+      visible: false,
       spinShow: false,
       dateType: [] as Constants.DATE_TYPE.Enums[],
       depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
@@ -171,6 +171,12 @@ export const useQueryStore = defineStore("queryStore", {
   actions: {
     toggleVisible() {
       this.visible = !this.visible
+    },
+    setVisibleShow() {
+      this.visible = true
+    },
+    setVisibleHide() {
+      this.visible = false
     },
     toggleSpinner() {
       this.spinShow = !this.spinShow

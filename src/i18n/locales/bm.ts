@@ -45,6 +45,8 @@ export default {
     "delete": "Padam",
     "unlock": "Buka Kunci",
     "lock": "Kunci",
+    "hide_filter": "Penyaring Sembunyi",
+    "show_filter": "Tunjukkan Penapis",
     "hide": "Sembunyi",
     "edit": "Edit",
     "normal": "Biasa",

@@ -45,6 +45,8 @@ export default {
     "delete": "削除",
     "unlock": "解除",
     "lock": "ロック",
+    "hide_filter": "フィルターを非表示",
+    "show_filter": "フィルターを表示",
     "hide": "非表示",
     "edit": "編集",
     "normal": "通常",

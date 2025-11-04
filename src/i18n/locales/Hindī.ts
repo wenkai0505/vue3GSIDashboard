@@ -45,6 +45,8 @@ export default {
     "delete": "हटाएं",
     "unlock": "अनलॉक",
     "lock": "लॉक",
+    "hide_filter": "फ़िल्टर छिपाएँ",
+    "show_filter": "फ़िल्टर दिखाएँ",
     "hide": "छिपाएं",
     "edit": "संपादित करें",
     "normal": "सामान्य",
