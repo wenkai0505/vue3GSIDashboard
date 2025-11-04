@@ -485,7 +485,7 @@
         </q-card-section>
         <!-- 備註 -->
         <q-card-section
-          v-if="isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2"
+          v-if="isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2 && form.support_method_type !== 2"
         >
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <div class="row q-col-gutter-md">
@@ -497,7 +497,7 @@
 
         <!--存款備註-->
         <q-card-section
-          v-if="isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2"
+          v-if="isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2 && form.support_method_type !== 2"
         >
           <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
 
