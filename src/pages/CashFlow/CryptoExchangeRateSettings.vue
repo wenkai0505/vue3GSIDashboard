@@ -16,6 +16,7 @@
               <q-number
                 v-model="props.row.rate"
                 :options="rateOptions"
+                :readonly="!permission.permission.value.edit"
                 dense
                 square
                 borderless
@@ -30,6 +31,7 @@
               <q-toggle
                 v-model="props.row.enabled"
                 :color="props.row.enabled ? 'positive' : 'negative'"
+                :disable="!permission.permission.value.edit"
                 @update:model-value="onEnabledChange(props.row)"
               />
             </q-td>
@@ -53,9 +55,11 @@
   import type * as Response from "@/api/response.type"
   import type { QTableProps } from "quasar"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
   const $q = useQuasar()
+  const permission = usePermission()
 
   const queryConfigs = computed<IQueryConfig>(() => ({
     submitOnLoaded: true,

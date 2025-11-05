@@ -24,8 +24,22 @@
           </template>
           <template v-slot:body-cell-actions="props">
             <q-td :props="props">
-              <q-btn flat dense color="primary" icon="edit" @click="onEdit(props.row)" />
-              <q-btn flat dense color="negative" icon="delete" @click="onDelete(props.row)" />
+              <q-btn
+                flat
+                dense
+                color="primary"
+                icon="edit"
+                :disable="!permission.permission.value.edit"
+                @click="onEdit(props.row)"
+              />
+              <q-btn
+                flat
+                dense
+                color="negative"
+                icon="delete"
+                :disable="!permission.permission.value.edit"
+                @click="onDelete(props.row)"
+              />
             </q-td>
           </template>
 

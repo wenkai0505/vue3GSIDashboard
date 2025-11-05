@@ -15,24 +15,28 @@
               v-model="form.payment_deposit_allowed_type"
               :val="1"
               :label="$t('fund_method_type.money_transfer')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_deposit_allowed_type"
               :val="2"
               :label="$t('fund_method_type.third_party_payment')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_deposit_allowed_type"
               :val="3"
               :label="$t('fund_method_type.crypto_wallet_trans')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_deposit_allowed_type"
               :val="7"
               :label="$t('fund_method_type.crypto_wallet_third')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
           </div>
@@ -45,24 +49,28 @@
               v-model="form.payment_withdraw_allowed_type"
               :val="1"
               :label="$t('fund_method_type.money_transfer')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_withdraw_allowed_type"
               :val="2"
               :label="$t('fund_method_type.third_party_payment')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_withdraw_allowed_type"
               :val="3"
               :label="$t('fund_method_type.crypto_wallet_trans')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
             <q-checkbox
               v-model="form.payment_withdraw_allowed_type"
               :val="7"
               :label="$t('fund_method_type.crypto_wallet_third')"
+              :disable="!permission.permission.value.edit"
               color="primary"
             />
           </div>
@@ -72,8 +80,22 @@
       <q-separator />
 
       <q-card-section align="middle">
-        <q-btn color="primary" :label="$t('btn.cancel')" :loading="loading" @click="onCancel" outline class="q-mr-md" />
-        <q-btn color="primary" :label="$t('btn.check')" :loading="loading" @click="onSubmit" />
+        <q-btn
+          color="primary"
+          :label="$t('btn.cancel')"
+          :loading="loading"
+          :disable="!permission.permission.value.edit"
+          @click="onCancel"
+          outline
+          class="q-mr-md"
+        />
+        <q-btn
+          color="primary"
+          :label="$t('btn.check')"
+          :loading="loading"
+          :disable="!permission.permission.value.edit"
+          @click="onSubmit"
+        />
       </q-card-section>
     </q-card>
   </div>
@@ -84,9 +106,11 @@
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { getAvailableTypeSettings, putAvailableTypeSettings } from "@/api/common"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
   const $q = useQuasar()
+  const permission = usePermission()
 
   const loading = ref(false)
 
