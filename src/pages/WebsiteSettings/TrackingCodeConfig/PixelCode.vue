@@ -67,7 +67,9 @@
     [PIXEL_CODE_TYPE.Enums.BODY_START]: false,
     [PIXEL_CODE_TYPE.Enums.BODY_END]: false,
     [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: true,
-    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER_SUCCESS]: true
   }
 
   const ShowEnabled: Record<PIXEL_CODE_TYPE.Enums, boolean> = {
@@ -75,7 +77,9 @@
     [PIXEL_CODE_TYPE.Enums.BODY_START]: false,
     [PIXEL_CODE_TYPE.Enums.BODY_END]: false,
     [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: true,
-    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER_SUCCESS]: true
   }
 
   const InputType: Record<PIXEL_CODE_TYPE.Enums, QInputProps["type"]> = {
@@ -83,7 +87,9 @@
     [PIXEL_CODE_TYPE.Enums.BODY_START]: "textarea",
     [PIXEL_CODE_TYPE.Enums.BODY_END]: "textarea",
     [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: "text",
-    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: "text"
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: "text",
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER]: "text",
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER_SUCCESS]: "text"
   }
 
   const isAutoGrow: Record<PIXEL_CODE_TYPE.Enums, boolean> = {
@@ -91,7 +97,9 @@
     [PIXEL_CODE_TYPE.Enums.BODY_START]: false,
     [PIXEL_CODE_TYPE.Enums.BODY_END]: false,
     [PIXEL_CODE_TYPE.Enums.EVENT_HOMEPAGE]: true,
-    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true
+    [PIXEL_CODE_TYPE.Enums.EVENT_DEPOSIT]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER]: true,
+    [PIXEL_CODE_TYPE.Enums.EVENT_REGISTER_SUCCESS]: true
   }
 
   const enumOrder = Object.values(PIXEL_CODE_TYPE.Enums)
@@ -152,7 +160,7 @@
       @apply grid grid-cols-[auto_1fr] gap-4 items-center mb-0;
 
       .form-left {
-        @apply flex items-center;
+        @apply flex items-center justify-between;
       }
       .form-title {
         @apply text-base font-bold;
