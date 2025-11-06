@@ -167,10 +167,19 @@
   async function handleDelete() {
     openDeleteLoading()
     try {
-      await deleteGatewayConnection({
+      const response = await deleteGatewayConnection({
         payment_gateway_name: dialogData.delete.payment_gateway_name,
         payment_gateway_channel_code: dialogData.delete.payment_gateway_channel_code
       })
+
+      if (response.code === 334006) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.error_code_334006"),
+          position: "top"
+        })
+        return
+      }
 
       $q.notify({
         type: "positive",
