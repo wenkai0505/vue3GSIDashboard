@@ -70,7 +70,11 @@
                 <!-- 身份 -->
                 <q-td key="identity" :props="props">
                   {{
-                    props.row.identity === 0 ? $t("common.member") : props.row.identity === 1 ? $t("common.agent") : "-"
+                    props.row.identity === IDENTITY.Enums.MEMBER
+                      ? $t("common.member")
+                      : props.row.identity === IDENTITY.Enums.AGENT
+                      ? $t("common.agent")
+                      : "-"
                   }}
                 </q-td>
 
@@ -87,7 +91,16 @@
 
                 <!-- 額度 -->
                 <q-td key="remaining_agent_quota" :props="props">
-                  {{ getRemainingAgentQuota(props.row.wallets) }}
+                  <span
+                    v-if="props.row.identity === IDENTITY.Enums.AGENT"
+                    style="display: block; color: #2196f3; cursor: pointer"
+                    @click="onQuota(props.row)"
+                  >
+                    {{ getRemainingAgentQuota(props.row.wallets) }}
+                  </span>
+                  <span v-else>
+                    {{ getRemainingAgentQuota(props.row.wallets) }}
+                  </span>
                 </q-td>
 
                 <!-- 會員標籤 -->
@@ -185,8 +198,10 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
+  import { injectStrict } from "@/utils/injectTyped"
+  import { EventBusKey } from "@/symbols"
 
-  import { ERROR_CODE, ACTIVE_STATUS_TYPE } from "@/utils/constants"
+  import { ERROR_CODE, ACTIVE_STATUS_TYPE, IDENTITY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -210,6 +225,7 @@
   import { useExport } from "@/hook/useExport"
 
   const $q = useQuasar()
+  const eventbus = injectStrict(EventBusKey)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   const currencyStore = useCurrencyStore()
@@ -499,6 +515,21 @@
         id: row.id
       }
     })
+  }
+
+  const onQuota = async (row: MemberItem) => {
+    router
+      .push({
+        name: "AgentQuota"
+      })
+      .then(() => {
+        setTimeout(() => {
+          eventbus.emit("handleIncreaseAgentQuota", {
+            account: row.account,
+            currencyId: currentCurrency.value
+          })
+        }, 500)
+      })
   }
 
   function onAdd() {
