@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "एजेंट ",
+    "agent": "एजेंट",
     "general_agent": "जनरल एजेंट ",
     "money_report": "धन रिपोर्ट ",
     "user_report": "उपयोगकर्ता रिपोर्ट ",
@@ -45,6 +45,8 @@ export default {
     "delete": "हटाएं",
     "unlock": "अनलॉक",
     "lock": "लॉक",
+    "hide_filter": "फ़िल्टर छिपाएँ",
+    "show_filter": "फ़िल्टर दिखाएँ",
     "hide": "छिपाएं",
     "edit": "संपादित करें",
     "normal": "सामान्य",
@@ -391,6 +393,7 @@ export default {
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
     "stored_value_limit": "संग्रहीत मान सीमा",
+    "date_range_cannot_be_greater_than_seven_days": "पूछताछ की अवधि 7 दिन से अधिक नहीं हो सकती।",
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",
@@ -594,7 +597,7 @@ export default {
     "ai_settings": "एआई सेटिंग्स",
     "proxy_settings": "प्रॉक्सी सेटिंग्स",
     "agent_report": "एजेंट रिपोर्ट",
-    "sales_assistant": "बिक्री सहायक",
+    "sales_assistant": "संचालन बुद्धिमत्ता",
     "ai_kol_post_schedule": "एआई KOL पोस्ट अनुसूची",
     "invitation_bonus": "निमंत्रण बोनस",
     "invitation_bonus_settings": "निमंत्रण बोनस सेटिंग्स",
@@ -1397,7 +1400,9 @@ export default {
     "alarm_type": "चेतावनी प्रकार",
     "id_type": "आईडी प्रकार",
     "lock_time": "लॉक समय",
-    "locked_account": "लॉक किया गया खाता"
+    "locked_account": "लॉक किया गया खाता",
+    "identity": "पहचान",
+    "quota": "कोटा"
   },
   "seo": {
     "head": "",
@@ -1405,6 +1410,8 @@ export default {
     "body_end": "",
     "event_homepage": "",
     "event_deposit": "",
+    "event_register": "परिवर्तन ट्रैकिंग कोड_पंजीकरण",
+    "event_register_success": "परिवर्तन ट्रैकिंग कोड_पंजीकरण सफल",
     "global": "",
     "warning_text": "",
     "website_title": "",
@@ -1641,7 +1648,7 @@ export default {
     "VND2": "वियतनामी डोंग 2",
     "ZAR": "दक्षिण अफ़्रीकी रैंड",
     "ZMW": "जाम्बियन क्वाचा",
-    "COP2": "कोलंबियाई पेसो",
+    "COP2": "कोलंबियाई पेसो2",
     "AOA": "अंगोला",
     "CRC": "कोस्टा रिका",
     "DZD": "अल्जीरिया",
@@ -1878,6 +1885,7 @@ export default {
     "the_event_period_overlaps": "कार्यक्रम की अवधि ओवरलैप हो रही है",
     "error_code_332001": "त्रुटि कोड 332001",
     "error_code_332002": "त्रुटि कोड 332002",
+    "error_code_334006": "भुगतान प्रबंधन में अभी भी संबंधित जानकारी है, प्रक्रिया को हटाया नहीं जा सकता।",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2004,6 +2012,7 @@ export default {
     "ratio": "अनुपात",
     "usdt_rate": "यूएसडीटी दर",
     "deposit_information": "जमा जानकारी",
+    "exchange_rate_setting": "विनिमय दर सेटिंग",
     "branch_name": "शाखा का नाम",
     "bank_account": "बैंक खाता",
     "remark": "टिप्पणी",

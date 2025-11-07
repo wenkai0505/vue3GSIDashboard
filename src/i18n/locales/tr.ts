@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "",
+    "agent": "ajan",
     "general_agent": "",
     "money_report": "",
     "user_report": "",
@@ -45,6 +45,8 @@ export default {
     "delete": "",
     "unlock": "",
     "lock": "",
+    "hide_filter": "Filtreyi Gizle",
+    "show_filter": "Filtreyi Göster",
     "hide": "",
     "edit": "",
     "normal": "",
@@ -391,6 +393,7 @@ export default {
     "waring_below_tip": "",
     "waring_above_tip": "",
     "stored_value_limit": "",
+    "date_range_cannot_be_greater_than_seven_days": "",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1398,7 +1401,9 @@ export default {
     "alarm_type": "",
     "id_type": "",
     "lock_time": "",
-    "locked_account": ""
+    "locked_account": "",
+    "identity": "kimlik",
+    "quota": "kota"
   },
   "seo": {
     "head": "",
@@ -1406,6 +1411,8 @@ export default {
     "body_end": "",
     "event_homepage": "",
     "event_deposit": "",
+    "event_register": "Dönüşüm İzleme Kodu_Kayıt",
+    "event_register_success": "Dönüşüm İzleme Kodu_Kayıt Başarılı",
     "global": "",
     "warning_text": "",
     "website_title": "",
@@ -1879,6 +1886,7 @@ export default {
     "the_event_period_overlaps": "",
     "error_code_332001": "",
     "error_code_332002": "",
+    "error_code_334006": "",
     "please_select_the_bet_amount": "",
     "please_select_product": "",
     "please_enter_the_number_of_gifts": "",
@@ -2005,6 +2013,7 @@ export default {
     "ratio": "",
     "usdt_rate": "",
     "deposit_information": "",
+    "exchange_rate_setting": "Döviz Kuru Ayarı",
     "branch_name": "",
     "bank_account": "",
     "remark": "",

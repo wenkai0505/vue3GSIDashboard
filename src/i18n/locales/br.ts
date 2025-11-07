@@ -1,6 +1,6 @@
 export default {
   "common": {
-    "agent": "Conta do Agente",
+    "agent": "Agente",
     "general_agent": "Conta do Agente Geral",
     "money_report": "Relatório do Dinheiro",
     "user_report": "Relatório do Usuário",
@@ -45,6 +45,8 @@ export default {
     "delete": "Deletar",
     "unlock": "Desbloquear",
     "lock": "Bloquear",
+    "hide_filter": "Ocultar filtro",
+    "show_filter": "Mostrar filtro",
     "hide": "Ocultar",
     "edit": "Editar",
     "normal": "Normal",
@@ -391,6 +393,7 @@ export default {
     "waring_below_tip": "O limite atual está abaixo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "O limite atual está acima de <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Limite de valor armazenado",
+    "date_range_cannot_be_greater_than_seven_days": "O período de consulta não pode exceder 7 dias.",
     "validate": {
       "noDataAvailable": "Nenhum dado disponível",
       "mustNotBeEmpty": "Não pode estar vazio",
@@ -594,7 +597,7 @@ export default {
     "ai_settings": "Configurações de IA",
     "proxy_settings": "Configurações de proxy",
     "agent_report": "Relatório do Agente",
-    "sales_assistant": "Assistente de vendas",
+    "sales_assistant": "Inteligência Operacional",
     "ai_kol_post_schedule": "Agendamento de postagem AI KOL",
     "invitation_bonus": "Bônus de convite",
     "invitation_bonus_settings": "Configuração do bônus de convite",
@@ -1398,7 +1401,9 @@ export default {
     "alarm_type": "Tipo de Alarme",
     "id_type": "Tipo de ID",
     "lock_time": "Hora de bloqueio",
-    "locked_account": "Conta bloqueada"
+    "locked_account": "Conta bloqueada",
+    "identity": "Identidade",
+    "quota": "Cota"
   },
   "seo": {
     "head": "Código personalizado na seção head",
@@ -1406,6 +1411,8 @@ export default {
     "body_end": "Código personalizado no final do body",
     "event_homepage": "Código de rastreamento de conversão_Página inicial",
     "event_deposit": "Código de rastreamento de conversão_Depósito",
+    "event_register": "Código de rastreamento de conversão_Registro",
+    "event_register_success": "Código de rastreamento de conversão_Registro bem-sucedido",
     "global": "Código personalizado global",
     "warning_text": "O uso de scripts de terceiros envolve riscos potenciais. O administrador do site deve verificar e confirmar por conta própria que o conteúdo do script seja seguro e esteja em conformidade. Se o script causar qualquer prejuízo à plataforma ou aos jogadores, o provedor da plataforma não assume nenhuma responsabilidade. Caso o script cause instabilidade no sistema da plataforma, o provedor se reserva o direito de encerrar o site e recuperar os custos associados.",
     "website_title": "Título do site",
@@ -1564,7 +1571,9 @@ export default {
     "add_block": "Adicionar bloco",
     "click_or_drag_to_add": "Clique ou arraste para adicionar",
     "text_editor": "Editor de texto",
-    "main_floating_icon": "Ícone flutuante principal"
+    "main_floating_icon": "Ícone flutuante principal",
+    "recommended_template": "Modelo recomendado",
+    "apply_this_template": "Deseja aplicar este modelo? Após a confirmação, ele substituirá o conteúdo atual. Certifique-se de que o conteúdo editado atenda às suas necessidades."
   },
   "action_type": {
     "deposit": "depositar",
@@ -1883,6 +1892,7 @@ export default {
     "error_code_332002": "Sila semak semula selepas penyelesaian selesai.",
     "error_code_334002": "O mesmo fluxo de pagamento e o mesmo número de canal não podem ser adicionados repetidamente",
     "error_code_334005": "O mesmo tipo de configuração de pagamento (três partes/moeda virtual três partes) já existe",
+    "error_code_334006": "A gestão de pagamento ainda possui informações relevantes; não é possível excluir o processamento.",
     "please_select_the_bet_amount": "Sila pilih jumlah pertaruhan",
     "please_select_product": "Sila pilih produk",
     "please_enter_the_number_of_gifts": "Sila masukkan bilangan hadiah",
@@ -2009,6 +2019,7 @@ export default {
     "ratio": "Porcentagem",
     "usdt_rate": "Porcentagem de USDT",
     "deposit_information": "Informações de Depósitos",
+    "exchange_rate_setting": "Configuração da taxa de câmbio",
     "branch_name": "Nome da Agência",
     "bank_account": "Conta bancária",
     "remark": "Observação",
@@ -2787,6 +2798,11 @@ export default {
     "AgentNotFoundErrorCode": "Agente não encontrado.",
     "AiVoiceBotNotFoundErrorCode": "Robô de voz com IA não encontrado.",
     "AiVoiceBotPhoneNumberParseErrorCode": "Erro na análise do número de telefone do robô de voz com IA.",
+    "A_PAYMENT_GATEWAY_CURRENCY_CRYPTO_RATE_MUST_GREATER_THAN_ZERO": "A configuração da taxa de câmbio deve ser maior que 0",
+    "A_PAYMENT_GATEWAY_CONNECTION_PARAM_INVALID": "Configurações incorretas dos parâmetros de conexão do comerciante",
+    "A_PAYMENT_GATEWAY_CONNECTION_HAVE_SAME_KIND_OF_SETTING": "Não é possível adicionar repetidamente o mesmo método de pagamento e o mesmo número de canal.",
+    "A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID": "Erro no tipo de método de pagamento do comerciante",
+    "A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING": "Já existem configurações semelhantes para transações de pagamento (terceiros/moeda virtual de terceiros).",
     "CORE_INVALID_AUTHORIZATION": "Token tidak sah",
     "CORE_JWT_TOKEN_EXPIRED": "Token JWT expirado",
     "CORE_JWT_TOKEN_PARSE_FAILED": "Falha na análise do token JWT",
@@ -2893,6 +2909,7 @@ export default {
     "TOTPNotEnabledErrorCode": "TOTP não habilitado",
     "TOTPInvalidCodeErrorCode": "Erro de código TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "O limite foi atingido",
+    "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "A taxa de câmbio desta moeda virtual ainda não foi definida, entre em contato com o atendimento ao cliente",
     "start_time_cannot_be_greater_than_end_time": "Waktu mula tidak boleh melebihi waktu akhir",
     "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih awal daripada waktu mula",
     "P_INVALID_REQUEST_TYPE": "Tipo de solicitação inválido",
@@ -2901,6 +2918,7 @@ export default {
     "P_OTP_CODE_NOT_MATCH": "O código OTP não corresponde",
     "CORE_SEARCH_RANGE_EXCEED": "O intervalo de datas da pesquisa excede o limite de ? meses",
     "P_DEPOSIT_DISABLED": "Os membros não podem depositar",
+    "P_WITHDRAW_DISABLED": "Sua conta está temporariamente indisponível para solicitar saques. Entre em contato com o atendimento ao cliente.",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "O número de imagens KYC atingiu o limite superior",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "O valor do primeiro depósito não atende aos requisitos",
     "P_WITHDRAWAL_DISABLED": "Os membros não podem sacar"
