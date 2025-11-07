@@ -74,7 +74,7 @@
       </div>
     </q-card-section>
 
-    <q-card-section v-if="(form.support_method_type === 1 && form.type === 3) || (form.type === 7)">
+    <q-card-section v-if="(form.support_method_type === 1 && form.type === 3) || form.type === 7">
       <div class="text-h6 text-bold">{{ $t("edit_form.exchange_rate_setting") }}</div>
     </q-card-section>
     <q-card-section>
@@ -97,7 +97,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section v-if="form.type === 3 || (form.type === 7)">
+    <q-card-section v-if="form.type === 3 || form.type === 7">
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("table_header.exchange_rate") }}</span>
@@ -240,7 +240,7 @@
       </div>
     </q-card-section>
 
-    <q-card-section v-if="form.support_method_type === 1 && form.type === 1 || form.type === 3">
+    <q-card-section v-if="(form.support_method_type === 1 && form.type === 1) || form.type === 3">
       <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
     </q-card-section>
     <div v-if="form.type === 1 && form.support_method_type === 1">
@@ -274,7 +274,7 @@
           </div>
         </div>
       </q-card-section>
-      <q-card-section >
+      <q-card-section>
         <div>QR Code</div>
         <div class="row">
           <div class="col-2">
@@ -295,7 +295,7 @@
       </q-card-section>
     </div>
     <!--虛擬幣-->
-    <div v-if="(form.type === 3 && form.support_method_type !== 2)">
+    <div v-if="form.type === 3 && form.support_method_type !== 2">
       <q-card-section>
         <div class="row">
           <div class="row items-center col-6 p_select">
@@ -455,8 +455,17 @@
     </q-card-section>
 
     <q-card-section align="center" class="q-mt-xl">
-      <q-btn color="main-color" class="q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
-      <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn color="main-color" class="q-px-xl" outline :disable="isSubmitting" @click="nextPrevStep(false)">{{
+        $t("btn.prev_step")
+      }}</q-btn>
+      <q-btn
+        class="q-ml-md q-px-xl"
+        color="main-color"
+        :loading="isSubmitting"
+        :disable="isSubmitting"
+        @click="onSubmit"
+        >{{ $t("btn.next_step") }}</q-btn
+      >
     </q-card-section>
   </q-card>
 </template>
@@ -489,6 +498,9 @@
 
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
+
+  // 防止連續調用
+  const isSubmitting = ref(false)
 
   const titleLangObj = computed(() => {
     const langObj: Response.CmsLangTitle = {}
@@ -749,7 +761,9 @@
     }
     if (form.value.type === 2 || form.value.type === 7) {
       if (!form.value.payment_gateway_name) {
-        const msg = `${t("table_header.please_enter")}${form.value.type === 2 ? $t("edit_form.third_party_channel") : $t("edit_form.crypto_channel")}`
+        const msg = `${t("table_header.please_enter")}${
+          form.value.type === 2 ? $t("edit_form.third_party_channel") : $t("edit_form.crypto_channel")
+        }`
         showErrorMsg(msg)
         return false
       }
@@ -793,6 +807,11 @@
   }
 
   const onSubmit = async () => {
+    // 防止連續調用
+    if (isSubmitting.value) {
+      return
+    }
+
     console.log("Step2 onSubmit - form data:", {
       name: form.value.name,
       logo_image_id: form.value.logo_image_id,
@@ -804,97 +823,103 @@
       return
     }
 
-    // 上传二维码图片
-    if (form.value.qrcodeImgFile) {
-      const payload: Request.UploadPaymentImage = {
-        image: form.value.qrcodeImgFile
+    isSubmitting.value = true
+
+    try {
+      // 上传二维码图片
+      if (form.value.qrcodeImgFile) {
+        const payload: Request.UploadPaymentImage = {
+          image: form.value.qrcodeImgFile
+        }
+        const { code, data, msg } = await uploadPaymentImage(payload)
+        if (code !== 0) {
+          $q.notify({
+            type: "negative",
+            message: msg,
+            position: "top",
+            timeout: 1000
+          })
+          return
+        }
+        form.value.qrcode_image_id = data.image_id
       }
-      const { code, data, msg } = await uploadPaymentImage(payload)
-      if (code !== 0) {
+
+      // 构建新的统一请求 payload
+      const payload: Request.GatewayItemDetail = {
+        name: form.value.name,
+        type: form.value.type,
+        display: form.value.display,
+        currency: form.value.currency,
+        remark: form.value.remark || "",
+        support_method_type: form.value.support_method_type,
+        deposit_min: form.value.deposit_min,
+        deposit_max: form.value.deposit_max,
+        withdraw_min: form.value.withdraw_min,
+        withdraw_max: form.value.withdraw_max,
+        audit_rate: form.value.audit_rate,
+        fee_type: form.value.fee_type,
+        fee_amount: form.value.fee_amount,
+        fee_rate: form.value.fee_rate,
+        first_deposit_min: form.value.first_deposit_min,
+        enable_first_deposit_check: form.value.enable_first_deposit_check,
+        extra_remark: form.value.extra_remark || [],
+        logo_image_id: form.value.logo_image_id || 0,
+        // usdt_rate 是必填的 string 类型，确保转换为字符串
+        usdt_rate: form.value.usdt_rate?.toString() || "0"
+      }
+
+      // 添加支付网关信息（第三方支付）
+      if (form.value.type === 2 || form.value.type === 7) {
+        payload.payment_gateway_name = form.value.payment_gateway_name
+        payload.payment_gateway_channel_code = form.value.payment_gateway_channel_code
+      }
+
+      // 添加虚拟币信息
+      if (form.value.type === 3 || form.value.type === 7) {
+        payload.crypto = form.value.crypto
+        // 虚拟币类型使用实际的汇率值
+        payload.usdt_rate = form.value.usdt_rate?.toString() || "0"
+        payload.crypto_info = {
+          chain: form.value.crypto_info?.chain,
+          wallet_address: form.value.crypto_info?.wallet_address,
+          image_id: form.value.qrcode_image_id
+        }
+      }
+
+      // 添加银行信息（非虚拟币支付且非第三方支付）
+      if (form.value.type !== 3 && form.value.type !== 7 && form.value.type !== 2) {
+        payload.bank_info = {
+          name: form.value.bank_name,
+          account: form.value.bank_account,
+          image_id: form.value.qrcode_image_id
+        }
+      }
+
+      // 添加logo图片ID
+      if (form.value.logo_image_id) {
+        payload.logo_image_id = form.value.logo_image_id
+      }
+
+      // const { search, status } = useSearch(addGatewayItem)
+      const response = await addGatewayItem(payload)
+      console.log(response)
+      if (response.code === 334005) {
         $q.notify({
           type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
+          message: t("error_msg.error_code_334005"),
+          position: "top"
         })
-        return
+      } else if (response.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.add_success"),
+          position: "top",
+          timeout: 300
+        })
+        nextPrevStep(true)
       }
-      form.value.qrcode_image_id = data.image_id
-    }
-
-    // 构建新的统一请求 payload
-    const payload: Request.GatewayItemDetail = {
-      name: form.value.name,
-      type: form.value.type,
-      display: form.value.display,
-      currency: form.value.currency,
-      remark: form.value.remark || "",
-      support_method_type: form.value.support_method_type,
-      deposit_min: form.value.deposit_min,
-      deposit_max: form.value.deposit_max,
-      withdraw_min: form.value.withdraw_min,
-      withdraw_max: form.value.withdraw_max,
-      audit_rate: form.value.audit_rate,
-      fee_type: form.value.fee_type,
-      fee_amount: form.value.fee_amount,
-      fee_rate: form.value.fee_rate,
-      first_deposit_min: form.value.first_deposit_min,
-      enable_first_deposit_check: form.value.enable_first_deposit_check,
-      extra_remark: form.value.extra_remark || [],
-      logo_image_id: form.value.logo_image_id || 0,
-      // usdt_rate 是必填的 string 类型，确保转换为字符串
-      usdt_rate: form.value.usdt_rate?.toString() || "0"
-    }
-
-    // 添加支付网关信息（第三方支付）
-    if (form.value.type === 2 || form.value.type === 7) {
-      payload.payment_gateway_name = form.value.payment_gateway_name
-      payload.payment_gateway_channel_code = form.value.payment_gateway_channel_code
-    }
-
-    // 添加虚拟币信息
-    if (form.value.type === 3 || form.value.type === 7) {
-      payload.crypto = form.value.crypto
-      // 虚拟币类型使用实际的汇率值
-      payload.usdt_rate = form.value.usdt_rate?.toString() || "0"
-      payload.crypto_info = {
-        chain: form.value.crypto_info?.chain,
-        wallet_address: form.value.crypto_info?.wallet_address,
-        image_id: form.value.qrcode_image_id
-      }
-    }
-
-    // 添加银行信息（非虚拟币支付且非第三方支付）
-    if (form.value.type !== 3 && form.value.type !== 7 && form.value.type !== 2) {
-      payload.bank_info = {
-        name: form.value.bank_name,
-        account: form.value.bank_account,
-        image_id: form.value.qrcode_image_id
-      }
-    }
-
-    // 添加logo图片ID
-    if (form.value.logo_image_id) {
-      payload.logo_image_id = form.value.logo_image_id
-    }
-
-    // const { search, status } = useSearch(addGatewayItem)
-    const response = await addGatewayItem(payload)
-    console.log(response)
-    if (response.code === 334005) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.error_code_334005"),
-        position: "top"
-      })
-    } else if (response.code === 0) {
-      $q.notify({
-        type: "positive",
-        message: t("message.add_success"),
-        position: "top",
-        timeout: 300
-      })
-      nextPrevStep(true)
+    } finally {
+      isSubmitting.value = false
     }
   }
 

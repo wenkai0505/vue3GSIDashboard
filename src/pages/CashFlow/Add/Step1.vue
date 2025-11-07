@@ -50,13 +50,20 @@
     </q-card-section>
 
     <q-card-section align="center">
-      <q-btn color="main-color" class="q-px-xl q-py-sm" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn
+        color="main-color"
+        class="q-px-xl q-py-sm"
+        :loading="isSubmitting"
+        :disable="isSubmitting"
+        @click="onSubmit"
+        >{{ $t("btn.next_step") }}</q-btn
+      >
     </q-card-section>
   </q-card>
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, nextTick } from "vue"
+  import { computed, onMounted, nextTick, ref } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
@@ -73,6 +80,9 @@
   const cashFlowStore = useCashFlowStore()
 
   const { gatewayItem: form } = storeToRefs(cashFlowStore)
+
+  // 防止連續調用
+  const isSubmitting = ref(false)
   // 上傳圖片
   const { addPaymentLogoDefault } = useImage()
   const updateImgFile = (value: File) => {
@@ -112,32 +122,43 @@
   }
 
   const onSubmit = async () => {
+    // 防止連續調用
+    if (isSubmitting.value) {
+      return
+    }
+
     // 檢查欄位規則，不符合則return掉
     if (!canSendApi()) {
       return
     }
 
-    if (form.value.logo_image_id) {
-      nextPrevStep(true)
-      return
-    }
+    isSubmitting.value = true
 
-    if (form.value.logoImgFile) {
-      const payload: Request.UploadPaymentImage = {
-        image: form.value.logoImgFile
-      }
-      const { code, data, msg } = await uploadPaymentImage(payload)
-      if (code !== 0) {
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
+    try {
+      if (form.value.logo_image_id) {
+        nextPrevStep(true)
         return
       }
-      form.value.logo_image_id = data.image_id
-      nextPrevStep(true)
+
+      if (form.value.logoImgFile) {
+        const payload: Request.UploadPaymentImage = {
+          image: form.value.logoImgFile
+        }
+        const { code, data, msg } = await uploadPaymentImage(payload)
+        if (code !== 0) {
+          $q.notify({
+            type: "negative",
+            message: msg,
+            position: "top",
+            timeout: 1000
+          })
+          return
+        }
+        form.value.logo_image_id = data.image_id
+        nextPrevStep(true)
+      }
+    } finally {
+      isSubmitting.value = false
     }
   }
 
