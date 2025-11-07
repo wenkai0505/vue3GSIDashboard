@@ -435,10 +435,10 @@ export const enum Enums {
   A_A_FREE_ROUND_REPORT_EXPORT = 3420203, // Action 每日綜合報表_EXPORT
 
   /** 代理報表報表 */
-  A_F_MEMBER_OVERVIEW_REPORT = 3041300, // Function 代理報表報表
-  A_A_MEMBER_OVERVIEW_REPORT_VIEW = 3041301, // Action 代理報表報表_VIEW
-  A_A_MEMBER_OVERVIEW_REPORT_EDIT = 3041302, // Action 代理報表報表_EDIT
-  A_A_MEMBER_OVERVIEW_REPORT_EXPORT = 3041303, // Action 代理報表報表_EXPORT
+  A_F_MEMBER_OVERVIEW_REPORT = 3460800, // Function 代理報表報表
+  A_A_MEMBER_OVERVIEW_REPORT_VIEW = 3460801, // Action 代理報表報表_VIEW
+  A_A_MEMBER_OVERVIEW_REPORT_EDIT = 3460802, // Action 代理報表報表_EDIT
+  A_A_MEMBER_OVERVIEW_REPORT_EXPORT = 3460803, // Action 代理報表報表_EXPORT
 
   /** 訊息中心 */
   A_M_MESSAGE_CENTER = 3480000,
@@ -669,6 +669,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
   [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
   [Enums.A_F_FREE_ROUND_REPORT]: "menu.free_game_details",
+  [Enums.A_F_MEMBER_OVERVIEW_REPORT]: "menu.team_agent_report",
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.announcement_management",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
