@@ -669,6 +669,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
   [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
   [Enums.A_F_FREE_ROUND_REPORT]: "menu.free_game_details",
+  [Enums.A_F_MEMBER_OVERVIEW_REPORT]: "menu.team_agent_report",
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.announcement_management",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
