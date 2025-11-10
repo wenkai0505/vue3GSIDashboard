@@ -10,7 +10,7 @@
 
           <!-- 靠右 -->
           <q-btn fab-mini flat size="xs" class="q-px-md visible_btn" @click="store.toggleVisible">
-            {{ $t(`btn.${visible ? "hide" : "show"}`) }}
+            {{ $t(`common.${visible ? "hide_filter" : "show_filter"}`) }}
             <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
           </q-btn>
         </div>
@@ -740,6 +740,11 @@
 
   // 初始化元件
   onMounted(async () => {
+    if (props.configs.filterShowOnLoaded) {
+      store.setVisibleShow()
+    } else {
+      store.setVisibleHide()
+    }
     await store.getGameTypeList()
     for (const key in route.query) {
       if (Object.prototype.hasOwnProperty.call(route.query, key)) {
