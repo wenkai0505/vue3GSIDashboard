@@ -128,6 +128,8 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
+  import { injectStrict } from "@/utils/injectTyped"
+  import { EventBusKey } from "@/symbols"
 
   import { useRule } from "src/hook/useRule"
   import { useCommon } from "@/hook/useCommon"
@@ -162,6 +164,7 @@
 
   const { t } = useI18n()
   const $q = useQuasar()
+  const eventbus = injectStrict(EventBusKey)
 
   const Rules = useRule()
   let { envData } = useEnv()
@@ -391,6 +394,21 @@
       timeout: 2000
     })
   }
+
+  onMounted(() => {
+    // 增加代理額度
+    eventbus.on("handleIncreaseAgentQuota", (data) => {
+      editData.value = {
+        type: 0,
+        currency_id: data.currencyId || undefined,
+        amount: undefined,
+        member_account: data.account || ""
+      }
+      editData.value.type = 1
+      memberAgentQuota.value = null
+      openEditDialog()
+    })
+  })
 </script>
 
 <style style="scss" scoped>

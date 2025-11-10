@@ -67,6 +67,16 @@
                 <q-td key="active_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
                   {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
                 </q-td>
+                <!-- 身份 -->
+                <q-td key="identity" :props="props">
+                  {{
+                    props.row.identity === IDENTITY.Enums.MEMBER
+                      ? $t("common.member")
+                      : props.row.identity === IDENTITY.Enums.AGENT
+                      ? $t("common.agent")
+                      : "-"
+                  }}
+                </q-td>
 
                 <!-- 推薦人 -->
                 <q-td key="ref_account" :props="props">
@@ -78,6 +88,20 @@
 
                 <!-- 餘額 -->
                 <q-td key="balance" :props="props"> {{ getBalance(props.row.wallets) }} </q-td>
+
+                <!-- 額度 -->
+                <q-td key="remaining_agent_quota" :props="props">
+                  <span
+                    v-if="props.row.identity === IDENTITY.Enums.AGENT"
+                    style="display: block; color: #2196f3; cursor: pointer"
+                    @click="onQuota(props.row)"
+                  >
+                    {{ getRemainingAgentQuota(props.row.wallets) }}
+                  </span>
+                  <span v-else>
+                    {{ getRemainingAgentQuota(props.row.wallets) }}
+                  </span>
+                </q-td>
 
                 <!-- 會員標籤 -->
                 <q-td key="labels" :props="props">
@@ -174,8 +198,10 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
+  import { injectStrict } from "@/utils/injectTyped"
+  import { EventBusKey } from "@/symbols"
 
-  import { ERROR_CODE, ACTIVE_STATUS_TYPE } from "@/utils/constants"
+  import { ERROR_CODE, ACTIVE_STATUS_TYPE, IDENTITY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -199,6 +225,7 @@
   import { useExport } from "@/hook/useExport"
 
   const $q = useQuasar()
+  const eventbus = injectStrict(EventBusKey)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   const currencyStore = useCurrencyStore()
@@ -284,6 +311,7 @@
   interface Wallet {
     currency_id: number
     balance: number
+    remaining_agent_quota: number
   }
   const { t } = useI18n()
 
@@ -319,6 +347,7 @@
     baseConfig.useDatePicker = true
     baseConfig.usePhone = true
     baseConfig.useUid = true
+    baseConfig.useIdentity = true
 
     return baseConfig
   })
@@ -365,7 +394,7 @@
     }
   */
 
-  const allColumnsMap: Record<string, QTableProps["columns"][number]> = {
+  const allColumnsMap: Record<string, any> = {
     account: {
       name: "account",
       label: t("table_header.member_account"),
@@ -387,6 +416,13 @@
       sortable: false,
       align: "center"
     },
+    identity: {
+      name: "identity",
+      label: t("table_header.identity"),
+      field: "identity",
+      sortable: false,
+      align: "center"
+    },
     member_level: {
       name: "member_level",
       label: t("table_header.member_level"),
@@ -399,6 +435,13 @@
       label: t("common.balance"),
       field: "balance",
       sortable: siteStore.isCredit,
+      align: "center"
+    },
+    remaining_agent_quota: {
+      name: "remaining_agent_quota",
+      label: t("table_header.quota"),
+      field: "remaining_agent_quota",
+      sortable: false,
       align: "center"
     },
     labels: { name: "labels", label: t("table_header.member_tag"), field: "labels", sortable: false, align: "center" },
@@ -446,9 +489,11 @@
     const columnOrder = [
       "account",
       ...(showSpecialColumns ? ["active_status"] : []),
+      "identity",
       "ref_account",
       "member_level",
       "balance",
+      "remaining_agent_quota",
       "labels",
       ...(showSpecialColumns ? ["gaming_site", "self_exclusion_status"] : []),
       "last_login",
@@ -458,7 +503,7 @@
       ...(permission.value.edit ? ["actions"] : [])
     ]
 
-    return columnOrder.map((name) => allColumnsMap[name])
+    return columnOrder.map((name) => allColumnsMap[name]).filter((col) => col !== undefined)
   })
 
   const router = useRouter()
@@ -470,6 +515,21 @@
         id: row.id
       }
     })
+  }
+
+  const onQuota = async (row: MemberItem) => {
+    router
+      .push({
+        name: "AgentQuota"
+      })
+      .then(() => {
+        setTimeout(() => {
+          eventbus.emit("handleIncreaseAgentQuota", {
+            account: row.account,
+            currencyId: currentCurrency.value
+          })
+        }, 500)
+      })
   }
 
   function onAdd() {
@@ -496,6 +556,11 @@
   function getBalance(wallets: Wallet[]) {
     const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
     return moneyFormat(format?.balance) || ""
+  }
+
+  function getRemainingAgentQuota(wallets: Wallet[]) {
+    const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
+    return moneyFormat(format?.remaining_agent_quota) || ""
   }
 
   function getGameSite(gameSiteId: number) {
