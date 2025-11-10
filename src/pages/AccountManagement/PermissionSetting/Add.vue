@@ -299,16 +299,23 @@ perrmissiosetting
     }
     return groups
   })
+
   const AllToggle = (id: number, mode: string) => {
     const parentPermission = form.parent_permission?.find((item) => item.id === id)
     if (parentPermission) {
       parentPermission.sub_permission.forEach((menu) => {
         if (mode == "edit") {
-          menu.actions.edit = parentPermission.editAll
+          if (Object.hasOwn(menu.actions, "edit")) {
+            menu.actions.edit = parentPermission.editAll
+          }
         } else if (mode == "view") {
-          menu.actions.view = parentPermission.viewAll
+          if (Object.hasOwn(menu.actions, "view")) {
+            menu.actions.view = parentPermission.viewAll
+          }
         } else if (mode == "export") {
-          menu.actions.export = parentPermission.exportAll
+          if (Object.hasOwn(menu.actions, "export")) {
+            menu.actions.export = parentPermission.exportAll
+          }
         }
       })
     }
@@ -325,20 +332,23 @@ perrmissiosetting
     }
   }
 
+  function actionStatus(list: Permission["sub_permission"], action: "edit" | "view" | "export") {
+    const actionAbles = list.filter((e) => e.actions && Object.hasOwn(e.actions, action))
+
+    return actionAbles.length > 0 && actionAbles.every((m) => m.actions![action] === true)
+  }
+
   watch(
     form,
     (newValue, oldValue) => {
       //如果子checkbox都勾選時 要讓全選變true
       newValue.parent_permission?.forEach((parent) => {
-        const allEdit = parent.sub_permission.every((menu) => {
-          return menu.actions && menu.actions.edit === true
-        })
-        const allView = parent.sub_permission.every((menu) => {
-          return menu.actions && menu.actions.view === true
-        })
-        const allExport = parent.sub_permission.every((menu) => {
-          return menu.actions && menu.actions.export === true
-        })
+        const sub = parent.sub_permission ?? []
+
+        const allEdit = actionStatus(sub, "edit")
+        const allView = actionStatus(sub, "edit")
+        const allExport = actionStatus(sub, "export")
+
         parent.editAll = allEdit
         parent.viewAll = allView
         parent.exportAll = allExport
