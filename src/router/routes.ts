@@ -3155,6 +3155,31 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["admin"],
               permission: [PERMISSION.Enums.S_F_AURORA_OVERVIEW_REPORT]
             }
+          },
+          {
+            path: "/Report/TeamAgentReport",
+            name: "TeamAgentReport",
+            component: () => import("pages/Reports/TeamAgentReport/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理報表", i18nKey: "menu.team_agent_report", link: "/Report/TeamAgentReport" }],
+              icon: "account_balance_wallet",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_OVERVIEW_REPORT]
+            },
+            children: [
+              {
+                path: "",
+                name: "TeamAgentReportList",
+                component: () => import("pages/Reports/TeamAgentReport.vue"),
+                meta: {}
+              },
+              {
+                path: ":memberAccount",
+                name: "TeamAgentReportDetail",
+                component: () => import("pages/Reports/TeamAgentReport/Detail.vue"),
+                meta: {}
+              }
+            ]
           }
 
           /*{

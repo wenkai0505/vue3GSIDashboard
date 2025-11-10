@@ -172,7 +172,13 @@
             :key="child.path"
             :name="child.path"
             class="q-pa-none q-mr-lg"
-            :to="currentParentPath === '/WebsiteSettings' ? { name: child.name } : { path: child.path }"
+            :to="
+              currentParentPath === '/WebsiteSettings'
+                ? { name: child.name }
+                : route.path?.includes('/TeamAgentReport/') && child.path === 'CashReport'
+                ? { path: '/Report/CashReport' }
+                : { path: child.path }
+            "
             :ripple="false"
           >
             <!-- label slot -->
