@@ -30,6 +30,7 @@ perrmissiosetting
             </div>
           </div>
         </q-card-section>
+
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div v-for="(item, index) in form.parent_permission" :key="item.id" class="col-6">
@@ -114,7 +115,7 @@ perrmissiosetting
 
 <script lang="ts" setup>
   import SubPage from "layouts/SubPage/Index.vue"
-  import { ref, reactive, onMounted, watch } from "vue"
+  import { ref, reactive, onMounted, watch, computed } from "vue"
   import { useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
@@ -161,7 +162,57 @@ perrmissiosetting
     remark: "",
     parent_permission: [] as Permission[]
   })
-
+  const menu = {
+    home: [PERMISSION.Enums.A_M_HOME_MANAGEMENT],
+    ai_tools: [PERMISSION.Enums.A_M_AI_MANAGEMENT],
+    cash_flow: [
+      PERMISSION.Enums.A_M_TRANSACTION_MANAGEMENT,
+      PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
+      PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
+      PERMISSION.Enums.A_M_PAYMENT_MANAGEMENT
+    ],
+    member_management: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT],
+    affiliate: [
+      PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT,
+      PERMISSION.Enums.A_M_SHAREHOLDER_MANAGEMENT,
+      PERMISSION.Enums.A_M_COLLABORATION
+    ],
+    promotions: [
+      PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT,
+      PERMISSION.Enums.A_M_FREE_ROUND_MANAGEMENT,
+      PERMISSION.Enums.A_M_GIFT,
+      PERMISSION.Enums.A_M_REBATE_MANAGEMENT
+    ],
+    records: [
+      PERMISSION.Enums.A_M_HISTORY_MANAGEMENT,
+      PERMISSION.Enums.S_M_STATISTIC_REPORT,
+      PERMISSION.Enums.M_M_STATISTIC_REPORT,
+      PERMISSION.Enums.A_M_STATISTIC_REPORT
+    ],
+    cms: [
+      PERMISSION.Enums.A_M_LAYOUT_SETTINGS,
+      PERMISSION.Enums.A_M_MESSAGE_CENTER,
+      PERMISSION.Enums.S_M_PRODUCT_MANAGEMENT,
+      PERMISSION.Enums.M_M_PRODUCT_MANAGEMENT,
+      PERMISSION.Enums.A_M_PRODUCT_MANAGEMENT
+    ],
+    settings: [
+      PERMISSION.Enums.S_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.M_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.A_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT,
+      PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT,
+      PERMISSION.Enums.A_M_WEBSITE_MANAGEMENT
+    ],
+    documents: [
+      PERMISSION.Enums.S_M_FILE_MANAGEMENT,
+      PERMISSION.Enums.M_M_FILE_MANAGEMENT,
+      PERMISSION.Enums.A_M_FILE_MANAGEMENT
+    ]
+  }
   function goBack() {
     router.back()
   }
@@ -207,7 +258,7 @@ perrmissiosetting
           parent.editAll = false
           parent.viewAll = false
           parent.exportAll = false
-
+          parent.sub_permission?.sort((a, b) => a.id - b.id)
           parent.sub_permission = parent.sub_permission?.filter((sub) => {
             if (PERMISSION.I18nKeys[sub.id as PERMISSION.Enums]) {
               if (sub.actions.edit) {
@@ -226,12 +277,28 @@ perrmissiosetting
 
           return parent.sub_permission.length > 0
         })
+        Object.entries(menu).forEach(([group, ids]) => {
+          ids.forEach((id) => {
+            const found = form.parent_permission?.find((p) => p.id === id)
+            if (found) {
+              found.group = group
+            }
+          })
+        })
       })
       .catch((e: any) => {
         goBack()
       })
   })
-
+  const groupedPermissionsDisplay = computed(() => {
+    const groups: Record<string, any[]> = {}
+    for (const item of form.parent_permission) {
+      const group = item.group || "others"
+      if (!groups[group]) groups[group] = []
+      groups[group].push(item)
+    }
+    return groups
+  })
   const AllToggle = (id: number, mode: string) => {
     const parentPermission = form.parent_permission?.find((item) => item.id === id)
     if (parentPermission) {
@@ -325,12 +392,24 @@ perrmissiosetting
       errorMsg("error_msg.please_check_permissions")
       return
     }
-
+    const targetExport = [PERMISSION.Enums.A_F_USER_ACTION_LOG, PERMISSION.Enums.A_F_FREE_ROUND_SETTING]
+    const targetEdit = [
+      PERMISSION.Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT,
+      PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL
+    ]
     const sendData = {
       name: form.name,
       remark: form.remark,
       permission: permission
     }
+    sendData.permission.forEach((item) => {
+      if (targetExport.includes(item.sub_permission_id)) {
+        delete item.actions.export
+      }
+      if (targetEdit.includes(item.sub_permission_id)) {
+        delete item.actions.edit
+      }
+    })
 
     const res = await addAdminAccountPermission(sendData)
     if (res.code === 0) {
@@ -428,5 +507,15 @@ perrmissiosetting
     width: 60%;
     display: flex;
     justify-content: end;
+  }
+  .group-box {
+    padding: 1rem;
+  }
+
+  .group-title {
+    font-weight: bold;
+    color: #555;
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.5rem;
   }
 </style>

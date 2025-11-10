@@ -206,28 +206,40 @@
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
-        <template v-for="menuItem in menuItems" :key="menuItem.permission">
-          <q-item
-            v-if="menuItem.menuShow"
-            v-ripple
-            dense
-            :to="menuItem.to"
-            clickable
-            active-class="q-item-no-link-highlighting text-white"
-            class="q-py-md text-main-deep-color text-bold main-radius"
-            style="max-height: 3.5rem"
-          >
-            <q-item-section avatar>
-              <img
-                :src="isActive(menuItem.to) ? useGetSvgAct(menuItem.icon) : useGetSvg(menuItem.icon)"
-                style="width: 20px"
-              />
-              <!-- <q-icon icon="img:assets/svg/sidebar_home.svg" class="side-menu-icon" size="sm" /> -->
-            </q-item-section>
-            <q-item-section>
-              <q-item-label>{{ menuItem.label }}</q-item-label>
-            </q-item-section>
-          </q-item>
+        <template v-for="group in orderedGroups" :key="group">
+          <template v-if="menuItems[group] && menuItems[group].length">
+            <q-expansion-item
+              expand-separator
+              dense
+              header-class="text-bold text-main-deep-color bg-black expansion-header-text"
+              class="q-mb-xs"
+              :label="getGroupLabel(group)"
+              :default-opened="isGroupActive(group)"
+            >
+              <template v-for="menuItem in menuItems[group]" :key="menuItem.to">
+                <q-item
+                  v-if="menuItem.menuShow"
+                  v-ripple
+                  dense
+                  :to="menuItem.to"
+                  clickable
+                  active-class="q-item-no-link-highlighting text-white"
+                  class="q-py-md text-main-deep-color text-bold bg-black"
+                  style="max-height: 3.5rem; padding-left: 30px"
+                >
+                  <q-item-section avatar>
+                    <img
+                      :src="isActive(menuItem.to) ? useGetSvgAct(menuItem.icon) : useGetSvg(menuItem.icon)"
+                      style="width: 20px"
+                    />
+                  </q-item-section>
+                  <q-item-section>
+                    <q-item-label>{{ menuItem.label }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </template>
+            </q-expansion-item>
+          </template>
         </template>
       </q-list>
     </q-drawer>
@@ -395,50 +407,53 @@
       })
 
       const menuItems = computed(() => {
-        return routes[0].children?.map((route: any) => {
+        const groups: Record<string, any[]> = {}
+
+        routes[0].children?.forEach((route: any) => {
           const hasChildren = route.children && route.children.length > 0
-          const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
-          const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
+          const breadcrumb = route.meta.breadcrumb?.[route.meta.breadcrumb.length - 1]
+          const label = breadcrumb?.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb?.name || ""
           let appMode = envData().VITE_APP_MODE
+
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
-          let menuShows = route.meta.menuShow.includes(appMode)
 
-          //信用版強制隱藏
-          if (route.meta.menuShow.includes("credit") && siteStore.isCredit) {
+          let menuShows = route.meta.menuShow?.includes(appMode)
+
+          // 信用版強制隱藏
+          if (route.meta.menuShow?.includes("credit") && siteStore.isCredit) {
             menuShows = false
           }
 
-          //權限管理-主選單,總控暫時不判斷
+          // 權限判斷
           if (route.meta.permission && menuShows && route.path !== "/Home") {
             const permission = route.meta.permission
             menuShows = permission.some((permissionId: number) => {
               if (permissionStore.permission.hasOwnProperty(permissionId)) {
                 const permissions = permissionStore.permission[permissionId]
-
-                return permissions.some((permission: { view: boolean }) => permission.view === true)
-                //暫時等候端好
-                //return true
+                return permissions.some((p: { view: boolean }) => p.view === true)
               } else {
-                //後端只有紀錄有勾選的 沒紀錄就當作false
                 return false
-                //暫時等候端好
-                //return true
               }
             })
           }
 
-          return {
-            label: label,
+          if (!menuShows) return // 無權限或不顯示的直接跳過
+
+          const groupKey = route.meta.group || "others"
+          if (!groups[groupKey]) groups[groupKey] = []
+
+          groups[groupKey].push({
+            label,
             permission: route.meta.permission,
             icon: route.meta.icon || "default_icon",
             to: route.path,
             menuShow: menuShows,
             children: hasChildren
               ? route.children.map((child: any) => {
-                  const childBreadcrumb = child.meta.breadcrumb[child.meta.breadcrumb.length - 1]
-                  const childLabel = childBreadcrumb.i18nKey ? t(childBreadcrumb.i18nKey) : childBreadcrumb.name
+                  const childBreadcrumb = child.meta.breadcrumb?.[child.meta.breadcrumb.length - 1]
+                  const childLabel = childBreadcrumb?.i18nKey ? t(childBreadcrumb.i18nKey) : childBreadcrumb?.name
                   return {
                     label: childLabel,
                     to: child.path,
@@ -446,8 +461,10 @@
                   }
                 })
               : []
-          }
+          })
         })
+
+        return groups
       })
 
       const breadcrumbList = computed(() => {
@@ -692,6 +709,35 @@
         eventbus.off("handleAIAddPromotionDetail", handleAIAddPromotionDetail)
       })
 
+      const groupLabelMap: Record<string, string> = {
+        ai_tools: "ai_tools",
+        cash_flow: "cash_flow",
+        member_management: "member_management",
+        affiliate: "affiliate",
+        promotions: "promotions",
+        records: "records",
+        cms: "cms",
+        settings: "settings",
+        documents: "documents",
+        home: "home"
+      }
+      const orderedGroups = [
+        "home", // 首頁
+        "ai_tools", // AI 工具
+        "cash_flow", // 財務管理
+        "member_management", // 會員管理
+        "affiliate", // 代理管理
+        "promotions", // 行銷活動
+        "records", // 平台記錄
+        "cms", // 內容管理
+        "settings", // 系統設定
+        "documents" // 文件中心
+      ]
+      const getGroupLabel = (group: string) => $t(`main_menu.${groupLabelMap[group]}`) || group
+
+      const isGroupActive = (group: string) => {
+        return menuItems.value[group]?.some((item) => route.path.startsWith(item.to))
+      }
       return {
         logoImg,
         $q,
@@ -735,7 +781,10 @@
         warningNotifyStore,
         avatarOpen,
         currencyOpen,
-        currentParentPath
+        currentParentPath,
+        getGroupLabel,
+        isGroupActive,
+        orderedGroups
       }
     }
   })
@@ -996,5 +1045,12 @@
 
   .custom-bg {
     background: linear-gradient(91.83deg, #f1f7ff 0.57%, #fff6ff 50.28%, #f3f3fe 100%);
+  }
+  .expansion-header-text {
+    .q-item__label {
+      font-size: 0.9375rem;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
   }
 </style>

@@ -2907,7 +2907,7 @@ export default {
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
     "INVALID_PAYLOAD": "Tải không hợp lệ",
-    "RECORD_NOT_EXISTS": "Bản ghi không tồn tại.",
+    "RECORD_NOT_EXISTS": "Không có hồ sơ nào tồn tại.",
     "INVALID_TOKEN": "Mã thông báo không hợp lệ",
     "RESOURCE_LOCKED": "Tài nguyên bị khóa",
     "INTERNAL_SERVER_ERROR": "Lỗi nội bộ máy chủ",
