@@ -394,6 +394,16 @@ export default {
     "waring_above_tip": "Batas semasa di atas <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Had nilai tersimpan",
     "date_range_cannot_be_greater_than_seven_days": "မေးမြန်းမှုကာလသည် 7 ရက်ထက် မကျော်လွန်နိုင်ပါ။",
+<<<<<<< HEAD
+=======
+    "version_verification_logs": "Rapor Verifikasi",
+    "version_verification": "Rapor Versiyon",
+    "verify_success": "Rapor Başarılı",
+    "verify_failed": "Rapor Başarısız",
+    "verify_pass": "Doğrulama Geçti",
+    "verification_item": "Eleman Doğrulama",
+    "system_module": "Sistem Modülü",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "Tiada data tersedia",
       "mustNotBeEmpty": "Tidak boleh dibiarkan kosong",
@@ -1403,7 +1413,18 @@ export default {
     "lock_time": "Waktu Kunci",
     "locked_account": "Akaun Terkunci",
     "identity": "Identidade",
+<<<<<<< HEAD
     "quota": "Cota"
+=======
+    "quota": "Cota",
+    "console_account": "Rapor Konsol",
+    "system_version": "Versiyon Sistemi",
+    "hash": "Hash",
+    "verification_result": "Resultado da verificação",
+    "verification_time": "Hora da verificação",
+    "verification_passed": "Rapor Lulus",
+    "verification_failed": "Rapor Başarısız"
+>>>>>>> main
   },
   "seo": {
     "head": "",

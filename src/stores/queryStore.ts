@@ -40,6 +40,13 @@ export type DropdownType = {
   value: string | number
 }
 
+export type ProductV2DropdownType = {
+  label: string
+  value: number
+  gameTypeId: number
+  integrationId: number
+}
+
 export type GameDropdownType = {
   label: string
   value: number
@@ -108,7 +115,21 @@ export const useQueryStore = defineStore("queryStore", {
       cmsCustomPageList: [] as DropdownType[],
       cmsInternalList: [] as DropdownType[],
       cmsWebIntroductionList: [] as DropdownType[],
-      gameTypeIdMap: {} as GameTypeIdMap,
+      gameTypeIdMap: {
+        1: "SLOT",
+        2: "LIVE_CASINO",
+        3: "SPORT_BOOK",
+        4: "VIRTUAL_SPORT",
+        5: "Lottery",
+        6: "CARDBOARD",
+        7: "P2P",
+        8: "FISHING",
+        9: "OTHER",
+        10: "COCK_FIGHTING",
+        11: "ESPORT",
+        12: "POKER",
+        13: "LIVE_CASINO_PREMIUM"
+      } as GameTypeIdMap,
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
@@ -118,7 +139,7 @@ export const useQueryStore = defineStore("queryStore", {
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[],
       monitorTypeList: [] as Constants.MONITORING_TYPE.Enums[],
       productDropdown: [] as DropdownType[],
-      productDropdownV2: [] as DropdownType[],
+      productDropdownV2: [] as ProductV2DropdownType[],
       productCodeMap: {} as ProductDropdownMap,
       gameDropdown: [] as GameDropdownType[],
       gameIdMap: {} as GameDropdownMap,

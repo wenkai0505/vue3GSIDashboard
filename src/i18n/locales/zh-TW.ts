@@ -395,6 +395,16 @@ export default {
     "stored_value_limit": "儲值額度",
     "team_data_large_time": "當團隊資料龐大時，需較長時間處理",
     "date_range_cannot_be_greater_than_seven_days": "查詢區間不可大於7天",
+<<<<<<< HEAD
+=======
+    "version_verification_logs": "驗證報表",
+    "version_verification": "版本驗證",
+    "verify_success": "驗證成功",
+    "verify_failed": "驗證失敗",
+    "verify_pass": "驗證通過",
+    "verification_item": "驗證項目",
+    "system_module": "系統模組",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -1418,7 +1428,18 @@ export default {
     "team_activity_bonus": "團隊活動獎金",
     "order_quantity": "注單量",
     "identity": "身份",
+<<<<<<< HEAD
     "quota": "額度"
+=======
+    "quota": "額度",
+    "console_account": "後台帳號",
+    "system_version": "系統版本",
+    "hash": "Hash",
+    "verification_result": "驗證結果",
+    "verification_time": "驗證時間",
+    "verification_passed": "驗證通過",
+    "verification_failed": "驗證失敗"
+>>>>>>> main
   },
   "seo": {
     "head": "head區塊自訂代碼",

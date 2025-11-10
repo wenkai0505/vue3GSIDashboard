@@ -395,6 +395,16 @@ export default {
     "stored_value_limit": "Giới hạn giá trị được lưu trữ",
     "team_data_large_time": "",
     "date_range_cannot_be_greater_than_seven_days": "Thời gian truy vấn không được vượt quá 7 ngày.",
+<<<<<<< HEAD
+=======
+    "version_verification_logs": "Báo cáo xác minh",
+    "version_verification": "Xác minh phiên bản",
+    "verify_success": "Xác minh thành công",
+    "verify_failed": "Kết quả xác minh không thành công",
+    "verify_pass": "Xác minh thành công",
+    "verification_item": "Mục xác minh",
+    "system_module": "Mô-đun hệ thống",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -1418,7 +1428,18 @@ export default {
     "team_activity_bonus": "",
     "order_quantity": "",
     "identity": "Danh tính",
+<<<<<<< HEAD
     "quota": "Hạn ngạch"
+=======
+    "quota": "Hạn ngạch",
+    "console_account": "Tài khoản điều khiển",
+    "system_version": "Phiên bản hệ thống",
+    "hash": "Hash",
+    "verification_result": "Kết quả xác minh",
+    "verification_time": "Thời gian xác minh",
+    "verification_passed": "Kết quả xác minh thành công",
+    "verification_failed": "Kết quả xác minh không thành công"
+>>>>>>> main
   },
   "seo": {
     "head": "Mã tùy chỉnh trong phần head",
@@ -2893,7 +2914,11 @@ export default {
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
     "INVALID_PAYLOAD": "Tải không hợp lệ",
+<<<<<<< HEAD
     "RECORD_NOT_EXISTS": "Không có hồ sơ nào tồn tại.",
+=======
+    "RECORD_NOT_EXISTS": "Bản ghi không tồn tại.",
+>>>>>>> main
     "INVALID_TOKEN": "Mã thông báo không hợp lệ",
     "RESOURCE_LOCKED": "Tài nguyên bị khóa",
     "INTERNAL_SERVER_ERROR": "Lỗi nội bộ máy chủ",

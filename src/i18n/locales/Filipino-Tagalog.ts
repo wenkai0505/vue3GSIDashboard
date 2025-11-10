@@ -394,6 +394,16 @@ export default {
     "waring_above_tip": "",
     "stored_value_limit": "",
     "date_range_cannot_be_greater_than_seven_days": "",
+<<<<<<< HEAD
+=======
+    "version_verification_logs": "Ulat ng Pag-verify",
+    "version_verification": "Pagsusuri ng Bersyon",
+    "verify_success": "Nakapasa sa Pag-verify",
+    "verify_failed": "Nabigo sa Pag-verify",
+    "verify_pass": "Nakapasa sa Pag-verify",
+    "verification_item": "Item na Pag-verify",
+    "system_module": "Module ng Sistema",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1403,7 +1413,18 @@ export default {
     "lock_time": "Oras ng Pag-lock",
     "locked_account": "Nakalock na Account",
     "identity": "Pagkakakilanlan",
+<<<<<<< HEAD
     "quota": "Quota"
+=======
+    "quota": "Quota",
+    "console_account": "Console Account",
+    "system_version": "System Version",
+    "hash": "Hash",
+    "verification_result": "Verification Result",
+    "verification_time": "Verification Time",
+    "verification_passed": "Nakapasa sa Pag-verify",
+    "verification_failed": "Nabigo sa Pag-verify"
+>>>>>>> main
   },
   "seo": {
     "head": "",

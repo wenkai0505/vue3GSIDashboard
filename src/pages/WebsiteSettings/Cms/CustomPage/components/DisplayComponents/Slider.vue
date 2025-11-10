@@ -55,14 +55,14 @@
 
 <style scoped lang="scss">
   .q-carousel {
-    height: 5.1875rem;
+    height: 7.9375rem;
     box-shadow: 0px 0px 16px 0px #0000001a;
     border-radius: 10px;
     :deep(.q-carousel__slides-container) {
       height: auto;
       box-shadow: 0px 0px 16px 0px #0000001a;
       .q-carousel__slide {
-        height: 5.1875rem;
+        height: 7.9375rem;
       }
     }
 

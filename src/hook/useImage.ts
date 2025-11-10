@@ -100,8 +100,10 @@ export function useImage() {
   const btnAdd = () => new URL(`../assets/images/common/btn-add.png`, import.meta.url).href
 
   const cmsFooter = (url: number) => new URL(`../assets/images/common/footer_product/${url}.png`, import.meta.url).href
-  const cmsCustomPage = (fileName: string) =>
-    new URL(`../assets/images/cms/custom-page/${fileName}.png`, import.meta.url).href
+  const cmsCustomPage = (fileName: string) => {
+    const normalizedFileName = fileName.includes(".") ? fileName : `${fileName}.png`
+    return new URL(`../assets/images/cms/custom-page/${normalizedFileName}`, import.meta.url).href
+  }
   const addProductCustomTabDefault = () =>
     new URL(`../assets/images/common/add-product-custom-tab-default.png`, import.meta.url).href
   const addProductCustomSquareDefault = () =>

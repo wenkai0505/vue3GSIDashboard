@@ -393,6 +393,13 @@ export default {
     "waring_below_tip": "လက်ရှိကန့်သတ်ချက်အောက်ပါ <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "လက်ရှိကန့်သတ်ချက်အထက်ပါ <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "ငွေဖြည့်ခရက်ဒစ်",
+    "version_verification_logs": "အတည်ပြုရုပ်ရှင်",
+    "version_verification": "ဗားရှင်းအတည်ပြု",
+    "verify_success": "အတည်ပြုပြီး",
+    "verify_failed": "မအောင်မြင်ပါ",
+    "verify_pass": "အတည်ပြုမည့်အရာ",
+    "verification_item": "အတည်ပြုမည့်အရာ",
+    "system_module": "စနစ်မော်ဂျူး",
     "validate": {
       "noDataAvailable": "ဒေတာမရရှိနိုင်ပါ။",
       "mustNotBeEmpty": "ဗလာမဖြစ်ရပါ။",
@@ -1393,7 +1400,18 @@ export default {
     "lock_time": "လော့ခ်ချချိန်",
     "locked_account": "သော့ခတ်ထားသောအကောင့်",
     "identity": "အကြောင်းအရာ",
+<<<<<<< HEAD
     "quota": "ကွိုတား"
+=======
+    "quota": "ကွိုတား",
+    "console_account": "ကွန်ဆိုးလ်အကောင်",
+    "system_version": "စနစ်ဗားရှင်း",
+    "hash": "Hash",
+    "verification_result": "အတည်ပြုရလဒ်",
+    "verification_time": "အတည်ပြုချိန်",
+    "verification_passed": "အတည်ပြုပြီး",
+    "verification_failed": "မအောင်မြင်ပါ"
+>>>>>>> main
   },
   "seo": {
     "head": "Head Section ရှိ စိတ်ကြိုက်ကုဒ်",

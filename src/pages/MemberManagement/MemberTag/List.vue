@@ -57,12 +57,14 @@
 
                 <!-- 功能 -->
                 <q-td key="actions" :props="props">
-                  <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
-                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                  </q-btn>
-                  <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
-                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
-                  </q-btn>
+                  <template v-if="props.row.type !== MEMBER_TAG_TYPE.Enums.AI">
+                    <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
+                      <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                    </q-btn>
+                    <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
+                      <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.delete") }}</q-tooltip>
+                    </q-btn>
+                  </template>
                 </q-td>
               </q-tr>
             </template>

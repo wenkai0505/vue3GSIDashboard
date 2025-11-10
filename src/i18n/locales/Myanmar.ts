@@ -394,6 +394,16 @@ export default {
     "waring_above_tip": "",
     "stored_value_limit": "",
     "date_range_cannot_be_greater_than_seven_days": "",
+<<<<<<< HEAD
+=======
+    "version_verification_logs": "အတည်ပြုရုပ်ရှင်",
+    "version_verification": "ဗားရှင်းအတည်ပြု",
+    "verify_success": "အတည်ပြုပြီး",
+    "verify_failed": "မအောင်မြင်ပါ",
+    "verify_pass": "အတည်ပြုမည့်အရာ",
+    "verification_item": "အတည်ပြုမည့်အရာ",
+    "system_module": "မိုဒယ်စနစ်",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1403,7 +1413,18 @@ export default {
     "lock_time": "",
     "locked_account": "",
     "identity": "",
+<<<<<<< HEAD
     "quota": ""
+=======
+    "quota": "",
+    "console_account": "",
+    "system_version": "",
+    "hash": "",
+    "verification_result": "",
+    "verification_time": "",
+    "verification_passed": "အတည်ပြုပြီး",
+    "verification_failed": "မအောင်မြင်ပါ"
+>>>>>>> main
   },
   "seo": {
     "head": "",

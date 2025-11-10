@@ -395,6 +395,16 @@ export default {
     "stored_value_limit": "储值额度",
     "team_data_large_time": "当团队资料庞大时，需较长时间处理",
     "date_range_cannot_be_greater_than_seven_days": "查询区间不可大于7天",
+<<<<<<< HEAD
+=======
+    "version_verification_logs": "验证报表",
+    "version_verification": "版本验证",
+    "verify_success": "验证成功",
+    "verify_failed": "验证失败",
+    "verify_pass": "验证通过",
+    "verification_item": "验证项目",
+    "system_module": "系统模块",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -1418,7 +1428,18 @@ export default {
     "team_activity_bonus": "团队活动奖金",
     "order_quantity": "注单量",
     "identity": "身份",
+<<<<<<< HEAD
     "quota": "额度"
+=======
+    "quota": "额度",
+    "console_account": "后台账号",
+    "system_version": "系统版本",
+    "hash": "Hash",
+    "verification_result": "验证结果",
+    "verification_time": "验证时间",
+    "verification_passed": "验证通过",
+    "verification_failed": "验证失败"
+>>>>>>> main
   },
   "seo": {
     "head": "head区块自定义代码",

@@ -394,6 +394,16 @@ export default {
     "waring_above_tip": "",
     "stored_value_limit": "",
     "date_range_cannot_be_greater_than_seven_days": "",
+<<<<<<< HEAD
+=======
+    "version_verification_logs": "Doğrulama Raporu",
+    "version_verification": "Versiyon Doğrulama",
+    "verify_success": "Geçerli Doğrulama",
+    "verify_failed": "Geçersiz Doğrulama",
+    "verify_pass": "Geçerli Doğrulama",
+    "verification_item": "Doğrulama Öğesi",
+    "system_module": "Sistem Modülü",
+>>>>>>> main
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1403,7 +1413,18 @@ export default {
     "lock_time": "",
     "locked_account": "",
     "identity": "kimlik",
+<<<<<<< HEAD
     "quota": "kota"
+=======
+    "quota": "kota",
+    "console_account": "Konsol Hesabı",
+    "system_version": "",
+    "hash": "",
+    "verification_result": "",
+    "verification_time": "",
+    "verification_passed": "Geçerli Doğrulama",
+    "verification_failed": "Geçersiz Doğrulama"
+>>>>>>> main
   },
   "seo": {
     "head": "",
