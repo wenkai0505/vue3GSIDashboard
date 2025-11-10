@@ -346,7 +346,7 @@ perrmissiosetting
         const sub = parent.sub_permission ?? []
 
         const allEdit = actionStatus(sub, "edit")
-        const allView = actionStatus(sub, "edit")
+        const allView = actionStatus(sub, "view")
         const allExport = actionStatus(sub, "export")
 
         parent.editAll = allEdit
