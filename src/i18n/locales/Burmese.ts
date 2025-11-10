@@ -1400,9 +1400,6 @@ export default {
     "lock_time": "လော့ခ်ချချိန်",
     "locked_account": "သော့ခတ်ထားသောအကောင့်",
     "identity": "အကြောင်းအရာ",
-<<<<<<< HEAD
-    "quota": "ကွိုတား"
-=======
     "quota": "ကွိုတား",
     "console_account": "ကွန်ဆိုးလ်အကောင်",
     "system_version": "စနစ်ဗားရှင်း",
@@ -1411,7 +1408,6 @@ export default {
     "verification_time": "အတည်ပြုချိန်",
     "verification_passed": "အတည်ပြုပြီး",
     "verification_failed": "မအောင်မြင်ပါ"
->>>>>>> main
   },
   "seo": {
     "head": "Head Section ရှိ စိတ်ကြိုက်ကုဒ်",

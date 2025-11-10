@@ -394,8 +394,6 @@ export default {
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "حد القيمة المخزنة",
     "date_range_cannot_be_greater_than_seven_days": "لا يمكن أن تتجاوز فترة الاستعلام 7 أيام.",
-<<<<<<< HEAD
-=======
     "version_verification_logs": "تقرير التحقق",
     "version_verification": "تحقق الإصدار",
     "verify_success": "تحقق النجاح",
@@ -403,7 +401,6 @@ export default {
     "verify_pass": "تحقق النجاح",
     "verification_item": "عنصر التحقق",
     "system_module": "وحدة النظام",
->>>>>>> main
     "validate": {
       "noDataAvailable": "لا توجد بيانات",
       "mustNotBeEmpty": "يجب عدم تركه فارغًا",
@@ -1413,9 +1410,6 @@ export default {
     "lock_time": "وقت القفل",
     "locked_account": "الحساب المقفل",
     "identity": "الهوية",
-<<<<<<< HEAD
-    "quota": "حصة"
-=======
     "quota": "حصة",
     "console_account": "حساب وحدة التحكم",
     "system_version": "إصدار النظام",
@@ -1424,7 +1418,6 @@ export default {
     "verification_time": "وقت التحقق",
     "verification_passed": "تم التحقق بنجاح",
     "verification_failed": "تحقق فاش"
->>>>>>> main
   },
   "seo": {
     "head": "",

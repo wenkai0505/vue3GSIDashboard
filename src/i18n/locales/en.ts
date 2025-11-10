@@ -395,8 +395,6 @@ export default {
     "stored_value_limit": "Top Up Credit",
     "team_data_large_time": "When the team data is large, it takes a long time to process",
     "date_range_cannot_be_greater_than_seven_days": "The query period cannot exceed 7 days.",
-<<<<<<< HEAD
-=======
     "version_verification_logs": "Verification Report",
     "version_verification": "Version Verification",
     "verify_success": "Verification Success",
@@ -404,7 +402,6 @@ export default {
     "verify_pass": "Verification Passed",
     "verification_item": "Verification Item",
     "system_module": "System Module",
->>>>>>> main
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -1428,9 +1425,6 @@ export default {
     "team_activity_bonus": "Team activity bonus",
     "order_quantity": "Bet quantity",
     "identity": "Identity",
-<<<<<<< HEAD
-    "quota": "Quota"
-=======
     "quota": "Quota",
     "console_account": "Console Account",
     "system_version": "System Version",
@@ -1439,7 +1433,6 @@ export default {
     "verification_time": "Verification Time",
     "verification_passed": "Verification Passed",
     "verification_failed": "Verification Failed"
->>>>>>> main
   },
   "seo": {
     "head": "Custom Code in Head Section",

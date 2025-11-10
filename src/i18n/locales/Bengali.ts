@@ -395,8 +395,6 @@ export default {
     "stored_value_limit": "সঞ্চিত মানের সীমা",
     "team_data_large_time": "",
     "date_range_cannot_be_greater_than_seven_days": "অনুসন্ধানের সময়কাল ৭ দিনের বেশি হতে পারবে না।",
-<<<<<<< HEAD
-=======
     "version_verification_logs": "যাচাইকরণ প্রতিবেদন",
     "version_verification": "সংস্করণ যাচাইকরণ",
     "verify_success": "যাচাইকরণ সফল",
@@ -404,7 +402,6 @@ export default {
     "verify_pass": "যাচাইকরণ পাস",
     "verification_item": "যাচাইকরণ আইটেম",
     "system_module": "সিস্টেম মডিউল",
->>>>>>> main
     "validate": {
       "noDataAvailable": "ডেটা উপলব্ধ নেই",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -1428,9 +1425,6 @@ export default {
     "team_activity_bonus": "",
     "order_quantity": "",
     "identity": "পরিচয়",
-<<<<<<< HEAD
-    "quota": "কোটা"
-=======
     "quota": "কোটা",
     "console_account": "কনসোল অ্যাকাউন্ট",
     "system_version": "সিস্টেম সংস্করণ",
@@ -1439,7 +1433,6 @@ export default {
     "verification_time": "যাচাইকরণ সময়",
     "verification_passed": "যাচাইকরণ পাস",
     "verification_failed": "যাচাইকরণ ব্যর্থ"
->>>>>>> main
   },
   "seo": {
     "head": "হেড সেকশনে কাস্টম কোড",

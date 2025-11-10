@@ -394,8 +394,6 @@ export default {
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Batas nilai tersimpan",
     "date_range_cannot_be_greater_than_seven_days": "Periode pertanyaan tidak boleh melebihi 7 hari.",
-<<<<<<< HEAD
-=======
     "version_verification_logs": "Laporan Verifikasi",
     "version_verification": "Verifikasi Versi",
     "verify_success": "Verifikasi Berhasil",
@@ -403,7 +401,6 @@ export default {
     "verify_pass": "Verifikasi Lulus",
     "verification_item": "Item Verifikasi",
     "system_module": "Modul Sistem",
->>>>>>> main
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -1413,9 +1410,6 @@ export default {
     "lock_time": "Waktu Kunci",
     "locked_account": "Akun Terkunci",
     "identity": "identitas",
-<<<<<<< HEAD
-    "quota": "kuota"
-=======
     "quota": "kuota",
     "console_account": "Akun Konsol",
     "system_version": "Versi Sistem",
@@ -1424,7 +1418,6 @@ export default {
     "verification_time": "Waktu Verifikasi",
     "verification_passed": "Verifikasi Berhasil",
     "verification_failed": "Verifikasi Gagal"
->>>>>>> main
   },
   "seo": {
     "head": "Kode Kustom di Bagian Head",
@@ -2897,11 +2890,7 @@ export default {
     "GS1NoSuchConfigErrorCode": "Berkas konfigurasi GS1 tidak ditemukan",
     "GS1APIErrorCode": "Pemanggilan API GS1 eksternal gagal",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota agen anggota bawahan tidak mencukupi",
-<<<<<<< HEAD
-    "BAD_REQUEST": "Kesalahan permintaan",
-=======
     "BAD_REQUEST": "Permintaan kesalahan",
->>>>>>> main
     "INVALID_PAYLOAD": "Muatan tidak valid",
     "RECORD_NOT_EXISTS": "Rekamannya tidak ada.",
     "INVALID_TOKEN": "Token tidak valid",

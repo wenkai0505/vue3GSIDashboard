@@ -394,8 +394,6 @@ export default {
     "waring_above_tip": "El límite actual está por encima de <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Límite de valor almacenado",
     "date_range_cannot_be_greater_than_seven_days": "El período de consulta no puede exceder los 7 días.",
-<<<<<<< HEAD
-=======
     "version_verification_logs": "Informe de verificación",
     "version_verification": "Verificación de Versión",
     "verify_success": "Verificación Exitosa",
@@ -403,7 +401,6 @@ export default {
     "verify_pass": "Verificación Aprobada",
     "verification_item": "Elemento de Verificación",
     "system_module": "Módulo del Sistema",
->>>>>>> main
     "validate": {
       "noDataAvailable": "No hay datos disponibles",
       "mustNotBeEmpty": "No debe estar vacío",
@@ -1413,9 +1410,6 @@ export default {
     "lock_time": "Hora de bloqueo",
     "locked_account": "Cuenta bloqueada",
     "identity": "Identidad",
-<<<<<<< HEAD
-    "quota": "Cuota"
-=======
     "quota": "Cuota",
     "console_account": "Cuenta de consola",
     "system_version": "Versión del sistema",
@@ -1424,7 +1418,6 @@ export default {
     "verification_time": "Hora de verificación",
     "verification_passed": "Verificación Aprobada",
     "verification_failed": "Verificación Fallida"
->>>>>>> main
   },
   "seo": {
     "head": "Código personalizado en la sección head",
