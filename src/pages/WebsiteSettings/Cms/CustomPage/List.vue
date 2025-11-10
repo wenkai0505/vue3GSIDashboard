@@ -23,13 +23,22 @@
           </q-td>
           <q-td key="url" :props="props">
             <a
-              v-if="isGSI1"
-              :href="`https://gsi1.gsiwl.com/cmsCustomPage/${props.row.id}`"
+              v-if="isStagingId"
+              :href="`https://${userInfo.agentId.toLocaleLowerCase()}.gsiwl.com/cmsCustomPage/${props.row.id}`"
               target="_blank"
               rel="noopener noreferrer"
               class="text-blue-600 underline"
             >
-              {{ `https://gsi1.gsiwl.com/cmsCustomPage/${props.row.id}` }}
+              {{ `https://${userInfo.agentId.toLocaleLowerCase()}.gsiwl.com/cmsCustomPage/${props.row.id}` }}
+            </a>
+            <a
+              v-else-if="isdevelopId"
+              :href="`https://${userInfo.agentId.toLocaleLowerCase()}-dev.gsiwl.com/cmsCustomPage/${props.row.id}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-blue-600 underline"
+            >
+              {{ `https://${userInfo.agentId.toLocaleLowerCase()}-dev.gsiwl.com/cmsCustomPage/${props.row.id}` }}
             </a>
             <span v-else> {{ `cmsCustomPage/${props.row.id}` }}</span>
           </q-td>
@@ -89,7 +98,7 @@
   const { t } = useI18n()
   const { isLoading, cmsList, handleGetCmsList, handleCmsItemStatus, handleDelCmsList } = useCms()
   const { permission } = usePermission()
-  const { isGSI1 } = useUserInfo()
+  const { userInfo, isStagingId, isdevelopId } = useUserInfo()
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [

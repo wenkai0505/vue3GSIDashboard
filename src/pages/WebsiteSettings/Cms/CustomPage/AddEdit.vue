@@ -66,23 +66,37 @@
               </VueDraggableNext>
             </div>
           </div>
+
+          <div class="recommend-template-wrapper">
+            <div class="recommend-template-content">
+              <div>{{ $t("cms.recommended_template") }}</div>
+              <div class="recommend-templates">
+                <q-img
+                  v-for="template in showTemplates"
+                  :src="cmsCustomPage(`recommendTemplate/cards/${template.id}.png`)"
+                  loading="lazy"
+                  :class="{ active: template.id === dialogData.template.id }"
+                  @click="onEntranceTemplate(template)"
+                ></q-img>
+              </div>
+            </div>
+            <div class="submit-btns">
+              <q-btn
+                outline
+                color="main-color"
+                class="submit-btn"
+                size="md"
+                :to="{ name: backRouteName }"
+                :loading="isLoading"
+              >
+                {{ $t("btn.cancel") }}
+              </q-btn>
+              <q-btn color="main-color" class="submit-btn" size="md" type="submit" :loading="isLoading">
+                {{ $t("btn.save") }}
+              </q-btn>
+            </div>
+          </div>
         </q-card-section>
-        <!-- btns -->
-        <q-card-actions class="submit-btns" align="center">
-          <q-btn
-            outline
-            color="main-color"
-            class="submit-btn"
-            size="md"
-            :to="{ name: backRouteName }"
-            :loading="isLoading"
-          >
-            {{ $t("btn.cancel") }}
-          </q-btn>
-          <q-btn color="main-color" class="submit-btn" size="md" type="submit" :loading="isLoading">
-            {{ $t("btn.save") }}
-          </q-btn>
-        </q-card-actions>
       </q-card>
     </q-form>
   </div>
@@ -126,6 +140,13 @@
       </template>
     </dialog-comp>
   </template>
+
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="templateDialog" :configs="dialogConfigs.template" :loading="templateLoading" width="400px">
+    <template #mainContent>
+      <div>{{ $t("cms.apply_this_template") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -135,6 +156,7 @@
   import { useQuasar } from "quasar"
   import { clone } from "ramda"
   import { useCommon } from "src/hook/useCommon"
+  import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
   import { useDialog } from "@/hook/useDialog"
@@ -148,11 +170,13 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import FakeDialogComp from "@/components/dialogs/FakeDialog.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { TemplateData } from "./template/data/index"
 
   const route = useRoute()
   const { t } = useI18n()
   const $q = useQuasar()
   const { numberEnumToArray } = useCommon()
+  const { cmsCustomPage } = useImage()
   const Rules = useRule()
   const {
     isLoading,
@@ -162,7 +186,9 @@
     handleEditCmsItem,
     handleAddCmsItem,
     initEntrance,
-    pageLangObj
+    titleLangObj,
+    pageLangObj,
+    parseEntranceList
   } = useCms()
 
   const pageComponets = ref<{ type: CMS_PAGE_COMPONENT_TYPE.Enums; payload: Request.CmsEntranceItem["payload"] }[]>([])
@@ -172,6 +198,48 @@
     const routeName = route.name as string
     return routeName.toLowerCase().includes("edit")
   })
+
+  type TemplateEntrance = Omit<Request.CmsEntranceItem, "img" | "is_editable" | "payload"> & {
+    img?: string
+    is_editable?: boolean
+    payload?: Request.CmsEntranceItem["payload"] & {
+      nested_entrance?: TemplateEntrance[]
+    }
+  }
+
+  interface RawTemplate {
+    id: number
+    entrance: TemplateEntrance[]
+  }
+
+  interface SelectedTemplate {
+    id: number
+    entrance: Request.CmsEntranceItem[]
+  }
+
+  const normalizeTemplateEntrances = (entrances: TemplateEntrance[]): Request.CmsEntranceItem[] => {
+    return entrances.map((item) => {
+      const clonedItem = clone(item) as TemplateEntrance
+      const nestedEntrances = clonedItem.payload?.nested_entrance
+        ? normalizeTemplateEntrances(clonedItem.payload.nested_entrance)
+        : undefined
+      const payload = {
+        ...(clonedItem.payload ?? ({} as Request.CmsEntranceItem["payload"])),
+        nested_entrance: nestedEntrances
+      }
+
+      return {
+        ...clonedItem,
+        img: clonedItem.img ?? "",
+        is_editable: clonedItem.is_editable ?? true,
+        payload
+      } as Request.CmsEntranceItem
+    })
+  }
+  const templateIds = ref([1, 2, 3, 4])
+  const showTemplates = computed<RawTemplate[]>(() =>
+    (TemplateData as RawTemplate[]).filter((template) => templateIds.value.includes(template.id))
+  )
 
   //#region drag
   const cloneItem = (original: Request.CmsEntranceItem) => {
@@ -213,6 +281,8 @@
   //#endregion drag
 
   const handleSubmit = () => {
+    console.log("submit", cmsForm.value.entrance)
+    // return
     if (!cmsForm.value.entrance.length) {
       $q.notify({
         type: "negative",
@@ -244,15 +314,26 @@
       useActions: true,
       submitFunction: handleCustomComponent,
       showLabelCloseBtn: true
+    },
+    template: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEntranceTemplate
     }
   })
   const dialogData = reactive<{
     removeIndex: number
     entranceIndex: number
     entrance?: Request.CmsEntranceItem
+    template: SelectedTemplate
   }>({
     removeIndex: 0,
-    entranceIndex: 0
+    entranceIndex: 0,
+    template: {
+      id: 0,
+      entrance: []
+    }
   })
 
   const {
@@ -303,48 +384,76 @@
     closeCustomComponentDialog()
     closeCustomComponentLoading()
   }
+
+  const {
+    dialog: templateDialog,
+    openDialog: openTemplateDialog,
+    closeDialog: closeTemplateDialog,
+    loading: templateLoading,
+    openLoading: openTemplateLoading,
+    closeLoading: closeTemplateLoading
+  } = useDialog()
+
+  function onEntranceTemplate(template: RawTemplate) {
+    dialogData.template.id = template.id
+    dialogData.template.entrance = normalizeTemplateEntrances(template.entrance)
+    openTemplateDialog()
+  }
+
+  async function handleEntranceTemplate() {
+    openTemplateLoading()
+    cmsForm.value.entrance = clone(dialogData.template.entrance) as Request.CmsEntranceItem[]
+    await parseEntranceList(cmsForm.value.entrance)
+    closeTemplateDialog()
+    closeTemplateLoading()
+  }
   // dialog
 
   onMounted(async () => {
-    const list = await Promise.all(
-      numberEnumToArray(CMS_PAGE_COMPONENT_TYPE.Enums).map(async (e) => {
-        const type = e as CMS_PAGE_COMPONENT_TYPE.Enums
-        let payload: Request.CmsEntranceItem["payload"] = {}
+    const list: { type: CMS_PAGE_COMPONENT_TYPE.Enums; payload: Request.CmsEntranceItem["payload"] }[] =
+      await Promise.all(
+        numberEnumToArray(CMS_PAGE_COMPONENT_TYPE.Enums).map(async (e) => {
+          const type = e as CMS_PAGE_COMPONENT_TYPE.Enums
+          let payload: Request.CmsEntranceItem["payload"] = {}
 
-        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER) {
-          payload = {
-            nested_entrance: [await initEntrance()]
+          if (type === CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER) {
+            payload = {
+              nested_entrance: [await initEntrance()]
+            }
+            if (payload.nested_entrance && payload.nested_entrance.length) {
+              payload.nested_entrance[0].payload.opening_method = CMS_OPENING_METHOD.Enums.NEW_TAB
+              payload.nested_entrance[0].imgFileName =
+                CMS_PAGE_COMPONENT_TYPE.ImageName[CMS_PAGE_COMPONENT_TYPE.Enums.SLIDER]
+            }
           }
-          if (payload.nested_entrance && payload.nested_entrance.length) {
-            payload.nested_entrance[0].payload.opening_method = CMS_OPENING_METHOD.Enums.NEW_TAB
+          if (type === CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE) {
+            payload = {
+              row_show: 1,
+              nested_entrance: [await initEntrance()]
+            }
+            if (payload.nested_entrance && payload.nested_entrance.length) {
+              payload.nested_entrance[0].payload.opening_method = CMS_OPENING_METHOD.Enums.NEW_TAB
+              payload.nested_entrance[0].imgFileName =
+                CMS_PAGE_COMPONENT_TYPE.ImageName[CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE]
+            }
           }
-        }
-        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.IMAGE) {
-          payload = {
-            row_show: 1,
-            nested_entrance: [await initEntrance()]
+          if (type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT) {
+            payload = {
+              page: clone(pageLangObj.value)
+            }
           }
-          if (payload.nested_entrance && payload.nested_entrance.length) {
-            payload.nested_entrance[0].payload.opening_method = CMS_OPENING_METHOD.Enums.NEW_TAB
+          if (type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
+            payload = {
+              row_show: 3,
+              row_num: 3,
+              game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY,
+              game_type_id: GAME_TYPE.Enums.LIVECASINO
+            }
           }
-        }
-        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT) {
-          payload = {
-            page: clone(pageLangObj.value)
-          }
-        }
-        if (type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
-          payload = {
-            row_show: 3,
-            row_num: 3,
-            game_type_entrance_type: GAME_TYPE.ENTRANCE_TYPE.SINGLE_ENTRY,
-            game_type_id: GAME_TYPE.Enums.LIVECASINO
-          }
-        }
 
-        return { type, payload }
-      })
-    )
+          return { type, payload }
+        })
+      )
 
     pageComponets.value = list
 
@@ -352,6 +461,18 @@
       await handleGetCmsDetail(cmsId.value, CMS_TYPE.Enums.CUSTOM_PAGE)
     } else {
       initCmsForm(CMS_TYPE.Enums.CUSTOM_PAGE)
+      const defaultEntrances: Request.CmsEntranceItem[] = clone(list).map((component, index) => ({
+        type: component.type,
+        payload: component.payload,
+        lang: clone(titleLangObj.value),
+        img: "",
+        is_editable: true,
+        sort: index + 1
+      }))
+
+      cmsForm.value.entrance = defaultEntrances
+
+      await parseEntranceList(cmsForm.value.entrance)
     }
   })
 </script>
@@ -447,9 +568,36 @@
     }
   }
 
+  .recommend-template-wrapper {
+    @apply flex flex-col justify-between gap-[.625rem];
+    width: 31.25rem;
+
+    .recommend-template-content {
+      @apply flex-1 rounded-[.625rem] p-5 bg-[#FCF8FF] flex flex-col gap-[.625rem];
+      font-family: NotoSansTC;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 22px;
+      color: #535252;
+
+      .recommend-templates {
+        @apply grid grid-cols-2 gap-[.625rem];
+
+        .q-img {
+          cursor: pointer;
+          &.active {
+            border: 1px solid var(--primary-05, #086eff);
+            border-radius: 0.625rem;
+          }
+        }
+      }
+    }
+  }
   .submit-btns {
+    @apply flex items-center gap-[.625rem];
     .submit-btn {
-      padding: 7.5px 136px;
+      @apply flex-1;
+      padding: 0.3125rem 1rem;
 
       :deep(.q-btn__content) {
         font-family: Noto Sans TC;

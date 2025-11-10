@@ -33,11 +33,10 @@
   .custom-text-wrapper {
     cursor: pointer;
     padding: 0.4063rem 0;
-    font-family: NotoSansTC;
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 14px;
-    line-height: 17px;
+    font-family: OpenSans;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #2a354b;
 
     :deep(a) {
       pointer-events: none;
