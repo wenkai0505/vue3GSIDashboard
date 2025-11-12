@@ -541,15 +541,16 @@
   }
 
   async function handleProductCodeV2() {
-    console.log("props.entrance.payload.game_type", props.entrance.payload.game_type)
-    console.log("props.entrance.payload.product_code", props.entrance.payload.product_code)
-    const gameTypeString = queryStore.gameTypeIdMap[props.entrance.payload.game_type || 1]
-    const img = getProductPublicImg({
-      gameType: gameTypeString,
-      productCode: props.entrance.payload.product_code || 0,
-      siteKey: "okbet"
-    })
-    props.entrance.img = img
+    if (!props.entrance.img) {
+      const gameTypeString = queryStore.gameTypeIdMap[props.entrance.payload.game_type || 1]
+      const img = getProductPublicImg({
+        gameType: gameTypeString,
+        productCode: props.entrance.payload.product_code || 0,
+        siteKey: "okbet"
+      })
+      props.entrance.img = img
+    }
+
     props.entrance.payload.game_code = ""
     if (props.entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT) {
       await getGameListV2()
