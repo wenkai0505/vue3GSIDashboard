@@ -78,7 +78,7 @@
         map-options
         emit-value
         class="cms-form-input"
-        @update:model-value="handleProductCodeV2"
+        @update:model-value="handleProductCodeV2(true)"
         :disable="props.cardDisabled"
       >
         <template #before-options>
@@ -540,8 +540,8 @@
     }
   }
 
-  async function handleProductCodeV2() {
-    if (!props.entrance.img) {
+  async function handleProductCodeV2(isProductChange = false) {
+    if (isProductChange) {
       const gameTypeString = queryStore.gameTypeIdMap[props.entrance.payload.game_type || 1]
       const img = getProductPublicImg({
         gameType: gameTypeString,
