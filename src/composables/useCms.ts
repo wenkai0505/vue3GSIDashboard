@@ -887,7 +887,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+      img: item.img?.includes("publics/images/games") || item.img?.includes("images/products") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
@@ -922,7 +922,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+      img: item.img?.includes("publics/images/games") || item.img?.includes("images/products") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
