@@ -64,6 +64,10 @@
       content_css: false,
       selector: "textarea", // change this value according to your HTML
       fontsize_formats: "8pt 10pt 12pt 14pt 16pt 18pt 20pt 22pt 24pt 26pt 28pt 30pt 32pt 34pt 36pt 38pt 40pt",
+      toolbar:
+        "undo redo | styleselect | fontselect | bold italic | alignleft aligncenter alignright alignjustify | outdent indent",
+      font_formats:
+        "Andale Mono=andale mono,times; Arial=arial,helvetica,sans-serif; Arial Black=arial black,avant garde; Book Antiqua=book antiqua,palatino; Comic Sans MS=comic sans ms,sans-serif; Courier New=courier new,courier; Georgia=georgia,palatino; Helvetica=helvetica; Impact=impact,chicago; Oswald=oswald; Symbol=symbol; Tahoma=tahoma,arial,helvetica,sans-serif; Terminal=terminal,monaco; Times New Roman=times new roman,times; Trebuchet MS=trebuchet ms,geneva; Verdana=verdana,geneva; Webdings=webdings; Wingdings=wingdings,zapf dingbats",
       skin: false,
       default_link_target: "_blank",
       quickbars_image_toolbar: "alignleft aligncenter alignright | rotateleft rotateright",
@@ -92,9 +96,7 @@
       }
     }
 
-    return props.init
-      ? { ...initData, ...props.init, plugins: props.plugins, toolbar: props.toolbar }
-      : { ...initData, plugins: props.plugins, toolbar: props.toolbar }
+    return props.init ? { ...initData, ...props.init, plugins: props.plugins } : { ...initData, plugins: props.plugins }
   })
 
   const { modelValue } = toRefs(props)
