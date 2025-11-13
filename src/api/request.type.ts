@@ -2339,3 +2339,7 @@ export type DialOut = BaseRequest & {
   voice_type: string
   to_number: string
 }
+
+export type GetGscpBalance = {
+  currency_id: number
+}
