@@ -633,7 +633,8 @@ export default {
     "backend_whitelist_settings": "बैकएंड IP व्हाइटलिस्ट सेटिंग्स",
     "page_management": "पृष्ठ प्रबंधन",
     "remark_settings": "टिप्पणी सेटिंग्स",
-    "website_information_settings": "वेबसाइट जानकारी सेटिंग्स"
+    "website_information_settings": "वेबसाइट जानकारी सेटिंग्स",
+    "checksum_verification": "रिपोर्ट सत्यापन"
   },
   "btn": {
     "query": "क्वेरी",
