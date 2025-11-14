@@ -404,7 +404,10 @@
   const store = useQueryStore()
 
   const statisticsCurrency = computed(() => {
-    return currencyStore.currentCurrency || ""
+    // 允许 0 作为有效的货币 ID
+    return currencyStore.currentCurrency !== null && currencyStore.currentCurrency !== undefined
+      ? currencyStore.currentCurrency
+      : ""
   })
   const statisticsRangeList = ref<number[]>([7, 14, 30])
   const statisticsRange = ref<number>(7)
@@ -422,7 +425,12 @@
 
   // 获取 GSCP 余额
   async function fetchGscpBalance() {
-    if (!statisticsCurrency.value) {
+    // 检查 currency 是否有效（允许 0 作为有效值）
+    if (
+      statisticsCurrency.value === "" ||
+      statisticsCurrency.value === null ||
+      statisticsCurrency.value === undefined
+    ) {
       return
     }
     try {
@@ -431,7 +439,7 @@
       })
       if (code === 0 && data && data.length > 0) {
         // 找到匹配当前幣別的余额
-        const balanceItem = data.find((item) => item.currency_id === statisticsCurrency.value)
+        const balanceItem = data.find((item) => item.currency_id === parseInt(statisticsCurrency.value))
         if (balanceItem) {
           gscpBalance.value = balanceItem.current_balance
         } else {
@@ -447,7 +455,13 @@
   }
 
   async function search() {
-    if (!statisticsCurrency.value || !statisticsRange.value) {
+    // 检查 currency 和 range 是否有效（允许 0 作为有效值）
+    if (
+      statisticsCurrency.value === "" ||
+      statisticsCurrency.value === null ||
+      statisticsCurrency.value === undefined ||
+      !statisticsRange.value
+    ) {
       return
     }
     isLoading.value = true
@@ -572,8 +586,8 @@
       }
 
       router.push(location).then(async () => {
-        search()
-        fetchGscpBalance()
+        await search()
+        await fetchGscpBalance()
       })
     }
   )
@@ -603,7 +617,7 @@
       chartOptions.series[2].id = getChartColumnTitle(ChartColumn.Trend)
       chartOptions.series[2].name = getChartColumnTitle(ChartColumn.Trend)
       chart && chart.setOption(chartOptions, true)
-      chart.resize()
+      chart?.resize()
     },
     {
       deep: true
@@ -655,6 +669,18 @@
       })
     })
 
+    // 确保 currency 已初始化
+    // 如果 currentCurrency 无效，设置为第一个可用的货币
+    if (
+      statisticsCurrency.value === "" ||
+      statisticsCurrency.value === null ||
+      statisticsCurrency.value === undefined
+    ) {
+      if (dropdownData.currencyList.length > 0) {
+        currencyStore.setCurrency(dropdownData.currencyList[0].value)
+      }
+    }
+
     let { range } = route.query
     if (range && statisticsRangeList.value.some((item) => item === parseInt(range as string))) {
       statisticsRange.value = parseInt(range as string)
@@ -662,8 +688,12 @@
       statisticsRange.value = statisticsRangeList.value[0]
     }
 
-    search()
-    fetchGscpBalance()
+    // 等待下一个 tick 确保 currency 已更新
+    await nextTick()
+
+    // 调用 API 获取数据
+    await search()
+    await fetchGscpBalance()
   })
 
   onBeforeUnmount(() => {
