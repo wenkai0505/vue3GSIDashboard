@@ -622,6 +622,7 @@ export default {
     "alert_settings": "Cài đặt cảnh báo",
     "sort_settings": "Cài đặt sắp xếp",
     "saba_page": "Khu vực Sabah",
+    "betby_page": "Khu vực Betby",
     "agent_commission_report": "Báo cáo hoa hồng đại lý",
     "seo_settings": "Cài đặt liên quan đến SEO",
     "tracking_code_configuration": "Cấu hình mã theo dõi",

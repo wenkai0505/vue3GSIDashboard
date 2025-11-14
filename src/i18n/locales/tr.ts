@@ -621,6 +621,7 @@ export default {
     "alert_settings": "",
     "sort_settings": "",
     "saba_page": "Sabah Bölgesi",
+    "betby_page": "Betby Bölgesi",
     "agent_commission_report": "",
     "seo_settings": "",
     "tracking_code_configuration": "",

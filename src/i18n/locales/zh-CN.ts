@@ -622,6 +622,7 @@ export default {
     "alert_settings": "告警設定",
     "sort_settings": "排序设置",
     "saba_page": "沙巴专区",
+    "betby_page": "Betby专区",
     "agent_commission_report": "代理佣金报表",
     "seo_settings": "SEO相关设置",
     "tracking_code_configuration": "追踪代码配置",

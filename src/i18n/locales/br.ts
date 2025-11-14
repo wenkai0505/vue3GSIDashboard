@@ -621,6 +621,7 @@ export default {
     "alert_settings": "Configurações de alerta",
     "sort_settings": "Configurações de ordenação",
     "saba_page": "Zona de Sabah",
+    "betby_page": "Zona Betby",
     "agent_commission_report": "Relatório de comissão de agentes",
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",

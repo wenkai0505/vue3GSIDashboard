@@ -621,6 +621,7 @@ export default {
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সর্ট সেটিংস",
     "saba_page": "সাবাহ জোন",
+    "betby_page": "",
     "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
     "seo_settings": "",
     "tracking_code_configuration": "",

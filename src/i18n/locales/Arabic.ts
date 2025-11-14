@@ -621,6 +621,7 @@ export default {
     "alert_settings": "إعدادات التنبيه",
     "sort_settings": "إعدادات الفرز",
     "saba_page": "منطقة صباح",
+    "betby_page": "منطقة Betby",
     "agent_commission_report": "تقرير عمولة الوكيل",
     "seo_settings": "",
     "tracking_code_configuration": "",

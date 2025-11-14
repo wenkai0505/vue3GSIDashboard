@@ -621,6 +621,7 @@ export default {
     "alert_settings": "Pengaturan Peringatan",
     "sort_settings": "Pengaturan urutan",
     "saba_page": "Zona Sabah",
+    "betby_page": "Zona Betby",
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",

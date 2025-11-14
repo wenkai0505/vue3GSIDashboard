@@ -622,6 +622,7 @@ export default {
     "alert_settings": "",
     "sort_settings": "",
     "saba_page": "",
+    "betby_page": "",
     "agent_commission_report": "",
     "seo_settings": "SEO Configuration",
     "tracking_code_configuration": "Tracking Code Setup",

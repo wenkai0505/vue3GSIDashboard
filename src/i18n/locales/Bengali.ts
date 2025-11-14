@@ -622,6 +622,7 @@ export default {
     "alert_settings": "সতর্কতা সেটিংস",
     "sort_settings": "সাজানোর সেটিংস",
     "saba_page": "সাবাহ জোন",
+    "betby_page": "বেটবাই সেকশন",
     "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",

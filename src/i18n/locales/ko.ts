@@ -622,6 +622,7 @@ export default {
     "alert_settings": "알림 설정",
     "sort_settings": "정렬 설정",
     "saba_page": "사바 페이지",
+    "betby_page": "Betby 전용 구역",
     "agent_commission_report": "대리점 수수료 보고서",
     "seo_settings": "SEO 관련 설정",
     "tracking_code_configuration": "추적 코드 구성",

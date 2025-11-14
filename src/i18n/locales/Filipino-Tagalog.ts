@@ -621,6 +621,7 @@ export default {
     "alert_settings": "Mga Setting ng Babala",
     "sort_settings": "Sıralama Ayarları",
     "saba_page": "Sabah Zone",
+    "betby_page": "Rehiyon ng Betby",
     "agent_commission_report": "",
     "seo_settings": "",
     "tracking_code_configuration": "",

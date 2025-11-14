@@ -621,6 +621,7 @@ export default {
     "alert_settings": "Tetapan Amaran",
     "sort_settings": "Tetapan Isih",
     "saba_page": "Zon Sabah",
+    "betby_page": "Zon Betby",
     "agent_commission_report": "Laporan Komisi Ejen",
     "seo_settings": "",
     "tracking_code_configuration": "",
