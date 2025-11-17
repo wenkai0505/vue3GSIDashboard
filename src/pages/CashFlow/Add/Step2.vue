@@ -116,7 +116,10 @@
               />
             </div>
             <div class="row item-center q-mt-md">
-              <q-radio v-model="form.fee_type" :val="2" :label="$t('edit_form.ratio')" class="col-3" />
+              <div>
+                <q-radio v-model="form.fee_type" :val="2" :label="$t('edit_form.ratio')" class="col-3" />
+              </div>
+
               <q-number
                 v-model="form.fee_rate"
                 :options="generalOptions"
