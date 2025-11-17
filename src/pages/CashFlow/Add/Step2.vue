@@ -13,7 +13,7 @@
               label=""
               name="currency"
               :hideLabel="true"
-              class="edit-input no-label q-ml-md"
+              class="edit-input no-label q-ml-md w-[12.5rem]"
             />
           </div>
         </div>
@@ -29,7 +29,7 @@
               emit-value
               :options="cryptoDropdownList"
               map-options
-              class="edit-input no-label q-ml-md"
+              class="edit-input no-label q-ml-md w-[12.5rem]"
             />
           </div>
         </div>
@@ -180,6 +180,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -195,6 +196,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -232,6 +234,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -247,6 +250,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -281,6 +285,7 @@
         borderless
         dense
         class="edit-input"
+        :class="inputWidthLimitWithPlaceholder"
         :placeholder="t('common.please_enter_content')"
       />
     </q-card-section>
@@ -300,6 +305,7 @@
             borderless
             dense
             class="edit-input"
+            :class="inputWidthLimitWithPlaceholder"
             :placeholder="$t('common.please_enter_content')"
           ></q-input>
         </div>
@@ -345,6 +351,8 @@
   import { clone } from "ramda"
   import { getCryptoList } from "@/api/paymentGateway"
   import { useSearch } from "@/hook/useSearch"
+
+  const inputWidthLimitWithPlaceholder = "w-[12.5rem]"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
