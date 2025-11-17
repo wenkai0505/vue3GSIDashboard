@@ -368,6 +368,7 @@
           :rows-per-page-options="[0]"
           :rows="firstDeposit"
           :columns="firstDepositTableColumn"
+          :no-data-label="$t('common.validate.noDataAvailable')"
           row-key="id"
         >
           <template #body="props">
