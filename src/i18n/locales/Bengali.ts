@@ -2906,7 +2906,7 @@ export default {
     "GS1APIErrorCode": "বাহ্যিক GS1 API কল করা ব্যর্থ হয়েছে",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "অধস্তন সদস্যের এজেন্ট কোটা অপর্যাপ্ত",
     "BAD_REQUEST": "অনুরোধ ত্রুটি",
-    "INVALID_PAYLOAD": "লোড অবৈধ",
+    "INVALID_PAYLOAD": "অবৈধ লোড",
     "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই।",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "রিসোর্স লক করা আছে",
