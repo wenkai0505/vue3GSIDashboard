@@ -64,7 +64,7 @@ export function useCms() {
   const { permission } = usePermission()
   const fileStore = useFileStore()
   const { setFile, getFile, removeFile, clearFiles } = fileStore
-  const { getGamePublicImg, cmsCustomPage } = useImage()
+  const { getGamePublicImg, getProductPublicImg, cmsCustomPage } = useImage()
 
   const isOld = siteStore.product_v2_agent
 
@@ -555,12 +555,19 @@ export function useCms() {
         })
       }
 
-      if (e.img_path === "" && game_code) {
+      if (e.img_path === "" && product_code && game_code) {
         return {
           type: e.type,
           payload: e.payload,
           lang: sortedLang,
           img: getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
+        }
+      } else if (e.img_path === "" && product_code) {
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: sortedLang,
+          img: getProductPublicImg({ gameType: gameTypeString, productCode: product_code, siteKey: "okbet" })
         }
       } else {
         return {
@@ -887,7 +894,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+      img: item.img?.includes("publics/images/games") || item.img?.includes("images/products") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
@@ -922,7 +929,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+      img: item.img?.includes("publics/images/games") || item.img?.includes("images/products") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
