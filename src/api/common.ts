@@ -140,6 +140,12 @@ export const getWhiteIpAuthWithAgent = () =>
     }
   })
 
+export const getGscpBalance = (params: Request.GetGscpBalance) =>
+  get<Response.GetGscpBalance>("/gscp/balance", params, {
+    name: "getGscpBalance",
+    usePlatform: true
+  })
+
 // 代理端 dashboard 假資料
 // export const getDashboard = (params: Request.GetDashboard) => ({
 //   code: 0,

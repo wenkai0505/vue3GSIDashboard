@@ -12,9 +12,9 @@
       v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
       class="row q-col-gutter-lg items-stretch"
     >
-      <div class="col-12 col-md-6 column">
+      <div class="col-12 col-md-6 column" style="display: flex; flex-direction: column">
         <!-- 今日存提款統計板 -->
-        <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard">
+        <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md rankCard" style="flex: 1">
           <q-card-section class="q-pb-none">
             <div class="text-grey-8 text-bold row items-center dash-title">
               <span>{{ $t("reward_type.today_deposit_withdraw") }}</span>
@@ -45,7 +45,7 @@
         </q-card>
 
         <!-- 今日流量統計板 -->
-        <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard">
+        <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md rankCard" style="flex: 1">
           <q-card-section class="q-pb-none">
             <div class="text-grey-8 text-bold row items-center dash-title">
               <span>{{ $t("reward_type.today_traffic") }}</span>
@@ -76,8 +76,13 @@
         </q-card>
       </div>
       <!-- 右側：表格 -->
-      <div class="col-12 col-md-6 flex">
-        <q-card class="q-mb-md rankCard q-mr-auto" style="width: 100%">
+      <div class="col-12 col-md-6 column" style="display: flex; flex-direction: column">
+        <q-card class="q-mb-md rankCard" style="width: 100%; flex-shrink: 0">
+          <div class="col-12 h-100 q-pa-md text-grey-8 text-bold">
+            GSC+{{ t("table_header.quota") }}：{{ moneyFormat(gscpBalance) }}
+          </div>
+        </q-card>
+        <q-card class="q-mb-md rankCard" style="width: 100%; flex: 1; display: flex; flex-direction: column">
           <!-- 今日熱門供應商 -->
           <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 h-100">
             <Supplier :datas="rankTableData[RankEnum.Supplier]" />
@@ -164,7 +169,7 @@
   import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { useCurrencyStore } from "src/stores/currencyStore"
-  import { getCurrencyList, getDashboard } from "@/api/common"
+  import { getCurrencyList, getDashboard, getGscpBalance } from "@/api/common"
   import { STATISTICS, CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useImage } from "@/hook/useImage"
@@ -399,7 +404,10 @@
   const store = useQueryStore()
 
   const statisticsCurrency = computed(() => {
-    return currencyStore.currentCurrency || ""
+    // 允许 0 作为有效的货币 ID
+    return currencyStore.currentCurrency !== null && currencyStore.currentCurrency !== undefined
+      ? currencyStore.currentCurrency
+      : ""
   })
   const statisticsRangeList = ref<number[]>([7, 14, 30])
   const statisticsRange = ref<number>(7)
@@ -413,8 +421,47 @@
   })
 
   const isLoading = ref(false)
+  const gscpBalance = ref<string>("0")
+
+  // 获取 GSCP 余额
+  async function fetchGscpBalance() {
+    // 检查 currency 是否有效（允许 0 作为有效值）
+    if (
+      statisticsCurrency.value === "" ||
+      statisticsCurrency.value === null ||
+      statisticsCurrency.value === undefined
+    ) {
+      return
+    }
+    try {
+      const { code, data } = await getGscpBalance({
+        currency_id: statisticsCurrency.value
+      })
+      if (code === 0 && data && data.length > 0) {
+        // 找到匹配当前幣別的余额
+        const balanceItem = data.find((item) => item.currency_id === parseInt(statisticsCurrency.value))
+        if (balanceItem) {
+          gscpBalance.value = balanceItem.current_balance
+        } else {
+          gscpBalance.value = "0"
+        }
+      } else {
+        gscpBalance.value = "0"
+      }
+    } catch (error) {
+      console.error("Failed to fetch GSCP balance:", error)
+      gscpBalance.value = "0"
+    }
+  }
+
   async function search() {
-    if (!statisticsCurrency.value || !statisticsRange.value) {
+    // 检查 currency 和 range 是否有效（允许 0 作为有效值）
+    if (
+      statisticsCurrency.value === "" ||
+      statisticsCurrency.value === null ||
+      statisticsCurrency.value === undefined ||
+      !statisticsRange.value
+    ) {
       return
     }
     isLoading.value = true
@@ -539,7 +586,8 @@
       }
 
       router.push(location).then(async () => {
-        search()
+        await search()
+        await fetchGscpBalance()
       })
     }
   )
@@ -569,7 +617,7 @@
       chartOptions.series[2].id = getChartColumnTitle(ChartColumn.Trend)
       chartOptions.series[2].name = getChartColumnTitle(ChartColumn.Trend)
       chart && chart.setOption(chartOptions, true)
-      chart.resize()
+      chart?.resize()
     },
     {
       deep: true
@@ -621,6 +669,18 @@
       })
     })
 
+    // 确保 currency 已初始化
+    // 如果 currentCurrency 无效，设置为第一个可用的货币
+    if (
+      statisticsCurrency.value === "" ||
+      statisticsCurrency.value === null ||
+      statisticsCurrency.value === undefined
+    ) {
+      if (dropdownData.currencyList.length > 0) {
+        currencyStore.setCurrency(dropdownData.currencyList[0].value)
+      }
+    }
+
     let { range } = route.query
     if (range && statisticsRangeList.value.some((item) => item === parseInt(range as string))) {
       statisticsRange.value = parseInt(range as string)
@@ -628,7 +688,12 @@
       statisticsRange.value = statisticsRangeList.value[0]
     }
 
-    search()
+    // 等待下一个 tick 确保 currency 已更新
+    await nextTick()
+
+    // 调用 API 获取数据
+    await search()
+    await fetchGscpBalance()
   })
 
   onBeforeUnmount(() => {

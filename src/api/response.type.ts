@@ -267,7 +267,7 @@ export type MemberItem = {
   enable_or_disable: number
   account_frozen: boolean
   active_status: ACTIVE_STATUS_TYPE.Enums
-  wallets: { currency: string; turnover: number; audit_turnover: number, remaining_agent_quota: number }
+  wallets: { currency: string; turnover: number; audit_turnover: number; remaining_agent_quota: number }
   has_withdrawal_pass: boolean
   identity: number
 }
@@ -3008,3 +3008,10 @@ export type VoiceBotLanguageItem = {
 }
 
 export type GetVoiceBotLanguageList = VoiceBotLanguageItem[]
+
+export type GscpBalanceItem = {
+  currency_id: number
+  current_balance: string
+}
+
+export type GetGscpBalance = GscpBalanceItem[]
