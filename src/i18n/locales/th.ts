@@ -629,7 +629,7 @@ export default {
     "crypto_exchange_rate_settings": "การตั้งค่าอัตราแลกเปลี่ยนสกุลเงินดิจิทัล",
     "payment_type_management": "การจัดการประเภทการชำระเงิน",
     "cash_flow_merchant_management": "การจัดการกระแสเงินสดของพ่อค้า",
-    "team_agent_report": "",
+    "team_agent_report": "รายงานเอเย่นต์",
     "self_data": "",
     "team_data": "",
     "history_records": "ประวัติการบันทึก",

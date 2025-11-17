@@ -629,7 +629,7 @@ export default {
     "crypto_exchange_rate_settings": "암호화폐 환율 설정",
     "payment_type_management": "결제 유형 관리",
     "cash_flow_merchant_management": "현금 흐름 가맹점 관리",
-    "team_agent_report": "대리점 보고서",
+    "team_agent_report": "에이전트 보고서",
     "self_data": "내 데이터",
     "team_data": "팀 데이터",
     "history_records": "기록 내역",

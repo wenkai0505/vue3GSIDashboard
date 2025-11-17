@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": "إعدادات سعر الصرف للعملات المشفرة",
     "payment_type_management": "ödeme türü yönetimi",
     "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
+    "team_agent_report": "تقرير الوكيل",
     "history_records": "Tala ng Kasaysayan",
     "layout_settings": "Mga setting ng layout",
     "free_game_details": "Butiran Permainan Percuma",

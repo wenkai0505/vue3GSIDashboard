@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": "Gestão da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestión de Tipos de Pago",
     "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes",
+    "team_agent_report": "Informe de Agente",
     "history_records": "Registro histórico",
     "layout_settings": "Configuración de diseño",
     "free_game_details": "Detalles de juegos gratuitos",

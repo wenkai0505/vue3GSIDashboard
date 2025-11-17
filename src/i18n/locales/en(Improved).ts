@@ -629,7 +629,7 @@ export default {
     "crypto_exchange_rate_settings": "Cryptocurrency Rate Settings",
     "payment_type_management": "Management of Payment Types",
     "cash_flow_merchant_management": "Management of Merchant Cash Flow",
-    "team_agent_report": "",
+    "team_agent_report": "Agent Performance Report",
     "self_data": "",
     "team_data": "",
     "history_records": "",

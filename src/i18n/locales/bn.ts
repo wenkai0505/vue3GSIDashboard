@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": " အစားထိုးနှုန်း ဆက်တင်များ",
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "team_agent_report": "এজেন্ট রিপোর্ট",
     "history_records": "ইতিহাস রেকর্ড",
     "layout_settings": "বিন্যাস সেটিংস",
     "free_game_details": "ফ্রি গেম বিবরণ",

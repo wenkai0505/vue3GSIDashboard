@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": "क्रिप्टोक्यूरेंसी विनिमय दर सेटिंग्स",
     "payment_type_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "नकद प्रवाह व्यापारी प्रबंधन",
+    "team_agent_report": "Acenta Raporu",
     "history_records": "",
     "layout_settings": "",
     "free_game_details": "",

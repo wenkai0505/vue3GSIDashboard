@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
     "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes",
+    "team_agent_report": "Relatório de Agente",
     "history_records": "Registro histórico",
     "layout_settings": "Configurações de layout",
     "free_game_details": "Detalhes de jogos grátis",

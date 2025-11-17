@@ -629,7 +629,7 @@ export default {
     "crypto_exchange_rate_settings": "Cài đặt tỷ giá tiền điện tử",
     "payment_type_management": "Quản lý loại hình thanh toán",
     "cash_flow_merchant_management": "Quản lý dòng tiền của thương nhân",
-    "team_agent_report": "",
+    "team_agent_report": "Báo cáo đại lý",
     "self_data": "",
     "team_data": "",
     "history_records": "Lịch sử ghi chép",

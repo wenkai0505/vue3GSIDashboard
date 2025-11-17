@@ -627,6 +627,7 @@ export default {
     "kyc_verification": "KYC सत्यापन",
     "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "team_agent_report": "एजेंट रिपोर्ट",
     "history_records": "ऐतिहासिक रिकॉर्ड",
     "layout_settings": "लेआउट सेटिंग्स",
     "free_game_details": "निःशुल्क खेल विवरण",

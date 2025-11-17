@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": "Mga Setting ng Rate ng Palitan ng Cryptocurrency",
     "payment_type_management": "",
     "cash_flow_merchant_management": "Pamamahala ng Daloy ng Pera ng Merchant",
+    "team_agent_report": "Agent Report",
     "history_records": "",
     "layout_settings": "",
     "free_game_details": "",

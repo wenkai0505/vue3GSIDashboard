@@ -629,7 +629,7 @@ export default {
     "crypto_exchange_rate_settings": "ক্রিপ্টোকারেন্সি এক্সচেঞ্জ রেট সেটিংস",
     "payment_type_management": "পেমেন্ট টাইপ ব্যবস্থাপনা",
     "cash_flow_merchant_management": "নগদ প্রবাহ ব্যবসায়ী পরিচালনা",
-    "team_agent_report": "",
+    "team_agent_report": "এজেন্ট রিপোর্ট",
     "self_data": "",
     "team_data": "",
     "history_records": "ইতিহাস রেকর্ড",

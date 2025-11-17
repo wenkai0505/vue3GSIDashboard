@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": "Configuração da Taxa de Câmbio de Criptomoedas",
     "payment_type_management": "Gestão de Tipos de Pago",
     "cash_flow_merchant_management": "Manajemen Aliran Kas Pedagang",
+    "team_agent_report": "Laporan Agen",
     "history_records": "Riwayat",
     "layout_settings": "Pengaturan Tata Letak",
     "free_game_details": "Detail Permainan Gratis",

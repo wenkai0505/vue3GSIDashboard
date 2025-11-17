@@ -628,6 +628,7 @@ export default {
     "crypto_exchange_rate_settings": "Pengurusan Jenis Pembayaran",
     "payment_type_management": "Pengurusan Jenis Pembayaran",
     "cash_flow_merchant_management": "Pengurusan Aliran Tunai Pedagang",
+    "team_agent_report": "Laporan Ejen",
     "history_records": "Rekod sejarah",
     "layout_settings": "Tetapan Tata Letak",
     "free_game_details": "Butiran permainan percuma",

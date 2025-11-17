@@ -629,7 +629,7 @@ export default {
     "crypto_exchange_rate_settings": "仮想通貨の為替レート設定",
     "payment_type_management": "支払いタイプ管理",
     "cash_flow_merchant_management": "キャッシュフロー商人管理",
-    "team_agent_report": "",
+    "team_agent_report": "エージェントレポート",
     "self_data": "",
     "team_data": "",
     "history_records": "履歴記録",
