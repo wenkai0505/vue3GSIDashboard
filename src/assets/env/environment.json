@@ -4,5 +4,6 @@
   "staticResourceUrl": "https://agent-dobt-dev.gsiwl.com/statics/staging",
   "dynamicResourceUrl": "https://wowdata.gpsriowdl.com/gsi/dev/devm",
   "apiPath": "/v1/agent",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "agentCode": "dddd"
 }

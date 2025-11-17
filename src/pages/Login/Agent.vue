@@ -90,6 +90,7 @@
   import { useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import { useEnvInfoStore } from "src/stores/envStore"
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
@@ -131,6 +132,8 @@
   const webSiteTitle = ref("")
   const webSiteLogo = ref("")
   const { envData } = useEnv()
+  const { envInfo } = useEnvInfoStore()
+  const localAgentCode = computed(() => (process.env.NODE_ENV === "development" ? envInfo.agentCode : undefined))
 
   const formData = reactive({
     account: "",
@@ -167,7 +170,7 @@
     }
 
     loading.value = true
-    const { search, status, tableData } = useSearch(login)
+    const { search, status, tableData } = useSearch(login({ agentCode: localAgentCode.value || undefined }))
     await search(sendData)
     loading.value = false
 
@@ -191,12 +194,10 @@
   }
 
   const onReset = () => {
-    formData.agentId = ""
     formData.account = ""
     formData.password = ""
     formData.recaptcha = ""
 
-    agentIdRef.value.resetValidation()
     accountRef.value.resetValidation()
     passwordRef.value.resetValidation()
     recaptchaRef.value.resetValidation()
