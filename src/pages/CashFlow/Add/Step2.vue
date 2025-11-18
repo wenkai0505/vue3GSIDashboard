@@ -13,7 +13,8 @@
               label=""
               name="currency"
               :hideLabel="true"
-              class="edit-input no-label q-ml-md w-[12.5rem]"
+              class="edit-input no-label q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
             />
           </div>
         </div>
@@ -29,7 +30,8 @@
               emit-value
               :options="cryptoDropdownList"
               map-options
-              class="edit-input no-label q-ml-md w-[12.5rem]"
+              class="edit-input no-label q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
             />
           </div>
         </div>
@@ -348,7 +350,7 @@
   import { LANGUAGE_TYPE } from "src/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
   import type * as Response from "@/api/response.type"
-  import { clone } from "ramda"
+  // import { clone } from "ramda"
   import { getCryptoList } from "@/api/paymentGateway"
   import { useSearch } from "@/hook/useSearch"
 
