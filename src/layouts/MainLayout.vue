@@ -213,7 +213,7 @@
       </q-item>
       <q-list class="menu-style menu-list">
         <template v-for="group in orderedGroups" :key="group">
-          <template v-if="menuItems[group] && menuItems[group].length">
+          <template v-if="menuItems && menuItems[group] && menuItems[group].length">
             <q-expansion-item
               expand-separator
               dense

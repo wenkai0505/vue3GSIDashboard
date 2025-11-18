@@ -178,7 +178,7 @@
       sessionStorage.setItem("publicToken", tableData.value.accessToken)
       sessionStorage.setItem("account", formData.account)
       sessionStorage.setItem("userID", tableData.value.userID)
-      userInfo.setAgentId(tableData.value.agentID)
+      userInfo.setAgentId(tableData.value.agentCode)
       router.push({ name: "Dashboard" })
     }
 
