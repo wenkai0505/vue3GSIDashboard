@@ -95,6 +95,11 @@ instance.interceptors.request.use(
       config.data = { ...config.data, report_timezone_type: timezoneStroe.timeZone }
     }
 
+    if (config.customizationURL) {
+      config.baseURL = config.customizationURL
+    }
+
+    console.log("config", config)
     return config
   },
   (error) => Promise.reject(error)

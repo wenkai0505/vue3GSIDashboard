@@ -36,6 +36,14 @@ declare module "axios" {
     fixedApiPath?: string
 
     /**
+     * 固定的 Api path
+     * @預設 undefined
+     *
+     * @有值時 強制路由到該 URL
+     */
+    customizationURL?: string
+
+    /**
      * api是否是新架構platform
      *
      * 預設為 false

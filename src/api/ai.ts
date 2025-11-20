@@ -8,6 +8,16 @@ import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
 
+export const getKolsExamples = () => {
+  const params = {
+    language_code: "en",
+    limit: 10
+  }
+  return get<Response.AiKolAccount>("/api/v1/ai-kol/kols/examples", params, {
+    name: "getKolsExamples",
+    customizationURL: "https://api.aimate.am"
+  })
+}
 export const getKolAccount = () => {
   return get<Response.AiKolAccount>(
     "/ai/kol/accounts",
