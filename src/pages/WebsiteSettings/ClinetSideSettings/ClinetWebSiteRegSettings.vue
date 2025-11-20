@@ -47,7 +47,7 @@
             </div>
           </q-card-section>
 
-          <q-card-section class="row q-mb-lg">
+          <q-card-section class="row">
             <div class="custom-select-box">
               <div class="q-mr-md">{{ $t("website_settings_reg.member_as_agents") }}</div>
               <q-toggle
@@ -56,6 +56,39 @@
                 :false-value="0"
                 :true-value="1"
                 keep-color
+              />
+            </div>
+          </q-card-section>
+
+          <q-card-section class="row">
+            <div class="custom-input-box">
+              <div class="q-mr-md">{{ $t("website_settings_reg.password_error_count") }}</div>
+              <q-input
+                v-model.number="settingForm.password_error_count"
+                outlined
+                type="number"
+                dense
+                min="1"
+                step="1"
+                @keypress="onlyAllowPositiveIntegers"
+                :rules="[(val) => val > 0 || $t('error_msg.must_be_positive_integer')]"
+              />
+            </div>
+          </q-card-section>
+
+          <q-card-section class="row q-mb-lg">
+            <div class="custom-input-box">
+              <div class="q-mr-md">{{ $t("website_settings_reg.password_error_count_reset_minutes") }}</div>
+              <q-input
+                v-model.number="passwordResetHours"
+                outlined
+                type="number"
+                dense
+                min="0.1"
+                step="0.1"
+                @keypress="onlyAllowPositiveNumbers"
+                @blur="formatPasswordResetHours"
+                :rules="[(val) => val > 0 || $t('error_msg.must_be_positive_number')]"
               />
             </div>
           </q-card-section>
@@ -542,6 +575,32 @@
       e.preventDefault()
     }
   }
+
+  function onlyAllowPositiveIntegers(e: KeyboardEvent) {
+    const char = String.fromCharCode(e.keyCode)
+    // 只允许数字，不允许负号、小数点等
+    if (!/[0-9]/.test(char)) {
+      e.preventDefault()
+    }
+  }
+
+  function onlyAllowPositiveNumbers(e: KeyboardEvent) {
+    const char = String.fromCharCode(e.keyCode)
+    const input = e.target as HTMLInputElement
+    const currentValue = input.value || ""
+
+    // 允许数字和小数点，但不允许负号
+    if (!/[0-9.]/.test(char)) {
+      e.preventDefault()
+      return
+    }
+
+    // 如果已经有小数点，不允许再输入小数点
+    if (char === "." && currentValue.includes(".")) {
+      e.preventDefault()
+    }
+  }
+
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
@@ -656,13 +715,57 @@
     member_bank_register: number
     member_bank_edit: number
     auto_be_member_agent: number
+    password_error_count: number
+    password_error_count_reset_minutes: number
   }>({
     register_method: 0,
     member_bank_register: 0,
     member_bank_edit: 0,
-    auto_be_member_agent: 0
+    auto_be_member_agent: 0,
+    password_error_count: 0,
+    password_error_count_reset_minutes: 0
   })
+
+  // 用于显示的小时值（从分钟转换而来）
+  const passwordResetHours = ref<number>(0)
+
+  // 格式化小时值，四舍五入到小数点后第一位
+  function formatPasswordResetHours() {
+    if (passwordResetHours.value > 0) {
+      passwordResetHours.value = Math.round(passwordResetHours.value * 10) / 10
+    }
+  }
+
   async function setSettings() {
+    // 验证 password_error_count 必须为正整数
+    if (
+      settingForm.value.password_error_count <= 0 ||
+      !Number.isInteger(Number(settingForm.value.password_error_count))
+    ) {
+      $q.notify({
+        type: "negative",
+        message: t("website_settings_reg.must_be_positive_integer"),
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+
+    // 验证重置时间（小时）必须为正数（允许小数）
+    if (passwordResetHours.value <= 0 || isNaN(Number(passwordResetHours.value))) {
+      $q.notify({
+        type: "negative",
+        message: t("website_settings_reg.must_be_positive_number"),
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+
+    // 将小时转换为分钟，无条件进位到整数
+    const minutesValue = passwordResetHours.value * 60
+    settingForm.value.password_error_count_reset_minutes = Math.ceil(minutesValue)
+
     // 會員註冊頁推薦人、推薦碼只能打開一個
     const tempForm = form.value.filter(
       (e) =>
@@ -694,8 +797,15 @@
       }
     }
 
+    // 确保数字类型字段为数字
+    const settingsPayload = {
+      ...settingForm.value,
+      password_error_count: Number(settingForm.value.password_error_count),
+      password_error_count_reset_minutes: Number(settingForm.value.password_error_count_reset_minutes)
+    }
+
     Promise.all([
-      putSettings(settingForm.value as any),
+      putSettings(settingsPayload as any),
       updateWebSiteRegSetting(form.value as Request.webSiteRegSetting[])
     ])
       .then(([settingData, regData]) => {
@@ -775,6 +885,19 @@
 
         settingForm.value.auto_be_member_agent = settingData.data.auto_be_member_agent
           ? settingData.data.auto_be_member_agent
+          : 0
+
+        settingForm.value.password_error_count = settingData.data.password_error_count
+          ? Number(settingData.data.password_error_count)
+          : 0
+
+        settingForm.value.password_error_count_reset_minutes = settingData.data.password_error_count_reset_minutes
+          ? Number(settingData.data.password_error_count_reset_minutes)
+          : 0
+
+        // 将分钟转换为小时用于显示，四舍五入到小数点后第一位
+        passwordResetHours.value = settingForm.value.password_error_count_reset_minutes
+          ? Math.round((settingForm.value.password_error_count_reset_minutes / 60) * 10) / 10
           : 0
 
         updateRegisterMethod()
@@ -929,6 +1052,14 @@
     .custom-select-box {
       display: flex;
       align-items: center;
+    }
+
+    .custom-input-box {
+      display: flex;
+      align-items: center;
+      :deep(.q-input) {
+        padding-bottom: 0;
+      }
     }
 
     .flex-column-top {

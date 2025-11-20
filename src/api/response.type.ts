@@ -137,6 +137,9 @@ export type GetSettings = {
   agent_code: string
   bo_ai_helper: number
   auto_be_shareholder: number
+  auto_be_member_agent: number
+  password_error_count: number
+  password_error_count_reset_minutes: number
 }
 
 export type GetLanSettings = {
