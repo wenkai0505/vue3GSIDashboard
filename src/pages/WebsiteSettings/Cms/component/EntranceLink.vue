@@ -78,7 +78,7 @@
         map-options
         emit-value
         class="cms-form-input"
-        @update:model-value="handleProductCodeV2"
+        @update:model-value="handleProductCodeV2(true)"
         :disable="props.cardDisabled"
       >
         <template #before-options>
@@ -306,7 +306,7 @@
   const { envData } = useEnv()
   //const { VITE_APP_BASE_API } = envData()
   const { VITE_APP_DYNAMIC_RESOURCE_URL } = envData()
-  const { getGamePublicImg } = useImage()
+  const { getGamePublicImg, getProductPublicImg } = useImage()
   const props = defineProps({
     entrance: {
       type: Object as PropType<Request.CmsEntranceItem>,
@@ -540,7 +540,17 @@
     }
   }
 
-  async function handleProductCodeV2() {
+  async function handleProductCodeV2(isProductChange = false) {
+    if (isProductChange) {
+      const gameTypeString = queryStore.gameTypeIdMap[props.entrance.payload.game_type || 1]
+      const img = getProductPublicImg({
+        gameType: gameTypeString,
+        productCode: props.entrance.payload.product_code || 0,
+        siteKey: "okbet"
+      })
+      props.entrance.img = img
+    }
+
     props.entrance.payload.game_code = ""
     if (props.entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT) {
       await getGameListV2()

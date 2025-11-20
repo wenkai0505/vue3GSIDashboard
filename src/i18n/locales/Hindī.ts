@@ -393,6 +393,14 @@ export default {
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
     "stored_value_limit": "संग्रहीत मान सीमा",
+    "date_range_cannot_be_greater_than_seven_days": "पूछताछ की अवधि 7 दिन से अधिक नहीं हो सकती।",
+    "version_verification_logs": "सत्यापन रिपोर्ट",
+    "version_verification": "संस्करण सत्यापन",
+    "verify_success": "सफलतापूर्वक सत्यापन",
+    "verify_failed": "असफल सत्यापन",
+    "verify_pass": "सफलतापूर्वक सत्यापन",
+    "verification_item": "सत्यापन आइटम",
+    "system_module": "सिस्टम मॉड्यूल",
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",
@@ -1401,7 +1409,14 @@ export default {
     "lock_time": "लॉक समय",
     "locked_account": "लॉक किया गया खाता",
     "identity": "पहचान",
-    "quota": "कोटा"
+    "quota": "कोटा",
+    "console_account": "कंसोल खाता",
+    "system_version": "प्रणाली संस्करण",
+    "hash": "Hash",
+    "verification_result": "सत्यापन परिणाम",
+    "verification_time": "सत्यापन समय",
+    "verification_passed": "सफलतापूर्वक सत्यापन",
+    "verification_failed": "असफल सत्यापन"
   },
   "seo": {
     "head": "",

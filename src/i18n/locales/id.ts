@@ -393,6 +393,14 @@ export default {
     "waring_below_tip": "Batas saat ini di bawah <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "Batas saat ini di atas <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Batas nilai tersimpan",
+    "date_range_cannot_be_greater_than_seven_days": "Periode pertanyaan tidak boleh melebihi 7 hari.",
+    "version_verification_logs": "Laporan Verifikasi",
+    "version_verification": "Verifikasi Versi",
+    "verify_success": "Verifikasi Berhasil",
+    "verify_failed": "Verifikasi Gagal",
+    "verify_pass": "Verifikasi Lulus",
+    "verification_item": "Item Verifikasi",
+    "system_module": "Modul Sistem",
     "validate": {
       "noDataAvailable": "Data tidak tersedia",
       "mustNotBeEmpty": "Tidak boleh kosong",
@@ -1402,7 +1410,14 @@ export default {
     "lock_time": "Waktu Kunci",
     "locked_account": "Akun Terkunci",
     "identity": "identitas",
-    "quota": "kuota"
+    "quota": "kuota",
+    "console_account": "Akun Konsol",
+    "system_version": "Versi Sistem",
+    "hash": "Hash",
+    "verification_result": "Hasil Verifikasi",
+    "verification_time": "Waktu Verifikasi",
+    "verification_passed": "Verifikasi Berhasil",
+    "verification_failed": "Verifikasi Gagal"
   },
   "seo": {
     "head": "Kode Kustom di Bagian Head",

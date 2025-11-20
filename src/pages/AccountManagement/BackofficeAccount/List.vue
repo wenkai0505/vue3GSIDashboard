@@ -427,6 +427,7 @@
     viewAll: boolean
     exportAll: boolean
   }
+
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
 
   const openPermissionDialog = async (id: number) => {
@@ -448,7 +449,15 @@
 
         return parent.sub_permission.length > 0
       })
-      dialogData.view.permissionList = filteredParentPermission
+
+      const sortedPermissions = filteredParentPermission
+        .map((group) => ({
+          ...group,
+          sub_permission: group.sub_permission ? [...group.sub_permission].sort((a, b) => a.id - b.id) : []
+        }))
+        .sort((a, b) => a.id - b.id)
+      dialogData.view.permissionList = sortedPermissions
+
       openViewDialog()
     }
   }

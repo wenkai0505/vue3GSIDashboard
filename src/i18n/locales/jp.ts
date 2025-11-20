@@ -394,6 +394,14 @@ export default {
     "waring_above_tip": "現在の限度は<span class=\"red\">{limit}</span>{currency}を超えています",
     "stored_value_limit": "保存価値の制限",
     "team_data_large_time": "",
+    "date_range_cannot_be_greater_than_seven_days": "クエリ期間は 7 日を超えることはできません。",
+    "version_verification_logs": "検証レポート",
+    "version_verification": "バージョン検証",
+    "verify_success": "検証成功",
+    "verify_failed": "検証失敗",
+    "verify_pass": "検証合格",
+    "verification_item": "検証項目",
+    "system_module": "システムモジュール",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -1417,7 +1425,14 @@ export default {
     "team_activity_bonus": "",
     "order_quantity": "",
     "identity": "身分",
-    "quota": "割り当て"
+    "quota": "割り当て",
+    "console_account": "コンソールアカウント",
+    "system_version": "システムバージョン",
+    "hash": "ハッシュ",
+    "verification_result": "検証結果",
+    "verification_time": "検証時間",
+    "verification_passed": "検証合格",
+    "verification_failed": "検証失敗"
   },
   "seo": {
     "head": "headセクションのカスタムコード",

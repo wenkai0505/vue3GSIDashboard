@@ -393,6 +393,14 @@ export default {
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
     "stored_value_limit": "রিচার্জ সীমা",
+    "date_range_cannot_be_greater_than_seven_days": "",
+    "version_verification_logs": "যাচাইকরণ প্রতিবেদন",
+    "version_verification": "সংস্করণ যাচাইকরণ",
+    "verify_success": "যাচাইকরণ সফল",
+    "verify_failed": "যাচাইকরণ ব্যর্থ",
+    "verify_pass": "যাচাইকরণ পাস",
+    "verification_item": "যাচাইকরণ আইটেম",
+    "system_module": "সিস্টেম মডিউল",
     "validate": {
       "noDataAvailable": "কোনও ডেটা পাওয়া যায়নি",
       "mustNotBeEmpty": "খালি রাখা যাবে না",
@@ -1402,7 +1410,14 @@ export default {
     "lock_time": "লক সময়",
     "locked_account": "লক করা অ্যাকাউন্ট",
     "identity": "পরিচয়",
-    "quota": "কোটা"
+    "quota": "কোটা",
+    "console_account": "কনসোল অ্যাকাউন্ট",
+    "system_version": "সিস্টেম সংস্করণ",
+    "hash": "হ্যাশ",
+    "verification_result": "যাচাইকরণ ফলাফল",
+    "verification_time": "যাচাইকরণ সময়",
+    "verification_passed": "যাচাইকরণ পাস",
+    "verification_failed": "যাচাইকরণ ব্যর্থ"
   },
   "seo": {
     "head": "",

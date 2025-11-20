@@ -394,6 +394,14 @@ export default {
     "waring_above_tip": "",
     "stored_value_limit": "",
     "team_data_large_time": "",
+    "date_range_cannot_be_greater_than_seven_days": "",
+    "version_verification_logs": "Verification Report",
+    "version_verification": "Version Validation",
+    "verify_success": "Verification Successful",
+    "verify_failed": "Verification Unsuccessful",
+    "verify_pass": "Verification Successful",
+    "verification_item": "Verification Element",
+    "system_module": "System Component",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -1417,7 +1425,14 @@ export default {
     "team_activity_bonus": "",
     "order_quantity": "",
     "identity": "Personal Identity",
-    "quota": "Allocation Quota"
+    "quota": "Allocation Quota",
+    "console_account": "Backend Account",
+    "system_version": "System Version",
+    "hash": "Hash",
+    "verification_result": "Verification Result",
+    "verification_time": "Verification Time",
+    "verification_passed": "Verification Successful",
+    "verification_failed": "Verification Unsuccessful"
   },
   "seo": {
     "head": "Custom Code for Head Block",

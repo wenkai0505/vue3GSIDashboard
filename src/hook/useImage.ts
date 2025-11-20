@@ -131,6 +131,20 @@ export function useImage() {
   ): string {
     return `${VITE_APP_STATIC_RESOURCE_URL}/publics/images/games/${integrationId}/${productCode}/${gameType}/${gameCode}.png`
   }
+  function getProductPublicImg(item: {
+    integrationId?: number
+    gameType: string
+    productCode: number
+    siteKey?: string
+    imgType?: string
+  }): string {
+    if (item.siteKey) {
+      return `${VITE_APP_STATIC_RESOURCE_URL}/images/products/${item.siteKey}/${item.gameType}/${item.productCode}.${
+        item.imgType ? item.imgType : "png"
+      }`
+    }
+    return `${VITE_APP_STATIC_RESOURCE_URL}/images/products/${item.gameType}/${item.productCode}.png`
+  }
   const dashboardImg = () => new URL(`../assets/images/common/dashboard.png`, import.meta.url).href
   const svgImg = (file: string) => new URL(`../assets/svg/${file}.svg`, import.meta.url).href
   const commonImg = (file: string) => new URL(`../assets/images/common/${file}`, import.meta.url).href
@@ -195,6 +209,7 @@ export function useImage() {
     adminLogo,
     adminFav,
     getGamePublicImg,
+    getProductPublicImg,
     aiKol,
 
     /** 設定產品預設圖 */

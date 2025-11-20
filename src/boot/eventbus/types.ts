@@ -37,4 +37,7 @@ export type Events = {
 
   /** AI事件 - 完成優惠設定 */
   handleAIAddPromotionDetail: (data: Response.AICompletePromotionDetail) => void
+
+  /** 增加代理額度 */
+  handleIncreaseAgentQuota: (data: Partial<Response.MemberItem> & { currencyId: number }) => void
 }

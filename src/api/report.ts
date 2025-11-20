@@ -44,6 +44,38 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
   return response
 }
 
+// 代理報表自身資料
+export const getMemberOverviewPersonal = async (params: Request.GetMemberOverviewPersonal) => {
+  const payload = {
+    currency_id: params.currency,
+    start_time: new Date(params.start)?.toISOString(),
+    end_time: new Date(params.end)?.toISOString(),
+    member_account: params.agentAccount
+  }
+
+  return await get<Response.GetMemberOverviewPersonalItem>("/member/overview", payload, {
+    name: "getMemberOverviewPersonal",
+    usePlatform: true
+  })
+}
+
+// 代理報表直屬清單
+export const getMemberOverviewList = async (params: Request.GetMemberOverviewList) => {
+  const payload = {
+    currency_id: params.currency,
+    start_time: new Date(params.start)?.toISOString(),
+    end_time: new Date(params.end)?.toISOString(),
+    offset: params.offset,
+    size: params.size,
+    member_account: params.agentAccount
+  }
+
+  return await get<Response.GetMemberOverviewItem>("/member/overview/list", payload, {
+    name: "getMemberOverviewList",
+    usePlatform: true
+  })
+}
+
 // CashReport Level Two
 // generalAgent
 export const getGeneralAgentCashReportDetail = async (params: Request.GetCashReportDetail) => {

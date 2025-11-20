@@ -340,6 +340,20 @@
     if (status.value) {
       parent_permission.list = tableData.value.parent_permission
       parent_permission.list?.sort((a, b) => a.id - b.id)
+      parent_permission.list = parent_permission.list?.filter((parent) => {
+        if (!PERMISSION.I18nKeys[parent.id as PERMISSION.Enums]) {
+          return false
+        }
+        parent.sub_permission?.sort((a, b) => a.id - b.id)
+        parent.sub_permission = parent.sub_permission?.filter((sub) => {
+          if (PERMISSION.I18nKeys[sub.id as PERMISSION.Enums]) {
+            return true // 保留
+          }
+          return false // 移除 sub_permission
+        })
+
+        return parent.sub_permission.length > 0 // 保留 parent
+      })
     }
   }
   function onCancel() {

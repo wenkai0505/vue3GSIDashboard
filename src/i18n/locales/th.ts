@@ -394,6 +394,14 @@ export default {
     "waring_above_tip": "วงเงินปัจจุบันสูงกว่า <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "ขีดจำกัดมูลค่าที่จัดเก็บ",
     "team_data_large_time": "",
+    "date_range_cannot_be_greater_than_seven_days": "ระยะเวลาการสอบถามไม่สามารถเกิน 7 วัน",
+    "version_verification_logs": "รายงานการตรวจสอบ",
+    "version_verification": "การตรวจสอบเวอร์ชัน",
+    "verify_success": "การตรวจสอบสำเร็จ",
+    "verify_failed": "การตรวจสอบล้มเหลว",
+    "verify_pass": "การตรวจสอบผ่าน",
+    "verification_item": "รายการตรวจสอบ",
+    "system_module": "โมดูลระบบ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -1417,7 +1425,14 @@ export default {
     "team_activity_bonus": "",
     "order_quantity": "",
     "identity": "อัตลักษณ์",
-    "quota": "โควต้า"
+    "quota": "โควต้า",
+    "console_account": "บัญชีคอนโซล",
+    "system_version": "เวอร์ชันระบบ",
+    "hash": "แฮช",
+    "verification_result": "ผลการตรวจสอบ",
+    "verification_time": "เวลาในการตรวจสอบ",
+    "verification_passed": "การตรวจสอบผ่าน",
+    "verification_failed": "การตรวจสอบล้มเหลว"
   },
   "seo": {
     "head": "โค้ดกำหนดเองในส่วน head",

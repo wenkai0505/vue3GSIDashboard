@@ -113,4 +113,4 @@ export * as SPIN_COUNT_TYPE from "@/utils/constants/spinCountType"
 export * as FREE_ROUND_STATUS from "@/utils/constants/freeRoundStatus"
 export * as PRIZE_TYPE from "@/utils/constants/prizeType"
 export * as INTENT from "@/utils/constants/intent"
-
+export * as IDENTITY from "@/utils/constants/identity"

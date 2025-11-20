@@ -82,6 +82,7 @@ export type GetMemberList = BaseRequest & {
   currency_id?: number
   phone?: string
   uid?: string
+  identity?: number
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -353,6 +354,22 @@ export type GetCashReportDetail = BaseRequest & {
   size: number
   action_type: number
   trans_code: string
+}
+
+export type GetMemberOverviewPersonal = BaseRequest & {
+  currency: number
+  start: string
+  end: string
+  agentAccount: string
+}
+
+export type GetMemberOverviewList = BaseRequest & {
+  currency: number
+  start: string
+  end: string
+  offset: number
+  size: number
+  agentAccount: string
 }
 
 export type GetDepositReportList = BaseRequest & {
@@ -2612,4 +2629,8 @@ export type GetAIVoiceBotList = BaseRequest & {
 export type DialOut = BaseRequest & {
   voice_type: string
   to_number: string
+}
+
+export type GetGscpBalance = {
+  currency_id: number
 }

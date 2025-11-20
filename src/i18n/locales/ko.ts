@@ -394,6 +394,14 @@ export default {
     "waring_above_tip": "현재 한도가 <span class=\"red\">{limit}</span>{currency} 초과",
     "stored_value_limit": "충전 한도",
     "team_data_large_time": "팀 데이터가 클 경우 처리에 시간이 오래 걸립니다",
+    "date_range_cannot_be_greater_than_seven_days": "조회 기간은 7일을 초과할 수 없습니다.",
+    "version_verification_logs": "검증 보고서",
+    "version_verification": "버전 검증",
+    "verify_success": "검증 성공",
+    "verify_failed": "검증 실패",
+    "verify_pass": "검증 통과",
+    "verification_item": "검증 항목",
+    "system_module": "시스템 모듈",
     "validate": {
       "noDataAvailable": "데이터가 없습니다",
       "mustNotBeEmpty": "비어 있을 수 없습니다",
@@ -1417,7 +1425,14 @@ export default {
     "team_activity_bonus": "팀 이벤트 보너스",
     "order_quantity": "베팅 수",
     "identity": "신원",
-    "quota": "할당량"
+    "quota": "할당량",
+    "console_account": "콘솔 계정",
+    "system_version": "시스템 버전",
+    "hash": "해시",
+    "verification_result": "검증 결과",
+    "verification_time": "검증 시간",
+    "verification_passed": "검증 완료",
+    "verification_failed": "검증 실패"
   },
   "seo": {
     "head": "head 영역 사용자 지정 코드",
