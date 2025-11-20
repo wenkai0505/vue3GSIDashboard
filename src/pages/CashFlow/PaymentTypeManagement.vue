@@ -39,6 +39,13 @@
               :disable="!permission.permission.value.edit"
               color="primary"
             />
+            <q-checkbox
+              v-model="form.payment_deposit_allowed_type"
+              :val="6"
+              :label="$t('fund_method_type.external_channel_transfer')"
+              :disable="!permission.permission.value.edit"
+              color="primary"
+            />
           </div>
         </div>
 
@@ -70,6 +77,13 @@
               v-model="form.payment_withdraw_allowed_type"
               :val="7"
               :label="$t('fund_method_type.crypto_wallet_third')"
+              :disable="!permission.permission.value.edit"
+              color="primary"
+            />
+            <q-checkbox
+              v-model="form.payment_withdraw_allowed_type"
+              :val="7"
+              :label="$t('fund_method_type.external_channel_transfer')"
               :disable="!permission.permission.value.edit"
               color="primary"
             />

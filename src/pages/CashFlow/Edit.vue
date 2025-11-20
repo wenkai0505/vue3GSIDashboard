@@ -873,7 +873,7 @@
           FUND_METHOD_TYPE.Enums.ApplePay,
           FUND_METHOD_TYPE.Enums.Paypal,
           // FUND_METHOD_TYPE.Enums.CryptoWallet,
-          FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+          // FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
         ].includes(method as FUND_METHOD_TYPE.Enums)
       } else {
         return ![
@@ -881,7 +881,7 @@
           FUND_METHOD_TYPE.Enums.ApplePay,
           FUND_METHOD_TYPE.Enums.Paypal,
           FUND_METHOD_TYPE.Enums.CryptoWallet,
-          FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+          // FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
         ].includes(method as FUND_METHOD_TYPE.Enums)
       }
     })
