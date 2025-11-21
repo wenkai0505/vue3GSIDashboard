@@ -622,6 +622,7 @@ export default {
     "sort_settings": "क्रम सेटिंग",
     "saba_page": "सबा क्षेत्र",
     "betby_page": "Betby क्षेत्र",
+    "lucky_page": "Lucky Sport क्षेत्र",
     "agent_commission_report": "एजेंट कमीशन रिपोर्ट",
     "seo_settings": "",
     "tracking_code_configuration": "",

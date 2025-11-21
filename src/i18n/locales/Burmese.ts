@@ -620,6 +620,7 @@ export default {
     "sort_settings": "ဆက်တင်များကို စီပါ။",
     "saba_page": "Saba Page",
     "betby_page": "Betby ဧရိယာ",
+    "lucky_page": "Lucky Sport ဧရိယာ",
     "agent_commission_report": "အေးဂျင့်ကော်မရှင်အစီရင်ခံစာ",
     "seo_settings": "SEO ဆက်တင်များ",
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",

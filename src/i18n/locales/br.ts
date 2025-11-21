@@ -622,6 +622,7 @@ export default {
     "sort_settings": "Configurações de ordenação",
     "saba_page": "Zona de Sabah",
     "betby_page": "Zona Betby",
+    "lucky_page": "Zona Lucky Sport",
     "agent_commission_report": "Relatório de comissão de agentes",
     "seo_settings": "Configurações relacionadas ao SEO",
     "tracking_code_configuration": "Configuração do código de rastreamento",

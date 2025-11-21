@@ -623,6 +623,7 @@ export default {
     "sort_settings": "",
     "saba_page": "",
     "betby_page": "",
+    "lucky_page": "",
     "agent_commission_report": "",
     "seo_settings": "SEO Configuration",
     "tracking_code_configuration": "Tracking Code Setup",

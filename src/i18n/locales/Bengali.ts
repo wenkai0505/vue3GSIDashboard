@@ -623,6 +623,7 @@ export default {
     "sort_settings": "সাজানোর সেটিংস",
     "saba_page": "সাবাহ জোন",
     "betby_page": "বেটবাই সেকশন",
+    "lucky_page": "লাকি স্পোর্টস বিভাগের এলাকা",
     "agent_commission_report": "এজেন্ট কমিশন রিপোর্ট",
     "seo_settings": "SEO সম্পর্কিত সেটিংস",
     "tracking_code_configuration": "ট্র্যাকিং কোড কনফিগারেশন",

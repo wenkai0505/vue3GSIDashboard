@@ -622,6 +622,7 @@ export default {
     "sort_settings": "Pengaturan urutan",
     "saba_page": "Zona Sabah",
     "betby_page": "Zona Betby",
+    "lucky_page": "Zona Lucky Sport",
     "agent_commission_report": "Laporan Komisi Agen",
     "seo_settings": "Pengaturan SEO",
     "tracking_code_configuration": "Konfigurasi Kode Pelacakan",
