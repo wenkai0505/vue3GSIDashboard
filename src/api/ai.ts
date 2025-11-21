@@ -9,14 +9,16 @@ import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
 
 export const getKolsExamples = () => {
-  const params = {
-    language_code: "en",
-    limit: 10
-  }
-  return get<Response.AiKolAccount>("/api/v1/ai-kol/kols/examples", params, {
-    name: "getKolsExamples",
-    customizationURL: "https://api.aimate.am"
-  })
+  return get<Response.AiKolAccount>(
+    "/api/v1/ai-kol/kols/examples",
+    {},
+    {
+      name: "getKolsExamples",
+      customizationURL: "https://api.aimate.am",
+      needToken: false,
+      isAIMate: true
+    }
+  )
 }
 export const getKolAccount = () => {
   return get<Response.AiKolAccount>(

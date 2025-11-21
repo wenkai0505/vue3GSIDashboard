@@ -44,6 +44,14 @@ declare module "axios" {
     customizationURL?: string
 
     /**
+     * 是否為ai api
+     * @預設 undefined
+     *
+     * @有值時 設定簽章邏輯
+     */
+    isAIMate?: boolean
+
+    /**
      * api是否是新架構platform
      *
      * 預設為 false
