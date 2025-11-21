@@ -134,6 +134,30 @@ instance.interceptors.response.use(
       })
     }
 
+    // 如果是 translate API，需要特殊處理（直接返回原始數據格式）
+    if (config.customizationURL?.includes("translate.aimate.am") || config.name === "translateAiText") {
+      // 根據 HTTP 狀態碼判斷成功或失敗
+      if (httpStatusCode >= 200 && httpStatusCode < 300) {
+        return Promise.resolve({
+          status: true,
+          code: ERROR_CODE.Enums.SUCCESS,
+          msg: "success",
+          data: httpResponseData
+        })
+      } else {
+        // HTTP 狀態碼表示錯誤
+        const error = httpResponseData?.error || httpResponseData
+        const errorCode = error?.code ?? httpStatusCode
+        const errorMessage = error?.message || error?.msg || `HTTP ${httpStatusCode} error`
+        return Promise.resolve({
+          status: false,
+          code: errorCode,
+          msg: errorMessage,
+          data: error
+        })
+      }
+    }
+
     if (!httpResponseData) {
       return Promise.resolve({
         status: false,

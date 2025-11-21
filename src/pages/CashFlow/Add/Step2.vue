@@ -283,7 +283,10 @@
     </q-card-section>
     <!--存款備註-->
     <q-card-section>
-      <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
+      <div class="row items-center">
+        <div>{{ $t("edit_form.deposit_remarks") }}</div>
+        <AiLanguage class="ml-4" @applyLanguage="applyLanguage" />
+      </div>
       <div
         class="row q-col-gutter-md"
         v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
@@ -342,6 +345,8 @@
   import { clone } from "ramda"
   import { getCryptoList } from "@/api/paymentGateway"
   import { useSearch } from "@/hook/useSearch"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
@@ -558,6 +563,51 @@
       // 截斷小數點 6 位，不進位
       num = Math.floor(num * 1e6) / 1e6
       form.value.usdt_rate = num
+    }
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const payload = form.value.extra_remark
+        .map((item) => {
+          const title = item.titles.find((item) => !!item.title)?.title
+          if (!title) return null
+          return {
+            input_text: title
+          }
+        })
+        .filter((item) => !!item) as Array<{ input_text: string }>
+
+      if (!payload.length) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText(payload)
+      if (status && Array.isArray(data) && data.length) {
+        form.value.extra_remark.forEach((item, index) => {
+          item.titles.forEach((title) => {
+            title.title = data?.[index]?.translations?.[title.lang]
+          })
+        })
+
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
     }
   }
 </script>

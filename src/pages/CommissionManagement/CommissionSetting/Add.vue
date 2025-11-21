@@ -7,6 +7,8 @@
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
           <q-card class="no-shadow bg-transparent add_card">
+            <AiLanguage class="w-full justify-end mb-6" @applyLanguage="applyLanguage" />
+
             <q-form @submit="onSubmit">
               <q-card-section>
                 <div class="row q-col-gutter-lg">
@@ -528,6 +530,8 @@
   import type { GetCommissionSettingList } from "@/api/request.type"
   import { format } from "date-fns"
   import { getProductDropdown } from "@/api/product"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const queryStore = useQueryStore()
   const { preciseAdd, preciseSubtract } = useDecimal()
@@ -1157,6 +1161,41 @@
   }
   function categorySubStep(category: string) {
     updateCategoryValue(category, preciseSubtract)
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const firstItemData = formData.value?.titles?.[language.value?.current]
+
+      if (!firstItemData) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      const payload = [{ input_text: firstItemData.name }]
+      $q.loading.show()
+      const { status, data } = await translateAiText(payload)
+      if (status && Array.isArray(data) && data.length) {
+        formData.value.titles.forEach((item) => {
+          item.name = data[0].translations[item.label]
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
   }
 </script>
 

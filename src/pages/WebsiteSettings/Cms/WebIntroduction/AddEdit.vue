@@ -18,19 +18,23 @@
                 :rules="[Rules.required()]"
               ></q-input>
             </q-card-section>
-            <q-card-section class="row items-center q-gutter-md">
-              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.page_address") }}</h3>
-              <q-select
-                v-model="cmsForm.url_id"
-                :options="cmsOptions"
-                dense
-                options-dense
-                outlined
-                map-options
-                emit-value
-                class="cms-form-input"
-              >
-              </q-select>
+            <q-card-section class="row items-center justify-between">
+              <div class="row items-center gap-4">
+                <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.page_address") }}</h3>
+                <q-select
+                  v-model="cmsForm.url_id"
+                  :options="cmsOptions"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
+
+              <AiLanguage class="ml-4" @applyLanguage="applyLanguage" />
             </q-card-section>
             <q-card-section class="row items-center q-gutter-md">
               <div class="col-12 col-sm q-mt-md languageTabsWrapper">
@@ -112,6 +116,8 @@
   import Editor from "@/components/editor/Editor.vue"
   import { useRule } from "src/hook/useRule"
   import { useQueryStore, DropdownType } from "src/stores/queryStore"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -190,6 +196,57 @@
       }
     }
   })
+
+  const applyLanguage = async () => {
+    try {
+      const firstItemData = cmsForm.value.page.find((item) => item.lang === currentLanguage.value)
+
+      const payload = []
+      if (firstItemData?.title) {
+        payload.push({ input_text: firstItemData.title })
+      }
+      if (firstItemData?.content) {
+        payload.push({ input_text: firstItemData.content })
+      }
+
+      if (!payload.length) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText(payload)
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((item) => {
+          const target = cmsForm.value.page.find((p: { lang: string }) => p.lang === item)
+          if (target) {
+            target.title = data[0].translations[item]
+          }
+        })
+        Object.keys(data[1].translations).forEach((item) => {
+          const target = cmsForm.value.page.find((p: { lang: string }) => p.lang === item)
+          if (target) {
+            target.content = data[1].translations[item]
+          }
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
+  }
 </script>
 
 <style lang="scss" scoped>
