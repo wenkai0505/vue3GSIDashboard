@@ -1475,10 +1475,10 @@ export type InvitationBonusLevel = {
 export type AddInvitationBonusItem = {
   content_setting: PromotionInfo[]
   settlement_enabled: boolean
-  start_date: string
-  end_date: string
-  period_start_at: string
-  period_end_at: string
+  start_date: string | number
+  end_date: string | number
+  period_start_at: string | number
+  period_end_at: string | number
   payout_method: number
   turnover_rate: number
   i18n: InvitationBonusInfo[]

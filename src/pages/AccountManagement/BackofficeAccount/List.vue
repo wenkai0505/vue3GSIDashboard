@@ -41,7 +41,7 @@
                 <!--建立時間-->
                 <q-td key="created_at" :props="props">
                   <span v-if="props.row.is_sub !== false">{{
-                    format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss")
+                    genTimeFormat(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss")
                   }}</span>
                   <span v-else>--</span>
                 </q-td>
@@ -212,7 +212,6 @@
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { format } from "date-fns"
   import { PERMISSION } from "@/utils/constants"
   import { usePermission } from "@/hook/usePermission"
 

@@ -285,7 +285,6 @@
     updateBannerSetting,
     updateBannerSettingSort
   } from "@/api/webSiteSetting"
-  import { format } from "date-fns"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { number } from "echarts"
   import type { TypeNewBannerForm } from "@/api/request.type"
@@ -700,14 +699,14 @@
             ...item,
             imgPath,
             date: {
-              from: format(new Date(item.start_date), "yyyy-MM-dd HH:mm:ss"),
-              to: genTimeFormat(item.end_date, "yyyy-MM-dd HH:mm:ss")
+              from: genTimeFormat(item.start_date, "yyyy-MM-dd HH:mm:ss", false),
+              to: genTimeFormat(item.end_date, "yyyy-MM-dd HH:mm:ss", false)
             },
             dateRange: {
-              from: format(new Date(item.start_date), "yyyy-MM-dd"),
-              to: format(new Date(item.end_date), "yyyy-MM-dd"),
-              fromHms: format(new Date(item.start_date), "HH:mm:ss"),
-              toHms: format(new Date(item.end_date), "HH:mm:ss")
+              from: genTimeFormat(item.start_date, "yyyy-MM-dd", false),
+              to: genTimeFormat(item.end_date, "yyyy-MM-dd", false),
+              fromHms: genTimeFormat(item.start_date, "HH:mm:ss", false),
+              toHms: genTimeFormat(item.end_date, "HH:mm:ss", false)
             },
             expand: false
           }
@@ -774,12 +773,14 @@
       start_date:
         genTimeFormat(
           new Date(`${newBannerForm.value.dateRange.from} ${newBannerForm.value.dateRange.fromHms}` || ""),
-          "yyyy-MM-dd HH:mm:ss"
+          "yyyy-MM-dd HH:mm:ss",
+          false
         ) || "",
       end_date:
         genTimeFormat(
           new Date(`${newBannerForm.value.dateRange.to} ${newBannerForm.value.dateRange.toHms}` || ""),
-          "yyyy-MM-dd HH:mm:ss"
+          "yyyy-MM-dd HH:mm:ss",
+          false
         ) || "",
       link: newBannerForm.value.link,
       opening_method: newBannerForm.value.opening_method,
@@ -890,9 +891,14 @@
         id: id,
         title: row.title,
         start_date:
-          genTimeFormat(new Date(`${row.dateRange.from} ${row.dateRange.fromHms}` || ""), "yyyy-MM-dd HH:mm:ss") || "",
+          genTimeFormat(
+            new Date(`${row.dateRange.from} ${row.dateRange.fromHms}` || ""),
+            "yyyy-MM-dd HH:mm:ss",
+            false
+          ) || "",
         end_date:
-          genTimeFormat(new Date(`${row.dateRange.to} ${row.dateRange.toHms}` || ""), "yyyy-MM-dd HH:mm:ss") || "",
+          genTimeFormat(new Date(`${row.dateRange.to} ${row.dateRange.toHms}` || ""), "yyyy-MM-dd HH:mm:ss", false) ||
+          "",
         position: 1,
         link: row.link,
         opening_method: row.opening_method,

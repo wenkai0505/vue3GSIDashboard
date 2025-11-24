@@ -21,7 +21,6 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
-  import { format } from "date-fns"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { useStepper } from "@/hook/useStepper"
   import { AddPromotionItem } from "@/api/promotion"

@@ -2,7 +2,6 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { RECEIVE_STATUS, GIFT_TYPE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
 
 const { genTimeFormat } = useCommon()

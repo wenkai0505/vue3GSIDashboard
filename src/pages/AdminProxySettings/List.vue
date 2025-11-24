@@ -70,7 +70,6 @@
   import { useEnv } from "src/hook/useEnv"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { format } from "date-fns"
   import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()

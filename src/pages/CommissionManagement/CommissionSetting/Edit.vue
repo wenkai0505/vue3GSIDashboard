@@ -511,7 +511,6 @@
   import { getCurrencyList } from "@/api/common"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import { useQueryStore } from "@/stores/queryStore"
-  import { format } from "date-fns"
   import type { GetCommissionSettingList } from "@/api/request.type"
 
   const queryStore = useQueryStore()
@@ -991,9 +990,10 @@
     formData.rebate_rate_config = formatResult
 
     formData.start_at =
-      format(new Date(dateTimeSelector.from || 0), "yyyy-MM-dd") + " " + (dateTimeSelector.fromHms || "")
+      genTimeFormat(new Date(dateTimeSelector.from || 0), "yyyy-MM-dd", false) + " " + (dateTimeSelector.fromHms || "")
 
-    formData.end_at = format(new Date(dateTimeSelector.to || 0), "yyyy-MM-dd") + " " + (dateTimeSelector.toHms || "")
+    formData.end_at =
+      genTimeFormat(new Date(dateTimeSelector.to || 0), "yyyy-MM-dd", false) + " " + (dateTimeSelector.toHms || "")
     // Keep titles as an array
     /*formData.titles = formData.titles.map((title) => ({
       label: title.label,

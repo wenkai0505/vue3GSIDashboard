@@ -5,7 +5,8 @@ import type * as Response from "@/api/response.type"
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/adminAccount"
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
+import { useCommon } from "@/hook/useCommon"
+
 export const getAdminAccount = (params: Request.GetAdminAccount) => {
   const payload = {
     account: params.account,
@@ -66,12 +67,13 @@ export const getAdminAccountPermission = (params: Request.GetAdminAccountPermiss
   })
 
 export const getUserActionLog = (params: Request.GetUserActionLog) => {
+  const { genTimeFormat } = useCommon()
   const payload = {
     username: params.username,
     display_name: params.name,
     page_id: params.pageLog,
-    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     keyword: params.keyword,
     offset: params.offset,
     size: params.size

@@ -3,7 +3,6 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE, EVENT_TYPE, SETTLEMENT_CYCLE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
-import { format } from "date-fns"
 
 const { formatDate, genTimeFormat } = useCommon()
 export const getWarningList = async (params?: Request.getWarningList) => {
@@ -92,7 +91,7 @@ export const getWarningDetail = async (params: Request.getWarningDetail) => {
     member_account: params.memberAccount,
     reason_type: params.reason_type,
     status: params.status,
-    created_at: params.start ? format(new Date(parseInt(params.start)), "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") : ""
+    created_at: params.start ? genTimeFormat(new Date(parseInt(params.start)), "yyyy-MM-dd'T'HH:mm:ss'Z'", false) : ""
   }
 
   return get<Response.BaseList<Response.getWarningDetail>>("warning/setting/log/list", payload, {

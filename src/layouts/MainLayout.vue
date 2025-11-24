@@ -356,7 +356,6 @@
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
-
       const updateLanguage = (newLanguage: any) => {
         selectedLanguage.value = newLanguage
         languageStore.setLanguage(newLanguage)
@@ -403,6 +402,7 @@
               }
             }
           })
+
           .catch((error) => {
             console.log(error)
           })
