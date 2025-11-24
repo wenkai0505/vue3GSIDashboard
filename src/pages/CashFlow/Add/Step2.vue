@@ -92,6 +92,7 @@
               :options="cryptoDropdownList"
               map-options
               class="edit-input no-label q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
             />
           </div>
         </div>
@@ -208,7 +209,10 @@
               />
             </div>
             <div class="row item-center q-mt-md">
-              <q-radio v-model="form.fee_type" :val="2" :label="$t('edit_form.ratio')" class="col-3" />
+              <div>
+                <q-radio v-model="form.fee_type" :val="2" :label="$t('edit_form.ratio')" class="col-3" />
+              </div>
+
               <q-number
                 v-model="form.fee_rate"
                 :options="generalOptions"
@@ -254,6 +258,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -269,6 +274,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -312,6 +318,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -333,6 +340,7 @@
               borderless
               dense
               class="edit-input q-ml-md"
+              :class="inputWidthLimitWithPlaceholder"
               :placeholder="$t('common.please_enter_content')"
             />
           </div>
@@ -416,6 +424,7 @@
         borderless
         dense
         class="edit-input"
+        :class="inputWidthLimitWithPlaceholder"
         :placeholder="t('common.please_enter_content')"
       />
     </q-card-section>
@@ -435,6 +444,7 @@
             borderless
             dense
             class="edit-input"
+            :class="inputWidthLimitWithPlaceholder"
             :placeholder="$t('common.please_enter_content')"
           ></q-input>
         </div>
@@ -486,10 +496,12 @@
   import { LANGUAGE_TYPE } from "src/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
   import type * as Response from "@/api/response.type"
-  import { clone } from "ramda"
+  // import { clone } from "ramda"
   import { useSearch } from "@/hook/useSearch"
   import { genEnumToArray } from "@/stores/queryStore"
   import { watch } from "vue"
+
+  const inputWidthLimitWithPlaceholder = "w-[12.5rem]"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
