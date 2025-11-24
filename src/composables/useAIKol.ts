@@ -1,57 +1,18 @@
 // composables/useAIKol.ts
 import { ref } from "vue"
 import type * as Response from "src/api/response.type"
+import { AI_API_KEY } from "@/utils/constants/aiKolAPIConst"
+import { getBaseUrl, generateSignature } from "src/utils/aiKolUtils"
 
 export function useAIKol() {
-  const API_KEY = "ak_am_Bn7hby4UzNABiRrDw1FqNT8xYSZPhqnH"
-  const API_SECRET = "vcTNhNuCbi6bPuRMkCZlpZE5lms65I9m"
-
   const isLoading = ref(false)
   const kolsExamples = ref<Response.GetKolsExamples>([])
+  const kols = ref<Response.Kol[]>([])
+  const posts = ref<any[]>([])
 
-  // 根據環境選擇 Base URL
-  const getBaseUrl = () => {
-    // 開發環境使用 proxy，生產環境直接連接
-    return import.meta.env.DEV ? "/ai-kol-api" : "https://api.aimate.am"
-  }
+  // --- API 方法 ---
 
-  // --- 內部工具：加密與簽名 ---
-
-  const bufferToHex = (buffer: ArrayBuffer): string => {
-    return Array.from(new Uint8Array(buffer))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("")
-  }
-
-  /**
-   * 產生 HMAC-SHA256 簽名
-   * @param contentBody 對於 POST 是 JSON 字串，對於無參數 GET 是空字串
-   */
-  const generateSignature = async (contentBody: string) => {
-    const timestamp = Math.floor(Date.now() / 1000).toString()
-
-    // 簽名規則：Body內容 + 時間戳
-    // 注意：Python 的 separators=(",", ":") 代表 JSON 無空格
-    const message = contentBody + timestamp
-
-    const encoder = new TextEncoder()
-    const keyData = encoder.encode(API_SECRET)
-    const msgData = encoder.encode(message)
-
-    const cryptoKey = await window.crypto.subtle.importKey("raw", keyData, { name: "HMAC", hash: "SHA-256" }, false, [
-      "sign"
-    ])
-
-    const signatureBuffer = await window.crypto.subtle.sign("HMAC", cryptoKey, msgData)
-
-    return {
-      signature: bufferToHex(signatureBuffer),
-      timestamp
-    }
-  }
-
-  // --- 功能 1: 建立 KOL (POST) ---
-
+  // --- Method 1: 建立 KOL (POST) ---
   const createKol = async (payload: Record<string, any>) => {
     isLoading.value = true
     try {
@@ -68,7 +29,7 @@ export function useAIKol() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-API-Key": API_KEY,
+          "X-API-Key": AI_API_KEY,
           "X-Signature": signature,
           "X-Timestamp": timestamp
         },
@@ -89,8 +50,45 @@ export function useAIKol() {
     }
   }
 
-  // --- 功能 2: 取得範例 (GET) ---
+  // --- Method 2: 列出所有 KOL (GET) ---
+  const listKols = async () => {
+    isLoading.value = true
+    try {
+      const url = `${getBaseUrl()}/api/v1/ai-kol/kols`
 
+      // 1. 準備 Payload (GET 無參數，Body 為空)
+      const bodyStr = ""
+
+      // 2. 產生簽名
+      const { signature, timestamp } = await generateSignature(bodyStr)
+
+      // 3. 發送請求
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "X-API-Key": AI_API_KEY,
+          "X-Signature": signature,
+          "X-Timestamp": timestamp
+        }
+      })
+
+      const resData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(resData.message || `List KOLs Failed: ${response.status}`)
+      }
+
+      kols.value = resData
+      return resData
+    } catch (err: any) {
+      console.error("List KOLs Error:", err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  // --- Method 3: 取得範例 (GET) ---
   const getExamples = async () => {
     isLoading.value = true
 
@@ -108,7 +106,7 @@ export function useAIKol() {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          "X-API-Key": API_KEY,
+          "X-API-Key": AI_API_KEY,
           "X-Signature": signature,
           "X-Timestamp": timestamp
         }
@@ -128,10 +126,94 @@ export function useAIKol() {
     }
   }
 
+  // --- Method 4: 建立貼文 (POST) ---
+  const createPost = async (payload: Record<string, any>) => {
+    isLoading.value = true
+    try {
+      const url = `${getBaseUrl()}/api/v1/ai-kol/posts`
+
+      // 1. 準備 Payload
+      const bodyStr = JSON.stringify(payload)
+
+      // 2. 產生簽名
+      const { signature, timestamp } = await generateSignature(bodyStr)
+
+      // 3. 發送請求
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-API-Key": AI_API_KEY,
+          "X-Signature": signature,
+          "X-Timestamp": timestamp
+        },
+        body: bodyStr
+      })
+
+      const resData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(resData.message || `Create Post Failed: ${response.status}`)
+      }
+
+      return resData
+    } catch (err: any) {
+      console.error("Create Post Error:", err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  // --- Method 5: 列出貼文 (GET) ---
+  const listPosts = async (kolId?: number) => {
+    isLoading.value = true
+    try {
+      const url = kolId ? `${getBaseUrl()}/api/v1/ai-kol/posts?kol_id=${kolId}` : `${getBaseUrl()}/api/v1/ai-kol/posts`
+
+      // 1. 準備 Payload (GET 無參數，Body 為空)
+      const bodyStr = ""
+
+      // 2. 產生簽名
+      const { signature, timestamp } = await generateSignature(bodyStr)
+
+      // 3. 發送請求
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "X-API-Key": AI_API_KEY,
+          "X-Signature": signature,
+          "X-Timestamp": timestamp
+        }
+      })
+
+      const resData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(resData.message || `List Posts Failed: ${response.status}`)
+      }
+
+      posts.value = resData
+      return resData
+    } catch (err: any) {
+      console.error("List Posts Error:", err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   return {
-    isLoading,
-    kolsExamples,
-    getExamples,
-    createKol
+    // Reactive State
+    isLoading, // 載入狀態
+    kolsExamples, // 範例 KOL 列表
+    kols, // 所有 KOL 列表
+    posts, // 貼文列表
+
+    // Methods
+    getExamples, // 取得範例
+    listKols, // 列出所有 KOL
+    createKol, // 建立 KOL
+    createPost, // 建立貼文
+    listPosts // 列出貼文
   }
 }
