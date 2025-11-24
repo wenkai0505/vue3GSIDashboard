@@ -340,11 +340,11 @@
       })
     }
 
-    // 日期區間大於七天
-    if (Number(queryForm.end) - Number(queryForm.start) > 7 * 24 * 60 * 60 * 1000) {
+    // 日期區間不可大於31天
+    if (Number(queryForm.end) - Number(queryForm.start) > 31 * 24 * 60 * 60 * 1000) {
       return $q.notify({
         type: "negative",
-        message: t("common.date_range_cannot_be_greater_than_seven_days"),
+        message: t("common.date_range_cannot_be_greater_than_thirty_days"),
         position: "top",
         timeout: 2000
       })
