@@ -191,7 +191,7 @@
     }
 
     loading.value = true
-    const { search, status, tableData } = useSearch(login)
+    const { search, status, tableData } = useSearch(login())
     await search(sendData)
     loading.value = false
 
