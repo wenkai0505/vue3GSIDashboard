@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-  import { useImage } from "src/hook/useImage"
+  import { useImage } from "@/hook/useImage"
 
   const { svgImg } = useImage()
 </script>

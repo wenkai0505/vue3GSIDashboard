@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
   import { onMounted } from "vue"
-  import { useAIKol } from "src/composables/useAIKol"
+  import { useAIKol } from "@/composables/useAIKol"
   // import BasicSetting from "./components/BasicSetting.vue"
   import NoData from "./components/NoData.vue"
 

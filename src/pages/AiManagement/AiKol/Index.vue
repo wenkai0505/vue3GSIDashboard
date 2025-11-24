@@ -68,6 +68,10 @@
       {
         routerName: "AiKolPostScheduling",
         i18nKey: "menu.ai_kol_post_schedule"
+      },
+      {
+        routerName: "AiKolPostList",
+        i18nKey: "menu.ai_kol_post_schedule"
       }
     ],
     selector: ""

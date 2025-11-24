@@ -391,7 +391,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useImage } from "@/hook/useImage"
-  import { useEnv } from "src/hook/useEnv"
+  import { useEnv } from "@/hook/useEnv"
 
   const { permission } = usePermission()
   const route = useRoute()

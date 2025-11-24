@@ -225,7 +225,7 @@
   import SubPage from "layouts/SubPage/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { getKolDetail, deleteKolPost, updateKolNewStatu } from "@/api/ai"
-  import { useDialog } from "src/hook/useDialog"
+  import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
