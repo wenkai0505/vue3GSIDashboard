@@ -1,4 +1,4 @@
-// composables/useAiMateApi.ts
+// composables/useAIKol.ts
 import { ref } from "vue"
 import type * as Response from "src/api/response.type"
 
@@ -8,6 +8,12 @@ export function useAIKol() {
 
   const isLoading = ref(false)
   const kolsExamples = ref<Response.GetKolsExamples>([])
+
+  // 根據環境選擇 Base URL
+  const getBaseUrl = () => {
+    // 開發環境使用 proxy，生產環境直接連接
+    return import.meta.env.DEV ? "/ai-kol-api" : "https://api.aimate.am"
+  }
 
   // --- 內部工具：加密與簽名 ---
 
@@ -49,7 +55,7 @@ export function useAIKol() {
   const createKol = async (payload: Record<string, any>) => {
     isLoading.value = true
     try {
-      const url = `https://api.aimate.am/api/v1/ai-kol/kols`
+      const url = `${getBaseUrl()}/api/v1/ai-kol/kols`
 
       // 1. 準備 Payload (POST 需要 Body)
       const bodyStr = JSON.stringify(payload)
@@ -89,7 +95,7 @@ export function useAIKol() {
     isLoading.value = true
 
     try {
-      const url = `https://api.aimate.am/api/v1/ai-kol/kols/examples`
+      const url = `${getBaseUrl()}/api/v1/ai-kol/kols/examples`
 
       // 1. 準備 Payload (GET 無參數，Body 為空)
       const bodyStr = ""
