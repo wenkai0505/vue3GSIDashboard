@@ -151,6 +151,12 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   }*/
                 ]
+              },
+              {
+                path: "AiKolPostList",
+                name: "AiKolPostList",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostList/Index.vue"),
+                meta: {}
               }
             ]
           },
