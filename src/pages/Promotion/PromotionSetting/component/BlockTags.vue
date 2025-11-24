@@ -1,5 +1,15 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section
+    v-if="
+      depositTags.length > 0 ||
+      withdrawalTags.length > 0 ||
+      promotionTags.length > 0 ||
+      betTags.length > 0 ||
+      otherTags.length > 0
+    "
+    class="q-pa-md q-ma-md rounded-borders activity-info"
+    style="background-color: #fcf8ff"
+  >
     <!-- 阻擋派發標籤 -->
     <SelectAllOptionGroup
       v-if="depositTags.length > 0"
@@ -37,6 +47,13 @@
       @update:parentValue="handelBlockOtherTags"
       :selectAllLabel="$t('member_tag_type.other')"
     />
+    <SelectAllOptionGroup
+      v-if="aiTags.length > 0"
+      :parentValue="checkTags.ai"
+      :group-options="aiTags"
+      @update:parentValue="handelBlockAiTags"
+      :selectAllLabel="$t('member_tag_type.ai')"
+    />
   </q-card-section>
 </template>
 
@@ -58,12 +75,14 @@
     promotion: number[]
     bet: number[]
     other: number[]
+    ai: number[]
   }>({
     deposit: [],
     withdrawal: [],
     promotion: [],
     bet: [],
-    other: []
+    other: [],
+    ai: []
   })
   const memberTags = reactive<{
     list: Response.MemberTags[]
@@ -126,6 +145,18 @@
     })
   })
 
+  const aiTags = computed(() => {
+    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.AI)
+    return tags.map((e) => {
+      const label = e.name
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })
+  })
+
   const handelBlockDepositTags = (value: number[]) => {
     checkTags.deposit = value
   }
@@ -141,6 +172,9 @@
   const handelBlockOtherTags = (value: number[]) => {
     checkTags.other = value
   }
+  const handelBlockAiTags = (value: number[]) => {
+    checkTags.ai = value
+  }
 
   watch(
     checkTags,
@@ -149,7 +183,8 @@
         newValue.withdrawal,
         newValue.promotion,
         newValue.bet,
-        newValue.other
+        newValue.other,
+        newValue.ai
       )
     },
     { deep: true }
@@ -184,6 +219,9 @@
         }
         if (tag.type === MEMBER_TAG_TYPE.Enums.Other) {
           checkTags.other.push(tag.id)
+        }
+        if (tag.type === MEMBER_TAG_TYPE.Enums.AI) {
+          checkTags.ai.push(tag.id)
         }
       }
     })

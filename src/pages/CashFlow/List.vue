@@ -3,9 +3,9 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div v-if="isAgentMode && permission.edit" class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn class="btns btn-blue" color="main-color" @click="onAdd">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
         <CashFlowTableAgent
@@ -194,6 +194,7 @@
   let catchQueryForm: Request.GetGatewayList
   const onSubmit = async (queryForm: Request.GetGatewayList) => {
     catchQueryForm = queryForm
+    console.log("queryForm", queryForm)
     await search(queryForm)
   }
 

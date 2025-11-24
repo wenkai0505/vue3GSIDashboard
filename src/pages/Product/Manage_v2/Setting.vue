@@ -17,95 +17,103 @@
             @update:model-value="updateLanguage"
           />
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!--  排序  -->
-              <q-td key="sequence" :props="props">
-                <q-number
-                  v-model="props.row.sort"
-                  :options="{
-                    min: 1,
-                    minimumFractionDigits: '0',
-                    precision: '0',
-                    nullValue: '',
-                    separator: ''
-                  }"
-                  dense
-                  outlined
-                  class="sort-input"
-                  @blur="handlePositionInput(props.row)"
-                  placeholder=""
-                />
-              </q-td>
-              <!--  產品代碼 -->
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
-              </q-td>
-              <!--  產品名稱 -->
-              <q-td key="name" :props="props">
-                {{ getGameName(props.row) }}
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!--  排序  -->
+                <q-td key="sequence" :props="props">
+                  <q-number
+                    v-model="props.row.sort"
+                    :options="{
+                      min: 1,
+                      minimumFractionDigits: '0',
+                      precision: '0',
+                      nullValue: '',
+                      separator: ''
+                    }"
+                    dense
+                    outlined
+                    class="sort-input"
+                    @blur="handlePositionInput(props.row)"
+                    placeholder=""
+                  />
+                </q-td>
+                <!--  產品代碼 -->
+                <q-td key="code" :props="props">
+                  {{ props.row.code }}
+                </q-td>
+                <!--  產品名稱 -->
+                <q-td key="name" :props="props">
+                  {{ getGameName(props.row) }}
+                </q-td>
 
-              <!--  產品類型 -->
-              <q-td key="game_type" :props="props">
-                {{ getGameLabel(props.row.game_type) }}
-              </q-td>
-              <!--熱門 -->
-              <q-td key="hot" :props="props">
-                <q-toggle
-                  v-model="props.row.hot"
-                  :disable="!permission.edit"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  @update:model-value="updateProductHots(props.row)"
-                />
-              </q-td>
-              <!--新 -->
-              <q-td key="newly" :props="props">
-                <q-toggle
-                  v-model="props.row.newly"
-                  :disable="!permission.edit"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  @update:model-value="updateProductNewlys(props.row)"
-                />
-              </q-td>
-              <!--入口開關 -->
-              <q-td key="status" :props="props">
-                <q-toggle
-                  v-model="props.row.status"
-                  :disable="!permission.edit"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  @update:model-value="updateProductStatus(props.row)"
-                />
-              </q-td>
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
-                  {{ $t("btn.entrance_image") }}
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!--  產品類型 -->
+                <q-td key="game_type" :props="props">
+                  {{ getGameLabel(props.row.game_type) }}
+                </q-td>
+                <!--熱門 -->
+                <!-- <q-td key="hot" :props="props">
+                  <q-toggle
+                    class="toggle"
+                    size="lg"
+                    v-model="props.row.hot"
+                    :disable="!permission.edit"
+                    color="blue"
+                    :false-value="false"
+                    :true-value="true"
+                    @update:model-value="updateProductHots(props.row)"
+                  />
+                </q-td> -->
+                <!--新 -->
+                <!-- <q-td key="newly" :props="props">
+                  <q-toggle
+                    class="toggle"
+                    size="lg"
+                    v-model="props.row.newly"
+                    :disable="!permission.edit"
+                    color="blue"
+                    :false-value="false"
+                    :true-value="true"
+                    @update:model-value="updateProductNewlys(props.row)"
+                  />
+                </q-td> -->
+                <!--入口開關 -->
+                <q-td key="status" :props="props">
+                  <q-toggle
+                    class="toggle"
+                    size="lg"
+                    v-model="props.row.status"
+                    :disable="!permission.edit"
+                    color="blue"
+                    :false-value="false"
+                    :true-value="true"
+                    @update:model-value="updateProductStatus(props.row)"
+                  />
+                </q-td>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
+                    {{ $t("btn.entrance_image") }}
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
     <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="34.25rem">
@@ -145,7 +153,7 @@
                 />
                 <img :src="getGameDefaultImg()" alt="" class="default-image" @error="setGameDefaultImg" />
               </div>
-              <div class="custom-image-col">
+              <div class="custom-image-col q-pr-sm">
                 <q-radio
                   v-model="dialogData.customImageForm.is_custom_image"
                   :val="true"
@@ -278,20 +286,20 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "hot",
-        label: t("table_header.hot"),
-        field: "hot",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "newly",
-        label: t("table_header.new"),
-        field: "newly",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "hot",
+      //   label: t("table_header.hot"),
+      //   field: "hot",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "newly",
+      //   label: t("table_header.new"),
+      //   field: "newly",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "status",
         label: t("table_header.personnel_switch"),

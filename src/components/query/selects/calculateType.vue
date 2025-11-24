@@ -1,5 +1,8 @@
 <template>
   <!-- 返佣模式 -->
+  <p v-if="dropdownData.list.length">
+    {{ t("table_header.calculate_mode") }}
+  </p>
   <querySelect
     v-if="dropdownData.list.length"
     v-bind="attrs"
@@ -9,7 +12,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('table_header.calculate_mode')"
     :list="dropdownData.list"
   />
 </template>
@@ -19,6 +21,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { CALCULATE_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useI18n } from "vue-i18n"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -32,6 +35,8 @@
   const attrs = useAttrs()
 
   const model = defineModel<string | number | undefined>()
+
+  const { t } = useI18n()
 
   const dropdownData = reactive<{
     list: {

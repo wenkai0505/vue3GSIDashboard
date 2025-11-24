@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.monitoring_type") }}
+  </p>
   <!-- 偵查類型 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.monitoring_type')"
     :list="dropdownData.list"
   />
 </template>
@@ -20,6 +22,9 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { MONITORING_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useI18n } from "vue-i18n"
+
+  const { t } = useI18n()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */

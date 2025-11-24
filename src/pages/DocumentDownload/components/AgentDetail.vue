@@ -2,64 +2,66 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- NO. -->
-              <q-td key="id" :props="props">
-                {{ props.row.id }}
-              </q-td>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- NO. -->
+                <q-td key="id" :props="props">
+                  {{ props.row.id }}
+                </q-td>
 
-              <!-- 類型 -->
-              <q-td key="file_type" :props="props">
-                {{
-                  $t(
-                    DOCUMENTDOWNLOAD_TYPE.I18nKeys[props.row.file_type as DOCUMENTDOWNLOAD_TYPE.Enums] ||
-                      "common.unknow"
-                  )
-                }}
-              </q-td>
-              <!-- 標題 -->
-              <q-td key="title" :props="props" @click="onDetail(props.row)">
-                <q-btn flat fab-mini color="blue">
-                  {{ props.row.title }}
-                </q-btn>
-              </q-td>
+                <!-- 類型 -->
+                <q-td key="file_type" :props="props">
+                  {{
+                    $t(
+                      DOCUMENTDOWNLOAD_TYPE.I18nKeys[props.row.file_type as DOCUMENTDOWNLOAD_TYPE.Enums] ||
+                        "common.unknow"
+                    )
+                  }}
+                </q-td>
+                <!-- 標題 -->
+                <q-td key="title" :props="props" @click="onDetail(props.row)">
+                  <q-btn flat fab-mini color="blue">
+                    {{ props.row.title }}
+                  </q-btn>
+                </q-td>
 
-              <!-- 公告時間 -->
-              <q-td key="time" :props="props">
-                {{ genTimeFormat(props.row.file_start_time) }} ~ {{ genTimeFormat(props.row.file_end_time) }}
-              </q-td>
+                <!-- 公告時間 -->
+                <q-td key="time" :props="props">
+                  {{ genTimeFormat(props.row.file_start_time) }} ~ {{ genTimeFormat(props.row.file_end_time) }}
+                </q-td>
 
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="download" color="secondary" @click="onDownload(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- 功能 -->
+                <q-td key="actions" :props="props">
+                  <q-btn flat fab-mini icon="download" color="secondary" @click="onDownload(props.row)">
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
   <!-- 彈窗 -->
   <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
     <template #label>
-      <div>{{ $t("dialog.file_download") }}</div>
+      <div class="q-pa-md">{{ $t("dialog.file_download") }}</div>
     </template>
     <template #mainContent>
       <!-- 內容 -->
@@ -78,7 +80,7 @@
   <!-- 下載彈窗 -->
   <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail" :loading="detailLoading">
     <template #label>
-      <div>{{ $t("account_management.file_download") }}</div>
+      <div class="q-pa-md">{{ $t("account_management.file_download") }}</div>
     </template>
     <template #mainContent>
       <div>{{ $t("table_header.sure_download_document") }}</div>
@@ -259,5 +261,11 @@
     .icon {
       width: 10px;
     }
+  }
+
+  .table-container {
+    padding: 1rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #fff;
   }
 </style>

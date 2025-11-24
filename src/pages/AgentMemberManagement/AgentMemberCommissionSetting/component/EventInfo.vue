@@ -1,13 +1,13 @@
 <template>
   <div>
     <!-- 前端資訊tabs -->
-    <q-card-section class="q-pb-xs">
-      <div class="row tab-container">
-        <div class="col-7">
+    <q-card-section class="q-pb-xs" style="background-color: rgb(252, 248, 255)">
+      <div class="row tab-container q-col-gutter-md">
+        <div class="col-3">
           <div class="q-pb-lg">{{ $t("query_params.commission_name") }}</div>
           <div class="row q-col-gutter-xl">
             <div class="col-12">
-              <q-input v-model="form.name" square borderless dense class="edit-input" />
+              <q-input bg-color="white" v-model="form.name" square borderless dense class="edit-input" />
             </div>
           </div>
           <!--<q-tabs v-model="language.current" class="justify-start bottom_border">
@@ -28,7 +28,7 @@
             </q-tab-panel>
           </q-tab-panels>-->
         </div>
-        <div class="col-7 q-pt-lg">
+        <div class="col-3">
           <div class="row q-col-gutter-xl">
             <div class="col-12">
               <div class="q-pb-lg">{{ $t("query_params.member_account") }}</div>
@@ -43,6 +43,7 @@
                 input-debounce="0"
                 emit-value
                 map-options
+                bg-color="white"
                 @filter="filterAccount"
                 outlined
                 square
@@ -58,27 +59,8 @@
             </div>
           </div>
         </div>
-      </div>
-    </q-card-section>
-
-    <!-- 活動資訊 -->
-    <q-card-section class="q-pt-s">
-      <div class="row q-col-gutter-md">
-        <!-- 活動日期 -->
-        <!--<div class="col-4">
-          <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
-          <DateTimePicker
-            class="edit-input"
-            label=""
-            :date-time-model="dateTimeSelector"
-            :on-update-date-time="onUpdateDateTime"
-            :with-outlined="false"
-            :with-borderless="true"
-          />
-        </div>-->
-
         <!-- 結算週期 -->
-        <div class="col-12">
+        <div class="col-3">
           <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
           <div class="q-pt-sm">
             <div class="row items-center col-12">
@@ -105,6 +87,7 @@
                   map-options
                   standout="bg-white text-black"
                   rounded
+                  bg-color="white"
                 />
               </div>
             </div>
@@ -113,9 +96,9 @@
             </div>-->
           </div>
         </div>
-        <div class="col-4" v-if="walletSwitch">
+        <div class="col-3" v-if="walletSwitch">
           <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
-          <div class="row q-mt-md">
+          <div class="row q-mt-md col-12">
             <q-select
               v-model="form.wallet_type"
               :options="bounsDropdownList"
@@ -124,11 +107,30 @@
               dense
               emit-value
               map-options
-              standout="bg-white text-black"
+              standout="text-black"
               rounded
+              bg-color="white"
             />
           </div>
         </div>
+      </div>
+    </q-card-section>
+
+    <!-- 活動資訊 -->
+    <q-card-section class="q-pt-s">
+      <div class="row q-col-gutter-md">
+        <!-- 活動日期 -->
+        <!--<div class="col-4">
+          <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
+          <DateTimePicker
+            class="edit-input"
+            label=""
+            :date-time-model="dateTimeSelector"
+            :on-update-date-time="onUpdateDateTime"
+            :with-outlined="false"
+            :with-borderless="true"
+          />
+        </div>-->
       </div>
     </q-card-section>
   </div>
@@ -333,6 +335,7 @@
     border: 0.0625rem solid #c2c2ca;
     border-radius: 0.25rem;
     padding: 0.0313rem 0.625rem;
+    background-color: #fff;
   }
   .preview-image {
     aspect-ratio: 236/132;
@@ -345,9 +348,6 @@
       width: 100%;
       height: auto;
     }
-  }
-  ::v-deep(.q-field__control) {
-    background-color: transparent !important;
   }
   .audit-multiple-container {
     border: 0.0625rem solid #999;

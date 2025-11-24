@@ -1,41 +1,52 @@
 <template>
-  <div class="q-pa-md">
-    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
+  <div class="q-pa-md" style="padding-top: 0">
+    <q-card class="editWrapper_v2 bg-white">
       <q-form>
-        <q-card-section>
-          <div class="text-h5 text-bold text-dark" v-if="type === 'edit'">{{ $t("common.edit_permission") }}</div>
-          <div class="text-h5 text-bold text-dark" v-else>{{ $t("common.copy_permission") }}</div>
+        <q-card-section class="q-pt-lg">
+          <div class="bold h1-bold text-center grey" v-if="type === 'edit'">{{ $t("common.edit_permission") }}</div>
+          <div class="bold h1-bold text-center grey" v-else>{{ $t("common.copy_permission") }}</div>
         </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-6">
-              <q-input v-model="form.name" outlined stack-label :label="$t('table_header.role')" />
+              <p class="h7-bold input-title">{{ $t("table_header.role") }}</p>
+              <q-input
+                v-model="form.name"
+                outlined
+                :placeholder="$t('common.please_enter_content')"
+                class="default-input"
+              />
             </div>
             <div class="col-6">
-              <q-input v-model="form.remark" outlined stack-label :label="$t('table_header.remark')" />
+              <p class="h7-bold input-title">{{ $t("table_header.remark") }}</p>
+              <q-input
+                v-model="form.remark"
+                outlined
+                :placeholder="$t('common.please_enter_content')"
+                class="default-input"
+              />
             </div>
           </div>
         </q-card-section>
-
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div v-for="(item, index) in form.permission_all" :key="item.id" class="col-6">
               <div class="flex-column-top">
                 <div class="custom-box">
-                  <div class="custom-box-label">
+                  <div class="custom-box-label h4-bold bold q-mb-sm">
                     {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
                   </div>
-                  <div class="custom-edit">
+                  <div
+                    class="custom-edit ckeckbox-style grey"
+                    style="padding-right: 0.625rem; margin-bottom: 0.3125rem"
+                  >
                     <q-checkbox
                       v-model="item.editAll"
                       :label="$t('common.edit')"
                       color="main-color"
                       @click="AllToggle(item.id, 'edit')"
                       v-if="showAllCheckbox(item.sub_permission, 'edit')"
+                      class="q-mr-sm"
                     />
                     <q-checkbox
                       v-model="item.viewAll"
@@ -43,6 +54,7 @@
                       color="main-color"
                       @click="AllToggle(item.id, 'view')"
                       v-if="showAllCheckbox(item.sub_permission, 'view')"
+                      class="q-mr-sm"
                     />
                     <q-checkbox
                       v-model="item.exportAll"
@@ -50,33 +62,37 @@
                       color="main-color"
                       @click="AllToggle(item.id, 'export')"
                       v-if="showAllCheckbox(item.sub_permission, 'export')"
+                      class="q-mr-sm"
                     />
                   </div>
                 </div>
               </div>
-              <div class="flex-column">
-                <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
-                  <div class="custom-box-label2">
-                    {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
-                  </div>
-                  <div class="custom-edit">
+              <div class="flex-column ckeckbox-style">
+                <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box2">
+                  <span class="h6-bold">{{
+                    $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow")
+                  }}</span>
+                  <div class="custom-edit grey">
                     <q-checkbox
                       v-if="menu.actions.edit !== undefined"
                       v-model="menu.actions.edit"
                       :label="$t('common.edit')"
                       color="main-color"
+                      class="q-mr-sm"
                     />
                     <q-checkbox
                       v-if="menu.actions.view !== undefined"
                       v-model="menu.actions.view"
                       :label="$t('common.check')"
                       color="main-color"
+                      class="q-mr-sm"
                     />
                     <q-checkbox
                       v-if="menu.actions.export !== undefined"
                       v-model="menu.actions.export"
                       :label="$t('common.export')"
                       color="main-color"
+                      class="q-mr-sm"
                     />
                   </div>
                 </div>
@@ -84,11 +100,7 @@
             </div>
           </div>
         </q-card-section>
-
         <q-card-actions class="q-py-md" align="center">
-          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-            {{ $t("btn.cancel") }}
-          </q-btn>
           <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
@@ -99,7 +111,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted, watch } from "vue"
+  import { ref, reactive, onMounted, watch, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
@@ -151,10 +163,60 @@
     parent_permission: [] as Permission[],
     permission_all: [] as Permission[]
   })
-
+  const menu = {
+    home: [PERMISSION.Enums.A_M_HOME_MANAGEMENT],
+    ai_tools: [PERMISSION.Enums.A_M_AI_MANAGEMENT],
+    cash_flow: [
+      PERMISSION.Enums.A_M_TRANSACTION_MANAGEMENT,
+      PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
+      PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
+      PERMISSION.Enums.A_M_PAYMENT_MANAGEMENT
+    ],
+    member_management: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT],
+    affiliate: [
+      PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT,
+      PERMISSION.Enums.A_M_SHAREHOLDER_MANAGEMENT,
+      PERMISSION.Enums.A_M_COLLABORATION
+    ],
+    promotions: [
+      PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_SIGNUP_MANAGEMENT,
+      PERMISSION.Enums.A_M_REFERRAL_WHEEL_MANAGEMENT,
+      PERMISSION.Enums.A_M_FREE_ROUND_MANAGEMENT,
+      PERMISSION.Enums.A_M_GIFT,
+      PERMISSION.Enums.A_M_REBATE_MANAGEMENT
+    ],
+    records: [
+      PERMISSION.Enums.A_M_HISTORY_MANAGEMENT,
+      PERMISSION.Enums.S_M_STATISTIC_REPORT,
+      PERMISSION.Enums.M_M_STATISTIC_REPORT,
+      PERMISSION.Enums.A_M_STATISTIC_REPORT
+    ],
+    cms: [
+      PERMISSION.Enums.A_M_LAYOUT_SETTINGS,
+      PERMISSION.Enums.A_M_MESSAGE_CENTER,
+      PERMISSION.Enums.S_M_PRODUCT_MANAGEMENT,
+      PERMISSION.Enums.M_M_PRODUCT_MANAGEMENT,
+      PERMISSION.Enums.A_M_PRODUCT_MANAGEMENT
+    ],
+    settings: [
+      PERMISSION.Enums.S_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.M_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.A_M_ACCOUNT_MANAGEMENT,
+      PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT,
+      PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT,
+      PERMISSION.Enums.A_M_WEBSITE_MANAGEMENT
+    ],
+    documents: [
+      PERMISSION.Enums.S_M_FILE_MANAGEMENT,
+      PERMISSION.Enums.M_M_FILE_MANAGEMENT,
+      PERMISSION.Enums.A_M_FILE_MANAGEMENT
+    ]
+  }
   onMounted(() => {
     const id = parseInt(route.params.id as string)
-    const sendData = { name: "", offset: 0, size: 100 }
+    const sendData = { name: "", offset: 0, size: 1000 }
     Promise.all([getAdminAccountPermissionList(sendData), getAdminAccountPermissionDetail({ id })])
       .then(([listResponse, detailResponse]) => {
         // 檢查所有權限列表的结果
@@ -169,6 +231,7 @@
         }
         form.permission_all = listResponse.data.parent_permission
         form.permission_all?.sort((a, b) => a.id - b.id)
+
         /*form.permission_all?.forEach((parent) => {
           parent.editAll = false
           parent.viewAll = false
@@ -194,7 +257,7 @@
           parent.editAll = false
           parent.viewAll = false
           parent.exportAll = false
-
+          parent.sub_permission?.sort((a, b) => a.id - b.id)
           parent.sub_permission = parent.sub_permission?.filter((sub) => {
             if (PERMISSION.I18nKeys[sub.id as PERMISSION.Enums]) {
               if (sub.actions.edit) {
@@ -238,10 +301,29 @@
             })
           }
         })
+
+        Object.entries(menu).forEach(([group, ids]) => {
+          ids.forEach((id) => {
+            const found = form.permission_all?.find((p) => p.id === id)
+            if (found) {
+              found.group = group
+            }
+          })
+        })
       })
       .catch((e: any) => {
-        goBack()
+        //goBack()
       })
+  })
+
+  const groupedPermissionsDisplay = computed(() => {
+    const groups: Record<string, any[]> = {}
+    for (const item of form.permission_all) {
+      const group = item.group || "others"
+      if (!groups[group]) groups[group] = []
+      groups[group].push(item)
+    }
+    return groups
   })
 
   const AllToggle = (id: number, mode: string) => {
@@ -249,11 +331,17 @@
     if (parentPermission) {
       parentPermission.sub_permission.forEach((menu) => {
         if (mode == "edit") {
-          menu.actions.edit = parentPermission.editAll
+          if (Object.hasOwn(menu.actions, "edit")) {
+            menu.actions.edit = parentPermission.editAll
+          }
         } else if (mode == "view") {
-          menu.actions.view = parentPermission.viewAll
+          if (Object.hasOwn(menu.actions, "view")) {
+            menu.actions.view = parentPermission.viewAll
+          }
         } else if (mode == "export") {
-          menu.actions.export = parentPermission.exportAll
+          if (Object.hasOwn(menu.actions, "export")) {
+            menu.actions.export = parentPermission.exportAll
+          }
         }
       })
     }
@@ -270,20 +358,23 @@
     }
   }
 
+  function actionStatus(list: Permission["sub_permission"], action: "edit" | "view" | "export") {
+    const actionAbles = list.filter((e) => e.actions && Object.hasOwn(e.actions, action))
+
+    return actionAbles.length > 0 && actionAbles.every((m) => m.actions![action] === true)
+  }
+
   watch(
     form,
     (newValue, oldValue) => {
       //如果子checkbox都勾選時 要讓全選變true
       newValue.permission_all?.forEach((parent) => {
-        const allEdit = parent.sub_permission.every((menu) => {
-          return menu.actions && menu.actions.edit === true
-        })
-        const allView = parent.sub_permission.every((menu) => {
-          return menu.actions && menu.actions.view === true
-        })
-        const allExport = parent.sub_permission.every((menu) => {
-          return menu.actions && menu.actions.export === true
-        })
+        const sub = parent.sub_permission ?? []
+
+        const allEdit = actionStatus(sub, "edit")
+        const allView = actionStatus(sub, "view")
+        const allExport = actionStatus(sub, "export")
+
         parent.editAll = allEdit
         parent.viewAll = allView
         parent.exportAll = allExport
@@ -349,6 +440,11 @@
       errorMsg("error_msg.please_check_permissions")
       return
     }
+    const targetExport = [PERMISSION.Enums.A_F_USER_ACTION_LOG, PERMISSION.Enums.A_F_FREE_ROUND_SETTING]
+    const targetEdit = [
+      PERMISSION.Enums.A_M_WEBSITE_ANALYTICS_MANAGEMENT,
+      PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL
+    ]
 
     const sendData = {
       id: parseInt(id),
@@ -356,6 +452,14 @@
       remark: form.remark,
       permission: permission
     }
+    sendData.permission.forEach((item) => {
+      if (targetExport.includes(item.sub_permission_id)) {
+        delete item.actions.export
+      }
+      if (targetEdit.includes(item.sub_permission_id)) {
+        delete item.actions.edit
+      }
+    })
 
     const apiFunc = type === "edit" ? updateAdminAccountPermissionDetail : addAdminAccountPermission
     const { search, status } = useSearch(apiFunc)
@@ -435,42 +539,56 @@
   .flex-column {
     display: flex;
     flex-direction: column;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
-  }
-  .flex-column-top {
-    display: flex;
-    flex-direction: column;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
   }
 
   .custom-box-label {
-    font-family: Noto Sans TC;
-    font-size: 14px;
-    font-weight: 500;
-    /*margin-bottom: 12px;*/
+    line-height: 20px;
+    letter-spacing: 0em;
+    text-align: left;
+    color: #086eff;
   }
 
   .custom-box {
     border: none;
     border-radius: 0px;
-    margin-bottom: 4px;
-    padding: 2px 8px;
     text-align: left;
-    cursor: pointer;
-    padding-top: 7px;
-    padding-bottom: 7px;
-    padding-left: 15px;
-    border-bottom: 1px solid #c2c2ca;
+    border-bottom: 1px solid #e5e5e5;
     align-items: center;
     display: flex;
     justify-content: space-between;
   }
-  .custom-box:last-child {
+
+  .custom-box2 {
+    border: none;
+    border-radius: 0px;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px;
+  }
+
+  .custom-box:last-child,
+  .custom-box2:last-child {
     border-bottom: none;
   }
   .enable {
     border: 1px solid #c2c2ca;
     border-radius: 6px;
     padding-right: 20px;
+  }
+  .group-box {
+    padding: 1rem;
+  }
+
+  .group-title {
+    font-weight: bold;
+    color: #555;
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.5rem;
   }
 </style>

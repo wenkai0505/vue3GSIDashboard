@@ -143,18 +143,12 @@
         form.value.reward,
         form.value.reward[0].free_round_setting[0]
       )
-      const freeRoundSettingItem = {
-        bet_per_line: form.value.reward[0].free_round_setting[0].bet_per_line,
-        channel_code: form.value.reward[0].free_round_setting[0].channel_code,
-        integration_id: form.value.reward[0].free_round_setting[0].integration_id,
-        currency_id: form.value.reward[0].free_round_setting[0].currency_id,
-        game_code: form.value.reward[0].free_round_setting[0].game_code,
-        product_code: form.value.reward[0].free_round_setting[0].product_code,
-        rounds: parseInt(form.value.reward[0].free_round_setting[0].rounds),
-        begin_date: form.value.reward[0].free_round_setting[0].begin_date,
-        end_date: form.value.reward[0].free_round_setting[0].end_date
-      }
-      form.value.reward[0].free_round_setting[0] = freeRoundSettingItem
+      // 确保所有字段类型正确，直接修改原对象
+      form.value.reward[0].free_round_setting[0].bet_per_line =
+        form.value.reward[0].free_round_setting[0].bet_per_line || "0"
+      form.value.reward[0].free_round_setting[0].total_bet_amount =
+        form.value.reward[0].free_round_setting[0].total_bet_amount || "0"
+      form.value.reward[0].free_round_setting[0].rounds = form.value.reward[0].free_round_setting[0].rounds.toString()
       form.value.reward[0].type = 2
       form.value.reward[0].condition = form.value.reward[0].condition
       console.log("form.value.reward", form.value.reward[0])
@@ -171,6 +165,7 @@
           )
           form.value.reward.length = 1
         }
+        console.log("form.value", form.value)
         await search(form.value)
         if (status.value) {
           $q.notify({

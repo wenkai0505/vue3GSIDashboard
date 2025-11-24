@@ -3,10 +3,6 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
-            {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
-          </q-btn>
           <q-select
             v-model="currentCurrency"
             :options="queryStore.currencyList"
@@ -14,144 +10,176 @@
             dense
             emit-value
             map-options
-            color="primary"
-            class="q-ml-md"
+            class="q-mr-sm currency-select"
             style="min-width: 4.6875rem"
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="handleCurrency"
             :loading="spinShow"
           />
+          <q-btn @click="onAdd" v-if="permission.edit" class="btns btn-blue q-mr-sm">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
+            {{ $t("btn.add") }}
+          </q-btn>
           <q-btn
-            outline
-            color="main-color"
             :label="$t('btn.batch_enable')"
-            class="q-ml-md"
+            class="q-mr-sm btns btn-green"
             v-if="permission.edit"
             @click="onBatch(1)"
           />
           <q-btn
-            outline
-            color="red"
             :label="$t('btn.batch_disable')"
-            class="q-ml-md"
+            class="q-mr-sm btns btn-pink"
             v-if="permission.edit"
             @click="onBatch(2)"
           />
-          <q-btn outline color="main-color" @click="onExport" class="q-ml-md">
+          <q-space />
+          <q-btn @click="onExport" class="q-ml-md btns btn-export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
             {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
         </div>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            class="table_v2"
+          >
+            <template v-slot:header="props">
+              <table-header-sort
+                :columns="props.cols"
+                :orderType="orderType"
+                :sortType="sortType"
+                @sort-update="handleSortClick"
+              />
+            </template>
+            <template #body="props">
+              <q-tr>
+                <!-- 會員帳號 -->
+                <q-td key="account" :props="props">
+                  {{ props.row.account }}
+                </q-td>
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template v-slot:header="props">
-            <table-header-sort
-              :columns="props.cols"
-              :orderType="orderType"
-              :sortType="sortType"
-              @sort-update="handleSortClick"
-            />
-          </template>
-          <template #body="props">
-            <q-tr>
-              <!-- 會員帳號 -->
-              <q-td key="account" :props="props">
-                {{ props.row.account }}
-              </q-td>
+                <!-- 活躍狀態 -->
+                <q-td key="active_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
+                  {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
+                </q-td>
+                <!-- 身份 -->
+                <q-td key="identity" :props="props">
+                  {{
+                    props.row.identity === IDENTITY.Enums.MEMBER
+                      ? $t("common.member")
+                      : props.row.identity === IDENTITY.Enums.AGENT
+                      ? $t("common.agent")
+                      : "-"
+                  }}
+                </q-td>
 
-              <!-- 活躍狀態 -->
-              <q-td key="active_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
-                {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
-              </q-td>
+                <!-- 推薦人 -->
+                <q-td key="ref_account" :props="props">
+                  {{ props.row.ref_account || "-" }}
+                </q-td>
 
-              <!-- 推薦人 -->
-              <q-td key="ref_account" :props="props">
-                {{ props.row.ref_account || "-" }}
-              </q-td>
+                <!-- 會員層級 -->
+                <q-td key="member_level" :props="props"> {{ getLevel(props.row.member_level) }} </q-td>
 
-              <!-- 會員層級 -->
-              <q-td key="member_level" :props="props"> {{ getLevel(props.row.member_level) }} </q-td>
+                <!-- 餘額 -->
+                <q-td key="balance" :props="props"> {{ getBalance(props.row.wallets) }} </q-td>
 
-              <!-- 餘額 -->
-              <q-td key="balance" :props="props"> {{ getBalance(props.row.wallets) }} </q-td>
+                <!-- 額度 -->
+                <q-td key="remaining_agent_quota" :props="props">
+                  <span
+                    v-if="props.row.identity === IDENTITY.Enums.AGENT"
+                    style="display: block; color: #2196f3; cursor: pointer"
+                    @click="onQuota(props.row)"
+                  >
+                    {{ getRemainingAgentQuota(props.row.wallets) }}
+                  </span>
+                  <span v-else>
+                    {{ getRemainingAgentQuota(props.row.wallets) }}
+                  </span>
+                </q-td>
 
-              <!-- 會員標籤 -->
-              <q-td key="labels" :props="props">
-                {{ props.row.labels }}
-              </q-td>
-              <!-- 遊戲場地 -->
-              <q-td key="gaming_site" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
-                {{ getGameSite(props.row.gaming_site) }}
-              </q-td>
-              <!-- 排除會員標籤 -->
-              <q-td key="self_exclusion_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
-                {{
-                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
-                }}
-              </q-td>
-              <!-- 最後登入 -->
-              <q-td key="last_login" :props="props">
-                {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
-              </q-td>
+                <!-- 會員標籤 -->
+                <q-td key="labels" :props="props">
+                  {{ props.row.labels }}
+                </q-td>
+                <!-- 遊戲場地 -->
+                <q-td key="gaming_site" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
+                  {{ getGameSite(props.row.gaming_site) }}
+                </q-td>
+                <!-- 排除會員標籤 -->
+                <q-td key="self_exclusion_status" :props="props" v-if="agent_code === 'anip' || agent_code === 'fp1a'">
+                  {{
+                    props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
+                  }}
+                </q-td>
+                <!-- 最後登入 -->
+                <q-td key="last_login" :props="props">
+                  {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
+                </q-td>
 
-              <!-- 註冊時間 -->
-              <q-td key="created_at" :props="props">
-                {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
-              </q-td>
-              <!-- 啟/停用 -->
-              <q-td key="enabled" :props="props">
-                <q-toggle
-                  v-model="props.row.enabled"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  keep-color
-                  :disable="!permission.edit"
-                  @update:model-value="updateStatus(props.row)"
-                />
-              </q-td>
+                <!-- 註冊時間 -->
+                <q-td key="created_at" :props="props">
+                  {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
+                </q-td>
+                <!-- 啟/停用 -->
+                <q-td key="enabled" :props="props">
+                  <q-toggle
+                    v-model="props.row.enabled"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
+                    :false-value="false"
+                    :true-value="true"
+                    keep-color
+                    :disable="!permission.edit"
+                    @update:model-value="updateStatus(props.row)"
+                  />
+                </q-td>
 
-              <!-- 帳號凍結 -->
-              <q-td key="block" :props="props">
-                <q-toggle
-                  v-model="props.row.block"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  keep-color
-                  :disable="true"
-                />
-              </q-td>
+                <!-- 帳號凍結 -->
+                <q-td key="block" :props="props">
+                  <q-toggle
+                    v-model="props.row.block"
+                    class="toggle"
+                    color="blue"
+                    size="lg"
+                    :false-value="false"
+                    :true-value="true"
+                    keep-color
+                    :disable="true"
+                  />
+                </q-td>
 
-              <!-- 編輯 -->
-              <q-td key="actions" :props="props">
-                <q-btn
-                  flat
-                  fab-mini
-                  icon="settings"
-                  color="secondary"
-                  @click="onAction(props.row)"
-                  :disable="!permission.edit"
-                >
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
+                <!-- 編輯 -->
+                <q-td key="actions" :props="props">
+                  <q-btn
+                    flat
+                    fab-mini
+                    icon="edit"
+                    class="edit_pen"
+                    @click="onAction(props.row)"
+                    :disable="!permission.edit"
+                  >
+                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                  </q-btn>
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -170,8 +198,10 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
+  import { injectStrict } from "@/utils/injectTyped"
+  import { EventBusKey } from "@/symbols"
 
-  import { ERROR_CODE, ACTIVE_STATUS_TYPE } from "@/utils/constants"
+  import { ERROR_CODE, ACTIVE_STATUS_TYPE, IDENTITY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -195,6 +225,7 @@
   import { useExport } from "@/hook/useExport"
 
   const $q = useQuasar()
+  const eventbus = injectStrict(EventBusKey)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   const currencyStore = useCurrencyStore()
@@ -280,6 +311,7 @@
   interface Wallet {
     currency_id: number
     balance: number
+    remaining_agent_quota: number
   }
   const { t } = useI18n()
 
@@ -315,6 +347,7 @@
     baseConfig.useDatePicker = true
     baseConfig.usePhone = true
     baseConfig.useUid = true
+    baseConfig.useIdentity = true
 
     return baseConfig
   })
@@ -361,7 +394,7 @@
     }
   */
 
-  const allColumnsMap: Record<string, QTableProps["columns"][number]> = {
+  const allColumnsMap: Record<string, any> = {
     account: {
       name: "account",
       label: t("table_header.member_account"),
@@ -383,6 +416,13 @@
       sortable: false,
       align: "center"
     },
+    identity: {
+      name: "identity",
+      label: t("table_header.identity"),
+      field: "identity",
+      sortable: false,
+      align: "center"
+    },
     member_level: {
       name: "member_level",
       label: t("table_header.member_level"),
@@ -395,6 +435,13 @@
       label: t("common.balance"),
       field: "balance",
       sortable: siteStore.isCredit,
+      align: "center"
+    },
+    remaining_agent_quota: {
+      name: "remaining_agent_quota",
+      label: t("table_header.quota"),
+      field: "remaining_agent_quota",
+      sortable: false,
       align: "center"
     },
     labels: { name: "labels", label: t("table_header.member_tag"), field: "labels", sortable: false, align: "center" },
@@ -442,9 +489,11 @@
     const columnOrder = [
       "account",
       ...(showSpecialColumns ? ["active_status"] : []),
+      "identity",
       "ref_account",
       "member_level",
       "balance",
+      "remaining_agent_quota",
       "labels",
       ...(showSpecialColumns ? ["gaming_site", "self_exclusion_status"] : []),
       "last_login",
@@ -454,7 +503,7 @@
       ...(permission.value.edit ? ["actions"] : [])
     ]
 
-    return columnOrder.map((name) => allColumnsMap[name])
+    return columnOrder.map((name) => allColumnsMap[name]).filter((col) => col !== undefined)
   })
 
   const router = useRouter()
@@ -466,6 +515,21 @@
         id: row.id
       }
     })
+  }
+
+  const onQuota = async (row: MemberItem) => {
+    router
+      .push({
+        name: "AgentQuota"
+      })
+      .then(() => {
+        setTimeout(() => {
+          eventbus.emit("handleIncreaseAgentQuota", {
+            account: row.account,
+            currencyId: currentCurrency.value
+          })
+        }, 500)
+      })
   }
 
   function onAdd() {
@@ -492,6 +556,11 @@
   function getBalance(wallets: Wallet[]) {
     const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
     return moneyFormat(format?.balance) || ""
+  }
+
+  function getRemainingAgentQuota(wallets: Wallet[]) {
+    const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
+    return moneyFormat(format?.remaining_agent_quota) || ""
   }
 
   function getGameSite(gameSiteId: number) {

@@ -3,50 +3,54 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
+          <q-btn class="btns btn-blue" color="main-color" @click="onAdd" v-if="permission.edit">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-markup-table square>
-          <thead class="bg-success">
-            <tr>
-              <th v-for="item in tableColumn">{{ item.label }}</th>
-            </tr>
-          </thead>
-          <VueDraggableNext
-            class="drag-container"
-            :list="tableData"
-            tag="tbody"
-            :disabled="disabledDrag"
-            @end="onDragEnd"
-          >
-            <tr v-for="item in tableData">
-              <td>
-                {{ item.campaign_no }}
-              </td>
-              <td>
-                {{ genTimeFormat(item.period_start_at, "yyyy-MM-dd", false) }} -
-                {{ genTimeFormat(item.period_end_at, "yyyy-MM-dd") }}
-              </td>
-              <td>{{ $t(REWARD_TYPE.I18nKeys[item.payout_method as REWARD_TYPE.Enums] || "common.unknow") }}</td>
-              <td>
-                {{ $t(PROGRESS_STATUS.I18nKeys[item.status as PROGRESS_STATUS.Enums] || "common.unknow") }}
-              </td>
-              <td>{{ item.updated_by_username }}</td>
-              <td v-if="permission.edit">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
-              </td>
-            </tr>
-          </VueDraggableNext>
-          <!-- 查無資料 -->
-          <template v-if="!tableData.length">
-            <tr>
-              <td colspan="8" class="text-center">{{ $t("common.no_data") }}</td>
-            </tr>
-            <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
-          </template>
-        </q-markup-table>
+        <div class="table-container">
+          <q-markup-table square>
+            <thead class="bg-success">
+              <tr>
+                <th v-for="item in tableColumn">{{ item.label }}</th>
+              </tr>
+            </thead>
+            <VueDraggableNext
+              class="drag-container"
+              :list="tableData"
+              tag="tbody"
+              :disabled="disabledDrag"
+              @end="onDragEnd"
+            >
+              <tr v-for="item in tableData">
+                <td>
+                  {{ item.campaign_no }}
+                </td>
+                <td>
+                  {{ item.period_start_at.slice(0, 10) }} -
+                  {{ item.period_end_at.slice(0, 10) }}
+                </td>
+                <td>{{ $t(REWARD_TYPE.I18nKeys[item.payout_method as REWARD_TYPE.Enums] || "common.unknow") }}</td>
+                <td>
+                  {{ $t(PROGRESS_STATUS.I18nKeys[item.status as PROGRESS_STATUS.Enums] || "common.unknow") }}
+                </td>
+                <td>{{ item.updated_by_username }}</td>
+                <td v-if="permission.edit">
+                  <q-btn flat fab-mini color="blue" class="q-mr-xs" @click="onAction(item)">
+                    <q-icon class="q-mr-xs" size="xs" name="edit" />
+                  </q-btn>
+                </td>
+              </tr>
+            </VueDraggableNext>
+            <!-- 查無資料 -->
+            <template v-if="!tableData.length">
+              <tr>
+                <td colspan="8" class="text-center">{{ $t("common.no_data") }}</td>
+              </tr>
+              <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+            </template>
+          </q-markup-table>
+        </div>
       </template>
     </query>
   </div>
@@ -252,4 +256,6 @@
 
 <style lang="scss" scoped>
   @import "@/css/dragTable.scss";
+
+
 </style>

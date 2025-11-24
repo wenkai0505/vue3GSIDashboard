@@ -6,28 +6,11 @@
           <div class="col-12 col-md-6">
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
               <div class="q-mx-auto text-center q-pa-lg logoWrapper" v-if="!siteLoading">
-                <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
+                <q-img class="logo" :src="loginLogoImgBlack(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
                 <q-img class="logo" :src="webSiteLogo" v-else />
               </div>
 
               <h5 class="col-12 text-center text-bold q-mt-none q-mb-md">{{ $t("btn.login") }}</h5>
-
-              <!-- 代理ID -->
-              <q-input
-                ref="agentIdRef"
-                v-model.trim="formData.agentId"
-                outlined
-                dense
-                :placeholder="$t('common.please_enter_agent_id')"
-                lazy-rules
-                color="primary"
-                class="col-12 q-mb-xs"
-                :rules="[rules.required()]"
-              >
-                <template #prepend>
-                  <q-icon name="group" color="primary" />
-                </template>
-              </q-input>
 
               <!-- 帳號 -->
               <q-input
@@ -107,6 +90,7 @@
   import { useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import { useEnvInfoStore } from "src/stores/envStore"
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
@@ -141,8 +125,6 @@
         return "unknownWrapper"
     }
   })
-
-  const agentIdRef = ref()
   const accountRef = ref()
   const passwordRef = ref()
   const recaptchaRef = ref()
@@ -150,15 +132,16 @@
   const webSiteTitle = ref("")
   const webSiteLogo = ref("")
   const { envData } = useEnv()
+  const { envInfo } = useEnvInfoStore()
+  const localAgentCode = computed(() => (process.env.NODE_ENV === "development" ? envInfo.agentCode : undefined))
 
   const formData = reactive({
     account: "",
     password: "",
-    recaptcha: "",
-    agentId: ""
+    recaptcha: ""
   })
 
-  const { loginLogoImg } = useImage()
+  const { loginLogoImgBlack } = useImage()
 
   const loading = ref(false)
   const siteLoading = ref(true)
@@ -166,17 +149,11 @@
   const onSubmit = async () => {
     // const userInfoStore = useUserInfoStore()
     // let { userInfo } = storeToRefs(store)
-    agentIdRef.value.validate()
     accountRef.value.validate()
     passwordRef.value.validate()
     recaptchaRef.value.validate()
 
-    if (
-      agentIdRef.value.hasError ||
-      accountRef.value.hasError ||
-      passwordRef.value.hasError ||
-      recaptchaRef.value.hasError
-    ) {
+    if (accountRef.value.hasError || passwordRef.value.hasError || recaptchaRef.value.hasError) {
       return $q.notify({
         color: "red-5",
         textColor: "white",
@@ -189,12 +166,11 @@
     const sendData: LoginData = {
       username: formData.account,
       password: formData.password,
-      agent_code: formData.agentId,
       otp_code: formData.recaptcha
     }
 
     loading.value = true
-    const { search, status, tableData } = useSearch(login)
+    const { search, status, tableData } = useSearch(login({ agentCode: localAgentCode.value || undefined }))
     await search(sendData)
     loading.value = false
 
@@ -202,7 +178,7 @@
       sessionStorage.setItem("publicToken", tableData.value.accessToken)
       sessionStorage.setItem("account", formData.account)
       sessionStorage.setItem("userID", tableData.value.userID)
-      userInfo.setAgentId(formData.agentId)
+      userInfo.setAgentId(tableData.value.agentCode)
       router.push({ name: "Dashboard" })
     }
 
@@ -218,12 +194,10 @@
   }
 
   const onReset = () => {
-    formData.agentId = ""
     formData.account = ""
     formData.password = ""
     formData.recaptcha = ""
 
-    agentIdRef.value.resetValidation()
     accountRef.value.resetValidation()
     passwordRef.value.resetValidation()
     recaptchaRef.value.resetValidation()

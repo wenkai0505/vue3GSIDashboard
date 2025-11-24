@@ -22,10 +22,10 @@
 
         <LevelAmount />
         <q-card-actions class="q-mt-xl q-py-md" align="center">
-          <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
+          <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" @click="onCancel">
             {{ $t("btn.cancel") }}
           </q-btn>
-          <q-btn color="main-color" class="btnSubmit col-3" size="20px" :loading="isLoading" @click="onSubmit">{{
+          <q-btn color="main-color" class="btnSubmit col-3" :loading="isLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
         </q-card-actions>

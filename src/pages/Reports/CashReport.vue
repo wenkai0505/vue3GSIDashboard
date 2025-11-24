@@ -142,4 +142,9 @@
   ::v-deep(.q-table__sort-icon) {
     opacity: 1;
   }
+  :deep(.table-total) {
+    &.q-tr {
+      background-color: #fff9e8 !important;
+    }
+  }
 </style>

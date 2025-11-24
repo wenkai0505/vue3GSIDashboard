@@ -1,109 +1,115 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template v-slot:mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="amber-9" @click="onAdd('deposit')" v-if="permission.edit">
+          <q-btn @click="onAdd('deposit')" v-if="permission.edit" class="btns btn-green q-mr-sm">
+            <q-icon class="q-mr-xs" size="xs" name="savings" />
             {{ $t("btn.manual_deposit") }}
-            <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>
-
-          <q-btn outline color="pink-6" class="q-ml-md" @click="onAdd('Withdraw')" v-if="permission.edit">
+          <q-btn @click="onAdd('Withdraw')" v-if="permission.edit" class="btns btn-pink">
+            <q-icon class="q-mr-xs" size="xs" name="money_off" />
             {{ $t("btn.manual_withdraw") }}
-            <q-icon class="q-ml-xs" size="xs" name="money_off" />
+          </q-btn>
+          <q-space />
+          <q-btn @click="onExport" class="q-ml-md btns btn-export" v-if="permission.export">
+            <q-icon class="q-mr-xs" size="xs" name="archive" />
+            {{ $t("btn.export") }}
           </q-btn>
         </div>
+        <div class="table-white-bg">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="trans_code"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 調整類型 -->
+                <q-td key="action_type" :props="props">
+                  {{ t(QUOTA_TYPE.I18nKeys[props.row.action_type as QUOTA_TYPE.Enums]) }}
+                </q-td>
+                <!-- 會員帳號 -->
+                <q-td key="account" :props="props">
+                  {{ props.row.account }}
+                </q-td>
 
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="trans_code"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- 調整類型 -->
-              <q-td key="action_type" :props="props">
-                {{ t(QUOTA_TYPE.I18nKeys[props.row.action_type as QUOTA_TYPE.Enums]) }}
-              </q-td>
-              <!-- 會員帳號 -->
-              <q-td key="account" :props="props">
-                {{ props.row.account }}
-              </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{
+                    props.row.wallet_type
+                      ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                      : "-"
+                  }}
+                </q-td>
 
-              <q-td key="wallet_type" :props="props">
-                {{
-                  props.row.wallet_type
-                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
-                    : "-"
-                }}
-              </q-td>
+                <!-- 幣別 -->
+                <q-td key="currency_id" :props="props">
+                  {{
+                    store.currencyList
+                      .find((item) => item.value === props.row.currency_id)
+                      ?.label.replace("currency.", "")
+                  }}
+                </q-td>
 
-              <!-- 幣別 -->
-              <q-td key="currency_id" :props="props">
-                {{
-                  store.currencyList
-                    .find((item) => item.value === props.row.currency_id)
-                    ?.label.replace("currency.", "")
-                }}
-              </q-td>
+                <!-- 異動金額 -->
+                <q-td key="amount" :props="props">
+                  {{ moneyFormat(props.row.amount, 2) }}
+                </q-td>
 
-              <!-- 異動金額 -->
-              <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount, 2) }}
-              </q-td>
+                <!-- 稽核 -->
+                <q-td key="audit_amount" :props="props" v-if="!siteStore.isCredit">
+                  {{ moneyFormat(props.row.audit_amount) }}
+                </q-td>
 
-              <!-- 稽核 -->
-              <q-td key="audit_amount" :props="props" v-if="!siteStore.isCredit">
-                {{ moneyFormat(props.row.audit_amount) }}
-              </q-td>
+                <!-- 異動原因 -->
+                <q-td key="reason_id" :props="props">
+                  {{
+                    QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]
+                      ? $t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums])
+                      : ""
+                  }}
+                </q-td>
+                <!-- 備註 -->
+                <q-td key="remark" :props="props">
+                  {{ props.row.remark }}
+                </q-td>
+                <!-- 異動時間 -->
+                <q-td key="created_at" :props="props">
+                  {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
+                </q-td>
+                <!-- 操作人 -->
+                <q-td key="updated_by" :props="props">
+                  {{ props.row.updated_by }}
+                </q-td>
+              </q-tr>
+            </template>
 
-              <!-- 異動原因 -->
-              <q-td key="reason_id" :props="props">
-                {{
-                  QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]
-                    ? $t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums])
-                    : ""
-                }}
-              </q-td>
-              <!-- 備註 -->
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
-              </q-td>
-              <!-- 異動時間 -->
-              <q-td key="created_at" :props="props">
-                {{ props.row.created_at ? genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") : "-" }}
-              </q-td>
-              <!-- 操作人 -->
-              <q-td key="updated_by" :props="props">
-                {{ props.row.updated_by }}
-              </q-td>
-            </q-tr>
-          </template>
-
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm column no_data">
+                <img src="~assets/images/common/nodata.png" class="q-pt-lg" />
+                <p class="bold h5-bold q-mt-sm">{{ $t("common.no_data") }}</p>
+              </div>
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
 
   <!-- 編輯彈窗 -->
   <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+    <template #label>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title">{{ $t("table_header.order_number") }} {{ dialogData.edit.trans_code }}</div>
+      </div>
+    </template>
     <template #mainContent>
       <div class="row q-col-gutter-md">
-        <div class="col-12 q-mb-sm">
-          <div class="q-pb-md q-pt-md">{{ $t("table_header.order_number") }} {{ dialogData.edit.trans_code }}</div>
-          <q-card-section style="padding: 0">
-            <q-separator />
-          </q-card-section>
-        </div>
-
         <!--會員帳號-->
         <div class="col-12">
           <!--<q-select
@@ -276,68 +282,75 @@
 
   <!-- 新增彈窗 -->
   <dialog-comp v-model="addDialog" :configs="dialogConfigs.add">
+    <template #label>
+      <div class="q-card__section q-card__section--vert">
+        <div class="dialog_title" v-if="dialogData.add.type === 'deposit'">{{ $t("btn.manual_deposit") }}</div>
+        <div class="dialog_title" v-else>{{ $t("btn.manual_withdraw") }}</div>
+      </div>
+    </template>
     <template #mainContent>
-      <div class="row q-col-gutter-md">
-        <div class="col-12 q-mb-sm">
-          <div v-if="dialogData.add.type === 'deposit'" class="q-pb-md q-pt-md">{{ $t("btn.manual_deposit") }}</div>
-          <div v-else class="q-pb-md q-pt-md">{{ $t("btn.manual_withdraw") }}</div>
-          <q-card-section style="padding: 0">
-            <q-separator />
-          </q-card-section>
-        </div>
+      <div class="items-baseline q-mb-md">
         <div class="col-12">
-          <q-btn :outline="quotaModes !== 'single'" color="amber-9" @click="changeMode('single')">
+          <q-btn :outline="quotaModes !== 'single'" color="amber-9" @click="changeMode('single')" class="btns">
             {{ $t("btn.single_adjustment") }}
           </q-btn>
-          <q-btn :outline="quotaModes !== 'batch'" color="amber-9" class="q-ml-md" @click="changeMode('batch')">
+          <q-btn :outline="quotaModes !== 'batch'" color="amber-9" class="q-ml-md btns" @click="changeMode('batch')">
             {{ $t("btn.batch_adjustment") }}
           </q-btn>
         </div>
-        <!--上傳檔案-->
-        <div class="col-12" v-if="quotaModes === 'batch'">
+      </div>
+      <div class="items-baseline q-mb-md" v-if="quotaModes === 'batch'">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("btn.please_select_file") }}</div>
+        <div class="col-12 col-sm-9">
           <q-file
             ref="fileInput"
             outlined
             bottom-slots
             v-model="memberListCsv"
-            :label="$t('btn.please_select_file')"
             max-files="1"
             accept=".csv"
             @update:model-value="handleFileUpload"
+            class="default-input"
           >
             <template v-slot:append>
               <q-btn round dense flat icon="add" @click="triggerFileUpload" />
             </template>
           </q-file>
         </div>
-        <div
-          class="col-12"
-          style="height: 200px; overflow-y: auto"
-          v-if="quotaModes === 'batch' && csvResultData.length > 0"
-        >
-          <q-table
-            square
-            hide-pagination
-            :rows-per-page-options="[0]"
-            :rows="csvResultData"
-            :columns="csvColumn"
-            row-key="member_account"
-            table-header-class="bg-success"
-          >
-            <template #body="props">
-              <q-tr :props="props">
-                <q-td key="member_account" :props="props"> {{ props.row.member_account }} </q-td>
-                <q-td key="results" :props="props">
-                  <q-icon v-if="props.row.results" name="check" color="green" size="20px" />
-                  <q-icon v-else name="close" color="red" size="20px" />
-                </q-td>
-              </q-tr>
-            </template>
-          </q-table>
-        </div>
+      </div>
 
-        <!--會員帳號-->
-        <div class="col-12" v-if="quotaModes === 'single'">
+      <div
+        class="col-12"
+        style="height: 200px; overflow-y: auto"
+        v-if="quotaModes === 'batch' && csvResultData.length > 0"
+      >
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="csvResultData"
+          :columns="csvColumn"
+          row-key="member_account"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr :props="props">
+              <q-td key="member_account" :props="props"> {{ props.row.member_account }} </q-td>
+              <q-td key="results" :props="props">
+                <q-icon v-if="props.row.results" name="check" color="green" size="20px" />
+                <q-icon v-else name="close" color="red" size="20px" />
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
+
+      <!--會員帳號-->
+      <div class="items-baseline q-mb-md" v-if="quotaModes === 'single'">
+        <div class="col-12 col-sm-3 dialog_title2">
+          {{ $t("query_params.member_account") }}<span class="required-dot"></span>
+        </div>
+        <div class="col-12 col-sm-12">
           <q-select
             v-model="dialogData.add.member_id"
             :options="accountOption"
@@ -350,86 +363,98 @@
             @filter="filterAccount"
             @input-value="setAccount"
             @update:model-value="getMemberInfo('add')"
-            :label="`* ${$t('query_params.member_account')}`"
             outlined
+            class="default-input"
           />
         </div>
+      </div>
 
-        <div class="col-12" v-if="dialogMemberData[0].id !== 0 && quotaModes === 'single'">
-          <q-table
-            square
-            hide-pagination
-            :rows="dialogMemberData"
-            :columns="dialogAccountColumn"
-            row-key="trans_code"
-            table-header-class="bg-success"
-          >
-            <template #body="props">
-              <q-tr>
-                <!-- 會員層級 -->
-                <q-td key="member_level" :props="props"> {{ getLevel(props.row.member_level) }} </q-td>
-                <!-- 啟/停用 -->
-                <q-td key="enable" :props="props">
-                  <span v-if="props.row.enable == 1">{{ $t("common.enable") }}</span>
-                  <span v-else>{{ $t("common.disable") }}</span>
-                </q-td>
-                <!--會員標籤-->
-                <q-td key="member_tag" :props="props">
-                  <div class="q-pt-md">
-                    <p v-for="(item, Index) in props.row.member_tag" :key="item.id">
-                      {{ item.name }}
-                    </p>
-                  </div>
-                </q-td>
-                <!--會員姓名-->
-                <q-td key="fullname" :props="props">
-                  <span>{{ props.row.fullname }}</span>
-                </q-td>
-              </q-tr>
-            </template>
-          </q-table>
-        </div>
-        <!--錢包類型-->
-        <!-- <div class="col-12">
+      <div class="col-12 q-mb-md" v-if="dialogMemberData[0].id !== 0 && quotaModes === 'single'">
+        <q-table
+          square
+          hide-pagination
+          :rows="dialogMemberData"
+          :columns="dialogAccountColumn"
+          row-key="trans_code"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <!-- 會員層級 -->
+              <q-td key="member_level" :props="props"> {{ getLevel(props.row.member_level) }} </q-td>
+              <!-- 啟/停用 -->
+              <q-td key="enable" :props="props">
+                <span v-if="props.row.enable == 1">{{ $t("common.enable") }}</span>
+                <span v-else>{{ $t("common.disable") }}</span>
+              </q-td>
+              <!--會員標籤-->
+              <q-td key="member_tag" :props="props">
+                <div class="q-pt-md">
+                  <p v-for="(item, Index) in props.row.member_tag" :key="item.id">
+                    {{ item.name }}
+                  </p>
+                </div>
+              </q-td>
+              <!--會員姓名-->
+              <q-td key="fullname" :props="props">
+                <span>{{ props.row.fullname }}</span>
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
+      <!--錢包類型-->
+      <!-- <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("query_params.wallet_type") }}</div>
+        <div class="col-12 col-sm-12">
           <q-select
             v-model="dialogData.add.wallet_type"
             :options="dropdownData.walletList"
             emit-value
-            :label="`* ${$t('query_params.wallet_type')}`"
             map-options
             outlined
+            class="default-input"
           />
-        </div>-->
-        <!-- 幣別 -->
-        <div class="col-12">
+        </div>
+      </div> -->
+
+      <!-- 幣別 -->
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("common.currency") }}<span class="required-dot"></span></div>
+        <div class="col-12 col-sm-12">
           <q-select
             v-if="store.currencyList.length"
             v-model="dialogData.add.currency_id"
             :options="store.currencyList"
             emit-value
-            :label="`* ${$t('common.currency')}`"
             map-options
             outlined
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)"
+            class="default-input"
           />
           <div class="q-mt-md q-ml-xs" v-if="quotaModes === 'single'">
             {{ $t("common.current_balance") }} : {{ balance }}
           </div>
         </div>
+      </div>
 
-        <!-- 異動原因 -->
-        <div class="col-12">
+      <!-- 異動原因 -->
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">
+          {{ $t("table_header.modify_reason") }}<span class="required-dot"></span>
+        </div>
+        <div class="col-12 col-sm-12">
           <q-select
             v-if="dialogData.add.type === 'deposit'"
             v-model="dialogData.add.reason_id"
             :options="dropdownData.modifyReason"
             :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
             emit-value
-            :label="`* ${$t('table_header.modify_reason')}`"
             map-options
             outlined
             @update:model-value="changeReason"
+            class="default-input"
           />
           <q-select
             v-else
@@ -443,32 +468,42 @@
             @update:model-value="changeReason"
           />
         </div>
-        <!-- 異動金額 -->
-        <div class="col-12">
+      </div>
+
+      <!-- 異動金額 -->
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">
+          {{ $t("table_header.modify_amount") }}<span class="required-dot"></span>
+        </div>
+        <div class="col-12 col-sm-12">
           <q-input
             v-model.trim="dialogData.add.amount"
-            type="text"
-            class=""
+            type="number"
             outlined
-            :label="`* ${$t('table_header.modify_amount')}`"
             @update:modelValue="handleAmountChange"
+            class="default-input"
           />
         </div>
+      </div>
 
-        <!-- 稽核倍數 -->
-        <div class="col-12" v-if="dialogData.add.type === 'deposit' && !siteStore.isCredit">
+      <!-- 稽核倍數 -->
+      <div class="items-baseline q-mb-md" v-if="dialogData.add.type === 'deposit' && !siteStore.isCredit">
+        <div class="col-12 col-sm-3 dialog_title2">
+          {{ $t("edit_form.audit_multiple") }}<span class="required-dot"></span>
+        </div>
+        <div class="col-12 col-sm-12">
           <q-input
             v-model.trim="dialogModifyData[0].audit_multiple"
-            type="text"
-            class=""
+            type="number"
             outlined
-            :label="`* ${$t('edit_form.audit_multiple')}`"
             @update:modelValue="handleAmountChange"
+            class="default-input"
           />
         </div>
+      </div>
 
-        <!--活動-->
-        <!-- <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
+      <!--活動-->
+      <!-- <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
           <q-select
             v-model="dialogData.add.promotion_id"
             :options="dropdownData.promotions"
@@ -479,7 +514,7 @@
             @update:model-value="getPromotionInfo()"
           />
         </div>-->
-        <!--後端尚有BUG 先隱藏
+      <!--後端尚有BUG 先隱藏
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.amount_of_payment") }} : {{ turnover }}</div>
         </div>
@@ -487,51 +522,48 @@
           <div class="q-mt-md q-ml-xs">{{ $t("common.withdrawal_audit") }} : {{ audit_turnover }}</div>
         </div>-->
 
-        <!-- 備註 -->
-        <div class="col-12">
-          <q-input
-            v-model.trim="dialogData.add.remark"
-            type="text"
-            class=""
-            outlined
-            :label="`${$t('table_header.remark')}`"
-          />
+      <!-- 備註 -->
+      <div class="items-baseline q-mb-md">
+        <div class="col-12 col-sm-3 dialog_title2">{{ $t("table_header.remark") }}</div>
+        <div class="col-12 col-sm-12">
+          <q-input v-model.trim="dialogData.add.remark" type="text" outlined class="default-input" />
         </div>
-        <div class="col-12 q-mb-sm dialog" v-if="dialogData.add.type === 'deposit'">
-          <q-card-section style="padding: 0">
-            <q-separator />
-          </q-card-section>
-          <div class="q-pb-md q-pt-md">{{ $t("btn.modify_detail") }}</div>
+      </div>
 
-          <q-table
-            square
-            hide-pagination
-            :rows="dialogModifyData"
-            :columns="dialogModifyColumn"
-            row-key="id"
-            table-header-class="bg-success"
-          >
-            <template #body="props">
-              <q-tr>
-                <q-td key="deposit_project" :props="props"> {{ props.row.deposit_project }} </q-td>
-                <q-td key="deposits" :props="props"> {{ props.row.deposits }} </q-td>
-                <q-td key="audit_multiple" :props="props" v-if="!siteStore.isCredit">
-                  {{ props.row.audit_multiple === "" ? 0 : props.row.audit_multiple }}
-                </q-td>
-                <q-td key="audit" :props="props" v-if="!siteStore.isCredit">
-                  {{ moneyFormat(props.row.audit, 2) }}
-                </q-td>
-              </q-tr>
-            </template>
-            <template #bottom-row="props">
-              <q-tr :props="props">
-                <q-td v-for="col in dialogModifyColumn" :key="col.name">
-                  {{ isTotalColumn(col.name) ? moneyFormat(sumTotal(col.name), 2) : $t("common.total") }}
-                </q-td>
-              </q-tr>
-            </template>
-          </q-table>
-        </div>
+      <div class="col-12 q-mb-sm dialog" v-if="dialogData.add.type === 'deposit'">
+        <q-card-section style="padding: 0">
+          <q-separator />
+        </q-card-section>
+        <div class="q-pb-md q-pt-md">{{ $t("btn.modify_detail") }}</div>
+
+        <q-table
+          square
+          hide-pagination
+          :rows="dialogModifyData"
+          :columns="dialogModifyColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td key="deposit_project" :props="props"> {{ props.row.deposit_project }} </q-td>
+              <q-td key="deposits" :props="props"> {{ props.row.deposits }} </q-td>
+              <q-td key="audit_multiple" :props="props" v-if="!siteStore.isCredit">
+                {{ props.row.audit_multiple === "" ? 0 : props.row.audit_multiple }}
+              </q-td>
+              <q-td key="audit" :props="props" v-if="!siteStore.isCredit">
+                {{ moneyFormat(props.row.audit, 2) }}
+              </q-td>
+            </q-tr>
+          </template>
+          <template #bottom-row="props">
+            <q-tr :props="props">
+              <q-td v-for="col in dialogModifyColumn" :key="col.name">
+                {{ isTotalColumn(col.name) ? moneyFormat(sumTotal(col.name), 2) : $t("common.total") }}
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
       </div>
     </template>
   </dialog-comp>
@@ -604,7 +636,6 @@
     }
     baseConfig.useQuotaModifyReason = true
     baseConfig.useDatePicker = true
-    baseConfig.useExport = true
 
     return baseConfig
   })
@@ -875,7 +906,6 @@
   const { permission } = usePermission()
 
   onMounted(async () => {
-    queryConfigs.useExport = permission.value.export
     await store.getMemberLevel()
     //await store.getCurrencyList()
     //取得異動原因
@@ -934,8 +964,8 @@
         position: "top",
         timeout: 300
       })
-      closeAddLoading()
     }
+    closeAddLoading()
   }
   const handleParseError = (error: Papa.ParseError) => {
     console.error("Error parsing CSV:", error.message)
@@ -1018,7 +1048,7 @@
   }
   async function handleAdd() {
     let amount = 0
-    let auditRate
+    let auditRate = 0
     if (dialogData.add.type === "deposit") {
       amount = getTotalAudit()
       auditRate = dialogModifyData.value[0].audit_multiple ? dialogModifyData.value[0].audit_multiple : 0
@@ -1034,8 +1064,8 @@
       audit_rate: auditRate,
       promotion_id: dialogData.add.promotion_id,
       remark: dialogData.add.remark,
-      //wallet_type: dialogData.add.wallet_type,
-      wallet_type: 1, //1119收到通知 先隱藏錢包
+      wallet_type: dialogData.add.wallet_type,
+      //wallet_type: 1, //1119收到通知 先隱藏錢包
       member_account_list: csvResultData.value
         .filter((item: { member_account: string; results: number }) => item.results !== 0)
         .map((item: { member_account: string; results: number }) => item.member_account)
@@ -1051,6 +1081,7 @@
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
+
     openAddLoading()
     /*let res
     if (quotaModes.value === "single") {
@@ -1316,6 +1347,10 @@
 
   //金額輸入計算
   const handleAmountChange = () => {
+    dialogModifyData.value[0].audit_multiple =
+      dialogModifyData.value[0].audit_multiple < 0 ? 0 : dialogModifyData.value[0].audit_multiple
+    dialogData.add.amount = dialogData.add.amount < 0 ? 0 : dialogData.add.amount
+
     dialogModifyData.value[0].deposits = dialogData.add.amount || 0
     dialogModifyData.value[0].audit =
       (dialogModifyData.value[0].deposits * dialogModifyData.value[0].audit_multiple) | 0
@@ -1375,9 +1410,9 @@
   }
 
   // 匯出
-  const onExport = async (params: MemberQuotaList) => {
+  const onExport = async () => {
     const { search } = useSearch(getQuotaExport)
-    await search(params)
+    await search(catchQueryForm)
   }
   function getLevel(memberLevel: number) {
     for (const item of store.memberLevel) {

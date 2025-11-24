@@ -1,6 +1,6 @@
 <template>
   <!-- 優惠金額設定 -->
-  <q-card-section class="q-pb-xs">
+  <q-card-section class="edit_area_bg p-3 q-ma-md">
     <div class="text-subtitle2 text-bold">{{ $t("edit_form.siscount_amount_setting") }}</div>
     <!-- 固定金額 -->
     <q-radio

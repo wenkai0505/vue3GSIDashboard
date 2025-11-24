@@ -1,8 +1,8 @@
 <template>
   <div>
-    <q-btn @click="toggleNotification" :ripple="false" round flat color="grey">
-      <q-icon v-if="notificationStatus" name="volume_up" size="sm" />
-      <q-icon v-else name="volume_off" size="sm" />
+    <q-btn @click="toggleNotification" :ripple="false" unelevated text-color="white" size="md" class="q-pa-sm sound">
+      <q-icon v-if="notificationStatus" name="volume_up" />
+      <q-icon v-else name="volume_off" />
     </q-btn>
     <audio ref="audioRef" :src="getAudioSrc()"></audio>
     <audio ref="wariningAudioRef" :src="warining"></audio>
@@ -116,3 +116,18 @@
     start()
   })
 </script>
+
+<style lang="scss">
+  .sound {
+    border-radius: 8px;
+    width: 26px;
+    height: 26px;
+    min-height: unset;
+    background: rgba(148, 192, 254, 1) !important;
+    i {
+      font-size: 16px !important;
+      line-height: 0px;
+      height: unset !important;
+    }
+  }
+</style>

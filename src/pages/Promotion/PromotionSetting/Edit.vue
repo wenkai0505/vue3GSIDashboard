@@ -7,10 +7,9 @@
       <q-form>
         <EventInfo>
           <template #title>
-            <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
+            <div class="text-h5 text-center text-bold text-grey-9">{{ $t("edit_form.promotion_edit_title") }}</div>
           </template>
         </EventInfo>
-        <q-separator class="q-my-md" />
         <!-- TODO:各種優惠不同介面，自行引入模塊 -->
         <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus && form.show_component">
           <BlockTags />
@@ -29,10 +28,10 @@
         </div>
 
         <q-card-actions class="q-mt-xl q-py-md" align="center">
-          <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
+          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
             {{ $t("btn.cancel") }}
           </q-btn>
-          <q-btn color="main-color" class="btnSubmit col-3" size="20px" :loading="isLoading" @click="onSubmit">{{
+          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
         </q-card-actions>
@@ -300,6 +299,10 @@
     if (form.value.prize_type === PRIZE_TYPE.Enums.FREE_GAME) {
       form.value.reward.length = 1
       form.value.reward[0].free_round_setting[0].rounds = parseInt(form.value.reward[0].free_round_setting[0].rounds)
+      form.value.reward[0].free_round_setting[0].total_bet_amount =
+        form.value.reward[0].free_round_setting[0].total_bet_amount || "0"
+      form.value.reward[0].free_round_setting[0].bet_per_line =
+        form.value.reward[0].free_round_setting[0].bet_per_line || "0"
     }
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {

@@ -1,4 +1,7 @@
 <template>
+  <p v-if="dropdownData.list.length">
+    {{ t("query_params.self_exclusion_status") }}
+  </p>
   <!-- 状态冻结/非冻结 -->
   <querySelect
     v-if="dropdownData.list.length"
@@ -10,7 +13,6 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.self_exclusion_status')"
     :list="dropdownData.list"
   />
 </template>
@@ -20,6 +22,9 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { SELF_EXCLUSION_STATUS } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useI18n } from "vue-i18n"
+
+  const { t } = useI18n()
 
   const props = defineProps({
     /** 栏位名称 (必须与 v-model 栏位名称一致才能匹配上 route.query) */

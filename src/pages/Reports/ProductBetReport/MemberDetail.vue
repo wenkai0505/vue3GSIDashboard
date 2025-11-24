@@ -1,8 +1,14 @@
 <template>
   <div class="q-pa-md">
     <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn class="btns q-ml-xs btn-export" @click="() => onExport()">
+            <q-icon size="xs" name="archive" />
+            {{ $t("btn.export") }}
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -120,7 +126,6 @@
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
       baseConfig.useWalletType = true
     }
-    baseConfig.useExport = true
 
     return baseConfig
   })

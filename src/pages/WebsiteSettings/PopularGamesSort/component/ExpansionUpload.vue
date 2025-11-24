@@ -5,11 +5,9 @@
         <VueDraggableNext class="drag-container" :list="productForm" tag="tbody" @end="onDragEnd">
           <q-list class="rounded-borders" v-for="(item, key) in productForm">
             <q-expansion-item
-              header-class="text-white"
               group="group"
               expand-icon-toggle
               expand-separator
-              expand-icon-class="text-white"
               class="main-color q-mt-md"
             >
               <template #header>
@@ -185,7 +183,7 @@
   }
 
   .main-color {
-    background: #6e39cb !important;
+    background: #EFF7FF !important;
   }
   .drag-container {
     opacity: 1 !important;
@@ -205,5 +203,9 @@
     .save {
       align-items: center;
     }
+  }
+
+  :deep(.q-expansion-item__container) {
+    color: #086EFF !important;
   }
 </style>

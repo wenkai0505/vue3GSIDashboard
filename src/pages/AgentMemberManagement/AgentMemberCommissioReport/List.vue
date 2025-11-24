@@ -2,69 +2,71 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="commission_name" :props="props">
-                <span
-                  v-if="props.row.next_level_member_count > 0"
-                  class="text-blue cursor-pointer"
-                  @click="onAction(props.row)"
-                  >{{ props.row.commission_name }}</span
-                >
-                <span v-else>{{ props.row.commission_name }}</span>
-              </q-td>
-              <q-td key="next_level_member_count" :props="props">
-                {{ props.row.next_level_member_count }}
-              </q-td>
-              <q-td key="limit" :props="props">
-                {{ props.row.limit }}
-              </q-td>
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
-              </q-td>
-              <q-td key="next_level_total_bet" :props="props">
-                {{ props.row.next_level_total_bet }}
-              </q-td>
-              <q-td key="next_level_total_valid_bet" :props="props">
-                {{ props.row.next_level_total_valid_bet }}
-              </q-td>
-              <q-td key="next_level_total_profit" :props="props">
-                {{ props.row.next_level_total_profit }}
-              </q-td>
-              <q-td key="total_member_count" :props="props">
-                {{ props.row.total_member_count }}
-              </q-td>
-              <q-td key="total_bet" :props="props">
-                {{ props.row.total_bet }}
-              </q-td>
-              <q-td key="total_valid_bet" :props="props">
-                {{ props.row.total_valid_bet }}
-              </q-td>
-              <q-td key="total_profit" :props="props">
-                {{ props.row.total_profit }}
-              </q-td>
-            </q-tr>
-          </template>
+        <div class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="commission_name" :props="props">
+                  <span
+                    v-if="props.row.next_level_member_count > 0"
+                    class="text-blue cursor-pointer"
+                    @click="onAction(props.row)"
+                    >{{ props.row.commission_name }}</span
+                  >
+                  <span v-else>{{ props.row.commission_name }}</span>
+                </q-td>
+                <q-td key="next_level_member_count" :props="props">
+                  {{ props.row.next_level_member_count }}
+                </q-td>
+                <q-td key="limit" :props="props">
+                  {{ props.row.limit }}
+                </q-td>
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
+                </q-td>
+                <q-td key="next_level_total_bet" :props="props">
+                  {{ props.row.next_level_total_bet }}
+                </q-td>
+                <q-td key="next_level_total_valid_bet" :props="props">
+                  {{ props.row.next_level_total_valid_bet }}
+                </q-td>
+                <q-td key="next_level_total_profit" :props="props">
+                  {{ props.row.next_level_total_profit }}
+                </q-td>
+                <q-td key="total_member_count" :props="props">
+                  {{ props.row.total_member_count }}
+                </q-td>
+                <q-td key="total_bet" :props="props">
+                  {{ props.row.total_bet }}
+                </q-td>
+                <q-td key="total_valid_bet" :props="props">
+                  {{ props.row.total_valid_bet }}
+                </q-td>
+                <q-td key="total_profit" :props="props">
+                  {{ props.row.total_profit }}
+                </q-td>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>

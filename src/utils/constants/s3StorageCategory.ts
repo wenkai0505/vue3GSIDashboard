@@ -9,5 +9,8 @@ export enum Enums {
   cms = "cms",
 
   /** 站點驗證檔 */
-  site_verification = "site_verification"
+  site_verification = "site_verification",
+
+  /** 會員公告  */
+  announcement = "announcement"
 }

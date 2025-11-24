@@ -1,20 +1,17 @@
 <template>
-  <div class="q-pl-md q-pt-md q-pr-md">
+  <div class="">
     <SubPage action-label-i18n-key="btn.edit" />
   </div>
 
-  <div class="q-pa-md">
-    <q-card class="q-pa-md memberLevelSettingsWrapper">
-      <q-card-section>
-        <div class="text-h6 text-bold">{{ $t("common.edit_member_level") }}</div>
+  <div class="q-pa-md" style="padding-top: 0">
+    <q-card class="editWrapper_v2 bg-white">
+      <q-card-section class="q-pt-lg">
+        <div class="bold h1-bold text-center grey">{{ $t("common.edit_member_level") }}</div>
       </q-card-section>
+
       <q-card-section>
-        <q-separator />
-      </q-card-section>
-      <q-card-section>
-        <div class="text-bold q-mb-md text-left">*{{ $t("table_header.level_name") }}</div>
         <div class="row q-col-gutter-md">
-          <div class="col-12 col-sm languageTabsWrapper">
+          <div class="col-12 languageTabsWrapper">
             <q-tabs
               v-model="language.current"
               dense
@@ -54,8 +51,8 @@
               </q-tab-panel>
             </q-tab-panels>
           </div>
-          <div class="col-12 col-sm q-col-gutter-md avatarWrapper">
-            <div class="label text-left">{{ $t("common.vip_avatar") }}</div>
+          <div class="col-12 col-sm-4 q-col-gutter-md avatarWrapper">
+            <div class="h7-bold">{{ $t("common.vip_avatar") }}</div>
             <div class="row q-pt-none" style="padding-top: 0.3125rem; align-items: center; display: flex">
               <div class="q-mr-md avatarImg">
                 <PreviewImage
@@ -81,29 +78,18 @@
               </div>
             </div>
           </div>
-          <div class="row items-center" v-if="!siteStore.isCredit">
-            <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+          <div class="col-6 col-sm-6" v-if="!siteStore.isCredit">
+            <div class="h7-bold">{{ $t("table_header.number_of_withdrawals") }}</div>
             <div class="col">
-              <q-input
-                v-model.number="form.withdraw_count"
-                outlined
-                dense
-                hide-bottom-space
-                style="max-width: 10rem"
-                class="text-center q-mb-md"
-              >
-                <template #before>
-                  <q-btn round dense flat icon="remove" @click="addRatio(-1)" />
-                </template>
-
-                <template #after>
-                  <q-btn round dense flat icon="add" @click="addRatio(1)" />
-                </template>
-              </q-input>
+              <div class="row items-center no-wrap audit-multiple-container">
+                <q-btn size="md" square flat @click="addRatio(-1)" class="q-left">-</q-btn>
+                <q-input v-model.number="form.withdraw_count" borderless class="default-input audit-multiple" />
+                <q-btn size="md" square flat @click="addRatio(1)" class="q-right">+</q-btn>
+              </div>
             </div>
           </div>
-          <div class="col-12 col-sm">
-            <div class="label text-left">{{ $t("table_header.remark") }}</div>
+          <div class="col-12 col-sm-12">
+            <div class="h7-bold">{{ $t("table_header.remark") }}</div>
             <q-input
               v-model="form.remark"
               outlined
@@ -122,18 +108,20 @@
         <q-separator />
       </q-card-section>
       <q-card-section>
-        <div class="row q-col-gutter-md">
+        <div class="row q-col-gutter-md" style="max-width: 63.75rem">
           <!-- 晉級設置 -->
-          <div class="col-6 q-mb-md">
-            <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
-            <div class="row items-center" v-if="!siteStore.isCredit">
-              <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
+          <div class="col-12 q-mb-md">
+            <div class="h4-bold bold grey q-mb-sm">{{ $t("common.promotion_settings") }}</div>
+            <div class="h7-bold" v-if="!siteStore.isCredit">
+              {{ $t("table_header.promotion_calculation_method") }}
+            </div>
+            <div class="row items-center q-mb-sm" v-if="!siteStore.isCredit">
               <q-option-group
                 v-model="form.promotion_type"
                 :options="levelUpTags"
                 color="primary"
-                class="row q-mb-md"
                 :disable="isDefault"
+                class="q-radio-style"
               />
             </div>
             <div style="display: flex; justify-content: space-between">
@@ -168,6 +156,7 @@
                         borderless
                         :placeholder="$t('common.please_enter_content')"
                         :disable="isDefault"
+                        class="default-input"
                       />
                     </q-td>
 
@@ -183,6 +172,7 @@
                         borderless
                         :placeholder="$t('common.please_enter_content')"
                         :disable="isDefault"
+                        class="default-input"
                       />
                     </q-td>
                   </tr>
@@ -218,6 +208,7 @@
                         outline
                         borderless
                         :placeholder="$t('common.no_statistics')"
+                        class="default-input"
                       />
                     </q-td>
 
@@ -232,6 +223,7 @@
                         outline
                         borderless
                         :placeholder="$t('common.no_statistics')"
+                        class="default-input"
                       />
                     </q-td>
                   </tr>
@@ -268,6 +260,7 @@
                       outline
                       borderless
                       :placeholder="$t('common.please_enter_content')"
+                      class="default-input"
                     />
                   </q-td>
                 </tr>
@@ -279,15 +272,10 @@
       </q-card-section>
 
       <q-card-actions class="row q-gutter-md item-center justify-center">
-        <q-btn style="min-width: 12rem" outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
-        <q-btn
-          style="min-width: 12rem"
-          :label="$t('btn.check')"
-          color="primary"
-          :loading="loading"
-          class="q-ml-md"
-          @click="onSubmit"
-        />
+        <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
+          {{ $t("btn.cancel") }}
+        </q-btn>
+        <q-btn color="main-color" class="btnSubmit" :loading="loading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
       </q-card-actions>
     </q-card>
   </div>
@@ -612,11 +600,14 @@
   .tip {
     margin: 0.4rem 0 1.7rem 0;
   }
-  ::v-deep(.q-table thead th) {
-    border-right: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
-    border-bottom: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
-  }
+
   .avatarImg {
     background: #fff !important;
+    max-width: 50px;
+  }
+  .audit-multiple {
+    ::v-deep(.q-field__native) {
+      text-align: center !important;
+    }
   }
 </style>

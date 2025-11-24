@@ -1,22 +1,31 @@
 <template>
-  <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
+  <q-splitter v-model="splitterModel" horizontal separator-class="hidden" class="q-pa-md">
+    <!-- <template class="bg-white"> -->
     <template #before>
       <div v-if="!route.meta.disableTabs" class="q-px-md">
-        <div v-if="gameTypeTabs.list.length && gameTypeTabs.selector">
-          <q-tabs v-model="gameTypeTabs.selector" indicator-color="main" class="text-grey game-type-tabs">
+        <div v-if="gameTypeTabs.list.length && gameTypeTabs.selector" class="q-px-md">
+          <q-tabs
+            v-model="gameTypeTabs.selector"
+            dense
+            active-color="black"
+            active-bg-color="light-blue-1"
+            indicator-color="light-blue-1"
+            class="text-grey game-type-tabs"
+          >
             <q-tab
               v-for="tab in gameTypeTabs.list"
               :key="tab.gameType"
               :name="tab.gameTypeId"
               :label="tab.i18nKey"
+              content-class="q-px-xs tabLabel rounded-borders"
               @click="changeGameType(tab.gameTypeId)"
             />
           </q-tabs>
         </div>
-        <div v-if="supplierTabs.list.length && supplierTabs.selector">
+        <div v-if="supplierTabs.list.length && supplierTabs.selector" class="q-pa-sm bg-light-blue-1 sub-tabs">
           <q-tabs
             v-model="supplierTabs.selector"
-            class="q-pt-md text-grey bg-transparent"
+            class="text-grey bg-white tabsWrapper"
             content-class="tabsMenu"
             indicator-color="transparent"
             active-color="white"
@@ -41,6 +50,7 @@
     <template #after v-if="gameTypeTabs.selector && supplierTabs.selector">
       <BannerTable :position="3" :gameCode="gameTypeTabs.selector" :productCode="supplierTabs.selector" />
     </template>
+    <!-- </template> -->
   </q-splitter>
 </template>
 
@@ -118,6 +128,11 @@
 
 <style lang="scss" scoped>
   @import "../../../css/_variable.sass";
+
+  .tabsWrapper {
+    border-radius: 1.5rem;
+    padding: 0;
+  }
   .tabsMenu {
     .tabItem {
       border-radius: 1.5rem;
@@ -129,13 +144,35 @@
       justify-content: flex-start;
       padding-left: 0.5rem;
       .q-tab {
-        padding-left: 0;
-        padding-right: 0;
-        margin-right: 1rem;
-      }
-      .q-tab--active {
-        color: $mainColor;
+        padding-top: 0;
+        padding-bottom: 0;
+        border-radius: 10px 10px 0 0;
+        border-top: 1px solid #f0f2f5;
+        border-left: 1px solid #f0f2f5;
+        border-right: 1px solid #f0f2f5;
+        &--active {
+          border: none;
+        }
       }
     }
+  }
+
+  .q-splitter {
+    &:before {
+      content: ""; /* 必須設置內容 */
+      position: absolute; /* 絕對定位 */
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: white; /* 設定包圍空間的背景色 */
+      border-radius: 10px;
+      z-index: -1; /* 確保偽元素在內容下方 */
+      margin: 0 16px; /* 調整大小以包括 padding */
+    }
+  }
+
+  .sub-tabs {
+    border-radius: 10px 10px 0 0;
   }
 </style>

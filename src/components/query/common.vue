@@ -1,11 +1,31 @@
 <template>
   <div>
-    <div class="row q-mb-md custom-hide">
+    <div class="row column q-mb-md custom-hide bg-white q-pa-md bg-shadow">
+      <div style="z-index: 2" v-if="useVisibleBtn">
+        <div class="row items-center justify-between full-width" :class="{ 'q-mb-md': visible }">
+          <!-- 靠左 -->
+          <div class="q-mb-none blod h2-bold grey">
+            <p v-if="useVisibleTitle">{{ t(route.meta.breadcrumb[0].i18nKey) }}</p>
+          </div>
+
+          <!-- 靠右 -->
+          <q-btn fab-mini flat size="xs" class="q-px-md visible_btn" @click="store.toggleVisible">
+            {{ $t(`common.${visible ? "hide_filter" : "show_filter"}`) }}
+            <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
+          </q-btn>
+        </div>
+      </div>
       <q-form ref="formRef" class="col queryForm">
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
             <template v-for="config in Object.keys(configs)">
-              <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
+              <div
+                v-if="selectFields.includes(getComponentName(config))"
+                :class="[
+                  initialEveryColumnClass,
+                  { hidden: route.name === 'TeamAgentReport' && store.currencyList.length === 1 }
+                ]"
+              >
                 <dynamicComponent
                   :hide-bottom-space="true"
                   :componentName="getComponentName(config)"
@@ -26,7 +46,7 @@
                   />
                 </div>
               </div>
-              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3">
+              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper col-12 col-sm-4 col-md-4 col-lg-3">
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
@@ -39,11 +59,12 @@
               </div>
               <div
                 v-else-if="config === 'useDatePickerSingle'"
-                class="datePickerWrapper col-12 col-sm-6 col-md-6 col-lg-3"
+                class="datePickerWrapper col-12 col-sm-4 col-md-4 col-lg-3"
               >
+                <p>{{ configs.customDateTimeLabelI18nKey || t("common.select_date") }}</p>
                 <DateTimePickerSingle
+                  :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
-                  :label="`${$t('common.select_date')}`"
                   :with-dense="true"
                   :useTimePicker="false"
                   :on-update-date-time="onUpdateDateTime"
@@ -52,7 +73,7 @@
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
               <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-3 q-flex">
-                <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
+                <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" />
               </div>
               <!-- 複選日期類型(申請日期/核准日期) -->
               <div v-else-if="config === 'useMultiDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
@@ -61,12 +82,20 @@
                   v-model="queryForm.multiDateType"
                   :options="dateTypeList"
                   color="primary"
+                  class="row column"
                   inline
                   type="checkbox"
                 />
               </div>
               <div v-else-if="config === 'useBetReportDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
-                <q-option-group v-model="queryForm.dateType" :options="betDateTypeList" color="primary" inline />
+                <q-option-group
+                  v-model="queryForm.dateType"
+                  :options="betDateTypeList"
+                  color="primary"
+                  class="row column"
+                  inline
+                  type="checkbox"
+                />
               </div>
               <!-- 複選日期類型(投注日期/核准日期) -->
               <div
@@ -78,6 +107,7 @@
                   v-model="queryForm.multiDateType"
                   :options="betDateTypeList"
                   color="primary"
+                  class="row column"
                   inline
                   type="checkbox"
                 />
@@ -93,6 +123,9 @@
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.withdrawal_method" />
               </div>
               <div v-else-if="config === 'useFreeRoundProduct'" :class="initialEveryColumnClass">
+                <p>
+                  {{ t("table_header.product") }}
+                </p>
                 <freeRoundProduct
                   :hide-bottom-space="true"
                   :name="configToNameMap[config]"
@@ -103,6 +136,9 @@
                 />
               </div>
               <div v-else-if="config === 'useFreeRoundGame'" :class="initialEveryColumnClass">
+                <p>
+                  {{ t("table_header.game") }}
+                </p>
                 <freeRoundGame
                   :hide-bottom-space="true"
                   :name="configToNameMap[config]"
@@ -112,6 +148,9 @@
                 />
               </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
+                <p>
+                  {{ config === "useIp" ? "IP" : $t("query_params." + camelToSnake(config.substring(3))) }}
+                </p>
                 <queryInput
                   v-model="queryForm[configToNameMap[config]]"
                   @update:modelValue="(val) => onInputChange(config, val)"
@@ -121,7 +160,6 @@
                   outlined
                   clearable
                   dense
-                  :label="config === 'useIp' ? 'IP' : $t('query_params.' + camelToSnake(config.substring(3)))"
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
                   :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
@@ -132,43 +170,41 @@
                 />
               </div>
             </template>
-            <!-- 重設 -->
-            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3">
-              <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
+
+            <div
+              v-if="route.name === 'TeamAgentReport'"
+              class="text-[#E6A23C] w-full flex justify-end items-center mt-[1.46875rem] mb-[0.36875rem]"
+            >
+              <img src="~assets/images/common/remind.png" class="w-6 h-6" />
+              <span>{{ $t("common.team_data_large_time") }}</span>
             </div>
-            <!-- 查詢 -->
-            <div class="col-6 col-sm-3 col-md-3">
-              <q-btn
-                color="success"
-                class="full-width full-height"
-                style="max-height: 2.5rem"
-                @click="onSubmit()"
-                :loading="spinShow"
-                >{{ $t("btn.search") }}</q-btn
-              >
-            </div>
-            <!-- 匯出 -->
-            <div v-if="configs.useExport" class="col-6 col-sm-3 col-md-3">
-              <q-btn class="full-width full-height" outline color="main-color" @click="onExport">
+
+            <div class="col-12 row d-flex justify-end" :class="{ 'q-mt-md': route.name !== 'TeamAgentReport' }">
+              <!-- 重設 -->
+              <q-btn v-if="configs.useReset" color="grey" @click="onReset()" class="btns q-ml-xs">{{
+                $t("btn.reset")
+              }}</q-btn>
+              <!-- 查詢 -->
+              <q-btn @click="onSubmit()" :loading="spinShow" class="btns btn-blue q-ml-xs">
+                <q-icon class="q-mr-xs" size="xs" name="search" />
+                {{ $t("btn.search") }}
+              </q-btn>
+              <!-- 匯出 -->
+              <q-btn v-if="configs.useExport" class="btns q-ml-xs btn-export" @click="onExport">
+                <q-icon size="xs" name="archive" />
                 {{ $t("btn.export") }}
-                <q-icon class="q-ml-xs" size="xs" name="archive" />
               </q-btn>
             </div>
           </div>
         </q-slide-transition>
       </q-form>
-
-      <div class="col-auto" style="z-index: 2" v-if="useVisibleBtn">
-        <q-btn fab-mini flat color="dark" size="xs" class="q-px-md" @click="store.toggleVisible">
-          {{ $t(`btn.${visible ? "hide" : "show"}`) }}
-          <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
-        </q-btn>
-      </div>
     </div>
 
     <slot name="mainContent"></slot>
 
-    <Pagination v-if="configs.usePagination" v-bind="pagination" />
+    <div class="pagination-container">
+      <Pagination v-if="configs.usePagination" v-bind="pagination" />
+    </div>
   </div>
 </template>
 
@@ -276,6 +312,9 @@
 
   const useVisibleBtn = computed(() => {
     return props.configs.useVisibleBtn === undefined ? true : props.configs.useVisibleBtn
+  })
+  const useVisibleTitle = computed(() => {
+    return props.configs.useVisibleTitle === undefined ? true : props.configs.useVisibleTitle
   })
   function camelToSnake(str: string): string {
     return str.replace(/[A-Z]/g, (letter, index) => (index === 0 ? letter.toLowerCase() : `_${letter.toLowerCase()}`))
@@ -426,6 +465,8 @@
     router.push(location).then(async () => {
       emit("queryUpdate", query)
     })
+    console.log(router)
+    console.log(route)
   }
 
   const dateTimeSelector = reactive<{ from?: string; fromHms?: string; to?: string; toHms?: string }>({
@@ -530,7 +571,10 @@
     "prizeType",
     "warningStatus",
     "warningType",
-    "agentGameCode"
+    "agentGameCode",
+    "cashFlowType",
+    "gatewayMerchant",
+    "identity"
   ]
 
   // 映射配置和相應的name值
@@ -584,6 +628,7 @@
     useAgentStatus: "agentStatus",
     useGameName: "gameName",
     useEventName: "title",
+    useTitle: "title",
     useEventType: "type",
     useDistributionStatus: "status",
     useCode: "code",
@@ -651,7 +696,10 @@
     usePrizeType: "prizeType",
     useWarningStatus: "status",
     useWarningType: "reason_type",
-    useAgentGameCode: "product_code"
+    useAgentGameCode: "product_code",
+    useCashFlowType: "type",
+    useGatewayMerchant: "payment_gateway_name",
+    useIdentity: "identity"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -711,6 +759,11 @@
 
   // 初始化元件
   onMounted(async () => {
+    if (props.configs.filterShowOnLoaded) {
+      store.setVisibleShow()
+    } else {
+      store.setVisibleHide()
+    }
     await store.getGameTypeList()
     for (const key in route.query) {
       if (Object.prototype.hasOwnProperty.call(route.query, key)) {
@@ -978,7 +1031,16 @@
 
     .time-picker {
       width: auto;
-      min-width: 370px;
+      //min-width: 370px;
     }
+  }
+  .visible_btn {
+    color: #858585;
+  }
+
+  .pagination-container {
+    background-color: #fff;
+    border-radius: 0 0 10px 10px;
+    padding: 1rem;
   }
 </style>

@@ -44,14 +44,46 @@
 }
 
 .addWrapper {
+  padding-top: 0px;
+
+  .q-card__section--vert {
+    padding-top: 0px;
+    padding-left: .5625rem;
+    padding-right: .5625rem;
+  }
+
   .add_card {
-    width: 800px;
+    width: 100%;
+    max-width: 63.75rem;
     margin: 0 auto;
+    padding-top: 20px;
+
   }
 
   ::v-deep(.q-stepper) {
-    border: 1px solid #ababab;
+    border: 0px;
+    box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.1);
     background: white !important;
-    border-radius: 0.3125rem;
+    border-top: none;
+    border-radius: 0 0 .625rem 0.625rem;
+  }
+}
+
+.sub-btns {
+  padding-left: .3125rem;
+  margin-top: .5rem;
+
+  margin-bottom: .5rem;
+
+  ::v-deep(.q-focus-helper) {
+    display: none;
+    background: transparent !important;
+    opacity: 1 !important;
+  }
+
+  ::v-deep(.q-ripple) {
+    display: none;
+    background: transparent !important;
+    opacity: 1 !important;
   }
 }

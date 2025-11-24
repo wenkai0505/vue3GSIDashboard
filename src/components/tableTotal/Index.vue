@@ -3,7 +3,7 @@
   <q-tr v-if="showSubTotal && !subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
     <q-td class="text-center">{{ $t("common.total_for_this_page") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key" :class="column.align ? 'text-' + column.align : ''">
-      <div v-if="column.useSubTotalColumn">
+      <div v-if="column.useSubTotalColumn" :class="column.align ? 'text-' + column.align : ''">
         <!-- 前綴 -->
         <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
 
@@ -15,7 +15,7 @@
         <!-- 後綴 -->
         <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
       </div>
-      <span v-else>-</span>
+      <div v-else :class="column.align ? 'text-' + column.align : ''">-</div>
     </q-td>
   </q-tr>
 
@@ -29,19 +29,24 @@
           subTotalData &&
           (!!subTotalData[column.subTotalColumn] || subTotalData[column.subTotalColumn] === 0)
         "
+        :class="column.align ? 'text-' + column.align : ''"
       >
         <!-- 前綴 -->
-        <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
+        <span v-if="column.prependStringI18nKey" :class="column.align ? 'text-' + column.align : ''">{{
+          column.prependStringI18nKey
+        }}</span>
 
         <!-- 數值 -->
-        <span class="">
-          {{ moneyFormat(subTotalData[column.subTotalColumn]) }}<span v-if="column.name === 'profit_rate'">%</span>
+        <span :class="column.align ? 'text-' + column.align : ''">
+          {{ moneyFormat(subTotalData[column.subTotalColumn]) }}
         </span>
 
         <!-- 後綴 -->
-        <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
+        <span :class="column.align ? 'text-' + column.align : ''" v-if="column.appendStringI18nKey">{{
+          column.appendStringI18nKey
+        }}</span>
       </div>
-      <span v-else>-</span>
+      <div v-else :class="column.align ? 'text-' + column.align : ''">-</div>
     </q-td>
   </q-tr>
 
@@ -53,19 +58,24 @@
         v-if="
           column.totalColumn && totalData && (!!totalData[column.totalColumn] || totalData[column.totalColumn] === 0)
         "
+        :class="column.align ? 'text-' + column.align : ''"
       >
         <!-- 前綴 -->
-        <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
+        <span v-if="column.prependStringI18nKey" :class="column.align ? 'text-' + column.align : ''">{{
+          column.prependStringI18nKey
+        }}</span>
 
         <!-- 數值 -->
-        <span class="">
-          {{ moneyFormat(totalData[column.totalColumn]) }}<span v-if="column.name === 'profit_rate'">%</span></span
+        <span :class="column.align ? 'text-' + column.align : ''">
+          {{ moneyFormat(totalData[column.totalColumn]) }}</span
         >
 
         <!-- 後綴 -->
-        <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
+        <span v-if="column.appendStringI18nKey" :class="column.align ? 'text-' + column.align : ''">{{
+          column.appendStringI18nKey
+        }}</span>
       </div>
-      <span v-else>-</span>
+      <div v-else :class="column.align ? 'text-' + column.align : ''">-</div>
     </q-td>
   </q-tr>
 </template>

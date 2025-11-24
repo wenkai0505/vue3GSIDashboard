@@ -1,4 +1,4 @@
-import { ref, computed } from "vue"
+﻿import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRouter } from "vue-router"
 import { storeToRefs } from "pinia"
@@ -36,7 +36,13 @@ import {
   delCmsItem,
   updateCmsItemPopup
 } from "src/api/cms"
-import { getEntranceTypeList, getIntegrationList, getAgentGameTypeList, getProductList } from "@/api/productV2"
+import {
+  getEntranceTypeList,
+  getIntegrationList,
+  getAgentGameTypeList,
+  getProductList,
+  getCmsGameDropdown
+} from "@/api/productV2"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { useEnv } from "src/hook/useEnv"
@@ -58,9 +64,17 @@ export function useCms() {
   const { permission } = usePermission()
   const fileStore = useFileStore()
   const { setFile, getFile, removeFile, clearFiles } = fileStore
-  const { getGamePublicImg } = useImage()
+  const { getGamePublicImg, getProductPublicImg, cmsCustomPage } = useImage()
 
   const isOld = siteStore.product_v2_agent
+
+  const blobToBase64 = (blob: Blob): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onloadend = () => resolve(reader.result as string)
+      reader.onerror = () => reject(new Error("Failed to convert blob to base64"))
+      reader.readAsDataURL(blob)
+    })
 
   type productType = {
     product_code: number
@@ -541,12 +555,19 @@ export function useCms() {
         })
       }
 
-      if (e.img_path === "" && game_code) {
+      if (e.img_path === "" && product_code && game_code) {
         return {
           type: e.type,
           payload: e.payload,
           lang: sortedLang,
           img: getGamePublicImg(integration_id, gameTypeString, product_code, game_code)
+        }
+      } else if (e.img_path === "" && product_code) {
+        return {
+          type: e.type,
+          payload: e.payload,
+          lang: sortedLang,
+          img: getProductPublicImg({ gameType: gameTypeString, productCode: product_code, siteKey: "okbet" })
         }
       } else {
         return {
@@ -777,6 +798,83 @@ export function useCms() {
     )
   }
 
+  async function handleEntrenceItemPayload(item: Request.CmsEntranceItem) {
+    if (item.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
+      if (!item.payload.game_type) {
+        await handleAgentGameTypeList()
+        if (productGameTypeList.value.length) {
+          item.payload.game_type = productGameTypeList.value[0].value as number
+        }
+      }
+
+      if (!item.payload.product_code) {
+        await queryStore.getProductV2DropdownList()
+        if (queryStore.productDropdownV2.length) {
+          const product = queryStore.productDropdownV2.find(
+            (e) => e.integrationId === item.payload.product_integration_id && e.gameTypeId === item.payload.game_type
+          )
+          if (product) {
+            item.payload.product_code = product.value
+          }
+        }
+      }
+
+      if (!item.payload.game_code) {
+        await handleFitstProductGameList({
+          integration_id: 1,
+          product_code: item.payload.product_code,
+          game_type: item.payload.game_type
+        })
+        if (firstProductGameList.value.length) {
+          item.payload.game_code = firstProductGameList.value[0].value as string
+        }
+      }
+    }
+    // langList
+    if (item.type === CMS_PAGE_COMPONENT_TYPE.Enums.TEXT && item.payload.page && item.payload.page.length) {
+      const pages = item.payload.page
+      item.payload.page = langList.value.map(({ label }) => {
+        const exist = pages.find((p) => p.lang === label)
+        return {
+          lang: label,
+          title: exist?.title || "",
+          content: exist?.content || ""
+        }
+      })
+    }
+    // TODO: Aiden說不做 根據type agent 檢查資料
+    // if (item.type === CMS_PAGE_COMPONENT_TYPE.Enums.GAME_ENTRANCE) {
+    // }
+  }
+
+  async function parseEntranceList(list: Request.CmsEntranceItem[], _isSub = false) {
+    return Promise.all(
+      list.map(async (item) => {
+        if (item.imgFileName) {
+          try {
+            const imageUrl = cmsCustomPage(item.imgFileName)
+            const response = await fetch(imageUrl)
+            const blob = await response.blob()
+            const file = new File([blob], item.imgFileName, { type: blob.type })
+
+            setFile(file)
+            item.img = await blobToBase64(blob)
+          } catch (error) {
+            console.warn(`Failed to preload image file: ${item.imgFileName}`, error)
+          }
+        }
+
+        handleEntrenceItemPayload(item)
+
+        if (item.payload?.nested_entrance?.length) {
+          await parseEntranceList(item.payload.nested_entrance, true)
+        }
+
+        return item
+      })
+    )
+  }
+
   async function handleAddCmsItem(routerName: string) {
     const { search, status } = useSearch(addCmsItem)
     isLoading.value = true
@@ -796,7 +894,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+      img: item.img?.includes("publics/images/games") || item.img?.includes("images/products") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
@@ -831,7 +929,7 @@ export function useCms() {
     //如果裡面有預設圖就不要存
     payload.entrance = payload.entrance.map((item) => ({
       ...item,
-      img: item.img?.includes("publics/images/games") ? "" : item.img ?? ""
+      img: item.img?.includes("publics/images/games") || item.img?.includes("images/products") ? "" : item.img ?? ""
     }))
     await search(payload)
     isLoading.value = false
@@ -857,6 +955,7 @@ export function useCms() {
   const productIntegrationList = ref<DropdownType[]>([])
   const productGameTypeList = ref<DropdownType[]>([])
   const productGameList = ref<DropdownType[]>([])
+  const firstProductGameList = ref<DropdownType[]>([])
 
   async function handleEntranceTypeList() {
     if (productEntranceTypeList.value.length) {
@@ -899,6 +998,32 @@ export function useCms() {
     })
   }
   //用在CMS類別管理
+  async function handleFitstProductGameList(params: {
+    game_type?: number
+    product_code?: number
+    integration_id?: number
+  }) {
+    if (firstProductGameList.value.length) {
+      return
+    }
+    isLoading.value = true
+
+    const { data } = await getCmsGameDropdown(params)
+
+    isLoading.value = false
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+
+    firstProductGameList.value = data.map((e) => {
+      const label = e.game_name
+      const value = e.game_code
+      return {
+        label,
+        value
+      }
+    })
+  }
   async function handleAgentGameTypeList() {
     if (productGameTypeList.value.length) {
       return
@@ -1141,6 +1266,7 @@ export function useCms() {
     setFile,
     getFile,
     removeFile,
-    clearFiles
+    clearFiles,
+    parseEntranceList
   }
 }

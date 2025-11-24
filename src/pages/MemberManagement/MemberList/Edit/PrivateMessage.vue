@@ -1,11 +1,11 @@
 <template>
-  <div class="q-pa-md">
+  <q-card class="q-pa-md no-shadow editWrapper_v2">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn @click="onAdd" class="btns btn-blue">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
         <q-table
@@ -15,7 +15,7 @@
           :rows="tableData"
           :columns="tableColumn"
           row-key="id"
-          table-header-class="bg-success"
+          class="table_v2"
         >
           <template #body="props">
             <q-tr>
@@ -47,11 +47,12 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
-                  {{ $t("btn.edit") }}
+                <q-btn flat fab-mini icon="edit" class="edit_pen" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
-                  {{ $t("btn.remove") }}
+
+                <q-btn flat fab-mini icon="delete" class="del q-mr-xs" @click="onRemove(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
             </q-tr>
@@ -64,7 +65,7 @@
         </q-table>
       </template>
     </query>
-  </div>
+  </q-card>
 
   <!-- 編輯彈窗 -->
   <Teleport to="body">
@@ -72,13 +73,15 @@
       <div class="mks" @click="closeDialog"></div>
       <div class="q-card">
         <div class="q-card__section q-card__section--vert">
-          <div>{{ $t("common.edit_site_message") }}</div>
+          <div class="row justify-between">
+            <div class="dialog_title">{{ $t("common.edit_site_message") }}</div>
+            <q-icon size="sm" name="close" color="grey" @click="closeDialog" class="cursor-pointer" />
+          </div>
         </div>
-        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
         <div class="q-card__section q-card__section--vert scroll dialogMainWrapper">
           <!-- 類別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.type") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.type") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.edit.type"
@@ -87,14 +90,14 @@
                 emit-value
                 map-options
                 outlined
+                class="default-input"
               />
             </div>
           </div>
-          <!-- 發送時間 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("edit_form.send_time") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.send_time" outlined>
+              <q-input v-model="dialogData.edit.send_time" outlined class="default-input">
                 <template v-slot:prepend>
                   <q-icon name="event" class="cursor-pointer">
                     <!-- <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -124,26 +127,36 @@
               </q-input>
             </div>
           </div>
-          <!-- 標題 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.title") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.title") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.edit.title" outlined />
+              <q-input v-model="dialogData.edit.title" outlined class="default-input" />
             </div>
           </div>
-          <!-- 內容 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.content") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.content") }}</div>
             <div class="col-12 col-sm-9">
               <Editor :model-value="dialogData.edit.content" @update:model-value="handelEditor" />
             </div>
           </div>
         </div>
         <!--q-card__section-->
-        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
         <q-card-actions align="right">
-          <q-btn outline :label="$t('btn.cancel')" color="primary" @click="closeDialog" />
-          <q-btn :label="$t('btn.check')" color="primary" :loading="addLoading" @click="handleEdit" />
+          <q-btn
+            v-close-popup
+            outline
+            :label="$t('btn.cancel')"
+            color="primary"
+            @click="closeDialog"
+            class="btns detail-btn"
+          />
+          <q-btn
+            :label="$t('btn.check')"
+            color="primary"
+            :loading="addLoading"
+            @click="handleEdit"
+            class="btns btn-blue"
+          />
         </q-card-actions>
       </div>
       <!--qcard-->
@@ -154,15 +167,18 @@
   <Teleport to="body">
     <div class="q-dialog__inner--minimized q-dialog__inner msg_dialog" v-if="addDialog">
       <div class="mks" @click="closeDialog"></div>
-      <div class="q-card">
+      <div class="q-card" style="max-width: 600px">
         <div class="q-card__section q-card__section--vert">
-          <div>{{ $t("common.edit_site_message") }}</div>
+          <div class="row justify-between">
+            <div class="dialog_title">{{ $t("common.edit_site_message") }}</div>
+            <q-icon size="sm" name="close" color="grey" @click="closeDialog" class="cursor-pointer" />
+          </div>
         </div>
-        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
+
         <div class="q-card__section q-card__section--vert scroll dialogMainWrapper">
           <!-- 類別 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.type") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.type") }}</div>
             <div class="col-12 col-sm-9">
               <q-select
                 v-model="dialogData.add.type"
@@ -171,14 +187,15 @@
                 emit-value
                 map-options
                 outlined
+                class="default-input"
               />
             </div>
           </div>
           <!-- 發送時間 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("edit_form.send_time") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.send_time" outlined>
+              <q-input v-model="dialogData.add.send_time" outlined class="default-input">
                 <template v-slot:prepend>
                   <q-icon name="event" class="cursor-pointer">
                     <!-- <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -209,25 +226,29 @@
             </div>
           </div>
           <!-- 標題 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.title") }}</div>
+          <div class="items-baseline q-mb-md">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.title") }}</div>
             <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.title" outlined />
+              <q-input v-model="dialogData.add.title" outlined class="default-input" />
             </div>
           </div>
           <!-- 內容 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.content") }}</div>
+          <div class="items-baseline q-mb-sm">
+            <div class="col-12 col-sm-3 dialog_title2">*{{ $t("table_header.content") }}</div>
             <div class="col-12 col-sm-9">
               <Editor :model-value="dialogData.add.content" @update:model-value="handelAddEditor" />
             </div>
           </div>
         </div>
-        <!--q-card__section-->
-        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
         <q-card-actions align="right">
-          <q-btn outline :label="$t('btn.cancel')" color="primary" @click="closeDialog" />
-          <q-btn :label="$t('btn.check')" color="primary" :loading="addLoading" @click="handleAdd" />
+          <q-btn outline :label="$t('btn.cancel')" color="success" @click="closeDialog" class="detail-btn" />
+          <q-btn
+            :label="$t('btn.check')"
+            color="primary"
+            :loading="addLoading"
+            @click="handleAdd"
+            class="btns btn-blue"
+          />
         </q-card-actions>
       </div>
       <!--qcard-->
@@ -235,9 +256,9 @@
   </Teleport>
 
   <!-- 刪除彈窗 -->
-  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading" max-width="600px">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_permission_content") }}</div>
+      <div class="text-red q-mb-lg">{{ $t("table_header.delete_permission_content") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -365,6 +386,7 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
+      showLabelCloseBtn: true,
       submitFunction: handleRemove
     }
   })

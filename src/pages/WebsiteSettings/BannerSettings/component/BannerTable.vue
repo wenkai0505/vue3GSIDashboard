@@ -1,18 +1,18 @@
 <template>
-  <div class="q-pa-md" style="min-height: 296px">
-    <div class="row" v-if="permission.edit">
-      <q-btn outline color="main-color" @click="onAction">
+  <div class="q-px-md" style="min-height: 296px">
+    <div class="row q-py-md q-px-sm" :class="backgroundColor" v-if="permission.edit">
+      <q-btn class="btns btn-blue" color="main-color" @click="onAction">
+        <q-icon class="q-mr-xs" size="xs" name="add" />
         {{ $t("btn.add_banner") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
       <div class="btn-placement-indication">
-        <q-btn outline color="main-color q-ml-sm">
+        <q-btn class="btns text-blue" outline color="main-color q-ml-sm">
           {{ $t("btn.placement_indication") }}
         </q-btn>
         <img :src="bannerImg" alt="" class="mock-img" />
       </div>
     </div>
-    <q-markup-table square v-show="showNewBanner">
+    <q-markup-table square v-show="showNewBanner" class="q-pa-sm" :class="backgroundColor">
       <thead class="bg-success">
         <tr>
           <th v-for="item in tableColumn2">{{ item.label }}</th>
@@ -23,7 +23,7 @@
         <td key="title">
           <q-input v-model="newBannerForm.title" outlined :label="$t('common.home_page_new_banner_title')" />
         </td>
-        <td key="time" class="main-date-field">
+        <td key="time" class="main-date-field" style="width: 375px;">
           <DateTimePicker
             :date-time-model="newBannerForm.dateRange"
             class="edit-input"
@@ -85,7 +85,7 @@
       </tr>
     </q-markup-table>
 
-    <q-markup-table square>
+    <q-markup-table square class="q-pa-sm" :class="backgroundColor">
       <thead class="bg-success">
         <tr>
           <th v-for="item in tableColumn">{{ item.label }}</th>
@@ -114,7 +114,7 @@
                 @click="showEdit(item.id)"
               />
             </td>
-            <td key="time" class="main-date-field">
+            <td key="time" class="main-date-field" style="width: 375px;">
               <DateTimePicker
                 :date-time-model="item.dateRange"
                 class="edit-input"
@@ -166,7 +166,7 @@
               </div>
             </td>
             <td key="actions" v-if="permission.edit">
-              <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
+              <q-btn flat color="red" icon="delete" @click="onDelete(item.id)" />
             </td>
           </template>
           <template v-else-if="item.expand && item.edit">
@@ -242,7 +242,7 @@
               </div>
             </td>
             <td key="actions" v-if="permission.edit">
-              <q-btn color="green" class="q-mr-xs" @click="onUpdate(item.id)">{{ $t("btn.save") }}</q-btn>
+              <q-btn color="green" flat class="q-mr-xs" icon="save" @click="onUpdate(item.id)"></q-btn>
             </td>
           </template>
         </tr>
@@ -309,10 +309,15 @@
       type: Number,
       required: true,
       default: 0
+    },
+    backgroundColor: {
+      type: String,
+      required: false,
+      default: "bg-light-blue-1"
     }
   })
   const attrs = useAttrs()
-  const { position, gameCode, productCode } = toRefs(props)
+  const { position, gameCode, productCode, backgroundColor } = toRefs(props)
   const { permission } = usePermission()
   const { t } = useI18n()
   const { envData } = useEnv()
@@ -1104,5 +1109,9 @@
         display: block;
       }
     }
+  }
+
+  .q-markup-table {
+    border-radius: 0 0 15px 15px;
   }
 </style>

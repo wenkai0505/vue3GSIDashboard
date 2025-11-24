@@ -40,11 +40,11 @@
 
 <style lang="scss" scoped>
   .timer {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     line-height: 1.25rem;
     span:first-child {
       text-align: start;
-      width: 8.75rem;
+      width: 7.4rem;
     }
     span:last-child {
       width: 3.75rem;

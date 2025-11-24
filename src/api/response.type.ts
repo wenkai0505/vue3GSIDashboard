@@ -1,6 +1,8 @@
 import {
   ANNOUNCEMENT_OBJECT,
   ANNOUNCEMENT_TYPE,
+  ANNOUNCEMENT_MEMBER_TYPE,
+  ANNOUNCEMENT_DISPLAY_TYPE,
   COMMISSION_GROUP,
   CURRENCY_TYPE,
   EVENT_TYPE,
@@ -134,6 +136,8 @@ export type GetSettings = {
   is_bulk_data: number
   agent_code: string
   bo_ai_helper: number
+  payment_deposit_allowed_type?: number[] | string
+  payment_withdraw_allowed_type?: number[] | string
   auto_be_shareholder: number
 }
 
@@ -265,8 +269,9 @@ export type MemberItem = {
   enable_or_disable: number
   account_frozen: boolean
   active_status: ACTIVE_STATUS_TYPE.Enums
-  wallets: { currency: string; turnover: number; audit_turnover: number }
+  wallets: { currency: string; turnover: number; audit_turnover: number; remaining_agent_quota: number }
   has_withdrawal_pass: boolean
+  identity: number
 }
 
 export type GetMemberList = MemberItem[]
@@ -311,6 +316,7 @@ export type MemberInformationItem = {
   kycs: KycItem[]
   approval_status: number
   self_exclusion_at: number
+  member_exclusion_at: number
 }
 export type GetMemberInformation = MemberInformationItem[]
 
@@ -619,6 +625,60 @@ export type GetCashReportItem = {
       withdraw: number
       profit: string
     }
+  }
+}
+
+export type GetMemberOverviewPersonalItem = {
+  personal: {
+    deposit: number
+    withdraw: number
+    bet_count: number
+    bet_amount: number
+    valid_bet: number
+    prize: number
+    profit: number
+    rate: number
+    bonus: number
+  }
+  team: {
+    deposit: number
+    withdraw: number
+    bet_count: number
+    bet_amount: number
+    valid_bet: number
+    prize: number
+    profit: number
+    rate: number
+    bonus: number
+    member_id: number
+    member_account: string
+    member_count: number
+    currency_id: number
+  }
+}
+
+export type MemberOverviewItemDetail = {
+  deposit: number
+  withdraw: number
+  bet_count: number
+  bet_amount: number
+  valid_bet: number
+  prize: number
+  profit: number
+  rate: number
+  bonus: number
+  member_id: number
+  member_account: string
+  member_count: number
+  currency_id: number
+}
+
+export type GetMemberOverviewItem = {
+  list: MemberOverviewItemDetail[]
+  pagination: {
+    offset: number
+    size: number
+    total: number
   }
 }
 
@@ -1422,18 +1482,50 @@ export type dayReportRegistDetailItem = {
 export type GetDayReportDateDetailList = dayReportDateDetailItem[]
 export type GetDayReportRegistDetailList = dayReportRegistDetailItem[]
 
+export type getMemberAnnouncementType = {
+  type: number
+  name: ANNOUNCEMENT_MEMBER_TYPE.Enums
+}
+
 export type announcementItem = {
+  agent_id: number
+  enable: boolean
+  end_time: string
   id: number
-  announcement_type: ANNOUNCEMENT_TYPE.Enums
-  title: string
-  desc: string
-  announcement_start_time: string
-  announcement_end_time: string
-  sequence?: number
-  enabled?: boolean
+  sorts: number
+  origin_sorts?: number
+  start_time: string
+  title: MemberLevelLangTitle
+  type: ANNOUNCEMENT_MEMBER_TYPE.Enums
 }
 
 export type GetAnnouncementList = announcementItem[]
+
+export type MemberAnnouncementDetailItem = {
+  lang: string
+  title: string
+  content: string
+  image: string
+  image_path: string
+  imageFileName?: string
+}
+
+export type TargetMemberItem = {
+  account: string
+  id: number
+  name: string
+}
+export type GetMemberAnnouncementDetail = {
+  id: number
+  agent_id: number
+  type: ANNOUNCEMENT_MEMBER_TYPE.Enums
+  start_time: number
+  end_time: number
+  enable: number
+  details: MemberAnnouncementDetailItem[]
+  target_members: TargetMemberItem[]
+  display_options: ANNOUNCEMENT_DISPLAY_TYPE.Enums[]
+}
 
 export type memberAnnouncementItem = {
   id: number
@@ -1460,14 +1552,75 @@ export type GatewayItem = {
   agent_count: number
   operational_status: boolean
   logo_image_id: number
+  payment_gateway_name?: string
+  payment_gateway_channel_code?: string
+  payment_method: number
 }
 
 export type GetGatewayList = GatewayItem[]
 
-export type GatewatItemDetail = GatewayItem & {
+export type GatewatItemDetail = {
+  id: number
+  name: string
+  type: number
+  enable: boolean
+  display: boolean
+  deposit: boolean
+  withdraw: boolean
+  currency: number
+  crypto: number
+  remark: string
   master_ids: number[]
   agent_ids: number[]
   support_bank: number[]
+  operational_status: boolean
+  logo_image_id: number
+  payment_gateway_name?: string
+  payment_gateway_channel_code?: string
+  payment_method: number
+  support_method_type: number
+  bank_info: ResponseGatewayBankInfo
+  crypto_info: ResponseGatewayCryptoInfo
+  config: GatewayDetailConfig
+  extra_remark: GatewayExtraItem[]
+}
+
+export type GatewayDetailConfig = {
+  audit_rate: string
+  deposit_max: string
+  deposit_min: string
+  fee_amount: string
+  fee_rate: string
+  fee_type: number
+  quick_amounts: string[]
+  usdt_rate: string
+  withdraw_max: string
+  withdraw_min: string
+  first_deposit_min?: string
+  enable_first_deposit_check?: boolean
+}
+
+export type ResponseGatewayBankInfo = {
+  account: string
+  image_id: number
+  name: string
+}
+
+export type ResponseGatewayCryptoInfo = {
+  chain: string
+  image_id: number
+  wallet_address: string
+}
+
+export type GatewayExtraItem = {
+  id?: number
+  titles?: GatewayExtraTitle[]
+  type?: number
+}
+
+export type GatewayExtraTitle = {
+  lang: string
+  title: string
 }
 
 export type PaymentImage = {
@@ -1594,6 +1747,7 @@ export type FreeRoundSettingItem = {
   product_code: number
   game_code: string
   bet_per_line: string
+  total_bet_amount?: string
   begin_date: number
   end_date: number
   rounds: number
@@ -2524,6 +2678,90 @@ export type GiftQuota = {
   }
 }
 
+export type AiKolAccount = {
+  kols: {
+    account: string
+    remark: string
+    followers: number
+    following: number
+    posts: number
+  }[]
+}
+export type AiKolSystemInfo = {
+  system_info: {
+    total_message_count: number
+    total_ai_response_count: number
+    total_follower_request_count: number
+    chatbot_fee: number
+    status: number
+  }
+  follower_growth: {
+    date: string
+    follower_growth_data: {
+      account: string
+      followers: number
+    }[]
+  }
+}
+export type AiKolAnalysisInfo = {
+  analysis_info: {
+    kol: {
+      account: string
+      followers: number
+      following: number
+      posts: number
+    }
+    reach_count: number
+    impression: number
+    engagement_rate: number
+  }
+  posts: {
+    account: string
+    post_id: number
+    date: string
+    like_count: number
+    comment_count: number
+    reach_count: number
+  }[]
+  chats: {
+    individual: {
+      username: string
+      chat_id: number
+      kol_message_count: number
+      user_message_count: number
+      cost: number
+    }[]
+  }
+  message: {
+    sender_type: string
+    sender_name: string
+    content: number
+    sent_at: string
+  }[]
+}
+
+export type AiKolPost = {
+  account: string
+  language_code: string | number
+  post: number
+  background_image_b64: string
+  pose_image_b64: string
+  outfit_image_b64: string
+  expression_image_b64: string
+  background_prompt: string
+  pose_prompt: string
+  outfit_prompt: string
+  expression_prompt: string
+  image_path: string
+  full_image_path: string
+  description: string
+  captions: {
+    add_prompt: string
+    caption: string
+    post_id: string
+  }[]
+}
+
 export interface AIHelperEvent {
   [key: string]: any
   event: AI_HELPER_EVENT.Enums
@@ -2534,6 +2772,24 @@ export interface AICompleteGiftDetail {
   name: string
   amount: string
   rate: string
+}
+
+export interface AICompletePromotionDetail {
+  detail: {
+    title: string
+    content: string
+  }[]
+  rewards: {
+    currency: string
+    condition: string
+    type: number
+    amount: string
+    limit: string
+  }[]
+  wallet_type: number
+  start_date: string
+  end_date: string
+  audit_rate: string
 }
 
 export type ShareholderProxyLevelItem = {
@@ -2700,6 +2956,18 @@ export type GetRiskControl = {
   }[]
 }
 
+export type CryptoExchangeRateItem = {
+  AgentID: number
+  crypto_id: number
+  crypto_name: string
+  currency_id: number
+  currency_name: string
+  enabled: boolean
+  rate: string
+}
+
+export type GetCryptoExchangeRateList = CryptoExchangeRateItem[]
+
 export type GetFreeRoundItem = {
   begin_date?: number
   bonus_code?: string
@@ -2750,7 +3018,8 @@ export type GetFreeRoundProduct = {
 }
 
 export type GetFreeRoundGamesBetScales = {
-  betPerLineScales: number[]
+  betPerLineScales: string[]
+  totalBetScales: string[]
 }
 
 export type GetFreeRoundChannelCode = {
@@ -2786,3 +3055,109 @@ export type getWarningDetail = {
     limit_value: string
   }
 }
+
+export type GatewaySettingItem = {
+  /**
+   * 渠道預設最高金額限制
+   */
+  max_amount?: string
+  /**
+   * 渠道預設最低金額限制
+   */
+  min_amount?: string
+  /**
+   * 設定名稱
+   */
+  name?: string
+  /**
+   * 商戶渠道號, "default"為預設渠道, 前端忽略不顯示
+   */
+  payment_gateway_channel_code?: string
+  /**
+   * 商戶名稱
+   */
+  payment_gateway_name?: string
+}
+
+export type GetGatewaySetting = GatewaySettingItem[]
+
+export type GatewayMerchantItem = {
+  name: string
+  type: number
+}
+
+export type GetGatewayMerchant = GatewayMerchantItem[]
+
+export type GatewayConnectionItem = {
+  name: string
+  payment_gateway_channel_code: string
+  payment_gateway_name: string
+  type: number
+}
+
+export type GetGatewayConnection = BaseList<GatewayConnectionItem[]>
+
+export type GatewayConfigField = {
+  column_name: string
+  column_type: string
+  default_value: string
+  is_editable: boolean
+  is_required: boolean
+  is_show: boolean
+}
+
+export type GetGatewayConfig = Record<string, GatewayConfigField>
+
+export type GatewayConnectionDetail = {
+  name: string
+  payload: Record<string, any>
+  payment_gateway_channel_code: string
+  payment_gateway_name: string
+  type: number
+}
+
+export type GatewayChannelItem = {
+  code: string
+  currency_id: number
+  is_crypto: boolean
+  max_amount: string
+  min_amount: string
+  name: string
+}
+
+export type GetGatewayChannel = GatewayChannelItem[]
+export type VoiceBotInfoItem = {
+  voice_type: string
+  language: string
+  audio_url: string
+  text_url: { [key: string]: string }
+  to_number: string
+  call_id: string
+  start_time: string
+  end_time: string
+  call_duration: string
+  intent: string
+}
+
+export type GetAIVoiceBotList = VoiceBotInfoItem[]
+
+export type VoiceBotItem = {
+  voice_type: string
+  example_voice_url: string
+}
+
+export type GetVoiceBotList = VoiceBotItem[]
+
+export type VoiceBotLanguageItem = {
+  name: number
+  code: string
+}
+
+export type GetVoiceBotLanguageList = VoiceBotLanguageItem[]
+
+export type GscpBalanceItem = {
+  currency_id: number
+  current_balance: string
+}
+
+export type GetGscpBalance = GscpBalanceItem[]

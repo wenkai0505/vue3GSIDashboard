@@ -1,12 +1,9 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
-    <q-card-section class="q-pb-xs">
-      <div class="text-h6 text-bold">{{ $t("common.permission_information") }}</div>
-    </q-card-section>
     <q-card-section class="q-pt-xs">
       <div class="row q-col-gutter-md">
-        <div class="col-4 p_select">
-          <span>{{ $t("query_params.permission_level") }}</span>
+        <div class="col-6 p_select column">
+          <span class="h7-bold q-mb-xs">{{ $t("query_params.permission_level") }}</span>
           <q-select
             v-model="form.role_id"
             outlined
@@ -14,6 +11,7 @@
             map-options
             :options="dropdownData.permissionLevelList"
             @update:model-value="updateLevel"
+            class="default-input"
           />
         </div>
       </div>
@@ -21,18 +19,18 @@
 
     <q-card-section class="q-pt-xs">
       <div class="row q-col-gutter-md">
-        <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6">
+        <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6 q-mb-md">
           <div class="flex-column-top">
             <div class="custom-box">
-              <div class="custom-box-label">
+              <div class="custom-box-label h4-bold bold q-mb-sm">
                 {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
               </div>
             </div>
           </div>
-          <div class="flex-column">
-            <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
-              {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
-              <div class="custom-edit">
+          <div class="flex-column ckeckbox-style">
+            <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box2">
+              <span class="h6-bold">{{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}</span>
+              <div class="custom-edit grey">
                 <!--<span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{ $t("common.edit") }}</span>
 
                 <span class="btn_green q-mr-md" v-if="menu.actions.view !== undefined">{{ $t("common.check") }}</span>
@@ -46,6 +44,7 @@
                   :label="$t('common.edit')"
                   color="main-color"
                   :disable="true"
+                  class="q-mr-sm"
                 />
                 <q-checkbox
                   v-if="menu.actions.view !== undefined"
@@ -53,6 +52,7 @@
                   :label="$t('common.check')"
                   color="main-color"
                   :disable="true"
+                  class="q-mr-sm"
                 />
                 <q-checkbox
                   v-if="menu.actions.export !== undefined"
@@ -60,6 +60,7 @@
                   :label="$t('common.export')"
                   color="main-color"
                   :disable="true"
+                  class="q-mr-sm"
                 />
               </div>
             </div>
@@ -69,7 +70,7 @@
     </q-card-section>
 
     <q-card-section align="center" class="q-mt-xl">
-      <q-btn color="main-color q-px-xl" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn color="main-color" class="edit_btns" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>
 </template>
@@ -181,6 +182,20 @@
     if (status.value) {
       parent_permission.list = tableData.value.parent_permission
       parent_permission.list?.sort((a, b) => a.id - b.id)
+      parent_permission.list = parent_permission.list?.filter((parent) => {
+        if (!PERMISSION.I18nKeys[parent.id as PERMISSION.Enums]) {
+          return false
+        }
+        parent.sub_permission?.sort((a, b) => a.id - b.id)
+        parent.sub_permission = parent.sub_permission?.filter((sub) => {
+          if (PERMISSION.I18nKeys[sub.id as PERMISSION.Enums]) {
+            return true // 保留
+          }
+          return false // 移除 sub_permission
+        })
+
+        return parent.sub_permission.length > 0 // 保留 parent
+      })
     }
   }
 
@@ -192,60 +207,46 @@
 <style lang="scss" scoped>
   .p_select {
     display: flex;
-    span {
-      align-items: center;
-      display: flex;
-      margin-right: 15px;
-    }
-    ::v-deep(.q-select) {
-      width: 55%;
-    }
-  }
-  ::v-deep(.q-textarea .q-field__control) {
-    height: 56px;
-  }
-  ::v-deep(.q-select .q-field__control) {
-    height: 56px;
-  }
-
-  .bg-transparent {
-    box-shadow: none;
-    background-color: transparent;
   }
 
   .flex-column {
     display: flex;
     flex-direction: column;
-    border: 1px solid #c2c2ca;
-    border-radius: 6px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
   }
 
   .custom-box-label {
-    font-family: Noto Sans TC;
-    font-size: 14px;
-    font-weight: 500;
     line-height: 20px;
     letter-spacing: 0em;
     text-align: left;
-    margin-bottom: 12px;
+    color: #086eff;
   }
 
   .custom-box {
     border: none;
     border-radius: 0px;
-    margin-bottom: 4px;
-    padding: 2px 8px;
     text-align: left;
-    cursor: pointer;
-    padding-top: 7px;
-    padding-bottom: 7px;
-    padding-left: 15px;
-    border-bottom: 1px solid #c2c2ca;
+    border-bottom: 1px solid #e5e5e5;
     align-items: center;
     display: flex;
     justify-content: space-between;
   }
-  .custom-box:last-child {
+
+  .custom-box2 {
+    border: none;
+    border-radius: 0px;
+    text-align: left;
+    cursor: pointer;
+    border-bottom: 1px solid #e5e5e5;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px;
+  }
+
+  .custom-box:last-child,
+  .custom-box2:last-child {
     border-bottom: none;
   }
   .green {

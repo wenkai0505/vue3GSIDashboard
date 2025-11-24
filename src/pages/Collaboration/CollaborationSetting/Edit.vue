@@ -4,10 +4,9 @@
       <q-form>
         <EventInfo>
           <template #title>
-            <div class="text-h5 text-bold text-dark">{{ $t("edit_form.copy_setting") }}</div>
+            <div class="text-h5 text-center text-bold text-grey-9">{{ $t("edit_form.copy_setting") }}</div>
           </template>
         </EventInfo>
-        <q-separator class="q-my-md" />
 
         <DepositAmount />
         <BetAmount />

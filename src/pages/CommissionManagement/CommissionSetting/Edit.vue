@@ -1,16 +1,13 @@
 <template>
-  <div class="q-pa-md">
-    <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
+  <div class="q-pa-md" style="padding-top: 0">
+    <q-card class="editWrapper_v2 bg-white">
       <q-form>
-        <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("edit_form.edit_commission_group") }}</div>
-        </q-card-section>
-        <q-card-section>
-          <q-separator />
+        <q-card-section class="q-pt-lg">
+          <div class="bold h1-bold text-center grey">{{ $t("edit_form.edit_commission_group") }}</div>
         </q-card-section>
         <q-card-section>
           <div class="row col-12 col-sm languageTabsWrapper">
-            <div class="col-6">
+            <div class="col-12">
               <q-tabs
                 v-model="language.current"
                 dense
@@ -37,7 +34,7 @@
                   :label="lang.label"
                   class="q-px-none"
                 >
-                  <div class="text-h6">
+                  <div class="text-h6 max-w">
                     <q-input
                       v-model.trim="formData.titles[lang.label]"
                       outlined
@@ -46,183 +43,176 @@
                       outline
                       borderless
                       :placeholder="$t('common.please_enter_content')"
+                      class="bg-white"
                     />
                   </div>
                 </q-tab-panel>
               </q-tab-panels>
             </div>
           </div>
-          <!-- 結算週期 -->
-          <div class="text-bold row items-center q-mt-md">
-            <div class="q-mr-md">{{ $t("table_header.settle_cycle") }}</div>
-            <div>
-              <q-option-group v-model="formData.period_type" color="primary" :options="settlementCycleList" inline>
-                <!-- 日結算 -->
-                <template v-slot:label-0="opt">
-                  <div class="row items-center" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col q-ml-xl">00:00 - 23:59</div>
-                  </div>
-                </template>
-
-                <!-- 週結算 -->
-                <template v-slot:label-1="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_week") }}
-                      <q-select
-                        v-model="cycleSettings.week"
-                        :options="dropdownData.weeks"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-ml-sm"
-                      >
-                        <template #selected>
-                          {{
-                            dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0]
-                              ? $t(dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0].label)
-                              : $t("common.unknow")
-                          }}
-                        </template>
-                        <template #option="{ itemProps, opt, selected, toggleOption }">
-                          <q-item v-bind="itemProps">
-                            <q-item-section>
-                              <q-item-label>{{ $t(opt.label) }}</q-item-label>
-                            </q-item-section>
-                          </q-item>
-                        </template>
-                      </q-select>
-                    </div>
-                  </div>
-                </template>
-
-                <!-- 月結算 -->
-
-                <!--<template v-slot:label-2="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_month") }}
-                      <q-select
-                        v-model="cycleSettings.month"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template>-->
-
-                <!-- 季結算 -->
-                <template v-slot:label-3="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_season_tip") }}
-                      <q-select
-                        v-model="cycleSettings.season"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template>
-
-                <!-- 半年結算 -->
-                <template v-slot:label-4="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_half_tip") }}
-                      <q-select
-                        v-model="cycleSettings.halfYear"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template>
-              </q-option-group>
-            </div>
-          </div>
-          <div class="row items-center q-mt-md">
-            <!-- 有效时间 -->
-            <label class="q-mr-md text-bold">{{ $t("common.effective_time") }}</label>
-            <div class="d-flex">
-              <DateTimePicker
-                :date-time-model="dateTimeSelector"
-                :use-time-picker="true"
-                :on-update-date-time="onUpdateDateTime"
-              />
-            </div>
-          </div>
-          <!-- 派發方式 -->
-          <div class="row items-center q-mt-md">
-            <div class="q-mr-md text-bold">{{ $t("table_header.reward_type") }}</div>
-            <div class="text-bold row items-center">
-              <div class="col">
-                <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList" inline />
+          <div class="row q-col-gutter-md q-mb-sm edit_area_style1">
+            <!-- 結算週期 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.settle_cycle") }}</p>
               </div>
-            </div>
-          </div>
-          <div class="row items-center q-mt-md" v-if="walletSwitch">
-            <div class="q-mr-md text-bold">{{ $t("edit_form.bonus_type") }}</div>
-            <div class="text-bold row items-center">
-              <q-select
-                v-model="formData.wallet_type"
-                :options="bounsDropdownList"
-                class="edit-input"
-                outlined
-                dense
-                emit-value
-                map-options
-                standout="bg-white text-black"
-              />
-            </div>
-          </div>
-          <div class="row items-center q-mt-md">
-            <!-- 稽核倍數 -->
-            <label class="q-mr-md text-bold">{{ $t("edit_form.audit_multiple") }}</label>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <q-option-group v-model="formData.period_type" color="primary" :options="settlementCycleList">
+                  <!-- 日結算 -->
+                  <template v-slot:label-0="opt">
+                    <div class="row items-center" style="min-width: 15rem">
+                      <div>{{ opt.label }}</div>
+                      <div class="col q-ml-xs">00:00 - 23:59</div>
+                    </div>
+                  </template>
 
-            <div class="row items-center no-wrap audit-multiple-container">
-              <q-btn size="md" square flat @click="subStep">-</q-btn>
-              <q-number
-                v-model="formData.audit_rate"
-                :options="generalOptions"
-                dense
-                borderless
-                square
-                class="audit-multiple"
-              />
-              <q-btn size="md" square flat @click="addStep">+</q-btn>
-            </div>
-          </div>
-          <!-- 盈虧 -->
-          <div class="row items-center q-mt-md">
-            <div class="q-mr-md text-bold">{{ $t("table_header.reward_type") }}</div>
-            <div class="text-bold row items-center">
-              <div class="col">
+                  <!-- 週結算 -->
+                  <template v-slot:label-1="opt">
+                    <div class="row items-center text-left" style="min-width: 15rem">
+                      <div>{{ opt.label }}</div>
+                      <div class="col row items-center q-ml-xs">
+                        {{ $t("common.every_week") }}
+                        <q-select
+                          v-model="cycleSettings.week"
+                          :options="dropdownData.weeks"
+                          outlined
+                          dense
+                          emit-value
+                          map-options
+                          color="primary"
+                          class="q-ml-sm default-input-sm"
+                        >
+                          <template #selected>
+                            {{
+                              dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0]
+                                ? $t(dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0].label)
+                                : ""
+                            }}
+                          </template>
+                          <template #option="{ itemProps, opt, selected, toggleOption }">
+                            <q-item v-bind="itemProps">
+                              <q-item-section>
+                                <q-item-label>{{ $t(opt.label) }}</q-item-label>
+                              </q-item-section>
+                            </q-item>
+                          </template>
+                        </q-select>
+                      </div>
+                    </div>
+                  </template>
+                  <!-- 季結算 -->
+                  <template v-slot:label-3="opt">
+                    <div class="row items-center text-left" style="min-width: 15rem">
+                      <div>{{ opt.label }}</div>
+                      <div class="col row items-center q-ml-xs">
+                        {{ $t("common.every_season_tip") }}
+                        <q-select
+                          v-model="cycleSettings.season"
+                          :options="dropdownData.months"
+                          outlined
+                          dense
+                          emit-value
+                          map-options
+                          color="primary"
+                          class="q-mx-sm"
+                        />
+                        {{ $t("common.day") }}
+                      </div>
+                    </div>
+                  </template>
+
+                  <!-- 半年結算 -->
+                  <template v-slot:label-4="opt">
+                    <div class="row items-center text-left" style="min-width: 15rem">
+                      <div>{{ opt.label }}</div>
+                      <div class="col row items-center q-ml-xl">
+                        {{ $t("common.every_half_tip") }}
+                        <q-select
+                          v-model="cycleSettings.halfYear"
+                          :options="dropdownData.months"
+                          outlined
+                          dense
+                          emit-value
+                          map-options
+                          color="primary"
+                          class="q-mx-sm"
+                        />
+                        {{ $t("common.day") }}
+                      </div>
+                    </div>
+                  </template>
+                </q-option-group>
+              </q-card-actions>
+            </q-card>
+            <!-- 結算週期 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("common.effective_time") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <DateTimePicker
+                  :date-time-model="dateTimeSelector"
+                  :use-time-picker="true"
+                  :on-update-date-time="onUpdateDateTime"
+                  :label="''"
+                  :outlined="true"
+                  style="width: 98%"
+                  class="bg-white"
+                />
+              </q-card-actions>
+            </q-card>
+            <!-- 派發方式 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.reward_type") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <q-option-group v-model="formData.dispatch_type" color="primary" :options="sendTypeList">
+                </q-option-group>
+              </q-card-actions>
+            </q-card>
+
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("edit_form.bonus_type") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <q-select
+                  v-model="formData.wallet_type"
+                  :options="bounsDropdownList"
+                  class="default-input bg-white"
+                  outlined
+                  dense
+                  emit-value
+                  map-options
+                  style="max-width: 18.75rem"
+                />
+              </q-card-actions>
+            </q-card>
+            <!-- 稽核倍數 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("edit_form.audit_multiple") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <div class="row items-center no-wrap audit-multiple-container">
+                  <q-btn size="md" square flat @click="subStep" class="q-left">-</q-btn>
+                  <q-number
+                    v-model="formData.audit_rate"
+                    :options="generalOptions"
+                    borderless
+                    class="default-input audit-multiple"
+                  />
+                  <q-btn size="md" square flat @click="addStep" class="q-right">+</q-btn>
+                </div>
+              </q-card-actions>
+            </q-card>
+            <!-- 盈虧 -->
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md">
+              <div>
+                <p class="h7-bold">{{ $t("table_header.reward_type") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
                 <q-option-group
                   v-model="formData.calculate_type"
                   color="primary"
@@ -230,27 +220,37 @@
                     { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.ValidBet]), value: 1 },
                     { label: $t(CALCULATE_TYPE.I18nKeys[CALCULATE_TYPE.Enums.WinLose]), value: 2 }
                   ]"
-                  inline
-                />
+                >
+                </q-option-group>
+              </q-card-actions>
+            </q-card>
+
+            <q-card class="col-4 bg-transparent q-pt-md q-mb-md" v-if="isLoading">
+              <div>
+                <p class="h7-bold">{{ $t("common.distribute_membership_levels") }}</p>
               </div>
-            </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <MemberLevelTags
+                  :parent-value="formData.level_ids"
+                  @update:parentValue="handelMemberLevelTags"
+                  :is-column="true"
+                />
+              </q-card-actions>
+            </q-card>
+            <q-card class="col-4 bg-transparent q-pt-md" v-if="isLoading">
+              <div>
+                <p class="h7-bold">{{ $t("common.block_send_tag") }}</p>
+              </div>
+              <q-card-actions class="q-px-none q-py-none h7-bold grey">
+                <memberTagOption :parent-value="formData.label_ids" @update:labelValue="handelMergeTags" />
+              </q-card-actions>
+            </q-card>
           </div>
         </q-card-section>
-        <q-card-section class="q-pa-none">
-          <MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />
-          <BlockTags
-            :parent-value="formData.label_ids"
-            :showTitle="true"
-            @update:labelValue="handelMergeTags"
-            v-if="!spinShow"
-          />
-        </q-card-section>
 
-        <q-card-section>
+        <q-card-section class="padding-top: 0px;">
           <!-- 派發門檻（有效投注） -->
-          <q-card-section class="q-pb-xs">
-            <div class="text-h6 text-bold title">{{ distributionThresholdText }}</div>
-          </q-card-section>
+          <div class="h4-bold bold grey q-mb-sm">{{ distributionThresholdText }}</div>
           <q-table
             v-if="formatTableData.distributionThresholdList"
             square
@@ -259,7 +259,7 @@
             :columns="formatTableColumn"
             :rows="formatTableData.distributionThresholdList.slice(0, 1)"
             row-key="id"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template v-slot:body="props">
               <q-tr :key="props.row.currency_id">
@@ -267,7 +267,7 @@
                   <q-input
                     type="number"
                     v-model.number="col.threshold"
-                    class="col-6"
+                    class="col-6 default-input"
                     outlined
                     stack-label
                     input-class="text-right"
@@ -279,9 +279,9 @@
             </template>
           </q-table>
           <!-- 單次結算派發上限 -->
-          <q-card-section class="q-pb-xs">
-            <div class="text-h6 text-bold title">{{ $t("edit_form.single_settlement_distribution_limit") }}</div>
-          </q-card-section>
+          <div class="h4-bold bold grey q-mb-sm q-mt-md">
+            {{ $t("edit_form.single_settlement_distribution_limit") }}
+          </div>
           <q-table
             v-if="formatTableData.dispatchAmountLimitList"
             square
@@ -290,7 +290,7 @@
             :columns="formatTableColumn"
             :rows="formatTableData.dispatchAmountLimitList.slice(0, 1)"
             row-key="id"
-            table-header-class="bg-success"
+            class="table_v2"
           >
             <template v-slot:body="props">
               <q-tr :key="props.row.id">
@@ -298,7 +298,7 @@
                   <q-input
                     type="number"
                     v-model.number="col.amount"
-                    class="col-6"
+                    class="col-6 default-input"
                     outlined
                     stack-label
                     input-class="text-right"
@@ -311,164 +311,169 @@
           </q-table>
         </q-card-section>
 
-        <q-card-section>
-          <q-card-section class="q-pb-xs">
-            <div class="text-h6 text-bold title">{{ $t("edit_form.commission_ratio_setting") }}</div>
+        <q-card-section class="padding-top: 0px;">
+          <div class="text-h6 text-bold title">{{ $t("edit_form.commission_ratio_setting") }}</div>
+          <div class="rebet_tool_group row">
+            <!-- 左邊卡片 -->
+            <div class="col-12 col-md-6 q-col-gutter-md q-pa-md row items-end">
+              <!-- 左側文字 + 下拉 -->
+              <div class="col-6 col-md-5 column">
+                <div class="bold h5-bold q-mb-xs">{{ $t("edit_form.set_by_category") }}</div>
+                <q-select
+                  v-model="selectedGameType"
+                  :options="filteredGameTypeDropdownList"
+                  outlined
+                  dense
+                  map-options
+                  emit-value
+                  class="default-input"
+                />
+              </div>
 
-            <div class="other-group">
-              <div class="row items-center d-flex direction">
-                <span>{{ $t("edit_form.set_by_category") }}</span>
-                <q-btn
-                  outline
-                  color="main-color"
-                  class="b-radius-30 q-mr-md"
-                  :class="{ 'bg-main-color': item.value === selectedGameType }"
-                  v-for="item in filteredGameTypeDropdownList"
-                  :key="item.value"
-                  @click="setGameType(item.value)"
-                >
-                  {{ item.label }}
-                </q-btn>
-                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                  <q-btn size="md" square flat @click="categorySubStep('categoryPercent')">-</q-btn>
+              <!-- 中間加減框 -->
+              <div class="col-3 col-md-4 flex items-end justify-center">
+                <div class="row items-center no-wrap audit-multiple-container full-width">
+                  <q-btn size="md" square flat @click="categorySubStep('categoryPercent')" class="q-left">-</q-btn>
                   <q-number
                     v-model="categoryPercent"
                     :options="generalOptions"
-                    dense
                     borderless
-                    square
-                    class="audit-multiple"
+                    class="default-input audit-multiple"
                   >
                     <template v-slot:append> % </template>
                   </q-number>
-                  <q-btn size="md" square flat @click="categoryAddStep('categoryPercent')">+</q-btn>
+                  <q-btn size="md" square flat @click="categoryAddStep('categoryPercent')" class="q-right">+</q-btn>
                 </div>
-                <q-btn color="main-color" class="q-mr-md" @click="onSettingCategory">
-                  {{ $t("btn.settings") }}
-                </q-btn>
               </div>
 
-              <div class="row items-center d-flex direction">
-                <span>{{ $t("edit_form.set_by_currency") }}</span>
-                <q-btn
-                  outline
-                  color="main-color"
-                  class="b-radius-30 q-mr-md"
-                  :class="{ 'bg-main-color': item.value === selectedSetCurrency }"
-                  v-for="item in currencyDropdownList"
-                  :key="item.value"
-                  @click="setCurrency(item.value)"
+              <!-- 右側按鈕 -->
+              <div class="col-3 col-md-3 flex items-end">
+                <q-btn color="primary" class="full-width" style="height: 40px" @click="onSettingCategory">
+                  {{ $t("btn.settings") }}</q-btn
                 >
-                  {{ item.label }}
-                </q-btn>
-                <div class="q-pt-md">
-                  <div class="row items-center no-wrap audit-multiple-container">
-                    <q-btn size="md" square flat @click="categorySubStep('categoryCurrency')">-</q-btn>
-                    <q-number
-                      v-model="categoryCurrency"
-                      :options="generalOptions"
-                      dense
-                      borderless
-                      square
-                      class="audit-multiple"
-                    >
-                      <template v-slot:append> % </template>
-                    </q-number>
-                    <q-btn size="md" square flat @click="categoryAddStep('categoryCurrency')">+</q-btn>
-                  </div>
-                </div>
-                <q-btn color="main-color" class="q-mr-md" @click="onSettingCurrency">
-                  {{ $t("btn.settings") }}
-                </q-btn>
               </div>
             </div>
-            <div class="row tableWrapper">
-              <div class="col-12">
-                <q-tabs
-                  v-model="filteredGameType.current"
+
+            <!-- 右邊卡片 (同樣邏輯) -->
+            <div class="col-12 col-md-6 q-col-gutter-md q-pa-md row items-end" v-if="currencyDropdownList.length > 0">
+              <div class="col-6 col-md-5 column">
+                <div class="bold h5-bold q-mb-xs">{{ $t("edit_form.set_by_currency") }}</div>
+                <q-select
+                  v-model="selectedSetCurrency"
+                  :options="currencyDropdownList"
+                  outlined
                   dense
-                  class="bg-transparent text-grey-8"
-                  active-color="main-color"
-                  content-class="languageTab"
-                  outside-arrows
-                  style="width: 100%"
-                >
-                  <q-tab
-                    outline
-                    color="main-color"
-                    class="b-radius-30 q-mr-md"
-                    v-for="item in filteredGameType.list"
-                    :key="item.value"
-                    :name="item.value"
-                    :label="item.label"
-                  />
-                </q-tabs>
-                <q-tab-panels v-model="filteredGameType.current" animated swipeable>
-                  <q-tab-panel
-                    v-for="item in filteredGameType.list"
-                    :name="item.value"
-                    :value="item.value"
-                    :label="item.value"
-                    class="q-px-none"
-                  >
-                    <q-table
-                      v-if="isLoading"
-                      :rows="formatTableData.rebateRateConfigList[filteredGameType.current - 1].result"
-                      :columns="formatGameTableColumn"
-                      row-key="id"
-                      hide-pagination
-                      flat
-                      :pagination="{
-                        rowsPerPage: 100,
-                        page: 1
-                      }"
-                    >
-                      <template v-slot:body="props">
-                        <q-tr>
-                          <q-td key="provider_name">
-                            {{ props.row.product_name }}
-                          </q-td>
-                          <q-td
-                            v-for="(col, idx) in formatGameTableColumn.length - 1"
-                            :key="props.row.currencyRate[idx]"
-                          >
-                            <q-input
-                              type="number"
-                              v-model.number="props.row.currencyRate[idx].rate"
-                              class="col-6"
-                              input-class="text-right"
-                              outlined
-                              stack-label
-                              :min="0"
-                              v-if="props.row.currencyRate[idx].product_code !== -1"
-                            >
-                              <template v-slot:append> % </template>
-                            </q-input>
+                  map-options
+                  emit-value
+                  class="default-input"
+                />
+              </div>
 
-                            <q-input
-                              type="number"
-                              v-model.number="props.row.currencyRate[idx].rate"
-                              class="col-6"
-                              style="visibility: hidden"
-                              v-else
-                            >
-                            </q-input>
-                          </q-td>
-                        </q-tr>
-                      </template>
-                    </q-table>
-                  </q-tab-panel>
-                </q-tab-panels>
+              <div class="col-3 col-md-4 flex items-end justify-center">
+                <div class="row items-center no-wrap audit-multiple-container full-width">
+                  <q-btn size="md" square flat @click="categorySubStep('categoryCurrency')" class="q-left">-</q-btn>
+                  <q-number
+                    v-model="categoryCurrency"
+                    :options="generalOptions"
+                    borderless
+                    class="default-input audit-multiple"
+                  >
+                    <template v-slot:append> % </template>
+                  </q-number>
+                  <q-btn size="md" square flat @click="categoryAddStep('categoryCurrency')" class="q-right">+</q-btn>
+                </div>
+              </div>
+
+              <div class="col-3 col-md-3 flex items-end">
+                <q-btn color="primary" class="full-width" style="height: 40px" @click="onSettingCurrency">
+                  {{ $t("btn.settings") }}</q-btn
+                >
               </div>
             </div>
-          </q-card-section>
+          </div>
+          <div class="row col-12 col-sm languageTabsWrapper q-mt-md">
+            <div class="col-12">
+              <q-tabs
+                v-model="filteredGameType.current"
+                dense
+                class="bg-transparent text-grey-8"
+                active-color="main-color"
+                content-class="languageTab"
+                outside-arrows
+              >
+                <q-tab
+                  v-for="item in filteredGameType.list"
+                  :key="item.value"
+                  :name="item.value"
+                  :label="item.label"
+                  class="q-px-none q-mr-md"
+                  content-class="languageTabItem"
+                />
+              </q-tabs>
+
+              <q-tab-panels v-model="filteredGameType.current" animated swipeable>
+                <q-tab-panel
+                  v-for="item in filteredGameType.list"
+                  :name="item.value"
+                  :value="item.value"
+                  :label="item.value"
+                  class="q-px-none"
+                >
+                  <q-table
+                    v-if="isLoading"
+                    :rows="formatTableData.rebateRateConfigList[filteredGameType.current - 1].result"
+                    :columns="formatGameTableColumn"
+                    row-key="id"
+                    hide-pagination
+                    flat
+                    :pagination="{
+                      rowsPerPage: 100,
+                      page: 1
+                    }"
+                  >
+                    <template v-slot:body="props">
+                      <q-tr>
+                        <q-td key="provider_name">
+                          {{ props.row.product_name }}
+                        </q-td>
+                        <q-td v-for="(col, idx) in formatGameTableColumn.length - 1" :key="props.row.currencyRate[idx]">
+                          <q-input
+                            type="number"
+                            v-model.number="props.row.currencyRate[idx].rate"
+                            class="col-6 default-input per-size"
+                            input-class="text-right"
+                            outlined
+                            stack-label
+                            :min="0"
+                            v-if="props.row.currencyRate[idx].product_code !== -1"
+                          >
+                            <template v-slot:append> % </template>
+                          </q-input>
+
+                          <q-input
+                            type="number"
+                            v-model.number="props.row.currencyRate[idx].rate"
+                            class="col-6"
+                            style="visibility: hidden"
+                            v-else
+                          >
+                          </q-input>
+                        </q-td>
+                      </q-tr>
+                    </template>
+                  </q-table>
+                </q-tab-panel>
+              </q-tab-panels>
+            </div>
+          </div>
+
           <div></div>
         </q-card-section>
         <q-card-actions class="q-py-md" align="center">
-          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-            {{ $t("btn.cancel") }}
-          </q-btn>
-          <q-btn color="main-color" class="btnSubmit" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+          <q-btn color="main-color" outline @click="onCancel" class="edit_btns">{{ $t("btn.cancel") }}</q-btn>
+          <q-btn class="q-ml-md edit_btns" color="main-color" @click="onSubmit" :loading="submitLoading">{{
+            $t("btn.check")
+          }}</q-btn>
         </q-card-actions>
       </q-form>
     </q-card>
@@ -498,6 +503,7 @@
   import { Enums } from "@/utils/constants/gameType"
   import BlockTags from "./component/BlockTags.vue"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
+
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useDecimal } from "@/hook/useDecimal"
@@ -521,6 +527,7 @@
   const selectedSetCurrency = ref(0)
   const $q = useQuasar()
   const isLoading = ref(false)
+  const submitLoading = ref(false)
   const auditMultipleStep = 0.5
   const generalOptions = {
     min: 0,
@@ -745,6 +752,7 @@
   let productList = ref<string[]>([])
   onMounted(async () => {
     await getCurrency()
+    selectedSetCurrency.value = currencyDropdownList[0]
     const { data }: { data: productItem[] } = await getProductDropdown()
     ProductDropdown.value = data
     const id = route.params.id as string
@@ -754,7 +762,6 @@
         if (!isSuccess.value) {
           goBack()
         } else {
-          isLoading.value = true
           // 語系設定
           const result = siteStore.langList
           // formData.titles = result
@@ -790,6 +797,7 @@
 
           formData.wallet_type = walletSwitch.value ? tableData.value.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
           formData.calculate_type = tableData.value.calculate_type
+          isLoading.value = true
         }
       })
       .catch((e: any) => {
@@ -995,9 +1003,10 @@
     // Add other required fields
     formData.id = route.params.id as string
 
-    try {
-      const response = await updateCommssionSetting(formData)
-
+    const { search, status } = useSearch(updateCommssionSetting)
+    submitLoading.value = true
+    await search(formData)
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -1006,11 +1015,9 @@
       })
       setTimeout(() => {
         router.push({ name: "CommissionSettingList" })
-        isLoading.value = false
       }, 500)
-    } catch (error) {
-      // Log the error response
-      console.log("Error Response:", error)
+    } else {
+      submitLoading.value = false
     }
   }
 
@@ -1100,46 +1107,9 @@
   }
 </script>
 
-<style scoped>
-  .radio-group {
-    display: flex;
-    flex-direction: column;
-    width: 40%;
-  }
-
-  .radio-group > div {
-    display: flex;
-    margin-bottom: 0.8em;
-  }
-
-  .d-flex {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .direction {
-    flex-direction: row !important;
-    align-items: center !important;
-  }
-
-  .d-center {
-    display: flex;
-    justify-content: flex-start;
-  }
-
-  .container {
-    flex-direction: column;
-  }
-
-  .other-group > * {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    margin: 1.8em 0;
-  }
+<style lang="scss" scoped>
+  @import "@/css/subPage.scss";
+  @import "@/css/setting.scss";
 
   .title {
     font-size: 14px;
@@ -1151,28 +1121,8 @@
     color: #5298ff;
   }
 
-  .bg-main-color {
-    background: #6e39cb !important;
-    color: white !important;
-  }
-  .tableWrapper {
-    .q-tab--active {
-      background: #6e39cb !important;
-      color: white !important;
-    }
-  }
-
-  .b-radius-30 {
-    border-radius: 30px;
-  }
   ::v-deep(.q-field__control) {
     min-width: 80px;
-  }
-  .audit-multiple ::v-deep(.q-field__native) input {
-    text-align: right;
-  }
-  ::v-deep(.q-tab__indicator) {
-    display: none;
   }
 
   ::v-deep(.languageTab) {

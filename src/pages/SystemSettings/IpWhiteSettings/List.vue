@@ -3,11 +3,12 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn class="btns btn-blue" color="main-color" @click="onAdd">
+            <q-icon class="q-mr-xs" size="xs" name="add" />
             {{ $t("btn.add") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
+        <div class="table-container">
 
         <q-table
           square
@@ -31,11 +32,11 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                <q-btn flat fab-mini color="main-color" @click="onAction(props.row)">
+                  <q-icon class="q-mr-xs" size="xs" name="edit" />
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+                  <q-icon class="q-mr-xs" size="xs" name="delete" />
                 </q-btn>
               </q-td>
 
@@ -51,6 +52,7 @@
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
         </q-table>
+        </div>
       </template>
     </query>
   </div>
