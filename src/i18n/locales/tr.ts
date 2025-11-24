@@ -634,7 +634,8 @@ export default {
     "backend_whitelist_settings": "",
     "page_management": "",
     "remark_settings": "",
-    "website_information_settings": ""
+    "website_information_settings": "",
+    "checksum_verification": "Raporun doğrulanması"
   },
   "btn": {
     "query": "",
@@ -2922,7 +2923,8 @@ export default {
     "P_DEPOSIT_DISABLED": "",
     "P_CENTER_MEMBER_KYC_IMAGE_LIMIT_EXCEEDED": "",
     "P_INVALID_FIRST_DEPOSIT_AMOUNT": "",
-    "P_WITHDRAWAL_DISABLED": ""
+    "P_WITHDRAWAL_DISABLED": "",
+    "A_PAYMENT_GATEWAY_DELETE_DENIED_DOU_TO_SETTING_EXIST": "لا تزال هناك معلومات ذات صلة فيما يتعلق بإدارة التدفق النقدي، والتي لا يمكن حذفها."
   },
   "payment_gateway_config": {
     "apiKey": "apiKey",

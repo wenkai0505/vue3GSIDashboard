@@ -624,7 +624,8 @@ export default {
     "tracking_code_configuration": "ခြေရာခံကုဒ်ဖွဲ့စည်းမှု",
     "kyc_verification": "KYC အတည်ပြုခြင်း။",
     "history_records": "မှတ်တမ်းများ",
-    "layout_settings": "ပုံစံ ဆက်တင်"
+    "layout_settings": "ပုံစံ ဆက်တင်",
+    "checksum_verification": "အစီရင်ခံစာအတည်ပြုခြင်း"
   },
   "btn": {
     "query": "ဘောင်များ",
