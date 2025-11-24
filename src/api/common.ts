@@ -46,6 +46,17 @@ export const putSettings = async (payload: Request.PutSettings) => {
   return put("settings", payload, { name: "putSettings" })
 }
 
+/** 取得網站設定 */
+export const getAvailableTypeSettings = () =>
+  get<Response.GetSettings>("/payment/available_type/setting", undefined, {
+    name: "getAvailableTypeSettings"
+  })
+
+/** 更新網站設定 */
+export const putAvailableTypeSettings = async (payload: Request.PutSettings) => {
+  return put("payment/available_type/setting", payload, { name: "putAvailableTypeSettings" })
+}
+
 /** 取得客服連結列表 */
 export const getCustomerServiceList = async () => {
   return get<Response.CustomerServiceLinkList>("customer_service/dropdown", {}, { name: "getCustomerServiceList" })

@@ -288,6 +288,16 @@ export const enum Enums {
   M_M_PAYMENT_MANAGEMENT = 2080000,
   A_M_PAYMENT_MANAGEMENT = 3330000,
 
+  A_F_GATEWAY_CONNECTION = 3080300, // Function 金流商戶管理
+  A_A_GATEWAY_CONNECTION_VIEW = 3080301, // Action 金流商戶管理_VIEW
+  A_A_GATEWAY_CONNECTION_EDIT = 3080302, // Action 金流商戶管理_EDIT
+  A_F_CRYPTO_EXCHANGE_SETTING = 3080400, // Function 虛擬貨幣出款匯率設定
+  A_A_CRYPTO_EXCHANGE_SETTING_VIEW = 3080401, // Action 虛擬貨幣出款匯率設定_VIEW
+  A_A_CRYPTO_EXCHANGE_SETTING_EDIT = 3080402, // Action 虛擬貨幣出款匯率設定_EDIT
+  A_F_PAYMENT_TYPE_SETTING = 3080500, // Function 支付類型管理
+  A_A_PAYMENT_TYPE_SETTING_VIEW = 3080501, // Action 支付類型管理_VIEW
+  A_A_PAYMENT_TYPE_SETTING_EDIT = 3080502, // Action 支付類型管理_EDIT
+
   /** 金流功能 */
   S_F_CASH_FLOW = 1080100,
   S_A_CASH_FLOW_VIEW = 1080101,
@@ -639,6 +649,16 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.M_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.A_F_CASH_FLOW]: "menu.cash_flow",
   [Enums.A_F_WITHDRAWAL_RISK]: "menu.risk_control_settings",
+
+  [Enums.A_F_GATEWAY_CONNECTION]: "menu.cash_flow_merchant_management", // Function 金流商戶管理
+  [Enums.A_A_GATEWAY_CONNECTION_VIEW]: "menu.cash_flow_merchant_management", // Action 金流商戶管理_VIEW
+  [Enums.A_A_GATEWAY_CONNECTION_EDIT]: "menu.cash_flow_merchant_management", // Action 金流商戶管理_EDIT
+  [Enums.A_F_CRYPTO_EXCHANGE_SETTING]: "menu.crypto_exchange_rate_settings", // Function 虛擬貨幣出款匯率設定
+  [Enums.A_A_CRYPTO_EXCHANGE_SETTING_VIEW]: "menu.crypto_exchange_rate_settings", // Action 虛擬貨幣出款匯率設定_VIEW
+  [Enums.A_A_CRYPTO_EXCHANGE_SETTING_EDIT]: "menu.crypto_exchange_rate_settings", // Action 虛擬貨幣出款匯率設定_EDIT
+  [Enums.A_F_PAYMENT_TYPE_SETTING]: "menu.payment_type_management", // Function 支付類型管理
+  [Enums.A_A_PAYMENT_TYPE_SETTING_VIEW]: "menu.payment_type_management", // Action 支付類型管理_VIEW
+  [Enums.A_A_PAYMENT_TYPE_SETTING_EDIT]: "menu.payment_type_management", // Action 支付類型管理_EDIT
 
   [Enums.S_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
   [Enums.M_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",

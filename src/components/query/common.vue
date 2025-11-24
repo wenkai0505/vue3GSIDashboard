@@ -572,6 +572,8 @@
     "warningStatus",
     "warningType",
     "agentGameCode",
+    "cashFlowType",
+    "gatewayMerchant",
     "identity"
   ]
 
@@ -695,6 +697,8 @@
     useWarningStatus: "status",
     useWarningType: "reason_type",
     useAgentGameCode: "product_code",
+    useCashFlowType: "type",
+    useGatewayMerchant: "payment_gateway_name",
     useIdentity: "identity"
   }
 

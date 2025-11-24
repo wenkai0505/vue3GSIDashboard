@@ -59,13 +59,15 @@
       dropdownData.list.length = 0
       return
     }
-    const tempList = Object.keys(data).map((key) => {
-      const paymentKey = parseInt(key)
+    const tempList = Object.values(data).map((value) => {
+      console.log(value)
+      const paymentKey = parseInt(value.id)
       return {
-        label: FUND_METHOD_TYPE.I18nKeys[paymentKey as keyof typeof FUND_METHOD_TYPE.I18nKeys] ?? key,
+        label: FUND_METHOD_TYPE.I18nKeys[paymentKey as keyof typeof FUND_METHOD_TYPE.I18nKeys] ?? value.id,
         value: paymentKey
       }
     })
+    console.log(tempList, data)
 
     const excludedValues = [FUND_METHOD_TYPE.Enums.ApplePay, FUND_METHOD_TYPE.Enums.Paypal]
 

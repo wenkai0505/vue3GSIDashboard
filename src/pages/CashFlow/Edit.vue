@@ -16,10 +16,10 @@
             <!-- 支付商名稱 -->
             <div class="col-4 q-mr-xl">
               <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
-              <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
+              <q-input v-model="form.name" dense square borderless class="edit-input" />
             </div>
             <!-- LOGO -->
-            <div v-if="isAgentMode && customizePayment" class="col-4">
+            <div v-if="isAgentMode" class="col-4">
               <div class="q-pb-xs">LOGO</div>
               <PreviewImage
                 :parentImage="form.logoImgUrl"
@@ -79,6 +79,21 @@
             </q-card-actions>
           </q-card>
         </q-card-section>
+        <div class="row q-ml-md q-pt-md q-mb-md items-center">
+          <div>
+            {{ $t("common.supported_currencies") }}
+          </div>
+          <div class="col-3">
+            <CurrencySelect
+              v-model="form.currency"
+              :readonly="true"
+              label=""
+              name="currency"
+              :hideLabel="true"
+              class="edit-input no-label"
+            />
+          </div>
+        </div>
         <!-- 服務 -->
         <q-card-section>
           <div class="q-pb-xs">{{ $t("query_params.services") }}</div>
@@ -87,7 +102,7 @@
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
                 <q-item>
                   <q-item-section avatar>
-                    <q-checkbox v-model="form.deposit" color="primary" disable />
+                    <q-radio v-model="form.support_method_type" :val="1" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]) }}</q-item-label>
@@ -95,7 +110,7 @@
                 </q-item>
                 <q-item>
                   <q-item-section avatar>
-                    <q-checkbox v-model="form.withdraw" color="primary" disable />
+                    <q-radio v-model="form.support_method_type" :val="2" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]) }}</q-item-label>
@@ -106,12 +121,12 @@
           </div>
         </q-card-section>
         <!-- 出款銀行 -->
-        <q-card-section v-if="!customizePayment">
+        <!-- <q-card-section v-if="!customizePayment">
           <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.drawing_bank") }}</div>
           <div class="row q-col-gutter-md text-weight-regular">
             <div v-for="bank in tableData.support_bank" class="col-3">{{ bank }}</div>
           </div>
-        </q-card-section>
+        </q-card-section> -->
         <!-- 金流類型 -->
         <q-card-section>
           <div class="q-pb-xs">{{ $t("query_params.fund_method") }}</div>
@@ -132,24 +147,62 @@
             </div>
           </div>
         </q-card-section>
-        <!-- 幣別及限額設定 -->
-        <q-card-section class="q-pt-md">
-          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("edit_form.currency_and_limit_settings") }}</div>
-          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
-            <div>
-              {{ $t("common.supported_currencies") }}
-            </div>
-            <div class="col-3">
-              <CurrencySelect
-                v-model="form.currency"
-                :readonly="!customizePayment"
-                label=""
-                name="currency"
-                :hideLabel="true"
-                class="edit-input no-label"
-              />
+        <!-- 第三方渠道 -->
+        <q-card-section v-if="form.type === 2">
+          <div class="q-pb-xs">{{ $t("edit_form.third_party_channel") }}</div>
+          <div class="row q-col-gutter-md">
+            <div class="col-12">
+              <q-list bordered class="bg-white no-shadow text-black flex no-border">
+                <q-item
+                  v-for="setting in gatewaySettings"
+                  :key="`${setting.payment_gateway_name}-${setting.payment_gateway_channel_code}`"
+                >
+                  <q-item-section avatar>
+                    <q-radio
+                      v-model="selectedGatewayKey"
+                      :val="`${setting.payment_gateway_name}|${setting.payment_gateway_channel_code}`"
+                      color="primary"
+                      disable
+                    />
+                  </q-item-section>
+                  <q-item-section class="text-body1 text-wrap">
+                    <q-item-label>{{ setting.name }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </q-list>
             </div>
           </div>
+        </q-card-section>
+        <!-- 虛擬幣渠道 -->
+        <q-card-section v-if="form.type === 7">
+          <div class="q-pb-xs">{{ $t("edit_form.crypto_channel") }}</div>
+          <div class="row q-col-gutter-md">
+            <div class="col-12">
+              <q-list bordered class="bg-white no-shadow text-black flex no-border">
+                <q-item
+                  v-for="setting in cryptoGatewaySettings"
+                  :key="`${setting.payment_gateway_name}-${setting.payment_gateway_channel_code}`"
+                >
+                  <q-item-section avatar>
+                    <q-radio
+                      v-model="selectedCryptoGatewayKey"
+                      :val="`${setting.payment_gateway_name}|${setting.payment_gateway_channel_code}`"
+                      color="primary"
+                      disable
+                    />
+                  </q-item-section>
+                  <q-item-section class="text-body1 text-wrap">
+                    <q-item-label>{{ setting.name }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </q-list>
+            </div>
+          </div>
+        </q-card-section>
+        <q-card-section v-if="(form.support_method_type === 1 && form.type === 3) || form.type === 7">
+          <div class="text-h6 text-bold">{{ $t("edit_form.exchange_rate_setting") }}</div>
+        </q-card-section>
+        <q-card-section>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center" v-if="virtualCurrencyPayment">
             <div>
               {{ $t("table_header.virtual_currency") }}
@@ -163,15 +216,36 @@
                 rounded
                 emit-value
                 :options="cryptoDropdownList"
-                :readonly="!customizePayment"
+                :readonly="true"
                 map-options
                 class="edit-input no-label"
               />
             </div>
           </div>
+        </q-card-section>
+        <q-card-section v-if="form.type === 3 || form.type === 7">
+          <div class="row">
+            <div class="row items-center col-6 p_select">
+              <span>{{ $t("table_header.exchange_rate") }}</span>
+              <q-input
+                type="number"
+                v-model="config.usdt_rate"
+                dense
+                square
+                borderless
+                class="edit-input q-ml-md"
+                @update:model-value="limitDecimalPlaces"
+              />
+            </div>
+          </div>
+        </q-card-section>
+        <!-- 幣別及限額設定 -->
+        <q-card-section class="q-pt-md">
+          <div class="text-h6 text-bold">{{ $t("common.limit_settings") }}</div>
+
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center" v-if="isAgentMode">
             <div class="row q-col-gutter-md items-center">
-              <div class="col-6 row q-col-gutter-md items-center">
+              <div class="col-6 row q-col-gutter-md items-center" v-if="form.support_method_type === 1">
                 <div>{{ $t("common.deposit_limit") }}</div>
                 <div class="col-4">
                   <q-number
@@ -196,11 +270,11 @@
                 </div>
               </div>
               <div
-                class="col-6 row q-col-gutter-md items-center"
+                class="col-12 row q-col-gutter-md items-center"
                 v-if="
                   (form.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
                     form.type === FUND_METHOD_TYPE.Enums.CryptoWalletThird) &&
-                  form.withdraw
+                  form.support_method_type === 2
                 "
               >
                 <div>{{ $t("common.withdrawal_limit") }}</div>
@@ -226,7 +300,7 @@
                   />
                 </div>
               </div>
-              <div class="col-6 row q-col-gutter-md items-center">
+              <div class="col-6 row q-col-gutter-md items-center" v-if="form.support_method_type === 1">
                 <div>{{ $t("edit_form.audit_ratio") }}</div>
                 <div>
                   <q-number
@@ -240,7 +314,7 @@
                 </div>
                 <div>{{ $t("edit_form.multiple") }}</div>
               </div>
-              <div class="col-12 row q-col-gutter-md items-center">
+              <div class="col-12 row q-col-gutter-md items-center" v-if="form.support_method_type === 1">
                 <div>{{ $t("edit_form.minimum_first_deposit") }}</div>
                 <div class="row items-center">
                   <q-number
@@ -256,7 +330,7 @@
                   <q-toggle v-model="config.enable_first_deposit_check" color="primary" />
                 </div>
               </div>
-              <div class="col-6 row q-col-gutter-md q-mt-md">
+              <div class="col-12 row q-col-gutter-md q-mt-md">
                 <div class="q-pt-lg">{{ $t("edit_form.management_fees") }}</div>
                 <div class="col-10">
                   <div class="row item-center">
@@ -284,20 +358,7 @@
                   </div>
                 </div>
               </div>
-              <div v-if="virtualCurrencyPayment" class="col-6 row q-col-gutter-md items-center">
-                <div class="q-mr-sm">{{ $t("edit_form.usdt_rate") }}</div>
-                <div>
-                  <q-input
-                    type="number"
-                    v-model="config.usdt_rate"
-                    dense
-                    square
-                    borderless
-                    class="edit-input"
-                    @update:model-value="limitDecimalPlaces"
-                  />
-                </div>
-              </div>
+
             </div>
           </div>
         </q-card-section>
@@ -423,7 +484,9 @@
           </div>
         </q-card-section>
         <!-- 備註 -->
-        <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
+        <q-card-section
+          v-if="(isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2) && form.support_method_type !== 2"
+        >
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
@@ -433,7 +496,9 @@
         </q-card-section>
 
         <!--存款備註-->
-        <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
+        <q-card-section
+          v-if="(isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2) && form.support_method_type !== 2"
+        >
           <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
 
           <div
@@ -441,8 +506,8 @@
             v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
             :key="extra_remarkIndex"
           >
-            <div class="col-1" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
-              <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang] }}</span>
+            <div class="col-3" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
+              <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang as keyof typeof LANGUAGE_TYPE.Abbreviation] }}</span>
               <q-input
                 v-model="langItem.title"
                 square
@@ -517,7 +582,8 @@
     setGatewayCrypto,
     uploadPaymentImage,
     getPaymentImage,
-    getCryptoList
+    getCryptoList,
+    getGatewaySetting
   } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
   import type * as Request from "@/api/request.type"
@@ -570,7 +636,69 @@
     })
   }
 
-  type agentGatewayInfoKeys = keyof Request.SetAgentGatewayInfo
+  // Gateway Settings for Type 2 (Third Party)
+  const gatewaySettings = ref<Response.GatewaySettingItem[]>([])
+  const selectedGatewayKey = ref<string>("")
+
+  const loadGatewaySettings = async () => {
+    if (!form.currency || !form.support_method_type || form.type !== 2) {
+      gatewaySettings.value = []
+      return
+    }
+
+    try {
+      const params: Request.GetGatewaySetting = {
+        currency_id: form.currency,
+        method_type: form.support_method_type,
+        type: 2,
+        is_crypto: false
+      }
+      const { code, data } = await getGatewaySetting(params)
+      if (code === 0) {
+        // 过滤掉 payment_gateway_channel_code 为 "default" 的项
+        gatewaySettings.value = data
+      }
+    } catch (error) {
+      console.error("Failed to load gateway settings:", error)
+    }
+  }
+
+  // Crypto Gateway Settings for Type 7 (Crypto Third Party)
+  const cryptoGatewaySettings = ref<Response.GatewaySettingItem[]>([])
+  const selectedCryptoGatewayKey = ref<string>("")
+
+  const loadCryptoGatewaySettings = async () => {
+    if (!form.crypto || !form.support_method_type || form.type !== 7) {
+      cryptoGatewaySettings.value = []
+      return
+    }
+
+    try {
+      const params: Request.GetGatewaySetting = {
+        currency_id: form.crypto,
+        method_type: form.support_method_type,
+        type: 7,
+        is_crypto: true
+      }
+      const { code, data } = await getGatewaySetting(params)
+      if (code === 0) {
+        // 过滤掉 payment_gateway_channel_code 为 "default" 的项
+        cryptoGatewaySettings.value = data
+      }
+    } catch (error) {
+      console.error("Failed to load crypto gateway settings:", error)
+    }
+  }
+
+  type agentGatewayInfoKeys =
+    | "name"
+    | "currency"
+    | "display"
+    | "remark"
+    | "logo_image_id"
+    | "crypto"
+    | "crypto_info"
+    | "extra_remark"
   const form = reactive<
     Response.GatewatItemDetail & {
       support_bank: string[]
@@ -585,6 +713,13 @@
       image_id: number
       crypto: number
       extra_remark: Request.GatewayExtraItem[]
+      support_method_type: number
+      payment_gateway_name?: string
+      payment_gateway_channel_code?: string
+      crypto_info: { wallet_address: string; chain: string; image_id: number; id?: number | string }
+      bank_info: { name: string; account: string; image_id: number }
+      master_count: number
+      agent_count: number
     }
   >({
     id: 1,
@@ -596,6 +731,7 @@
     withdraw: false,
     currency: 0,
     remark: "",
+    payment_method: 0,
     master_count: 0,
     agent_count: 0,
     master_ids: [],
@@ -613,7 +749,26 @@
     chain: "",
     image_id: 0,
     crypto: 1,
-    extra_remark: []
+    extra_remark: [],
+    support_method_type: 1,
+    payment_gateway_name: "",
+    payment_gateway_channel_code: "",
+    crypto_info: { wallet_address: "", chain: "", image_id: 0 },
+    bank_info: { name: "", account: "", image_id: 0 },
+    config: {
+      deposit_min: "0.00",
+      deposit_max: "0.00",
+      withdraw_min: "0.00",
+      withdraw_max: "0.00",
+      audit_rate: "0.00",
+      fee_type: 1,
+      fee_amount: "0.00",
+      fee_rate: "0.00",
+      usdt_rate: "0.00",
+      quick_amounts: [],
+      first_deposit_min: "0.00",
+      enable_first_deposit_check: false
+    }
   })
 
   type configKeys = keyof Request.GatewayConfig
@@ -622,11 +777,11 @@
     deposit_max: "0.00",
     withdraw_min: "0.00",
     withdraw_max: "0.00",
-    audit_rate: "0.00",
+    audit_rate: 0,
     fee_type: 1,
-    fee_amount: "0.00",
-    fee_rate: "0.00",
-    usdt_rate: "0.00",
+    fee_amount: 0,
+    fee_rate: 0,
+    usdt_rate: 0,
     first_deposit_min: "0.00",
     enable_first_deposit_check: false
   })
@@ -665,7 +820,7 @@
       lang,
       title: ""
     }))
-    let dtype = form.deposit ? 1 : 2
+    let dtype = form.support_method_type
     const newRemark = {
       type: dtype,
       titles
@@ -712,10 +867,24 @@
 
   const fundMethods = computed(() => {
     const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
-    return methods.filter(
-      (method) =>
-        ![FUND_METHOD_TYPE.Enums.ApplePay, FUND_METHOD_TYPE.Enums.Paypal].includes(method as FUND_METHOD_TYPE.Enums)
-    )
+    return methods.filter((method) => {
+      if (form.support_method_type === 1) {
+        return ![
+          FUND_METHOD_TYPE.Enums.ApplePay,
+          FUND_METHOD_TYPE.Enums.Paypal,
+          // FUND_METHOD_TYPE.Enums.CryptoWallet,
+          // FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+        ].includes(method as FUND_METHOD_TYPE.Enums)
+      } else {
+        return ![
+          FUND_METHOD_TYPE.Enums.MoneyTransfer,
+          FUND_METHOD_TYPE.Enums.ApplePay,
+          FUND_METHOD_TYPE.Enums.Paypal,
+          FUND_METHOD_TYPE.Enums.CryptoWallet,
+          // FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+        ].includes(method as FUND_METHOD_TYPE.Enums)
+      }
+    })
   })
   const agentList = ref<Response.GetAdminAgentList>([])
 
@@ -736,15 +905,6 @@
       $q.notify({
         type: "negative",
         message: `${t("table_header.please_select")}${t("edit_form.currency")}`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
-    if (!form.deposit && !form.withdraw) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.deposit_withdraw_is_required"),
         position: "top",
         timeout: 1000
       })
@@ -829,115 +989,53 @@
       }
       form.logo_image_id = data.image_id
     }
-    const tasks: Promise<any>[] = []
-
-    const agentGatewayInfoColumn: agentGatewayInfoKeys[] = [
-      "name",
-      "deposit",
-      "withdraw",
-      "currency",
-      "display",
-      "remark",
-      "logo_image_id",
-      "crypto",
-      "crypto_info",
-      "extra_remark"
-    ]
-    const checkFormEdit = agentGatewayInfoColumn.map((e) => form[e] !== tableData.value[e]).includes(true)
-
-    if (checkFormEdit) {
-      let payload: Request.SetAgentGatewayInfo = {
-        id: gatewayId.value,
-        display: form.display
-      }
-      if (customizePayment.value) {
-        payload.name = form.name
-        payload.deposit = form.deposit
-        payload.withdraw = form.withdraw
-        payload.currency = form.currency
-        payload.remark = form.remark
-        payload.logo_image_id = form.logo_image_id
-        if (virtualCurrencyPayment.value) {
-          //虛擬幣才需要給crypto
-          payload.crypto = form.crypto
-        }
-        payload.crypto_info = {
-          id: virtualCurrencyPayment.value ? form.id : "",
-          wallet_address: crypto_info.wallet_address,
-          chain: crypto_info.chain,
-          image_id: crypto_info.image_id
-        }
-        payload.extra_remark = form.extra_remark
-      } else if (virtualCurrencyPayment.value && !customizePayment.value) {
-        //type是虛擬幣(三方)的時候
-        payload.remark = form.remark
-        payload.logo_image_id = form.logo_image_id
-        payload.crypto = form.crypto
-        payload.crypto_info = {
-          id: virtualCurrencyPayment.value ? form.id : "",
-          wallet_address: crypto_info.wallet_address,
-          chain: crypto_info.chain,
-          image_id: crypto_info.image_id
-        }
-        payload.extra_remark = form.extra_remark
-      }
-      tasks.push(setAgentGatewayInfo(payload))
+    // 构建新的统一请求 payload - 按照新格式
+    const payload: Request.SetAgentGatewayInfo = {
+      id: gatewayId.value,
+      display: form.display,
+      name: form.name || "",
+      remark: form.remark || "",
+      logo_image_id: form.logo_image_id || 0,
+      config: {
+        deposit_min: config.deposit_min || "0.00",
+        deposit_max: config.deposit_max || "0.00",
+        withdraw_min: config.withdraw_min || "0.00",
+        withdraw_max: config.withdraw_max || "0.00",
+        audit_rate: Number(config.audit_rate) || 0,
+        fee_type: Number(config.fee_type) || 1,
+        fee_amount: Number(config.fee_amount) || 0,
+        fee_rate: Number(config.fee_rate) || 0,
+        first_deposit_min: config.first_deposit_min || "0.00",
+        enable_first_deposit_check: config.enable_first_deposit_check || false,
+        usdt_rate: Number(config.usdt_rate) || 0
+      },
+      extra_remark: form.extra_remark || []
     }
 
-    const configColumn: configKeys[] = [
-      "deposit_min",
-      "deposit_max",
-      "withdraw_min",
-      "withdraw_max",
-      "audit_rate",
-      "fee_type",
-      "fee_amount",
-      "fee_rate",
-      "usdt_rate",
-      "first_deposit_min",
-      "enable_first_deposit_check"
-    ]
-
-    const checkConfigEdit = configColumn.map((e) => config[e] !== tableData.value.config[e]).includes(true)
-    if (checkConfigEdit) {
-      const payload: Request.GatewayConfig = {
-        id: form.id,
-        deposit_min: config.deposit_min,
-        deposit_max: config.deposit_max,
-        withdraw_min: config.withdraw_min,
-        withdraw_max: config.withdraw_max,
-        audit_rate: config.audit_rate,
-        fee_type: config.fee_type,
-        fee_amount: config.fee_amount,
-        fee_rate: config.fee_rate,
-        usdt_rate: config.usdt_rate,
-        first_deposit_min: config.first_deposit_min,
-        enable_first_deposit_check: config.enable_first_deposit_check
+    // 添加虚拟币信息（虚拟币类型）
+    if (virtualCurrencyPayment.value) {
+      payload.crypto_info = {
+        wallet_address: crypto_info.wallet_address || "",
+        chain: crypto_info.chain || "",
+        image_id: crypto_info.image_id || 0
       }
-      if (!virtualCurrencyPayment.value) {
-        //虛擬幣才需要給usdt_rate
-        delete payload.usdt_rate
-      }
-      tasks.push(setGatewayConfig(payload))
     }
+
+    // 添加银行信息（非虚拟币支付）
     if (!virtualCurrencyPayment.value) {
-      const bankInfoColumn: bankInfoKeys[] = ["name", "account", "image_id"]
-      const checkBankInfoEdit = bankInfoColumn.map((e) => bankInfo[e] !== tableData.value.bank_info[e]).includes(true)
-      if (checkBankInfoEdit) {
-        const payload: Request.GatewayBankInfo = {
-          id: form.id,
-          name: bankInfo.name,
-          account: bankInfo.account,
-          image_id: bankInfo.image_id
-        }
-        tasks.push(setGatewayBank(payload))
+      payload.bank_info = {
+        name: bankInfo.name || "",
+        account: bankInfo.account || "",
+        image_id: bankInfo.image_id || 0
       }
     }
 
+    // 发送统一请求
+    const tasks: Promise<any>[] = [setAgentGatewayInfo(payload)]
     onSubmit(tasks)
   }
 
-  const handleSubmitClick = () => {
+  const handleSubmitClick = async () => {
     const tasks: Promise<any>[] = []
 
     if (!equals(form.originAgentIds, form.resultAgentIds)) {
@@ -957,14 +1055,95 @@
       }
     }
 
-    if (form.remark !== tableData.value.remark || form.enable !== tableData.value.enable) {
-      const payload: Request.SetGatewayInfo = {
-        id: gatewayId.value,
-        remark: form.remark,
-        enable: form.enable
+    // 上传图片
+    if (bankInfo.qrcodeImgFile) {
+      const imgPayload: Request.UploadPaymentImage = {
+        image: bankInfo.qrcodeImgFile
       }
-      tasks.push(setGatewayInfo(payload))
+      const { code, data, msg } = await uploadPaymentImage(imgPayload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      bankInfo.image_id = data.image_id
     }
+
+    // 上传虚拟币图片
+    if (crypto_info.qrcodeImgFile) {
+      const imgPayload: Request.UploadPaymentImage = {
+        image: crypto_info.qrcodeImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(imgPayload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      crypto_info.image_id = data.image_id
+    }
+
+    // 上传logo图片
+    if (form.logoImgFile) {
+      const imgPayload: Request.UploadPaymentImage = {
+        image: form.logoImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(imgPayload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      form.logo_image_id = data.image_id
+    }
+
+    // 构建新的统一请求 payload - 严格按照接口格式
+    const payload: Request.SetGatewayInfo = {
+      id: gatewayId.value,
+      name: form.name || "",
+      remark: form.remark || "",
+      display: form.display,
+      logo_image_id: form.logo_image_id || 0,
+      extra_remark: form.extra_remark || [],
+      enable: form.enable,
+      config: {
+        deposit_min: config.deposit_min || "0.00",
+        deposit_max: config.deposit_max || "0.00",
+        withdraw_min: config.withdraw_min || "0.00",
+        withdraw_max: config.withdraw_max || "0.00",
+        audit_rate: Number(config.audit_rate) || 0,
+        fee_type: Number(config.fee_type) || 1,
+        fee_amount: Number(config.fee_amount) || 0,
+        fee_rate: Number(config.fee_rate) || 0,
+        first_deposit_min: config.first_deposit_min || "0.00",
+        enable_first_deposit_check: config.enable_first_deposit_check || false,
+        usdt_rate: Number(config.usdt_rate) || 0
+      },
+      bank_info: {
+        name: bankInfo.name || "",
+        account: bankInfo.account || "",
+        image_id: String(bankInfo.image_id || 0)
+      },
+      crypto_info: {
+        wallet_address: crypto_info.wallet_address || "",
+        chain: crypto_info.chain || "",
+        image_id: crypto_info.image_id || 0
+      }
+    }
+
+    tasks.push(setGatewayInfo(payload))
     onSubmit(tasks)
   }
 
@@ -1030,6 +1209,25 @@
         form.currency = tableData.value.currency
         form.remark = tableData.value.remark
         form.crypto = tableData.value.crypto
+        form.support_method_type = tableData.value.support_method_type
+        form.payment_gateway_name = tableData.value.payment_gateway_name
+        form.payment_gateway_channel_code = tableData.value.payment_gateway_channel_code
+
+        // Load gateway settings for type 2 (third party)
+        if (form.type === 2 && form.currency && form.support_method_type) {
+          await loadGatewaySettings()
+          if (form.payment_gateway_name && form.payment_gateway_channel_code) {
+            selectedGatewayKey.value = `${form.payment_gateway_name}|${form.payment_gateway_channel_code}`
+          }
+        }
+
+        // Load crypto gateway settings for type 7 (crypto third party)
+        if (form.type === 7 && form.crypto && form.support_method_type) {
+          await loadCryptoGatewaySettings()
+          if (form.payment_gateway_name && form.payment_gateway_channel_code) {
+            selectedCryptoGatewayKey.value = `${form.payment_gateway_name}|${form.payment_gateway_channel_code}`
+          }
+        }
         if (isAdminMode) {
           form.originAgentIds = tableData.value.master_ids
           form.resultAgentIds = [...tableData.value.master_ids]
@@ -1041,17 +1239,18 @@
         if (isAgentMode) {
           form.display = tableData.value.display
           form.logo_image_id = tableData.value.logo_image_id
+          // 从响应（字符串）转换到 config（数字）
           config.deposit_min = tableData.value.config.deposit_min
           config.deposit_max = tableData.value.config.deposit_max
           config.withdraw_min = tableData.value.config.withdraw_min
           config.withdraw_max = tableData.value.config.withdraw_max
-          config.audit_rate = tableData.value.config.audit_rate
+          config.audit_rate = parseFloat(tableData.value.config.audit_rate)
           config.fee_type = tableData.value.config.fee_type
-          config.fee_amount = tableData.value.config.fee_amount
-          config.fee_rate = tableData.value.config.fee_rate
-          config.usdt_rate = tableData.value.config.usdt_rate
-          config.first_deposit_min = tableData.value.config.first_deposit_min
-          config.enable_first_deposit_check = tableData.value.config.enable_first_deposit_check
+          config.fee_amount = parseFloat(tableData.value.config.fee_amount)
+          config.fee_rate = parseFloat(tableData.value.config.fee_rate)
+          config.usdt_rate = parseFloat(tableData.value.config.usdt_rate)
+          config.first_deposit_min = tableData.value.config.first_deposit_min || "0.00"
+          config.enable_first_deposit_check = tableData.value.config.enable_first_deposit_check || false
           bankInfo.name = tableData.value.bank_info.name
           bankInfo.account = tableData.value.bank_info.account
           bankInfo.image_id = tableData.value.bank_info.image_id
