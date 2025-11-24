@@ -2615,6 +2615,71 @@ export type GiftQuota = {
   }
 }
 
+export interface Kol {
+  id?: number
+  kolId?: number | string
+  name: string
+  owner_key?: string
+  locale: string
+  timezone: string
+  nationality: string
+  visual: KolVisual
+  life: KolLife
+  content_style: KolContentStyle
+  cadence: KolCadence
+  hard_do_not: KolRestrictions
+  next_post_at?: string
+  preview_image_url?: string
+  thumb?: string
+}
+
+export interface KolVisual {
+  body_info: BodyInfo
+  body_description: string[]
+  clothing_styles: string[]
+  scenes_pref: string[]
+  poses_pref: string[]
+}
+
+export interface BodyInfo {
+  height: number
+  weight: number
+  age: number
+  gender: "female" | "male"
+}
+
+export interface KolLife {
+  traits: string[]
+  speech_style: string[]
+  catchphrases: string[]
+}
+
+export interface KolContentStyle {
+  caption_tones: string[]
+  photo_topics: string[]
+}
+
+export interface KolCadence {
+  lambda_per_day: number
+  quiet_hours: [number, number][]
+}
+
+export interface KolRestrictions {
+  topics: string[]
+  words: string[]
+  guidelines: string
+}
+
+export interface UploadTempResponse {
+  file_id: string
+  file_url: string
+  file_name: string
+  file_size: number
+  content_type: string
+}
+
+export type GetKolsExamples = Kol[]
+
 export type AiKolAccount = {
   kols: {
     account: string

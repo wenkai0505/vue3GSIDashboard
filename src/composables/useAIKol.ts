@@ -1,16 +1,13 @@
 // composables/useAiMateApi.ts
 import { ref } from "vue"
+import type * as Response from "src/api/response.type"
 
-// === 設定區 ===
-// 在真實專案中，建議將 Key 放在 .env 檔案 (import.meta.env.VITE_API_KEY)
-const API_KEY = "ak_am_Bn7hby4UzNABiRrDw1FqNT8xYSZPhqnH"
-const API_SECRET = "vcTNhNuCbi6bPuRMkCZlpZE5lms65I9m"
-const API_BASE_URL = "https://api.aimate.am/api/v1/ai-kol"
+export function useAIKol() {
+  const API_KEY = "ak_am_Bn7hby4UzNABiRrDw1FqNT8xYSZPhqnH"
+  const API_SECRET = "vcTNhNuCbi6bPuRMkCZlpZE5lms65I9m"
 
-export function useAiMateApi() {
   const isLoading = ref(false)
-  const error = ref<string | null>(null)
-  const result = ref<any>(null)
+  const kolsExamples = ref<Response.GetKolsExamples>([])
 
   // --- 內部工具：加密與簽名 ---
 
@@ -51,11 +48,8 @@ export function useAiMateApi() {
 
   const createKol = async (payload: Record<string, any>) => {
     isLoading.value = true
-    error.value = null
-    result.value = null // 清空舊資料
-
     try {
-      const url = `${API_BASE_URL}/kols`
+      const url = `https://api.aimate.am/api/v1/ai-kol/kols`
 
       // 1. 準備 Payload (POST 需要 Body)
       const bodyStr = JSON.stringify(payload)
@@ -81,11 +75,9 @@ export function useAiMateApi() {
         throw new Error(resData.message || `Create KOL Failed: ${response.status}`)
       }
 
-      result.value = resData
       return resData
     } catch (err: any) {
       console.error("Create KOL Error:", err)
-      error.value = err.message
     } finally {
       isLoading.value = false
     }
@@ -95,11 +87,9 @@ export function useAiMateApi() {
 
   const getExamples = async () => {
     isLoading.value = true
-    error.value = null
-    result.value = null
 
     try {
-      const url = `${API_BASE_URL}/kols/examples`
+      const url = `https://api.aimate.am/api/v1/ai-kol/kols/examples`
 
       // 1. 準備 Payload (GET 無參數，Body 為空)
       const bodyStr = ""
@@ -124,11 +114,9 @@ export function useAiMateApi() {
         throw new Error(resData.message || `Get Examples Failed: ${response.status}`)
       }
 
-      result.value = resData
-      return resData
+      kolsExamples.value = resData
     } catch (err: any) {
       console.error("Get Examples Error:", err)
-      error.value = err.message
     } finally {
       isLoading.value = false
     }
@@ -136,9 +124,8 @@ export function useAiMateApi() {
 
   return {
     isLoading,
-    error,
-    result,
-    createKol,
-    getExamples
+    kolsExamples,
+    getExamples,
+    createKol
   }
 }
