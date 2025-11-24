@@ -2343,3 +2343,66 @@ export type DialOut = BaseRequest & {
 export type GetGscpBalance = {
   currency_id: number
 }
+
+// ========== AI-KOL API Request Types ==========
+export type CreateKOLRequest = {
+  name: string
+  nationality?: string
+  locale?: string
+  timezone?: string
+  visual: {
+    body_info: {
+      height: number
+      weight: number
+      age: number
+      gender: "female" | "male" | "non-binary"
+    }
+    body_description?: string[]
+    clothing_styles?: string[]
+    scenes_pref?: string[]
+    poses_pref?: string[]
+  }
+  life: {
+    traits?: string[]
+    speech_style?: string[]
+    catchphrases?: string[]
+  }
+  content_style: {
+    caption_tones?: string[]
+    photo_topics?: string[]
+  }
+  cadence?: {
+    lambda_per_day?: number
+    quiet_hours?: [number, number][]
+  }
+  hard_do_not?: {
+    topics?: string[]
+    words?: string[]
+    guidelines?: string
+  }
+}
+
+export type CreatePostRequest = {
+  owner_key: string
+  kol_id?: number
+  kol_name?: string
+  scene_override?: Record<string, unknown>
+  caption_override?: Record<string, unknown>
+  schedule_at?: string
+  background?: {
+    prompt?: string
+    reference_image_url?: string
+  }
+  pose?: {
+    prompt?: string
+    reference_image_url?: string
+  }
+  clothing?: {
+    prompt?: string
+    reference_image_url?: string
+  }
+  facial_expression?: {
+    prompt?: string
+    reference_image_url?: string
+  }
+}

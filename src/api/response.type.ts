@@ -3080,3 +3080,26 @@ export type GscpBalanceItem = {
 }
 
 export type GetGscpBalance = GscpBalanceItem[]
+
+// ========== AI-KOL API Response Types ==========
+export type PostStatus = "FAILED" | "QUEUED" | "GENERATING" | "READY"
+
+export type AiKolPostItem = {
+  id: number
+  kol_name: string
+  status: PostStatus
+  caption: string
+  image_url: string
+  created_at: string
+  generated_at: string
+  creation_cost_usd: number
+  error_code?: number
+  error_message?: string
+}
+
+export type CreatePostResponse = {
+  post_id: number
+  status: string
+}
+
+export type GetAiKolPosts = AiKolPostItem[]

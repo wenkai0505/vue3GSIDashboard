@@ -1,5 +1,6 @@
 // composables/useAIKol.ts
 import { ref } from "vue"
+import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { AI_API_KEY } from "@/utils/constants/aiKolAPIConst"
 import { getBaseUrl, generateSignature } from "src/utils/aiKolUtils"
@@ -8,12 +9,12 @@ export function useAIKol() {
   const isLoading = ref(false)
   const kolsExamples = ref<Response.GetKolsExamples>([])
   const kols = ref<Response.Kol[]>([])
-  const posts = ref<any[]>([])
+  const posts = ref<Response.AiKolPostItem[]>([])
 
   // --- API 方法 ---
 
   // --- Method 1: 建立 KOL (POST) ---
-  const createKol = async (payload: Record<string, any>) => {
+  const createKol = async (payload: Request.CreateKOLRequest): Promise<Response.Kol | undefined> => {
     isLoading.value = true
     try {
       const url = `${getBaseUrl()}/api/v1/ai-kol/kols`
@@ -42,16 +43,18 @@ export function useAIKol() {
         throw new Error(resData.message || `Create KOL Failed: ${response.status}`)
       }
 
-      return resData
-    } catch (err: any) {
-      console.error("Create KOL Error:", err)
+      return resData as Response.Kol
+    } catch (err) {
+      const error = err as Error
+      console.error("Create KOL Error:", error.message)
+      throw error
     } finally {
       isLoading.value = false
     }
   }
 
   // --- Method 2: 列出所有 KOL (GET) ---
-  const listKols = async () => {
+  const listKols = async (): Promise<Response.Kol[] | undefined> => {
     isLoading.value = true
     try {
       const url = `${getBaseUrl()}/api/v1/ai-kol/kols`
@@ -80,16 +83,18 @@ export function useAIKol() {
       }
 
       kols.value = resData
-      return resData
-    } catch (err: any) {
-      console.error("List KOLs Error:", err)
+      return resData as Response.Kol[]
+    } catch (err) {
+      const error = err as Error
+      console.error("List KOLs Error:", error.message)
+      throw error
     } finally {
       isLoading.value = false
     }
   }
 
   // --- Method 3: 取得範例 (GET) ---
-  const getExamples = async () => {
+  const getExamples = async (): Promise<Response.GetKolsExamples | undefined> => {
     isLoading.value = true
 
     try {
@@ -119,15 +124,18 @@ export function useAIKol() {
       }
 
       kolsExamples.value = resData
-    } catch (err: any) {
-      console.error("Get Examples Error:", err)
+      return resData as Response.GetKolsExamples
+    } catch (err) {
+      const error = err as Error
+      console.error("Get Examples Error:", error.message)
+      throw error
     } finally {
       isLoading.value = false
     }
   }
 
   // --- Method 4: 建立貼文 (POST) ---
-  const createPost = async (payload: Record<string, any>) => {
+  const createPost = async (payload: Request.CreatePostRequest): Promise<Response.CreatePostResponse | undefined> => {
     isLoading.value = true
     try {
       const url = `${getBaseUrl()}/api/v1/ai-kol/posts`
@@ -156,16 +164,18 @@ export function useAIKol() {
         throw new Error(resData.message || `Create Post Failed: ${response.status}`)
       }
 
-      return resData
-    } catch (err: any) {
-      console.error("Create Post Error:", err)
+      return resData as Response.CreatePostResponse
+    } catch (err) {
+      const error = err as Error
+      console.error("Create Post Error:", error.message)
+      throw error
     } finally {
       isLoading.value = false
     }
   }
 
   // --- Method 5: 列出貼文 (GET) ---
-  const listPosts = async (kolId?: number) => {
+  const listPosts = async (kolId?: number): Promise<Response.AiKolPostItem[] | undefined> => {
     isLoading.value = true
     try {
       const url = kolId ? `${getBaseUrl()}/api/v1/ai-kol/posts?kol_id=${kolId}` : `${getBaseUrl()}/api/v1/ai-kol/posts`
@@ -194,9 +204,11 @@ export function useAIKol() {
       }
 
       posts.value = resData
-      return resData
-    } catch (err: any) {
-      console.error("List Posts Error:", err)
+      return resData as Response.AiKolPostItem[]
+    } catch (err) {
+      const error = err as Error
+      console.error("List Posts Error:", error.message)
+      throw error
     } finally {
       isLoading.value = false
     }
