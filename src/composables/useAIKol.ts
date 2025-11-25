@@ -4,12 +4,23 @@ import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { AI_API_KEY } from "@/utils/constants/aiKolAPIConst"
 import { getBaseUrl, generateSignature } from "src/utils/aiKolUtils"
+// import { useI18n } from "vue-i18n"
+// import { useQuasar } from "quasar"
 
 export function useAIKol() {
   const isLoading = ref(false)
   const kolsExamples = ref<Response.GetKolsExamples>([])
   const kols = ref<Response.Kol[]>([])
   const posts = ref<Response.AiKolPostItem[]>([])
+  // const { t } = useI18n()
+  // const $q = useQuasar()
+
+  // $q.notify({
+  //   type: "positive",
+  //   message: t("ai_kol.add_success"),
+  //   position: "top",
+  //   timeout: 300
+  // })
 
   // --- API 方法 ---
 
@@ -54,7 +65,7 @@ export function useAIKol() {
   }
 
   // --- Method 2: 列出所有 KOL (GET) ---
-  const listKols = async (): Promise<Response.Kol[] | undefined> => {
+  const getKolsList = async (): Promise<Response.Kol[] | undefined> => {
     isLoading.value = true
     try {
       const url = `${getBaseUrl()}/api/v1/ai-kol/kols`
@@ -223,7 +234,7 @@ export function useAIKol() {
 
     // Methods
     getExamples, // 取得範例
-    listKols, // 列出所有 KOL
+    getKolsList, // 列出所有 KOL
     createKol, // 建立 KOL
     createPost, // 建立貼文
     listPosts // 列出貼文
