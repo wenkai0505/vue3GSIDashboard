@@ -28,15 +28,17 @@
       isShowHardDoNot?: boolean
       kolInfo: any
       visible: boolean
+      selected: number
     }>(),
     {
       isShowGeneratePostBtn: true,
       isIdShow: true,
       isCadenceShow: true,
-      isShowHardDoNot: true
+      isShowHardDoNot: true,
+      selected: 0
     }
   )
-  const emit = defineEmits(["update:visible"])
+  const emit = defineEmits(["update:visible", "changeSelected"])
   const FASHION_OPTS = computed(() => getFashionOptions())
   const CAPTION_TONE_OPTS = computed(() => getCaptionToneOptions())
   const GENDER_OPTS = computed(() => getGenderOptions())
@@ -60,9 +62,9 @@
 
   const toGeneratePost = () => {
     router.push({
-      path: "/services/ai-kol/post-generate"
+      name: "AiKolPostGeneration",
+      query: { kol_id: props.kolInfo.id }
     })
-    // kolStore.kolId = props.kolInfo.id.toString();
   }
 
   const formatQuietHours = (range: number[]) => {
@@ -78,13 +80,13 @@
 </script>
 
 <template>
-  <q-dialog :model-value="props.visible" class="custom-dialog">
-    <div class="max-h-[72vh] !max-w-[83.75rem] overflow-hidden p-5 bg-white">
+  <q-dialog :model-value="props.visible" class="custom-dialog" @hide="handleClose">
+    <div class="!max-w-[83.75rem] w-[83.75rem] p-5 bg-white relative !overflow-visible flex flex-col gap-5">
       <div class="flex justify-between items-center">
         <div class="font-[NotoSansTC] font-bold text-[1.125rem] leading-[1.375rem] text-[#535252]">KOL資訊</div>
         <img :src="svgImg('close')" alt="btn close" class="cursor-pointer" @click="handleClose" />
       </div>
-      <div class="flex w-full items-start gap-5 mt-5">
+      <div class="flex-1 flex w-full items-start gap-5">
         <!-- 左側圖片 -->
         <div class="flex w-[38.5%] items-center justify-center">
           <q-img
@@ -95,11 +97,9 @@
         </div>
 
         <!-- 右側資訊 -->
-        <div class="flex h-[calc(70vh-70px)] flex-[1] flex-col overflow-y-auto">
-          <div
-            class="h-full overflow-y-auto rounded-[.625rem] p-5 bg-[#EFF7FF] flex flex-col flex-nowrap gap-[.625rem]"
-          >
-            <!-- 一般資訊 -->
+        <div class="flex flex-[1] flex-col gap-[1.875rem] flex-nowrap overflow-y-auto">
+          <div class="flex-1 rounded-[.625rem] p-5 bg-[#EFF7FF] flex flex-col flex-nowrap gap-[.625rem]">
+            <!-- ID -->
             <q-card v-if="props.isIdShow" class="small-card">
               <div class="small-card-row">
                 <span class="small-card-row-title">ID</span>
@@ -156,7 +156,7 @@
               </div>
             </q-card>
 
-            <!-- TODO:視覺偏好 -->
+            <!-- 視覺偏好 -->
             <q-card class="small-card">
               <div class="small-card-row">
                 <span class="small-card-row-title">{{ $t("services.virtualKOL.management_clothing_style") }}</span>
@@ -171,7 +171,6 @@
                   </div>
                 </div>
               </div>
-
               <div class="small-card-row">
                 <span class="small-card-row-title">{{ $t("services.virtualKOL.management_scene_preference") }}</span>
                 <div class="small-card-row-tags">
@@ -272,7 +271,7 @@
               </div>
             </q-card>
 
-            <!-- TODO:發文頻率 -->
+            <!-- 發文頻率 -->
             <q-card v-if="isCadenceShow" class="small-card">
               <div class="small-card-row">
                 <span class="small-card-row-title">{{ $t("services.virtualKOL.management_daily_post_average") }}</span>
@@ -351,15 +350,34 @@
             </q-card>
           </div>
 
-          <q-btn v-if="isShowGeneratePostBtn" @click="toGeneratePost">
-            {{ $t("services.virtualKOL.management_generate_post") }}
-          </q-btn>
+          <div class="flex justify-end items-center">
+            <q-btn v-if="isShowGeneratePostBtn" @click="toGeneratePost" class="btn-go-generate-post">
+              {{ $t("services.virtualKOL.management_generate_post") }}
+            </q-btn>
+          </div>
         </div>
       </div>
+      <q-img
+        :src="svgImg('btn-prev')"
+        class="absolute z-[10000] top-[50%] left-[-80px] -translate-y-1/2 w-10 h-10 cursor-pointer"
+        @click="emit('changeSelected', -1)"
+      ></q-img>
+      <q-img
+        :src="svgImg('btn-next')"
+        class="absolute z-[10000] top-[50%] right-[-80px] -translate-y-1/2 w-10 h-10 cursor-pointer"
+        @click="emit('changeSelected', 1)"
+      ></q-img>
     </div>
   </q-dialog>
 </template>
 
+<style lang="scss">
+  .custom-dialog {
+    .q-dialog__inner {
+      @apply px-20;
+    }
+  }
+</style>
 <style scoped lang="scss">
   .small-card {
     @apply rounded px-[.625rem] shadow-none;
@@ -372,6 +390,7 @@
         border-bottom: none;
       }
       .small-card-row-title {
+        width: 8rem;
         font-family: NotoSansTC;
         font-weight: 500;
         font-size: 0.875rem;
@@ -387,12 +406,20 @@
       }
 
       .small-card-row-tags {
-        @apply flex justify-end items-center gap-[.625rem];
+        @apply flex flex-wrap justify-end items-center gap-[.625rem];
 
         .small-card-row-tag {
           @apply rounded-[6.25rem] bg-[#EFF7FF] px-3 py-[.3125rem] font-[NotoSansTC] font-normal text-[.875rem] leading-[1.0625rem] text-[#409EFF];
         }
       }
+    }
+  }
+
+  .btn-go-generate-post {
+    @apply rounded py-[.3125rem] px-[.6875rem] bg-[#409EFF] min-h-8;
+
+    :deep(.q-btn__content) {
+      @apply font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-white capitalize;
     }
   }
 </style>

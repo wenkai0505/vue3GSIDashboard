@@ -90,6 +90,7 @@ export function useAIKol() {
 
     try {
       const url = `https://api.aimate.am/api/v1/ai-kol/kols/examples`
+      // const url = `https://api.aimate.am/api/v1/ai-kol/kols`
 
       // 1. 準備 Payload (GET 無參數，Body 為空)
       const bodyStr = ""

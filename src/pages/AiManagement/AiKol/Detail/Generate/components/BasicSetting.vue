@@ -3,8 +3,6 @@
 
   import { ref } from "vue"
 
-  // import { ElButton, ElImage } from 'element-plus';
-
   import KolDetailDialog from "./KolDetailDialog.vue"
 
   const props = withDefaults(
@@ -79,7 +77,7 @@
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="w-full flex-1">
     <div class="flex flex-col gap-2">
       <section class="w-full">
         <div class="grid grid-cols-5 gap-5">
@@ -110,16 +108,9 @@
       :is-cadence-show="isCadenceShow"
       :is-show-hard-do-not="isShowHardDoNot"
       :is-show-generate-post-btn="isShowGeneratePostBtn"
+      :selected="selected"
+      @change-selected="changeSelected"
     />
-    <!--
-    <div v-if="dialogVisible" class="fixed bottom-4 left-1/2 z-[10000] -translate-x-1/2">
-      <ElButton circle size="large" @click="changeSelected(-1)">
-        <Icon icon="lucide:chevron-left" class="h-5 w-5" />
-      </ElButton>
-      <ElButton circle size="large" @click="changeSelected(1)">
-        <Icon icon="lucide:chevron-right" class="h-5 w-5" />
-      </ElButton>
-    </div> -->
   </div>
 </template>
 <style lang="scss" scoped></style>

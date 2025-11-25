@@ -12,7 +12,7 @@
       </div>
     </div>
     <q-tab-panels v-model="panel" animated class="bg-white rounded-[.625rem] shadow-[0_0_16px_0_#0000001a]">
-      <q-tab-panel :name="TabPanel.IMAGE_FEATURES" class="p-5 !min-h-[calc(100vh-220px)]">
+      <q-tab-panel :name="TabPanel.IMAGE_FEATURES" class="p-5 !min-h-[calc(100vh-220px)] flex">
         <ImageFeatures />
       </q-tab-panel>
 

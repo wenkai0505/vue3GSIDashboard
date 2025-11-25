@@ -795,37 +795,37 @@ export const getPhotoTopicOptions = () => [
 // caption_tones
 export const CAPTION_TONE_OPTS = [
   {
-    label: globalThis.$t("options.caption_tone_opts.sweet.label"),
+    label: globalThis.$t("options.caption_tone_opts.sweet-label"),
     value: "sweet",
-    sample: globalThis.$t("options.caption_tone_opts.sweet.sample")
+    sample: globalThis.$t("options.caption_tone_opts.sweet-sample")
   },
   {
-    label: globalThis.$t("options.caption_tone_opts.cool.label"),
+    label: globalThis.$t("options.caption_tone_opts.cool-label"),
     value: "cool",
-    sample: globalThis.$t("options.caption_tone_opts.cool.sample")
+    sample: globalThis.$t("options.caption_tone_opts.cool-sample")
   },
   {
-    label: globalThis.$t("options.caption_tone_opts.funny.label"),
+    label: globalThis.$t("options.caption_tone_opts.funny-label"),
     value: "funny",
-    sample: globalThis.$t("options.caption_tone_opts.funny.sample")
+    sample: globalThis.$t("options.caption_tone_opts.funny-sample")
   }
 ]
 
 export const getCaptionToneOptions = () => [
   {
-    label: globalThis.$t("options.caption_tone_opts.sweet.label"),
+    label: globalThis.$t("options.caption_tone_opts.sweet-label"),
     value: "sweet",
-    sample: globalThis.$t("options.caption_tone_opts.sweet.sample")
+    sample: globalThis.$t("options.caption_tone_opts.sweet-sample")
   },
   {
-    label: globalThis.$t("options.caption_tone_opts.cool.label"),
+    label: globalThis.$t("options.caption_tone_opts.cool-label"),
     value: "cool",
-    sample: globalThis.$t("options.caption_tone_opts.cool.sample")
+    sample: globalThis.$t("options.caption_tone_opts.cool-sample")
   },
   {
-    label: globalThis.$t("options.caption_tone_opts.funny.label"),
+    label: globalThis.$t("options.caption_tone_opts.funny-label"),
     value: "funny",
-    sample: globalThis.$t("options.caption_tone_opts.funny.sample")
+    sample: globalThis.$t("options.caption_tone_opts.funny-sample")
   }
 ]
 
