@@ -154,6 +154,7 @@ export function useImage() {
   const adminFav = () => new URL(`../assets/images/common/aurora.ico`, import.meta.url).href
 
   const aiKol = () => new URL(`../assets/images/common/ai-kol.png`, import.meta.url).href
+  const aiKolPost = () => new URL(`../assets/images/common/ai-kol-post.png`, import.meta.url).href
 
   function setDefaultProductImg(e: Event) {
     const image = e.target as HTMLImageElement
@@ -211,6 +212,7 @@ export function useImage() {
     getGamePublicImg,
     getProductPublicImg,
     aiKol,
+    aiKolPost,
 
     /** 設定產品預設圖 */
     setDefaultProductImg,

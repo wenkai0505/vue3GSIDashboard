@@ -152,12 +152,81 @@ export function useAIKol() {
       const resData = await response.json()
 
       if (!response.ok) {
-        throw new Error(resData.message || `Get Examples Failed: ${response.status}`)
+        throw new Error(resData.message || `Get My Kols Failed: ${response.status}`)
       }
 
       myKols.value = resData
+      return resData
     } catch (err: any) {
-      console.error("Get Examples Error:", err)
+      console.error("Get My Kols Error:", err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  // --- 功能 4: 新增貼文 (POST) ---
+  const createKolPost = async (payload: Record<string, any>) => {
+    isLoading.value = true
+    try {
+      const url = `https://api.aimate.am/api/v1/ai-kol/posts`
+
+      // 1. 準備 Payload (POST 需要 Body)
+      const bodyStr = JSON.stringify(payload)
+
+      // 2. 產生簽名 (POST 簽署: JSON字串 + 時間戳)
+      const { signature, timestamp } = await generateSignature(bodyStr)
+
+      // 3. 發送請求
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-API-Key": API_KEY,
+          "X-Signature": signature,
+          "X-Timestamp": timestamp
+        },
+        body: bodyStr
+      })
+
+      const resData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(resData.message || `Create KOL Post Failed: ${response.status}`)
+      }
+
+      return resData
+    } catch (err: any) {
+      console.error("Create KOL Post Error:", err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  // --- 功能 5: 上傳圖片轉取得圖片url (POST) ---
+  const uploadImageToGetUrl = async (payload: File) => {
+    isLoading.value = true
+    try {
+      const url = `https://api.aimate.am/api/v1/ai-kol/upload/temp`
+
+      // 1. 準備 Payload (POST 需要 Body)
+      const formData = new FormData()
+      formData.append("file", payload)
+
+      // 2. 發送請求(此api不需要簽名)
+      const response = await fetch(url, {
+        method: "POST",
+        body: formData
+      })
+
+      const resData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(resData.message || `Create KOL Post Failed: ${response.status}`)
+      }
+
+      return resData
+    } catch (err: any) {
+      console.error("Create KOL Post Error:", err)
     } finally {
       isLoading.value = false
     }
@@ -169,6 +238,8 @@ export function useAIKol() {
     myKols,
     getExamples,
     getMyKols,
-    createKol
+    createKol,
+    createKolPost,
+    uploadImageToGetUrl
   }
 }
