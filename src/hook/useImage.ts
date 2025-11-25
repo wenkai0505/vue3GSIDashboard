@@ -150,6 +150,8 @@ export function useImage() {
   const commonImg = (file: string) => new URL(`../assets/images/common/${file}`, import.meta.url).href
   const aiImg = (file: string) => new URL(`../assets/images/ai/${file}`, import.meta.url).href
 
+  const noDataImg = (file: string) => new URL(`../assets/images/noData/${file}`, import.meta.url).href
+
   const adminLogo = () => new URL(`../assets/images/common/aurora_logo.png`, import.meta.url).href
   const adminFav = () => new URL(`../assets/images/common/aurora.ico`, import.meta.url).href
 
@@ -206,6 +208,7 @@ export function useImage() {
     svgImg,
     commonImg,
     aiImg,
+    noDataImg,
     adminLogo,
     adminFav,
     getGamePublicImg,
