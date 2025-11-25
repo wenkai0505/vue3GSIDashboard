@@ -1,8 +1,14 @@
 <template>
   <div class="posts-wrapper">
     <div class="flex-container">
-      <div v-for="post in posts" :key="post.id" class="post-item">
-        <q-img :src="getShowImg(post)" :ratio="1" fit="contain" class="rounded-borders cursor-pointer post-img">
+      <div v-for="(post, index) in posts" :key="post.id" class="post-item">
+        <q-img
+          :src="getShowImg(post)"
+          :ratio="1"
+          fit="contain"
+          class="rounded-borders cursor-pointer post-img"
+          @click="emit('click-post', index)"
+        >
           <div
             class="absolute-bottom text-white min-h-[2.3125rem] flex column justify-end custom-overlay leading-1 !p-2.5"
           >
@@ -36,6 +42,8 @@
   defineProps<{
     posts: Response.AiKolPostItem[]
   }>()
+
+  const emit = defineEmits(["click-post"])
 
   const getShowImg = (post: Response.AiKolPostItem) => {
     if (post.error_code === 9001 || post.error_message) {

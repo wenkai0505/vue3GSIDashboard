@@ -11,6 +11,10 @@ export function useAiKolPostListLogic() {
   const currentPage = ref(1)
   const pageSize = 10
 
+  // --- 詳情彈窗狀態 ---
+  const showDetail = ref(false)
+  const currentDetailIndex = ref(0)
+
   // 3. 計算屬性：分頁邏輯 (前端分頁)
   const totalPages = computed(() => {
     if (!posts.value || posts.value.length === 0) return 0
@@ -27,6 +31,35 @@ export function useAiKolPostListLogic() {
 
   const hasData = computed(() => posts.value && posts.value.length > 0)
 
+  // 取得目前詳情要顯示的那一筆 Post
+  const currentDetailPost = computed(() => {
+    if (!paginatedPosts.value.length) return null
+    return paginatedPosts.value[currentDetailIndex.value] || null
+  })
+
+  // 判斷邊界 (控制上一張/下一張按鈕顯示)
+  const isDetailFirst = computed(() => currentDetailIndex.value === 0)
+  const isDetailLast = computed(() => currentDetailIndex.value === paginatedPosts.value.length - 1)
+
+  // --- 新增：詳情彈窗操作方法 ---
+
+  const openDetail = (index: number) => {
+    currentDetailIndex.value = index
+    showDetail.value = true
+  }
+
+  const handlePrevDetail = () => {
+    if (!isDetailFirst.value) {
+      currentDetailIndex.value--
+    }
+  }
+
+  const handleNextDetail = () => {
+    if (!isDetailLast.value) {
+      currentDetailIndex.value++
+    }
+  }
+
   // 4. 監聽篩選器變更
   watch(currentKol, async (newKol) => {
     // A. 重置頁碼
@@ -37,6 +70,12 @@ export function useAiKolPostListLogic() {
     // 如果清空 (null) -> 撈全部貼文
     const kolId = newKol?.id
     await getlistPosts(kolId)
+  })
+
+  // 監聽分頁變更：換頁時關閉詳情 (避免索引錯亂)
+  watch(currentPage, () => {
+    showDetail.value = false
+    currentDetailIndex.value = 0
   })
 
   // 5. 初始化邏輯
@@ -63,6 +102,16 @@ export function useAiKolPostListLogic() {
     paginatedPosts, // 給 PostList 顯示當前頁面資料
     totalPages, // 給 Pagination 顯示總頁數
     hasData, // 判斷是否顯示 No Data 插圖
+
+    // Detail Logic (新增的解構項目)
+    showDetail, // v-model 控制彈窗
+    currentDetailPost, // 當前顯示的貼文資料
+    isDetailFirst, // 是否第一張
+    isDetailLast, // 是否最後一張
+    openDetail, // 開啟彈窗 fn
+
+    handlePrevDetail, // 上一張 fn
+    handleNextDetail, // 下一張 fn
 
     // Actions (如果需要手動觸發重新整理可導出)
     refresh: initPage
