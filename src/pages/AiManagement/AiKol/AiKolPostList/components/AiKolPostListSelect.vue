@@ -1,46 +1,53 @@
 <template>
   <div class="kol-select-wrapper">
-    <q-select
-      v-model="computedSelected"
-      :options="options"
-      :loading="loading"
-      :label="displayValueText"
-      outlined
-      color="primary"
-      option-value="id"
-      option-label="name"
-      clearable
-      class="kol-select"
-    >
-      <template v-slot:option="scope">
-        <q-item v-bind="scope.itemProps">
-          <q-item-section avatar>
-            <q-avatar>
+    <div class="w-full flex flex-col gap-1.5">
+      <div class="flex items-center gap-1.5">
+        <h5 class="text-sm m-0 p-0">{{ t("ai_kol.select_one_KOL") }}</h5>
+        <div class="red_dot w-1.5 h-1.5 rounded-full bg-red-500"></div>
+      </div>
+
+      <q-select
+        v-model="computedSelected"
+        :options="options"
+        :loading="loading"
+        :label="displayValueText"
+        outlined
+        color="primary"
+        option-value="id"
+        option-label="name"
+        clearable
+        class="kol-select"
+      >
+        <template v-slot:option="scope">
+          <q-item v-bind="scope.itemProps">
+            <q-item-section avatar>
+              <q-avatar>
+                <img :src="getAvatarUrl(scope.opt)" />
+              </q-avatar>
+            </q-item-section>
+
+            <q-item-section>
+              <q-item-label>{{ scope.opt.name }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </template>
+
+        <template v-slot:selected-item="scope">
+          <div class="flex items-center overflow-hidden">
+            <q-avatar size="30px" class="q-mr-sm flex-shrink-0">
               <img :src="getAvatarUrl(scope.opt)" />
             </q-avatar>
-          </q-item-section>
+            <span class="text-weight-medium truncate">{{ scope.opt.name }}</span>
+          </div>
+        </template>
 
-          <q-item-section>
-            <q-item-label>{{ scope.opt.name }}</q-item-label>
-          </q-item-section>
-        </q-item>
-      </template>
-
-      <template v-slot:selected-item="scope">
-        <div class="flex items-center overflow-hidden">
-          <q-avatar size="30px" class="q-mr-sm flex-shrink-0">
-            <img :src="getAvatarUrl(scope.opt)" />
-          </q-avatar>
-          <span class="text-weight-medium truncate">{{ scope.opt.name }}</span>
-        </div>
-      </template>
-
-      <template v-slot:no-option>
-        <q-item>
-          <q-item-section class="text-grey"> {{ t("no_data") }} </q-item-section>
-        </q-item>
-      </template>
-    </q-select>
+        <template v-slot:no-option>
+          <q-item>
+            <q-item-section class="text-grey"> {{ t("no_data") }} </q-item-section>
+          </q-item>
+        </template>
+      </q-select>
+    </div>
   </div>
 </template>
 
@@ -96,7 +103,7 @@
 
   // 處理 Label 顯示邏輯
   const displayValueText = computed(() => {
-    return computedSelected.value ? undefined : t("ai_kol.select_one_KOL")
+    return computedSelected.value ? undefined : t("ai_kol.select_please")
   })
 
   // 預載圖片並轉成 Blob URL 存在記憶體中
@@ -153,9 +160,6 @@
 
   .kol-select-wrapper {
     width: 100%;
-    height: $select-height;
-    display: flex;
-    align-items: center;
   }
 
   .kol-select {
@@ -175,6 +179,11 @@
       min-height: $select-height !important;
       display: flex;
       align-items: center;
+    }
+
+    :deep(.q-field__label) {
+      font-size: 0.875rem;
+      font-weight: 500;
     }
 
     :deep(.q-field__marginal) {

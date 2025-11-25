@@ -4,16 +4,16 @@ import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { AI_API_KEY } from "@/utils/constants/aiKolAPIConst"
 import { getBaseUrl, generateSignature } from "src/utils/aiKolUtils"
-// import { useI18n } from "vue-i18n"
-// import { useQuasar } from "quasar"
+import { useI18n } from "vue-i18n"
+import { useQuasar } from "quasar"
 
 export function useAIKol() {
   const isLoading = ref(false)
   const kolsExamples = ref<Response.GetKolsExamples>([])
   const kols = ref<Response.Kol[]>([])
   const posts = ref<Response.AiKolPostItem[]>([])
-  // const { t } = useI18n()
-  // const $q = useQuasar()
+  const { t } = useI18n()
+  const $q = useQuasar()
 
   // $q.notify({
   //   type: "positive",
@@ -186,7 +186,7 @@ export function useAIKol() {
   }
 
   // --- Method 5: 列出貼文 (GET) ---
-  const listPosts = async (kolId?: number): Promise<Response.AiKolPostItem[] | undefined> => {
+  const getlistPosts = async (kolId?: number): Promise<Response.AiKolPostItem[] | undefined> => {
     isLoading.value = true
     try {
       const url = kolId ? `${getBaseUrl()}/api/v1/ai-kol/posts?kol_id=${kolId}` : `${getBaseUrl()}/api/v1/ai-kol/posts`
@@ -209,6 +209,13 @@ export function useAIKol() {
       })
 
       const resData = await response.json()
+
+      $q.notify({
+        type: response.ok ? "positive" : "negative",
+        message: t(`${response.ok ? "ai_kol.loaded_KOL_data_successfully" : "ai_kol.loaded_KOL_data_fail"}`),
+        position: "top",
+        timeout: 300
+      })
 
       if (!response.ok) {
         throw new Error(resData.message || `List Posts Failed: ${response.status}`)
@@ -237,6 +244,6 @@ export function useAIKol() {
     getKolsList, // 列出所有 KOL
     createKol, // 建立 KOL
     createPost, // 建立貼文
-    listPosts // 列出貼文
+    getlistPosts // 列出貼文
   }
 }
