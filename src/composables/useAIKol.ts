@@ -8,6 +8,7 @@ export function useAIKol() {
 
   const isLoading = ref(false)
   const kolsExamples = ref<Response.GetKolsExamples>([])
+  const myKols = ref<Response.GetKolsExamples>([])
 
   // --- 內部工具：加密與簽名 ---
 
@@ -123,10 +124,51 @@ export function useAIKol() {
     }
   }
 
+  // --- 功能 2: 取得範例 (GET) ---
+
+  const getMyKols = async () => {
+    isLoading.value = true
+
+    try {
+      const url = `https://api.aimate.am/api/v1/ai-kol/kols`
+
+      // 1. 準備 Payload (GET 無參數，Body 為空)
+      const bodyStr = ""
+
+      // 2. 產生簽名 (GET 簽署: 空字串 + 時間戳 = 純時間戳)
+      const { signature, timestamp } = await generateSignature(bodyStr)
+
+      // 3. 發送請求 (GET 不能帶 body)
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "X-API-Key": API_KEY,
+          "X-Signature": signature,
+          "X-Timestamp": timestamp
+        }
+      })
+
+      const resData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(resData.message || `Get Examples Failed: ${response.status}`)
+      }
+
+      myKols.value = resData
+    } catch (err: any) {
+      console.error("Get Examples Error:", err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   return {
     isLoading,
     kolsExamples,
+    myKols,
     getExamples,
+    getMyKols,
     createKol
   }
 }

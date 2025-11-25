@@ -45,6 +45,10 @@
         routerName: "AiKolGenerate",
         i18nKey: "KOL生成"
       },
+      {
+        routerName: "MyKols",
+        i18nKey: "我的KOL"
+      },
       // {
       //   routerName: "AiKolOverview",
       //   i18nKey: "Instagram"

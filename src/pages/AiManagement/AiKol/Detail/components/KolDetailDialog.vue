@@ -98,7 +98,9 @@
 
         <!-- 右側資訊 -->
         <div class="flex flex-[1] flex-col gap-[1.875rem] flex-nowrap overflow-y-auto">
-          <div class="flex-1 rounded-[.625rem] p-5 bg-[#EFF7FF] flex flex-col flex-nowrap gap-[.625rem]">
+          <div
+            class="flex-1 max-h-[calc(100vh-200px)] rounded-[.625rem] p-5 bg-[#EFF7FF] flex flex-col flex-nowrap gap-[.625rem] overflow-y-auto"
+          >
             <!-- ID -->
             <q-card v-if="props.isIdShow" class="small-card">
               <div class="small-card-row">
@@ -275,21 +277,19 @@
             <q-card v-if="isCadenceShow" class="small-card">
               <div class="small-card-row">
                 <span class="small-card-row-title">{{ $t("services.virtualKOL.management_daily_post_average") }}</span>
-                <div class="flex w-[calc(100%-8rem)] flex-wrap items-start justify-end">
-                  <span class="ml-2 text-sm text-gray-400">
-                    ≈
-                    {{
-                      props.kolInfo.cadence.lambda_per_day === 1
-                        ? $t("services.virtualKOL.management_one_post_per_day")
-                        : props.kolInfo.cadence.lambda_per_day < 1
-                        ? `${$t("services.virtualKOL.management_about_every")} ${Math.round(
-                            1 / props.kolInfo.cadence.lambda_per_day
-                          )} ${$t("services.virtualKOL.management_days_one_post")}`
-                        : `${props.kolInfo.cadence.lambda_per_day.toFixed(1)} ${$t(
-                            "services.virtualKOL.management_posts_per_day"
-                          )}`
-                    }}
-                  </span>
+                <div class="small-card-row-value">
+                  ≈
+                  {{
+                    props.kolInfo.cadence.lambda_per_day === 1
+                      ? $t("services.virtualKOL.management_one_post_per_day")
+                      : props.kolInfo.cadence.lambda_per_day < 1
+                      ? `${$t("services.virtualKOL.management_about_every")} ${Math.round(
+                          1 / props.kolInfo.cadence.lambda_per_day
+                        )} ${$t("services.virtualKOL.management_days_one_post")}`
+                      : `${props.kolInfo.cadence.lambda_per_day.toFixed(1)} ${$t(
+                          "services.virtualKOL.management_posts_per_day"
+                        )}`
+                  }}
                 </div>
               </div>
 
@@ -300,7 +300,7 @@
                     v-for="(range, i) in props.kolInfo.cadence.quiet_hours"
                     :key="i"
                     type="danger"
-                    class="small-card-row-tag"
+                    class="small-card-row-tag quiet_hours"
                   >
                     {{ formatQuietHours(range) }}
                   </div>
@@ -410,6 +410,10 @@
 
         .small-card-row-tag {
           @apply rounded-[6.25rem] bg-[#EFF7FF] px-3 py-[.3125rem] font-[NotoSansTC] font-normal text-[.875rem] leading-[1.0625rem] text-[#409EFF];
+
+          &.quiet_hours {
+            @apply bg-[#FFF9E8] text-[#6B6B6B];
+          }
         }
       }
     }
