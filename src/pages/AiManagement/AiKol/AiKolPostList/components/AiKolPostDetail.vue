@@ -107,7 +107,7 @@
 
   const displayImg = computed(() => {
     if (props.post.error_code === 9001 || props.post.error_message) {
-      return noDataImg("/ai_kol_post_img_no_data.png")
+      return noDataImg("ai_kol_post_img_no_data.png")
     }
     return props.post.image_url
   })
