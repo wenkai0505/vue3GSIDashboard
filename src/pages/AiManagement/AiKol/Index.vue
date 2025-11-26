@@ -71,7 +71,7 @@
       },
       {
         routerName: "AiKolPostList",
-        i18nKey: "menu.ai_kol_post_schedule"
+        i18nKey: "ai_kol.ai_kol_post_list"
       }
     ],
     selector: ""
