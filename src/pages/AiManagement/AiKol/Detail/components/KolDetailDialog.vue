@@ -29,13 +29,15 @@
       kolInfo: any
       visible: boolean
       selected: number
+      maxLength: number
     }>(),
     {
       isShowGeneratePostBtn: true,
       isIdShow: true,
       isCadenceShow: true,
       isShowHardDoNot: true,
-      selected: 0
+      selected: 0,
+      maxLength: 0
     }
   )
   const emit = defineEmits(["update:visible", "changeSelected"])
@@ -357,14 +359,19 @@
           </div>
         </div>
       </div>
+
       <q-img
+        v-if="props.maxLength > 1"
         :src="svgImg('btn-prev')"
         class="absolute z-[10000] top-[50%] left-[-80px] -translate-y-1/2 w-10 h-10 cursor-pointer"
+        :class="{ 'opacity-60 cursor-not-allowed': props.selected === 0 }"
         @click="emit('changeSelected', -1)"
       ></q-img>
       <q-img
+        v-if="props.maxLength > 1"
         :src="svgImg('btn-next')"
         class="absolute z-[10000] top-[50%] right-[-80px] -translate-y-1/2 w-10 h-10 cursor-pointer"
+        :class="{ 'opacity-60 cursor-not-allowed': props.selected >= props.maxLength - 1 }"
         @click="emit('changeSelected', 1)"
       ></q-img>
     </div>

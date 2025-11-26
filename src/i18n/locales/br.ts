@@ -873,6 +873,7 @@ export default {
     "master_agent_name": "Nome do Agente Mestre",
     "event_name": "Nome do Evento",
     "event_type": "Tipo do Evento",
+    "event_plan": "Plano de Evento",
     "distribution_type": "Método da Distribuição",
     "event_time": "Horário do Evento",
     "query_scope": "Escopo de Pesquisa",
@@ -3206,7 +3207,19 @@ export default {
       "management_forbidden_topics": "Tópicos proibidos",
       "management_forbidden_words": "Palavras proibidas",
       "management_notes": "Precauções",
-      "management_generate_post": "Gerar postagem"
+      "management_generate_post": "Gerar postagem",
+      "management_basic_settings": "Configurações básicas",
+      "management_style_traits": "Características de estilo",
+      "management_post_settings": "Configurações de postagem",
+      "management_random_basic_info": "Gerar informações básicas aleatoriamente",
+      "management_random_style_traits": "Gerar características de estilo aleatoriamente",
+      "management_random_post_settings": "Gerar configurações de postagem aleatoriamente",
+      "management_random_generate": "Gerar aleatoriamente",
+      "management_style_tips": "Quanto mais diversos forem os tags, melhor a IA consegue entender o estilo do KOL.",
+      "management_lifestyle_traits": "Características de vida",
+      "management_content_style": "Estilo de conteúdo",
+      "management_prev_step": "Etapa anterior",
+      "management_next_step": "Próxima etapa"
     }
   },
   "options": {
@@ -3546,5 +3559,11 @@ export default {
       "funny-label": "Estilo engraçado",
       "funny-sample": "Academia 30 min, fotos 3h 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Montante do Depósito",
+    "lock_period_days": "Período de Bloqueio (Dias)",
+    "interest_rate": "Taxa de Juros",
+    "interest": "Juros"
   }
 };

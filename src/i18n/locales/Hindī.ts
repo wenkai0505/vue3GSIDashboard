@@ -3125,7 +3125,19 @@ export default {
       "management_forbidden_topics": "प्रतिबंधित विषय",
       "management_forbidden_words": "प्रतिबंधित शब्द",
       "management_notes": "सावधानियाँ",
-      "management_generate_post": "पोस्ट बनाएँ"
+      "management_generate_post": "पोस्ट बनाएँ",
+      "management_basic_settings": "मूल सेटिंग्स",
+      "management_style_traits": "शैली विशेषताएँ",
+      "management_post_settings": "पोस्ट सेटिंग्स",
+      "management_random_basic_info": "मूल जानकारी यादृच्छिक生成",
+      "management_random_style_traits": "शैली特性 यादृच्छिक生成",
+      "management_random_post_settings": "पोस्ट सेटिंग्स यादृच्छिक生成",
+      "management_random_generate": "यादृच्छिक生成",
+      "management_style_tips": "KOL ရဲ့ စတိုင်ကို AI က ပိုတိတိကျကျ ဖမ်းယူနိုင်ဖို့ တဂ်တွေ မျိုးစုံထားပါ။",
+      "management_lifestyle_traits": "जीवन विशेषताएँ",
+      "management_content_style": "कंटेंट शैली",
+      "management_prev_step": "पिछला चरण",
+      "management_next_step": "अगला चरण"
     }
   },
   "options": {
@@ -3465,5 +3477,6 @@ export default {
       "funny-label": "मजेदार शैली",
       "funny-sample": "जिम ३० मिनट, फोटो ३ घंटे 🤣"
     }
-  }
+  },
+  "interest_treasure": {}
 };

@@ -876,6 +876,7 @@ export default {
     "master_agent_name": "총판 이름",
     "event_name": "이벤트 이름",
     "event_type": "이벤트 유형",
+    "event_plan": "이벤트 계획",
     "distribution_type": "지급 방식",
     "event_time": "이벤트 시간",
     "query_scope": "조회 범위",
@@ -2948,7 +2949,7 @@ export default {
     "P_CHECK_DECIMAL_PLACES": "소수점 둘째 자리까지 확인하세요.",
     "P_MAX_IMAGE_QUANTITY": "업로드 가능한 최대 이미지 수",
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "인증된 회원 수가 부족하고 캡차가 해결되지 않았습니다.",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "검증된 회원 수가 부족하고 캡차가 해결되지 않았습니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
     "CODE_DATABASE_ABNORMAL": "데이터 이상",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
@@ -3220,7 +3221,19 @@ export default {
       "management_forbidden_topics": "금지된 주제",
       "management_forbidden_words": "금지된 단어",
       "management_notes": "주의 사항",
-      "management_generate_post": "게시물 생성"
+      "management_generate_post": "게시물 생성",
+      "management_basic_settings": "기본 설정",
+      "management_style_traits": "스타일 특성",
+      "management_post_settings": "게시 설정",
+      "management_random_basic_info": "기본 정보 무작위 생성",
+      "management_random_style_traits": "스타일 특성 무작위 생성",
+      "management_random_post_settings": "게시 설정 무작위 생성",
+      "management_random_generate": "무작위 생성",
+      "management_style_tips": "태그가 다양할수록 AI가 KOL의 스타일을 더 정확히 파악합니다.",
+      "management_lifestyle_traits": "생활 특성",
+      "management_content_style": "콘텐츠 스타일",
+      "management_prev_step": "이전",
+      "management_next_step": "다음"
     }
   },
   "options": {
@@ -3560,5 +3573,11 @@ export default {
       "funny-label": "웃긴 스타일",
       "funny-sample": "운동 30분, 사진 3시간 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "예치금",
+    "lock_period_days": "잠금 기간 (일)",
+    "interest_rate": "이자율",
+    "interest": "이자"
   }
 };

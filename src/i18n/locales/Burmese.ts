@@ -3077,7 +3077,18 @@ export default {
       "management_forbidden_topics": "တားမြစ်ထားသော ချက်ခြင်း",
       "management_forbidden_words": "အသုံးပြုခွင့်မရှိသော စာလုံးများ",
       "management_notes": "သတိပြုရန် များ",
-      "management_generate_post": "ပို့စ် ဖန်တီးပါ"
+      "management_generate_post": "ပို့စ် ဖန်တီးပါ",
+      "management_basic_settings": "မူလ သတ်မှတ်ချက်",
+      "management_style_traits": "စတိုင် လက္ခဏာများ",
+      "management_post_settings": "ပို့စ် သတ်မှတ်ချက်",
+      "management_random_basic_info": "မူလ အချက်အလက် ရန်မရွေး 생성",
+      "management_random_style_traits": "စတိုင် လက္ခဏာများ ရန်မရွေး 생성",
+      "management_random_post_settings": "ပို့စ် သတ်မှတ်ချက် ရန်မရွေး 생성",
+      "management_random_generate": "ရန်မရွေး生成",
+      "management_lifestyle_traits": "ဘဝ လက္ခဏာများ",
+      "management_content_style": "အကြောင်းအရာ စတိုင်",
+      "management_prev_step": "ပြီးခဲ့သည့်အဆင့်",
+      "management_next_step": "နောက်အဆင့်"
     }
   },
   "options": {
@@ -3416,5 +3427,6 @@ export default {
       "funny-label": "ဟာသ ပုံစံ",
       "funny-sample": "လေ့ကျင့်ခန်း 30 မိနစ်၊ ဓာတ်ပုံ 3 နာရီ 🤣"
     }
-  }
+  },
+  "interest_treasure": {}
 };

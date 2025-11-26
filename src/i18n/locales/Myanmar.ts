@@ -873,6 +873,7 @@ export default {
     "master_agent_name": "",
     "event_name": "",
     "event_type": "",
+    "event_plan": "အခမ်းအနားအစီအစဉ်",
     "distribution_type": "",
     "event_time": "",
     "query_scope": "",
@@ -3173,7 +3174,19 @@ export default {
       "management_forbidden_topics": "တားမြစ်ထားသော ချက်ခြင်း",
       "management_forbidden_words": "အသုံးပြုခွင့်မရှိသော စာလုံးများ",
       "management_notes": "သတိပြုရန် များ",
-      "management_generate_post": "ပို့စ် ဖန်တီးပါ"
+      "management_generate_post": "ပို့စ် ဖန်တီးပါ",
+      "management_basic_settings": "Basic Settings",
+      "management_style_traits": "Style Traits",
+      "management_post_settings": "Post Settings",
+      "management_random_basic_info": "Randomize Basic Info",
+      "management_random_style_traits": "Randomize Style Traits",
+      "management_random_post_settings": "Randomize Post Settings",
+      "management_random_generate": "Random Generate",
+      "management_style_tips": "The more diverse the tags, the more precisely the AI understands a KOL’s style.",
+      "management_lifestyle_traits": "Life Traits",
+      "management_content_style": "Content Style",
+      "management_prev_step": "Previous",
+      "management_next_step": "Next"
     }
   },
   "options": {
@@ -3513,5 +3526,11 @@ export default {
       "funny-label": "Funny Style",
       "funny-sample": "Gym 30 minutes, photo 3 hours 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "ငွေသိမ်းမည့်အရေအတွက်",
+    "lock_period_days": "ကာလ (ရက်)",
+    "interest_rate": "အတိုးနှုန်း",
+    "interest": "အတိုး"
   }
 };

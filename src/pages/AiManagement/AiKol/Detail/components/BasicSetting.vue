@@ -109,6 +109,7 @@
       :is-show-hard-do-not="isShowHardDoNot"
       :is-show-generate-post-btn="isShowGeneratePostBtn"
       :selected="selected"
+      :max-length="props.list.length"
       @change-selected="changeSelected"
     />
   </div>

@@ -3129,7 +3129,19 @@ export default {
       "management_forbidden_topics": "Yasak Konular",
       "management_forbidden_words": "Yasaklı Kelimeler",
       "management_notes": "Dikkat Edilecek Hususlar",
-      "management_generate_post": "Gönderi Oluştur"
+      "management_generate_post": "Gönderi Oluştur",
+      "management_basic_settings": "Temel Ayarlar",
+      "management_style_traits": "Stil Özellikleri",
+      "management_post_settings": "Gönderi Ayarları",
+      "management_random_basic_info": "Rastgele Temel Bilgi Üret",
+      "management_random_style_traits": "Stil Özellikleri Rastgele Üret",
+      "management_random_post_settings": "Gönderi Ayarlarını Rastgele Üret",
+      "management_random_generate": "Rastgele Üret",
+      "management_style_tips": "टैग जितने अधिक विविध होंगे, AI उतनी ही सटीकता से KOL की शैली को समझ पाएगा।",
+      "management_lifestyle_traits": "Hayat Özellikleri",
+      "management_content_style": "İçerik Stili",
+      "management_prev_step": "Önceki Adım",
+      "management_next_step": "Sonraki Adım"
     }
   },
   "options": {
@@ -3469,5 +3481,6 @@ export default {
       "funny-label": "Komik Stil",
       "funny-sample": "30 dk spor, 3 saat fotoğraf 🤣"
     }
-  }
+  },
+  "interest_treasure": {}
 };

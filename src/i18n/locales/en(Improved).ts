@@ -876,6 +876,7 @@ export default {
     "master_agent_name": "",
     "event_name": "",
     "event_type": "",
+    "event_plan": "Event Planning",
     "distribution_type": "",
     "event_time": "",
     "query_scope": "",
@@ -3220,7 +3221,19 @@ export default {
       "management_forbidden_topics": "Restricted Topics",
       "management_forbidden_words": "Restricted Vocabulary",
       "management_notes": "Important Notes",
-      "management_generate_post": "Create Post"
+      "management_generate_post": "Create Post",
+      "management_basic_settings": "Basic Configuration",
+      "management_style_traits": "Style Characteristics",
+      "management_post_settings": "Posting Settings",
+      "management_random_basic_info": "Generate Basic Info Randomly",
+      "management_random_style_traits": "Generate Style Traits Randomly",
+      "management_random_post_settings": "Generate Post Settings Randomly",
+      "management_random_generate": "Randomly Generate",
+      "management_style_tips": "The more diverse your tags are, the more accurately the AI can understand a KOL’s unique style.",
+      "management_lifestyle_traits": "Life Characteristics",
+      "management_content_style": "Content Style",
+      "management_prev_step": "Previous Step",
+      "management_next_step": "Next Step"
     }
   },
   "options": {
@@ -3560,5 +3573,11 @@ export default {
       "funny-label": "Comedic Style",
       "funny-sample": "Workout for 30 minutes, photoshoot for 3 hours 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Amount Deposited",
+    "lock_period_days": "Lock Duration (Days)",
+    "interest_rate": "Rate of Interest",
+    "interest": "Earned Interest"
   }
 };

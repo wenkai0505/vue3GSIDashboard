@@ -876,6 +876,7 @@ export default {
     "master_agent_name": "总代名称",
     "event_name": "活动名称",
     "event_type": "活动类型",
+    "event_plan": "活動方案",
     "distribution_type": "派发方式",
     "event_time": "活动时间",
     "query_scope": "查询范围",
@@ -2590,7 +2591,11 @@ export default {
     "ai_kol_post_list": "帖文列表",
     "post_detail": "帖文详情",
     "loaded_KOL_data_successfully": "已成功载入KOL资料",
-    "loaded_KOL_data_fail": "载入KOL资料失败"
+    "loaded_KOL_data_fail": "载入KOL资料失败",
+    "post_schedule_created_successfully": "贴文排程建立成功",
+    "post_schedule_creation_failed": "贴文排程建立失败",
+    "create_post": "建立贴文",
+    "image_size_exceeds_limit": "图片大小超过50MB"
   },
   "website_settings_reg": {
     "account": "帐号",
@@ -3227,7 +3232,19 @@ export default {
       "management_forbidden_topics": "禁止话题",
       "management_forbidden_words": "禁止词汇",
       "management_notes": "注意事项",
-      "management_generate_post": "生成贴文"
+      "management_generate_post": "生成贴文",
+      "management_basic_settings": "基本设定",
+      "management_style_traits": "风格特质",
+      "management_post_settings": "发文设定",
+      "management_random_basic_info": "随机生成基本资讯",
+      "management_random_style_traits": "随机生成风格特质",
+      "management_random_post_settings": "随机发送文设定",
+      "management_random_generate": "随机生成",
+      "management_style_tips": "标籤设定得越多元，AI 越能精准掌握KOL的风格。",
+      "management_lifestyle_traits": "生活特质",
+      "management_content_style": "內容风格",
+      "management_prev_step": "上一步",
+      "management_next_step": "下一步"
     }
   },
   "options": {
@@ -3567,5 +3584,11 @@ export default {
       "funny-label": "搞笑型",
       "funny-sample": "健身 30 分钟，拍照 3 小时🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "存放額度",
+    "lock_period_days": "存放時間(天)",
+    "interest_rate": "利率",
+    "interest": "利息"
   }
 };

@@ -876,6 +876,7 @@ export default {
     "master_agent_name": "総代理名",
     "event_name": "イベント名",
     "event_type": "イベントタイプ",
+    "event_plan": "イベントプラン",
     "distribution_type": "配布方法",
     "event_time": "イベント時間",
     "query_scope": "クエリ範囲",
@@ -3220,7 +3221,19 @@ export default {
       "management_forbidden_topics": "禁止トピック",
       "management_forbidden_words": "禁止語彙",
       "management_notes": "注意事項",
-      "management_generate_post": "投稿を生成"
+      "management_generate_post": "投稿を生成",
+      "management_basic_settings": "基本設定",
+      "management_style_traits": "スタイル特性",
+      "management_post_settings": "投稿設定",
+      "management_random_basic_info": "基本情報をランダム生成",
+      "management_random_style_traits": "スタイル特性をランダム生成",
+      "management_random_post_settings": "投稿設定をランダム生成",
+      "management_random_generate": "ランダム生成",
+      "management_style_tips": "タグが多様であればあるほど、AI は KOL のスタイルをより正確に把握できます。",
+      "management_lifestyle_traits": "生活特性",
+      "management_content_style": "コンテンツスタイル",
+      "management_prev_step": "前へ",
+      "management_next_step": "次へ"
     }
   },
   "options": {
@@ -3560,5 +3573,11 @@ export default {
       "funny-label": "おもしろ系",
       "funny-sample": "30分運動して3時間撮影🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "預金額",
+    "lock_period_days": "ロック期間（日）",
+    "interest_rate": "金利",
+    "interest": "利息"
   }
 };

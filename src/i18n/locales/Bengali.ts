@@ -876,6 +876,7 @@ export default {
     "master_agent_name": "মাস্টার এজেন্টের নাম",
     "event_name": "ইভেন্টের নাম",
     "event_type": "ইভেন্টের ধরন",
+    "event_plan": "ইভেন্টের ধরন",
     "distribution_type": "বিতরণ ধরন",
     "event_time": "ইভেন্ট সময়",
     "query_scope": "অনুসন্ধান ক্ষেত্র",
@@ -3220,7 +3221,19 @@ export default {
       "management_forbidden_topics": "নিষিদ্ধ বিষয়",
       "management_forbidden_words": "নিষিদ্ধ শব্দসমূহ",
       "management_notes": "সতর্কতামূলক নোট",
-      "management_generate_post": "পোস্ট তৈরি করুন"
+      "management_generate_post": "পোস্ট তৈরি করুন",
+      "management_basic_settings": "মৌলিক সেটিংস",
+      "management_style_traits": "স্টাইল বৈশিষ্ট্য",
+      "management_post_settings": "পোস্ট সেটিংস",
+      "management_random_basic_info": "যাচাইহীনভাবে মৌলিক তথ্য生成",
+      "management_random_style_traits": "স্টাইল বৈশিষ্ট্য র‍্যান্ডম生成",
+      "management_random_post_settings": "পোস্ট সেটিংস র‍্যান্ডম生成",
+      "management_random_generate": "র‍্যান্ডম生成",
+      "management_style_tips": "ট্যাগ যত বৈচিত্র্যময় হবে, AI তত ভালোভাবে KOL-এর স্টাইল ধরতে পারবে।",
+      "management_lifestyle_traits": "জীবনধারার বৈশিষ্ট্য",
+      "management_content_style": "কনটেন্ট স্টাইল",
+      "management_prev_step": "পূর্ববর্তী",
+      "management_next_step": "পরবর্তী"
     }
   },
   "options": {
@@ -3560,5 +3573,11 @@ export default {
       "funny-label": "মজার ধাঁচ",
       "funny-sample": "জিম ৩০ মিনিট, ফটোশুট ৩ ঘণ্টা 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "",
+    "lock_period_days": "",
+    "interest_rate": "",
+    "interest": ""
   }
 };

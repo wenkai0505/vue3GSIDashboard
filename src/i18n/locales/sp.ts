@@ -873,6 +873,7 @@ export default {
     "master_agent_name": "Nombre del Agente Maestro",
     "event_name": "Nombre del Evento",
     "event_type": "Tipo de Evento",
+    "event_plan": "Plan de Evento",
     "distribution_type": "Método de Distribución",
     "event_time": "Hora del Evento",
     "query_scope": "Alcance de la Consulta",
@@ -3206,7 +3207,19 @@ export default {
       "management_forbidden_topics": "Temas prohibidos",
       "management_forbidden_words": "Palabras prohibidas",
       "management_notes": "Precauciones",
-      "management_generate_post": "Generar publicación"
+      "management_generate_post": "Generar publicación",
+      "management_basic_settings": "Configuración básica",
+      "management_style_traits": "Rasgos de estilo",
+      "management_post_settings": "Configuración de publicación",
+      "management_random_basic_info": "Generar información básica aleatoria",
+      "management_random_style_traits": "Generar rasgos de estilo aleatoriamente",
+      "management_random_post_settings": "Generar configuración de publicación aleatoriamente",
+      "management_random_generate": "Generar aleatoriamente",
+      "management_style_tips": "Cuanto más diversos sean los tags, mejor podrá la IA captar el estilo del KOL.",
+      "management_lifestyle_traits": "Rasgos de vida",
+      "management_content_style": "Estilo de contenido",
+      "management_prev_step": "Anterior",
+      "management_next_step": "Siguiente"
     }
   },
   "options": {
@@ -3546,5 +3559,11 @@ export default {
       "funny-label": "Estilo divertido",
       "funny-sample": "Gym 30 min, fotos 3 h 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Monto del Depósito",
+    "lock_period_days": "Período de Bloqueo (Días)",
+    "interest_rate": "Tasa de Interés",
+    "interest": "Interés"
   }
 };

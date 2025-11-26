@@ -873,6 +873,7 @@ export default {
     "master_agent_name": "Nama Master Agent",
     "event_name": "Nama Acara",
     "event_type": "Jenis Acara",
+    "event_plan": "Pelan Acara",
     "distribution_type": "Kaedah Pengagihan",
     "event_time": "Waktu Acara",
     "query_scope": "Skop Carian",
@@ -3204,7 +3205,19 @@ export default {
       "management_forbidden_topics": "Topik Dilarang",
       "management_forbidden_words": "Perkataan Larangan",
       "management_notes": "Perkara Perhatian",
-      "management_generate_post": "Hasilkan Pos"
+      "management_generate_post": "Hasilkan Pos",
+      "management_basic_settings": "Tetapan Asas",
+      "management_style_traits": "Ciri-ciri Gaya",
+      "management_post_settings": "Tetapan Siaran",
+      "management_random_basic_info": "Jana Maklumat Asas Rawak",
+      "management_random_style_traits": "Jana Ciri-ciri Gaya Rawak",
+      "management_random_post_settings": "Jana Tetapan Siaran Rawak",
+      "management_random_generate": "Jana Rawak",
+      "management_style_tips": "Tag yang lebih pelbagai membantu AI mengenali gaya KOL dengan lebih tepat။",
+      "management_lifestyle_traits": "Ciri-ciri Kehidupan",
+      "management_content_style": "Gaya Kandungan",
+      "management_prev_step": "Langkah Sebelumnya",
+      "management_next_step": "Langkah Seterusnya"
     }
   },
   "options": {
@@ -3544,5 +3557,11 @@ export default {
       "funny-label": "Gaya Kelakar",
       "funny-sample": "Gym 30 min, gambar 3 jam 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Jumlah Deposit",
+    "lock_period_days": "Tempoh Kunci (Hari)",
+    "interest_rate": "Kadar Faedah",
+    "interest": "Faedah"
   }
 };

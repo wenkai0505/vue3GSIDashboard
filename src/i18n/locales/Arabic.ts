@@ -3164,7 +3164,19 @@ export default {
       "management_forbidden_topics": "المواضيع المحظورة",
       "management_forbidden_words": "الكلمات المحظورة",
       "management_notes": "ملاحظات مهمة",
-      "management_generate_post": "إنشاء منشور"
+      "management_generate_post": "إنشاء منشور",
+      "management_basic_settings": "الإعدادات الأساسية",
+      "management_style_traits": "سمات الأسلوب",
+      "management_post_settings": "إعدادات النشر",
+      "management_random_basic_info": "توليد المعلومات الأساسية عشوائيًا",
+      "management_random_style_traits": "توليد سمات الأسلوب عشوائيًا",
+      "management_random_post_settings": "توليد إعدادات النشر عشوائيًا",
+      "management_random_generate": "توليد عشوائيًا",
+      "management_style_tips": "Etiketler ne kadar çeşitli olursa, yapay zeka KOL’ün stilini o kadar doğru kavrar.",
+      "management_lifestyle_traits": "سمات الحياة",
+      "management_content_style": "أسلوب المحتوى",
+      "management_prev_step": "الخطوة السابقة",
+      "management_next_step": "الخطوة التالية"
     }
   },
   "options": {
@@ -3504,5 +3516,6 @@ export default {
       "funny-label": "أسلوب فكاهي",
       "funny-sample": "تمارين 30 دقيقة، تصوير 3 ساعات 🤣"
     }
-  }
+  },
+  "interest_treasure": {}
 };

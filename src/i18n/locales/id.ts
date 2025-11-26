@@ -873,6 +873,7 @@ export default {
     "master_agent_name": "Nama Agen Utama",
     "event_name": "Nama acara",
     "event_type": "Jenis acara",
+    "event_plan": "Rencana Acara",
     "distribution_type": "Metode distribusi",
     "event_time": "Waktu acara",
     "query_scope": "Lingkup pencarian",
@@ -2925,7 +2926,7 @@ export default {
     "GS1NoSuchConfigErrorCode": "Berkas konfigurasi GS1 tidak ditemukan",
     "GS1APIErrorCode": "Pemanggilan API GS1 eksternal gagal",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota agen anggota bawahan tidak mencukupi",
-    "BAD_REQUEST": "Permintaan kesalahan",
+    "BAD_REQUEST": "Kesalahan permintaan",
     "INVALID_PAYLOAD": "Muatan tidak valid",
     "RECORD_NOT_EXISTS": "Rekamannya tidak ada.",
     "INVALID_TOKEN": "Token tidak valid",
@@ -3206,7 +3207,19 @@ export default {
       "management_forbidden_topics": "Topik Terlarang",
       "management_forbidden_words": "Kata Terlarang",
       "management_notes": "Langkah Berhati-hati",
-      "management_generate_post": "Buat Postingan"
+      "management_generate_post": "Buat Postingan",
+      "management_basic_settings": "Tetapan Asas",
+      "management_style_traits": "Ciri Gaya",
+      "management_post_settings": "Tetapan Pos",
+      "management_random_basic_info": "Jana Maklumat Asas Rawak",
+      "management_random_style_traits": "Jana Ciri Gaya Rawak",
+      "management_random_post_settings": "Jana Tetapan Pos Rawak",
+      "management_random_generate": "Menjana Rawak",
+      "management_style_tips": "Semakin beragam tag, semakin akurat AI memahami gaya KOL.",
+      "management_lifestyle_traits": "Ciri Kehidupan",
+      "management_content_style": "Gaya Kandungan",
+      "management_prev_step": "Langkah Sebelumnya",
+      "management_next_step": "Langkah Seterusnya"
     }
   },
   "options": {
@@ -3546,5 +3559,11 @@ export default {
       "funny-label": "Gaya Lucu",
       "funny-sample": "Gym 30 min, foto 3 jam 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Jumlah Setoran",
+    "lock_period_days": "Masa Kunci (Hari)",
+    "interest_rate": "Suku Bunga",
+    "interest": "Bunga"
   }
 };

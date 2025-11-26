@@ -873,6 +873,7 @@ export default {
     "master_agent_name": "মাস্টার এজেন্টের নাম",
     "event_name": "ইভেন্টের নাম",
     "event_type": "ইভেন্টের ধরন",
+    "event_plan": "ইভেন্ট পরিকল্পনা",
     "distribution_type": "বিতরণের পদ্ধতি",
     "event_time": "ইভেন্টের সময়",
     "query_scope": "অনুসন্ধানের পরিধি",
@@ -3203,7 +3204,19 @@ export default {
       "management_forbidden_topics": "တားမြစ်ထားသော ချက်ခြင်း",
       "management_forbidden_words": "အသုံးပြုခွင့်မရှိသော စာလုံးများ",
       "management_notes": "သတိပြုရန် များ",
-      "management_generate_post": "ပို့စ် ဖန်တီးပါ"
+      "management_generate_post": "ပို့စ် ဖန်တီးပါ",
+      "management_basic_settings": "မူလ သတ်မှတ်ချက်",
+      "management_style_traits": "စတိုင် လက္ခဏာများ",
+      "management_post_settings": "ပို့စ် သတ်မှတ်ချက်",
+      "management_random_basic_info": "မူလ အချက်အလက် ရန်မရွေး 생성",
+      "management_random_style_traits": "စတိုင် လက္ခဏာများ ရန်မရွေး 생성",
+      "management_random_post_settings": "ပို့စ် သတ်မှတ်ချက် ရန်မရွေး 생성",
+      "management_random_generate": "ရန်မရွေး生成",
+      "management_style_tips": "KOL ရဲ့ စတိုင်ကို AI က ပိုတိတိကျကျ ဖမ်းယူနိုင်ဖို့ တဂ်တွေ မျိုးစုံထားပါ။",
+      "management_lifestyle_traits": "ဘဝ လက္ခဏာများ",
+      "management_content_style": "အကြောင်းအရာ စတိုင်",
+      "management_prev_step": "ပြီးခဲ့သည့်အဆင့်",
+      "management_next_step": "နောက်အဆင့်"
     }
   },
   "options": {
@@ -3543,5 +3556,11 @@ export default {
       "funny-label": "ဟာသ ပုံစံ",
       "funny-sample": "လေ့ကျင့်ခန်း 30 မိနစ်၊ ဓာတ်ပုံ 3 နာရီ 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "প্রধান পরিমাণ",
+    "lock_period_days": "লক সময় (দিন)",
+    "interest_rate": "সুদের হার",
+    "interest": "সুদ"
   }
 };

@@ -876,6 +876,7 @@ export default {
     "master_agent_name": "Tên đại lý chính",
     "event_name": "Tên sự kiện",
     "event_type": "Loại sự kiện",
+    "event_plan": "Kế hoạch sự kiện",
     "distribution_type": "Phương thức phân phối",
     "event_time": "Thời gian sự kiện",
     "query_scope": "Phạm vi truy vấn",
@@ -2941,7 +2942,7 @@ export default {
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
     "INVALID_PAYLOAD": "Tải không hợp lệ",
-    "RECORD_NOT_EXISTS": "Không có hồ sơ nào tồn tại.",
+    "RECORD_NOT_EXISTS": "Bản ghi không tồn tại.",
     "INVALID_TOKEN": "Mã thông báo không hợp lệ",
     "RESOURCE_LOCKED": "Tài nguyên bị khóa",
     "INTERNAL_SERVER_ERROR": "Lỗi nội bộ máy chủ",
@@ -3220,7 +3221,19 @@ export default {
       "management_forbidden_topics": "Chủ đề bị cấm",
       "management_forbidden_words": "Từ ngữ bị cấm",
       "management_notes": "Lưu ý",
-      "management_generate_post": "Tạo bài viết"
+      "management_generate_post": "Tạo bài viết",
+      "management_basic_settings": "Cài đặt cơ bản",
+      "management_style_traits": "Đặc điểm phong cách",
+      "management_post_settings": "Cài đặt bài đăng",
+      "management_random_basic_info": "Tạo ngẫu nhiên thông tin cơ bản",
+      "management_random_style_traits": "Tạo ngẫu nhiên đặc điểm phong cách",
+      "management_random_post_settings": "Tạo ngẫu nhiên cài đặt bài đăng",
+      "management_random_generate": "Tạo ngẫu nhiên",
+      "management_style_tips": "Tag càng đa dạng, AI càng nắm bắt chính xác phong cách của KOL.",
+      "management_lifestyle_traits": "Đặc điểm lối sống",
+      "management_content_style": "Phong cách nội dung",
+      "management_prev_step": "Bước trước",
+      "management_next_step": "Bước tiếp theo"
     }
   },
   "options": {
@@ -3560,5 +3573,11 @@ export default {
       "funny-label": "Phong cách hài hước",
       "funny-sample": "Tập gym 30 phút, chụp hình 3 tiếng 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Số tiền gửi",
+    "lock_period_days": "Thời gian khóa (ngày)",
+    "interest_rate": "Lãi suất",
+    "interest": "Lãi suất"
   }
 };

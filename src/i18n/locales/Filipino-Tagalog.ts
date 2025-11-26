@@ -873,6 +873,7 @@ export default {
     "master_agent_name": "",
     "event_name": "",
     "event_type": "",
+    "event_plan": "Plano ng Kaganapan",
     "distribution_type": "",
     "event_time": "",
     "query_scope": "",
@@ -3172,7 +3173,19 @@ export default {
       "management_forbidden_topics": "Ipinagbabawal na Paksa",
       "management_forbidden_words": "Ipinagbabawal na mga salita",
       "management_notes": "Paalaala",
-      "management_generate_post": "Gumawa ng Post"
+      "management_generate_post": "Gumawa ng Post",
+      "management_basic_settings": "Basic Settings",
+      "management_style_traits": "Style Traits",
+      "management_post_settings": "Post Settings",
+      "management_random_basic_info": "Randomize Basic Info",
+      "management_random_style_traits": "Randomize Style Traits",
+      "management_random_post_settings": "Randomize Post Settings",
+      "management_random_generate": "Random Generate",
+      "management_style_tips": "كلما كانت العلامات أكثر تنوعًا، كان بإمكان الذكاء الاصطناعي فهم أسلوب الـ KOL بدقة أكبر.",
+      "management_lifestyle_traits": "Life Traits",
+      "management_content_style": "Content Style",
+      "management_prev_step": "Previous",
+      "management_next_step": "Next"
     }
   },
   "options": {
@@ -3512,5 +3525,11 @@ export default {
       "funny-label": "Funny Style",
       "funny-sample": "Gym 30 minutes, photo 3 hours 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Halaga ng Deposito",
+    "lock_period_days": "Tagal ng Pagkaka-lock",
+    "interest_rate": "Rate ng Interes",
+    "interest": "Interes"
   }
 };

@@ -876,6 +876,7 @@ export default {
     "master_agent_name": "ชื่อตัวแทนหลัก",
     "event_name": "ชื่อกิจกรรม",
     "event_type": "ประเภทเหตุการณ์",
+    "event_plan": "แผนกิจกรรม",
     "distribution_type": "วิธีการจัดจำหน่าย",
     "event_time": "เวลากิจกรรม",
     "query_scope": "ขอบเขตการค้นหา",
@@ -3220,7 +3221,19 @@ export default {
       "management_forbidden_topics": "หัวข้อที่ห้ามพูดถึง",
       "management_forbidden_words": "คำศัพท์ต้องห้าม",
       "management_notes": "ข้อควรระวัง",
-      "management_generate_post": "สร้างโพสต์"
+      "management_generate_post": "สร้างโพสต์",
+      "management_basic_settings": "การตั้งค่าพื้นฐาน",
+      "management_style_traits": "ลักษณะสไตล์",
+      "management_post_settings": "การตั้งค่าโพสต์",
+      "management_random_basic_info": "สุ่มสร้างข้อมูลพื้นฐาน",
+      "management_random_style_traits": "สุ่มสร้างลักษณะสไตล์",
+      "management_random_post_settings": "สุ่มสร้างการตั้งค่าโพสต์",
+      "management_random_generate": "สุ่ม生成",
+      "management_style_tips": "ตั้งค่าแท็กให้หลากหลาย ยิ่งช่วยให้ AI จับสไตล์ของ KOL ได้แม่นยำขึ้น",
+      "management_lifestyle_traits": "ลักษณะไลฟ์สไตล์",
+      "management_content_style": "สไตล์คอนเทนต์",
+      "management_prev_step": "ย้อนกลับ",
+      "management_next_step": "ถัดไป"
     }
   },
   "options": {
@@ -3560,5 +3573,11 @@ export default {
       "funny-label": "สายตลก",
       "funny-sample": "ออกกำลังกาย 30 นาที ถ่ายรูป 3 ชั่วโมง 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "จำนวนเงินฝาก",
+    "lock_period_days": "ระยะเวลาการล็อค (วัน)",
+    "interest_rate": "อัตราดอกเบี้ย",
+    "interest": "ดอกเบี้ย"
   }
 };
