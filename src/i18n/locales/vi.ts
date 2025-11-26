@@ -3233,7 +3233,16 @@ export default {
       "management_lifestyle_traits": "Đặc điểm lối sống",
       "management_content_style": "Phong cách nội dung",
       "management_prev_step": "Bước trước",
-      "management_next_step": "Bước tiếp theo"
+      "management_next_step": "Bước tiếp theo",
+      "management_post_frequency_settings": "Cài đặt tần suất đăng và khung giờ cấm đăng",
+      "management_post_hint": "0.4 = 2–3 ngày đăng 1 bài, 1.0 = đăng mỗi ngày",
+      "management_topic_restriction": "Hạn chế chủ đề",
+      "management_add_word": "Thêm từ vựng mới",
+      "management_generateKOL": "KOL tạo",
+      "management_add_forbidden_time": "Thêm khung giờ cấm đăng bài",
+      "error_empty_style": "Đặc điểm phong cách - Phong cách trang phục không được để trống",
+      "error_empty_view": "Đặc điểm phong cách - Sở thích bối cảnh không được để trống",
+      "error_empty_pos": "Đặc điểm phong cách - Sở thích tư thế không được để trống"
     }
   },
   "options": {

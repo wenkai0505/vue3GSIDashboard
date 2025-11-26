@@ -3244,7 +3244,16 @@ export default {
       "management_lifestyle_traits": "生活特质",
       "management_content_style": "內容风格",
       "management_prev_step": "上一步",
-      "management_next_step": "下一步"
+      "management_next_step": "下一步",
+      "management_post_frequency_settings": "发文频率与禁止时段设定",
+      "management_post_hint": "0.4 = 大约两三天发一篇，1.0 = 每天一篇",
+      "management_topic_restriction": "话题限制",
+      "management_add_word": "新增词汇",
+      "management_generateKOL": "生成KOL",
+      "management_add_forbidden_time": "增加禁止发文时段",
+      "error_empty_style": "风格特质-服装风格不得为空",
+      "error_empty_view": "风格特质-场景偏好不得为空",
+      "error_empty_pos": "风格特质-姿势偏好不得为空"
     }
   },
   "options": {

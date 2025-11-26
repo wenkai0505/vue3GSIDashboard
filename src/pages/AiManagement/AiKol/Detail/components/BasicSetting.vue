@@ -74,6 +74,10 @@
     kolInfo.value = props.list ? props.list[i] : defaultKolInfo
     dialogVisible.value = true
   }
+
+  defineExpose({
+    openDialog
+  })
 </script>
 
 <template>

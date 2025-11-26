@@ -3233,7 +3233,16 @@ export default {
       "management_lifestyle_traits": "生活特性",
       "management_content_style": "コンテンツスタイル",
       "management_prev_step": "前へ",
-      "management_next_step": "次へ"
+      "management_next_step": "次へ",
+      "management_post_frequency_settings": "投稿頻度と禁止時間の設定",
+      "management_post_hint": "0.4＝2〜3日に1回投稿、1.0＝毎日投稿",
+      "management_topic_restriction": "話題制限",
+      "management_add_word": "新しい語彙を追加",
+      "management_generateKOL": "KOLを生成",
+      "management_add_forbidden_time": "禁止投稿時間を追加",
+      "error_empty_style": "スタイル特性 - ファッションスタイルは必須です",
+      "error_empty_view": "スタイル特性 - シーンの好みは必須です",
+      "error_empty_pos": "スタイル特性 - ポーズの好みは必須です"
     }
   },
   "options": {

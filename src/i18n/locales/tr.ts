@@ -3141,7 +3141,16 @@ export default {
       "management_lifestyle_traits": "Hayat Özellikleri",
       "management_content_style": "İçerik Stili",
       "management_prev_step": "Önceki Adım",
-      "management_next_step": "Sonraki Adım"
+      "management_next_step": "Sonraki Adım",
+      "management_post_frequency_settings": "Gönderi Sıklığı ve Yasaklı Zaman Ayarları",
+      "management_post_hint": "0.4 = 2–3 günde bir gönderi; 1.0 = Her gün gönderi",
+      "management_topic_restriction": "Konu Kısıtlamaları",
+      "management_add_word": "Yeni Kelime Ekle",
+      "management_generateKOL": "KOL Oluştur",
+      "management_add_forbidden_time": "Paylaşıma Yasak Süre Ekle",
+      "error_empty_style": "Stil Özellikleri - Giyim stili boş bırakılamaz",
+      "error_empty_view": "Stil Özellikleri - Sahne tercihi boş bırakılamaz",
+      "error_empty_pos": "Stil Özellikleri - Poz tercihi boş bırakılamaz"
     }
   },
   "options": {

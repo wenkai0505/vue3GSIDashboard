@@ -3219,7 +3219,16 @@ export default {
       "management_lifestyle_traits": "Ciri Kehidupan",
       "management_content_style": "Gaya Kandungan",
       "management_prev_step": "Langkah Sebelumnya",
-      "management_next_step": "Langkah Seterusnya"
+      "management_next_step": "Langkah Seterusnya",
+      "management_post_frequency_settings": "Tetapan Kekerapan Pos & Waktu Larangan",
+      "management_post_hint": "0.4 = Setiap 2–3 hari 1 kali pos, 1.0 = Setiap hari",
+      "management_topic_restriction": "Had Topik",
+      "management_add_word": "Tambah Perkataan Baru",
+      "management_generateKOL": "Jana KOL",
+      "management_add_forbidden_time": "Tambah Waktu Larangan Pos",
+      "error_empty_style": "Gaya Ciri - Gaya Pakaian tidak boleh kosong",
+      "error_empty_view": "Gaya Ciri - Keutamaan Lokasi tidak boleh kosong",
+      "error_empty_pos": "Gaya Ciri - Keutamaan Pose tidak boleh kosong"
     }
   },
   "options": {

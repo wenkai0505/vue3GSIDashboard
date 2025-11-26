@@ -3233,7 +3233,16 @@ export default {
       "management_lifestyle_traits": "জীবনধারার বৈশিষ্ট্য",
       "management_content_style": "কনটেন্ট স্টাইল",
       "management_prev_step": "পূর্ববর্তী",
-      "management_next_step": "পরবর্তী"
+      "management_next_step": "পরবর্তী",
+      "management_post_frequency_settings": "পোস্ট ফ্রিকোয়েন্সি ও নিষিদ্ধ সময় সেটিংস",
+      "management_post_hint": "0.4 = দুই–তিন দিনে একটি পোস্ট, 1.0 = প্রতিদিন একটি পোস্ট",
+      "management_topic_restriction": "বিষয়বস্তুর সীমাবদ্ধতা",
+      "management_add_word": "নতুন শব্দ যোগ করুন",
+      "management_generateKOL": "কে.ও.এল তৈরি করুন",
+      "management_add_forbidden_time": "নিষিদ্ধ পোস্টিং সময় বৃদ্ধি করুন",
+      "error_empty_style": "স্টাইল বৈশিষ্ট্য - পোশাকের স্টাইল খালি রাখা যাবে না",
+      "error_empty_view": "স্টাইল বৈশিষ্ট্য - দৃশ্যের পছন্দ খালি রাখা যাবে না",
+      "error_empty_pos": "স্টাইল বৈশিষ্ট্য - ভঙ্গির পছন্দ খালি রাখা যাবে না"
     }
   },
   "options": {

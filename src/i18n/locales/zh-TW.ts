@@ -3244,7 +3244,16 @@ export default {
       "management_lifestyle_traits": "生活特質",
       "management_content_style": "內容風格",
       "management_prev_step": "上一步",
-      "management_next_step": "下一步"
+      "management_next_step": "下一步",
+      "management_post_frequency_settings": "發文頻率與禁止時段設定",
+      "management_post_hint": "0.4 = 大約兩三天發一篇，1.0 = 每天一篇",
+      "management_topic_restriction": "話題限制",
+      "management_add_word": "新增詞彙",
+      "management_generateKOL": "生成KOL",
+      "management_add_forbidden_time": "增加禁止發文時段",
+      "error_empty_style": "風格特質-服裝風格不得為空",
+      "error_empty_view": "風格特質-場景偏好不得為空",
+      "error_empty_pos": "風格特質-姿勢偏好不得為空"
     }
   },
   "options": {

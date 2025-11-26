@@ -3176,7 +3176,16 @@ export default {
       "management_lifestyle_traits": "سمات الحياة",
       "management_content_style": "أسلوب المحتوى",
       "management_prev_step": "الخطوة السابقة",
-      "management_next_step": "الخطوة التالية"
+      "management_next_step": "الخطوة التالية",
+      "management_post_frequency_settings": "إعدادات تكرار النشر والفترات المحظورة",
+      "management_post_hint": "0.4 = منشور كل يومين أو ثلاثة؛ 1.0 = منشور يوميًا",
+      "management_topic_restriction": "قيود الموضوع",
+      "management_add_word": "إضافة مفردات جديدة",
+      "management_generateKOL": "إنشاء KOL",
+      "management_add_forbidden_time": "إضافة فترات نشر محظورة",
+      "error_empty_style": "سمات الأسلوب - لا يمكن أن يكون نمط الملابس فارغًا",
+      "error_empty_view": "سمات الأسلوب - لا يمكن ترك تفضيل المشهد فارغًا",
+      "error_empty_pos": "سمات الأسلوب - لا يمكن أن يكون تفضيل الوضعية فارغًا"
     }
   },
   "options": {

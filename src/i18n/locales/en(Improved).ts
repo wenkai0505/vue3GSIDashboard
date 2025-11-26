@@ -3233,7 +3233,16 @@ export default {
       "management_lifestyle_traits": "Life Characteristics",
       "management_content_style": "Content Style",
       "management_prev_step": "Previous Step",
-      "management_next_step": "Next Step"
+      "management_next_step": "Next Step",
+      "management_post_frequency_settings": "Post frequency and restricted hours settings",
+      "management_post_hint": "0.4 = About one post every 2–3 days; 1.0 = One post daily",
+      "management_topic_restriction": "Topic Limitations",
+      "management_add_word": "Add new term",
+      "management_generateKOL": "Create KOL",
+      "management_add_forbidden_time": "Add more restricted posting periods",
+      "error_empty_style": "Style traits – Clothing style must not be empty",
+      "error_empty_view": "Style traits – Scene preference must not be empty",
+      "error_empty_pos": "Style traits – Pose preference must not be empty"
     }
   },
   "options": {

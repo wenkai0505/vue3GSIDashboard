@@ -3219,7 +3219,16 @@ export default {
       "management_lifestyle_traits": "Rasgos de vida",
       "management_content_style": "Estilo de contenido",
       "management_prev_step": "Anterior",
-      "management_next_step": "Siguiente"
+      "management_next_step": "Siguiente",
+      "management_post_frequency_settings": "Pfrecuencia de publicación y horarios restringidos",
+      "management_post_hint": "0.4 = Una publicación cada 2–3 días; 1.0 = Una al día",
+      "management_topic_restriction": "Restricciones de temas",
+      "management_add_word": "Añadir nuevo vocabulario",
+      "management_generateKOL": "Generar KOL",
+      "management_add_forbidden_time": "Añadir más periodos de restricción de publicación",
+      "error_empty_style": "Características de estilo - El estilo de vestimenta no puede estar vacío",
+      "error_empty_view": "Características de estilo - La preferencia de escenario no puede estar vacía",
+      "error_empty_pos": "Características de estilo - La preferencia de pose no puede estar vacía"
     }
   },
   "options": {

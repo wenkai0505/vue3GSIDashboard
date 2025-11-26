@@ -47,7 +47,7 @@ export function useAIKol() {
 
   // --- 功能 1: 建立 KOL (POST) ---
 
-  const createKol = async (payload: Record<string, any>) => {
+  const createKol = async (payload: Response.Kol) => {
     isLoading.value = true
     try {
       const url = `https://api.aimate.am/api/v1/ai-kol/kols`
@@ -124,7 +124,7 @@ export function useAIKol() {
     }
   }
 
-  // --- 功能 2: 取得範例 (GET) ---
+  // --- 功能 3: 取得我的kols (GET) ---
 
   const getMyKols = async () => {
     isLoading.value = true

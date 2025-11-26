@@ -3137,7 +3137,16 @@ export default {
       "management_lifestyle_traits": "जीवन विशेषताएँ",
       "management_content_style": "कंटेंट शैली",
       "management_prev_step": "पिछला चरण",
-      "management_next_step": "अगला चरण"
+      "management_next_step": "अगला चरण",
+      "management_post_frequency_settings": "पोस्ट आवृत्ति व प्रतिबंधित समय設定",
+      "management_post_hint": "0.4 = हर 2–3 दिन एक पोस्ट; 1.0 = रोज एक पोस्ट",
+      "management_topic_restriction": "विषय प्रतिबंध",
+      "management_add_word": "नया शब्द जोड़ें",
+      "management_generateKOL": "केओएल生成",
+      "management_add_forbidden_time": "प्रतिबंधित पोस्ट समय जोड़ें",
+      "error_empty_style": "शैली विशेषताएँ - परिधान शैली खाली नहीं हो सकती",
+      "error_empty_view": "शैली विशेषताएँ - दृश्य प्राथमिकता खाली नहीं हो सकती",
+      "error_empty_pos": "शैली विशेषताएँ - पोज़ पसंद खाली नहीं हो सकती"
     }
   },
   "options": {

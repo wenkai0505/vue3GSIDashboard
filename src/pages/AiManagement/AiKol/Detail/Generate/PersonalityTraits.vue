@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { computed, nextTick, ref, watch } from "vue"
-
+  import { useImage } from "@/hook/useImage"
   import { useKolStore } from "src/stores/kol"
 
   import LabelBasicSetting from "./components/LabelBasicSetting.vue"
@@ -11,11 +11,14 @@
     scrollEl: HTMLDivElement | null
   }
 
+  const { svgImg } = useImage()
   const emits = defineEmits(["updateHeight"])
   const basicSettingRef = ref<ScrollableSection>({ scrollEl: null })
   const lifeStyleRef = ref<ScrollableSection>({ scrollEl: null })
   const prohibitRef = ref<ScrollableSection>({ scrollEl: null })
   const stepsRef = ref<HTMLElement | null>(null) // ✅ 綁在步驟列上
+  const finalStepValue = ref(false)
+  const createKolId = ref(0)
 
   const tabs = [
     {
@@ -81,6 +84,14 @@
     kolStore.useRandomKolInfo(active.value as "basic" | "life" | "post")
   }
 
+  const createResult = (item: { status: boolean; id?: number }) => {
+    finalStepValue.value = item.status
+    if (item.status && item.id) {
+      createKolId.value = item.id
+    }
+    handleStepClick(activeIndex.value + 1)
+  }
+
   watch(
     () => active.value,
     (nvl) => {
@@ -133,15 +144,24 @@
           <LabelLifeStyle @prev-step="handleStepClick(activeIndex - 1)" @next-step="handleStepClick(activeIndex + 1)" />
         </div>
         <div v-show="tab.value === 'post'" ref="prohibitRef">
-          <LabelProhibit @prev-step="handleStepClick(activeIndex - 1)" @to-first-step="handleStepClick(0)" />
+          <LabelProhibit @prev-step="handleStepClick(activeIndex - 1)" @create-result="createResult" />
         </div>
       </q-step>
       <q-step :name="3" title="" prefix="3" :done="activeIndex >= 3" contracted>
-        <div class="text-black">ending</div>
+        <div class="flex flex-col items-center justify-center gap-[1.875rem]">
+          <template v-if="finalStepValue">
+            <q-img :src="svgImg('success')" loading="lazy" class="w-[12.5rem] h-[12.5rem]"></q-img>
+            <q-btn class="btn-ending" :to="{ name: 'MyKols', query: { kol_id: createKolId } }">前往KOL</q-btn>
+          </template>
+          <template v-else>
+            <q-img :src="svgImg('fail')" loading="lazy" class="w-[12.5rem] h-[12.5rem]"></q-img>
+            <q-btn class="btn-ending" @click="handleStepClick(0)">返回設定</q-btn>
+          </template>
+        </div>
       </q-step>
     </q-stepper>
-    <q-btn @click="handleStepClick(activeIndex - 1)">prev</q-btn>
-    <q-btn @click="handleStepClick(activeIndex + 1)">next</q-btn>
+    <!-- <q-btn @click="handleStepClick(activeIndex - 1)">prev</q-btn>
+    <q-btn @click="handleStepClick(activeIndex + 1)">next</q-btn> -->
   </div>
 </template>
 
@@ -172,6 +192,13 @@
   }
   .btn-random {
     @apply rounded py-[.3125rem] px-4 bg-[#409EFF] min-h-8;
+
+    :deep(.q-btn__content) {
+      @apply font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-white capitalize;
+    }
+  }
+  .btn-ending {
+    @apply rounded py-[.3125rem] px-4 bg-[#409EFF] min-h-8  w-[18.75rem];
 
     :deep(.q-btn__content) {
       @apply font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-white capitalize;

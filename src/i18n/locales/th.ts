@@ -3233,7 +3233,16 @@ export default {
       "management_lifestyle_traits": "ลักษณะไลฟ์สไตล์",
       "management_content_style": "สไตล์คอนเทนต์",
       "management_prev_step": "ย้อนกลับ",
-      "management_next_step": "ถัดไป"
+      "management_next_step": "ถัดไป",
+      "management_post_frequency_settings": "ความถี่ในการโพสต์และช่วงเวลาห้ามโพสต์",
+      "management_post_hint": "0.4 = สองสามวันโพสต์ครั้ง, 1.0 = โพสต์ทุกวัน",
+      "management_topic_restriction": "ข้อจำกัดหัวข้อ",
+      "management_add_word": "เพิ่มคำศัพท์ใหม่",
+      "management_generateKOL": "KOL สร้าง",
+      "management_add_forbidden_time": "เพิ่มช่วงเวลาห้ามโพสต์",
+      "error_empty_style": "คุณลักษณะสไตล์ - ห้ามปล่อยสไตล์การแต่งกายว่างเปล่า",
+      "error_empty_view": "คุณลักษณะสไตล์ - ห้ามปล่อยความชอบฉากว่างเปล่า",
+      "error_empty_pos": "คุณลักษณะสไตล์ - ห้ามปล่อยท่าทางที่ชอบว่างเปล่า"
     }
   },
   "options": {

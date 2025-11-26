@@ -3233,7 +3233,16 @@ export default {
       "management_lifestyle_traits": "생활 특성",
       "management_content_style": "콘텐츠 스타일",
       "management_prev_step": "이전",
-      "management_next_step": "다음"
+      "management_next_step": "다음",
+      "management_post_frequency_settings": "게시 빈도 및 금지 시간 설정",
+      "management_post_hint": "0.4 = 이틀에 한 번 정도, 1.0 = 하루 한 번",
+      "management_topic_restriction": "주제 제한",
+      "management_add_word": "새로운 단어 추가",
+      "management_generateKOL": "KOL 생성",
+      "management_add_forbidden_time": "게시 금지 시간 추가",
+      "error_empty_style": "스타일 특성 - 의상 스타일은 비워둘 수 없습니다",
+      "error_empty_view": "스타일 특성 - 장소 선호는 비워둘 수 없습니다",
+      "error_empty_pos": "스타일 특성 - 포즈 선호는 비워둘 수 없습니다"
     }
   },
   "options": {

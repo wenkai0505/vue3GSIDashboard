@@ -3216,7 +3216,16 @@ export default {
       "management_lifestyle_traits": "ဘဝ လက္ခဏာများ",
       "management_content_style": "အကြောင်းအရာ စတိုင်",
       "management_prev_step": "ပြီးခဲ့သည့်အဆင့်",
-      "management_next_step": "နောက်အဆင့်"
+      "management_next_step": "နောက်အဆင့်",
+      "management_post_frequency_settings": "ပို့စ် အကြိမ်နှုန်းနှင့် တားမြစ်ချိန်အား သတ်မှတ်ခြင်း",
+      "management_post_hint": "0.4 = ၂–၃ ရက်တစ်ကြိမ် ပို့စ်တစ်ခု၊ 1.0 = နေ့တိုင်း တစ်ခု",
+      "management_topic_restriction": "အကြောင်းအရာ ကန့်သတ်ချက်",
+      "management_add_word": "အသစ်သော စကားလုံး ထည့်သွင်းမည်",
+      "management_generateKOL": "KOL ကို生成",
+      "management_add_forbidden_time": "ပို့စ် တားမြစ်ချိန် ပိုပြီး ထည့်ရန်",
+      "error_empty_style": "စတိုင် လက္ခဏာများ - ဖက်ရှင်စတိုင် ချန်ထား၍မရပါ",
+      "error_empty_view": "စတိုင် လက္ခဏာများ - လှည့်ကွက်နှစ်သက်မှု ချန်ထား၍မရပါ",
+      "error_empty_pos": "စတိုင် လက္ခဏာများ - ပုံစံနှစ်သက်မှု ချန်ထား၍မရပါ"
     }
   },
   "options": {

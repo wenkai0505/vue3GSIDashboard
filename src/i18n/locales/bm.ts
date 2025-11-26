@@ -3217,7 +3217,16 @@ export default {
       "management_lifestyle_traits": "Ciri-ciri Kehidupan",
       "management_content_style": "Gaya Kandungan",
       "management_prev_step": "Langkah Sebelumnya",
-      "management_next_step": "Langkah Seterusnya"
+      "management_next_step": "Langkah Seterusnya",
+      "management_post_frequency_settings": "Tetapan Kekerapan Siaran & Waktu Larangan",
+      "management_post_hint": "0.4 = Setiap 2–3 hari satu siaran; 1.0 = Setiap hari",
+      "management_topic_restriction": "Had Topik",
+      "management_add_word": "Tambah Perkataan Baru",
+      "management_generateKOL": "Jana KOL",
+      "management_add_forbidden_time": "Tambah Tempoh Larangan Siaran",
+      "error_empty_style": "Ciri-ciri Gaya - Gaya Pakaian tidak boleh kosong",
+      "error_empty_view": "Ciri-ciri Gaya - Kesesuaian Lokasi tidak boleh kosong",
+      "error_empty_pos": "Ciri-ciri Gaya - Kesesuaian Pose tidak boleh kosong"
     }
   },
   "options": {

@@ -84,9 +84,9 @@ export const useKolStore = defineStore("kol", {
 
     isVisualInfoSelectedFilled(state: Kol): string {
       const messages: Record<string, string> = {
-        clothing_styles: "風格特質-服裝風格不得為空",
-        scenes_pref: "風格特質-場景偏好不得為空",
-        poses_pref: "風格特質-姿勢偏好不得為空"
+        clothing_styles: "services.virtualKOL.error_empty_style",
+        scenes_pref: "services.virtualKOL.error_empty_view",
+        poses_pref: "services.virtualKOL.error_empty_pos"
       }
 
       const fields = {

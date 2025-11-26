@@ -3219,7 +3219,16 @@ export default {
       "management_lifestyle_traits": "Características de vida",
       "management_content_style": "Estilo de conteúdo",
       "management_prev_step": "Etapa anterior",
-      "management_next_step": "Próxima etapa"
+      "management_next_step": "Próxima etapa",
+      "management_post_frequency_settings": "Configurações de frequência de postagem e horários restritos",
+      "management_post_hint": "0.4 = Um post a cada 2–3 dias; 1.0 = Um por dia",
+      "management_topic_restriction": "Limitações de tópicos",
+      "management_add_word": "Adicionar novo vocabulário",
+      "management_generateKOL": "Gerar KOL",
+      "management_add_forbidden_time": "Adicionar mais períodos de restrição de postagem",
+      "error_empty_style": "Características de estilo - O estilo de roupa não pode ficar vazio",
+      "error_empty_view": "Características de estilo - A preferência de cenário não pode ficar vazia",
+      "error_empty_pos": "Características de estilo - A preferência de pose não pode ficar vazia"
     }
   },
   "options": {

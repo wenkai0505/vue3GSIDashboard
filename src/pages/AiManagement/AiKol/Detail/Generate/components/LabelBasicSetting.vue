@@ -125,7 +125,7 @@
         thumb-color="white"
         class="basic-slider"
       />
-      <q-input v-model="store.visual.body_info.height" borderless dense class="input-btn-minus-add">
+      <q-input v-model="store.visual.body_info.height" borderless dense class="input-btn-minus-add" readonly>
         <template v-slot:prepend>
           <div class="input-btn-minus">-</div>
         </template>
@@ -149,7 +149,7 @@
         thumb-color="white"
         class="basic-slider"
       />
-      <q-input v-model="store.visual.body_info.weight" borderless dense class="input-btn-minus-add">
+      <q-input v-model="store.visual.body_info.weight" borderless dense class="input-btn-minus-add" readonly>
         <template v-slot:prepend>
           <div class="input-btn-minus">-</div>
         </template>
