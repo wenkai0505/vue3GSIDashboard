@@ -20,7 +20,6 @@
           <template v-slot:error>
             <div class="absolute-full flex flex-center bg-grey-3 text-grey-6 column">
               <q-icon name="broken_image" size="md" />
-              <div class="text-caption q-mt-xs">圖片失效</div>
             </div>
           </template>
         </q-img>
@@ -47,7 +46,7 @@
 
   const getShowImg = (post: Response.AiKolPostItem) => {
     if (post.error_code === 9001 || post.error_message) {
-      return noDataImg("/ai_kol_post_img_no_data.png")
+      return noDataImg("ai_kol_post_img_no_data.png")
     }
     return post.image_url
   }
