@@ -1,9 +1,10 @@
 <script setup lang="ts">
   import { computed, ref } from "vue"
-
+  import { useValidate } from "src/hook/useValidate"
   import { getLocaleOptions, getNationalityOptions, getTimezoneOptions } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
 
+  const { validateValue, handleMinus, handleAdd } = useValidate()
   const emits = defineEmits(["nextStep"])
   const store = useKolStore()
   const scrollEl = ref<HTMLDivElement | null>(null)
@@ -88,7 +89,7 @@
     </div>
     <!-- 年齡 -->
     <div class="flex flex-nowrap items-center gap-5">
-      <div class="basic-label required-label w-[6.25rem]">
+      <div class="basic-label required-label w-[130px]">
         {{ $t("services.virtualKOL.management_age") }}
       </div>
       <q-slider
@@ -100,20 +101,39 @@
         thumb-color="white"
         class="basic-slider"
       />
-      <!-- TODO -->
-      <q-input v-model="store.visual.body_info.age" borderless dense class="input-btn-minus-add" readonly>
+      <q-input
+        v-model="store.visual.body_info.age"
+        borderless
+        dense
+        class="input-btn-minus-add"
+        @update:model-value="
+          (val) => {
+            store.visual.body_info.age = validateValue(Number(val), { min: 18, max: 80, step: 1 })
+          }
+        "
+      >
         <template v-slot:prepend>
-          <div class="input-btn-minus">-</div>
+          <div
+            class="input-btn-minus"
+            @click="store.visual.body_info.age = handleMinus(store.visual.body_info.age, { min: 18, max: 80, step: 1 })"
+          >
+            -
+          </div>
         </template>
         <template v-slot:append>
-          <div class="input-btn-add">+</div>
+          <div
+            class="input-btn-add"
+            @click="store.visual.body_info.age = handleAdd(store.visual.body_info.age, { min: 18, max: 80, step: 1 })"
+          >
+            +
+          </div>
         </template>
       </q-input>
     </div>
 
     <!-- 身高 -->
     <div class="flex flex-nowrap items-center gap-5">
-      <div class="basic-label required-label w-[6.25rem]">
+      <div class="basic-label required-label w-[130px]">
         {{ $t("services.virtualKOL.management_height") }}
       </div>
       <q-slider
@@ -125,19 +145,47 @@
         thumb-color="white"
         class="basic-slider"
       />
-      <q-input v-model="store.visual.body_info.height" borderless dense class="input-btn-minus-add" readonly>
+      <q-input
+        v-model="store.visual.body_info.height"
+        borderless
+        dense
+        class="input-btn-minus-add"
+        @update:model-value="
+          (val) => {
+            store.visual.body_info.height = validateValue(Number(val), { min: 140, max: 190, step: 1 })
+          }
+        "
+      >
         <template v-slot:prepend>
-          <div class="input-btn-minus">-</div>
+          <div
+            class="input-btn-minus"
+            @click="
+              store.visual.body_info.height = handleMinus(store.visual.body_info.height, {
+                min: 140,
+                max: 190,
+                step: 1
+              })
+            "
+          >
+            -
+          </div>
         </template>
         <template v-slot:append>
-          <div class="input-btn-add">+</div>
+          <div
+            class="input-btn-add"
+            @click="
+              store.visual.body_info.height = handleAdd(store.visual.body_info.height, { min: 140, max: 190, step: 1 })
+            "
+          >
+            +
+          </div>
         </template>
       </q-input>
     </div>
 
     <!-- 體重 -->
     <div class="flex flex-nowrap items-center gap-5">
-      <div class="basic-label required-label w-[6.25rem]">
+      <div class="basic-label required-label w-[130px]">
         {{ $t("services.virtualKOL.management_weight") }}
       </div>
       <q-slider
@@ -149,12 +197,36 @@
         thumb-color="white"
         class="basic-slider"
       />
-      <q-input v-model="store.visual.body_info.weight" borderless dense class="input-btn-minus-add" readonly>
+      <q-input
+        v-model="store.visual.body_info.weight"
+        borderless
+        dense
+        class="input-btn-minus-add"
+        @update:model-value="
+          (val) => {
+            store.visual.body_info.weight = validateValue(Number(val), { min: 40, max: 120, step: 1 })
+          }
+        "
+      >
         <template v-slot:prepend>
-          <div class="input-btn-minus">-</div>
+          <div
+            class="input-btn-minus"
+            @click="
+              store.visual.body_info.weight = handleMinus(store.visual.body_info.weight, { min: 40, max: 120, step: 1 })
+            "
+          >
+            -
+          </div>
         </template>
         <template v-slot:append>
-          <div class="input-btn-add">+</div>
+          <div
+            class="input-btn-add"
+            @click="
+              store.visual.body_info.weight = handleAdd(store.visual.body_info.weight, { min: 40, max: 120, step: 1 })
+            "
+          >
+            +
+          </div>
         </template>
       </q-input>
     </div>

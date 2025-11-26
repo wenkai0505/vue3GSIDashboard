@@ -1,6 +1,11 @@
 // import { ref } from "vue"
 // import { useVuelidate } from "@vuelidate/core"
 // import { minLength, maxLength, required, alphaNum, helpers } from "@vuelidate/validators"
+interface LimitOptions {
+  min: number
+  max: number
+  step?: number
+}
 
 export function useValidate() {
   /*
@@ -47,9 +52,58 @@ export function useValidate() {
     return re.test(value)
   }
 
+  /**
+   * 驗證數值，強制落在 min/max，並依照 step 對齊
+   */
+  function validateValue(value: number, opts: LimitOptions): number {
+    let v = value
+
+    // 1. 先 clamp min / max
+    if (v < opts.min) v = opts.min
+    if (v > opts.max) v = opts.max
+
+    // 2. 若有 step，則套用 step 對齊
+    if (opts.step) {
+      const step = opts.step
+      const steps = Math.round((v - opts.min) / step)
+      v = opts.min + steps * step
+
+      // 再保險 clamp 一次
+      if (v < opts.min) v = opts.min
+      if (v > opts.max) v = opts.max
+    }
+
+    return Number(v.toFixed(10)) // 避免浮點誤差
+  }
+
+  /**
+   * 點擊 - 按鍵
+   */
+  function handleMinus(current: number, opts: LimitOptions): number {
+    const { min, step = 1 } = opts
+    const next = current - step
+
+    if (next < min) return current // 超過 min，不動
+    return Number(next.toFixed(10))
+  }
+
+  /**
+   * 點擊 + 按鍵
+   */
+  function handleAdd(current: number, opts: LimitOptions): number {
+    const { max, step = 1 } = opts
+    const next = current + step
+
+    if (next > max) return current // 超過 max，不動
+    return Number(next.toFixed(10))
+  }
+
   return {
     // rules,
     // v$
-    validatePassword
+    validatePassword,
+    validateValue,
+    handleMinus,
+    handleAdd
   }
 }

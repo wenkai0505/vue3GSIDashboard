@@ -5,6 +5,7 @@
   import { getTopicOptions } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
   import { useAIKol } from "src/composables/useAIKol"
+  import { useValidate } from "src/hook/useValidate"
   import DatePicker from "vue-datepicker-next"
   import "vue-datepicker-next/index.css"
 
@@ -12,7 +13,7 @@
   const { createKol, isLoading } = useAIKol()
   const { t } = useI18n()
   const TOPIC_OPTS = computed(() => getTopicOptions())
-
+  const { validateValue, handleMinus, handleAdd } = useValidate()
   const store = useKolStore()
 
   // --- 禁止詞彙 ---
@@ -102,12 +103,44 @@
             thumb-color="white"
             class="basic-slider"
           />
-          <q-input v-model="store.cadence.lambda_per_day" borderless dense class="input-btn-minus-add" readonly>
+          <q-input
+            v-model="store.cadence.lambda_per_day"
+            borderless
+            dense
+            class="input-btn-minus-add"
+            @update:model-value="
+              (val) => {
+                store.cadence.lambda_per_day = validateValue(Number(val), { min: 0.1, max: 5.0, step: 0.1 })
+              }
+            "
+          >
             <template v-slot:prepend>
-              <div class="input-btn-minus">-</div>
+              <div
+                class="input-btn-minus"
+                @click="
+                  store.cadence.lambda_per_day = handleMinus(store.cadence.lambda_per_day, {
+                    min: 0.1,
+                    max: 5.0,
+                    step: 0.1
+                  })
+                "
+              >
+                -
+              </div>
             </template>
             <template v-slot:append>
-              <div class="input-btn-add">+</div>
+              <div
+                class="input-btn-add"
+                @click="
+                  store.cadence.lambda_per_day = handleAdd(store.cadence.lambda_per_day, {
+                    min: 0.1,
+                    max: 5.0,
+                    step: 0.1
+                  })
+                "
+              >
+                +
+              </div>
             </template>
           </q-input>
         </div>

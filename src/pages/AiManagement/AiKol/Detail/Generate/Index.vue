@@ -8,7 +8,7 @@
         :class="{ '!bg-white !font-medium !text-[#086EFF]': panel === tabItem.value }"
         @click="panel = tabItem.value"
       >
-        {{ tabItem.label }}
+        {{ $t(tabItem.label) }}
       </div>
     </div>
     <q-tab-panels v-model="panel" animated class="bg-white rounded-[.625rem] shadow-[0_0_16px_0_#0000001a]">
@@ -35,11 +35,11 @@
   const tabs = [
     {
       value: TabPanel.IMAGE_FEATURES,
-      label: "形象特色"
+      label: "menu.image_features"
     },
     {
       value: TabPanel.PERSONALITY_TRAITS,
-      label: "人格特質"
+      label: "menu.personality_traits"
     }
   ]
   const panel = ref(TabPanel.IMAGE_FEATURES)
