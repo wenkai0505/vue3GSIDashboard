@@ -2,12 +2,16 @@ import { ref, computed, watch, onMounted } from "vue"
 import { useAIKol } from "@/composables/useAIKol"
 import type * as Response from "src/api/response.type"
 
+// 定義特殊的「全部KOL」選項類型（與 AiKolPostListSelect 一致）
+type AllKolOption = { id: "all"; name: string; preview_image_url: null }
+type SelectOption = Response.Kol | AllKolOption
+
 export function useAiKolPostListLogic() {
   // 1. 引入底層 API Composable
   const { isLoading, kols, posts, getKolsList, getlistPosts } = useAIKol()
 
   // 2. 定義頁面狀態
-  const currentKol = ref<Response.Kol | null>(null)
+  const currentKol = ref<SelectOption | null>(null)
   const currentPage = ref(1)
   const pageSize = 10
 
@@ -66,9 +70,9 @@ export function useAiKolPostListLogic() {
     currentPage.value = 1
 
     // B. 根據選擇重新撈取資料
-    // 如果有選 KOL -> 撈該 KOL 的貼文
-    // 如果清空 (null) -> 撈全部貼文
-    const kolId = newKol?.id
+    // 如果選擇「全部KOL」(id === "all") -> 撈全部貼文
+    // 如果選擇特定 KOL -> 撈該 KOL 的貼文
+    const kolId = newKol?.id === "all" ? undefined : newKol?.id
     await getlistPosts(kolId)
   })
 

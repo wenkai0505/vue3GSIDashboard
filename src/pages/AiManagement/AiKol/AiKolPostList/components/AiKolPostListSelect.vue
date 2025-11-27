@@ -8,19 +8,18 @@
 
       <q-select
         v-model="computedSelected"
-        :options="options"
+        :options="mergedOptions"
         :loading="loading"
         :label="displayValueText"
         outlined
         color="primary"
         option-value="id"
         option-label="name"
-        clearable
         class="kol-select"
       >
         <template v-slot:option="scope">
           <q-item v-bind="scope.itemProps">
-            <q-item-section avatar>
+            <q-item-section v-if="scope.opt.id !== 'all'" avatar>
               <q-avatar>
                 <img :src="getAvatarUrl(scope.opt)" />
               </q-avatar>
@@ -34,7 +33,7 @@
 
         <template v-slot:selected-item="scope">
           <div class="flex items-center overflow-hidden">
-            <q-avatar size="30px" class="q-mr-sm flex-shrink-0">
+            <q-avatar v-if="scope.opt.id !== 'all'" size="30px" class="q-mr-sm flex-shrink-0">
               <img :src="getAvatarUrl(scope.opt)" />
             </q-avatar>
             <span class="text-weight-medium truncate">{{ scope.opt.name }}</span>
@@ -59,10 +58,14 @@
 
   const { t } = useI18n()
 
+  // 定義特殊的「全部KOL」選項類型
+  type AllKolOption = { id: "all"; name: string; preview_image_url: null }
+  type SelectOption = Response.Kol | AllKolOption
+
   // 定義 Props，接收從父元件傳來的資料
   const props = defineProps({
     modelValue: {
-      type: Object as PropType<Response.Kol | null>,
+      type: Object as PropType<SelectOption | null>,
       default: null
     },
     options: {
@@ -78,9 +81,21 @@
   // 定義 Emits，用於雙向綁定
   const emit = defineEmits(["update:modelValue"])
 
+  // 建立「全部KOL」選項 - 使用 computed 讓語系切換時能即時更新
+  const allKolOption = computed<AllKolOption>(() => ({
+    id: "all",
+    name: t("ai_kol.all_KOL"),
+    preview_image_url: null
+  }))
+
+  // 合併選項：將「全部KOL」放在最前面
+  const mergedOptions = computed<SelectOption[]>(() => {
+    return [allKolOption.value, ...props.options]
+  })
+
   // 使用 Computed 處理 v-model 的 get/set，保持單向數據流
   const computedSelected = computed({
-    get: () => props.modelValue,
+    get: () => props.modelValue || allKolOption.value,
     set: (val) => emit("update:modelValue", val)
   })
 
@@ -88,7 +103,7 @@
   const imageCache = ref<Map<string, string>>(new Map())
 
   // 處理圖片顯示邏輯 - 返回 Blob URL (記憶體快取)
-  const getAvatarUrl = (opt: Response.Kol) => {
+  const getAvatarUrl = (opt: SelectOption) => {
     const originalUrl = opt.preview_image_url || ""
     if (!originalUrl) return ""
 
@@ -103,7 +118,7 @@
 
   // 處理 Label 顯示邏輯
   const displayValueText = computed(() => {
-    return computedSelected.value ? undefined : t("ai_kol.select_please")
+    return undefined // 始終不顯示 label（因為預設選中「全部KOL」）
   })
 
   // 預載圖片並轉成 Blob URL 存在記憶體中
