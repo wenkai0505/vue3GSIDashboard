@@ -52,17 +52,43 @@ export function useValidate() {
     return re.test(value)
   }
 
-  /**
-   * 驗證數值，強制落在 min/max，並依照 step 對齊
-   */
-  function validateValue(value: number, opts: LimitOptions): number {
-    let v = value
+  interface LimitOptions {
+    min: number
+    max: number
+    step?: number
+  }
 
-    // 1. 先 clamp min / max
+  /**
+   * 只允許數字與 .，並套用 min/max + step
+   */
+  function validateValue(value: string | number, opts: LimitOptions): number {
+    // 1. 轉成字串處理非法字元
+    let str = String(value)
+
+    // 只保留 0-9 和 .
+    str = str.replace(/[^\d.]/g, "")
+
+    // 只保留第一個 .，後面的全部砍掉
+    const firstDot = str.indexOf(".")
+    if (firstDot !== -1) {
+      const before = str.slice(0, firstDot + 1)
+      const after = str.slice(firstDot + 1).replace(/\./g, "")
+      str = before + after
+    }
+
+    // 2. 轉成數字
+    let v = parseFloat(str)
+
+    // 如果整個字串都不是有效數字，就用 min 當預設
+    if (Number.isNaN(v)) {
+      v = opts.min
+    }
+
+    // 3. 先 clamp min / max
     if (v < opts.min) v = opts.min
     if (v > opts.max) v = opts.max
 
-    // 2. 若有 step，則套用 step 對齊
+    // 4. 若有 step，則做 step 對齊
     if (opts.step) {
       const step = opts.step
       const steps = Math.round((v - opts.min) / step)
@@ -73,7 +99,8 @@ export function useValidate() {
       if (v > opts.max) v = opts.max
     }
 
-    return Number(v.toFixed(10)) // 避免浮點誤差
+    // 避免 0.300000000004 之類的浮點誤差
+    return Number(v.toFixed(10))
   }
 
   /**

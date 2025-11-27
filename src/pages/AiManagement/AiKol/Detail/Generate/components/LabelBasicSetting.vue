@@ -106,9 +106,13 @@
         borderless
         dense
         class="input-btn-minus-add"
-        @update:model-value="
-          (val) => {
-            store.visual.body_info.age = validateValue(Number(val), { min: 18, max: 80, step: 1 })
+        @blur="
+          (evt) => {
+            store.visual.body_info.age = validateValue(store.visual.body_info.age, {
+              min: 18,
+              max: 80,
+              step: 1
+            })
           }
         "
       >
@@ -150,9 +154,13 @@
         borderless
         dense
         class="input-btn-minus-add"
-        @update:model-value="
-          (val) => {
-            store.visual.body_info.height = validateValue(Number(val), { min: 140, max: 190, step: 1 })
+        @blur="
+          (evt) => {
+            store.visual.body_info.height = validateValue(store.visual.body_info.height, {
+              min: 140,
+              max: 190,
+              step: 1
+            })
           }
         "
       >
@@ -202,9 +210,9 @@
         borderless
         dense
         class="input-btn-minus-add"
-        @update:model-value="
-          (val) => {
-            store.visual.body_info.weight = validateValue(Number(val), { min: 40, max: 120, step: 1 })
+        @blur="
+          (evt) => {
+            store.visual.body_info.weight = validateValue(store.visual.body_info.weight, { min: 40, max: 120, step: 1 })
           }
         "
       >

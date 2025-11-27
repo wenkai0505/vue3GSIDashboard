@@ -108,9 +108,13 @@
             borderless
             dense
             class="input-btn-minus-add"
-            @update:model-value="
-              (val) => {
-                store.cadence.lambda_per_day = validateValue(Number(val), { min: 0.1, max: 5.0, step: 0.1 })
+            @blur="
+              (evt) => {
+                store.cadence.lambda_per_day = validateValue(store.cadence.lambda_per_day, {
+                  min: 0.1,
+                  max: 5.0,
+                  step: 0.1
+                })
               }
             "
           >
