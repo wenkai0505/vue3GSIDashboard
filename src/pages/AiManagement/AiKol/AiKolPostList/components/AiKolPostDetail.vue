@@ -40,14 +40,32 @@
         </div>
 
         <div class="relative-position flex flex-center pt-2.5">
-          <q-img :src="displayImg" fit="contain" class="w-[31.25rem] h-[31.25rem] rounded-xl">
-            <template v-slot:error>
-              <div class="absolute-full flex flex-center column text-grey-5 bg-grey-2">
-                <q-icon name="broken_image" size="xl" />
-                <div class="q-mt-sm">Image Load Failed</div>
-              </div>
-            </template>
-          </q-img>
+          <div
+            class="w-[31.25rem] h-[31.25rem] rounded-xl"
+            :class="{
+              'flex justify-center items-center flex-col gap-5  bg-[#F9F9F9]': isImgError(post)
+            }"
+          >
+            <q-img
+              :src="displayImg"
+              class="w-full h-full rounded-xl"
+              :class="{
+                'max-w-[13.75rem] !h-auto': isImgError(post)
+              }"
+            >
+              <template v-slot:error>
+                <div class="absolute-full flex flex-center column text-grey-5 bg-grey-2">
+                  <q-icon name="broken_image" size="xl" />
+                  <div class="q-mt-sm">Image Load Failed</div>
+                </div>
+              </template>
+            </q-img>
+
+            <!-- 失敗的文字 -->
+            <div v-if="isImgError(post)" class="w-full text-center font-bold text-sm text-[#858585] relative z-[2]">
+              {{ t("save_status_type.fail") }}
+            </div>
+          </div>
         </div>
 
         <div class="w-full p-5">
@@ -105,11 +123,12 @@
     set: (val) => emit("update:modelValue", val)
   })
 
+  const isImgError = (post: Response.AiKolPostItem) => {
+    return post.error_code === 9001 || post.error_message
+  }
+
   const displayImg = computed(() => {
-    if (props.post.error_code === 9001 || props.post.error_message) {
-      return noDataImg("ai_kol_post_img_no_data.png")
-    }
-    return props.post.image_url
+    return isImgError(props.post) ? noDataImg("ai_kol_post_img_no_data.png") : props.post.image_url
   })
 </script>
 

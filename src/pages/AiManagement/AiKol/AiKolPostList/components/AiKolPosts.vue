@@ -1,28 +1,40 @@
 <template>
   <div class="posts-wrapper">
     <div class="flex-container">
-      <div v-for="(post, index) in posts" :key="post.id" class="post-item">
-        <q-img
-          :src="getShowImg(post)"
-          :ratio="1"
-          fit="contain"
-          class="rounded-borders cursor-pointer post-img"
-          @click="emit('click-post', index)"
-        >
-          <div
-            class="absolute-bottom text-white min-h-[2.3125rem] flex column justify-end custom-overlay leading-1 !p-2.5"
-          >
-            <div class="text-caption text-center">
-              {{ t("ai_kol.generation_time") }} : {{ `${formatDuration(post.generated_at)} ${t("table_header.ago")}` }}
+      <div v-for="(post, index) in posts" :key="post.id" class="post-item rounded-[0.625rem]">
+        <div class="w-full h-full flex justify-center items-center relative bg-[#f5f5f5] overflow-hidden">
+          <div class="w-full h-full flex justify-center items-center flex-col relative gap-5">
+            <q-img
+              :src="getShowImg(post)"
+              fit="contain"
+              class="cursor-pointer post-img rounded-[0.625rem]"
+              :class="{
+                'max-w-[13.75rem] w-[73%] relative z-[1]': isImgError(post)
+              }"
+              @click="emit('click-post', index)"
+            >
+              <template v-slot:error>
+                <div class="absolute-full flex flex-center bg-grey-3 text-grey-6 column">
+                  <q-icon name="broken_image" size="md" />
+                </div>
+              </template>
+            </q-img>
+
+            <!-- 失敗的文字 -->
+            <div v-if="isImgError(post)" class="w-full text-center font-bold text-sm text-[#858585] relative z-[2]">
+              {{ t("save_status_type.fail") }}
             </div>
           </div>
 
-          <template v-slot:error>
-            <div class="absolute-full flex flex-center bg-grey-3 text-grey-6 column">
-              <q-icon name="broken_image" size="md" />
+          <div
+            class="absolute-bottom text-white min-h-[2.3125rem] flex column justify-end custom-overlay leading-1 !p-2.5 rounded-b-[0.625rem] z-[3]"
+          >
+            <div class="text-caption text-center">
+              {{ t("ai_kol.generation_time") }} :
+              {{ `${formatDuration(post.generated_at)} ${t("table_header.ago")}` }}
             </div>
-          </template>
-        </q-img>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -44,24 +56,17 @@
 
   const emit = defineEmits(["click-post"])
 
+  const isImgError = (post: Response.AiKolPostItem) => {
+    return post.error_code === 9001 || post.error_message
+  }
+
   const getShowImg = (post: Response.AiKolPostItem) => {
-    if (post.error_code === 9001 || post.error_message) {
-      return noDataImg("ai_kol_post_img_no_data.png")
-    }
-    return post.image_url
+    return isImgError(post) ? noDataImg("ai_kol_post_img_no_data.png") : post.image_url
   }
 </script>
 
 <style scoped lang="scss">
   /* 外框樣式 */
-  .posts-wrapper {
-    width: 100%;
-  }
-
-  .dashed-border {
-    border: 1px dashed #d1d5db; /* 淺灰色虛線 */
-    border-radius: 8px;
-  }
 
   .flex-container {
     @apply flex flex-wrap gap-3;
@@ -75,6 +80,7 @@
     12px * 4 = 48px
   */
     width: calc((100% - 48px) / 5);
+    aspect-ratio: 1 / 1; /* 高度自動等於寬度，保持正方形 */
 
     /* 確保圖片不變形 */
     box-sizing: border-box;
@@ -82,14 +88,7 @@
 
   /* 樣式美化 */
   .post-img {
-    transition: transform 0.2s;
     background-color: #f5f5f5; /* 圖片還沒載入前的底色 */
-
-    &:hover {
-      transform: scale(1.02);
-      z-index: 1; /* hover 時浮起來 */
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
   }
 
   .custom-overlay {
