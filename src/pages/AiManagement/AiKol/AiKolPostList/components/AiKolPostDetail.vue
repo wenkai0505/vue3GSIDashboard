@@ -4,6 +4,7 @@
       <!-- 導航按鈕 -->
       <div class="absolute-left flex flex-center">
         <q-btn
+          v-if="!(isFirst && isLast)"
           round
           color="primary"
           text-color="white"
@@ -18,6 +19,7 @@
 
       <div class="absolute-right flex flex-center">
         <q-btn
+          v-if="!(isFirst && isLast)"
           round
           color="primary"
           text-color="white"
