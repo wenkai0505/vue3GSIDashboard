@@ -1015,28 +1015,25 @@
       $q.loading.show()
       const { status, data } = await translateAiText(payload)
       if (status && Array.isArray(data) && data.length) {
-        // data[0] 是 title 的翻譯結果，data[1] 是 content 的翻譯結果
-        const titleTranslations = data[0]?.translations || {}
-        const contentTranslations = data[1]?.translations || {}
+        if (!!fromItem.title) {
+          const titleTranslations = data?.[0]?.translations
+          const contentTranslations = data?.[1]?.translations
 
-        // 遍歷 form.value.info，將翻譯結果對應到各自的語言
-        form.value.info?.forEach((item) => {
-          // 跳過當前選中的語言（因為那是原始語言）
-          if (item.lang === language.current) return
+          form.value.info?.forEach((item) => {
+            item.title = titleTranslations?.[item.lang]
 
-          // 將 lang 轉換為小寫，以匹配 API 返回的 key 格式（如 "zh-tw", "zh-cn"）
-          const langKey = item.lang.toLowerCase()
-
-          // 如果 title 有翻譯結果，則更新 title
-          if (titleTranslations[langKey]) {
-            item.title = titleTranslations[langKey]
-          }
-
-          // 如果 content 有翻譯結果，則更新 content
-          if (contentTranslations[langKey]) {
-            item.content = contentTranslations[langKey]
-          }
-        })
+            if (contentTranslations) {
+              item.content = contentTranslations?.[item.lang]
+            } else {
+              item.content = ""
+            }
+          })
+        } else {
+          form.value.info?.forEach((item) => {
+            item.title = ""
+            item.content = data?.[0]?.translations?.[item.lang]
+          })
+        }
 
         $q.notify({
           type: "positive",

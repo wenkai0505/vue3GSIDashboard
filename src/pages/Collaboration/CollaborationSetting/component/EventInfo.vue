@@ -344,18 +344,25 @@
       $q.loading.show()
       const { status, data } = await translateAiText(payload)
       if (status && Array.isArray(data) && data.length) {
-        Object.keys(data[0].translations).forEach((item) => {
-          const target = form.value.content_settings.find((e) => e.lang === item)
-          if (target) {
-            target.title = data[0].translations[item]
-          }
-        })
-        Object.keys(data[1].translations).forEach((item) => {
-          const target = form.value.content_settings.find((e) => e.lang === item)
-          if (target) {
-            target.detail = data[1].translations[item]
-          }
-        })
+        if (!!fromItem.title) {
+          const titleTranslations = data?.[0]?.translations
+          const contentTranslations = data?.[1]?.translations
+
+          form.value.content_settings?.forEach((item) => {
+            item.title = titleTranslations?.[item.lang]
+
+            if (contentTranslations) {
+              item.detail = contentTranslations?.[item.lang]
+            } else {
+              item.detail = ""
+            }
+          })
+        } else {
+          form.value.content_settings?.forEach((item) => {
+            item.title = ""
+            item.detail = data?.[0]?.translations?.[item.lang]
+          })
+        }
       }
       $q.notify({
         type: "positive",

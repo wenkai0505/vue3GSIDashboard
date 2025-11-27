@@ -222,18 +222,26 @@
       $q.loading.show()
       const { status, data } = await translateAiText(payload)
       if (status && Array.isArray(data) && data.length) {
-        Object.keys(data[0].translations).forEach((item) => {
-          const target = cmsForm.value.page.find((p: { lang: string }) => p.lang === item)
-          if (target) {
-            target.title = data[0].translations[item]
-          }
-        })
-        Object.keys(data[1].translations).forEach((item) => {
-          const target = cmsForm.value.page.find((p: { lang: string }) => p.lang === item)
-          if (target) {
-            target.content = data[1].translations[item]
-          }
-        })
+        if (!!firstItemData?.title) {
+          const titleTranslations = data?.[0]?.translations
+          const contentTranslations = data?.[1]?.translations
+
+          cmsForm.value.page.forEach((item) => {
+            item.title = titleTranslations?.[item.lang]
+
+            if (contentTranslations) {
+              item.content = contentTranslations?.[item.lang]
+            } else {
+              item.content = ""
+            }
+          })
+        } else {
+          cmsForm.value.page.forEach((item) => {
+            item.title = ""
+            item.content = data?.[0]?.translations?.[item.lang]
+          })
+        }
+
         $q.notify({
           type: "positive",
           message: t("message.ai_translation_completed"),
