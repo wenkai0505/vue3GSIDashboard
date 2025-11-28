@@ -3225,6 +3225,7 @@ export default {
       "management_forbidden_topics": "금지된 주제",
       "management_forbidden_words": "금지된 단어",
       "management_notes": "주의 사항",
+      "enter_notes": "주의사항 입력…",
       "management_generate_post": "게시물 생성",
       "management_basic_settings": "기본 설정",
       "management_style_traits": "스타일 특성",
@@ -3591,6 +3592,9 @@ export default {
     "principal": "예치금",
     "lock_period_days": "잠금 기간 (일)",
     "interest_rate": "이자율",
-    "interest": "이자"
+    "interest": "이자",
+    "dispatched_count": "원금",
+    "refunded_count": "원금",
+    "refund_time": "환불 시간"
   }
 };

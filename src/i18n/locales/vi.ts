@@ -3225,6 +3225,7 @@ export default {
       "management_forbidden_topics": "Chủ đề bị cấm",
       "management_forbidden_words": "Từ ngữ bị cấm",
       "management_notes": "Lưu ý",
+      "enter_notes": "Nhập lưu ý…",
       "management_generate_post": "Tạo bài viết",
       "management_basic_settings": "Cài đặt cơ bản",
       "management_style_traits": "Đặc điểm phong cách",
@@ -3591,6 +3592,9 @@ export default {
     "principal": "Số tiền gửi",
     "lock_period_days": "Thời gian khóa (ngày)",
     "interest_rate": "Lãi suất",
-    "interest": "Lãi suất"
+    "interest": "Lãi suất",
+    "dispatched_count": "Số tiền gốc",
+    "refunded_count": "Số tiền gốc",
+    "refund_time": "Thời gian hoàn tiền"
   }
 };

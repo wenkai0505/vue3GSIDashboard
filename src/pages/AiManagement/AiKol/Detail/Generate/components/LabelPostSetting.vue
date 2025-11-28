@@ -1,11 +1,11 @@
 <script setup lang="ts">
-  import { computed, ref } from "vue"
+  import { computed, ref, watch } from "vue"
   import { useI18n } from "vue-i18n"
-  import { Notify } from "quasar"
   import { getTopicOptions } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
   import { useAIKol } from "src/composables/useAIKol"
   import { useValidate } from "src/hook/useValidate"
+  import { useQSelectFilter } from "src/composables/useSelectFilter"
   import DatePicker from "vue-datepicker-next"
   import "vue-datepicker-next/index.css"
 
@@ -13,6 +13,8 @@
   const { createKol, isLoading } = useAIKol()
   const { t } = useI18n()
   const TOPIC_OPTS = computed(() => getTopicOptions())
+  const { createFilterFn } = useQSelectFilter()
+  const { locale } = useI18n()
   const { validateValue, handleMinus, handleAdd } = useValidate()
   const store = useKolStore()
 
@@ -52,16 +54,6 @@
   }
 
   const generateKol = async () => {
-    if (!store.kolDataValidInfo.validate) {
-      Notify.create({
-        message: t(store.kolDataValidInfo.msg),
-        type: "negative",
-        position: "top",
-        timeout: 300
-      })
-      return
-    }
-
     const res = await createKol(store.$state)
 
     if (res && res.id) {
@@ -72,6 +64,14 @@
   }
 
   const scrollEl = ref<HTMLDivElement | null>(null)
+
+  const topicOptions = ref([...TOPIC_OPTS.value])
+
+  const onFilterNationality = createFilterFn(TOPIC_OPTS, topicOptions)
+
+  watch(locale, () => {
+    topicOptions.value = [...TOPIC_OPTS.value]
+  })
 
   defineExpose({ scrollEl })
 </script>
@@ -96,7 +96,7 @@
           <q-slider
             v-model="store.cadence.lambda_per_day"
             :min="0.1"
-            :max="5.0"
+            :max="3.0"
             :step="0.1"
             track-size="10px"
             thumb-size="14px"
@@ -112,7 +112,7 @@
               (evt) => {
                 store.cadence.lambda_per_day = validateValue(store.cadence.lambda_per_day, {
                   min: 0.1,
-                  max: 5.0,
+                  max: 3.0,
                   step: 0.1
                 })
               }
@@ -124,7 +124,7 @@
                 @click="
                   store.cadence.lambda_per_day = handleMinus(store.cadence.lambda_per_day, {
                     min: 0.1,
-                    max: 5.0,
+                    max: 3.0,
                     step: 0.1
                   })
                 "
@@ -138,7 +138,7 @@
                 @click="
                   store.cadence.lambda_per_day = handleAdd(store.cadence.lambda_per_day, {
                     min: 0.1,
-                    max: 5.0,
+                    max: 3.0,
                     step: 0.1
                   })
                 "
@@ -192,13 +192,18 @@
         </div>
         <q-select
           v-model="store.hard_do_not.topics"
-          :options="TOPIC_OPTS"
+          :options="topicOptions"
           outlined
           map-options
           emit-value
           dense
           class="basic-select"
+          :class="{ 'has-value': store.hard_do_not.topics.length }"
           multiple
+          use-input
+          input-debounce="0"
+          @filter="onFilterNationality"
+          :display-value="store.hard_do_not.topics.length ? undefined : $t('table_header.please_select')"
         >
         </q-select>
       </div>
@@ -244,7 +249,9 @@
           dense
           type="textarea"
           :rows="3"
-          :placeholder="$t('table_header.please_enter')"
+          :placeholder="$t('services.virtualKOL.enter_notes')"
+          counter
+          maxlength="200"
         />
       </div>
     </q-card>
@@ -329,10 +336,17 @@
   }
 
   .btn-prev {
-    @apply rounded py-[.3125rem] px-4 bg-[#409EFF] min-h-8  w-[18.75rem];
+    @apply rounded py-[.3125rem] px-4 bg-[#EFF7FF] min-h-8  w-[18.75rem] border border-solid border-[#409EFF];
 
+    &::before {
+      @apply shadow-none;
+    }
     :deep(.q-btn__content) {
-      @apply font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-white capitalize;
+      @apply font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-[#409EFF] capitalize;
+    }
+
+    :deep(.q-spinner) {
+      @apply text-[#409EFF];
     }
   }
 
@@ -341,6 +355,26 @@
 
     :deep(.q-btn__content) {
       @apply font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-white capitalize;
+    }
+
+    :deep(.q-spinner) {
+      @apply text-white;
+    }
+  }
+
+  .basic-select {
+    :deep(.q-field__native) {
+      span {
+        color: #9e9e9e;
+      }
+    }
+
+    &.has-value {
+      :deep(.q-field__native) {
+        span {
+          color: rgba(0, 0, 0, 0.87);
+        }
+      }
     }
   }
 </style>

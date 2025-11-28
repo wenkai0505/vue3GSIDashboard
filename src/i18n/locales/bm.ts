@@ -3209,6 +3209,7 @@ export default {
       "management_forbidden_topics": "Topik Dilarang",
       "management_forbidden_words": "Perkataan Larangan",
       "management_notes": "Perkara Perhatian",
+      "enter_notes": "Masukkan nota…",
       "management_generate_post": "Hasilkan Pos",
       "management_basic_settings": "Tetapan Asas",
       "management_style_traits": "Ciri-ciri Gaya",
@@ -3575,6 +3576,9 @@ export default {
     "principal": "Jumlah Deposit",
     "lock_period_days": "Tempoh Kunci (Hari)",
     "interest_rate": "Kadar Faedah",
-    "interest": "Faedah"
+    "interest": "Faedah",
+    "dispatched_count": "Jumlah Prinsipal",
+    "refunded_count": "Jumlah Prinsipal",
+    "refund_time": "Masa Pengembalian"
   }
 };

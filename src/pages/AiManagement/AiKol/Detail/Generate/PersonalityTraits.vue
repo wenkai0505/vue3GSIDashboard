@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, watch } from "vue"
+  import { computed, nextTick, ref, watch, onMounted } from "vue"
   import { useImage } from "@/hook/useImage"
   import { useKolStore } from "src/stores/kol"
 
@@ -22,11 +22,11 @@
 
   const tabs = [
     {
-      label: $t("services.virtualKOL.management_basic_settings"),
+      label: "services.virtualKOL.management_basic_settings",
       value: "basic"
     },
-    { label: $t("services.virtualKOL.management_style_traits"), value: "life" },
-    { label: $t("services.virtualKOL.management_post_settings"), value: "post" }
+    { label: "services.virtualKOL.management_style_traits", value: "life" },
+    { label: "services.virtualKOL.management_post_settings", value: "post" }
   ]
 
   const active = ref("basic")
@@ -98,6 +98,10 @@
       emits("updateHeight", nvl)
     }
   )
+
+  onMounted(() => {
+    kolStore.$reset()
+  })
 </script>
 
 <template>

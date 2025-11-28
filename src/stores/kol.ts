@@ -41,7 +41,7 @@ function getRandomName() {
 
 export const useKolStore = defineStore("kol", {
   state: (): Kol => ({
-    name: `${getRandomName()}`,
+    name: "",
     locale: "en_MY", // 語言地區
     timezone: "Asia/Kuala_Lumpur", // 時區
     nationality: "Malaysia", // 國籍

@@ -3129,6 +3129,7 @@ export default {
       "management_forbidden_topics": "प्रतिबंधित विषय",
       "management_forbidden_words": "प्रतिबंधित शब्द",
       "management_notes": "सावधानियाँ",
+      "enter_notes": "नोट दर्ज करें…",
       "management_generate_post": "पोस्ट बनाएँ",
       "management_basic_settings": "मूल सेटिंग्स",
       "management_style_traits": "शैली विशेषताएँ",

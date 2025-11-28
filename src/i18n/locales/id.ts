@@ -3211,6 +3211,7 @@ export default {
       "management_forbidden_topics": "Topik Terlarang",
       "management_forbidden_words": "Kata Terlarang",
       "management_notes": "Langkah Berhati-hati",
+      "enter_notes": "Masukkan perhatian…",
       "management_generate_post": "Buat Postingan",
       "management_basic_settings": "Tetapan Asas",
       "management_style_traits": "Ciri Gaya",
@@ -3577,6 +3578,9 @@ export default {
     "principal": "Jumlah Setoran",
     "lock_period_days": "Masa Kunci (Hari)",
     "interest_rate": "Suku Bunga",
-    "interest": "Bunga"
+    "interest": "Bunga",
+    "dispatched_count": "Jumlah Pokok",
+    "refunded_count": "Jumlah Pokok",
+    "refund_time": "Waktu Pengembalian"
   }
 };

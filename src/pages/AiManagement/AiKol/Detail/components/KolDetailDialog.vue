@@ -90,12 +90,18 @@
       </div>
       <div class="flex-1 flex w-full items-start gap-5">
         <!-- 左側圖片 -->
-        <div class="flex w-[38.5%] items-center justify-center">
+        <div class="flex w-[38.5%] items-center justify-center relative">
           <q-img
             :src="props.kolInfo.preview_image_url"
             fit="contain"
-            class="max-w-[31.25rem] h-[80%] rounded object-contain"
+            class="max-w-[31.25rem] h-[80%] rounded-[.625rem] object-contain"
           />
+          <div
+            class="absolute bottom-[1px] left-0 flex w-full flex-col items-center gap-1 rounded-b-xl bg-gradient-to-b from-black/10 to-black/90 py-2 font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-white"
+          >
+            <p v-if="props.isIdShow">ID: {{ props.kolInfo.id }}</p>
+            <p>{{ props.kolInfo.name }}</p>
+          </div>
         </div>
 
         <!-- 右側資訊 -->
@@ -345,7 +351,7 @@
               <!-- 注意事項 -->
               <div class="small-card-row">
                 <span class="small-card-row-title">{{ $t("services.virtualKOL.management_notes") }}</span>
-                <div class="w-[calc(100%-8rem)] whitespace-pre-line text-right text-gray-600">
+                <div class="small-card-row-value">
                   {{ props.kolInfo.hard_do_not.guidelines }}
                 </div>
               </div>

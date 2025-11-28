@@ -3177,6 +3177,7 @@ export default {
       "management_forbidden_topics": "Ipinagbabawal na Paksa",
       "management_forbidden_words": "Ipinagbabawal na mga salita",
       "management_notes": "Paalaala",
+      "enter_notes": "Enter notes…",
       "management_generate_post": "Gumawa ng Post",
       "management_basic_settings": "Basic Settings",
       "management_style_traits": "Style Traits",
@@ -3543,6 +3544,9 @@ export default {
     "principal": "Halaga ng Deposito",
     "lock_period_days": "Tagal ng Pagkaka-lock",
     "interest_rate": "Rate ng Interes",
-    "interest": "Interes"
+    "interest": "Interes",
+    "dispatched_count": "Halaga ng Punong Suma",
+    "refunded_count": "Halaga ng Punong Suma",
+    "refund_time": "Oras ng Refund"
   }
 };

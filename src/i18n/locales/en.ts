@@ -3236,6 +3236,7 @@ export default {
       "management_forbidden_topics": "Forbidden Topics",
       "management_forbidden_words": "Banned Words",
       "management_notes": "Precautions",
+      "enter_notes": "Enter notes…",
       "management_generate_post": "Generate Post",
       "management_basic_settings": "Basic Settings",
       "management_style_traits": "Style Traits",
@@ -3602,6 +3603,9 @@ export default {
     "principal": "Deposit Amount",
     "lock_period_days": "Lock Period (Days)",
     "interest_rate": "Interest Rate",
-    "interest": "Interest"
+    "interest": "Interest",
+    "dispatched_count": "Principal Amount",
+    "refunded_count": "Principal Amount",
+    "refund_time": "Refund Time"
   }
 };

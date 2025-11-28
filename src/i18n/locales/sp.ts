@@ -3211,6 +3211,7 @@ export default {
       "management_forbidden_topics": "Temas prohibidos",
       "management_forbidden_words": "Palabras prohibidas",
       "management_notes": "Precauciones",
+      "enter_notes": "Ingresar notas…",
       "management_generate_post": "Generar publicación",
       "management_basic_settings": "Configuración básica",
       "management_style_traits": "Rasgos de estilo",
@@ -3577,6 +3578,9 @@ export default {
     "principal": "Monto del Depósito",
     "lock_period_days": "Período de Bloqueo (Días)",
     "interest_rate": "Tasa de Interés",
-    "interest": "Interés"
+    "interest": "Interés",
+    "dispatched_count": "Monto Principal",
+    "refunded_count": "Monto Principal",
+    "refund_time": "Tiempo de Reembolso"
   }
 };

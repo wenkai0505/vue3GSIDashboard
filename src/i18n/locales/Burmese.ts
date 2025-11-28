@@ -3081,6 +3081,7 @@ export default {
       "management_forbidden_topics": "တားမြစ်ထားသော ချက်ခြင်း",
       "management_forbidden_words": "အသုံးပြုခွင့်မရှိသော စာလုံးများ",
       "management_notes": "သတိပြုရန် များ",
+      "enter_notes": "သတိထားရန်စာရွက်စာတမ်း ရိုက်ထည့်ပါ…",
       "management_generate_post": "ပို့စ် ဖန်တီးပါ",
       "management_basic_settings": "မူလ သတ်မှတ်ချက်",
       "management_style_traits": "စတိုင် လက္ခဏာများ",

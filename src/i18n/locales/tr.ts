@@ -3133,6 +3133,7 @@ export default {
       "management_forbidden_topics": "Yasak Konular",
       "management_forbidden_words": "Yasaklı Kelimeler",
       "management_notes": "Dikkat Edilecek Hususlar",
+      "enter_notes": "Notları girin…",
       "management_generate_post": "Gönderi Oluştur",
       "management_basic_settings": "Temel Ayarlar",
       "management_style_traits": "Stil Özellikleri",

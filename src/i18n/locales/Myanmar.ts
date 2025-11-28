@@ -3178,6 +3178,7 @@ export default {
       "management_forbidden_topics": "တားမြစ်ထားသော ချက်ခြင်း",
       "management_forbidden_words": "အသုံးပြုခွင့်မရှိသော စာလုံးများ",
       "management_notes": "သတိပြုရန် များ",
+      "enter_notes": "Enter notes…",
       "management_generate_post": "ပို့စ် ဖန်တီးပါ",
       "management_basic_settings": "Basic Settings",
       "management_style_traits": "Style Traits",
@@ -3544,6 +3545,9 @@ export default {
     "principal": "ငွေသိမ်းမည့်အရေအတွက်",
     "lock_period_days": "ကာလ (ရက်)",
     "interest_rate": "အတိုးနှုန်း",
-    "interest": "အတိုး"
+    "interest": "အတိုး",
+    "dispatched_count": "အခြေခံငွေ",
+    "refunded_count": "အခြေခံငွေ",
+    "refund_time": "ပြန်လည်ထုတ်ပေးမှုအချိန်"
   }
 };

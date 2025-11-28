@@ -3168,6 +3168,7 @@ export default {
       "management_forbidden_topics": "المواضيع المحظورة",
       "management_forbidden_words": "الكلمات المحظورة",
       "management_notes": "ملاحظات مهمة",
+      "enter_notes": "أدخل الملاحظات…",
       "management_generate_post": "إنشاء منشور",
       "management_basic_settings": "الإعدادات الأساسية",
       "management_style_traits": "سمات الأسلوب",

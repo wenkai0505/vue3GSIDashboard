@@ -3225,6 +3225,7 @@ export default {
       "management_forbidden_topics": "หัวข้อที่ห้ามพูดถึง",
       "management_forbidden_words": "คำศัพท์ต้องห้าม",
       "management_notes": "ข้อควรระวัง",
+      "enter_notes": "กรอกข้อควรระวัง…",
       "management_generate_post": "สร้างโพสต์",
       "management_basic_settings": "การตั้งค่าพื้นฐาน",
       "management_style_traits": "ลักษณะสไตล์",
@@ -3591,6 +3592,9 @@ export default {
     "principal": "จำนวนเงินฝาก",
     "lock_period_days": "ระยะเวลาการล็อค (วัน)",
     "interest_rate": "อัตราดอกเบี้ย",
-    "interest": "ดอกเบี้ย"
+    "interest": "ดอกเบี้ย",
+    "dispatched_count": "จำนวนเงินต้น",
+    "refunded_count": "จำนวนเงินต้น",
+    "refund_time": "เวลาคืนเงิน"
   }
 };

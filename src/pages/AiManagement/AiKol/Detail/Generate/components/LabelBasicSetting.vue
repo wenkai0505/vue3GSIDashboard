@@ -1,10 +1,17 @@
 <script setup lang="ts">
-  import { computed, ref } from "vue"
+  import { computed, ref, watch } from "vue"
+  import { useI18n } from "vue-i18n"
   import { useValidate } from "src/hook/useValidate"
   import { getLocaleOptions, getNationalityOptions, getTimezoneOptions } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
+  import { useQSelectFilter } from "src/composables/useSelectFilter"
+  import { useRule } from "src/hook/useRule"
 
+  const { createFilterFn } = useQSelectFilter()
+  const { locale } = useI18n()
   const { validateValue, handleMinus, handleAdd } = useValidate()
+  const Rules = useRule()
+
   const emits = defineEmits(["nextStep"])
   const store = useKolStore()
   const scrollEl = ref<HTMLDivElement | null>(null)
@@ -12,11 +19,26 @@
   const LOCALE_OPTIONS = computed(() => getLocaleOptions())
   const TIMEZONE_OPTIONS = computed(() => getTimezoneOptions())
 
+  // 綁在 q-select 上的 options（動態被 filter 改寫）
+  const nationalityOptions = ref([...NATIONALITY_OPTIONS.value])
+  const localeOptions = ref([...LOCALE_OPTIONS.value])
+  const timezoneOptions = ref([...TIMEZONE_OPTIONS.value])
+
+  const onFilterNationality = createFilterFn(NATIONALITY_OPTIONS, nationalityOptions)
+  const onFilterLocale = createFilterFn(LOCALE_OPTIONS, localeOptions)
+  const onFilterTimezone = createFilterFn(TIMEZONE_OPTIONS, timezoneOptions)
+
+  watch(locale, () => {
+    nationalityOptions.value = [...NATIONALITY_OPTIONS.value]
+    localeOptions.value = [...LOCALE_OPTIONS.value]
+    timezoneOptions.value = [...TIMEZONE_OPTIONS.value]
+  })
+
   defineExpose({ scrollEl })
 </script>
 
 <template>
-  <div ref="scrollEl" class="flex flex-col gap-5">
+  <q-form ref="scrollEl" class="flex flex-col gap-5" @submit="emits('nextStep')">
     <!-- 國籍 -->
     <div class="flex gap-[15px]">
       <div class="flex flex-col gap-[.375rem] w-full">
@@ -24,14 +46,16 @@
           {{ $t("services.virtualKOL.management_nationality") }}
         </div>
         <q-select
-          filterable
           v-model="store.nationality"
-          :options="NATIONALITY_OPTIONS"
+          :options="nationalityOptions"
           outlined
+          dense
           map-options
           emit-value
-          dense
           class="basic-select"
+          use-input
+          input-debounce="0"
+          @filter="onFilterNationality"
         >
         </q-select>
       </div>
@@ -43,14 +67,16 @@
           {{ $t("services.virtualKOL.management_language_region") }}
         </div>
         <q-select
-          filterable
           v-model="store.locale"
-          :options="LOCALE_OPTIONS"
+          :options="localeOptions"
           outlined
+          dense
           map-options
           emit-value
-          dense
           class="basic-select"
+          use-input
+          input-debounce="0"
+          @filter="onFilterLocale"
         >
         </q-select>
       </div>
@@ -59,14 +85,16 @@
           {{ $t("services.virtualKOL.management_timezone") }}
         </div>
         <q-select
-          filterable
           v-model="store.timezone"
-          :options="TIMEZONE_OPTIONS"
+          :options="timezoneOptions"
           outlined
           map-options
           emit-value
           dense
           class="basic-select"
+          use-input
+          input-debounce="0"
+          @filter="onFilterTimezone"
         >
         </q-select>
       </div>
@@ -77,7 +105,16 @@
         <div class="basic-label required-label">
           {{ $t("services.virtualKOL.management_name") }}
         </div>
-        <q-input v-model="store.name" outlined dense :placeholder="$t('table_header.please_enter')" />
+        <q-input
+          v-model="store.name"
+          outlined
+          dense
+          :rules="[Rules.required()]"
+          lazy-rules
+          no-error-icon
+          hide-bottom-space
+          :placeholder="$t('table_header.please_enter')"
+        />
       </div>
       <div class="flex flex-col gap-[.375rem] w-1/2">
         <div class="basic-label required-label">
@@ -240,11 +277,11 @@
     </div>
 
     <div class="flex w-full justify-center items-center">
-      <q-btn class="btn-next" @click="emits('nextStep')">
+      <q-btn class="btn-next" type="submit">
         {{ $t("services.virtualKOL.management_next_step") }}
       </q-btn>
     </div>
-  </div>
+  </q-form>
 </template>
 
 <style scoped lang="scss">

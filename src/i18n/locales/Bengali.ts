@@ -3225,6 +3225,7 @@ export default {
       "management_forbidden_topics": "নিষিদ্ধ বিষয়",
       "management_forbidden_words": "নিষিদ্ধ শব্দসমূহ",
       "management_notes": "সতর্কতামূলক নোট",
+      "enter_notes": "নোট লিখুন…",
       "management_generate_post": "পোস্ট তৈরি করুন",
       "management_basic_settings": "মৌলিক সেটিংস",
       "management_style_traits": "স্টাইল বৈশিষ্ট্য",
@@ -3591,6 +3592,9 @@ export default {
     "principal": "",
     "lock_period_days": "",
     "interest_rate": "",
-    "interest": ""
+    "interest": "",
+    "dispatched_count": "",
+    "refunded_count": "",
+    "refund_time": ""
   }
 };

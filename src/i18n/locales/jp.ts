@@ -3225,6 +3225,7 @@ export default {
       "management_forbidden_topics": "禁止トピック",
       "management_forbidden_words": "禁止語彙",
       "management_notes": "注意事項",
+      "enter_notes": "注意事項を入力…",
       "management_generate_post": "投稿を生成",
       "management_basic_settings": "基本設定",
       "management_style_traits": "スタイル特性",
@@ -3591,6 +3592,9 @@ export default {
     "principal": "預金額",
     "lock_period_days": "ロック期間（日）",
     "interest_rate": "金利",
-    "interest": "利息"
+    "interest": "利息",
+    "dispatched_count": "元金",
+    "refunded_count": "元金",
+    "refund_time": "返金時間"
   }
 };

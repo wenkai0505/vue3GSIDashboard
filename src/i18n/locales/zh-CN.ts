@@ -3236,6 +3236,7 @@ export default {
       "management_forbidden_topics": "禁止话题",
       "management_forbidden_words": "禁止词汇",
       "management_notes": "注意事项",
+      "enter_notes": "輸入注意事項…",
       "management_generate_post": "生成贴文",
       "management_basic_settings": "基本设定",
       "management_style_traits": "风格特质",
@@ -3602,6 +3603,9 @@ export default {
     "principal": "存放額度",
     "lock_period_days": "存放時間(天)",
     "interest_rate": "利率",
-    "interest": "利息"
+    "interest": "利息",
+    "dispatched_count": "本金金額",
+    "refunded_count": "本金金額",
+    "refund_time": "退還時間"
   }
 };
