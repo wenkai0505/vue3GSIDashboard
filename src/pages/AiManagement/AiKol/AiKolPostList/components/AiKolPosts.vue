@@ -31,7 +31,7 @@
           >
             <div class="text-caption text-center">
               {{ t("ai_kol.generation_time") }} :
-              {{ `${formatDuration(post.created_at)} ${t("table_header.ago")}` }}
+              {{ `${formatDuration(post.created_at)}` }}
             </div>
           </div>
         </div>

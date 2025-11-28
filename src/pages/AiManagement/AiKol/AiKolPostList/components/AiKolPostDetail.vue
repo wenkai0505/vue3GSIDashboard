@@ -85,7 +85,7 @@
               v-if="formatDuration(post.created_at)"
               :class="`col-auto text-caption ${TIME_TEXT_CLASS} whitespace-nowrap`"
             >
-              {{ formatDuration(post.created_at) }} {{ t("table_header.ago") }}
+              {{ formatDuration(post.created_at) }}
             </div>
           </div>
         </div>
