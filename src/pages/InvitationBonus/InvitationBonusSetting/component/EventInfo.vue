@@ -32,27 +32,10 @@
         </div>
 
         <div class="q-pl-lg col-6 row items-center q-col-gutter-md justify-end">
-          <span class="q-pt-none">{{ $t("edit_form.apply_to_other_languages") }}</span>
-          <div class="q-pt-none">
-            <q-select
-              v-model="language.apply"
-              :options="language.list"
-              class="edit-input"
-              borderless
-              dense
-              emit-value
-              map-options
-              standout="bg-white text-black"
-            />
-          </div>
-          <div class="q-pt-none">
-            <q-btn class="apply-btn" color="primary" size="16px" outline @click="applyToOtherLanguage">{{
-              $t("btn.apply")
-            }}</q-btn>
-          </div>
+          <AiLanguage class="mb-2" @applyLanguage="applyLanguage" />
         </div>
       </div>
-      <q-tab-panels v-model="language.current" animated  class="bg-edit-color q-pa-sm rounded-borders">
+      <q-tab-panels v-model="language.current" animated class="bg-edit-color q-pa-sm rounded-borders">
         <q-tab-panel v-for="item in form.i18n" :name="item.language" class="q-px-none">
           <div class="row q-col-gutter-xl">
             <div class="col-6">
@@ -170,6 +153,8 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useSiteStore } from "@/stores/siteStore"
   import { useEnv } from "src/hook/useEnv"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const slots = useSlots()
   const { t } = useI18n()
@@ -215,26 +200,43 @@
     apply: languageList?.value[0] ? languageList?.value[0].value : 0
   })
 
-  const applyToOtherLanguage = () => {
-    const fromLanguage = language.current
-    const applyValue = Number(language.apply)
-    const toLanguage = languageList.value[applyValue].label
-
-    if (fromLanguage !== toLanguage) {
-      const fromIndex = form.value.i18n?.findIndex((e) => e.language === fromLanguage) as number
-      const toIndex = form.value.i18n?.findIndex((e) => e.language === toLanguage) as number
-
-      if (form.value.i18n) {
-        form.value.i18n[toIndex].title = form.value.i18n[fromIndex].title
-        form.value.i18n[toIndex].description_page = form.value.i18n[fromIndex].description_page
-        form.value.i18n[toIndex].images = form.value.i18n[fromIndex].images
-      }
+  const applyLanguage = async () => {
+    const fromItem = form.value.i18n?.find((e) => e.language === language.current)
+    if (!fromItem || !fromItem?.title) {
       $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
+        type: "negative",
+        message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
         position: "top",
         timeout: 300
       })
+      return
+    }
+
+    try {
+      $q.loading.show()
+      const { status, data } = await translateAiText([
+        {
+          input_text: fromItem.title
+        }
+      ])
+
+      if (status && Array.isArray(data) && data.length) {
+        form.value.i18n?.forEach((item) => {
+          item.title = data[0].translations[item.language]
+          item.images = fromItem.images
+        })
+
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
     }
   }
 
@@ -324,7 +326,6 @@
 
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
-    language.apply = newValue[0].value
   })
   watch(
     form,

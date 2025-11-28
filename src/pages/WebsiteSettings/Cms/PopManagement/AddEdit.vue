@@ -29,24 +29,7 @@
                   </q-tabs>
                 </div>
                 <div class="q-pl-lg col-6 row items-center q-col-gutter-md">
-                  <span>{{ $t("edit_form.apply_to_other_languages") }}</span>
-                  <div class="col-4">
-                    <q-select
-                      v-model="language.apply"
-                      :options="language.list"
-                      class="edit-input"
-                      borderless
-                      dense
-                      emit-value
-                      map-options
-                      standout="bg-white text-black"
-                    />
-                  </div>
-                  <div>
-                    <q-btn color="primary" size="16px" outline @click="applyToOtherLanguage">{{
-                      $t("btn.apply")
-                    }}</q-btn>
-                  </div>
+                  <AiLanguage class="mb-2" @applyLanguage="applyLanguage" />
                 </div>
 
                 <div class="col-12">
@@ -127,6 +110,8 @@
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "src/stores/siteStore"
   import { clone } from "ramda"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -194,23 +179,47 @@
       cmsForm.value.entrance[index.value].lang[currentLanguage.value as LANGUAGE_TYPE.Enums] = value
     }
   }
-  const applyToOtherLanguage = () => {
-    const fromLanguage = currentLanguage.value
-    const applyValue = Number(language.apply)
-    const toLanguage = languageList.value[applyValue].label
-    if (fromLanguage !== toLanguage) {
+  const applyLanguage = async () => {
+    try {
+      let firstItemData
+
       if (cmsMode.value === "title") {
-        cmsForm.value.setting.lang[toLanguage] = cmsForm.value.setting.lang[fromLanguage as LANGUAGE_TYPE.Enums]
+        firstItemData = cmsForm.value.setting.lang[currentLanguage.value as LANGUAGE_TYPE.Enums]
       } else {
-        cmsForm.value.entrance[index.value].lang[toLanguage] =
-          cmsForm.value.entrance[index.value].lang[fromLanguage as LANGUAGE_TYPE.Enums]
+        firstItemData = cmsForm.value.entrance[index.value].lang[currentLanguage.value as LANGUAGE_TYPE.Enums]
       }
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
+
+      if (!firstItemData) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((item) => {
+          if (cmsMode.value === "title") {
+            cmsForm.value.setting.lang[item as LANGUAGE_TYPE.Enums] = data[0].translations[item]
+          } else {
+            cmsForm.value.entrance[index.value].lang[item as LANGUAGE_TYPE.Enums] = data[0].translations[item]
+          }
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
     }
   }
   const index = ref(Number(route.query.index))
