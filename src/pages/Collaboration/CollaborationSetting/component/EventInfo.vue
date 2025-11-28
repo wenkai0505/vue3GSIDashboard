@@ -350,6 +350,7 @@
 
           form.value.content_settings?.forEach((item) => {
             item.title = titleTranslations?.[item.lang]
+            item.image = fromItem.image
 
             if (contentTranslations) {
               item.detail = contentTranslations?.[item.lang]
@@ -361,6 +362,7 @@
           form.value.content_settings?.forEach((item) => {
             item.title = ""
             item.detail = data?.[0]?.translations?.[item.lang]
+            item.image = fromItem.image
           })
         }
       }

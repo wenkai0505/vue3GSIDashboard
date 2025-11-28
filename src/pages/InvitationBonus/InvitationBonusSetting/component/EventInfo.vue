@@ -223,6 +223,7 @@
       if (status && Array.isArray(data) && data.length) {
         form.value.i18n?.forEach((item) => {
           item.title = data[0].translations[item.language]
+          item.images = fromItem.images
         })
 
         $q.notify({

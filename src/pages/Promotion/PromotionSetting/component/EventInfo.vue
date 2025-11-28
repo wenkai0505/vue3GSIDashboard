@@ -981,7 +981,6 @@
       languageStore.currentLanguageOption.backendKey || (languageList?.value[0] ? languageList?.value[0].label : 0),
     apply: languageList?.value[0] ? languageList?.value[0].value : 0
   })
-  console.log("language", language)
 
   const applyLanguage = async () => {
     const fromItem = form.value.info?.find((e) => e.lang === language.current)
@@ -1021,7 +1020,7 @@
 
           form.value.info?.forEach((item) => {
             item.title = titleTranslations?.[item.lang]
-
+            item.image = fromItem.image
             if (contentTranslations) {
               item.content = contentTranslations?.[item.lang]
             } else {
@@ -1032,6 +1031,7 @@
           form.value.info?.forEach((item) => {
             item.title = ""
             item.content = data?.[0]?.translations?.[item.lang]
+            item.image = fromItem.image
           })
         }
 

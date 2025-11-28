@@ -567,7 +567,8 @@
 
   const applyLanguage = async () => {
     try {
-      const firstItemData = form.value.titles[language.current]
+      const languageName = language.list?.[language.current]?.label
+      const firstItemData = form.value.titles[languageName]
       if (!firstItemData) {
         $q.notify({
           type: "negative",
