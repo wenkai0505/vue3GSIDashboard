@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
   import { useI18n } from "vue-i18n"
+  import { QSelectProps } from "quasar"
   import {
     getCaptionToneOptions,
     getFashionOptions,
@@ -45,6 +46,9 @@
   const onFilterCaptionTone = createFilterFn(CAPTION_TONE_OPTS, captionToneOptions)
   const onFilterPhotoTopic = createFilterFn(PHOTO_TOPIC_OPTS, photoTopicOptions)
 
+  const createValue: QSelectProps["onNewValue"] = (val, done) => {
+    done(val, "add-unique")
+  }
   watch(locale, () => {
     fashionOptions.value = [...FASHION_OPTS.value]
     sceneOptions.value = [...SCENE_OPTS.value]
@@ -89,6 +93,8 @@
             no-error-icon
             hide-bottom-space
             :display-value="store.visual.clothing_styles.length ? undefined : $t('table_header.please_select')"
+            :use-chips="!!store.visual.clothing_styles.length"
+            @new-value="createValue"
           >
           </q-select>
         </div>
@@ -115,6 +121,8 @@
             no-error-icon
             hide-bottom-space
             :display-value="store.visual.scenes_pref.length ? undefined : $t('table_header.please_select')"
+            :use-chips="!!store.visual.scenes_pref.length"
+            @new-value="createValue"
           >
           </q-select>
         </div>
@@ -141,6 +149,8 @@
             no-error-icon
             hide-bottom-space
             :display-value="store.visual.poses_pref.length ? undefined : $t('table_header.please_select')"
+            :use-chips="!!store.visual.poses_pref.length"
+            @new-value="createValue"
           >
           </q-select>
         </div>
@@ -176,6 +186,8 @@
             no-error-icon
             hide-bottom-space
             :display-value="store.life.traits.length ? undefined : $t('table_header.please_select')"
+            :use-chips="!!store.life.traits.length"
+            @new-value="createValue"
           >
           </q-select>
         </div>
@@ -202,6 +214,8 @@
             no-error-icon
             hide-bottom-space
             :display-value="store.life.speech_style.length ? undefined : $t('table_header.please_select')"
+            :use-chips="!!store.life.speech_style.length"
+            @new-value="createValue"
           >
           </q-select>
         </div>
@@ -237,6 +251,8 @@
             no-error-icon
             hide-bottom-space
             :display-value="store.content_style.caption_tones.length ? undefined : $t('table_header.please_select')"
+            :use-chips="!!store.content_style.caption_tones.length"
+            @new-value="createValue"
           >
           </q-select>
         </div>
@@ -263,6 +279,8 @@
             no-error-icon
             hide-bottom-space
             :display-value="store.content_style.photo_topics.length ? undefined : $t('table_header.please_select')"
+            :use-chips="!!store.content_style.photo_topics.length"
+            @new-value="createValue"
           >
           </q-select>
         </div>

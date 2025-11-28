@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
   import { useI18n } from "vue-i18n"
+  import { QSelectProps } from "quasar"
   import { getTopicOptions } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
   import { useAIKol } from "src/composables/useAIKol"
@@ -22,6 +23,10 @@
   const wordInputVisible = ref(false)
   const wordInput = ref("")
   const newQuietHour = ref<[number, number] | null>(null)
+
+  const createValue: QSelectProps["onNewValue"] = (val, done) => {
+    done(val, "add-unique")
+  }
 
   const addWord = () => {
     if (wordInput.value.trim()) {
@@ -204,6 +209,8 @@
           input-debounce="0"
           @filter="onFilterNationality"
           :display-value="store.hard_do_not.topics.length ? undefined : $t('table_header.please_select')"
+          :use-chips="!!store.hard_do_not.topics.length"
+          @new-value="createValue"
         >
         </q-select>
       </div>
