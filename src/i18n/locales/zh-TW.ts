@@ -3258,7 +3258,11 @@ export default {
       "management_add_forbidden_time": "增加禁止發文時段",
       "error_empty_style": "風格特質-服裝風格不得為空",
       "error_empty_view": "風格特質-場景偏好不得為空",
-      "error_empty_pos": "風格特質-姿勢偏好不得為空"
+      "error_empty_pos": "風格特質-姿勢偏好不得為空",
+      "error_empty_personality": "生活特質-人格特質不得為空",
+      "error_empty_speaking": "生活特質-說話風格不得為空",
+      "error_empty_tone": "內容風格-文案語調不得為空",
+      "error_empty_photo": "內容風格-照片主題不得為空"
     }
   },
   "options": {

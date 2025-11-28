@@ -3233,7 +3233,11 @@ export default {
       "management_add_forbidden_time": "Adicionar mais períodos de restrição de postagem",
       "error_empty_style": "Características de estilo - O estilo de roupa não pode ficar vazio",
       "error_empty_view": "Características de estilo - A preferência de cenário não pode ficar vazia",
-      "error_empty_pos": "Características de estilo - A preferência de pose não pode ficar vazia"
+      "error_empty_pos": "Características de estilo - A preferência de pose não pode ficar vazia",
+      "error_empty_personality": "Características de vida - Os traços de personalidade não podem ficar vazios",
+      "error_empty_speaking": "Características de vida - O estilo de fala não pode ficar vazio",
+      "error_empty_tone": "Estilo de conteúdo - O tom do texto não pode ficar vazio",
+      "error_empty_photo": "Estilo de conteúdo - O tema da foto não pode ficar vazio"
     }
   },
   "options": {

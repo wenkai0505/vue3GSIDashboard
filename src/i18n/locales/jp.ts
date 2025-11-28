@@ -3247,7 +3247,11 @@ export default {
       "management_add_forbidden_time": "禁止投稿時間を追加",
       "error_empty_style": "スタイル特性 - ファッションスタイルは必須です",
       "error_empty_view": "スタイル特性 - シーンの好みは必須です",
-      "error_empty_pos": "スタイル特性 - ポーズの好みは必須です"
+      "error_empty_pos": "スタイル特性 - ポーズの好みは必須です",
+      "error_empty_personality": "生活特性 - 性格特性は必須です",
+      "error_empty_speaking": "生活特性 - 話し方スタイルは必須です",
+      "error_empty_tone": "コンテンツスタイル - 文案トーンは必須です",
+      "error_empty_photo": "コンテンツスタイル - 写真テーマは必須です"
     }
   },
   "options": {

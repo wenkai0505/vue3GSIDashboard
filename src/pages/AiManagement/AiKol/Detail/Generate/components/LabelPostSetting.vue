@@ -1,21 +1,18 @@
 <script setup lang="ts">
-  import { computed, ref, watch } from "vue"
-  import { useI18n } from "vue-i18n"
-  import { QSelectProps } from "quasar"
+  import { computed, ref } from "vue"
   import { getTopicOptions } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
   import { useAIKol } from "src/composables/useAIKol"
   import { useValidate } from "src/hook/useValidate"
-  import { useQSelectFilter } from "src/composables/useSelectFilter"
   import DatePicker from "vue-datepicker-next"
   import "vue-datepicker-next/index.css"
+  import { ElSelect, ElOption } from "element-plus"
+  import "element-plus/es/components/select/style/css"
+  import "element-plus/es/components/option/style/css"
 
   const emits = defineEmits(["prevStep", "createResult"])
   const { createKol, isLoading } = useAIKol()
-  const { t } = useI18n()
   const TOPIC_OPTS = computed(() => getTopicOptions())
-  const { createFilterFn } = useQSelectFilter()
-  const { locale } = useI18n()
   const { validateValue, handleMinus, handleAdd } = useValidate()
   const store = useKolStore()
 
@@ -23,10 +20,6 @@
   const wordInputVisible = ref(false)
   const wordInput = ref("")
   const newQuietHour = ref<[number, number] | null>(null)
-
-  const createValue: QSelectProps["onNewValue"] = (val, done) => {
-    done(val, "add-unique")
-  }
 
   const addWord = () => {
     if (wordInput.value.trim()) {
@@ -69,14 +62,6 @@
   }
 
   const scrollEl = ref<HTMLDivElement | null>(null)
-
-  const topicOptions = ref([...TOPIC_OPTS.value])
-
-  const onFilterNationality = createFilterFn(TOPIC_OPTS, topicOptions)
-
-  watch(locale, () => {
-    topicOptions.value = [...TOPIC_OPTS.value]
-  })
 
   defineExpose({ scrollEl })
 </script>
@@ -195,24 +180,21 @@
         <div class="basic-label required-label">
           {{ $t("services.virtualKOL.management_forbidden_topics") }}
         </div>
-        <q-select
+        <!-- $t('table_header.please_select') -->
+        <ElSelect
           v-model="store.hard_do_not.topics"
-          :options="topicOptions"
-          outlined
-          map-options
-          emit-value
-          dense
-          class="basic-select"
-          :class="{ 'has-value': store.hard_do_not.topics.length }"
           multiple
-          use-input
-          input-debounce="0"
-          @filter="onFilterNationality"
-          :display-value="store.hard_do_not.topics.length ? undefined : $t('table_header.please_select')"
-          :use-chips="!!store.hard_do_not.topics.length"
-          @new-value="createValue"
+          filterable
+          allow-create
+          :placeholder="$t('table_header.please_select')"
+          class="w-full"
         >
-        </q-select>
+          <ElOption v-for="item in TOPIC_OPTS" :key="item.value" :label="item.label" :value="item.value">
+            <div class="flex flex-col">
+              <span class="font-medium">{{ item.label }}</span>
+            </div>
+          </ElOption>
+        </ElSelect>
       </div>
       <!-- 禁止詞彙 -->
       <div class="flex flex-col gap-[.375rem] w-full">
@@ -382,6 +364,12 @@
           color: rgba(0, 0, 0, 0.87);
         }
       }
+    }
+  }
+
+  .el-select {
+    :deep(.el-select__wrapper) {
+      @apply min-h-10;
     }
   }
 </style>

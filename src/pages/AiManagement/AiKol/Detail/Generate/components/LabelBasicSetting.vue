@@ -1,14 +1,13 @@
 <script setup lang="ts">
-  import { computed, ref, watch } from "vue"
-  import { useI18n } from "vue-i18n"
+  import { computed, ref } from "vue"
   import { useValidate } from "src/hook/useValidate"
   import { getLocaleOptions, getNationalityOptions, getTimezoneOptions } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
-  import { useQSelectFilter } from "src/composables/useSelectFilter"
   import { useRule } from "src/hook/useRule"
+  import { ElSelect, ElOption } from "element-plus"
+  import "element-plus/es/components/select/style/css"
+  import "element-plus/es/components/option/style/css"
 
-  const { createFilterFn } = useQSelectFilter()
-  const { locale } = useI18n()
   const { validateValue, handleMinus, handleAdd } = useValidate()
   const Rules = useRule()
 
@@ -18,21 +17,6 @@
   const NATIONALITY_OPTIONS = computed(() => getNationalityOptions())
   const LOCALE_OPTIONS = computed(() => getLocaleOptions())
   const TIMEZONE_OPTIONS = computed(() => getTimezoneOptions())
-
-  // 綁在 q-select 上的 options（動態被 filter 改寫）
-  const nationalityOptions = ref([...NATIONALITY_OPTIONS.value])
-  const localeOptions = ref([...LOCALE_OPTIONS.value])
-  const timezoneOptions = ref([...TIMEZONE_OPTIONS.value])
-
-  const onFilterNationality = createFilterFn(NATIONALITY_OPTIONS, nationalityOptions)
-  const onFilterLocale = createFilterFn(LOCALE_OPTIONS, localeOptions)
-  const onFilterTimezone = createFilterFn(TIMEZONE_OPTIONS, timezoneOptions)
-
-  watch(locale, () => {
-    nationalityOptions.value = [...NATIONALITY_OPTIONS.value]
-    localeOptions.value = [...LOCALE_OPTIONS.value]
-    timezoneOptions.value = [...TIMEZONE_OPTIONS.value]
-  })
 
   defineExpose({ scrollEl })
 </script>
@@ -45,19 +29,14 @@
         <div class="basic-label required-label">
           {{ $t("services.virtualKOL.management_nationality") }}
         </div>
-        <q-select
-          v-model="store.nationality"
-          :options="nationalityOptions"
-          outlined
-          dense
-          map-options
-          emit-value
-          class="basic-select"
-          use-input
-          input-debounce="0"
-          @filter="onFilterNationality"
-        >
-        </q-select>
+        <ElSelect filterable v-model="store.nationality" class="w-full">
+          <ElOption
+            v-for="option in NATIONALITY_OPTIONS"
+            :key="option.value"
+            :label="option.label"
+            :value="option.value"
+          />
+        </ElSelect>
       </div>
     </div>
     <!-- 語言度區、時區 -->
@@ -66,37 +45,22 @@
         <div class="basic-label required-label">
           {{ $t("services.virtualKOL.management_language_region") }}
         </div>
-        <q-select
-          v-model="store.locale"
-          :options="localeOptions"
-          outlined
-          dense
-          map-options
-          emit-value
-          class="basic-select"
-          use-input
-          input-debounce="0"
-          @filter="onFilterLocale"
-        >
-        </q-select>
+        <ElSelect filterable v-model="store.locale" class="w-full">
+          <ElOption v-for="option in LOCALE_OPTIONS" :key="option.value" :label="option.label" :value="option.value" />
+        </ElSelect>
       </div>
       <div class="flex flex-col gap-[.375rem] w-1/2">
         <div class="basic-label required-label">
           {{ $t("services.virtualKOL.management_timezone") }}
         </div>
-        <q-select
-          v-model="store.timezone"
-          :options="timezoneOptions"
-          outlined
-          map-options
-          emit-value
-          dense
-          class="basic-select"
-          use-input
-          input-debounce="0"
-          @filter="onFilterTimezone"
-        >
-        </q-select>
+        <ElSelect filterable v-model="store.timezone" class="w-full">
+          <ElOption
+            v-for="option in TIMEZONE_OPTIONS"
+            :key="option.value"
+            :label="option.label"
+            :value="option.value"
+          />
+        </ElSelect>
       </div>
     </div>
     <!-- 姓名、性別 -->
@@ -337,6 +301,12 @@
 
     :deep(.q-btn__content) {
       @apply font-[NotoSansTC] font-medium text-[.875rem] leading-[1.0625rem] text-white capitalize;
+    }
+  }
+
+  .el-select {
+    :deep(.el-select__wrapper) {
+      @apply min-h-10;
     }
   }
 </style>

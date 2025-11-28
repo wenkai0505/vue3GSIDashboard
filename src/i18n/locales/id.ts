@@ -2930,7 +2930,7 @@ export default {
     "GS1NoSuchConfigErrorCode": "Berkas konfigurasi GS1 tidak ditemukan",
     "GS1APIErrorCode": "Pemanggilan API GS1 eksternal gagal",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Kuota agen anggota bawahan tidak mencukupi",
-    "BAD_REQUEST": "Kesalahan permintaan",
+    "BAD_REQUEST": "Permintaan kesalahan",
     "INVALID_PAYLOAD": "Muatan tidak valid",
     "RECORD_NOT_EXISTS": "Rekamannya tidak ada.",
     "INVALID_TOKEN": "Token tidak valid",
@@ -3233,7 +3233,11 @@ export default {
       "management_add_forbidden_time": "Tambah Waktu Larangan Pos",
       "error_empty_style": "Gaya Ciri - Gaya Pakaian tidak boleh kosong",
       "error_empty_view": "Gaya Ciri - Keutamaan Lokasi tidak boleh kosong",
-      "error_empty_pos": "Gaya Ciri - Keutamaan Pose tidak boleh kosong"
+      "error_empty_pos": "Gaya Ciri - Keutamaan Pose tidak boleh kosong",
+      "error_empty_personality": "Ciri Kehidupan - Ciri Personaliti tidak boleh kosong",
+      "error_empty_speaking": "Ciri Kehidupan - Gaya Pertuturan tidak boleh kosong",
+      "error_empty_tone": "Gaya Kandungan - Nada Salinan tidak boleh kosong",
+      "error_empty_photo": "Gaya Kandungan - Tema Foto tidak boleh kosong"
     }
   },
   "options": {

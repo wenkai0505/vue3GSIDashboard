@@ -2945,7 +2945,7 @@ export default {
     "GS1APIErrorCode": "বাহ্যিক GS1 API কল করা ব্যর্থ হয়েছে",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "অধস্তন সদস্যের এজেন্ট কোটা অপর্যাপ্ত",
     "BAD_REQUEST": "অনুরোধ ত্রুটি",
-    "INVALID_PAYLOAD": "লোড অবৈধ",
+    "INVALID_PAYLOAD": "অবৈধ লোড",
     "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই।",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "রিসোর্স লক করা আছে",
@@ -3247,7 +3247,11 @@ export default {
       "management_add_forbidden_time": "নিষিদ্ধ পোস্টিং সময় বৃদ্ধি করুন",
       "error_empty_style": "স্টাইল বৈশিষ্ট্য - পোশাকের স্টাইল খালি রাখা যাবে না",
       "error_empty_view": "স্টাইল বৈশিষ্ট্য - দৃশ্যের পছন্দ খালি রাখা যাবে না",
-      "error_empty_pos": "স্টাইল বৈশিষ্ট্য - ভঙ্গির পছন্দ খালি রাখা যাবে না"
+      "error_empty_pos": "স্টাইল বৈশিষ্ট্য - ভঙ্গির পছন্দ খালি রাখা যাবে না",
+      "error_empty_personality": "জীবনধারা বৈশিষ্ট্য - ব্যক্তিত্ব বৈশিষ্ট্য খালি রাখা যাবে না",
+      "error_empty_speaking": "জীবনধারা বৈশিষ্ট্য - কথা বলার ধরন খালি রাখা যাবে না",
+      "error_empty_tone": "কনটেন্ট স্টাইল - কপি টোন খালি রাখা যাবে না",
+      "error_empty_photo": "কনটেন্ট স্টাইল - ছবি থিম খালি রাখা যাবে না"
     }
   },
   "options": {

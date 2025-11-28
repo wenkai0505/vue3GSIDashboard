@@ -86,13 +86,21 @@ export const useKolStore = defineStore("kol", {
       const messages: Record<string, string> = {
         clothing_styles: "services.virtualKOL.error_empty_style",
         scenes_pref: "services.virtualKOL.error_empty_view",
-        poses_pref: "services.virtualKOL.error_empty_pos"
+        poses_pref: "services.virtualKOL.error_empty_pos",
+        traits: "services.virtualKOL.error_empty_personality",
+        speech_style: "services.virtualKOL.error_empty_speaking",
+        caption_tones: "services.virtualKOL.error_empty_tone",
+        photo_topics: "services.virtualKOL.error_empty_photo"
       }
 
       const fields = {
         clothing_styles: state.visual.clothing_styles,
         scenes_pref: state.visual.scenes_pref,
-        poses_pref: state.visual.poses_pref
+        poses_pref: state.visual.poses_pref,
+        traits: state.life.traits,
+        speech_style: state.life.speech_style,
+        caption_tones: state.content_style.caption_tones,
+        photo_topics: state.content_style.photo_topics
       }
 
       const emptyField = Object.entries(fields).find(([_, value]) => value.length === 0)

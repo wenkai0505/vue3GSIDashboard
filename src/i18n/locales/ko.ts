@@ -3247,7 +3247,11 @@ export default {
       "management_add_forbidden_time": "게시 금지 시간 추가",
       "error_empty_style": "스타일 특성 - 의상 스타일은 비워둘 수 없습니다",
       "error_empty_view": "스타일 특성 - 장소 선호는 비워둘 수 없습니다",
-      "error_empty_pos": "스타일 특성 - 포즈 선호는 비워둘 수 없습니다"
+      "error_empty_pos": "스타일 특성 - 포즈 선호는 비워둘 수 없습니다",
+      "error_empty_personality": "생활 특성 - 성격 특성은 비워둘 수 없습니다",
+      "error_empty_speaking": "생활 특성 - 말하기 스타일은 비워둘 수 없습니다",
+      "error_empty_tone": "콘텐츠 스타일 - 문안 톤은 비워둘 수 없습니다",
+      "error_empty_photo": "콘텐츠 스타일 - 사진 주제는 비워둘 수 없습니다"
     }
   },
   "options": {

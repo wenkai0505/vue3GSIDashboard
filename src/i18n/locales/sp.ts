@@ -3233,7 +3233,11 @@ export default {
       "management_add_forbidden_time": "Añadir más periodos de restricción de publicación",
       "error_empty_style": "Características de estilo - El estilo de vestimenta no puede estar vacío",
       "error_empty_view": "Características de estilo - La preferencia de escenario no puede estar vacía",
-      "error_empty_pos": "Características de estilo - La preferencia de pose no puede estar vacía"
+      "error_empty_pos": "Características de estilo - La preferencia de pose no puede estar vacía",
+      "error_empty_personality": "Características de vida - Los rasgos de personalidad no pueden estar vacíos",
+      "error_empty_speaking": "Características de vida - El estilo de habla no puede estar vacío",
+      "error_empty_tone": "Estilo de contenido - El tono del copy no puede estar vacío",
+      "error_empty_photo": "Estilo de contenido - El tema de la foto no puede estar vacío"
     }
   },
   "options": {

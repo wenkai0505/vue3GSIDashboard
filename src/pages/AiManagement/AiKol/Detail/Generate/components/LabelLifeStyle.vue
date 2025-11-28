@@ -1,7 +1,7 @@
 <script setup lang="ts">
-  import { computed, ref, watch } from "vue"
+  import { computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QSelectProps } from "quasar"
+  import { Notify } from "quasar"
   import {
     getCaptionToneOptions,
     getFashionOptions,
@@ -12,14 +12,13 @@
     getSceneOptions
   } from "src/utils/constants/kolOptions"
   import { useKolStore } from "src/stores/kol"
-  import { useQSelectFilter } from "src/composables/useSelectFilter"
-  import { useRule } from "src/hook/useRule"
+  import { ElSelect, ElOption } from "element-plus"
+  import "element-plus/es/components/select/style/css"
+  import "element-plus/es/components/option/style/css"
 
   const emits = defineEmits(["prevStep", "nextStep"])
-  const { createFilterFn } = useQSelectFilter()
-  const { locale } = useI18n()
+  const { t } = useI18n()
   const store = useKolStore()
-  const Rules = useRule()
 
   const FASHION_OPTS = computed(() => getFashionOptions())
   const SCENE_OPTS = computed(() => getSceneOptions())
@@ -30,40 +29,24 @@
   const PHOTO_TOPIC_OPTS = computed(() => getPhotoTopicOptions())
   const scrollEl = ref<HTMLDivElement | null>(null)
 
-  const fashionOptions = ref([...FASHION_OPTS.value])
-  const sceneOptions = ref([...SCENE_OPTS.value])
-  const poseOptions = ref([...POSE_OPTS.value])
-  const personalityOptions = ref([...PERSONALITY_OPTS.value])
-  const languageStyleOptions = ref([...LANGUAGE_STYLE_OPTS.value])
-  const captionToneOptions = ref([...CAPTION_TONE_OPTS.value])
-  const photoTopicOptions = ref([...PHOTO_TOPIC_OPTS.value])
-
-  const onFilterFashion = createFilterFn(FASHION_OPTS, fashionOptions)
-  const onFilterScene = createFilterFn(SCENE_OPTS, sceneOptions)
-  const onFilterPose = createFilterFn(POSE_OPTS, poseOptions)
-  const onFilterPersonality = createFilterFn(PERSONALITY_OPTS, personalityOptions)
-  const onFilterLanguageStyle = createFilterFn(LANGUAGE_STYLE_OPTS, languageStyleOptions)
-  const onFilterCaptionTone = createFilterFn(CAPTION_TONE_OPTS, captionToneOptions)
-  const onFilterPhotoTopic = createFilterFn(PHOTO_TOPIC_OPTS, photoTopicOptions)
-
-  const createValue: QSelectProps["onNewValue"] = (val, done) => {
-    done(val, "add-unique")
+  const handleNext = () => {
+    if (!store.kolDataValidInfo.validate) {
+      Notify.create({
+        message: t(store.kolDataValidInfo.msg),
+        type: "negative",
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+    emits("nextStep")
   }
-  watch(locale, () => {
-    fashionOptions.value = [...FASHION_OPTS.value]
-    sceneOptions.value = [...SCENE_OPTS.value]
-    poseOptions.value = [...POSE_OPTS.value]
-    personalityOptions.value = [...PERSONALITY_OPTS.value]
-    languageStyleOptions.value = [...LANGUAGE_STYLE_OPTS.value]
-    captionToneOptions.value = [...CAPTION_TONE_OPTS.value]
-    photoTopicOptions.value = [...PHOTO_TOPIC_OPTS.value]
-  })
 
   defineExpose({ scrollEl })
 </script>
 
 <template>
-  <q-form ref="scrollEl" class="flex flex-col gap-[.625rem]" @submit="emits('nextStep')">
+  <q-form ref="scrollEl" class="flex flex-col gap-[.625rem]" @submit="handleNext">
     <!-- Visual 區塊 -->
     <q-card shadow="never" class="life-style-section">
       <h3 class="life-style-section-title">
@@ -75,84 +58,48 @@
           <div class="basic-label required-label">
             {{ $t("services.virtualKOL.management_clothing_style") }}
           </div>
-          <q-select
+          <ElSelect
             v-model="store.visual.clothing_styles"
-            :options="fashionOptions"
-            outlined
-            map-options
-            emit-value
-            dense
-            class="basic-select"
-            :class="{ 'has-value': store.visual.clothing_styles.length }"
             multiple
-            use-input
-            input-debounce="0"
-            @filter="onFilterFashion"
-            :rules="[Rules.arrayLength]"
-            lazy-rules
-            no-error-icon
-            hide-bottom-space
-            :display-value="store.visual.clothing_styles.length ? undefined : $t('table_header.please_select')"
-            :use-chips="!!store.visual.clothing_styles.length"
-            @new-value="createValue"
+            filterable
+            allow-create
+            class="w-full"
+            :placeholder="$t('table_header.please_select')"
           >
-          </q-select>
+            <ElOption v-for="option in FASHION_OPTS" :key="option.value" :label="option.label" :value="option.value" />
+          </ElSelect>
         </div>
         <!-- 場景偏好 -->
         <div class="flex flex-col gap-[.375rem] w-full">
           <div class="basic-label required-label">
             {{ $t("services.virtualKOL.management_scene_preference") }}
           </div>
-          <q-select
+          <ElSelect
             v-model="store.visual.scenes_pref"
-            :options="sceneOptions"
-            outlined
-            map-options
-            emit-value
-            dense
-            class="basic-select"
-            :class="{ 'has-value': store.visual.scenes_pref.length }"
             multiple
-            use-input
-            input-debounce="0"
-            @filter="onFilterScene"
-            :rules="[Rules.arrayLength]"
-            lazy-rules
-            no-error-icon
-            hide-bottom-space
-            :display-value="store.visual.scenes_pref.length ? undefined : $t('table_header.please_select')"
-            :use-chips="!!store.visual.scenes_pref.length"
-            @new-value="createValue"
+            filterable
+            allow-create
+            class="w-full"
+            :placeholder="$t('table_header.please_select')"
           >
-          </q-select>
+            <ElOption v-for="option in SCENE_OPTS" :key="option.value" :label="option.label" :value="option.value" />
+          </ElSelect>
         </div>
         <!-- 姿勢偏好 -->
         <div class="flex flex-col gap-[.375rem] w-full">
           <div class="basic-label required-label">
             {{ $t("services.virtualKOL.management_pose_preference") }}
           </div>
-          <q-select
+          <ElSelect
             v-model="store.visual.poses_pref"
-            :options="poseOptions"
-            outlined
-            map-options
-            emit-value
-            dense
-            class="basic-select"
-            :class="{ 'has-value': store.visual.poses_pref.length }"
             multiple
-            use-input
-            input-debounce="0"
-            @filter="onFilterPose"
-            :rules="[Rules.arrayLength]"
-            lazy-rules
-            no-error-icon
-            hide-bottom-space
-            :display-value="store.visual.poses_pref.length ? undefined : $t('table_header.please_select')"
-            :use-chips="!!store.visual.poses_pref.length"
-            @new-value="createValue"
+            filterable
+            allow-create
+            class="w-full"
+            :placeholder="$t('table_header.please_select')"
           >
-          </q-select>
+            <ElOption v-for="option in POSE_OPTS" :key="option.value" :label="option.label" :value="option.value" />
+          </ElSelect>
         </div>
       </div>
     </q-card>
@@ -168,56 +115,42 @@
           <div class="basic-label required-label">
             {{ $t("services.virtualKOL.management_personality_traits") }}
           </div>
-          <q-select
+          <ElSelect
             v-model="store.life.traits"
-            :options="personalityOptions"
-            outlined
-            map-options
-            emit-value
-            dense
-            class="basic-select"
-            :class="{ 'has-value': store.life.traits.length }"
             multiple
-            use-input
-            input-debounce="0"
-            @filter="onFilterPersonality"
-            :rules="[Rules.arrayLength]"
-            lazy-rules
-            no-error-icon
-            hide-bottom-space
-            :display-value="store.life.traits.length ? undefined : $t('table_header.please_select')"
-            :use-chips="!!store.life.traits.length"
-            @new-value="createValue"
+            filterable
+            allow-create
+            class="w-full"
+            :placeholder="$t('table_header.please_select')"
           >
-          </q-select>
+            <ElOption
+              v-for="option in PERSONALITY_OPTS"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </ElSelect>
         </div>
         <!-- 說話風格 -->
         <div class="flex flex-col gap-[.375rem] w-full">
           <div class="basic-label required-label">
             {{ $t("services.virtualKOL.management_speaking_style") }}
           </div>
-          <q-select
+          <ElSelect
             v-model="store.life.speech_style"
-            :options="languageStyleOptions"
-            outlined
-            map-options
-            emit-value
-            dense
-            class="basic-select"
-            :class="{ 'has-value': store.life.speech_style.length }"
             multiple
-            use-input
-            input-debounce="0"
-            @filter="onFilterLanguageStyle"
-            :rules="[Rules.arrayLength]"
-            lazy-rules
-            no-error-icon
-            hide-bottom-space
-            :display-value="store.life.speech_style.length ? undefined : $t('table_header.please_select')"
-            :use-chips="!!store.life.speech_style.length"
-            @new-value="createValue"
+            filterable
+            allow-create
+            class="w-full"
+            :placeholder="$t('table_header.please_select')"
           >
-          </q-select>
+            <ElOption
+              v-for="option in LANGUAGE_STYLE_OPTS"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </ElSelect>
         </div>
       </div>
     </q-card>
@@ -233,56 +166,42 @@
           <div class="basic-label required-label">
             {{ $t("services.virtualKOL.management_tone") }}
           </div>
-          <q-select
+          <ElSelect
             v-model="store.content_style.caption_tones"
-            :options="captionToneOptions"
-            outlined
-            map-options
-            emit-value
-            dense
-            class="basic-select"
-            :class="{ 'has-value': store.content_style.caption_tones.length }"
+            filterable
+            allow-create
             multiple
-            use-input
-            input-debounce="0"
-            @filter="onFilterCaptionTone"
-            :rules="[Rules.arrayLength]"
-            lazy-rules
-            no-error-icon
-            hide-bottom-space
-            :display-value="store.content_style.caption_tones.length ? undefined : $t('table_header.please_select')"
-            :use-chips="!!store.content_style.caption_tones.length"
-            @new-value="createValue"
+            class="w-full"
+            :placeholder="$t('table_header.please_select')"
           >
-          </q-select>
+            <ElOption
+              v-for="option in CAPTION_TONE_OPTS"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </ElSelect>
         </div>
         <!-- 照片主題 -->
         <div class="flex flex-col gap-[.375rem] w-full">
           <div class="basic-label required-label">
             {{ $t("services.virtualKOL.management_photo_theme") }}
           </div>
-          <q-select
+          <ElSelect
             v-model="store.content_style.photo_topics"
-            :options="photoTopicOptions"
-            outlined
-            map-options
-            emit-value
-            dense
-            class="basic-select"
-            :class="{ 'has-value': store.content_style.photo_topics.length }"
+            filterable
+            allow-create
             multiple
-            use-input
-            input-debounce="0"
-            @filter="onFilterPhotoTopic"
-            :rules="[Rules.arrayLength]"
-            lazy-rules
-            no-error-icon
-            hide-bottom-space
-            :display-value="store.content_style.photo_topics.length ? undefined : $t('table_header.please_select')"
-            :use-chips="!!store.content_style.photo_topics.length"
-            @new-value="createValue"
+            class="w-full"
+            :placeholder="$t('table_header.please_select')"
           >
-          </q-select>
+            <ElOption
+              v-for="option in PHOTO_TOPIC_OPTS"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </ElSelect>
         </div>
       </div>
     </q-card>
@@ -352,6 +271,12 @@
           color: rgba(0, 0, 0, 0.87);
         }
       }
+    }
+  }
+
+  .el-select {
+    :deep(.el-select__wrapper) {
+      @apply min-h-10;
     }
   }
 </style>

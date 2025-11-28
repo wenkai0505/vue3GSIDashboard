@@ -3155,7 +3155,11 @@ export default {
       "management_add_forbidden_time": "Paylaşıma Yasak Süre Ekle",
       "error_empty_style": "Stil Özellikleri - Giyim stili boş bırakılamaz",
       "error_empty_view": "Stil Özellikleri - Sahne tercihi boş bırakılamaz",
-      "error_empty_pos": "Stil Özellikleri - Poz tercihi boş bırakılamaz"
+      "error_empty_pos": "Stil Özellikleri - Poz tercihi boş bırakılamaz",
+      "error_empty_personality": "Hayat Özellikleri - Kişilik özellikleri boş bırakılamaz",
+      "error_empty_speaking": "Hayat Özellikleri - Konuşma tarzı boş bırakılamaz",
+      "error_empty_tone": "İçerik Stili - Metin tonu boş bırakılamaz",
+      "error_empty_photo": "İçerik Stili - Fotoğraf teması boş bırakılamaz"
     }
   },
   "options": {

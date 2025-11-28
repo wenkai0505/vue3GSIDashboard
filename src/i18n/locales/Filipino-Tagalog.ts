@@ -3199,7 +3199,11 @@ export default {
       "management_add_forbidden_time": "Add Restricted Posting Time",
       "error_empty_style": "Style Traits - Clothing style must not be empty",
       "error_empty_view": "Style Traits - Scene preference must not be empty",
-      "error_empty_pos": "Style Traits - Pose preference must not be empty"
+      "error_empty_pos": "Style Traits - Pose preference must not be empty",
+      "error_empty_personality": "Life Traits - Personality traits must not be empty",
+      "error_empty_speaking": "Life Traits - Speaking style must not be empty",
+      "error_empty_tone": "Content Style - Copy tone must not be empty",
+      "error_empty_photo": "Content Style - Photo theme must not be empty"
     }
   },
   "options": {

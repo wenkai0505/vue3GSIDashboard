@@ -3247,7 +3247,11 @@ export default {
       "management_add_forbidden_time": "Thêm khung giờ cấm đăng bài",
       "error_empty_style": "Đặc điểm phong cách - Phong cách trang phục không được để trống",
       "error_empty_view": "Đặc điểm phong cách - Sở thích bối cảnh không được để trống",
-      "error_empty_pos": "Đặc điểm phong cách - Sở thích tư thế không được để trống"
+      "error_empty_pos": "Đặc điểm phong cách - Sở thích tư thế không được để trống",
+      "error_empty_personality": "Đặc điểm lối sống - Tính cách không được để trống",
+      "error_empty_speaking": "Đặc điểm lối sống - Phong cách nói không được để trống",
+      "error_empty_tone": "Phong cách nội dung - Giọng văn không được để trống",
+      "error_empty_photo": "Phong cách nội dung - Chủ đề ảnh không được để trống"
     }
   },
   "options": {

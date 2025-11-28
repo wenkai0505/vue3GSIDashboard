@@ -3231,7 +3231,11 @@ export default {
       "management_add_forbidden_time": "Tambah Tempoh Larangan Siaran",
       "error_empty_style": "Ciri-ciri Gaya - Gaya Pakaian tidak boleh kosong",
       "error_empty_view": "Ciri-ciri Gaya - Kesesuaian Lokasi tidak boleh kosong",
-      "error_empty_pos": "Ciri-ciri Gaya - Kesesuaian Pose tidak boleh kosong"
+      "error_empty_pos": "Ciri-ciri Gaya - Kesesuaian Pose tidak boleh kosong",
+      "error_empty_personality": "Ciri-ciri Kehidupan - Ciri Personaliti tidak boleh kosong",
+      "error_empty_speaking": "Ciri-ciri Kehidupan - Gaya Pertuturan tidak boleh kosong",
+      "error_empty_tone": "Gaya Kandungan - Nada Salinan tidak boleh kosong",
+      "error_empty_photo": "Gaya Kandungan - Tema Foto tidak boleh kosong"
     }
   },
   "options": {
