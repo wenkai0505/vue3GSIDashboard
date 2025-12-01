@@ -139,6 +139,9 @@ export type GetSettings = {
   payment_deposit_allowed_type?: number[] | string
   payment_withdraw_allowed_type?: number[] | string
   auto_be_shareholder: number
+  auto_be_member_agent: number
+  password_error_count: number
+  password_error_count_reset_minutes: number
 }
 
 export type GetLanSettings = {

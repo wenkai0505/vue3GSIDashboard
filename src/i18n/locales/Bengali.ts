@@ -656,15 +656,11 @@ export default {
     "product_settings": "পণ্য সেটিংস",
     "payment_management": "অর্থপ্রবাহ ব্যবস্থাপনা",
     "member_login": "সদস্য লগইน",
-<<<<<<< HEAD
-    "referral_rebate": ""
-=======
     "referral_rebate": "ব্যাকএন্ড IP হোয়াইটলিস্ট সেটিংস",
     "interest_treasure": "সহযোগিতা",
     "audit_checklist": "পণ্য সেটিংস",
     "Interest_treasure_record": "অর্থপ্রবাহ ব্যবস্থাপনা",
     "advertising_and_description_settings": "সদস্য লগইน"
->>>>>>> feature/new-KOL-post-list-page-1763955148553
   },
   "btn": {
     "query": "অনুসন্ধান",

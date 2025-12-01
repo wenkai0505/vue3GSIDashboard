@@ -2953,7 +2953,7 @@ export default {
     "P_CHECK_DECIMAL_PLACES": "소수점 둘째 자리까지 확인하세요.",
     "P_MAX_IMAGE_QUANTITY": "업로드 가능한 최대 이미지 수",
     "P_INVALID_DEPOSIT_AMOUNT": "잘못된 입금 금액: 허용 범위를 초과했습니다.",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "인증된 회원 수가 부족하고 캡차가 해결되지 않았습니다.",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "검증된 회원 수가 부족하고 캡차가 해결되지 않았습니다.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "원래 비밀번호가 올바르지 않습니다.",
     "CODE_DATABASE_ABNORMAL": "데이터 이상",
     "CODE_DATABASE_NOT_FIND_DATA": "데이터가 존재하지 않습니다",
