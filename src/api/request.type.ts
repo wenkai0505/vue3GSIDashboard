@@ -1062,6 +1062,7 @@ export type GetGatewayList = BaseRequest & {
   service?: number
   adminAgentAccount?: number
   agentAccount?: number
+  support_method_type?: number
 }
 
 export type GetGatewayDetail = {
@@ -1070,22 +1071,155 @@ export type GetGatewayDetail = {
 
 export type SetGatewayInfo = {
   id: number
+  name: string
+  remark: string
+  display: boolean
+  logo_image_id: number
+  bank_info: BankInfo
+  config: Config
+  crypto_info: CryptoInfo
+  extra_remark: ExtraRemark[]
   enable?: boolean
-  remark?: string
+}
+
+export interface Config {
+  audit_rate: number
+  deposit_max: string
+  deposit_min: string
+  enable_first_deposit_check: boolean
+  fee_amount: number
+  fee_rate: number
+  fee_type: number
+  first_deposit_min: string
+  usdt_rate: number
+  withdraw_max: string
+  withdraw_min: string
+  [property: string]: any
+}
+
+export interface GatewayConfig {
+  audit_rate?: number
+  deposit_max?: string
+  deposit_min?: string
+  enable_first_deposit_check?: boolean
+  fee_amount?: number
+  fee_rate?: number
+  fee_type?: number
+  first_deposit_min?: string
+  usdt_rate?: number | string
+  withdraw_max?: string
+  withdraw_min?: string
+  [property: string]: any
+}
+
+export interface SetAgentGatewayInfoConfig {
+  deposit_min: string
+  deposit_max: string
+  withdraw_min: string
+  withdraw_max: string
+  audit_rate: number
+  fee_type: number
+  fee_amount: number
+  fee_rate: number
+  first_deposit_min: string
+  enable_first_deposit_check: boolean
+  usdt_rate: number
+  [property: string]: any
 }
 
 export type SetAgentGatewayInfo = {
   id?: number
-  name?: string
-  deposit?: boolean
-  withdraw?: boolean
-  currency?: number
-  display?: boolean
-  remark?: string
-  logo_image_id?: number
-  crypto?: number
+  display: boolean
+  name: string
+  remark: string
+  logo_image_id: number
+  config: SetAgentGatewayInfoConfig
+  bank_info?: GatewayBankInfo
   crypto_info?: GatewayCryptoInfo
-  extra_remark?: GatewayExtraItem[]
+  /**
+   * 不管有沒有改動都必填
+   */
+  extra_remark: ExtraRemark[]
+  [property: string]: any
+}
+
+export interface BankInfo {
+  /**
+   * 銀行帳號
+   */
+  account: string
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
+  image_id: number | string
+  /**
+   * 分行名稱
+   */
+  name: string
+  [property: string]: any
+}
+
+export interface GatewayBankInfo {
+  /**
+   * 銀行帳號
+   */
+  account?: string
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
+  image_id?: number
+  /**
+   * 分行名稱
+   */
+  name?: string
+  [property: string]: any
+}
+
+export interface CryptoInfo {
+  /**
+   * 協議
+   */
+  chain: string
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
+  image_id: number
+  /**
+   * 錢包地址
+   */
+  wallet_address: string
+  [property: string]: any
+}
+
+export interface GatewayCryptoInfo {
+  /**
+   * 協議
+   */
+  chain?: string
+  /**
+   * 圖片編號，先使用 /v1/payment/upload/image 上傳圖片取得編號
+   */
+  image_id?: number
+  /**
+   * 錢包地址
+   */
+  wallet_address?: string
+  [property: string]: any
+}
+
+export interface ExtraRemark {
+  titles?: Title[]
+  /**
+   * 1:存款備註, 2:提款備註
+   */
+  type?: number
+  [property: string]: any
+}
+
+export interface Title {
+  lang?: string
+  title?: string
+  [property: string]: any
 }
 
 export type SetGatewayMasterIds = {
@@ -1100,61 +1234,103 @@ export type UploadPaymentImage = {
   image: File
 }
 
-export type GatewayBankInfo = {
-  id?: number
-  name: string
-  account: string
-  image_id: number
-}
-export type GatewayCryptoInfo = {
-  id?: string | number
-  wallet_address: string
-  chain: string
-  image_id: number
-}
-export type GatewayConfig = {
-  id?: number
-  deposit_min: string
-  deposit_max: string
-  withdraw_min: string
-  withdraw_max: string
-  audit_rate: string
-  fee_type: number
-  fee_amount: string
-  fee_rate: string
-  usdt_rate?: string | number
-  first_deposit_min?: string
-  enable_first_deposit_check?: boolean
-}
-
 export type GatewayExtraContent = {
   lang: string // 表示语言代码，如 "en", "cn"
   title: string // 表示该语言下的标题内容
 }
 
 export type GatewayExtraItem = {
+  id?: number
   type: number
   titles: GatewayExtraContent[]
 }
-export type GatewayItemDetail = GatewayConfig & {
-  name: string
-  type: number
-  display: boolean
-  deposit: boolean
-  withdraw: boolean
-  currency: number
-  remark: string
-  bank_name: string
-  bank_account: string
-  qrcode_image_id: number
-  qrcodeImgUrl?: string
-  qrcodeImgFile?: File
-  logo_image_id?: number
-  logoImgUrl?: string
-  logoImgFile?: File
-  crypto_info: { wallet_address: string; chain: string; image_id: number }
+export type GatewayItemDetail = {
+  /**
+   * 稽核倍率
+   */
+  audit_rate: string
+  bank_info?: BankInfo
+  /**
+   * 虛擬幣幣別
+   */
   crypto?: number
-  extra_remark: GatewayExtraItem[]
+  crypto_info?: CryptoInfo
+  /**
+   * 支援幣別，參照 /v1/agent/payment/currency
+   */
+  currency: number
+  /**
+   * 最大存款限額，0 代表無限制
+   */
+  deposit_max: string
+  /**
+   * 最小存款限額
+   */
+  deposit_min: string
+  /**
+   * 是否在前端顯示
+   */
+  display: boolean
+  /**
+   * 是否開啟檢查最低首存，false 關閉 , true 開啟
+   */
+  enable_first_deposit_check?: boolean
+  extra_remark?: ExtraRemark[]
+  /**
+   * 手續費
+   */
+  fee_amount: string
+  /**
+   * 手續費倍率
+   */
+  fee_rate: string
+  /**
+   * 手續費類型，1. 手續費, 2. 手續費倍率
+   */
+  fee_type: number
+  /**
+   * 首存最小存款限額
+   */
+  first_deposit_min?: string
+  logo_image_id?: number
+  /**
+   * 支付通道名稱
+   */
+  name: string
+  /**
+   * 商戶渠道，非三方不帶
+   */
+  payment_gateway_channel_code?: string
+  /**
+   * 商戶名稱，非三方不帶
+   */
+  payment_gateway_name?: string
+  /**
+   * 備註
+   */
+  remark: string
+  /**
+   * 服務
+   * 1=存款, 2=出款
+   */
+  support_method_type: number
+  /**
+   * 支付方式類型，1: 銀行轉帳 2:三方支付 3: 虛擬幣轉帳, 6: 額外通道, 7:虛擬幣三方
+   */
+  type: number
+  /**
+   * usdt匯率
+   */
+  usdt_rate: string
+  /**
+   * 最小出款限額，0 代表無限制
+   */
+  withdraw_max: string
+  /**
+   * 最小出款限額
+   */
+  withdraw_min: string
+  [property: string]: any
 }
 
 export type cashFlowItem = {
@@ -1299,10 +1475,10 @@ export type InvitationBonusLevel = {
 export type AddInvitationBonusItem = {
   content_setting: PromotionInfo[]
   settlement_enabled: boolean
-  start_date: string
-  end_date: string
-  period_start_at: string
-  period_end_at: string
+  start_date: string | number
+  end_date: string | number
+  period_start_at: string | number
+  period_end_at: string | number
   payout_method: number
   turnover_rate: number
   i18n: InvitationBonusInfo[]
@@ -2328,6 +2504,121 @@ export type getWarningDetail = BaseRequest & {
   start?: number | string
 }
 
+export type GetCryptoExchangeRateList = {
+  offset: number
+  size: number
+}
+
+export type SetCryptoExchangeRate = {
+  crypto_id: number
+  currency_id: number
+  rate: string
+  enabled: boolean
+}
+
+export type GetGatewaySetting = {
+  /**
+   * is crypto = true, currency_id = crypto_id
+   */
+  currency_id: number
+  /**
+   * is crypto = true, currency_id = crypto_id
+   */
+  is_crypto?: boolean
+  /**
+   * 1=存款, 2=出款
+   */
+  method_type: number
+  /**
+   * 2:三方支付, 6: 額外通道, 7:虛擬幣三方
+   */
+  type: number
+}
+
+export type GetGatewayMerchant = {
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳 7:虛擬幣三方
+   */
+  type?: number
+}
+
+export type GetGatewayConnection = {
+  offset: number
+  payment_gateway_name?: string
+  size: number
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳, 7:虛擬幣三方
+   */
+  type?: number
+}
+
+export type GetGatewayConfig = {
+  /**
+   * 商戶名稱
+   */
+  payment_gateway_name?: string[]
+}
+
+export type PostGatewayConnection = {
+  /**
+   * 名稱
+   */
+  name: string
+  /**
+   * 根據 取得商戶欄位設定 呈現
+   */
+  payload: Record<string, any>
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳, 6: 外部通道, 7:虛擬幣三方
+   */
+  type: number
+}
+
+export type GetGatewayConnectionByPaymentGatewayName = {
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
+  /**
+   * 金流商戶渠道
+   */
+  payment_gateway_channel_code: string
+}
+
+export type PutGatewayConnection = {
+  /**
+   * 名稱
+   */
+  name: string
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
+  /**
+   * 根據 取得商戶欄位設定 呈現
+   */
+  payload: Record<string, any>
+  /**
+   * 金流類型, 1: 轉帳, 2: 三方, 3: 虛擬幣轉帳, 6: 外部通道, 7:虛擬幣三方
+   */
+  type: number
+}
+
+export type DeleteGatewayConnection = {
+  /**
+   * 金流商戶渠道
+   */
+  payment_gateway_channel_code: string
+  /**
+   * 金流商戶名稱
+   */
+  payment_gateway_name: string
+}
+
 export type GetAIVoiceBotList = BaseRequest & {
   start: string
   end: string
@@ -2342,4 +2633,67 @@ export type DialOut = BaseRequest & {
 
 export type GetGscpBalance = {
   currency_id: number
+}
+
+// ========== AI-KOL API Request Types ==========
+export type CreateKOLRequest = {
+  name: string
+  nationality?: string
+  locale?: string
+  timezone?: string
+  visual: {
+    body_info: {
+      height: number
+      weight: number
+      age: number
+      gender: "female" | "male" | "non-binary"
+    }
+    body_description?: string[]
+    clothing_styles?: string[]
+    scenes_pref?: string[]
+    poses_pref?: string[]
+  }
+  life: {
+    traits?: string[]
+    speech_style?: string[]
+    catchphrases?: string[]
+  }
+  content_style: {
+    caption_tones?: string[]
+    photo_topics?: string[]
+  }
+  cadence?: {
+    lambda_per_day?: number
+    quiet_hours?: [number, number][]
+  }
+  hard_do_not?: {
+    topics?: string[]
+    words?: string[]
+    guidelines?: string
+  }
+}
+
+export type CreatePostRequest = {
+  owner_key: string
+  kol_id?: number
+  kol_name?: string
+  scene_override?: Record<string, unknown>
+  caption_override?: Record<string, unknown>
+  schedule_at?: string
+  background?: {
+    prompt?: string
+    reference_image_url?: string
+  }
+  pose?: {
+    prompt?: string
+    reference_image_url?: string
+  }
+  clothing?: {
+    prompt?: string
+    reference_image_url?: string
+  }
+  facial_expression?: {
+    prompt?: string
+    reference_image_url?: string
+  }
 }

@@ -69,7 +69,6 @@
   const { genTimeFormat } = useCommon()
 
   const { search, tableData, totalSize } = useSearch(getMemberLevelModifyHistory)
-  const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: MemberLevelHistoryItem) {
     await search(queryForm)

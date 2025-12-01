@@ -194,6 +194,7 @@
   let catchQueryForm: Request.GetGatewayList
   const onSubmit = async (queryForm: Request.GetGatewayList) => {
     catchQueryForm = queryForm
+    console.log("queryForm", queryForm)
     await search(queryForm)
   }
 

@@ -71,7 +71,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/AiManagement/AiKol/",
             component: () => import("pages/AiManagement/AiKol/Index.vue"),
             name: "AiKol",
-            redirect: "/AiManagement/AiKol/Detail",
+            redirect: "/AiManagement/AiKol/AiKolGenerate",
             meta: {
               breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
               icon: "insert_chart",
@@ -80,29 +80,41 @@ export const routes: RouteRecordRaw[] = [
             },
             children: [
               {
-                path: "",
-                name: "AiKolOverview",
-                component: () => import("pages/AiManagement/AiKol/Detail/Instagram.vue"),
+                path: "AiKolGenerate",
+                name: "AiKolGenerate",
+                component: () => import("pages/AiManagement/AiKol/Detail/Generate/Index.vue"),
                 meta: {}
               },
               {
-                path: "AiKolFb",
-                name: "AiKolFb",
-                component: () => import("pages/AiManagement/AiKol/Detail/Facebook.vue"),
+                path: "MyKols",
+                name: "MyKols",
+                component: () => import("pages/AiManagement/AiKol/Detail/MyKols/Index.vue"),
                 meta: {}
               },
-              {
-                path: "AiKolTiktok",
-                name: "AiKolTiktok",
-                component: () => import("pages/AiManagement/AiKol/Detail/Tiktok.vue"),
-                meta: {}
-              },
-              {
-                path: "AiKolTwitter",
-                name: "AiKolTwitter",
-                component: () => import("pages/AiManagement/AiKol/Detail/Twitter.vue"),
-                meta: {}
-              },
+              // {
+              //   path: "",
+              //   name: "AiKolOverview",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Instagram.vue"),
+              //   meta: {}
+              // },
+              // {
+              //   path: "AiKolFb",
+              //   name: "AiKolFb",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Facebook.vue"),
+              //   meta: {}
+              // },
+              // {
+              //   path: "AiKolTiktok",
+              //   name: "AiKolTiktok",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Tiktok.vue"),
+              //   meta: {}
+              // },
+              // {
+              //   path: "AiKolTwitter",
+              //   name: "AiKolTwitter",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Twitter.vue"),
+              //   meta: {}
+              // },
               {
                 path: "AiKolDetail/:id",
                 name: "AiKolDetail",
@@ -145,6 +157,12 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   }*/
                 ]
+              },
+              {
+                path: "AiKolPostList",
+                name: "AiKolPostList",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostList/Index.vue"),
+                meta: {}
               }
             ]
           },
@@ -2749,6 +2767,82 @@ export const routes: RouteRecordRaw[] = [
                 name: "riskControl",
                 component: () => import("pages/CashFlow/riskControl/Index.vue"),
                 meta: {}
+              }
+            ]
+          },
+          {
+            path: "/CashFlow/CryptoExchangeRateSettings/",
+            component: () => import("pages/CashFlow/CryptoExchangeRateSettings.vue"),
+            meta: {
+              breadcrumb: [{ name: "虛擬貨幣匯率設定", i18nKey: "menu.crypto_exchange_rate_settings", link: "/" }],
+              icon: "currency_exchange",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_CRYPTO_EXCHANGE_SETTING]
+            },
+            children: [
+              {
+                path: "",
+                name: "CryptoExchangeRateSettings",
+                component: () => import("pages/CashFlow/CryptoExchangeRateSettings.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/CashFlow/PaymentTypeManagement/",
+            component: () => import("pages/CashFlow/PaymentTypeManagement.vue"),
+            meta: {
+              breadcrumb: [{ name: "支付類型管理", i18nKey: "menu.payment_type_management", link: "/" }],
+              icon: "settings",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_PAYMENT_TYPE_SETTING]
+            },
+            children: [
+              {
+                path: "",
+                name: "PaymentTypeManagement",
+                component: () => import("pages/CashFlow/PaymentTypeManagement.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/CashFlow/CashFlowMerchantManagement/",
+            component: () => import("pages/CashFlow/CashFlowMerchantManagement/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "金流商戶管理", i18nKey: "menu.cash_flow_merchant_management", link: "/" }],
+              icon: "store",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_GATEWAY_CONNECTION]
+            },
+            children: [
+              {
+                path: "",
+                name: "CashFlowMerchantManagement",
+                component: () => import("pages/CashFlow/CashFlowMerchantManagement.vue"),
+                meta: {}
+              },
+              {
+                path: "add",
+                name: "CashFlowMerchantManagementAdd",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CashFlow/CashFlowMerchantManagement/Setting.vue")
+                },
+                meta: {
+                  backRouteName: "CashFlowMerchantManagement"
+                }
+              },
+              {
+                path: "edit/:payment_gateway_name",
+                name: "CashFlowMerchantManagementEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CashFlow/CashFlowMerchantManagement/Setting.vue")
+                },
+                meta: {
+                  backRouteName: "CashFlowMerchantManagement"
+                }
               }
             ]
           }

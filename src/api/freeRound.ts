@@ -2,7 +2,6 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
 
 export const getFreeRound = (params: Request.GetFreeRound) => {
   const payload = {
@@ -55,10 +54,15 @@ export const deleteFreeRound = (bonus_code: string) => {
   )
 }
 
-export const getFreeRoundGamesBetScales = (params : Request.GetFreeRoundGamesBetScales) => {
+export const getFreeRoundGamesBetScales = (params: Request.GetFreeRoundGamesBetScales) => {
   return get<Response.GetFreeRoundGamesBetScales>(
     "/free_round/games_bet_scales",
-    { product_code: params.product_code, game_code: params.game_code, currency_id: params.currency_id, channel_code: params.channel_code },
+    {
+      product_code: params.product_code,
+      game_code: params.game_code,
+      currency_id: params.currency_id,
+      channel_code: params.channel_code
+    },
     {
       name: "getFreeRoundProduct"
     }

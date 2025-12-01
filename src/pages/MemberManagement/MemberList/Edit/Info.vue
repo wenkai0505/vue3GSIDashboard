@@ -368,6 +368,7 @@
           :rows-per-page-options="[0]"
           :rows="firstDeposit"
           :columns="firstDepositTableColumn"
+          :no-data-label="$t('common.validate.noDataAvailable')"
           row-key="id"
         >
           <template #body="props">
@@ -531,7 +532,6 @@
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { useQueryStore } from "@/stores/queryStore"
 
-  import { format } from "date-fns"
   import { useImage } from "@/hook/useImage"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
@@ -706,8 +706,12 @@
           accountInfoForm[e.column_name] = data[e.column_name]
         })
 
-        formData.last_login_time = data.last_login ? format(new Date(data.last_login), "yyyy-MM-dd HH:mm:ss") : ""
-        formData.registration_time = data.created_at ? format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss") : ""
+        formData.last_login_time = data.last_login
+          ? genTimeFormat(new Date(data.last_login), "yyyy-MM-dd HH:mm:ss", false)
+          : ""
+        formData.registration_time = data.created_at
+          ? genTimeFormat(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss", false)
+          : ""
 
         formData.enabled = data.enabled
         formData.is_ban = data.block
@@ -718,10 +722,10 @@
         formData.has_withdrawal_pass = data.has_withdrawal_pass
 
         formData.last_deposit_time = data.last_deposit_at
-          ? format(new Date(data.last_deposit_at), "yyyy-MM-dd HH:mm:ss")
+          ? genTimeFormat(new Date(data.last_deposit_at), "yyyy-MM-dd HH:mm:ss", false)
           : ""
         formData.last_withdrawal_time = data.last_withdrawal_at
-          ? format(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss")
+          ? genTimeFormat(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss", false)
           : ""
 
         formData.self_exclusion_at = data.self_exclusion_at

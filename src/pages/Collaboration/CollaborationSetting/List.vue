@@ -39,8 +39,8 @@
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
               <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
               <td>
-                {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
-                {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
+                {{ genTimeFormat(new Date(item.start_date), "yyyy-MM-dd") }} -
+                {{ genTimeFormat(new Date(item.end_date), "yyyy-MM-dd") }}
               </td>
               <td>{{ item.currencies ? item.currencies.join("、") : "-" }}</td>
               <td>
@@ -74,7 +74,7 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
-  import { format } from "date-fns"
+  import { useCommon } from "@/hook/useCommon"
   import { VueDraggableNext } from "vue-draggable-next"
   import { useCollaborationStore } from "@/stores/collaborationStore"
   import { useLanguageStore } from "@/stores/languageStore"
@@ -120,6 +120,7 @@
   })
   const dialogDataId = ref(0)
   const disabledDrag = ref(true)
+  const { genTimeFormat } = useCommon()
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const columns: CustomQTableProps["columns"] = [

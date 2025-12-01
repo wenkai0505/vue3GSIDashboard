@@ -42,21 +42,29 @@
   const tabs = reactive({
     list: [
       {
-        routerName: "AiKolOverview",
-        i18nKey: "Instagram"
+        routerName: "AiKolGenerate",
+        i18nKey: "menu.generate_kol"
       },
       {
-        routerName: "AiKolFb",
-        i18nKey: "Facebook"
+        routerName: "MyKols",
+        i18nKey: "menu.my_kol"
       },
-      {
-        routerName: "AiKolTiktok",
-        i18nKey: "TikTok"
-      },
-      {
-        routerName: "AiKolTwitter",
-        i18nKey: "X (Twitter)"
-      },
+      // {
+      //   routerName: "AiKolOverview",
+      //   i18nKey: "Instagram"
+      // },
+      // {
+      //   routerName: "AiKolFb",
+      //   i18nKey: "Facebook"
+      // },
+      // {
+      //   routerName: "AiKolTiktok",
+      //   i18nKey: "TikTok"
+      // },
+      // {
+      //   routerName: "AiKolTwitter",
+      //   i18nKey: "X (Twitter)"
+      // },
       {
         routerName: "AiKolPostGeneration",
         i18nKey: "menu.ai_kol_post_gen"
@@ -64,6 +72,10 @@
       {
         routerName: "AiKolPostScheduling",
         i18nKey: "menu.ai_kol_post_schedule"
+      },
+      {
+        routerName: "AiKolPostList",
+        i18nKey: "ai_kol.ai_kol_post_list"
       }
     ],
     selector: ""

@@ -2,11 +2,13 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
+import { useCommon } from "@/hook/useCommon"
 
 export const getReferralWheel = (params: any) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
-    date: params.start ? format(new Date(parseInt(params.start)), "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") : ""
+    date: params.start ? genTimeFormat(new Date(parseInt(params.start)), "yyyy-MM-dd'T'HH:mm:ss'Z'", false) : ""
   }
 
   return get<Response.GetReferralWheel>("/referral_wheel/", payload, {
@@ -15,9 +17,13 @@ export const getReferralWheel = (params: any) => {
 }
 
 export const exportReferralWheel = (id: number) => {
-  return get<Response.ExportReferralWheel>(`referral_wheel/report/${id}`, {}, {
-    name: "exportReferralWheel"
-  })
+  return get<Response.ExportReferralWheel>(
+    `referral_wheel/report/${id}`,
+    {},
+    {
+      name: "exportReferralWheel"
+    }
+  )
 }
 
 export const getReferralWheelSpinCountLog = (params: Request.GetReferralWheelSpinCountLog) => {
@@ -33,9 +39,13 @@ export const putReferralWheelMemberSpinCount = (member_id: number, params: Reque
 }
 
 export const getReferralWheelList = () => {
-  return get<Response.GetReferralWheelList>("/referral_wheel/list", { size: '10' }, {
-    name: "getReferralWheelList"
-  })
+  return get<Response.GetReferralWheelList>(
+    "/referral_wheel/list",
+    { size: "10" },
+    {
+      name: "getReferralWheelList"
+    }
+  )
 }
 
 export const getReferralWheelMember = (params: Request.GetReferralWheelMember) => {

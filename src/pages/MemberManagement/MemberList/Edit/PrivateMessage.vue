@@ -288,7 +288,6 @@
   import { Enums } from "@/utils/constants/siteMessageType"
   import { SITE_MESSAGE_TYPE } from "@/utils/constants"
   import Editor from "@/components/editor/Editor.vue"
-  import { format } from "date-fns"
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -467,7 +466,7 @@
     const res = await MemberPrivateMessageDetail(memberId, row.id)
     if (res.code === 0) {
       dialogData.edit.type = res.data.mail_type
-      dialogData.edit.send_time = format(res.data.send_at, "yyyy-MM-dd HH:mm:ss")
+      dialogData.edit.send_time = genTimeFormat(res.data.send_at, "yyyy-MM-dd HH:mm:ss", false)
       dialogData.edit.title = res.data.mail_title
       dialogData.edit.content = res.data.mail_body
       editDialog.value = true
@@ -520,7 +519,7 @@
       mail_type: dialogData.edit.type,
       mail_title: dialogData.edit.title,
       mail_body: dialogData.edit.content,
-      send_at: format(dialogData.edit.send_time, "yyyy-MM-dd HH:mm:ss")
+      send_at: genTimeFormat(dialogData.edit.send_time, "yyyy-MM-dd HH:mm:ss", false)
     }
 
     const res = await updatePrivateMessage(sendData)
@@ -596,7 +595,7 @@
       mail_type: dialogData.add.type,
       mail_title: dialogData.add.title,
       mail_body: dialogData.add.content,
-      send_at: format(dialogData.add.send_time, "yyyy-MM-dd HH:mm:ss")
+      send_at: genTimeFormat(dialogData.add.send_time, "yyyy-MM-dd HH:mm:ss", false)
     }
 
     const res = await addMemberPrivateMessage(sendData)

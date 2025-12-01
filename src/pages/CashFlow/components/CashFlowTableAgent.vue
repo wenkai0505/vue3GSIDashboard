@@ -29,16 +29,16 @@
           <td>
             {{ $t(transferServiceType(item)) }}
           </td>
-          <td>
-            <span
-              v-if="
-                [FUND_METHOD_TYPE.Enums.ThirdPartyPayment, FUND_METHOD_TYPE.Enums.CryptoWalletThird].includes(item.type)
-              "
-            >
-              {{ $t(item.operational_status ? "table_header.active" : "table_header.inactive") }}
-            </span>
-            <span v-else>-</span>
-          </td>
+          <!-- <td>
+          <span
+            v-if="
+              [FUND_METHOD_TYPE.Enums.ThirdPartyPayment, FUND_METHOD_TYPE.Enums.CryptoWalletThird].includes(item.type)
+            "
+          >
+            {{ $t(item.operational_status ? "table_header.active" : "table_header.inactive") }}
+          </span>
+          <span v-else>-</span>
+        </td> -->
           <td>
             <q-toggle
               v-model="item.display"
@@ -48,15 +48,11 @@
             />
           </td>
           <td v-if="permission.edit">
-            <div class="row">
+            <div class="row justify-center">
               <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
                 <q-icon name="edit" />
               </q-btn>
               <q-btn
-                v-if="
-                  item.type === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
-                  item.type === FUND_METHOD_TYPE.Enums.CryptoWallet
-                "
                 flat
                 fab-mini
                 color="red"
@@ -171,13 +167,13 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "operational_status",
-        label: t("table_header.operating_status"),
-        field: "operational_status",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "operational_status",
+      //   label: t("table_header.operating_status"),
+      //   field: "operational_status",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "display",
         label: t("edit_form.front_end_display"),
@@ -190,7 +186,7 @@
         label: t("table_header.action"),
         field: "actions",
         sortable: false,
-        align: "center"
+        align: "left"
       }
     ]
     return permission.value.edit ? column : column.filter((column) => column.name !== "actions")
@@ -202,14 +198,11 @@
   })
 
   const transferServiceType = (item: Response.GatewayItem) => {
-    const { deposit, withdraw } = item
-    if (deposit && withdraw) {
-      return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositAndWithdrawalFlow]
-    }
-    if (deposit) {
+    const { payment_method } = item
+    if (payment_method === 1) {
       return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]
     }
-    if (withdraw) {
+    if (payment_method === 2) {
       return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]
     }
     return ""

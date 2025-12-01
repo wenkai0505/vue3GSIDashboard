@@ -130,7 +130,10 @@
             <div class="q-mt-xs">
               <div class="row items-center q-gutter-md">
                 <div>
-                  <div>{{ $t("cms.playerAgreesButton") }}</div>
+                  <div class="row items-center">
+                    {{ $t("cms.playerAgreesButton") }}
+                    <AiLanguage class="ml-4" @applyLanguage="applyAgreeLanguage" />
+                  </div>
                   <q-tabs
                     v-model="language.agreeCurrent"
                     dense
@@ -171,7 +174,10 @@
                   </q-tab-panels>
                 </div>
                 <div>
-                  <div>{{ $t("cms.playerRejectButton") }}</div>
+                  <div class="row items-center">
+                    {{ $t("cms.playerRejectButton") }}
+                    <AiLanguage class="ml-4" @applyLanguage="applyRejectLanguage" />
+                  </div>
                   <q-tabs
                     v-model="language.rejectCurrent"
                     dense
@@ -334,6 +340,8 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import { useEnv } from "src/hook/useEnv"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -657,6 +665,70 @@
     }
     closeRemoveLoading()
     closeRemove()
+  }
+
+  const applyAgreeLanguage = async () => {
+    const firstItemData = cmsForm.value.setting.comfirm_button_lang[language.agreeCurrent as LANGUAGE_TYPE.Enums]
+    if (!firstItemData) {
+      $q.notify({
+        type: "negative",
+        message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+    try {
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((item) => {
+          cmsForm.value.setting.comfirm_button_lang[item as LANGUAGE_TYPE.Enums] = data[0].translations[item]
+        })
+
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyAgreeLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
+  }
+
+  const applyRejectLanguage = async () => {
+    const firstItemData = cmsForm.value.setting.reject_button_lang[language.rejectCurrent as LANGUAGE_TYPE.Enums]
+    if (!firstItemData) {
+      $q.notify({
+        type: "negative",
+        message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+        position: "top",
+        timeout: 300
+      })
+    }
+    try {
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((item) => {
+          cmsForm.value.setting.reject_button_lang[item as LANGUAGE_TYPE.Enums] = data[0].translations[item]
+        })
+      }
+      $q.notify({
+        type: "positive",
+        message: t("message.ai_translation_completed"),
+        position: "top",
+        timeout: 300
+      })
+    } catch (error) {
+      console.error("applyRejectLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
   }
 </script>
 

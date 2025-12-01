@@ -213,7 +213,7 @@
       </q-item>
       <q-list class="menu-style menu-list">
         <template v-for="group in orderedGroups" :key="group">
-          <template v-if="menuItems[group] && menuItems[group].length">
+          <template v-if="menuItems && menuItems[group] && menuItems[group].length">
             <q-expansion-item
               expand-separator
               dense
@@ -356,7 +356,6 @@
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
-
       const updateLanguage = (newLanguage: any) => {
         selectedLanguage.value = newLanguage
         languageStore.setLanguage(newLanguage)
@@ -403,6 +402,7 @@
               }
             }
           })
+
           .catch((error) => {
             console.log(error)
           })

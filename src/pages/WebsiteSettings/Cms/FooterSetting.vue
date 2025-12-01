@@ -5,7 +5,8 @@
         <div class="msk" v-if="!permission.edit"></div>
         <q-card-section align="center" class="q-mx-auto card-section">
           <div class="text-bold q-mb-sm text-left">{{ $t("table_header.content2") }}</div>
-          <div class="col-12 row q-col-gutter-md">
+          <div class="col-12">
+            <AiLanguage class="w-full justify-end" @applyLanguage="applyLanguage" />
             <div class="col-12 col-sm q-mt-md languageTabsWrapper">
               <q-tabs
                 v-model="currentLanguage"
@@ -40,7 +41,7 @@
                       class="custom-textarea"
                       :placeholder="$t('common.please_enter_content')"
                     />-->
-                    <Editor :model-value="getPage(lang).content" @update:model-value="handelEditor" />
+                    <Editor :model-value="getPage(lang)?.content" @update:model-value="handelEditor" />
                   </div>
                 </q-tab-panel>
               </q-tab-panels>
@@ -131,10 +132,11 @@
   import { addCmsItem, editCmsItem } from "src/api/cms"
   import Editor from "@/components/editor/Editor.vue"
   import { useEnv } from "src/hook/useEnv"
-
   import { useI18n } from "vue-i18n"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { usePermission } from "@/hook/usePermission"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const { addKycDefault, btnSort } = useImage()
 
@@ -263,6 +265,42 @@
       setTimeout(() => {
         history.go(0)
       }, 1000)
+    }
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const firstItemData = cmsForm.value.page.find((item) => item.lang === currentLanguage.value)
+      if (!firstItemData || !firstItemData?.content) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData.content }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((item) => {
+          const target = cmsForm.value.page.find((p: { lang: string }) => p.lang === item)
+          if (target) {
+            target.content = data[0].translations[item]
+          }
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
     }
   }
 </script>

@@ -104,6 +104,8 @@ export enum Enums {
   A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID = 334003,
   /** 金流支付設定(三方/虛擬貨幣三方)已經有相同類型設定存在 */
   A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING = 334005,
+  /** 金流商戶刪除失敗，仍有金流設定存在 */
+  A_PAYMENT_GATEWAY_DELETE_DENIED_DOU_TO_SETTING_EXIST = 334006,
 
   /*核心*/
   /** 令牌無效 */
@@ -238,6 +240,59 @@ export enum Enums {
   P_DEPOSIT_DISABLED = 407023,
   /** 會員不可出款 */
   P_WITHDRAW_DISABLED = 407025,
+  /** 提款金額不在允許範圍內 */
+  P_INVALID_WITHDRAW_AMOUNT_RANGE = 407026,
+  /** 餘額不足，請充值後再試。 */
+  GSCInsufficientBalanceErrorCode = 99000101,
+  /** 代理商餘額不足 */
+  GSCInsufficientAgBalanceErrorCode = 99000102,
+  /** 金額超出可下注範圍，請調整後重試。 */
+  GSCAmountOutOfRangeErrorCode = 99000103,
+  /** 幣別不符，請重新選擇幣別。 */
+  GSCCurrencyNotMatchedErrorCode = 99000104,
+  /** 無效的幣別設定，請重新操作。 */
+  GSCInvalidCurrencyErrorCode = 99000105,
+
+  /** 找不到玩家資料，請重新登入。 */
+  GSCPlayerNotFoundErrorCode = 99000201,
+  /** 密碼錯誤，請確認後再試。 */
+  GSCPasswordIncorrectErrorCode = 99000202,
+  /** 登入已逾期，請重新登入。 */
+  GSCInvalidPlayerSessionErrorCode = 99000203,
+  /** 登入已過期，請重新登入。 */
+  GSCSessionExpiredErrorCode = 99000204,
+  /** 驗證設定失敗，請稍後再試。 */
+  GSCSetOTPFailedErrorCode = 99000205,
+
+  /** 目前無法進入遊戲，請稍後再試或聯繫客服。 */
+  GSCGameNotFoundErrorCode = 99000301,
+  /** 此遊戲目前暫不支援，請選擇其他遊戲。 */
+  GSCGameNotSupportedErrorCode = 99000302,
+  /** 目前無法開啟遊戲，請重新嘗試或聯繫客服。 */
+  GSCInvalidGameCodeErrorCode = 99000303,
+  /** 遊戲啟動失敗，請稍後再試。 */
+  GSCLaunchGameFailedErrorCode = 99000304,
+  /** 此遊戲需設定為英文語系才能啟動。 */
+  GSCGameLangSettingNeedEnglishErrorCode = 99000305,
+  /** 此語言設定暫不支援，請切換語系後重試。 */
+  GSCGameLangSettingNotSupportErrorCode = 99000306,
+  /** 此遊戲不支援免費回合，請選擇其他遊戲。 */
+  GSCGameNotSupportFreeRoundErrorCode = 99000307,
+
+  /** 重複下注，請勿重複提交。 */
+  GSCWagerAlreadyExistsErrorCode = 99000401,
+  /** 注單已結算或取消，無法重複操作。 */
+  GSCWagerAlreadySettledOrCancelErrorCode = 99000402,
+  /** 找不到注單，請稍後再試或聯繫客服。 */
+  GSCWagerNotFoundErrorCode = 99000403,
+  /** 注單已回滾，請重新下注。 */
+  GSCWagerHasBeenRollbackErrorCode = 99000404,
+  /** 找不到免費回合，請重新進入遊戲。 */
+  GSCFreeRoundNotFoundErrorCode = 99000405,
+  /** 免費回合次數已用完。 */
+  GSCFreeRoundExceedLimitErrorCode = 99000406,
+  /** 未預期的錯誤（例如伺服器或供應商錯誤） */
+  UnexpectedSystemErrorCode = 1011,
 
   /*會員端*/
   /** 用戶已停用 */
@@ -392,6 +447,8 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID]: "error_message.A_PAYMENT_GATEWAY_METHOD_TYPE_INVALID",
   [Enums.A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING]:
     "error_message.A_PAYMENT_GATEWAY_AGENT_SETTING_HAVE_SAME_KIND_OF_THIRD_PARTY_SETTING",
+  [Enums.A_PAYMENT_GATEWAY_DELETE_DENIED_DOU_TO_SETTING_EXIST]:
+    "error_message.A_PAYMENT_GATEWAY_DELETE_DENIED_DOU_TO_SETTING_EXIST",
 
   [Enums.CORE_INVALID_AUTHORIZATION]: "error_message.CORE_INVALID_AUTHORIZATION",
   [Enums.CORE_JWT_TOKEN_EXPIRED]: "error_message.CORE_JWT_TOKEN_EXPIRED",
@@ -467,6 +524,31 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.CORE_SEARCH_RANGE_EXCEED]: "error_message.CORE_SEARCH_RANGE_EXCEED",
   [Enums.P_DEPOSIT_DISABLED]: "error_message.P_DEPOSIT_DISABLED",
   [Enums.P_WITHDRAW_DISABLED]: "error_message.P_WITHDRAW_DISABLED",
+  [Enums.P_INVALID_WITHDRAW_AMOUNT_RANGE]: "error_message.P_INVALID_WITHDRAW_AMOUNT_RANGE",
+  [Enums.GSCInsufficientBalanceErrorCode]: "error_message.GSCInsufficientBalanceErrorCode",
+  [Enums.GSCInsufficientAgBalanceErrorCode]: "error_message.GSCInsufficientAgBalanceErrorCode",
+  [Enums.GSCAmountOutOfRangeErrorCode]: "error_message.GSCAmountOutOfRangeErrorCode",
+  [Enums.GSCCurrencyNotMatchedErrorCode]: "error_message.GSCCurrencyNotMatchedErrorCode",
+  [Enums.GSCInvalidCurrencyErrorCode]: "error_message.GSCInvalidCurrencyErrorCode",
+  [Enums.GSCPlayerNotFoundErrorCode]: "error_message.GSCPlayerNotFoundErrorCode",
+  [Enums.GSCPasswordIncorrectErrorCode]: "error_message.GSCPasswordIncorrectErrorCode",
+  [Enums.GSCInvalidPlayerSessionErrorCode]: "error_message.GSCInvalidPlayerSessionErrorCode",
+  [Enums.GSCSessionExpiredErrorCode]: "error_message.GSCSessionExpiredErrorCode",
+  [Enums.GSCSetOTPFailedErrorCode]: "error_message.GSCSetOTPFailedErrorCode",
+  [Enums.GSCGameNotFoundErrorCode]: "error_message.GSCGameNotFoundErrorCode",
+  [Enums.GSCGameNotSupportedErrorCode]: "error_message.GSCGameNotSupportedErrorCode",
+  [Enums.GSCInvalidGameCodeErrorCode]: "error_message.GSCInvalidGameCodeErrorCode",
+  [Enums.GSCLaunchGameFailedErrorCode]: "error_message.GSCLaunchGameFailedErrorCode",
+  [Enums.GSCGameLangSettingNeedEnglishErrorCode]: "error_message.GSCGameLangSettingNeedEnglishErrorCode",
+  [Enums.GSCGameLangSettingNotSupportErrorCode]: "error_message.GSCGameLangSettingNotSupportErrorCode",
+  [Enums.GSCGameNotSupportFreeRoundErrorCode]: "error_message.GSCGameNotSupportFreeRoundErrorCode",
+  [Enums.GSCWagerAlreadyExistsErrorCode]: "error_message.GSCWagerAlreadyExistsErrorCode",
+  [Enums.GSCWagerAlreadySettledOrCancelErrorCode]: "error_message.GSCWagerAlreadySettledOrCancelErrorCode",
+  [Enums.GSCWagerNotFoundErrorCode]: "error_message.GSCWagerNotFoundErrorCode",
+  [Enums.GSCWagerHasBeenRollbackErrorCode]: "error_message.GSCWagerHasBeenRollbackErrorCode",
+  [Enums.GSCFreeRoundNotFoundErrorCode]: "error_message.GSCFreeRoundNotFoundErrorCode",
+  [Enums.GSCFreeRoundExceedLimitErrorCode]: "error_message.GSCFreeRoundExceedLimitErrorCode",
+  [Enums.UnexpectedSystemErrorCode]: "error_message.UnexpectedSystemErrorCode",
 
   [Enums.P_USER_IS_DISABLE]: "error_message.P_USER_IS_DISABLE",
   [Enums.P_USER_IS_BAN]: "error_message.P_USER_IS_BAN",

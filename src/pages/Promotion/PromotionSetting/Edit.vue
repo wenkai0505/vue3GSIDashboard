@@ -46,7 +46,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { format } from "date-fns"
+
   import { storeToRefs } from "pinia"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { useSearch } from "@/hook/useSearch"
@@ -68,6 +68,8 @@
   import { useEnv } from "src/hook/useEnv"
   import SubPage from "layouts/SubPage/Index.vue"
   import PromotionFreeGame from "@/pages/Promotion/PromotionSetting/component/PromotionFreeGame.vue"
+  import { useCommon } from "@/hook/useCommon"
+
   const promotionStore = usePromotionStore()
   promotionStore.initPromotionItem()
   const { promotionItem: form } = storeToRefs(promotionStore)
@@ -79,6 +81,7 @@
 
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
+  const { genTimeFormat } = useCommon()
 
   const showComponent = ref(false)
 
@@ -103,8 +106,8 @@
         form.value.category = tableData.value.category
         form.value.offer_type = tableData.value.offer_type
         form.value.show = tableData.value.show
-        form.value.start_date = format(new Date(tableData.value.start_date), "yyyy-MM-dd")
-        form.value.end_date = format(new Date(tableData.value.end_date), "yyyy-MM-dd")
+        form.value.start_date = genTimeFormat(new Date(tableData.value.start_date), "yyyy-MM-dd", false)
+        form.value.end_date = genTimeFormat(new Date(tableData.value.end_date), "yyyy-MM-dd", false)
         form.value.allow_same_ip = tableData.value.allow_same_ip
         form.value.auto_payout = tableData.value.auto_payout
         form.value.audit_rate = tableData.value.audit_rate

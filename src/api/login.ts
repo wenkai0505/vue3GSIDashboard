@@ -14,8 +14,11 @@ export type LoginRes = {
   accessToken: string
 }
 
-export const login = (params: LoginData) =>
+export const login = (options?: { agentCode?: string }) => (params: LoginData) =>
   post<LoginRes>("/user/login", params, {
     name: "login",
-    needToken: false
+    needToken: false,
+    headers: {
+      AgentCode: options?.agentCode || undefined
+    }
   })

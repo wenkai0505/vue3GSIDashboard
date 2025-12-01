@@ -54,12 +54,22 @@
   height: 100%;
 }
 
-:deep(.q-textarea .q-field__control) {
-  /* min-height: 156px !important;*/
-  height: 100%;
+:deep(.q-textarea) {
+  .q-field__control {
+    height: 100%;
 
-  textarea {
-    resize: none;
+    &::before {
+      border-color: #DCDFE6;
+    }
+
+    textarea {
+      resize: none;
+    }
+  }
+
+  .q-field__bottom {
+    bottom: 10% !important;
+    color: #909399;
   }
 }
 

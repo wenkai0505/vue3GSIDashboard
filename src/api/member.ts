@@ -17,7 +17,6 @@ import {
 import * as fakeData from "@/api/fakeData/member"
 import { ERROR_CODE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
 
 export const getMemberList = (params: Request.GetMemberList) => {
@@ -304,11 +303,13 @@ export const updateMemberLevelModify = (params: updateMemberLevelModifyBatch) =>
 // }
 
 export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     account: params.memberAccount,
     level_id: params.memberLevel,
-    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -328,11 +329,12 @@ export const getMemberLevelHistoryDetails = async (id: number) => {
 }
 // 會員層級 - 派發清單
 export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRewardList) => {
+  const { genTimeFormat } = useCommon()
   const payload = {
     account: params.memberAccount,
     currency_id: params.currency,
-    start_time: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
-    end_time: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    start_time: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_time: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -381,6 +383,8 @@ export const updateMemberRewardListDistribution = (id: number) => {
 //會員額度調整
 
 export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     account: params.memberAccount,
     type: params.quotaType,
@@ -388,8 +392,8 @@ export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
     currency_id: params.currency,
     trans_code: params.orderNumber,
     wallet_type: params.wallet_type,
-    start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
+    end: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
     offset: params.offset,
     size: params.size
   }
@@ -401,14 +405,16 @@ export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
 }
 
 export const getQuotaExport = async (params: Request.MemberQuotaList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     account: params.memberAccount,
     type: params.quotaType,
     reason_id: params.quotaModifyReason,
     currency_id: params.currency,
     trans_code: params.orderNumber,
-    start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
+    end: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
     offset: params.offset,
     size: params.size
   }
@@ -713,6 +719,7 @@ export const deleteWithdrawSetting = async (params: Request.GetBankSettingItem) 
 // 會員資訊-取款設定 end
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
+  const { genTimeFormat } = useCommon()
   interface TransactionPayload {
     currency_id: number
     payment_type: number
@@ -735,8 +742,8 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     offset: params.offset,
     size: params.size,
     date_type: typeof params.dateType === "string" ? 0 : params.dateType,
-    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
-    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss")
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false)
   }
 
   // if (params.dateType === 1 || params.dateType === 2) {

@@ -6,7 +6,6 @@ import { useCommon } from "@/hook/useCommon"
 import { usePromotionStore } from "@/stores/promotionStore"
 import { useLanguageStore } from "src/stores/languageStore"
 import type { I18nTab } from "@/api/response.type"
-import { format } from "date-fns"
 
 type i18nKeys = keyof I18nTab<undefined>
 const store = usePromotionStore()
@@ -79,8 +78,8 @@ export const getCollaborationReviewList = async (params: Request.CollaborationRe
 
   const payload = {
     currency_id: params.currency,
-    started_at: genTimeFormat(params.start as number, "yyyy-MM-dd"),
-    ended_at: genTimeFormat(params.end as number, "yyyy-MM-dd"),
+    started_at: genTimeFormat(params.start as number, "yyyy-MM-dd", false),
+    ended_at: genTimeFormat(params.end as number, "yyyy-MM-dd", false),
     // status: status,
     // auto_payout: auto_payout,
     member_account: params.memberAccount,

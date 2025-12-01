@@ -104,7 +104,6 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
-  import { format } from "date-fns"
   import { VueDraggableNext } from "vue-draggable-next"
   import { useInvitationBonusStore } from "@/stores/invitationBonusStore"
   import { useLanguageStore } from "@/stores/languageStore"

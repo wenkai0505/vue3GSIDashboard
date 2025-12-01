@@ -61,7 +61,7 @@
                   {{ getGameLabel(props.row.game_type) }}
                 </q-td>
                 <!--熱門 -->
-                <q-td key="hot" :props="props">
+                <!-- <q-td key="hot" :props="props">
                   <q-toggle
                     class="toggle"
                     size="lg"
@@ -72,9 +72,9 @@
                     :true-value="true"
                     @update:model-value="updateProductHots(props.row)"
                   />
-                </q-td>
+                </q-td> -->
                 <!--新 -->
-                <q-td key="newly" :props="props">
+                <!-- <q-td key="newly" :props="props">
                   <q-toggle
                     class="toggle"
                     size="lg"
@@ -85,7 +85,7 @@
                     :true-value="true"
                     @update:model-value="updateProductNewlys(props.row)"
                   />
-                </q-td>
+                </q-td> -->
                 <!--入口開關 -->
                 <q-td key="status" :props="props">
                   <q-toggle
@@ -286,20 +286,20 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "hot",
-        label: t("table_header.hot"),
-        field: "hot",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "newly",
-        label: t("table_header.new"),
-        field: "newly",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "hot",
+      //   label: t("table_header.hot"),
+      //   field: "hot",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "newly",
+      //   label: t("table_header.new"),
+      //   field: "newly",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "status",
         label: t("table_header.personnel_switch"),

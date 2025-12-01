@@ -6,6 +6,8 @@
           <div class="bold h1-bold text-center grey">{{ $t("edit_form.edit_commission_group") }}</div>
         </q-card-section>
         <q-card-section>
+          <AiLanguage class="w-full justify-end mb-4" @applyLanguage="applyLanguage" />
+
           <div class="row col-12 col-sm languageTabsWrapper">
             <div class="col-12">
               <q-tabs
@@ -511,8 +513,9 @@
   import { getCurrencyList } from "@/api/common"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import { useQueryStore } from "@/stores/queryStore"
-  import { format } from "date-fns"
   import type { GetCommissionSettingList } from "@/api/request.type"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const queryStore = useQueryStore()
   const { preciseAdd, preciseSubtract } = useDecimal()
@@ -991,9 +994,10 @@
     formData.rebate_rate_config = formatResult
 
     formData.start_at =
-      format(new Date(dateTimeSelector.from || 0), "yyyy-MM-dd") + " " + (dateTimeSelector.fromHms || "")
+      genTimeFormat(new Date(dateTimeSelector.from || 0), "yyyy-MM-dd", false) + " " + (dateTimeSelector.fromHms || "")
 
-    formData.end_at = format(new Date(dateTimeSelector.to || 0), "yyyy-MM-dd") + " " + (dateTimeSelector.toHms || "")
+    formData.end_at =
+      genTimeFormat(new Date(dateTimeSelector.to || 0), "yyyy-MM-dd", false) + " " + (dateTimeSelector.toHms || "")
     // Keep titles as an array
     /*formData.titles = formData.titles.map((title) => ({
       label: title.label,
@@ -1104,6 +1108,40 @@
   }
   function categorySubStep(category: string) {
     updateCategoryValue(category, preciseSubtract)
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const languageName = language.value.list[language.value?.current].label
+      const firstItemData = formData.titles?.[languageName]
+      if (!firstItemData) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((item: string) => {
+          formData.titles[item] = data[0].translations[item]
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
   }
 </script>
 

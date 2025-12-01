@@ -91,12 +91,12 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
 
-  import { CMS_TYPE } from "src/utils/constants"
-  import type * as Request from "src/api/request.type"
-  import type * as Response from "src/api/response.type"
+  import { CMS_TYPE } from "@/utils/constants"
+  import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { useDialog } from "src/hook/useDialog"
+  import { useDialog } from "@/hook/useDialog"
   import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()

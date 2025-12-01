@@ -94,6 +94,12 @@ export enum Enums {
 
   /** saba */
   SABA_PAGE = 32
+
+  /** betby */
+  // BETBY_PAGE = 34,
+
+  /** lucky */
+  // LUCKY_PAGE = 35
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -129,4 +135,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.AI_AGENT]: "menu.ai_agent",
   [Enums.CHAT_ROOM]: "menu.chat_room",
   [Enums.SABA_PAGE]: "menu.saba_page"
+  // [Enums.BETBY_PAGE]: "menu.betby_page",
+  // [Enums.LUCKY_PAGE]: "menu.lucky_page"
 }

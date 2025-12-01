@@ -211,7 +211,6 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermission } from "@/hook/usePermission"
   import { useLanguageStore } from "@/stores/languageStore"
-  import { format } from "date-fns"
 
   enum BATCH_EDIT_TYPE {
     /** 已選會員異動 */
@@ -222,7 +221,7 @@
   }
 
   const { t } = useI18n()
-  const { enumToArray } = useCommon()
+  const { enumToArray, genTimeFormat } = useCommon()
 
   const queryStore = useQueryStore()
   const { permission } = usePermission()

@@ -2,7 +2,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { MONITORING_TYPE, MONITORING_CYCLE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
-import { format } from "date-fns"
+import { useCommon } from "@/hook/useCommon"
 
 export const getMonitoringSettingList = async (params: Request.GetMonitoringSettingList) => {
   const { id, offset, size } = params
@@ -73,10 +73,12 @@ export const getMonitoringSettingList = async (params: Request.GetMonitoringSett
 }
 //通知紀錄 列表
 export const getNotificationRecordList = (params: Request.GetNotificationRecordList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     monitoring_type: params.monitoringType,
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd", false),
     keyword: params.keyword,
     offset: params.offset,
     size: params.size
@@ -96,10 +98,12 @@ export const getNotificationRecordDetail = (id: number) =>
   )
 //匯出
 export const getNotificationRecordExport = async (params: Request.GetNotificationRecordList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     monitoring_type: params.monitoringType,
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd", false),
     keyword: params.keyword,
     offset: params.offset,
     size: params.size

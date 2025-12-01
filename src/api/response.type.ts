@@ -136,6 +136,8 @@ export type GetSettings = {
   is_bulk_data: number
   agent_code: string
   bo_ai_helper: number
+  payment_deposit_allowed_type?: number[] | string
+  payment_withdraw_allowed_type?: number[] | string
   auto_be_shareholder: number
   auto_be_member_agent: number
   password_error_count: number
@@ -1553,14 +1555,75 @@ export type GatewayItem = {
   agent_count: number
   operational_status: boolean
   logo_image_id: number
+  payment_gateway_name?: string
+  payment_gateway_channel_code?: string
+  payment_method: number
 }
 
 export type GetGatewayList = GatewayItem[]
 
-export type GatewatItemDetail = GatewayItem & {
+export type GatewatItemDetail = {
+  id: number
+  name: string
+  type: number
+  enable: boolean
+  display: boolean
+  deposit: boolean
+  withdraw: boolean
+  currency: number
+  crypto: number
+  remark: string
   master_ids: number[]
   agent_ids: number[]
   support_bank: number[]
+  operational_status: boolean
+  logo_image_id: number
+  payment_gateway_name?: string
+  payment_gateway_channel_code?: string
+  payment_method: number
+  support_method_type: number
+  bank_info: ResponseGatewayBankInfo
+  crypto_info: ResponseGatewayCryptoInfo
+  config: GatewayDetailConfig
+  extra_remark: GatewayExtraItem[]
+}
+
+export type GatewayDetailConfig = {
+  audit_rate: string
+  deposit_max: string
+  deposit_min: string
+  fee_amount: string
+  fee_rate: string
+  fee_type: number
+  quick_amounts: string[]
+  usdt_rate: string
+  withdraw_max: string
+  withdraw_min: string
+  first_deposit_min?: string
+  enable_first_deposit_check?: boolean
+}
+
+export type ResponseGatewayBankInfo = {
+  account: string
+  image_id: number
+  name: string
+}
+
+export type ResponseGatewayCryptoInfo = {
+  chain: string
+  image_id: number
+  wallet_address: string
+}
+
+export type GatewayExtraItem = {
+  id?: number
+  titles?: GatewayExtraTitle[]
+  type?: number
+}
+
+export type GatewayExtraTitle = {
+  lang: string
+  title: string
 }
 
 export type PaymentImage = {
@@ -2618,6 +2681,71 @@ export type GiftQuota = {
   }
 }
 
+export interface Kol {
+  id?: number
+  kolId?: number | string
+  name: string
+  owner_key?: string
+  locale: string
+  timezone: string
+  nationality: string
+  visual: KolVisual
+  life: KolLife
+  content_style: KolContentStyle
+  cadence: KolCadence
+  hard_do_not: KolRestrictions
+  next_post_at?: string
+  preview_image_url?: string
+  thumb?: string
+}
+
+export interface KolVisual {
+  body_info: BodyInfo
+  body_description: string[]
+  clothing_styles: string[]
+  scenes_pref: string[]
+  poses_pref: string[]
+}
+
+export interface BodyInfo {
+  height: number
+  weight: number
+  age: number
+  gender: "female" | "male"
+}
+
+export interface KolLife {
+  traits: string[]
+  speech_style: string[]
+  catchphrases: string[]
+}
+
+export interface KolContentStyle {
+  caption_tones: string[]
+  photo_topics: string[]
+}
+
+export interface KolCadence {
+  lambda_per_day: number
+  quiet_hours: [number, number][]
+}
+
+export interface KolRestrictions {
+  topics: string[]
+  words: string[]
+  guidelines: string
+}
+
+export interface UploadTempResponse {
+  file_id: string
+  file_url: string
+  file_name: string
+  file_size: number
+  content_type: string
+}
+
+export type GetKolsExamples = Kol[]
+
 export type AiKolAccount = {
   kols: {
     account: string
@@ -2896,6 +3024,18 @@ export type GetRiskControl = {
   }[]
 }
 
+export type CryptoExchangeRateItem = {
+  AgentID: number
+  crypto_id: number
+  crypto_name: string
+  currency_id: number
+  currency_name: string
+  enabled: boolean
+  rate: string
+}
+
+export type GetCryptoExchangeRateList = CryptoExchangeRateItem[]
+
 export type GetFreeRoundItem = {
   begin_date?: number
   bonus_code?: string
@@ -2983,6 +3123,77 @@ export type getWarningDetail = {
     limit_value: string
   }
 }
+
+export type GatewaySettingItem = {
+  /**
+   * 渠道預設最高金額限制
+   */
+  max_amount?: string
+  /**
+   * 渠道預設最低金額限制
+   */
+  min_amount?: string
+  /**
+   * 設定名稱
+   */
+  name?: string
+  /**
+   * 商戶渠道號, "default"為預設渠道, 前端忽略不顯示
+   */
+  payment_gateway_channel_code?: string
+  /**
+   * 商戶名稱
+   */
+  payment_gateway_name?: string
+}
+
+export type GetGatewaySetting = GatewaySettingItem[]
+
+export type GatewayMerchantItem = {
+  name: string
+  type: number
+}
+
+export type GetGatewayMerchant = GatewayMerchantItem[]
+
+export type GatewayConnectionItem = {
+  name: string
+  payment_gateway_channel_code: string
+  payment_gateway_name: string
+  type: number
+}
+
+export type GetGatewayConnection = BaseList<GatewayConnectionItem[]>
+
+export type GatewayConfigField = {
+  column_name: string
+  column_type: string
+  default_value: string
+  is_editable: boolean
+  is_required: boolean
+  is_show: boolean
+}
+
+export type GetGatewayConfig = Record<string, GatewayConfigField>
+
+export type GatewayConnectionDetail = {
+  name: string
+  payload: Record<string, any>
+  payment_gateway_channel_code: string
+  payment_gateway_name: string
+  type: number
+}
+
+export type GatewayChannelItem = {
+  code: string
+  currency_id: number
+  is_crypto: boolean
+  max_amount: string
+  min_amount: string
+  name: string
+}
+
+export type GetGatewayChannel = GatewayChannelItem[]
 export type VoiceBotInfoItem = {
   voice_type: string
   language: string
@@ -3018,3 +3229,26 @@ export type GscpBalanceItem = {
 }
 
 export type GetGscpBalance = GscpBalanceItem[]
+
+// ========== AI-KOL API Response Types ==========
+export type PostStatus = "FAILED" | "QUEUED" | "GENERATING" | "READY"
+
+export type AiKolPostItem = {
+  id: number
+  kol_name: string
+  status: PostStatus
+  caption: string
+  image_url: string
+  created_at: string
+  generated_at: string
+  creation_cost_usd: number
+  error_code?: number
+  error_message?: string
+}
+
+export type CreatePostResponse = {
+  post_id: number
+  status: string
+}
+
+export type GetAiKolPosts = AiKolPostItem[]
