@@ -97,6 +97,9 @@ export enum Enums {
 
   /** betby */
   BETBY_PAGE = 34,
+
+  /** lucky */
+  LUCKY_PAGE = 35
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -133,4 +136,5 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.CHAT_ROOM]: "menu.chat_room",
   [Enums.SABA_PAGE]: "menu.saba_page",
   [Enums.BETBY_PAGE]: "menu.betby_page",
+  [Enums.LUCKY_PAGE]: "menu.lucky_page"
 }

@@ -623,6 +623,7 @@ export default {
     "sort_settings": "Cài đặt sắp xếp",
     "saba_page": "โซนซาบะฮ์",
     "betby_page": "โซน Betby",
+    "lucky_page": "โซน Lucky Sport",
     "agent_commission_report": "รายงานค่าคอมมิชชั่นตัวแทน",
     "seo_settings": "การตั้งค่า SEO ที่เกี่ยวข้อง",
     "tracking_code_configuration": "การกำหนดค่าโค้ดติดตาม",

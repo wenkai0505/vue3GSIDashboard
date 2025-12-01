@@ -622,6 +622,7 @@ export default {
     "sort_settings": "إعدادات الفرز",
     "saba_page": "منطقة صباح",
     "betby_page": "منطقة Betby",
+    "lucky_page": "Lucky Sport منطقة",
     "agent_commission_report": "تقرير عمولة الوكيل",
     "seo_settings": "",
     "tracking_code_configuration": "",

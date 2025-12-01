@@ -623,6 +623,7 @@ export default {
     "sort_settings": "Cài đặt sắp xếp",
     "saba_page": "Khu vực Sabah",
     "betby_page": "Khu vực Betby",
+    "lucky_page": "Khu vực Lucky Sport",
     "agent_commission_report": "Báo cáo hoa hồng đại lý",
     "seo_settings": "Cài đặt liên quan đến SEO",
     "tracking_code_configuration": "Cấu hình mã theo dõi",

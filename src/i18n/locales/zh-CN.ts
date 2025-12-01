@@ -623,6 +623,7 @@ export default {
     "sort_settings": "排序设置",
     "saba_page": "沙巴专区",
     "betby_page": "Betby专区",
+    "lucky_page": "Lucky Sport专区",
     "agent_commission_report": "代理佣金报表",
     "seo_settings": "SEO相关设置",
     "tracking_code_configuration": "追踪代码配置",

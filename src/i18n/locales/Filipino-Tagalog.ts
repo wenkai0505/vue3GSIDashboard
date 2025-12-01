@@ -622,6 +622,7 @@ export default {
     "sort_settings": "Sıralama Ayarları",
     "saba_page": "Sabah Zone",
     "betby_page": "Rehiyon ng Betby",
+    "lucky_page": "Rehiyon ng Lucky Sport",
     "agent_commission_report": "",
     "seo_settings": "",
     "tracking_code_configuration": "",

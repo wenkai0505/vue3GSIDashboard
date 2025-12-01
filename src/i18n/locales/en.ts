@@ -623,6 +623,7 @@ export default {
     "sort_settings": "Sort Settings",
     "saba_page": "Saba Page",
     "betby_page": "Betby Page",
+    "lucky_page": "Lucky Sport Page",
     "agent_commission_report": "Agent Commission Report",
     "seo_settings": "SEO Settings",
     "tracking_code_configuration": "Tracking Code Configuration",

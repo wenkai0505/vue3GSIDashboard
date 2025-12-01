@@ -622,6 +622,7 @@ export default {
     "sort_settings": "",
     "saba_page": "Sabah Bölgesi",
     "betby_page": "Betby Bölgesi",
+    "lucky_page": "Lucky Sport Bölgesi",
     "agent_commission_report": "",
     "seo_settings": "",
     "tracking_code_configuration": "",
