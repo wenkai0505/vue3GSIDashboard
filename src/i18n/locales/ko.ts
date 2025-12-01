@@ -468,6 +468,10 @@ export default {
     "permission_setting": "권한 설정",
     "user_action_log": "작업 기록",
     "product": "제품 관리",
+    "generate_kol": "KOL 생성",
+    "my_kol": "내 KOL",
+    "image_features": "이미지 특징",
+    "personality_traits": "성격 특성",
     "product_switch": "제품 스위치",
     "game_entrance_settings": "게임 입장 설정",
     "product_maintenance_settings": "제품 유지보수 설정",
@@ -876,6 +880,7 @@ export default {
     "master_agent_name": "총판 이름",
     "event_name": "이벤트 이름",
     "event_type": "이벤트 유형",
+    "event_plan": "이벤트 계획",
     "distribution_type": "지급 방식",
     "event_time": "이벤트 시간",
     "query_scope": "조회 범위",
@@ -3220,7 +3225,33 @@ export default {
       "management_forbidden_topics": "금지된 주제",
       "management_forbidden_words": "금지된 단어",
       "management_notes": "주의 사항",
-      "management_generate_post": "게시물 생성"
+      "enter_notes": "주의사항 입력…",
+      "management_generate_post": "게시물 생성",
+      "management_basic_settings": "기본 설정",
+      "management_style_traits": "스타일 특성",
+      "management_post_settings": "게시 설정",
+      "management_random_basic_info": "기본 정보 무작위 생성",
+      "management_random_style_traits": "스타일 특성 무작위 생성",
+      "management_random_post_settings": "게시 설정 무작위 생성",
+      "management_random_generate": "무작위 생성",
+      "management_style_tips": "태그가 다양할수록 AI가 KOL의 스타일을 더 정확히 파악합니다.",
+      "management_lifestyle_traits": "생활 특성",
+      "management_content_style": "콘텐츠 스타일",
+      "management_prev_step": "이전",
+      "management_next_step": "다음",
+      "management_post_frequency_settings": "게시 빈도 및 금지 시간 설정",
+      "management_post_hint": "0.4 = 이틀에 한 번 정도, 1.0 = 하루 한 번",
+      "management_topic_restriction": "주제 제한",
+      "management_add_word": "새로운 단어 추가",
+      "management_generateKOL": "KOL 생성",
+      "management_add_forbidden_time": "게시 금지 시간 추가",
+      "error_empty_style": "스타일 특성 - 의상 스타일은 비워둘 수 없습니다",
+      "error_empty_view": "스타일 특성 - 장소 선호는 비워둘 수 없습니다",
+      "error_empty_pos": "스타일 특성 - 포즈 선호는 비워둘 수 없습니다",
+      "error_empty_personality": "생활 특성 - 성격 특성은 비워둘 수 없습니다",
+      "error_empty_speaking": "생활 특성 - 말하기 스타일은 비워둘 수 없습니다",
+      "error_empty_tone": "콘텐츠 스타일 - 문안 톤은 비워둘 수 없습니다",
+      "error_empty_photo": "콘텐츠 스타일 - 사진 주제는 비워둘 수 없습니다"
     }
   },
   "options": {
@@ -3560,5 +3591,14 @@ export default {
       "funny-label": "웃긴 스타일",
       "funny-sample": "운동 30분, 사진 3시간 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "예치금",
+    "lock_period_days": "잠금 기간 (일)",
+    "interest_rate": "이자율",
+    "interest": "이자",
+    "dispatched_count": "원금",
+    "refunded_count": "원금",
+    "refund_time": "환불 시간"
   }
 };

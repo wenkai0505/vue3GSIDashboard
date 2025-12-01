@@ -467,6 +467,10 @@ export default {
     "permission_setting": "অনুমতি সেটিং",
     "user_action_log": "ব্যবহারকারীর কার্যকলাপ লগ",
     "product": "পণ্য",
+    "generate_kol": "KOL 생성",
+    "my_kol": "ကျွနോော့ KOL",
+    "image_features": "ရုပ်သွင်ပြင် အထူးသဖြင့်",
+    "personality_traits": "ကိုယ်ပိုင်လက္ခဏာများ",
     "product_switch": "পণ্যের সুইচ",
     "game_entrance_settings": "গেম প্রবেশ সেটিংস",
     "product_maintenance_settings": "পণ্য রক্ষণাবেক্ষণ সেটিংস",
@@ -873,6 +877,7 @@ export default {
     "master_agent_name": "মাস্টার এজেন্টের নাম",
     "event_name": "ইভেন্টের নাম",
     "event_type": "ইভেন্টের ধরন",
+    "event_plan": "ইভেন্ট পরিকল্পনা",
     "distribution_type": "বিতরণের পদ্ধতি",
     "event_time": "ইভেন্টের সময়",
     "query_scope": "অনুসন্ধানের পরিধি",
@@ -3203,7 +3208,33 @@ export default {
       "management_forbidden_topics": "တားမြစ်ထားသော ချက်ခြင်း",
       "management_forbidden_words": "အသုံးပြုခွင့်မရှိသော စာလုံးများ",
       "management_notes": "သတိပြုရန် များ",
-      "management_generate_post": "ပို့စ် ဖန်တီးပါ"
+      "enter_notes": "သတိထားရန်စာရွက်စာတမ်း ရိုက်ထည့်ပါ…",
+      "management_generate_post": "ပို့စ် ဖန်တီးပါ",
+      "management_basic_settings": "မူလ သတ်မှတ်ချက်",
+      "management_style_traits": "စတိုင် လက္ခဏာများ",
+      "management_post_settings": "ပို့စ် သတ်မှတ်ချက်",
+      "management_random_basic_info": "မူလ အချက်အလက် ရန်မရွေး 생성",
+      "management_random_style_traits": "စတိုင် လက္ခဏာများ ရန်မရွေး 생성",
+      "management_random_post_settings": "ပို့စ် သတ်မှတ်ချက် ရန်မရွေး 생성",
+      "management_random_generate": "ရန်မရွေး生成",
+      "management_style_tips": "KOL ရဲ့ စတိုင်ကို AI က ပိုတိတိကျကျ ဖမ်းယူနိုင်ဖို့ တဂ်တွေ မျိုးစုံထားပါ။",
+      "management_lifestyle_traits": "ဘဝ လက္ခဏာများ",
+      "management_content_style": "အကြောင်းအရာ စတိုင်",
+      "management_prev_step": "ပြီးခဲ့သည့်အဆင့်",
+      "management_next_step": "နောက်အဆင့်",
+      "management_post_frequency_settings": "ပို့စ် အကြိမ်နှုန်းနှင့် တားမြစ်ချိန်အား သတ်မှတ်ခြင်း",
+      "management_post_hint": "0.4 = ၂–၃ ရက်တစ်ကြိမ် ပို့စ်တစ်ခု၊ 1.0 = နေ့တိုင်း တစ်ခု",
+      "management_topic_restriction": "အကြောင်းအရာ ကန့်သတ်ချက်",
+      "management_add_word": "အသစ်သော စကားလုံး ထည့်သွင်းမည်",
+      "management_generateKOL": "KOL ကို生成",
+      "management_add_forbidden_time": "ပို့စ် တားမြစ်ချိန် ပိုပြီး ထည့်ရန်",
+      "error_empty_style": "စတိုင် လက္ခဏာများ - ဖက်ရှင်စတိုင် ချန်ထား၍မရပါ",
+      "error_empty_view": "စတိုင် လက္ခဏာများ - လှည့်ကွက်နှစ်သက်မှု ချန်ထား၍မရပါ",
+      "error_empty_pos": "စတိုင် လက္ခဏာများ - ပုံစံနှစ်သက်မှု ချန်ထား၍မရပါ",
+      "error_empty_personality": "ဘဝ လက္ခဏာများ - ကိုယ်ပိုင်လက္ခဏာ ချန်ထား၍မရပါ",
+      "error_empty_speaking": "ဘဝ လက္ခဏာများ - ပြောနည်းစတိုင် ချန်ထား၍မရပါ",
+      "error_empty_tone": "အကြောင်းအရာ စတိုင် - စာရေးသံသွင်းချက် ချန်ထား၍မရပါ",
+      "error_empty_photo": "အကြောင်းအရာ စတိုင် - ဓာတ်ပုံအကြောင်းအရာ ချန်ထား၍မရပါ"
     }
   },
   "options": {
@@ -3543,5 +3574,14 @@ export default {
       "funny-label": "ဟာသ ပုံစံ",
       "funny-sample": "လေ့ကျင့်ခန်း 30 မိနစ်၊ ဓာတ်ပုံ 3 နာရီ 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "প্রধান পরিমাণ",
+    "lock_period_days": "লক সময় (দিন)",
+    "interest_rate": "সুদের হার",
+    "interest": "সুদ",
+    "dispatched_count": "প্রধান পরিমাণ",
+    "refunded_count": "প্রধান পরিমাণ",
+    "refund_time": "ফেরত সময়"
   }
 };

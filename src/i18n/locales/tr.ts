@@ -467,6 +467,10 @@ export default {
     "permission_setting": "",
     "user_action_log": "",
     "product": "",
+    "generate_kol": "KOL Oluştur",
+    "my_kol": "Benim KOL",
+    "image_features": "Görsel Özellikler",
+    "personality_traits": "Kişilik Özellikleri",
     "product_switch": "",
     "game_entrance_settings": "",
     "product_maintenance_settings": "",
@@ -3129,7 +3133,33 @@ export default {
       "management_forbidden_topics": "Yasak Konular",
       "management_forbidden_words": "Yasaklı Kelimeler",
       "management_notes": "Dikkat Edilecek Hususlar",
-      "management_generate_post": "Gönderi Oluştur"
+      "enter_notes": "Notları girin…",
+      "management_generate_post": "Gönderi Oluştur",
+      "management_basic_settings": "Temel Ayarlar",
+      "management_style_traits": "Stil Özellikleri",
+      "management_post_settings": "Gönderi Ayarları",
+      "management_random_basic_info": "Rastgele Temel Bilgi Üret",
+      "management_random_style_traits": "Stil Özellikleri Rastgele Üret",
+      "management_random_post_settings": "Gönderi Ayarlarını Rastgele Üret",
+      "management_random_generate": "Rastgele Üret",
+      "management_style_tips": "टैग जितने अधिक विविध होंगे, AI उतनी ही सटीकता से KOL की शैली को समझ पाएगा।",
+      "management_lifestyle_traits": "Hayat Özellikleri",
+      "management_content_style": "İçerik Stili",
+      "management_prev_step": "Önceki Adım",
+      "management_next_step": "Sonraki Adım",
+      "management_post_frequency_settings": "Gönderi Sıklığı ve Yasaklı Zaman Ayarları",
+      "management_post_hint": "0.4 = 2–3 günde bir gönderi; 1.0 = Her gün gönderi",
+      "management_topic_restriction": "Konu Kısıtlamaları",
+      "management_add_word": "Yeni Kelime Ekle",
+      "management_generateKOL": "KOL Oluştur",
+      "management_add_forbidden_time": "Paylaşıma Yasak Süre Ekle",
+      "error_empty_style": "Stil Özellikleri - Giyim stili boş bırakılamaz",
+      "error_empty_view": "Stil Özellikleri - Sahne tercihi boş bırakılamaz",
+      "error_empty_pos": "Stil Özellikleri - Poz tercihi boş bırakılamaz",
+      "error_empty_personality": "Hayat Özellikleri - Kişilik özellikleri boş bırakılamaz",
+      "error_empty_speaking": "Hayat Özellikleri - Konuşma tarzı boş bırakılamaz",
+      "error_empty_tone": "İçerik Stili - Metin tonu boş bırakılamaz",
+      "error_empty_photo": "İçerik Stili - Fotoğraf teması boş bırakılamaz"
     }
   },
   "options": {
@@ -3469,5 +3499,6 @@ export default {
       "funny-label": "Komik Stil",
       "funny-sample": "30 dk spor, 3 saat fotoğraf 🤣"
     }
-  }
+  },
+  "interest_treasure": {}
 };

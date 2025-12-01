@@ -7,7 +7,7 @@ export const getBaseUrl = (): string => {
 }
 
 // --- 內部工具：加密與簽名 ---
-const bufferToHex = (buffer: ArrayBuffer): string => {
+export const bufferToHex = (buffer: ArrayBuffer): string => {
   return Array.from(new Uint8Array(buffer))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("")

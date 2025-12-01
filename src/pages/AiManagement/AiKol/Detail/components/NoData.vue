@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full flex flex-col justify-center items-center">
+  <div class="w-full flex-1 flex flex-col justify-center items-center">
     <div class="flex flex-col justify-center items-center gap-5">
       <img :src="svgImg('no-data')" alt="No Data" />
       <p class="font-[NotoSansTC] font-bold text-[.875rem] leading-[1.0625rem] text-[#858585]">

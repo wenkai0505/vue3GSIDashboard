@@ -467,6 +467,10 @@ export default {
     "permission_setting": "Configuración de permisos",
     "user_action_log": "Registro de acciones de usuario",
     "product": "Producto",
+    "generate_kol": "Generar KOL",
+    "my_kol": "Mi KOL",
+    "image_features": "Características de imagen",
+    "personality_traits": "Rasgos de personalidad",
     "product_switch": "Cambio de Producto",
     "game_entrance_settings": "Configuración de entrada al juego",
     "product_maintenance_settings": "Configuración del mantenimiento del producto",
@@ -873,6 +877,7 @@ export default {
     "master_agent_name": "Nombre del Agente Maestro",
     "event_name": "Nombre del Evento",
     "event_type": "Tipo de Evento",
+    "event_plan": "Plan de Evento",
     "distribution_type": "Método de Distribución",
     "event_time": "Hora del Evento",
     "query_scope": "Alcance de la Consulta",
@@ -3206,7 +3211,33 @@ export default {
       "management_forbidden_topics": "Temas prohibidos",
       "management_forbidden_words": "Palabras prohibidas",
       "management_notes": "Precauciones",
-      "management_generate_post": "Generar publicación"
+      "enter_notes": "Ingresar notas…",
+      "management_generate_post": "Generar publicación",
+      "management_basic_settings": "Configuración básica",
+      "management_style_traits": "Rasgos de estilo",
+      "management_post_settings": "Configuración de publicación",
+      "management_random_basic_info": "Generar información básica aleatoria",
+      "management_random_style_traits": "Generar rasgos de estilo aleatoriamente",
+      "management_random_post_settings": "Generar configuración de publicación aleatoriamente",
+      "management_random_generate": "Generar aleatoriamente",
+      "management_style_tips": "Cuanto más diversos sean los tags, mejor podrá la IA captar el estilo del KOL.",
+      "management_lifestyle_traits": "Rasgos de vida",
+      "management_content_style": "Estilo de contenido",
+      "management_prev_step": "Anterior",
+      "management_next_step": "Siguiente",
+      "management_post_frequency_settings": "Pfrecuencia de publicación y horarios restringidos",
+      "management_post_hint": "0.4 = Una publicación cada 2–3 días; 1.0 = Una al día",
+      "management_topic_restriction": "Restricciones de temas",
+      "management_add_word": "Añadir nuevo vocabulario",
+      "management_generateKOL": "Generar KOL",
+      "management_add_forbidden_time": "Añadir más periodos de restricción de publicación",
+      "error_empty_style": "Características de estilo - El estilo de vestimenta no puede estar vacío",
+      "error_empty_view": "Características de estilo - La preferencia de escenario no puede estar vacía",
+      "error_empty_pos": "Características de estilo - La preferencia de pose no puede estar vacía",
+      "error_empty_personality": "Características de vida - Los rasgos de personalidad no pueden estar vacíos",
+      "error_empty_speaking": "Características de vida - El estilo de habla no puede estar vacío",
+      "error_empty_tone": "Estilo de contenido - El tono del copy no puede estar vacío",
+      "error_empty_photo": "Estilo de contenido - El tema de la foto no puede estar vacío"
     }
   },
   "options": {
@@ -3546,5 +3577,14 @@ export default {
       "funny-label": "Estilo divertido",
       "funny-sample": "Gym 30 min, fotos 3 h 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Monto del Depósito",
+    "lock_period_days": "Período de Bloqueo (Días)",
+    "interest_rate": "Tasa de Interés",
+    "interest": "Interés",
+    "dispatched_count": "Monto Principal",
+    "refunded_count": "Monto Principal",
+    "refund_time": "Tiempo de Reembolso"
   }
 };

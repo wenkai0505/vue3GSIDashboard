@@ -468,6 +468,10 @@ export default {
     "permission_setting": "Cài đặt quyền",
     "user_action_log": "Nhật ký hành động của người dùng",
     "product": "Sản phẩm",
+    "generate_kol": "Tạo KOL",
+    "my_kol": "KOL của tôi",
+    "image_features": "Đặc trưng hình ảnh",
+    "personality_traits": "Đặc điểm tính cách",
     "product_switch": "Chuyển đổi sản phẩm",
     "game_entrance_settings": "Cài đặt lối vào trò chơi",
     "product_maintenance_settings": "Cài đặt bảo trì sản phẩm",
@@ -876,6 +880,7 @@ export default {
     "master_agent_name": "Tên đại lý chính",
     "event_name": "Tên sự kiện",
     "event_type": "Loại sự kiện",
+    "event_plan": "Kế hoạch sự kiện",
     "distribution_type": "Phương thức phân phối",
     "event_time": "Thời gian sự kiện",
     "query_scope": "Phạm vi truy vấn",
@@ -2941,7 +2946,7 @@ export default {
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
     "INVALID_PAYLOAD": "Tải không hợp lệ",
-    "RECORD_NOT_EXISTS": "Không có hồ sơ nào tồn tại.",
+    "RECORD_NOT_EXISTS": "Bản ghi không tồn tại.",
     "INVALID_TOKEN": "Mã thông báo không hợp lệ",
     "RESOURCE_LOCKED": "Tài nguyên bị khóa",
     "INTERNAL_SERVER_ERROR": "Lỗi nội bộ máy chủ",
@@ -3220,7 +3225,33 @@ export default {
       "management_forbidden_topics": "Chủ đề bị cấm",
       "management_forbidden_words": "Từ ngữ bị cấm",
       "management_notes": "Lưu ý",
-      "management_generate_post": "Tạo bài viết"
+      "enter_notes": "Nhập lưu ý…",
+      "management_generate_post": "Tạo bài viết",
+      "management_basic_settings": "Cài đặt cơ bản",
+      "management_style_traits": "Đặc điểm phong cách",
+      "management_post_settings": "Cài đặt bài đăng",
+      "management_random_basic_info": "Tạo ngẫu nhiên thông tin cơ bản",
+      "management_random_style_traits": "Tạo ngẫu nhiên đặc điểm phong cách",
+      "management_random_post_settings": "Tạo ngẫu nhiên cài đặt bài đăng",
+      "management_random_generate": "Tạo ngẫu nhiên",
+      "management_style_tips": "Tag càng đa dạng, AI càng nắm bắt chính xác phong cách của KOL.",
+      "management_lifestyle_traits": "Đặc điểm lối sống",
+      "management_content_style": "Phong cách nội dung",
+      "management_prev_step": "Bước trước",
+      "management_next_step": "Bước tiếp theo",
+      "management_post_frequency_settings": "Cài đặt tần suất đăng và khung giờ cấm đăng",
+      "management_post_hint": "0.4 = 2–3 ngày đăng 1 bài, 1.0 = đăng mỗi ngày",
+      "management_topic_restriction": "Hạn chế chủ đề",
+      "management_add_word": "Thêm từ vựng mới",
+      "management_generateKOL": "KOL tạo",
+      "management_add_forbidden_time": "Thêm khung giờ cấm đăng bài",
+      "error_empty_style": "Đặc điểm phong cách - Phong cách trang phục không được để trống",
+      "error_empty_view": "Đặc điểm phong cách - Sở thích bối cảnh không được để trống",
+      "error_empty_pos": "Đặc điểm phong cách - Sở thích tư thế không được để trống",
+      "error_empty_personality": "Đặc điểm lối sống - Tính cách không được để trống",
+      "error_empty_speaking": "Đặc điểm lối sống - Phong cách nói không được để trống",
+      "error_empty_tone": "Phong cách nội dung - Giọng văn không được để trống",
+      "error_empty_photo": "Phong cách nội dung - Chủ đề ảnh không được để trống"
     }
   },
   "options": {
@@ -3560,5 +3591,14 @@ export default {
       "funny-label": "Phong cách hài hước",
       "funny-sample": "Tập gym 30 phút, chụp hình 3 tiếng 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Số tiền gửi",
+    "lock_period_days": "Thời gian khóa (ngày)",
+    "interest_rate": "Lãi suất",
+    "interest": "Lãi suất",
+    "dispatched_count": "Số tiền gốc",
+    "refunded_count": "Số tiền gốc",
+    "refund_time": "Thời gian hoàn tiền"
   }
 };

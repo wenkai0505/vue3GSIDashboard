@@ -468,6 +468,10 @@ export default {
     "permission_setting": "",
     "user_action_log": "",
     "product": "",
+    "generate_kol": "Create KOL",
+    "my_kol": "My KOL",
+    "image_features": "Image Characteristics",
+    "personality_traits": "Personality Characteristics",
     "product_switch": "",
     "game_entrance_settings": "",
     "product_maintenance_settings": "",
@@ -876,6 +880,7 @@ export default {
     "master_agent_name": "",
     "event_name": "",
     "event_type": "",
+    "event_plan": "Event Planning",
     "distribution_type": "",
     "event_time": "",
     "query_scope": "",
@@ -3220,7 +3225,33 @@ export default {
       "management_forbidden_topics": "Restricted Topics",
       "management_forbidden_words": "Restricted Vocabulary",
       "management_notes": "Important Notes",
-      "management_generate_post": "Create Post"
+      "enter_notes": "Please enter the notes…",
+      "management_generate_post": "Create Post",
+      "management_basic_settings": "Basic Configuration",
+      "management_style_traits": "Style Characteristics",
+      "management_post_settings": "Posting Settings",
+      "management_random_basic_info": "Generate Basic Info Randomly",
+      "management_random_style_traits": "Generate Style Traits Randomly",
+      "management_random_post_settings": "Generate Post Settings Randomly",
+      "management_random_generate": "Randomly Generate",
+      "management_style_tips": "The more diverse your tags are, the more accurately the AI can understand a KOL’s unique style.",
+      "management_lifestyle_traits": "Life Characteristics",
+      "management_content_style": "Content Style",
+      "management_prev_step": "Previous Step",
+      "management_next_step": "Next Step",
+      "management_post_frequency_settings": "Post frequency and restricted hours settings",
+      "management_post_hint": "0.4 = About one post every 2–3 days; 1.0 = One post daily",
+      "management_topic_restriction": "Topic Limitations",
+      "management_add_word": "Add new term",
+      "management_generateKOL": "Create KOL",
+      "management_add_forbidden_time": "Add more restricted posting periods",
+      "error_empty_style": "Style traits – Clothing style must not be empty",
+      "error_empty_view": "Style traits – Scene preference must not be empty",
+      "error_empty_pos": "Style traits – Pose preference must not be empty",
+      "error_empty_personality": "Life traits – personality traits must not be empty",
+      "error_empty_speaking": "Life traits – speaking style must not be empty",
+      "error_empty_tone": "Content style – copy tone must not be empty",
+      "error_empty_photo": "Content style – photo theme must not be empty"
     }
   },
   "options": {
@@ -3560,5 +3591,14 @@ export default {
       "funny-label": "Comedic Style",
       "funny-sample": "Workout for 30 minutes, photoshoot for 3 hours 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Amount Deposited",
+    "lock_period_days": "Lock Duration (Days)",
+    "interest_rate": "Rate of Interest",
+    "interest": "Earned Interest",
+    "dispatched_count": "Amount of Principal",
+    "refunded_count": "Amount of Principal",
+    "refund_time": "Time of Refund"
   }
 };

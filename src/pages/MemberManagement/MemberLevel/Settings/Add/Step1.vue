@@ -3,6 +3,8 @@
     <q-card-section>
       <div class="row q-col-gutter-lg">
         <div class="row col-12 languageTabsWrapper">
+          <AiLanguage class="mb-4 w-full justify-end" @applyLanguage="applyLanguage" />
+
           <div class="col-12">
             <q-tabs
               v-model="language.current"
@@ -119,6 +121,9 @@
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useSiteStore } from "@/stores/siteStore"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
+
   const $q = useQuasar()
   const { t } = useI18n()
   const { enumToArray } = useCommon()
@@ -199,6 +204,39 @@
     }
     await memberLevelStore.initCurrencyValue()
     nextPrevStep(true)
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const firstItemData = form.value.titles[language.current]
+      if (!firstItemData) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((key) => {
+          form.value.titles[key as keyof typeof form.value.titles] = data[0].translations[key]
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
   }
 
   onMounted(() => {

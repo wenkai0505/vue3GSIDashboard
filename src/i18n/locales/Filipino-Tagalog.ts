@@ -467,6 +467,10 @@ export default {
     "permission_setting": "",
     "user_action_log": "",
     "product": "",
+    "generate_kol": "Generate KOL",
+    "my_kol": "My KOL",
+    "image_features": "Image Features",
+    "personality_traits": "Personality Traits",
     "product_switch": "",
     "game_entrance_settings": "",
     "product_maintenance_settings": "",
@@ -873,6 +877,7 @@ export default {
     "master_agent_name": "",
     "event_name": "",
     "event_type": "",
+    "event_plan": "Plano ng Kaganapan",
     "distribution_type": "",
     "event_time": "",
     "query_scope": "",
@@ -3172,7 +3177,33 @@ export default {
       "management_forbidden_topics": "Ipinagbabawal na Paksa",
       "management_forbidden_words": "Ipinagbabawal na mga salita",
       "management_notes": "Paalaala",
-      "management_generate_post": "Gumawa ng Post"
+      "enter_notes": "Enter notes…",
+      "management_generate_post": "Gumawa ng Post",
+      "management_basic_settings": "Basic Settings",
+      "management_style_traits": "Style Traits",
+      "management_post_settings": "Post Settings",
+      "management_random_basic_info": "Randomize Basic Info",
+      "management_random_style_traits": "Randomize Style Traits",
+      "management_random_post_settings": "Randomize Post Settings",
+      "management_random_generate": "Random Generate",
+      "management_style_tips": "كلما كانت العلامات أكثر تنوعًا، كان بإمكان الذكاء الاصطناعي فهم أسلوب الـ KOL بدقة أكبر.",
+      "management_lifestyle_traits": "Life Traits",
+      "management_content_style": "Content Style",
+      "management_prev_step": "Previous",
+      "management_next_step": "Next",
+      "management_post_frequency_settings": "Post Frequency & Restricted Time Settings",
+      "management_post_hint": "0.4 = One post every 2–3 days; 1.0 = Post daily",
+      "management_topic_restriction": "Topic Restrictions",
+      "management_add_word": "Add New Vocabulary",
+      "management_generateKOL": "Generate KOL",
+      "management_add_forbidden_time": "Add Restricted Posting Time",
+      "error_empty_style": "Style Traits - Clothing style must not be empty",
+      "error_empty_view": "Style Traits - Scene preference must not be empty",
+      "error_empty_pos": "Style Traits - Pose preference must not be empty",
+      "error_empty_personality": "Life Traits - Personality traits must not be empty",
+      "error_empty_speaking": "Life Traits - Speaking style must not be empty",
+      "error_empty_tone": "Content Style - Copy tone must not be empty",
+      "error_empty_photo": "Content Style - Photo theme must not be empty"
     }
   },
   "options": {
@@ -3512,5 +3543,14 @@ export default {
       "funny-label": "Funny Style",
       "funny-sample": "Gym 30 minutes, photo 3 hours 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Halaga ng Deposito",
+    "lock_period_days": "Tagal ng Pagkaka-lock",
+    "interest_rate": "Rate ng Interes",
+    "interest": "Interes",
+    "dispatched_count": "Halaga ng Punong Suma",
+    "refunded_count": "Halaga ng Punong Suma",
+    "refund_time": "Oras ng Refund"
   }
 };

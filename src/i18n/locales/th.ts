@@ -468,6 +468,10 @@ export default {
     "permission_setting": "การตั้งค่าการอนุญาต",
     "user_action_log": "บันทึกการดำเนินการของผู้ใช้",
     "product": "ผลิตภัณฑ์",
+    "generate_kol": "KOL สร้าง",
+    "my_kol": "KOL ของฉัน",
+    "image_features": "ลักษณะภาพลักษณ์",
+    "personality_traits": "ลักษณะบุคลิกภาพ",
     "product_switch": "สวิตช์ผลิตภัณฑ์",
     "game_entrance_settings": "การตั้งค่าการเข้าเกม",
     "product_maintenance_settings": "การตั้งค่าการบำรุงรักษาผลิตภัณฑ์",
@@ -876,6 +880,7 @@ export default {
     "master_agent_name": "ชื่อตัวแทนหลัก",
     "event_name": "ชื่อกิจกรรม",
     "event_type": "ประเภทเหตุการณ์",
+    "event_plan": "แผนกิจกรรม",
     "distribution_type": "วิธีการจัดจำหน่าย",
     "event_time": "เวลากิจกรรม",
     "query_scope": "ขอบเขตการค้นหา",
@@ -3220,7 +3225,33 @@ export default {
       "management_forbidden_topics": "หัวข้อที่ห้ามพูดถึง",
       "management_forbidden_words": "คำศัพท์ต้องห้าม",
       "management_notes": "ข้อควรระวัง",
-      "management_generate_post": "สร้างโพสต์"
+      "enter_notes": "กรอกข้อควรระวัง…",
+      "management_generate_post": "สร้างโพสต์",
+      "management_basic_settings": "การตั้งค่าพื้นฐาน",
+      "management_style_traits": "ลักษณะสไตล์",
+      "management_post_settings": "การตั้งค่าโพสต์",
+      "management_random_basic_info": "สุ่มสร้างข้อมูลพื้นฐาน",
+      "management_random_style_traits": "สุ่มสร้างลักษณะสไตล์",
+      "management_random_post_settings": "สุ่มสร้างการตั้งค่าโพสต์",
+      "management_random_generate": "สุ่ม生成",
+      "management_style_tips": "ตั้งค่าแท็กให้หลากหลาย ยิ่งช่วยให้ AI จับสไตล์ของ KOL ได้แม่นยำขึ้น",
+      "management_lifestyle_traits": "ลักษณะไลฟ์สไตล์",
+      "management_content_style": "สไตล์คอนเทนต์",
+      "management_prev_step": "ย้อนกลับ",
+      "management_next_step": "ถัดไป",
+      "management_post_frequency_settings": "ความถี่ในการโพสต์และช่วงเวลาห้ามโพสต์",
+      "management_post_hint": "0.4 = สองสามวันโพสต์ครั้ง, 1.0 = โพสต์ทุกวัน",
+      "management_topic_restriction": "ข้อจำกัดหัวข้อ",
+      "management_add_word": "เพิ่มคำศัพท์ใหม่",
+      "management_generateKOL": "KOL สร้าง",
+      "management_add_forbidden_time": "เพิ่มช่วงเวลาห้ามโพสต์",
+      "error_empty_style": "คุณลักษณะสไตล์ - ห้ามปล่อยสไตล์การแต่งกายว่างเปล่า",
+      "error_empty_view": "คุณลักษณะสไตล์ - ห้ามปล่อยความชอบฉากว่างเปล่า",
+      "error_empty_pos": "คุณลักษณะสไตล์ - ห้ามปล่อยท่าทางที่ชอบว่างเปล่า",
+      "error_empty_personality": "คุณลักษณะไลฟ์สไตล์ - ห้ามปล่อยคุณลักษณะบุคลิกว่างเปล่า",
+      "error_empty_speaking": "คุณลักษณะไลฟ์สไตล์ - ห้ามปล่อยสไตล์การพูดว่างเปล่า",
+      "error_empty_tone": "สไตล์คอนเทนต์ - โทนข้อความห้ามว่างเปล่า",
+      "error_empty_photo": "สไตล์คอนเทนต์ - หัวข้อภาพถ่ายห้ามว่างเปล่า"
     }
   },
   "options": {
@@ -3560,5 +3591,14 @@ export default {
       "funny-label": "สายตลก",
       "funny-sample": "ออกกำลังกาย 30 นาที ถ่ายรูป 3 ชั่วโมง 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "จำนวนเงินฝาก",
+    "lock_period_days": "ระยะเวลาการล็อค (วัน)",
+    "interest_rate": "อัตราดอกเบี้ย",
+    "interest": "ดอกเบี้ย",
+    "dispatched_count": "จำนวนเงินต้น",
+    "refunded_count": "จำนวนเงินต้น",
+    "refund_time": "เวลาคืนเงิน"
   }
 };

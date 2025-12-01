@@ -43,7 +43,11 @@
     list: [
       {
         routerName: "AiKolGenerate",
-        i18nKey: "KOL生成"
+        i18nKey: "menu.generate_kol"
+      },
+      {
+        routerName: "MyKols",
+        i18nKey: "menu.my_kol"
       },
       // {
       //   routerName: "AiKolOverview",

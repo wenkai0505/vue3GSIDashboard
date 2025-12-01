@@ -467,6 +467,10 @@ export default {
     "permission_setting": "अनुमति सेटिंग",
     "user_action_log": "उपयोगकर्ता क्रिया लॉग",
     "product": "उत्पाद",
+    "generate_kol": "KOL生成",
+    "my_kol": "मेरा KOL",
+    "image_features": "छवि विशेषताएँ",
+    "personality_traits": "व्यक्तित्व विशेषताएँ",
     "product_switch": "उत्पाद स्विच",
     "game_entrance_settings": "खेल प्रवेश सेटिंग्स",
     "product_maintenance_settings": "उत्पाद अनुरक्षण सेटिंग्स",
@@ -3125,7 +3129,33 @@ export default {
       "management_forbidden_topics": "प्रतिबंधित विषय",
       "management_forbidden_words": "प्रतिबंधित शब्द",
       "management_notes": "सावधानियाँ",
-      "management_generate_post": "पोस्ट बनाएँ"
+      "enter_notes": "नोट दर्ज करें…",
+      "management_generate_post": "पोस्ट बनाएँ",
+      "management_basic_settings": "मूल सेटिंग्स",
+      "management_style_traits": "शैली विशेषताएँ",
+      "management_post_settings": "पोस्ट सेटिंग्स",
+      "management_random_basic_info": "मूल जानकारी यादृच्छिक生成",
+      "management_random_style_traits": "शैली特性 यादृच्छिक生成",
+      "management_random_post_settings": "पोस्ट सेटिंग्स यादृच्छिक生成",
+      "management_random_generate": "यादृच्छिक生成",
+      "management_style_tips": "KOL ရဲ့ စတိုင်ကို AI က ပိုတိတိကျကျ ဖမ်းယူနိုင်ဖို့ တဂ်တွေ မျိုးစုံထားပါ။",
+      "management_lifestyle_traits": "जीवन विशेषताएँ",
+      "management_content_style": "कंटेंट शैली",
+      "management_prev_step": "पिछला चरण",
+      "management_next_step": "अगला चरण",
+      "management_post_frequency_settings": "पोस्ट आवृत्ति व प्रतिबंधित समय設定",
+      "management_post_hint": "0.4 = हर 2–3 दिन एक पोस्ट; 1.0 = रोज एक पोस्ट",
+      "management_topic_restriction": "विषय प्रतिबंध",
+      "management_add_word": "नया शब्द जोड़ें",
+      "management_generateKOL": "केओएल生成",
+      "management_add_forbidden_time": "प्रतिबंधित पोस्ट समय जोड़ें",
+      "error_empty_style": "शैली विशेषताएँ - परिधान शैली खाली नहीं हो सकती",
+      "error_empty_view": "शैली विशेषताएँ - दृश्य प्राथमिकता खाली नहीं हो सकती",
+      "error_empty_pos": "शैली विशेषताएँ - पोज़ पसंद खाली नहीं हो सकती",
+      "error_empty_personality": "जीवन विशेषताएँ - व्यक्तित्व गुण खाली नहीं हो सकते",
+      "error_empty_speaking": "जीवन विशेषताएँ - बोलने की शैली खाली नहीं हो सकती",
+      "error_empty_tone": "कंटेंट शैली - कॉपी टोन खाली नहीं हो सकता",
+      "error_empty_photo": "कंटेंट शैली - फ़ोटो थीम खाली नहीं हो सकता"
     }
   },
   "options": {
@@ -3465,5 +3495,6 @@ export default {
       "funny-label": "मजेदार शैली",
       "funny-sample": "जिम ३० मिनट, फोटो ३ घंटे 🤣"
     }
-  }
+  },
+  "interest_treasure": {}
 };

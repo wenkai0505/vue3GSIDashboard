@@ -20,7 +20,11 @@
             </q-card-section>
             <!-- 會員端標題 -->
             <q-card-section>
-              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.display_title") }}</h3>
+              <div class="row items-center">
+                <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.display_title") }}</h3>
+                <AiLanguage class="ml-4" @applyLanguage="applyLanguage" />
+              </div>
+
               <div class="row items-center q-gutter-md">
                 <div v-for="item in Object.keys(cmsForm.setting.lang).sort()" :key="item">
                   <span>{{ item }}</span>
@@ -153,6 +157,8 @@
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -200,6 +206,42 @@
       return
     }
     handleAddCmsItem(backRouteName)
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const firstItemData = Object.keys(cmsForm.value.setting.lang)
+        .sort()
+        .map((item) => cmsForm.value.setting.lang[item as LANGUAGE_TYPE.Enums])
+        .find((item) => !!item)
+      if (!firstItemData) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((item) => {
+          cmsForm.value.setting.lang[item as LANGUAGE_TYPE.Enums] = data[0].translations[item]
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
   }
 
   onMounted(() => {

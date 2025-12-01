@@ -467,6 +467,10 @@ export default {
     "permission_setting": "إعدادات الصلاحيات",
     "user_action_log": "سجل أنشطة المستخدم",
     "product": "المنتجات",
+    "generate_kol": "إنشاء KOL",
+    "my_kol": "KOL الخاص بي",
+    "image_features": "الملامح الصورية",
+    "personality_traits": "سمات الشخصية",
     "product_switch": "تبديل المنتجات",
     "game_entrance_settings": "إعدادات دخول اللعبة",
     "product_maintenance_settings": "إعدادات صيانة المنتجات",
@@ -3164,7 +3168,33 @@ export default {
       "management_forbidden_topics": "المواضيع المحظورة",
       "management_forbidden_words": "الكلمات المحظورة",
       "management_notes": "ملاحظات مهمة",
-      "management_generate_post": "إنشاء منشور"
+      "enter_notes": "أدخل الملاحظات…",
+      "management_generate_post": "إنشاء منشور",
+      "management_basic_settings": "الإعدادات الأساسية",
+      "management_style_traits": "سمات الأسلوب",
+      "management_post_settings": "إعدادات النشر",
+      "management_random_basic_info": "توليد المعلومات الأساسية عشوائيًا",
+      "management_random_style_traits": "توليد سمات الأسلوب عشوائيًا",
+      "management_random_post_settings": "توليد إعدادات النشر عشوائيًا",
+      "management_random_generate": "توليد عشوائيًا",
+      "management_style_tips": "Etiketler ne kadar çeşitli olursa, yapay zeka KOL’ün stilini o kadar doğru kavrar.",
+      "management_lifestyle_traits": "سمات الحياة",
+      "management_content_style": "أسلوب المحتوى",
+      "management_prev_step": "الخطوة السابقة",
+      "management_next_step": "الخطوة التالية",
+      "management_post_frequency_settings": "إعدادات تكرار النشر والفترات المحظورة",
+      "management_post_hint": "0.4 = منشور كل يومين أو ثلاثة؛ 1.0 = منشور يوميًا",
+      "management_topic_restriction": "قيود الموضوع",
+      "management_add_word": "إضافة مفردات جديدة",
+      "management_generateKOL": "إنشاء KOL",
+      "management_add_forbidden_time": "إضافة فترات نشر محظورة",
+      "error_empty_style": "سمات الأسلوب - لا يمكن أن يكون نمط الملابس فارغًا",
+      "error_empty_view": "سمات الأسلوب - لا يمكن ترك تفضيل المشهد فارغًا",
+      "error_empty_pos": "سمات الأسلوب - لا يمكن أن يكون تفضيل الوضعية فارغًا",
+      "error_empty_personality": "سمات الحياة - لا يمكن أن تكون سمات الشخصية فارغة",
+      "error_empty_speaking": "سمات الحياة - لا يمكن ترك أسلوب الكلام فارغًا",
+      "error_empty_tone": "أسلوب المحتوى - لا يمكن أن تكون نبرة النص فارغة",
+      "error_empty_photo": "أسلوب المحتوى - لا يمكن أن يكون موضوع الصورة فارغًا"
     }
   },
   "options": {
@@ -3504,5 +3534,6 @@ export default {
       "funny-label": "أسلوب فكاهي",
       "funny-sample": "تمارين 30 دقيقة، تصوير 3 ساعات 🤣"
     }
-  }
+  },
+  "interest_treasure": {}
 };

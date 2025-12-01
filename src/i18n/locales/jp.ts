@@ -468,6 +468,10 @@ export default {
     "permission_setting": "権限設定",
     "user_action_log": "操作履歴",
     "product": "製品管理",
+    "generate_kol": "KOL生成",
+    "my_kol": "私のKOL",
+    "image_features": "イメージ特徴",
+    "personality_traits": "人格特性",
     "product_switch": "製品のオンオフ",
     "game_entrance_settings": "ゲーム入口設定",
     "product_maintenance_settings": "製品メンテナンス設定",
@@ -876,6 +880,7 @@ export default {
     "master_agent_name": "総代理名",
     "event_name": "イベント名",
     "event_type": "イベントタイプ",
+    "event_plan": "イベントプラン",
     "distribution_type": "配布方法",
     "event_time": "イベント時間",
     "query_scope": "クエリ範囲",
@@ -3220,7 +3225,33 @@ export default {
       "management_forbidden_topics": "禁止トピック",
       "management_forbidden_words": "禁止語彙",
       "management_notes": "注意事項",
-      "management_generate_post": "投稿を生成"
+      "enter_notes": "注意事項を入力…",
+      "management_generate_post": "投稿を生成",
+      "management_basic_settings": "基本設定",
+      "management_style_traits": "スタイル特性",
+      "management_post_settings": "投稿設定",
+      "management_random_basic_info": "基本情報をランダム生成",
+      "management_random_style_traits": "スタイル特性をランダム生成",
+      "management_random_post_settings": "投稿設定をランダム生成",
+      "management_random_generate": "ランダム生成",
+      "management_style_tips": "タグが多様であればあるほど、AI は KOL のスタイルをより正確に把握できます。",
+      "management_lifestyle_traits": "生活特性",
+      "management_content_style": "コンテンツスタイル",
+      "management_prev_step": "前へ",
+      "management_next_step": "次へ",
+      "management_post_frequency_settings": "投稿頻度と禁止時間の設定",
+      "management_post_hint": "0.4＝2〜3日に1回投稿、1.0＝毎日投稿",
+      "management_topic_restriction": "話題制限",
+      "management_add_word": "新しい語彙を追加",
+      "management_generateKOL": "KOLを生成",
+      "management_add_forbidden_time": "禁止投稿時間を追加",
+      "error_empty_style": "スタイル特性 - ファッションスタイルは必須です",
+      "error_empty_view": "スタイル特性 - シーンの好みは必須です",
+      "error_empty_pos": "スタイル特性 - ポーズの好みは必須です",
+      "error_empty_personality": "生活特性 - 性格特性は必須です",
+      "error_empty_speaking": "生活特性 - 話し方スタイルは必須です",
+      "error_empty_tone": "コンテンツスタイル - 文案トーンは必須です",
+      "error_empty_photo": "コンテンツスタイル - 写真テーマは必須です"
     }
   },
   "options": {
@@ -3560,5 +3591,14 @@ export default {
       "funny-label": "おもしろ系",
       "funny-sample": "30分運動して3時間撮影🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "預金額",
+    "lock_period_days": "ロック期間（日）",
+    "interest_rate": "金利",
+    "interest": "利息",
+    "dispatched_count": "元金",
+    "refunded_count": "元金",
+    "refund_time": "返金時間"
   }
 };

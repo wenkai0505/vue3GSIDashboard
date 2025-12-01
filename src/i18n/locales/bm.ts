@@ -467,6 +467,10 @@ export default {
     "permission_setting": "Tetapan Kebenaran",
     "user_action_log": "Log Tindakan Pengguna",
     "product": "Produk",
+    "generate_kol": "Jana KOL",
+    "my_kol": "KOL saya",
+    "image_features": "Ciri-ciri Imej",
+    "personality_traits": "Ciri-ciri Personaliti",
     "product_switch": "Suis Produk",
     "game_entrance_settings": "Tetapan Pintu Masuk Permainan",
     "product_maintenance_settings": "Tetapan Penyelenggaraan Produk",
@@ -873,6 +877,7 @@ export default {
     "master_agent_name": "Nama Master Agent",
     "event_name": "Nama Acara",
     "event_type": "Jenis Acara",
+    "event_plan": "Pelan Acara",
     "distribution_type": "Kaedah Pengagihan",
     "event_time": "Waktu Acara",
     "query_scope": "Skop Carian",
@@ -3204,7 +3209,33 @@ export default {
       "management_forbidden_topics": "Topik Dilarang",
       "management_forbidden_words": "Perkataan Larangan",
       "management_notes": "Perkara Perhatian",
-      "management_generate_post": "Hasilkan Pos"
+      "enter_notes": "Masukkan nota…",
+      "management_generate_post": "Hasilkan Pos",
+      "management_basic_settings": "Tetapan Asas",
+      "management_style_traits": "Ciri-ciri Gaya",
+      "management_post_settings": "Tetapan Siaran",
+      "management_random_basic_info": "Jana Maklumat Asas Rawak",
+      "management_random_style_traits": "Jana Ciri-ciri Gaya Rawak",
+      "management_random_post_settings": "Jana Tetapan Siaran Rawak",
+      "management_random_generate": "Jana Rawak",
+      "management_style_tips": "Tag yang lebih pelbagai membantu AI mengenali gaya KOL dengan lebih tepat။",
+      "management_lifestyle_traits": "Ciri-ciri Kehidupan",
+      "management_content_style": "Gaya Kandungan",
+      "management_prev_step": "Langkah Sebelumnya",
+      "management_next_step": "Langkah Seterusnya",
+      "management_post_frequency_settings": "Tetapan Kekerapan Siaran & Waktu Larangan",
+      "management_post_hint": "0.4 = Setiap 2–3 hari satu siaran; 1.0 = Setiap hari",
+      "management_topic_restriction": "Had Topik",
+      "management_add_word": "Tambah Perkataan Baru",
+      "management_generateKOL": "Jana KOL",
+      "management_add_forbidden_time": "Tambah Tempoh Larangan Siaran",
+      "error_empty_style": "Ciri-ciri Gaya - Gaya Pakaian tidak boleh kosong",
+      "error_empty_view": "Ciri-ciri Gaya - Kesesuaian Lokasi tidak boleh kosong",
+      "error_empty_pos": "Ciri-ciri Gaya - Kesesuaian Pose tidak boleh kosong",
+      "error_empty_personality": "Ciri-ciri Kehidupan - Ciri Personaliti tidak boleh kosong",
+      "error_empty_speaking": "Ciri-ciri Kehidupan - Gaya Pertuturan tidak boleh kosong",
+      "error_empty_tone": "Gaya Kandungan - Nada Salinan tidak boleh kosong",
+      "error_empty_photo": "Gaya Kandungan - Tema Foto tidak boleh kosong"
     }
   },
   "options": {
@@ -3544,5 +3575,14 @@ export default {
       "funny-label": "Gaya Kelakar",
       "funny-sample": "Gym 30 min, gambar 3 jam 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Jumlah Deposit",
+    "lock_period_days": "Tempoh Kunci (Hari)",
+    "interest_rate": "Kadar Faedah",
+    "interest": "Faedah",
+    "dispatched_count": "Jumlah Prinsipal",
+    "refunded_count": "Jumlah Prinsipal",
+    "refund_time": "Masa Pengembalian"
   }
 };

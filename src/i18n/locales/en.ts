@@ -468,6 +468,10 @@ export default {
     "permission_setting": "Permission Setting",
     "user_action_log": "User Action Log",
     "product": "Product",
+    "generate_kol": "Generate KOL",
+    "my_kol": "My KOL",
+    "image_features": "Image Features",
+    "personality_traits": "Personality Traits",
     "product_switch": "Product Switch",
     "game_entrance_settings": "Game Entrance Settings",
     "product_maintenance_settings": "Product Maintenance Settings",
@@ -876,6 +880,7 @@ export default {
     "master_agent_name": "Master Agent Name",
     "event_name": "Event Name",
     "event_type": "Event Type",
+    "event_plan": "Event Plan",
     "distribution_type": "Distribution Method",
     "event_time": "Event Time",
     "query_scope": "Query Scope",
@@ -2590,7 +2595,11 @@ export default {
     "ai_kol_post_list": "Post List",
     "post_detail": "Post Details",
     "loaded_KOL_data_successfully": "KOL data loaded successfully",
-    "loaded_KOL_data_fail": "Failed to load KOL data"
+    "loaded_KOL_data_fail": "Failed to load KOL data",
+    "post_schedule_created_successfully": "Post schedule created successfully",
+    "post_schedule_creation_failed": "Post scheduling failed to be created",
+    "create_post": "Create a post",
+    "image_size_exceeds_limit": "Image size exceeds 50MB"
   },
   "website_settings_reg": {
     "account": "Account",
@@ -3227,7 +3236,33 @@ export default {
       "management_forbidden_topics": "Forbidden Topics",
       "management_forbidden_words": "Banned Words",
       "management_notes": "Precautions",
-      "management_generate_post": "Generate Post"
+      "enter_notes": "Enter notes…",
+      "management_generate_post": "Generate Post",
+      "management_basic_settings": "Basic Settings",
+      "management_style_traits": "Style Traits",
+      "management_post_settings": "Post Settings",
+      "management_random_basic_info": "Randomize Basic Info",
+      "management_random_style_traits": "Randomize Style Traits",
+      "management_random_post_settings": "Randomize Post Settings",
+      "management_random_generate": "Random Generate",
+      "management_style_tips": "The more diverse the tags, the better the AI can capture the KOL’s style.",
+      "management_lifestyle_traits": "Life Traits",
+      "management_content_style": "Content Style",
+      "management_prev_step": "Previous",
+      "management_next_step": "Next",
+      "management_post_frequency_settings": "Post Frequency & Restricted Time Settings",
+      "management_post_hint": "0.4 = One post every 2–3 days; 1.0 = One post per day",
+      "management_topic_restriction": "Topic Restrictions",
+      "management_add_word": "Add New Vocabulary",
+      "management_generateKOL": "Generate KOL",
+      "management_add_forbidden_time": "Add Restricted Posting Time",
+      "error_empty_style": "Style Traits - Clothing Style cannot be empty",
+      "error_empty_view": "Style Traits - Scene Preference cannot be empty",
+      "error_empty_pos": "Style Traits - Pose Preference cannot be empty",
+      "error_empty_personality": "Life Traits - Personality Traits cannot be empty",
+      "error_empty_speaking": "Life Traits - Speaking Style cannot be empty",
+      "error_empty_tone": "Content Style - Copy Tone cannot be empty",
+      "error_empty_photo": "Content Style - Photo Theme cannot be empty"
     }
   },
   "options": {
@@ -3567,5 +3602,14 @@ export default {
       "funny-label": "Funny Style",
       "funny-sample": "Gym 30 minutes, photoshoot 3 hours 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "Deposit Amount",
+    "lock_period_days": "Lock Period (Days)",
+    "interest_rate": "Interest Rate",
+    "interest": "Interest",
+    "dispatched_count": "Principal Amount",
+    "refunded_count": "Principal Amount",
+    "refund_time": "Refund Time"
   }
 };

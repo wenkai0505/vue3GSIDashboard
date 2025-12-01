@@ -71,7 +71,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/AiManagement/AiKol/",
             component: () => import("pages/AiManagement/AiKol/Index.vue"),
             name: "AiKol",
-            redirect: "/AiManagement/AiKol/Detail",
+            redirect: "/AiManagement/AiKol/AiKolGenerate",
             meta: {
               breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
               icon: "insert_chart",
@@ -80,9 +80,15 @@ export const routes: RouteRecordRaw[] = [
             },
             children: [
               {
-                path: "",
+                path: "AiKolGenerate",
                 name: "AiKolGenerate",
                 component: () => import("pages/AiManagement/AiKol/Detail/Generate/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "MyKols",
+                name: "MyKols",
+                component: () => import("pages/AiManagement/AiKol/Detail/MyKols/Index.vue"),
                 meta: {}
               },
               // {

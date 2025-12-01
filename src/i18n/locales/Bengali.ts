@@ -468,6 +468,10 @@ export default {
     "permission_setting": "অনুমতি সেটিং",
     "user_action_log": "ব্যবহারকারী কার্যকলাপ লগ",
     "product": "পণ্য",
+    "generate_kol": "KOL生成",
+    "my_kol": "আমার KOL",
+    "image_features": "ইমেজ বৈশিষ্ট্য",
+    "personality_traits": "ব্যক্তিত্বের বৈশিষ্ট্য",
     "product_switch": "পণ্য সুইচ",
     "game_entrance_settings": "গেম প্রবেশ সেটিংস",
     "product_maintenance_settings": "পণ্য রক্ষণাবেক্ষণ সেটিংস",
@@ -876,6 +880,7 @@ export default {
     "master_agent_name": "মাস্টার এজেন্টের নাম",
     "event_name": "ইভেন্টের নাম",
     "event_type": "ইভেন্টের ধরন",
+    "event_plan": "ইভেন্টের ধরন",
     "distribution_type": "বিতরণ ধরন",
     "event_time": "ইভেন্ট সময়",
     "query_scope": "অনুসন্ধান ক্ষেত্র",
@@ -3220,7 +3225,33 @@ export default {
       "management_forbidden_topics": "নিষিদ্ধ বিষয়",
       "management_forbidden_words": "নিষিদ্ধ শব্দসমূহ",
       "management_notes": "সতর্কতামূলক নোট",
-      "management_generate_post": "পোস্ট তৈরি করুন"
+      "enter_notes": "নোট লিখুন…",
+      "management_generate_post": "পোস্ট তৈরি করুন",
+      "management_basic_settings": "মৌলিক সেটিংস",
+      "management_style_traits": "স্টাইল বৈশিষ্ট্য",
+      "management_post_settings": "পোস্ট সেটিংস",
+      "management_random_basic_info": "যাচাইহীনভাবে মৌলিক তথ্য生成",
+      "management_random_style_traits": "স্টাইল বৈশিষ্ট্য র‍্যান্ডম生成",
+      "management_random_post_settings": "পোস্ট সেটিংস র‍্যান্ডম生成",
+      "management_random_generate": "র‍্যান্ডম生成",
+      "management_style_tips": "ট্যাগ যত বৈচিত্র্যময় হবে, AI তত ভালোভাবে KOL-এর স্টাইল ধরতে পারবে।",
+      "management_lifestyle_traits": "জীবনধারার বৈশিষ্ট্য",
+      "management_content_style": "কনটেন্ট স্টাইল",
+      "management_prev_step": "পূর্ববর্তী",
+      "management_next_step": "পরবর্তী",
+      "management_post_frequency_settings": "পোস্ট ফ্রিকোয়েন্সি ও নিষিদ্ধ সময় সেটিংস",
+      "management_post_hint": "0.4 = দুই–তিন দিনে একটি পোস্ট, 1.0 = প্রতিদিন একটি পোস্ট",
+      "management_topic_restriction": "বিষয়বস্তুর সীমাবদ্ধতা",
+      "management_add_word": "নতুন শব্দ যোগ করুন",
+      "management_generateKOL": "কে.ও.এল তৈরি করুন",
+      "management_add_forbidden_time": "নিষিদ্ধ পোস্টিং সময় বৃদ্ধি করুন",
+      "error_empty_style": "স্টাইল বৈশিষ্ট্য - পোশাকের স্টাইল খালি রাখা যাবে না",
+      "error_empty_view": "স্টাইল বৈশিষ্ট্য - দৃশ্যের পছন্দ খালি রাখা যাবে না",
+      "error_empty_pos": "স্টাইল বৈশিষ্ট্য - ভঙ্গির পছন্দ খালি রাখা যাবে না",
+      "error_empty_personality": "জীবনধারা বৈশিষ্ট্য - ব্যক্তিত্ব বৈশিষ্ট্য খালি রাখা যাবে না",
+      "error_empty_speaking": "জীবনধারা বৈশিষ্ট্য - কথা বলার ধরন খালি রাখা যাবে না",
+      "error_empty_tone": "কনটেন্ট স্টাইল - কপি টোন খালি রাখা যাবে না",
+      "error_empty_photo": "কনটেন্ট স্টাইল - ছবি থিম খালি রাখা যাবে না"
     }
   },
   "options": {
@@ -3560,5 +3591,14 @@ export default {
       "funny-label": "মজার ধাঁচ",
       "funny-sample": "জিম ৩০ মিনিট, ফটোশুট ৩ ঘণ্টা 🤣"
     }
+  },
+  "interest_treasure": {
+    "principal": "",
+    "lock_period_days": "",
+    "interest_rate": "",
+    "interest": "",
+    "dispatched_count": "",
+    "refunded_count": "",
+    "refund_time": ""
   }
 };
