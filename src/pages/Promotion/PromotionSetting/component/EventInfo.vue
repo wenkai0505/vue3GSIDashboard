@@ -55,24 +55,7 @@
         </div>
 
         <div class="q-pl-lg col-6 row items-center q-col-gutter-md justify-end">
-          <span class="q-pt-none">{{ $t("edit_form.apply_to_other_languages") }}</span>
-          <div class="q-pt-none">
-            <q-select
-              v-model="language.apply"
-              :options="language.list"
-              class="edit-input"
-              borderless
-              dense
-              emit-value
-              map-options
-              standout="bg-white text-black"
-            />
-          </div>
-          <div class="q-pt-none">
-            <q-btn class="apply-btn" unelevated color="primary" size="16px" @click="applyToOtherLanguage">{{
-              $t("btn.apply")
-            }}</q-btn>
-          </div>
+          <AiLanguage class="mb-2" @applyLanguage="applyLanguage" />
         </div>
       </div>
       <q-tab-panels v-model="language.current" animated class="bg-edit-color q-pa-sm rounded-borders">
@@ -535,6 +518,8 @@
   import { useEnv } from "src/hook/useEnv"
   import DateTimePickerSingle from "@/components/query/dateTimePickerSingle.vue"
   import { getFreeRoundChannelCode, getFreeRoundProduct, getFreeRoundGamesBetScales } from "@/api/freeRound"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
@@ -995,28 +980,71 @@
       languageStore.currentLanguageOption.backendKey || (languageList?.value[0] ? languageList?.value[0].label : 0),
     apply: languageList?.value[0] ? languageList?.value[0].value : 0
   })
-  console.log("language", language)
 
-  const applyToOtherLanguage = () => {
-    const fromLanguage = language.current
-    const applyValue = Number(language.apply)
-    const toLanguage = languageList.value[applyValue].label
+  const applyLanguage = async () => {
+    const fromItem = form.value.info?.find((e) => e.lang === language.current)
+    if (!fromItem) return
 
-    if (fromLanguage !== toLanguage) {
-      const fromIndex = form.value.info?.findIndex((e) => e.lang === fromLanguage) as number
-      const toIndex = form.value.info?.findIndex((e) => e.lang === toLanguage) as number
+    const payload = []
 
-      if (form.value.info) {
-        form.value.info[toIndex].title = form.value.info[fromIndex].title
-        form.value.info[toIndex].content = form.value.info[fromIndex].content
-        form.value.info[toIndex].image = form.value.info[fromIndex].image
-      }
+    if (!!fromItem.title) {
+      payload.push({
+        input_text: fromItem.title
+      })
+    }
+
+    if (!!fromItem.content) {
+      payload.push({
+        input_text: fromItem.content
+      })
+    }
+
+    if (!payload.length) {
       $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
+        type: "negative",
+        message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
         position: "top",
         timeout: 300
       })
+      return
+    }
+
+    try {
+      $q.loading.show()
+      const { status, data } = await translateAiText(payload)
+      if (status && Array.isArray(data) && data.length) {
+        if (!!fromItem.title) {
+          const titleTranslations = data?.[0]?.translations
+          const contentTranslations = data?.[1]?.translations
+
+          form.value.info?.forEach((item) => {
+            item.title = titleTranslations?.[item.lang]
+            item.image = fromItem.image
+            if (contentTranslations) {
+              item.content = contentTranslations?.[item.lang]
+            } else {
+              item.content = ""
+            }
+          })
+        } else {
+          form.value.info?.forEach((item) => {
+            item.title = ""
+            item.content = data?.[0]?.translations?.[item.lang]
+            item.image = fromItem.image
+          })
+        }
+
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("翻譯 API 請求失敗:", error)
+    } finally {
+      $q.loading.hide()
     }
   }
 
@@ -1731,7 +1759,6 @@
     (newValue) => {
       // 优先使用当前语系，如果当前语系不在列表中则使用第一个
       language.current = newValue[0]?.label
-      language.apply = newValue[0]?.value
     },
     { immediate: true }
   )

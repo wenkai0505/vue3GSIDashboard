@@ -11,6 +11,7 @@
 
       <q-card-section>
         <div class="row q-col-gutter-md">
+          <AiLanguage class="mb-4 w-full justify-end" @applyLanguage="applyLanguage" />
           <div class="col-12 languageTabsWrapper">
             <q-tabs
               v-model="language.current"
@@ -298,6 +299,8 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { useEnv } from "src/hook/useEnv"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   interface newItemType {
     label?: string
@@ -560,6 +563,40 @@
 
   function onCancel() {
     router.push({ name: "MemberLevelSetting" })
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const languageName = language.list?.[language.current]?.label
+      const firstItemData = form.value.titles[languageName]
+      if (!firstItemData) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      if (status && Array.isArray(data) && data.length) {
+        Object.keys(data[0].translations).forEach((key) => {
+          form.value.titles[key as keyof typeof form.value.titles] = data[0].translations[key]
+        })
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
   }
 
   onMounted(async () => {

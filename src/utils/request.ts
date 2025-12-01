@@ -45,8 +45,10 @@ const instance: AxiosInstance = axios.create({
 // 因此可以解決this.$Message 諸如此類問題
 // const { proxy } = getCurrentInstance() as ComponentInternalInstance
 
+// 1. 務必將這裡改成 async (config)
 instance.interceptors.request.use(
-  (config) => {
+  async (config) => {
+    // ... (原本的 mock 判斷代碼) ...
     if (VITE_IS_MOCK && config.name && ~needMockApi.indexOf(config.name)) {
       config.baseURL = `http://${VITE_APP_MOCK_BASE_API_PATH}${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     } else {
@@ -70,10 +72,20 @@ instance.interceptors.request.use(
       config.headers["Accept-Language"] = lang
       console.log("Set Accept-Language:", lang)
     }
+
+    // ... (原本的 Token 與 TimeZone 代碼) ...
     const { needToken = true } = config
     if (needToken) {
       const auth = `Bearer ${sessionStorage.getItem("publicToken")}`
       config.headers.Authorization = auth
+    }
+
+    if (config.customizationURL) {
+      config.baseURL = config.customizationURL
+    }
+
+    if (config.isAIMate) {
+      await addAiMateSignature(config)
     }
 
     if (config.directCallAWS) {
@@ -120,6 +132,30 @@ instance.interceptors.response.use(
         msg: "AWS request failed.",
         data: httpResponseData
       })
+    }
+
+    // 如果是 translate API，需要特殊處理（直接返回原始數據格式）
+    if (config.customizationURL?.includes("translate.aimate.am") || config.name === "translateAiText") {
+      // 根據 HTTP 狀態碼判斷成功或失敗
+      if (httpStatusCode >= 200 && httpStatusCode < 300) {
+        return Promise.resolve({
+          status: true,
+          code: ERROR_CODE.Enums.SUCCESS,
+          msg: "success",
+          data: httpResponseData
+        })
+      } else {
+        // HTTP 狀態碼表示錯誤
+        const error = httpResponseData?.error || httpResponseData
+        const errorCode = error?.code ?? httpStatusCode
+        const errorMessage = error?.message || error?.msg || `HTTP ${httpStatusCode} error`
+        return Promise.resolve({
+          status: false,
+          code: errorCode,
+          msg: errorMessage,
+          data: error
+        })
+      }
     }
 
     if (!httpResponseData) {
@@ -258,4 +294,61 @@ async function blobToJson(blob: Blob): Promise<any> {
     // 读取 Blob 为文本
     reader.readAsText(blob)
   })
+}
+
+async function addAiMateSignature(config: AxiosRequestConfig): Promise<void> {
+  // ===== 新增 AiMate 簽名邏輯 =====
+  // 檢查 config 中是否有帶 aiMate: true
+
+  // 建議：這兩個 Key 最好從環境變數 import.meta.env 讀取，不要寫死
+  const API_KEY = "ak_am_Bn7hby4UzNABiRrDw1FqNT8xYSZPhqnH"
+  const API_SECRET = "vcTNhNuCbi6bPuRMkCZlpZE5lms65I9m"
+
+  const timestamp = Math.floor(Date.now() / 1000).toString()
+  let messageBody = ""
+
+  // 判斷請求類型以決定簽署內容
+  // POST/PUT 且有 data => 簽署 JSON String
+  if (["post", "put", "patch"].includes(config.method?.toLowerCase() || "") && config.data) {
+    // 注意：Axios 的 interceptor 在這裡拿到的 config.data 還是物件，需要轉字串
+    messageBody = JSON.stringify(config.data)
+  }
+  // GET => 根據先前的邏輯，這裡是空字串 (如果需要簽署 Query Params，需另外處理)
+  else {
+    messageBody = ""
+  }
+
+  const message = messageBody + timestamp
+
+  // --- 執行加密 (Web Crypto API) ---
+  const encoder = new TextEncoder()
+  const keyData = encoder.encode(API_SECRET)
+  const msgData = encoder.encode(message)
+
+  // 1. Import Key
+  const cryptoKey = await window.crypto.subtle.importKey("raw", keyData, { name: "HMAC", hash: "SHA-256" }, false, [
+    "sign"
+  ])
+
+  // 2. Sign
+  const signatureBuffer = await window.crypto.subtle.sign("HMAC", cryptoKey, msgData)
+
+  // 3. Convert to Hex
+  const signature = Array.from(new Uint8Array(signatureBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")
+
+  // --- 設定 Headers ---
+  // 確保 headers 物件存在
+  config.headers = config.headers || {}
+
+  config.headers["Content-Type"] = "application/json"
+  config.headers["X-API-Key"] = API_KEY
+  config.headers["X-Signature"] = signature
+  config.headers["X-Timestamp"] = timestamp
+
+  // 如果是 AiMate API，通常不需要 Bearer Token，視情況可移除
+  // delete config.headers.Authorization
+
+  // ==============================
 }

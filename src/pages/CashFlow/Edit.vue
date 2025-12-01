@@ -358,7 +358,6 @@
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </q-card-section>
@@ -485,7 +484,10 @@
         </q-card-section>
         <!-- 備註 -->
         <q-card-section
-          v-if="(isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2) && form.support_method_type !== 2"
+          v-if="
+            (isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2) &&
+            form.support_method_type !== 2
+          "
         >
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <div class="row q-col-gutter-md">
@@ -496,10 +498,16 @@
         </q-card-section>
 
         <!--存款備註-->
-        <q-card-section
+        <!-- <q-card-section
           v-if="(isAdminMode || customizePayment || virtualCurrencyPayment || form.type === 7 || form.type === 2) && form.support_method_type !== 2"
         >
-          <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
+          <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div> -->
+        <!-- Conflict: Husky -->
+        <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
+          <div class="row items-center">
+            <div>{{ $t("edit_form.deposit_remarks") }}</div>
+            <AiLanguage class="ml-4" @applyLanguage="applyLanguage" />
+          </div>
 
           <div
             class="row q-col-gutter-md"
@@ -588,6 +596,8 @@
   import type * as Response from "@/api/response.type"
   import type * as Request from "@/api/request.type"
   import { LANGUAGE_TYPE } from "src/utils/constants"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const route = useRoute()
   const router = useRouter()
@@ -871,7 +881,7 @@
       if (form.support_method_type === 1) {
         return ![
           FUND_METHOD_TYPE.Enums.ApplePay,
-          FUND_METHOD_TYPE.Enums.Paypal,
+          FUND_METHOD_TYPE.Enums.Paypal
           // FUND_METHOD_TYPE.Enums.CryptoWallet,
           // FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
         ].includes(method as FUND_METHOD_TYPE.Enums)
@@ -880,7 +890,7 @@
           FUND_METHOD_TYPE.Enums.MoneyTransfer,
           FUND_METHOD_TYPE.Enums.ApplePay,
           FUND_METHOD_TYPE.Enums.Paypal,
-          FUND_METHOD_TYPE.Enums.CryptoWallet,
+          FUND_METHOD_TYPE.Enums.CryptoWallet
           // FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
         ].includes(method as FUND_METHOD_TYPE.Enums)
       }
@@ -1320,6 +1330,51 @@
       // 截斷小數點 6 位，不進位
       num = Math.floor(num * 1e6) / 1e6
       config.usdt_rate = num
+    }
+  }
+
+  const applyLanguage = async () => {
+    try {
+      const payload = form.extra_remark
+        .map((item) => {
+          const title = item.titles.find((item) => !!item.title)?.title
+          if (!title) return null
+          return {
+            input_text: title
+          }
+        })
+        .filter((item) => !!item) as Array<{ input_text: string }>
+
+      if (!payload.length) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      $q.loading.show()
+      const { status, data } = await translateAiText(payload)
+      if (status && Array.isArray(data) && data.length) {
+        form.extra_remark.forEach((item, index) => {
+          item.titles.forEach((title) => {
+            title.title = data?.[index]?.translations?.[title.lang]
+          })
+        })
+
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
     }
   }
 </script>

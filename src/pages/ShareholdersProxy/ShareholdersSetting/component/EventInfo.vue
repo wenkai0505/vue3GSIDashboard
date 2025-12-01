@@ -55,8 +55,9 @@
       </div>
     </div>
 
-    <div class="q-mt-md">
-      <p class="bold h4-bold grey q-pb-sm">{{ $t("edit_form.detailed_description_page") }}</p>
+    <div class="q-mt-md q-pb-sm flex items-center">
+      <p class="bold h4-bold grey">{{ $t("edit_form.detailed_description_page") }}</p>
+      <AiLanguage class="ml-4" @applyLanguage="applyLanguage" />
     </div>
     <div class="row languageTabsWrapper">
       <div class="col-12">
@@ -121,6 +122,8 @@
   import Editor from "@/components/editor/Editor.vue"
   import { useSiteStore } from "@/stores/siteStore"
   import { useEnv } from "src/hook/useEnv"
+  import AiLanguage from "@/components/ai/aiLanguage.vue"
+  import { translateAiText } from "@/api/ai"
 
   const slots = useSlots()
   const { t } = useI18n()
@@ -233,6 +236,44 @@
       })
     })
   }
+
+  const applyLanguage = async () => {
+    try {
+      console.log("form.value.i18n :>> ", form.value.i18n)
+      const firstItemData = form.value.i18n.find((item) => item.language === language.current)
+      if (!firstItemData || !firstItemData?.description_page) {
+        $q.notify({
+          type: "negative",
+          message: t("message.please_fill_the_first_language_content_before_using_ai_translation"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+
+      const payload = [{ input_text: firstItemData.description_page }]
+
+      $q.loading.show()
+      const { status, data } = await translateAiText(payload)
+      if (status && Array.isArray(data) && data.length) {
+        form.value.i18n.forEach((item) => {
+          item.description_page = data[0].translations[item.language]
+        })
+
+        $q.notify({
+          type: "positive",
+          message: t("message.ai_translation_completed"),
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      console.error("applyLanguage error", error)
+    } finally {
+      $q.loading.hide()
+    }
+  }
+
   // 間聽清零
   watch(
     () => reward.amount,

@@ -71,7 +71,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/AiManagement/AiKol/",
             component: () => import("pages/AiManagement/AiKol/Index.vue"),
             name: "AiKol",
-            redirect: "/AiManagement/AiKol/Detail",
+            redirect: "/AiManagement/AiKol/AiKolGenerate",
             meta: {
               breadcrumb: [{ name: "AI KOL", i18nKey: "", link: "/" }],
               icon: "insert_chart",
@@ -80,29 +80,41 @@ export const routes: RouteRecordRaw[] = [
             },
             children: [
               {
-                path: "",
-                name: "AiKolOverview",
-                component: () => import("pages/AiManagement/AiKol/Detail/Instagram.vue"),
+                path: "AiKolGenerate",
+                name: "AiKolGenerate",
+                component: () => import("pages/AiManagement/AiKol/Detail/Generate/Index.vue"),
                 meta: {}
               },
               {
-                path: "AiKolFb",
-                name: "AiKolFb",
-                component: () => import("pages/AiManagement/AiKol/Detail/Facebook.vue"),
+                path: "MyKols",
+                name: "MyKols",
+                component: () => import("pages/AiManagement/AiKol/Detail/MyKols/Index.vue"),
                 meta: {}
               },
-              {
-                path: "AiKolTiktok",
-                name: "AiKolTiktok",
-                component: () => import("pages/AiManagement/AiKol/Detail/Tiktok.vue"),
-                meta: {}
-              },
-              {
-                path: "AiKolTwitter",
-                name: "AiKolTwitter",
-                component: () => import("pages/AiManagement/AiKol/Detail/Twitter.vue"),
-                meta: {}
-              },
+              // {
+              //   path: "",
+              //   name: "AiKolOverview",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Instagram.vue"),
+              //   meta: {}
+              // },
+              // {
+              //   path: "AiKolFb",
+              //   name: "AiKolFb",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Facebook.vue"),
+              //   meta: {}
+              // },
+              // {
+              //   path: "AiKolTiktok",
+              //   name: "AiKolTiktok",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Tiktok.vue"),
+              //   meta: {}
+              // },
+              // {
+              //   path: "AiKolTwitter",
+              //   name: "AiKolTwitter",
+              //   component: () => import("pages/AiManagement/AiKol/Detail/Twitter.vue"),
+              //   meta: {}
+              // },
               {
                 path: "AiKolDetail/:id",
                 name: "AiKolDetail",
@@ -145,6 +157,12 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   }*/
                 ]
+              },
+              {
+                path: "AiKolPostList",
+                name: "AiKolPostList",
+                component: () => import("pages/AiManagement/AiKol/AiKolPostList/Index.vue"),
+                meta: {}
               }
             ]
           },

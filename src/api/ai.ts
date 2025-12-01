@@ -132,3 +132,11 @@ export const postKolAiImg = async (params: { description: string; account: strin
 
   return post(`ai/kol/create-post`, payload, { name: "postKolAiImg", usePlatform: true })
 }
+
+export const translateAiText = async (payload: Array<{ input_text: string; languages?: Array<string> }>) => {
+  return post(`/translate`, payload, {
+    name: "translateAiText",
+    customizationURL: "https://translate.aimate.am",
+    needTimeZone: false
+  })
+}

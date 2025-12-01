@@ -79,7 +79,9 @@ export function useRule() {
       }
       return true
     },
-
+    arrayLength: (val: []) => {
+      return !!val.length || t("common.validate.mustNotBeEmpty")
+    },
     /** 帳號規則 */
     account,
 

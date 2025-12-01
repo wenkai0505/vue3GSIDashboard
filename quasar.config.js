@@ -134,6 +134,12 @@ module.exports = configure(function (ctx) {
           target: "https://api-stagingagent.gsiwl.com",
           changeOrigin: true
         },
+        // AI-KOL API Proxy
+        "/ai-kol-api": {
+          target: "https://api.aimate.am",
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/ai-kol-api/, "")
+        },
         // with options
         "/api": {
           target: `${process.env.VITE_APP_BASE_API}`,
