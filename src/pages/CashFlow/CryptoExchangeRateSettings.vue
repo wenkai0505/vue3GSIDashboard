@@ -74,8 +74,9 @@
 
   const rateOptions = {
     min: 0,
-    minimumFractionDigits: "2",
-    maximumFractionDigits: "2"
+    precision: 8,
+    minimumFractionDigits: 8,
+    maximumFractionDigits: 8
   }
 
   const columns = computed<QTableProps["columns"]>(() => [
@@ -145,16 +146,20 @@
 
   const saveCryptoExchangeRate = async (row: Response.CryptoExchangeRateItem) => {
     try {
+      // 确保 rate 以字符串格式发送，并保持 8 位小数精度
+      const rateValue = typeof row.rate === "string" ? parseFloat(row.rate) : row.rate
+      const rateString = rateValue.toFixed(8)
+
       await setCryptoExchangeRate({
         crypto_id: row.crypto_id,
         currency_id: row.currency_id,
-        rate: row.rate,
+        rate: rateString,
         enabled: row.enabled
       })
 
       // 保存成功后更新原始值
       const key = `${row.crypto_id}_${row.currency_id}`
-      originalRates.value.set(key, row.rate)
+      originalRates.value.set(key, rateString)
 
       $q.notify({
         type: "positive",
