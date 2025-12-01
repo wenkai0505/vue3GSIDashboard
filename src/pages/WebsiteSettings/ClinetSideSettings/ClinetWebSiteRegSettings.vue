@@ -68,10 +68,16 @@
                 outlined
                 type="number"
                 dense
-                min="1"
+                min="0"
                 step="1"
                 @keypress="onlyAllowPositiveIntegers"
-                :rules="[(val) => val > 0 || $t('error_msg.must_be_positive_integer')]"
+                :rules="[
+                  (val) =>
+                    val === '' ||
+                    val == null ||
+                    (val >= 0 && Number.isInteger(Number(val))) ||
+                    $t('error_msg.must_be_positive_integer')
+                ]"
               />
             </div>
           </q-card-section>
@@ -739,7 +745,7 @@
   async function setSettings() {
     // 验证 password_error_count 必须为正整数
     if (
-      settingForm.value.password_error_count <= 0 ||
+      settingForm.value.password_error_count < 0 ||
       !Number.isInteger(Number(settingForm.value.password_error_count))
     ) {
       $q.notify({
