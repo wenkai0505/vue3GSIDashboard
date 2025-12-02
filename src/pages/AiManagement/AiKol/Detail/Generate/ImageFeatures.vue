@@ -15,7 +15,7 @@
   import { onMounted } from "vue"
   import { useAIKol } from "@/composables/useAIKol"
   // import BasicSetting from "./components/BasicSetting.vue"
-  import NoData from "./components/NoData.vue"
+  import NoData from "../components/NoData.vue"
 
   const { kolsExamples, getExamples } = useAIKol()
 
