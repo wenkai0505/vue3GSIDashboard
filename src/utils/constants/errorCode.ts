@@ -390,7 +390,12 @@ export enum Enums {
   /** 額度已達限制額度上限 */
   P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT = 409010,
   /** 該虛擬貨幣匯率尚未設定，請聯繫客服 */
-  P_WITHDRAW_CURRENCY_RATE_NOT_SET = 410002
+  P_WITHDRAW_CURRENCY_RATE_NOT_SET = 410002,
+/** 待審存款單數已達到上限 */
+  P_MAX_PENDING_DEPOSIT_REACHED = 407027,
+/** Email已存在 */
+P_EMAIL_EXIST = 408002
+
 }
 
 export const I18nKeys: Partial<Record<Enums, string>> = {
@@ -603,5 +608,7 @@ export const I18nKeys: Partial<Record<Enums, string>> = {
   [Enums.TOTPInvalidCodeErrorCode]: "error_message.TOTPInvalidCodeErrorCode",
   [Enums.P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT]:
     "error_message.P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT",
-  [Enums.P_WITHDRAW_CURRENCY_RATE_NOT_SET]: "error_message.P_WITHDRAW_CURRENCY_RATE_NOT_SET"
+  [Enums.P_WITHDRAW_CURRENCY_RATE_NOT_SET]: "error_message.P_WITHDRAW_CURRENCY_RATE_NOT_SET",
+  [Enums.P_MAX_PENDING_DEPOSIT_REACHED]: "error_message.P_MAX_PENDING_DEPOSIT_REACHED",
+  [Enums.P_EMAIL_EXIST]: "error_message.P_EMAIL_EXIST",
 }
