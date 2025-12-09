@@ -46,10 +46,12 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
 
 // 代理報表自身資料
 export const getMemberOverviewPersonal = async (params: Request.GetMemberOverviewPersonal) => {
+  const { formatDate } = useCommon()
+
   const payload = {
     currency_id: params.currency,
-    start_time: new Date(params.start)?.toISOString(),
-    end_time: new Date(params.end)?.toISOString(),
+    start_time: formatDate(params?.start as any, false),
+    end_time: formatDate(params?.end as any, true),
     member_account: params.agentAccount
   }
 
