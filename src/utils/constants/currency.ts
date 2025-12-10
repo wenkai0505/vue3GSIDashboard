@@ -215,7 +215,8 @@ export enum Enums {
   XOF = 214,
   XPF = 215,
   YER = 216,
-  ZWL = 217
+  ZWL = 217,
+  MYR3 = 218
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -435,5 +436,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.XOF]: "currency.XOF",
   [Enums.XPF]: "currency.XPF",
   [Enums.YER]: "currency.YER",
-  [Enums.ZWL]: "currency.ZWL"
+  [Enums.ZWL]: "currency.ZWL",
+  [Enums.MYR3]: "currency.MYR3"
 }
