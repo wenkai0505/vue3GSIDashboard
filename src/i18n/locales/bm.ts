@@ -1785,6 +1785,7 @@ export default {
     "MXBT": "MXBT",
     "MXN2": "MXN2",
     "MYR2": "MYR2",
+    "MYR3": "MYR3",
     "MZN": "MZN",
     "NAD": "NAD",
     "NGN2": "NGN2",
