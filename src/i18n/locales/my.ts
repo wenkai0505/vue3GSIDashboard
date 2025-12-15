@@ -2202,7 +2202,12 @@ export default {
     "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
     "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
     "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
-    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
+    "crypto_channel": "ကရစ်ပတိုအချက်အလက်",
+    "ai_translation_apply_other_languages": "AI ဘာသာပြန်ဆိုမှုကို အခြားဘာသာစကားစနစ်များတွင် အသုံးပြုသည်",
+    "please_enter_background_prompt": "နောက်ခံ prompt စာသားကို ရိုက်ထည့်ပါ",
+    "please_enter_pose_prompt": "အနေအထား prompt ကို ရိုက်ထည့်ပါ",
+    "please_enter_outfit_prompt": "အဝတ်အစား prompt ကို ရိုက်ထည့်ပါ",
+    "please_enter_expression_prompt": "မျက်နှာအမူအရာ prompt ကို ရိုက်ထည့်ပါ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ငွေသွင်းခြင်းကို တားမြစ်ထားသည်။",
@@ -2481,7 +2486,8 @@ export default {
     "note_settings": "မှတ်ချက် ဆက်တင်များ",
     "template_settings": "နမူနာပုံစံ ဆက်တင်များ",
     "website_management": "ဝဘ်ဆိုဒ် ဆက်တင်များ",
-    "cms": "CMS"
+    "cms": "CMS",
+    "alert_management": "သတိပေးချက်စီမံခန့်ခွဲမှု"
   },
   "chart_header": {
     "total_betting": "စုစုပေါင်းလောင်းကြေး",
