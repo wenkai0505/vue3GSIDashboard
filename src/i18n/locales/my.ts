@@ -3063,8 +3063,17 @@ export default {
     "product_code": "product_code"
   },
   "main_menu": {
+    "ai_tools": "AI ကိရိယာများ",
+    "cash_flow": "ငွေစီဆင်းမှု",
+    "member_management": "အဖွဲ့ဝင်",
+    "affiliate": "မိတ်ဖက်",
+    "promotions": "ပရိုမိုးရှင်းများ",
+    "records": "မှတ်တမ်းများ",
+    "cms": "မာတိကာစီမံမှု",
+    "settings": "ဆက်တင်များ",
+    "documents": "စာရွက်စာတမ်းများ",
     "home": "ပင်မစာမျက်နှာ"
-  },
+},
   "audit-logs": {
     "10001": "{item} အထောက်အကူပြုအကောင့်",
     "10002": "{item} အထောက်အကူပြုစကားဝှက်",
