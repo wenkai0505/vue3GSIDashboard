@@ -1356,7 +1356,9 @@
       }
 
       $q.loading.show()
-      const { status, data } = await translateAiText(payload)
+      const languages = langList.value.map((item) => item.label)
+      const payloadWithLanguages = payload.map((item) => ({ ...item, languages }))
+      const { status, data } = await translateAiText(payloadWithLanguages)
       if (status && Array.isArray(data) && data.length) {
         form.extra_remark.forEach((item, index) => {
           item.titles.forEach((title) => {

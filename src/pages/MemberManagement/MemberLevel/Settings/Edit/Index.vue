@@ -580,7 +580,8 @@
       }
 
       $q.loading.show()
-      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      const languages = language.list.map((item) => item.label)
+      const { status, data } = await translateAiText([{ input_text: firstItemData, languages }])
       if (status && Array.isArray(data) && data.length) {
         Object.keys(data[0].translations).forEach((key) => {
           form.value.titles[key as keyof typeof form.value.titles] = data[0].translations[key]
