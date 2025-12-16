@@ -251,7 +251,8 @@
         return
       }
 
-      const payload = [{ input_text: firstItemData.description_page }]
+      const languages = language.list.map((item) => item.label)
+      const payload = [{ input_text: firstItemData.description_page, languages }]
 
       $q.loading.show()
       const { status, data } = await translateAiText(payload)

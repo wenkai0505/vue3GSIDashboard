@@ -213,9 +213,11 @@
 
     try {
       $q.loading.show()
+      const languages = language.list.map((item) => item.label)
       const { status, data } = await translateAiText([
         {
-          input_text: fromItem.title
+          input_text: fromItem.title,
+          languages
         }
       ])
 

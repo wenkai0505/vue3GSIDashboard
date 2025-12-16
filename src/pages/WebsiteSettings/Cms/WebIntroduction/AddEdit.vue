@@ -220,7 +220,9 @@
       }
 
       $q.loading.show()
-      const { status, data } = await translateAiText(payload)
+      const languages = Object.keys(cmsForm.value.setting.lang)
+      const payloadWithLanguages = payload.map((item) => ({ ...item, languages }))
+      const { status, data } = await translateAiText(payloadWithLanguages)
       if (status && Array.isArray(data) && data.length) {
         if (!!firstItemData?.title) {
           const titleTranslations = data?.[0]?.translations

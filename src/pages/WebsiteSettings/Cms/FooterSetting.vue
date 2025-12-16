@@ -282,7 +282,8 @@
       }
 
       $q.loading.show()
-      const { status, data } = await translateAiText([{ input_text: firstItemData.content }])
+      const languages = Object.keys(cmsForm.value.setting.lang)
+      const { status, data } = await translateAiText([{ input_text: firstItemData.content, languages }])
       if (status && Array.isArray(data) && data.length) {
         Object.keys(data[0].translations).forEach((item) => {
           const target = cmsForm.value.page.find((p: { lang: string }) => p.lang === item)

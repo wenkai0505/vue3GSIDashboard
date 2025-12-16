@@ -680,7 +680,8 @@
     }
     try {
       $q.loading.show()
-      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      const languages = language.list.map((item) => item.label)
+      const { status, data } = await translateAiText([{ input_text: firstItemData, languages }])
       if (status && Array.isArray(data) && data.length) {
         Object.keys(data[0].translations).forEach((item) => {
           cmsForm.value.setting.comfirm_button_lang[item as LANGUAGE_TYPE.Enums] = data[0].translations[item]
@@ -712,7 +713,8 @@
     }
     try {
       $q.loading.show()
-      const { status, data } = await translateAiText([{ input_text: firstItemData }])
+      const languages = language.list.map((item) => item.label)
+      const { status, data } = await translateAiText([{ input_text: firstItemData, languages }])
       if (status && Array.isArray(data) && data.length) {
         Object.keys(data[0].translations).forEach((item) => {
           cmsForm.value.setting.reject_button_lang[item as LANGUAGE_TYPE.Enums] = data[0].translations[item]
