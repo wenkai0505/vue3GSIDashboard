@@ -396,6 +396,7 @@ export default {
     "waring_below_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর নিচে",
     "waring_above_tip": "বর্তমান সীমা <span class=\"red\">{limit}</span>{currency}-এর উপরে",
     "stored_value_limit": "রিচার্জ সীমা",
+    "team_data_large_time": "",
     "date_range_cannot_be_greater_than_thirty_days": "",
     "version_verification_logs": "যাচাইকরণ প্রতিবেদন",
     "version_verification": "সংস্করণ যাচাইকরণ",
@@ -638,6 +639,8 @@ export default {
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "team_agent_report": "এজেন্ট রিপোর্ট",
+    "self_data": "",
+    "team_data": "",
     "history_records": "ইতিহাস রেকর্ড",
     "layout_settings": "বিন্যাস সেটিংস",
     "free_game_details": "ফ্রি গেম বিবরণ",
@@ -1435,6 +1438,17 @@ export default {
     "id_type": "আইডির ধরন",
     "lock_time": "লক সময়",
     "locked_account": "লক করা অ্যাকাউন্ট",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": "",
     "identity": "পরিচয়",
     "quota": "কোটা",
     "console_account": "কনসোল অ্যাকাউন্ট",
@@ -1484,7 +1498,9 @@ export default {
     "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
     "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?",
     "free_round_tip_s": "သတိပြုပါ: စနစ်ထိန်းသိမ်းမှု သို့မဟုတ် အဆက်အသွယ်မသေချာမှု ဖြစ်ပေါ်ပါက အခမဲ့လှည့်ခတ်မှုကို အောင်မြင်စွာ ဖြန့်ဝေမရနိုင်ပါ",
-    "free_round_tip_l": "သတိပြုပါ: ဆုအမျိုးအစားအဖြစ် အခမဲ့ဂိမ်းကိုရွေးချယ်ပါက စနစ်ထိန်းသိမ်းမှု သို့မဟုတ် အဆက်အသွယ်မသေချာမှု ဖြစ်ပေါ်ပါက အခမဲ့လှည့်ခတ်မှုကို အောင်မြင်စွာ ဖြန့်ဝေမရနိုင်ပါ"
+    "free_round_tip_l": "သတိပြုပါ: ဆုအမျိုးအစားအဖြစ် အခမဲ့ဂိမ်းကိုရွေးချယ်ပါက စနစ်ထိန်းသိမ်းမှု သို့မဟုတ် အဆက်အသွယ်မသေချာမှု ဖြစ်ပေါ်ပါက အခမဲ့လှည့်ခတ်မှုကို အောင်မြင်စွာ ဖြန့်ဝေမရနိုင်ပါ",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "একক পরিবর্তন",
@@ -1611,7 +1627,9 @@ export default {
     "add_block": "",
     "click_or_drag_to_add": "",
     "text_editor": "",
-    "main_floating_icon": "প্রধান ভাসমান আইকন"
+    "main_floating_icon": "প্রধান ভাসমান আইকন",
+    "recommended_template": "",
+    "apply_this_template": ""
   },
   "action_type": {
     "deposit": "জমা",
@@ -2189,7 +2207,12 @@ export default {
     "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
     "gateway_info": "গেটওয়ে তথ্য",
     "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
-    "crypto_channel": "ক্রিপ্টো চ্যানেল"
+    "crypto_channel": "ক্রিপ্টো চ্যানেল",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2573,7 +2596,11 @@ export default {
     "ai_kol_post_list": "পোস্ট তালিকা",
     "post_detail": "পোস্টের বিবরণ",
     "loaded_KOL_data_successfully": "KOL ডেটা সফলভাবে লোড হয়েছে",
-    "loaded_KOL_data_fail": "KOL ডেটা লোড করতে ব্যর্থ হয়েছে"
+    "loaded_KOL_data_fail": "KOL ডেটা লোড করতে ব্যর্থ হয়েছে",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "অ্যাকাউন্ট",
@@ -2963,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "",
+    "P_EMAIL_EXIST": "",
     "start_time_cannot_be_greater_than_end_time": "အစပိုင်းအချိန်သည် အဆုံးအချိန်ထက် ပိုကြီးမဟုတ်ရပါဘူး",
     "end_time_cannot_be_less_than_start_time": "အဆုံးအချိန်သည် အစပိုင်းအချိန်ထက် ပိုလျော့မရပါဘူး",
     "P_INVALID_REQUEST_TYPE": "",
@@ -3172,6 +3201,7 @@ export default {
     "20006": "{item1} ပြန်လည်ရရှိမှု အခြေအနေ ပြင်ဆင်ပါ",
     "20007": "{item1} ပြန်လည်ရရှိမှု ဖြန့်ဝေပါ",
     "20008": "{item1} ပြန်လည်ရရှိမှု ကိရိယာ",
+    "20009": "",
     "20010": "বাতিল করা উপরের স্তরের রিবেট বিতরণ",
     "20011": "প্রচার বিতরণ",
     "20012": "প্রচার বাতিল",

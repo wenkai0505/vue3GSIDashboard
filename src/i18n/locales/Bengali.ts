@@ -1498,7 +1498,9 @@ export default {
     "order_locked_successfully": "অর্ডার সফলভাবে লক হয়েছে",
     "confirm_delete?": "মুছে ফেলার নিশ্চিতকরণ?",
     "free_round_tip_s": "",
-    "free_round_tip_l": ""
+    "free_round_tip_l": "",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "একক দ্বারা সংশোধন",
@@ -2205,7 +2207,12 @@ export default {
     "crypto_third_party": "তৃতীয় পক্ষের ক্রিপ্টো",
     "gateway_info": "গেটওয়ে তথ্য",
     "third_party_channel": "তৃতীয় পক্ষের চ্যানেল",
-    "crypto_channel": "ক্রিপ্টো চ্যানেল"
+    "crypto_channel": "ক্রিপ্টো চ্যানেল",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "জমা নিষিদ্ধ",
@@ -2589,7 +2596,11 @@ export default {
     "ai_kol_post_list": "পোস্ট তালিকা",
     "post_detail": "পোস্টের বিবরণ",
     "loaded_KOL_data_successfully": "KOL ডেটা সফলভাবে লোড হয়েছে",
-    "loaded_KOL_data_fail": "KOL ডেটা লোড করতে ব্যর্থ হয়েছে"
+    "loaded_KOL_data_fail": "KOL ডেটা লোড করতে ব্যর্থ হয়েছে",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "",
@@ -2946,17 +2957,17 @@ export default {
     "GS1APIErrorCode": "বাহ্যিক GS1 API কল করা ব্যর্থ হয়েছে",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "অধস্তন সদস্যের এজেন্ট কোটা অপর্যাপ্ত",
     "BAD_REQUEST": "অনুরোধ ত্রুটি",
-    "INVALID_PAYLOAD": "লোড অবৈধ",
-    "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই।",
+    "INVALID_PAYLOAD": "অবৈধ পেলোড",
+    "RECORD_NOT_EXISTS": "রেকর্ডটি বিদ্যমান নেই",
     "INVALID_TOKEN": "অবৈধ টোকেন",
     "RESOURCE_LOCKED": "রিসোর্স লক করা আছে",
-    "INTERNAL_SERVER_ERROR": "সার্ভারের অভ্যন্তরীণ ত্রুটি",
-    "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থানটি পরীক্ষা করুন।",
-    "P_MAX_IMAGE_QUANTITY": "আপলোড করা ছবির সর্বোচ্চ সংখ্যা",
-    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ জমার পরিমাণ: অনুমোদিত সীমা অতিক্রম করে",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "পর্যাপ্ত সংখ্যক সদস্য যাচাই করা হয়নি এবং ক্যাপচা সমাধান করা হয়েছে",
+    "INTERNAL_SERVER_ERROR": "অভ্যন্তরীণ সার্ভার ত্রুটি",
+    "P_CHECK_DECIMAL_PLACES": "দ্বিতীয় দশমিক স্থান পরীক্ষা",
+    "P_MAX_IMAGE_QUANTITY": "সর্বাধিক ছবি আপলোড করুন",
+    "P_INVALID_DEPOSIT_AMOUNT": "অবৈধ জমার পরিমাণ: অনুমোদিত সীমা অতিক্রম করেছে",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "অপর্যাপ্ত সদস্য পর্যালোচনা এবং কোডিং",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "আসল পাসওয়ার্ডটি ভুল।",
-    "CODE_DATABASE_ABNORMAL": "ডেটা অসঙ্গতি",
+    "CODE_DATABASE_ABNORMAL": "অস্বাভাবিক তথ্য",
     "CODE_DATABASE_NOT_FIND_DATA": "ডেটা বিদ্যমান নেই",
     "P_EMAIL_NOT_EXIST": "সদস্য ইমেল বিদ্যমান নেই",
     "P_PHONE_NOT_EXIST": "সদস্য মোবাইল নম্বর বিদ্যমান নেই",
@@ -2979,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "TOTP কোড ত্রুটি৷",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "সীমা ছুঁয়ে গেছে",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "এই ভার্চুয়াল মুদ্রার বিনিময় হার এখনও নির্ধারণ করা হয়নি, অনুগ্রহ করে গ্রাহক পরিষেবার সাথে যোগাযোগ করুন।",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "মুলতুবি থাকা আমানত স্লিপের সংখ্যা সর্বোচ্চ সীমায় পৌঁছেছে।",
+    "P_EMAIL_EXIST": "ইমেল ইতিমধ্যেই আছে",
     "start_time_cannot_be_greater_than_end_time": "เวลาเริ่มต้นไม่สามารถมากกว่าหรือเท่ากับเวลาสิ้นสุด",
     "end_time_cannot_be_less_than_start_time": "เวลาสิ้นสุดไม่สามารถน้อยกว่าหรือเท่ากับเวลาเริ่มต้น",
     "P_INVALID_REQUEST_TYPE": "অবৈধ অনুরোধের ধরন",

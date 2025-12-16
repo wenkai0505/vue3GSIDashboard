@@ -1498,7 +1498,9 @@ export default {
     "order_locked_successfully": "Đã khóa đơn hàng thành công",
     "confirm_delete?": "Xác nhận xóa?",
     "free_round_tip_s": "Lưu ý: Nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
-    "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công"
+    "free_round_tip_l": "Lưu ý: Khi chọn loại giải thưởng là trò chơi miễn phí, nếu gặp phải bảo trì hệ thống hoặc kết nối không ổn định, vòng quay miễn phí có thể không được phát thành công",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -2205,7 +2207,12 @@ export default {
     "crypto_third_party": "Bên thứ ba tiền điện tử",
     "gateway_info": "Thông tin Cổng",
     "third_party_channel": "Kênh bên thứ ba",
-    "crypto_channel": "Kênh tiền điện tử"
+    "crypto_channel": "Kênh tiền điện tử",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -2589,7 +2596,11 @@ export default {
     "ai_kol_post_list": "Danh sách bài viết",
     "post_detail": "Chi tiết bài viết",
     "loaded_KOL_data_successfully": "Tải dữ liệu KOL thành công",
-    "loaded_KOL_data_fail": "Tải dữ liệu KOL thất bại"
+    "loaded_KOL_data_fail": "Tải dữ liệu KOL thất bại",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "Tài khoản",
@@ -2946,15 +2957,15 @@ export default {
     "GS1APIErrorCode": "Gọi API GS1 bên ngoài không thành công",
     "P_CENTER_MEMBER_INSUFFICIENT_MEMBER_AGENT_QUOTA": "Hạn ngạch đại lý của thành viên cấp dưới không đủ",
     "BAD_REQUEST": "Lỗi yêu cầu",
-    "INVALID_PAYLOAD": "Tải không hợp lệ",
-    "RECORD_NOT_EXISTS": "Bản ghi không tồn tại.",
+    "INVALID_PAYLOAD": "Tải trọng không hợp lệ",
+    "RECORD_NOT_EXISTS": "Hồ sơ không tồn tại",
     "INVALID_TOKEN": "Mã thông báo không hợp lệ",
     "RESOURCE_LOCKED": "Tài nguyên bị khóa",
-    "INTERNAL_SERVER_ERROR": "Lỗi nội bộ máy chủ",
-    "P_CHECK_DECIMAL_PLACES": "Kiểm tra chữ số thập phân thứ hai.",
-    "P_MAX_IMAGE_QUANTITY": "Số lượng hình ảnh tối đa được tải lên",
-    "P_INVALID_DEPOSIT_AMOUNT": "Số tiền gửi không hợp lệ: Vượt quá phạm vi cho phép",
-    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Số lượng thành viên được xác minh và captcha đã giải quyết không đủ",
+    "INTERNAL_SERVER_ERROR": "Lỗi máy chủ nội bộ",
+    "P_CHECK_DECIMAL_PLACES": "Kiểm tra chữ số thập phân thứ hai",
+    "P_MAX_IMAGE_QUANTITY": "Tải lên nhiều hình ảnh nhất",
+    "P_INVALID_DEPOSIT_AMOUNT": "Số tiền gửi không hợp lệ: vượt quá phạm vi cho phép.",
+    "P_MEMBER_AUDIT_TURNOVER_INSUFFICIENT": "Việc xem xét và mã hóa thông tin thành viên chưa đầy đủ.",
     "P_ORIGINAL_PASSWORD_IS_WRONG": "Mật khẩu ban đầu không đúng.",
     "CODE_DATABASE_ABNORMAL": "Dữ liệu bất thường",
     "CODE_DATABASE_NOT_FIND_DATA": "Dữ liệu không tồn tại",
@@ -2979,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "Lỗi mã TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Đã đạt đến giới hạn",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "Tỷ giá hối đoái của loại tiền ảo này vẫn chưa được thiết lập, vui lòng liên hệ với bộ phận chăm sóc khách hàng",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "Số lượng phiếu gửi tiền đang chờ xử lý đã đạt đến giới hạn trên.",
+    "P_EMAIL_EXIST": "Email đã tồn tại",
     "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
     "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu",
     "P_INVALID_REQUEST_TYPE": "Loại yêu cầu không hợp lệ",

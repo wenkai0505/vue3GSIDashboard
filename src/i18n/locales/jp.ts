@@ -1498,7 +1498,9 @@ export default {
     "order_locked_successfully": "ロックが成功しました",
     "confirm_delete?": "削除してもよろしいですか？",
     "free_round_tip_s": "注意：システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります",
-    "free_round_tip_l": "注意：賞品タイプに無料ゲームを選択した場合、システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります"
+    "free_round_tip_l": "注意：賞品タイプに無料ゲームを選択した場合、システムメンテナンスまたは接続不良が発生した場合、無料スピンが正常に配布されない可能性があります",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -2205,7 +2207,12 @@ export default {
     "crypto_third_party": "暗号通貨のサードパーティ",
     "gateway_info": "ゲートウェイ情報",
     "third_party_channel": "サードパーティチャネル",
-    "crypto_channel": "暗号通貨チャネル"
+    "crypto_channel": "暗号通貨チャネル",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -2589,7 +2596,11 @@ export default {
     "ai_kol_post_list": "投稿一覧",
     "post_detail": "投稿詳細",
     "loaded_KOL_data_successfully": "KOLデータを正常に読み込みました",
-    "loaded_KOL_data_fail": "KOLデータの読み込みに失敗しました"
+    "loaded_KOL_data_fail": "KOLデータの読み込みに失敗しました",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "アカウント",
@@ -2979,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "TOTPコードエラー",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "制限に達しました",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "この仮想通貨の為替レートはまだ設定されていません。カスタマーサービスにお問い合わせください。",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "保留中の入金伝票の数が上限に達しました。",
+    "P_EMAIL_EXIST": "メールアドレスは既に存在します",
     "start_time_cannot_be_greater_than_end_time": "開始時間は終了時間を超えてはいけません",
     "end_time_cannot_be_less_than_start_time": "終了時間は開始時間より前に設定できません",
     "P_INVALID_REQUEST_TYPE": "無効なリクエストタイプ",

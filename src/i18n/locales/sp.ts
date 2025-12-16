@@ -396,6 +396,7 @@ export default {
     "waring_below_tip": "El límite actual está por debajo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "El límite actual está por encima de <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Límite de valor almacenado",
+    "team_data_large_time": "",
     "date_range_cannot_be_greater_than_thirty_days": "El intervalo de consulta no puede exceder los 31 días.",
     "version_verification_logs": "Informe de verificación",
     "version_verification": "Verificación de Versión",
@@ -638,6 +639,8 @@ export default {
     "payment_type_management": "Gestión de Tipos de Pago",
     "cash_flow_merchant_management": "Gestión de Flujo de Efectivo de Comerciantes",
     "team_agent_report": "Informe de Agente",
+    "self_data": "",
+    "team_data": "",
     "history_records": "Registro histórico",
     "layout_settings": "Configuración de diseño",
     "free_game_details": "Detalles de juegos gratuitos",
@@ -1435,6 +1438,17 @@ export default {
     "id_type": "Tipo de ID",
     "lock_time": "Hora de bloqueo",
     "locked_account": "Cuenta bloqueada",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": "",
     "identity": "Identidad",
     "quota": "Cuota",
     "console_account": "Cuenta de consola",
@@ -1484,7 +1498,9 @@ export default {
     "order_locked_successfully": "Pedido bloqueado correctamente",
     "confirm_delete?": "¿Confirmar eliminación?",
     "free_round_tip_s": "Lembrete: Se houver manutenção do sistema ou conexões instáveis, os giros grátis podem não ser distribuídos com sucesso",
-    "free_round_tip_l": "Lembrete: Ao escolher jogos gratuitos como tipo de prêmio, os giros grátis podem não ser distribuídos com sucesso em caso de manutenção do sistema ou conexões instáveis"
+    "free_round_tip_l": "Lembrete: Ao escolher jogos gratuitos como tipo de prêmio, os giros grátis podem não ser distribuídos com sucesso em caso de manutenção do sistema ou conexões instáveis",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "Cambio único",
@@ -2191,7 +2207,12 @@ export default {
     "crypto_third_party": "Terceiro de Criptomoedas",
     "gateway_info": "Informação de Gateway",
     "third_party_channel": "Canal de Terceiros",
-    "crypto_channel": "Canal de Criptomoedas"
+    "crypto_channel": "Canal de Criptomoedas",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito prohibido",
@@ -2575,7 +2596,11 @@ export default {
     "ai_kol_post_list": "Lista de publicaciones",
     "post_detail": "Detalles de la publicación",
     "loaded_KOL_data_successfully": "Datos de KOL cargados con éxito",
-    "loaded_KOL_data_fail": "Error al cargar los datos de KOL"
+    "loaded_KOL_data_fail": "Error al cargar los datos de KOL",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "Cuenta",
@@ -2965,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "Error de código TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "Se ha alcanzado el límite",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "El tipo de cambio de esta moneda virtual aún no se ha establecido, comuníquese con el servicio de atención al cliente.",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "El número de comprobantes de depósito pendientes ha alcanzado el límite superior.",
+    "P_EMAIL_EXIST": "El correo electrónico ya existe",
     "start_time_cannot_be_greater_than_end_time": "O horário de início não pode ser maior ou igual ao horário de término",
     "end_time_cannot_be_less_than_start_time": "O horário de término não pode ser menor ou igual ao horário de início",
     "P_INVALID_REQUEST_TYPE": "Tipo de solicitud no válido",

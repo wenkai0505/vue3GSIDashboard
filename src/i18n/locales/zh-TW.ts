@@ -2990,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "TOTP Code 錯誤",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "額度已達限制額度上限",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "該虛擬貨幣匯率尚未設定，請聯繫客服",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "待審存款單數已達到上限",
+    "P_EMAIL_EXIST": "Email已存在",
     "start_time_cannot_be_greater_than_end_time": "開始時間不能大於或等於結束時間",
     "end_time_cannot_be_less_than_start_time": "結束時間不能小於或等於開始時間",
     "P_INVALID_REQUEST_TYPE": "請求類型無效",

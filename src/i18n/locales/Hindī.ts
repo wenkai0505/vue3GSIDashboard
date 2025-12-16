@@ -396,6 +396,7 @@ export default {
     "waring_below_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से कम है",
     "waring_above_tip": "वर्तमान सीमा <span class=\"red\">{limit}</span>{currency} से अधिक है",
     "stored_value_limit": "संग्रहीत मान सीमा",
+    "team_data_large_time": "",
     "date_range_cannot_be_greater_than_thirty_days": "क्वेरी अंतराल 31 दिनों से अधिक नहीं हो सकता.",
     "version_verification_logs": "सत्यापन रिपोर्ट",
     "version_verification": "संस्करण सत्यापन",
@@ -635,8 +636,11 @@ export default {
     "tracking_code_configuration": "",
     "kyc_verification": "KYC सत्यापन",
     "crypto_exchange_rate_settings": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
+    "payment_type_management": "",
     "cash_flow_merchant_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "team_agent_report": "एजेंट रिपोर्ट",
+    "self_data": "",
+    "team_data": "",
     "history_records": "ऐतिहासिक रिकॉर्ड",
     "layout_settings": "लेआउट सेटिंग्स",
     "free_game_details": "निःशुल्क खेल विवरण",
@@ -652,7 +656,11 @@ export default {
     "product_settings": "उत्पाद सेटिंग्स",
     "payment_management": "भुगतान प्रबंधन",
     "member_login": "सदस्य लॉगिन",
-    "referral_rebate": "रेफरल छूट"
+    "referral_rebate": "रेफरल छूट",
+    "interest_treasure": "",
+    "audit_checklist": "",
+    "Interest_treasure_record": "",
+    "advertising_and_description_settings": ""
   },
   "btn": {
     "query": "क्वेरी",
@@ -872,6 +880,7 @@ export default {
     "master_agent_name": "मास्टर एजेंट नाम",
     "event_name": "इवेंट नाम",
     "event_type": "इवेंट प्रकार",
+    "event_plan": "",
     "distribution_type": "वितरण प्रकार",
     "event_time": "इवेंट समय",
     "query_scope": "क्वेरी सीमा",
@@ -930,7 +939,8 @@ export default {
     "betting_amount_per_line": "",
     "end_time": "",
     "start_time": "",
-    "uid": "UID"
+    "uid": "UID",
+    "action": ""
   },
   "table_header": {
     "payment_gateway": "भुगतान गेटवे",
@@ -1428,6 +1438,17 @@ export default {
     "id_type": "आईडी प्रकार",
     "lock_time": "लॉक समय",
     "locked_account": "लॉक किया गया खाता",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": "",
     "identity": "पहचान",
     "quota": "कोटा",
     "console_account": "कंसोल खाता",
@@ -1475,7 +1496,11 @@ export default {
     "agent_quota_error": "एजेंट कोटा त्रुटि",
     "agent_quota_no_balance": "एजेंट कोटे में शेष राशि नहीं है",
     "order_locked_successfully": "आदेश सफलतापूर्वक लॉक किया गया",
-    "confirm_delete?": "हटाने की पुष्टि करें?"
+    "confirm_delete?": "हटाने की पुष्टि करें?",
+    "free_round_tip_s": "",
+    "free_round_tip_l": "",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "एकल रूप से संशोधित करें",
@@ -1602,7 +1627,9 @@ export default {
     "add_block": "",
     "click_or_drag_to_add": "",
     "text_editor": "",
-    "main_floating_icon": "मुख्य तैरता आइकन"
+    "main_floating_icon": "मुख्य तैरता आइकन",
+    "recommended_template": "",
+    "apply_this_template": ""
   },
   "action_type": {
     "deposit": "जमा",
@@ -2942,6 +2969,8 @@ export default {
     "TOTPNotEnabledErrorCode": "",
     "TOTPInvalidCodeErrorCode": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "",
+    "P_EMAIL_EXIST": "",
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "",
