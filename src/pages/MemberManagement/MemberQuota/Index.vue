@@ -79,7 +79,7 @@
                 </q-td>
                 <!-- 異動時間 -->
                 <q-td key="created_at" :props="props">
-                  {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss") }}
+                  {{ formatRFC3339ToTimezone(props.row.created_at) }}
                 </q-td>
                 <!-- 操作人 -->
                 <q-td key="updated_by" :props="props">
@@ -642,7 +642,7 @@
 
   const balance = ref(0)
 
-  const { genTimeFormat, moneyFormat, numberEnumToArray } = useCommon()
+  const { genTimeFormat, moneyFormat, numberEnumToArray, formatRFC3339ToTimezone } = useCommon()
 
   const { search, tableData, totalSize } = useSearch(getMemberQuotaList)
   let catchQueryForm: GetMemberQuota

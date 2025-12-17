@@ -501,6 +501,25 @@ export function useCommon() {
     return false
   }
 
+  /**
+   * 將 RFC3339 時間字串轉成指定時區的時間字串
+   * @param rfc3339 - RFC3339 字串，例如 "2025-12-17T10:30:00.000Z"
+   * @param formatStr - 輸出格式，預設 "yyyy-MM-dd HH:mm:ss"
+   * @returns 轉換後的時間字串
+   */
+  function formatRFC3339ToTimezone(rfc3339: string, formatStr = "yyyy-MM-dd HH:mm:ss"): string {
+    // 解析 RFC3339
+    const date = parseISO(rfc3339)
+    // 取得本地時區偏移（分鐘）
+    const localOffset = -date.getTimezoneOffset() // getTimezoneOffset 返回的是相反值
+    // 計算需要調整的分鐘數
+    const timezoneStore = useTimeZoneStore()
+    const diffMinutes = timezoneStore.isClientTimezone ? timezoneStore.utcOffset * 60 - localOffset : 0 - localOffset
+    // 調整時間
+    const convertedDate = addMinutes(date, diffMinutes)
+    return format(convertedDate, formatStr)
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -529,6 +548,7 @@ export function useCommon() {
     isValidDateFormat,
     formatDate,
     parseDate,
-    isBase64Image
+    isBase64Image,
+    formatRFC3339ToTimezone
   }
 }
