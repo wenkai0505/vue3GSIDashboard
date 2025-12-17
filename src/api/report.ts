@@ -50,8 +50,8 @@ export const getMemberOverviewPersonal = async (params: Request.GetMemberOvervie
 
   const payload = {
     currency_id: params.currency,
-    start_time: formatDate(params?.start as any, false),
-    end_time: formatDate(params?.end as any, true),
+    start_time: params.start,
+    end_time: params.end,
     member_account: params.agentAccount
   }
 
@@ -65,8 +65,8 @@ export const getMemberOverviewPersonal = async (params: Request.GetMemberOvervie
 export const getMemberOverviewList = async (params: Request.GetMemberOverviewList) => {
   const payload = {
     currency_id: params.currency,
-    start_time: new Date(params.start)?.toISOString(),
-    end_time: new Date(params.end)?.toISOString(),
+    start_time: params.start,
+    end_time: params.end,
     offset: params.offset,
     size: params.size,
     member_account: params.agentAccount

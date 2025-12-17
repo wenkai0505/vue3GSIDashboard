@@ -135,7 +135,7 @@
   const route = useRoute()
   const router = useRouter()
   const store = useQueryStore()
-  const { moneyFormat } = useCommon()
+  const { moneyFormat, localDateAttachTimezone } = useCommon()
   const { search, tableData, totalSize, tableTotal } = useSearch(getMemberOverviewList)
 
   const queryData = ref<GetMemberOverviewList>()
@@ -349,7 +349,8 @@
         timeout: 2000
       })
     }
-
+    queryForm.start = localDateAttachTimezone(queryForm.start)
+    queryForm.end = localDateAttachTimezone(queryForm.end)
     queryData.value = queryForm
     await Promise.all([search(queryForm), getMemberOverviewPersonalData(queryForm)])
   }

@@ -665,8 +665,8 @@
         })
         return
       }
-      queryForm.start = localDateAttachTimezone(startDate)
-      queryForm.end = localDateAttachTimezone(endDate)
+      queryForm.start = localDateAttachTimezone(start)
+      queryForm.end = localDateAttachTimezone(end)
     }
     await search(queryForm)
   }
