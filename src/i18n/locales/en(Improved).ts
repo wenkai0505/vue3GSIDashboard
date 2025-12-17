@@ -1498,7 +1498,9 @@ export default {
     "order_locked_successfully": "",
     "confirm_delete?": "",
     "free_round_tip_s": "Reminder: In case of system maintenance or unstable connections, free spins might not be successfully awarded",
-    "free_round_tip_l": "Reminder: When choosing free games as the prize type, free spins might not be successfully awarded in case of system maintenance or unstable connections"
+    "free_round_tip_l": "Reminder: When choosing free games as the prize type, free spins might not be successfully awarded in case of system maintenance or unstable connections",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -2205,7 +2207,12 @@ export default {
     "crypto_third_party": "Third Party for Cryptocurrency",
     "gateway_info": "Information on Payment Gateway",
     "third_party_channel": "Channel for Third Party",
-    "crypto_channel": "Channel for Cryptocurrency"
+    "crypto_channel": "Channel for Cryptocurrency",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "",
@@ -2589,7 +2596,11 @@ export default {
     "ai_kol_post_list": "",
     "post_detail": "",
     "loaded_KOL_data_successfully": "",
-    "loaded_KOL_data_fail": ""
+    "loaded_KOL_data_fail": "",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "",
@@ -2979,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "",
+    "P_EMAIL_EXIST": "",
     "start_time_cannot_be_greater_than_end_time": "The start time cannot exceed the end time",
     "end_time_cannot_be_less_than_start_time": "The end time cannot be earlier than the start time",
     "P_INVALID_REQUEST_TYPE": "",

@@ -396,6 +396,7 @@ export default {
     "waring_below_tip": "",
     "waring_above_tip": "",
     "stored_value_limit": "",
+    "team_data_large_time": "",
     "date_range_cannot_be_greater_than_thirty_days": "",
     "version_verification_logs": "Doğrulama Raporu",
     "version_verification": "Versiyon Doğrulama",
@@ -638,6 +639,8 @@ export default {
     "payment_type_management": "ငွေကြေးအရေအတွက်စီမံခန့်ခွဲမှု",
     "cash_flow_merchant_management": "नकद प्रवाह व्यापारी प्रबंधन",
     "team_agent_report": "Acenta Raporu",
+    "self_data": "",
+    "team_data": "",
     "history_records": "",
     "layout_settings": "",
     "free_game_details": "",
@@ -653,7 +656,11 @@ export default {
     "product_settings": "Ürün ayarları",
     "payment_management": "Ödeme yönetimi",
     "member_login": "Üye girişi",
-    "referral_rebate": ""
+    "referral_rebate": "",
+    "interest_treasure": "",
+    "audit_checklist": "",
+    "Interest_treasure_record": "",
+    "advertising_and_description_settings": ""
   },
   "btn": {
     "query": "",
@@ -873,6 +880,7 @@ export default {
     "master_agent_name": "",
     "event_name": "",
     "event_type": "",
+    "event_plan": "",
     "distribution_type": "",
     "event_time": "",
     "query_scope": "",
@@ -931,7 +939,8 @@ export default {
     "betting_amount_per_line": "",
     "end_time": "",
     "start_time": "",
-    "uid": "UID"
+    "uid": "UID",
+    "action": ""
   },
   "table_header": {
     "payment_gateway": "",
@@ -1429,6 +1438,17 @@ export default {
     "id_type": "",
     "lock_time": "",
     "locked_account": "",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": "",
     "identity": "kimlik",
     "quota": "kota",
     "console_account": "Konsol Hesabı",
@@ -1476,7 +1496,11 @@ export default {
     "agent_quota_error": "",
     "agent_quota_no_balance": "",
     "order_locked_successfully": "",
-    "confirm_delete?": ""
+    "confirm_delete?": "",
+    "free_round_tip_s": "",
+    "free_round_tip_l": "",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "",
@@ -1603,7 +1627,9 @@ export default {
     "add_block": "",
     "click_or_drag_to_add": "",
     "text_editor": "",
-    "main_floating_icon": ""
+    "main_floating_icon": "",
+    "recommended_template": "",
+    "apply_this_template": ""
   },
   "action_type": {
     "deposit": "",
@@ -2943,6 +2969,8 @@ export default {
     "TOTPNotEnabledErrorCode": "",
     "TOTPInvalidCodeErrorCode": "",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "",
+    "P_EMAIL_EXIST": "",
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "",

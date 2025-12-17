@@ -396,6 +396,7 @@ export default {
     "waring_below_tip": "الحد الحالي أقل من <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "الحد الحالي أعلى من <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "حد القيمة المخزنة",
+    "team_data_large_time": "",
     "date_range_cannot_be_greater_than_thirty_days": "لا يمكن أن تتجاوز فترة الاستعلام 31 يومًا.",
     "version_verification_logs": "تقرير التحقق",
     "version_verification": "تحقق الإصدار",
@@ -638,6 +639,8 @@ export default {
     "payment_type_management": "إدارة أنواع الدفع",
     "cash_flow_merchant_management": "إدارة تدفق النقد للتجار",
     "team_agent_report": "تقرير الوكيل",
+    "self_data": "",
+    "team_data": "",
     "history_records": "السجل التاريخي",
     "layout_settings": "إعدادات التخطيط",
     "free_game_details": "تفاصيل الألعاب المجانية",
@@ -653,7 +656,11 @@ export default {
     "product_settings": "إعدادات المنتج",
     "payment_management": "إدارة المدفوعات",
     "member_login": "تسجيل الدخول للأعضاء",
-    "referral_rebate": "عمولة الإحالة"
+    "referral_rebate": "عمولة الإحالة",
+    "interest_treasure": "",
+    "audit_checklist": "",
+    "Interest_treasure_record": "",
+    "advertising_and_description_settings": ""
   },
   "btn": {
     "query": "المعلمات",
@@ -873,6 +880,7 @@ export default {
     "master_agent_name": "اسم الوكيل العام",
     "event_name": "اسم الحدث",
     "event_type": "نوع الحدث",
+    "event_plan": "",
     "distribution_type": "طريقة التوزيع",
     "event_time": "وقت الحدث",
     "query_scope": "نطاق الاستعلام",
@@ -1430,6 +1438,17 @@ export default {
     "id_type": "نوع الهوية",
     "lock_time": "وقت القفل",
     "locked_account": "الحساب المقفل",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": "",
     "identity": "الهوية",
     "quota": "حصة",
     "console_account": "حساب وحدة التحكم",
@@ -1477,7 +1496,11 @@ export default {
     "agent_quota_error": "الحساب المحدد ليس وكيلاً ولا يمكنه تعديل الحصة.",
     "agent_quota_no_balance": "رصيد الوكيل غير كافٍ. لا يمكن إتمام عملية الإضافة.",
     "order_locked_successfully": "تم قفل الطلب بنجاح",
-    "confirm_delete?": "تأكيد الحذف؟"
+    "confirm_delete?": "تأكيد الحذف؟",
+    "free_round_tip_s": "",
+    "free_round_tip_l": "",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "تغيير فردي",
@@ -1604,7 +1627,9 @@ export default {
     "add_block": "",
     "click_or_drag_to_add": "",
     "text_editor": "",
-    "main_floating_icon": "الرمز العائم الرئيسي"
+    "main_floating_icon": "الرمز العائم الرئيسي",
+    "recommended_template": "",
+    "apply_this_template": ""
   },
   "action_type": {
     "deposit": "إيداع",
@@ -2952,6 +2977,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "خطأ رمز TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "لقد تم الوصول إلى الحد الأقصى",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "لم يتم تحديد سعر صرف هذه العملة الافتراضية بعد، يرجى الاتصال بخدمة العملاء",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "لقد وصل عدد أوراق الإيداع المعلقة إلى الحد الأقصى.",
+    "P_EMAIL_EXIST": "البريد الإلكتروني موجود بالفعل",
     "start_time_cannot_be_greater_than_end_time": "",
     "end_time_cannot_be_less_than_start_time": "",
     "P_INVALID_REQUEST_TYPE": "نوع الطلب غير صالح",

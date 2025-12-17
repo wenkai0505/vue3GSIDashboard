@@ -396,6 +396,7 @@ export default {
     "waring_below_tip": "O limite atual está abaixo de <span class=\"red\">{limit}</span>{currency}",
     "waring_above_tip": "O limite atual está acima de <span class=\"red\">{limit}</span>{currency}",
     "stored_value_limit": "Limite de valor armazenado",
+    "team_data_large_time": "",
     "date_range_cannot_be_greater_than_thirty_days": "O intervalo de consulta não pode exceder 31 dias.",
     "version_verification_logs": "Relatório de verificação",
     "version_verification": "Verificação de Versão",
@@ -638,6 +639,8 @@ export default {
     "payment_type_management": "Pengurusan Jenis Pembayaran",
     "cash_flow_merchant_management": "Gestão de Fluxo de Caixa de Comerciantes",
     "team_agent_report": "Relatório de Agente",
+    "self_data": "",
+    "team_data": "",
     "history_records": "Registro histórico",
     "layout_settings": "Configurações de layout",
     "free_game_details": "Detalhes de jogos grátis",
@@ -1435,6 +1438,17 @@ export default {
     "id_type": "Tipo de ID",
     "lock_time": "Hora de bloqueio",
     "locked_account": "Conta bloqueada",
+    "team_member_count": "",
+    "team_bet_count": "",
+    "team_deposit_amount": "",
+    "team_withdrawal_amount": "",
+    "team_betting_amount": "",
+    "team_valid_bet_amount": "",
+    "team_payout_amount": "",
+    "team_profit_amount": "",
+    "team_profit_rate": "",
+    "team_activity_bonus": "",
+    "order_quantity": "",
     "identity": "Identidade",
     "quota": "Cota",
     "console_account": "Conta do Console",
@@ -1484,7 +1498,9 @@ export default {
     "order_locked_successfully": "Pedido bloqueado com sucesso",
     "confirm_delete?": "Confirmar exclusão?",
     "free_round_tip_s": "Peringatan: Sekiranya terdapat penyelenggaraan sistem atau sambungan tidak stabil, putaran percuma mungkin tidak dapat diberikan dengan jayanya",
-    "free_round_tip_l": "Peringatan: Apabila memilih jenis hadiah permainan percuma, jika terdapat penyelenggaraan sistem atau sambungan tidak stabil, putaran percuma mungkin tidak dapat diberikan dengan jayanya"
+    "free_round_tip_l": "Peringatan: Apabila memilih jenis hadiah permainan percuma, jika terdapat penyelenggaraan sistem atau sambungan tidak stabil, putaran percuma mungkin tidak dapat diberikan dengan jayanya",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "Alteração única",
@@ -2191,7 +2207,12 @@ export default {
     "crypto_third_party": "Pihak Ketiga Kripto",
     "gateway_info": "Maklumat Gerbang",
     "third_party_channel": "Saluran Pihak Ketiga",
-    "crypto_channel": "Saluran Kripto"
+    "crypto_channel": "Saluran Kripto",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Depósito proibido",
@@ -2575,7 +2596,11 @@ export default {
     "ai_kol_post_list": "Lista de postagens",
     "post_detail": "Detalhes da postagem",
     "loaded_KOL_data_successfully": "Dados do KOL carregados com sucesso",
-    "loaded_KOL_data_fail": "Falha ao carregar os dados do KOL"
+    "loaded_KOL_data_fail": "Falha ao carregar os dados do KOL",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "Conta",
@@ -2965,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "Erro de código TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "O limite foi atingido",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "A taxa de câmbio desta moeda virtual ainda não foi definida, entre em contato com o atendimento ao cliente",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "O número de comprovantes de depósito pendentes atingiu o limite máximo.",
+    "P_EMAIL_EXIST": "O e-mail já existe.",
     "start_time_cannot_be_greater_than_end_time": "Waktu mula tidak boleh melebihi waktu akhir",
     "end_time_cannot_be_less_than_start_time": "Waktu akhir tidak boleh lebih awal daripada waktu mula",
     "P_INVALID_REQUEST_TYPE": "Tipo de solicitação inválido",

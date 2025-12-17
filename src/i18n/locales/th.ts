@@ -1498,7 +1498,9 @@ export default {
     "order_locked_successfully": "ล็อกคำสั่งซื้อเรียบร้อยแล้ว",
     "confirm_delete?": "ยืนยันการลบ?",
     "free_round_tip_s": "",
-    "free_round_tip_l": ""
+    "free_round_tip_l": "",
+    "ai_translation_completed": "",
+    "please_fill_the_first_language_content_before_using_ai_translation": ""
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -2205,7 +2207,12 @@ export default {
     "crypto_third_party": "Bên thứ ba tiền điện tử",
     "gateway_info": "Thông tin Cổng",
     "third_party_channel": "Kênh bên thứ ba",
-    "crypto_channel": "Kênh tiền điện tử"
+    "crypto_channel": "Kênh tiền điện tử",
+    "ai_translation_apply_other_languages": "",
+    "please_enter_background_prompt": "",
+    "please_enter_pose_prompt": "",
+    "please_enter_outfit_prompt": "",
+    "please_enter_expression_prompt": ""
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -2589,7 +2596,11 @@ export default {
     "ai_kol_post_list": "รายการโพสต์",
     "post_detail": "รายละเอียดโพสต์",
     "loaded_KOL_data_successfully": "โหลดข้อมูล KOL สำเร็จ",
-    "loaded_KOL_data_fail": "โหลดข้อมูล KOL ไม่สำเร็จ"
+    "loaded_KOL_data_fail": "โหลดข้อมูล KOL ไม่สำเร็จ",
+    "post_schedule_created_successfully": "",
+    "post_schedule_creation_failed": "",
+    "create_post": "",
+    "image_size_exceeds_limit": ""
   },
   "website_settings_reg": {
     "account": "บัญชี",
@@ -2979,6 +2990,8 @@ export default {
     "TOTPInvalidCodeErrorCode": "ข้อผิดพลาดรหัส TOTP",
     "P_CETNER_MEMBER_SELF_BET_RESTRICTION_COLLECTION_AMOUNT_MEET_LIMIT": "ถึงขีดจำกัดแล้ว",
     "P_WITHDRAW_CURRENCY_RATE_NOT_SET": "อัตราแลกเปลี่ยนของสกุลเงินเสมือนนี้ยังไม่ได้กำหนด กรุณาติดต่อฝ่ายบริการลูกค้า",
+    "P_MAX_PENDING_DEPOSIT_REACHED": "จำนวนสลิปฝากเงินที่ค้างอยู่ได้ถึงขีดจำกัดแล้ว",
+    "P_EMAIL_EXIST": "อีเมล์มีอยู่แล้ว",
     "start_time_cannot_be_greater_than_end_time": "Thời gian bắt đầu không thể lớn hơn hoặc bằng thời gian kết thúc",
     "end_time_cannot_be_less_than_start_time": "Thời gian kết thúc không thể nhỏ hơn hoặc bằng thời gian bắt đầu",
     "P_INVALID_REQUEST_TYPE": "ประเภทคำขอไม่ถูกต้อง",
