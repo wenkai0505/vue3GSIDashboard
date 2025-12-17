@@ -642,7 +642,7 @@
 
   const balance = ref(0)
 
-  const { genTimeFormat, moneyFormat, numberEnumToArray, formatRFC3339ToTimezone } = useCommon()
+  const { moneyFormat, numberEnumToArray, formatRFC3339ToTimezone, localDateAttachTimezone } = useCommon()
 
   const { search, tableData, totalSize } = useSearch(getMemberQuotaList)
   let catchQueryForm: GetMemberQuota
@@ -665,6 +665,8 @@
         })
         return
       }
+      queryForm.start = localDateAttachTimezone(startDate)
+      queryForm.end = localDateAttachTimezone(endDate)
     }
     await search(queryForm)
   }

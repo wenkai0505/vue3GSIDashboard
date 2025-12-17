@@ -520,6 +520,23 @@ export function useCommon() {
     return format(convertedDate, formatStr)
   }
 
+  function localDateAttachTimezone(value: number | string, formatStr = "yyyy-MM-dd'T'HH:mm:ss"): string {
+    const date = new Date(value)
+    const stringDate = format(date, formatStr)
+    let suffix = ""
+    const timezoneStore = useTimeZoneStore()
+    if (timezoneStore.isUTC0Timezone) {
+      suffix = "Z"
+    } else {
+      const sign = timezoneStore.utcOffset < 0 ? "-" : "+"
+      const offsetHours = Math.abs(timezoneStore.utcOffset)
+      const hours = Math.floor(offsetHours)
+      const minutes = (offsetHours * 60) % 60
+      suffix = `${sign}${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`
+    }
+    return `${stringDate}${suffix}`
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -549,6 +566,7 @@ export function useCommon() {
     formatDate,
     parseDate,
     isBase64Image,
-    formatRFC3339ToTimezone
+    formatRFC3339ToTimezone,
+    localDateAttachTimezone
   }
 }

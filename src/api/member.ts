@@ -383,8 +383,6 @@ export const updateMemberRewardListDistribution = (id: number) => {
 //會員額度調整
 
 export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
-  const { genTimeFormat } = useCommon()
-
   const payload = {
     account: params.memberAccount,
     type: params.quotaType,
@@ -392,8 +390,8 @@ export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
     currency_id: params.currency,
     trans_code: params.orderNumber,
     wallet_type: params.wallet_type,
-    start: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
-    end: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd'T'HH:mm:ss'Z'", false),
+    start: params.start,
+    end: params.end,
     offset: params.offset,
     size: params.size
   }
