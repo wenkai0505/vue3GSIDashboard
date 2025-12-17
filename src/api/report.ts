@@ -217,7 +217,7 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
 
 // ProductBetReport Level One
 export const getProductBetReportList = async (params: Request.GetProductBetReportList) => {
-  const { genTimeFormat } = useCommon()
+  const { localDateAttachTimezone } = useCommon()
 
   const payload: any = {
     master_id: params.adminAgentAccount,
@@ -226,8 +226,8 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     product_code: params.code !== undefined ? params.code : undefined,
     wallet_type: params.wallet_type,
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: localDateAttachTimezone(params.start as any),
+    end_date: localDateAttachTimezone(params.end as any),
     offset: params.offset,
     size: params.size
   }
@@ -261,12 +261,12 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
 // ProductBetReport Level One Report Export
 export const getProductBetReportExport = async (params: Request.GetProductBetReportList) => {
   console.log(params, "params")
-  const { genTimeFormat } = useCommon()
+  const { localDateAttachTimezone } = useCommon()
   const payload = {
     agent_id: params.agentAccount,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: localDateAttachTimezone(params.start as any),
+    end_date: localDateAttachTimezone(params.end as any),
     game_type: params.game_type,
     product_code: params.code,
     offset: params.offset,
@@ -305,7 +305,7 @@ export const getProductBetReportGeneralAgentDetail = async (params: Request.GetP
   })
 }
 export const getBetReportList = async (params: Request.GetBetReportList) => {
-  const { genTimeFormat } = useCommon()
+  const { localDateAttachTimezone } = useCommon()
 
   const payload = {
     currency_id: params.currency,
@@ -313,8 +313,8 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
     product_code: params.code,
     date_type: params.dateType,
     wallet_type: params.wallet_type,
-    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: localDateAttachTimezone(params.start),
+    end_date: localDateAttachTimezone(params.end),
     offset: params.offset,
     size: params.size
   }
@@ -349,12 +349,12 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
 }
 
 export const getBetReportProductDetail = async (params: Request.GetBetReportList) => {
-  const { genTimeFormat } = useCommon()
+  const { localDateAttachTimezone } = useCommon()
 
   const payload = {
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: localDateAttachTimezone(params.start as any),
+    end_date: localDateAttachTimezone(params.end as any),
     product_code: params.code,
     game_type: params.game_type,
     offset: params.offset,
@@ -759,12 +759,12 @@ export const getAccountFlowType = async () => {
 }
 
 export const getMemberBetReportList = async (params: Request.GetMemberBetReportList) => {
-  const { genTimeFormat } = useCommon()
+  const { localDateAttachTimezone } = useCommon()
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: localDateAttachTimezone(params.start as any),
+    end_date: localDateAttachTimezone(params.end as any),
     label: params.memberTag,
     not_label: params.not_label,
     wallet_type: params.wallet_type,
@@ -781,14 +781,15 @@ export const getMemberBetReportList = async (params: Request.GetMemberBetReportL
 }
 
 export const getMemberBetReportExport = async (params: Request.GetMemberBetReportList) => {
-  const { genTimeFormat } = useCommon()
+  debugger
+  const { localDateAttachTimezone } = useCommon()
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
     label: params.memberTag,
     not_label: params.not_label,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false)
+    start_date: localDateAttachTimezone(params.start as any),
+    end_date: localDateAttachTimezone(params.end as any)
   }
   const response = await get<any>("/bet/report/member/list/export", payload, {
     name: "getMemberBetReportExport",
