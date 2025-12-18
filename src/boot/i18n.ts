@@ -15,6 +15,7 @@ import bm from "src/i18n/locales/bm"
 import ar from "src/i18n/locales/Arabic"
 import ko from "src/i18n/locales/ko"
 import my from "src/i18n/locales/my"
+import tl from "src/i18n/locales/Filipino-Tagalog"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
 
@@ -44,7 +45,8 @@ const messages: any = {
   bm,
   ar,
   ko,
-  my
+  my,
+  tl
   // other locales...
 }
 
