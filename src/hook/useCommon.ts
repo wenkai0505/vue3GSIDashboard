@@ -175,8 +175,8 @@ export function useCommon() {
     try {
       const now = new Date()
       // 當天也計算在內，因此需扣除一天
-      const startOfDate = genTimeFormat(startOfDay(addDays(now, 1 - 3)), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfDay(now), "yyyy-MM-dd")
+      const startOfDate = format(startOfDay(addDays(now, 1 - 3)), "yyyy-MM-dd")
+      const endOfDate = format(endOfDay(now), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -196,8 +196,8 @@ export function useCommon() {
   function genThisWeek() {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const startOfDate = format(startOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const endOfDate = format(endOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -217,8 +217,8 @@ export function useCommon() {
   function genLastWeek() {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const startOfDate = format(startOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const endOfDate = format(endOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -238,8 +238,8 @@ export function useCommon() {
   function genThisMonth() {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfMonth(now), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfMonth(now), "yyyy-MM-dd")
+      const startOfDate = format(startOfMonth(now), "yyyy-MM-dd")
+      const endOfDate = format(endOfMonth(now), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -259,8 +259,8 @@ export function useCommon() {
   function genLastMonth(useHms = false) {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
+      const startOfDate = format(startOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
+      const endOfDate = format(endOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate

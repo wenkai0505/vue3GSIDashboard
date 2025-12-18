@@ -20,7 +20,7 @@
   import * as CONSTANTS from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import {} from "quasar"
-  import { addDays } from "date-fns"
+  import { addDays, format } from "date-fns"
   const { genTimeFormat, genThreeDayBefore, genThisWeek, genLastWeek, genThisMonth, genLastMonth } = useCommon()
 
   const props = defineProps({
@@ -45,7 +45,7 @@
 
   function onToday() {
     const now = new Date()
-    const date = genTimeFormat(now, "yyyy-MM-dd")
+    const date = format(now, "yyyy-MM-dd")
     model.value.from = date
     model.value.fromHms = "00:00:00"
     model.value.to = date
@@ -55,7 +55,7 @@
 
   function onYesterday() {
     const now = new Date()
-    const date = genTimeFormat(addDays(now, -1), "yyyy-MM-dd")
+    const date = format(addDays(now, -1), "yyyy-MM-dd")
     model.value.from = date
     model.value.fromHms = "00:00:00"
     model.value.to = date
