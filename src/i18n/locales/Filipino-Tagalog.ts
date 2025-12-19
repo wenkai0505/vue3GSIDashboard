@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "Mga Setting ng Template",
     "website_management": "Mga Setting ng Website",
     "cms": "Mga Setting ng CMS",
-    "alert_management": ""
+    "alert_management": "အချက်အလက်စောင့်ကြည့်မှု"
   },
   "chart_header": {
     "total_betting": "Kabuuhang Taya",

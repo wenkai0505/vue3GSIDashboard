@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "টেমপ্লেট সেটিংস",
     "website_management": "ওয়েবসাইট সেটিংস",
     "cms": "CMS সেটিংস",
-    "alert_management": "সতর্কতা পরিচালনা"
+    "alert_management": "সতর্কতা ব্যবস্থাপনা"
   },
   "chart_header": {
     "total_betting": "মোট বাজি",

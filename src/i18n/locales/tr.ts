@@ -2483,7 +2483,7 @@ export default {
     "template_settings": "",
     "website_management": "",
     "cms": "",
-    "alert_management": ""
+    "alert_management": "إدارة التنبيهات"
   },
   "chart_header": {
     "total_betting": "",

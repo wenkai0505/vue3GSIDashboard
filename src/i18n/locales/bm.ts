@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "Tetapan Templat",
     "website_management": "Tetapan Laman Web",
     "cms": "Tetapan Sistem CMS",
-    "alert_management": ""
+    "alert_management": "Pengurusan Amaran"
   },
   "chart_header": {
     "total_betting": "Jumlah Taruhan",

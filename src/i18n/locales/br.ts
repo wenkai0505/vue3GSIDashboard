@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "Configurações do Modelos",
     "website_management": "Configurações do Site",
     "cms": "Configurações do CMS",
-    "alert_management": "Gerenciamento de alertas"
+    "alert_management": "Gestão de Alertas"
   },
   "chart_header": {
     "total_betting": "Total de Apostas",

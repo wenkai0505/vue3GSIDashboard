@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "Pengaturan Template",
     "website_management": "Pengaturan Situs Web",
     "cms": "Pengaturan CMS",
-    "alert_management": ""
+    "alert_management": "Manajemen Peringatan"
   },
   "chart_header": {
     "total_betting": "Total Taruhan",

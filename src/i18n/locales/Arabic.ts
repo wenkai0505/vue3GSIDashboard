@@ -2485,7 +2485,7 @@ export default {
     "template_settings": "إعدادات القوالب",
     "website_management": "إعدادات الموقع",
     "cms": "إعدادات إدارة المحتوى CMS",
-    "alert_management": "إدارة التنبيهات"
+    "alert_management": "Pamamahala ng Babala"
   },
   "chart_header": {
     "total_betting": "إجمالي الرهانات",
