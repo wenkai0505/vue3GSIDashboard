@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "",
     "website_management": "",
     "cms": "",
-    "alert_management": "알림 관리"
+    "alert_management": "경고 관리"
   },
   "chart_header": {
     "total_betting": "",

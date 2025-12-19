@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "",
     "website_management": "",
     "cms": "",
-    "alert_management": ""
+    "alert_management": "Alarm Management"
   },
   "chart_header": {
     "total_betting": "",

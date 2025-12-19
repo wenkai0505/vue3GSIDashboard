@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "",
     "website_management": "",
     "cms": "",
-    "alert_management": "সতর্কতা ব্যবস্থাপনা"
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "",

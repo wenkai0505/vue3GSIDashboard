@@ -2492,7 +2492,7 @@ export default {
     "template_settings": "版型设定",
     "website_management": "网站设定",
     "cms": "管理系统设定",
-    "alert_management": ""
+    "alert_management": "告警管理"
   },
   "chart_header": {
     "total_betting": "总投注",

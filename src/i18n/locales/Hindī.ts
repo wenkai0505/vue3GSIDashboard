@@ -2483,7 +2483,7 @@ export default {
     "template_settings": "टेम्पलेट सेटिंग्स",
     "website_management": "वेबसाइट प्रबंधन",
     "cms": "सीएमएस",
-    "alert_management": "अलर्ट प्रबंधन"
+    "alert_management": ""
   },
   "chart_header": {
     "total_betting": "कुल शर्तें",
