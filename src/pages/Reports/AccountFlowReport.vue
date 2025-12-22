@@ -429,7 +429,7 @@
     isShow.value = true
     await store.getProductDropdownList()
     await store.getGameDropdownList()
-    const { code, data } = await getPromotionList()
+    const { code, data } = await getPromotionList({ size: -1 })
     if (code === 0) {
       promotionList.value = [...data.list]
     }
