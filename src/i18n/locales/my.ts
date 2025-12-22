@@ -245,7 +245,6 @@ export default {
     "sends_a_deposit_request_detail_two": "၂။ အပ်ငွေစာရင်းစစ်မှတ်တမ်းကို အထက်ဖော်ပြပါဇယားတွင် ဆက်လက်ထုတ်ပေးမည်ဖြစ်ပြီး အေးဂျင့်စုံစမ်းမေးမြန်းမှုကို လွယ်ကူချောမွေ့စေရန် အပ်ငွေအခြေအနေအား [Failed-Label Blocked] အဖြစ် သတ်မှတ်ထားသည်။",
     "sends_a_deposit_request_detail_three": "၃။ အထက်ဖော်ပြပါဇယားတွင်၊ အဖွဲ့ဝင်တက်ဂ်သည် ပြောင်းလဲပြီး ပုံမှန်မဟုတ်သောမှတ်တမ်းများကို ဖြစ်စေပါက၊ မှတ်တမ်း၏ [အဖွဲ့ဝင် Tag] သည် လက်ရှိပိတ်ဆို့ထားသော tag ၏အမည်ဖြစ်သည်။ နှိပ်ပြီးနောက်၊ ပေါ့ပ်အပ်ဝင်းဒိုးသည် ပိတ်ဆို့ထားသော tag ကို ပြသမည်ဖြစ်သည်။",
     "apply_to_other_categories": "အခြားအမျိုးအစားများသို့ လျှောက်ထားပါ",
-    "offline": "အော့ဖ်လိုင်း",
     "distribute_detail": "ပိတ်ဆို့ခြင်းတဂ်များပါရှိသော အဖွဲ့ဝင်များကို ဖြန့်ဝေမည်မဟုတ်ပါ။",
     "add_payment": "ငွေပေးချေမှု ထည့်ပါ။",
     "show_member_account": "မန်ဘာအကောင့်ကိုကြည့်ပါ။",
@@ -405,6 +404,7 @@ export default {
     "verify_pass": "အတည်ပြုမည့်အရာ",
     "verification_item": "အတည်ပြုမည့်အရာ",
     "system_module": "စနစ်မော်ဂျူး",
+    "deposit_order_count_setting": "ငွေသွင်းအော်ဒါအရေအတွက် သတ်မှတ်ချက် (0 သည် ကန့်သတ်မရှိဟု ဆိုလိုသည်)",
     "validate": {
       "noDataAvailable": "ဒေတာမရရှိနိုင်ပါ။",
       "mustNotBeEmpty": "ဗလာမဖြစ်ရပါ။",
@@ -1707,6 +1707,7 @@ export default {
     "VES": "VES",
     "VND": "VND",
     "VND2": "VND2",
+    "VND3": "VND3",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
     "COP2": "COP2",
@@ -3487,5 +3488,6 @@ export default {
       "funny-sample": "လေ့ကျင့်ခန်း 30 မိနစ်၊ ဓာတ်ပုံ 3 နာရီ 🤣"
     }
   },
-  "interest_treasure": {}
+  "interest_treasure": {},
+  "aiAssistant": {}
 };
