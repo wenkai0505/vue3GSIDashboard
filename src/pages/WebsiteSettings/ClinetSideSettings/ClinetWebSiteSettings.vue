@@ -119,7 +119,7 @@
           <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.kyc_setting") }}</div>
             <div class="q-mt-xs row kyc">
-              <template v-for="(kycSetting, i) in form.kyc_setting" :key="kycSetting">
+              <template v-for="(kycSetting, i) in form.kyc_setting" :key="i">
                 <div class="col-3 kyc-outline">
                   <div class="kyc-container">
                     <!-- KYC 顯示控制 -->
@@ -227,6 +227,21 @@
             </div>
           </q-card-section>
 
+          <!-- 存款訂單筆數設定 -->
+          <div class="row items-center q-gutter-md q-mt-lg">
+            <div>{{ $t("common.deposit_order_count_setting") }}：</div>
+            <q-input
+              v-model.number="form.max_pending_deposit"
+              class="select-open-lobby"
+              dense
+              outlined
+              type="number"
+              min="0"
+              step="1"
+              style="max-width: 120px;"
+            />
+          </div>
+
           <q-card-section class="q-pa-none q-mt-xl row justify-center">
             <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading">{{ $t("btn.save") }}</q-btn>
           </q-card-section>
@@ -256,6 +271,7 @@
   } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
   import SEOConfig from "./components/SEOConfig.vue"
+import { log } from "console"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -307,19 +323,30 @@
       [CUSTOMER_SERVICES.Enums.TextLiveChat]: {
         appID: "",
         enable: false
+      },
+      [CUSTOMER_SERVICES.Enums.Tawk]: {
+        appID: "",
+        compID: "",
+        enable: false
       }
     },
     kyc_setting: [],
     wallet_type_bonus_flag: false,
     wallet_type_order: BONUS_WALLET_TYPE.Enums.GENERALLY,
-    withdraw_kyc_verify: 0
+    withdraw_kyc_verify: 0,
+    max_pending_deposit: 0
   })
 
   async function setSettings() {
     const { search, status } = useSearch(putSettings)
     isLoading.value = true
 
-    await search(form)
+    const payload: Request.PutSettings = {
+      ...form,
+      max_pending_deposit: Math.max(0, Math.trunc(Number(form.max_pending_deposit ?? 0) || 0))
+    }
+
+    await search(payload)
     isLoading.value = false
 
     if (status.value) {
@@ -330,6 +357,7 @@
         timeout: 300
       })
     }
+    console.log(payload)
   }
 
   function updateKycCard(index?: number) {
@@ -383,6 +411,10 @@
 
       if ("withdraw_kyc_verify" in result) {
         form.withdraw_kyc_verify = result.withdraw_kyc_verify
+      }
+
+      if ("max_pending_deposit" in result) {
+        form.max_pending_deposit = result.max_pending_deposit ?? 0
       }
     }
   })

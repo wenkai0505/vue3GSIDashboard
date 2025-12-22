@@ -245,7 +245,6 @@ export default {
     "sends_a_deposit_request_detail_two": "कृपया अनुरोध विवरण की पुष्टि करें",
     "sends_a_deposit_request_detail_three": "जमा अनुरोध प्रक्रिया में है",
     "apply_to_other_categories": "अन्य श्रेणियों पर लागू करें",
-    "offline": "ऑफ़लाइन",
     "distribute_detail": "वितरण विवरण",
     "add_payment": "भुगतान जोड़ें",
     "show_member_account": "सदस्य खाता दिखाएं",
@@ -405,6 +404,7 @@ export default {
     "verify_pass": "सफलतापूर्वक सत्यापन",
     "verification_item": "सत्यापन आइटम",
     "system_module": "सिस्टम मॉड्यूल",
+    "deposit_order_count_setting": "जमा ऑर्डर की संख्या सेटिंग (0 का अर्थ कोई सीमा नहीं)",
     "validate": {
       "noDataAvailable": "कोई डेटा उपलब्ध नहीं है",
       "mustNotBeEmpty": "खाली नहीं हो सकता",
@@ -3526,5 +3526,6 @@ export default {
       "funny-sample": "जिम ३० मिनट, फोटो ३ घंटे 🤣"
     }
   },
-  "interest_treasure": {}
+  "interest_treasure": {},
+  "aiAssistant": {}
 };

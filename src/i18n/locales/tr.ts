@@ -245,7 +245,6 @@ export default {
     "sends_a_deposit_request_detail_two": "",
     "sends_a_deposit_request_detail_three": "",
     "apply_to_other_categories": "",
-    "offline": "",
     "distribute_detail": "",
     "add_payment": "",
     "show_member_account": "",
@@ -405,6 +404,7 @@ export default {
     "verify_pass": "Geçerli Doğrulama",
     "verification_item": "Doğrulama Öğesi",
     "system_module": "Sistem Modülü",
+    "deposit_order_count_setting": "Para yatırma sipariş sayısı ayarı (0 sınırsız anlamına gelir)",
     "validate": {
       "noDataAvailable": "",
       "mustNotBeEmpty": "",
@@ -3529,5 +3529,6 @@ export default {
       "funny-sample": "30 dk spor, 3 saat fotoğraf 🤣"
     }
   },
-  "interest_treasure": {}
+  "interest_treasure": {},
+  "aiAssistant": {}
 };
