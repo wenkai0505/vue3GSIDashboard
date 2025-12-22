@@ -58,10 +58,6 @@ export type ProductDropdownMap = {
   [key: number]: Response.ProductDropdown
 }
 
-export type GameDropdownMap = {
-  [key: number]: Response.GameNameItem
-}
-
 export type GameTypeIdMap = {
   [key: number]: string
 }
@@ -142,7 +138,6 @@ export const useQueryStore = defineStore("queryStore", {
       productDropdownV2: [] as ProductV2DropdownType[],
       productCodeMap: {} as ProductDropdownMap,
       gameDropdown: [] as GameDropdownType[],
-      gameIdMap: {} as GameDropdownMap,
       gameSiteDropdown: [] as DropdownType[],
       permissionList: {} as PermissionList,
       accountFlowType: [] as Array<{ label: string; value: string }>,
@@ -588,11 +583,9 @@ export const useQueryStore = defineStore("queryStore", {
             game_code
           }
         })
-
-        data.map((e) => {
-          this.gameIdMap[e.id] = e
-        })
-      } catch (error) {}
+      } catch (error) {
+        console.error(error)
+      }
     },
     async getAccountFlowType() {
       if (this.accountFlowType.length) {
