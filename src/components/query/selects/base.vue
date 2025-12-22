@@ -10,6 +10,7 @@
     :option-label="(item) => (item && item.label ? (useI18n ? $t(item.label) : item.label) : item.value)"
     :options="list"
     map-options
+    :multiple="multiple"
   />
 </template>
 
@@ -47,6 +48,11 @@
       type: [Boolean],
       required: false,
       default: () => true
+    },
+    multiple: {
+      type: [Boolean],
+      required: false,
+      default: () => false
     }
   })
 
