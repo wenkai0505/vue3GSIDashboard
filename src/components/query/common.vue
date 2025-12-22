@@ -163,7 +163,7 @@
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
                   :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
-                  lazy-rules="blur"
+                  lazy-rules
                   :placeholder="
                     config === 'useShareholderLevel' && configs.inputPlaceholder ? $t(configs.inputPlaceholder) : ''
                   "
