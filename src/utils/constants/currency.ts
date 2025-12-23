@@ -438,5 +438,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.XPF]: "currency.XPF",
   [Enums.YER]: "currency.YER",
   [Enums.ZWL]: "currency.ZWL",
-  [Enums.MYR3]: "currency.MYR3"
+  [Enums.MYR3]: "currency.MYR3",
+  [Enums.VND3]: "currency.VND3"
 }

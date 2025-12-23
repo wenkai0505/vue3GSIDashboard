@@ -391,10 +391,14 @@
             }
             Object.keys(currencyData.data).forEach((item) => {
               const currencyValue: CURRENCY_TYPE.Enums = currencyData.data[item]
-              dropdownData.currencyList.push({
-                label: CURRENCY_TYPE.I18nKeys[currencyValue],
-                value: currencyValue
-              })
+              const label = CURRENCY_TYPE.I18nKeys[currencyValue]
+              // 跳過沒有定義語系 key 的幣別
+              if (label) {
+                dropdownData.currencyList.push({
+                  label,
+                  value: currencyValue
+                })
+              }
             })
             if (dropdownData.currencyList && dropdownData.currencyList.length) {
               if (currencyStore.currentCurrency === 0) {
