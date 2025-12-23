@@ -123,7 +123,9 @@
                 <q-item-section avatar>
                   <q-icon size="sm" name="update" />
                 </q-item-section>
-                <q-item-section>UTC+{{ timezoneStore.utcOffset }}</q-item-section>
+                <q-item-section
+                  >UTC{{ timezoneStore.utcOffset >= 0 ? "+" : "" }}{{ timezoneStore.utcOffset }}</q-item-section
+                >
               </q-item>
               <q-item
                 v-close-popup
