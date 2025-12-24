@@ -686,7 +686,7 @@ export const getAccountFlowList = async (params: Request.GetAccountFlowList) => 
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
-    wallet_trans_type_id: params.accountFlowType,
+    transaction_type_ids: params.accountFlowType,
     wallet_type: params.wallet_type,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),

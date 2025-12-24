@@ -65,6 +65,7 @@ export enum Enums {
   VES = 66,
   VND = 9,
   VND2 = 60,
+  VND3 = 219,
   ZAR = 26,
   ZMW = 44,
   AOA = 73,
@@ -437,5 +438,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.XPF]: "currency.XPF",
   [Enums.YER]: "currency.YER",
   [Enums.ZWL]: "currency.ZWL",
-  [Enums.MYR3]: "currency.MYR3"
+  [Enums.MYR3]: "currency.MYR3",
+  [Enums.VND3]: "currency.VND3"
 }

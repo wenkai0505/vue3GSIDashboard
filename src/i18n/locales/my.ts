@@ -245,7 +245,6 @@ export default {
     "sends_a_deposit_request_detail_two": "၂။ အပ်ငွေစာရင်းစစ်မှတ်တမ်းကို အထက်ဖော်ပြပါဇယားတွင် ဆက်လက်ထုတ်ပေးမည်ဖြစ်ပြီး အေးဂျင့်စုံစမ်းမေးမြန်းမှုကို လွယ်ကူချောမွေ့စေရန် အပ်ငွေအခြေအနေအား [Failed-Label Blocked] အဖြစ် သတ်မှတ်ထားသည်။",
     "sends_a_deposit_request_detail_three": "၃။ အထက်ဖော်ပြပါဇယားတွင်၊ အဖွဲ့ဝင်တက်ဂ်သည် ပြောင်းလဲပြီး ပုံမှန်မဟုတ်သောမှတ်တမ်းများကို ဖြစ်စေပါက၊ မှတ်တမ်း၏ [အဖွဲ့ဝင် Tag] သည် လက်ရှိပိတ်ဆို့ထားသော tag ၏အမည်ဖြစ်သည်။ နှိပ်ပြီးနောက်၊ ပေါ့ပ်အပ်ဝင်းဒိုးသည် ပိတ်ဆို့ထားသော tag ကို ပြသမည်ဖြစ်သည်။",
     "apply_to_other_categories": "အခြားအမျိုးအစားများသို့ လျှောက်ထားပါ",
-    "offline": "အော့ဖ်လိုင်း",
     "distribute_detail": "ပိတ်ဆို့ခြင်းတဂ်များပါရှိသော အဖွဲ့ဝင်များကို ဖြန့်ဝေမည်မဟုတ်ပါ။",
     "add_payment": "ငွေပေးချေမှု ထည့်ပါ။",
     "show_member_account": "မန်ဘာအကောင့်ကိုကြည့်ပါ။",
@@ -405,6 +404,7 @@ export default {
     "verify_pass": "အတည်ပြုမည့်အရာ",
     "verification_item": "အတည်ပြုမည့်အရာ",
     "system_module": "စနစ်မော်ဂျူး",
+    "deposit_order_count_setting": "ငွေသွင်းအော်ဒါအရေအတွက် သတ်မှတ်ချက် (0 သည် ကန့်သတ်မရှိဟု ဆိုလိုသည်)",
     "validate": {
       "noDataAvailable": "ဒေတာမရရှိနိုင်ပါ။",
       "mustNotBeEmpty": "ဗလာမဖြစ်ရပါ။",
@@ -1707,6 +1707,7 @@ export default {
     "VES": "VES",
     "VND": "VND",
     "VND2": "VND2",
+    "VND3": "VND3",
     "ZAR": "ZAR",
     "ZMW": "ZMW",
     "COP2": "COP2",
@@ -2202,12 +2203,7 @@ export default {
     "crypto_third_party": "သုံးစွဲသူသုံးစွဲမှု",
     "gateway_info": "ဂိတ်ဝေ့အချက်အလက်",
     "third_party_channel": "သုံးစွဲသူသုံးစွဲမှု",
-    "crypto_channel": "ကရစ်ပတိုအချက်အလက်",
-    "ai_translation_apply_other_languages": "AI ဘာသာပြန်ဆိုမှုကို အခြားဘာသာစကားစနစ်များတွင် အသုံးပြုသည်",
-    "please_enter_background_prompt": "နောက်ခံ prompt စာသားကို ရိုက်ထည့်ပါ",
-    "please_enter_pose_prompt": "အနေအထား prompt ကို ရိုက်ထည့်ပါ",
-    "please_enter_outfit_prompt": "အဝတ်အစား prompt ကို ရိုက်ထည့်ပါ",
-    "please_enter_expression_prompt": "မျက်နှာအမူအရာ prompt ကို ရိုက်ထည့်ပါ"
+    "crypto_channel": "ကရစ်ပတိုအချက်အလက်"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ငွေသွင်းခြင်းကို တားမြစ်ထားသည်။",
@@ -2487,7 +2483,7 @@ export default {
     "template_settings": "နမူနာပုံစံ ဆက်တင်များ",
     "website_management": "ဝဘ်ဆိုဒ် ဆက်တင်များ",
     "cms": "CMS",
-    "alert_management": "သတိပေးချက်စီမံခန့်ခွဲမှု"
+    "alert_management": "अलर्ट प्रबंधन"
   },
   "chart_header": {
     "total_betting": "စုစုပေါင်းလောင်းကြေး",
@@ -3069,17 +3065,8 @@ export default {
     "product_code": "product_code"
   },
   "main_menu": {
-    "ai_tools": "AI ကိရိယာများ",
-    "cash_flow": "ငွေစီဆင်းမှု",
-    "member_management": "အဖွဲ့ဝင်",
-    "affiliate": "မိတ်ဖက်",
-    "promotions": "ပရိုမိုးရှင်းများ",
-    "records": "မှတ်တမ်းများ",
-    "cms": "မာတိကာစီမံမှု",
-    "settings": "ဆက်တင်များ",
-    "documents": "စာရွက်စာတမ်းများ",
     "home": "ပင်မစာမျက်နှာ"
-},
+  },
   "audit-logs": {
     "10001": "{item} အထောက်အကူပြုအကောင့်",
     "10002": "{item} အထောက်အကူပြုစကားဝှက်",
@@ -3501,5 +3488,6 @@ export default {
       "funny-sample": "လေ့ကျင့်ခန်း 30 မိနစ်၊ ဓာတ်ပုံ 3 နာရီ 🤣"
     }
   },
-  "interest_treasure": {}
+  "interest_treasure": {},
+  "aiAssistant": {}
 };

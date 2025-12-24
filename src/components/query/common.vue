@@ -163,7 +163,7 @@
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
                   :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
-                  lazy-rules="blur"
+                  lazy-rules
                   :placeholder="
                     config === 'useShareholderLevel' && configs.inputPlaceholder ? $t(configs.inputPlaceholder) : ''
                   "
@@ -764,6 +764,8 @@
     } else {
       store.setVisibleHide()
     }
+    // 一進頁面就先載入幣別
+    await store.getCurrencyList()
     await store.getGameTypeList()
     for (const key in route.query) {
       if (Object.prototype.hasOwnProperty.call(route.query, key)) {

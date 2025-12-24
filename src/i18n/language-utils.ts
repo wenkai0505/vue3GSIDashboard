@@ -11,6 +11,8 @@ export type Language = "en" | "fr-FR" | "es-ES" | "zh-CN" | "zh-TW"
   印度：hi
   西班牙：es
   巴西：pt-br
+  韓國：ko
+  菲律賓：tl
  */
 export const availableLanguages = [
   {
@@ -111,5 +113,14 @@ export const availableLanguages = [
     key: "Arabic",
     i18nKey: "ar",
     backendKey: "ar"
+  },
+  {
+    label: "Filipino-Tagalog",
+    value: "tl",
+    path: "../assets/images/flag/tl.png",
+    imgFile: "tl.png",
+    key: "Filipino-Tagalog",
+    i18nKey: "tl",
+    backendKey: "tl"
   }
 ]

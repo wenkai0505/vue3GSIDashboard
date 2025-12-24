@@ -915,7 +915,7 @@ export type GetAccountFlowList = BaseRequest & {
   id: number
   date: number
   memberAccount: string
-  accountFlowType: string
+  accountFlowType: number[]
   account_flow_time: string
   account_flow_number: number
   account_flow_object: string

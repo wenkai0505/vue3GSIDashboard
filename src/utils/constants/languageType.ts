@@ -10,6 +10,8 @@
   西班牙：es
   巴西：pt-br
   阿拉伯-ar
+  韓國：ko
+  菲律賓：tl
  */
 export enum Enums {
   EN = "en",
@@ -25,7 +27,8 @@ export enum Enums {
   BM = "bm",
   AR = "ar",
   KO = "ko",
-  MY = "my"
+  MY = "my",
+  TL = "tl"
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -43,7 +46,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.BR]: "common.br",
   [Enums.BM]: "common.bm",
   [Enums.AR]: "common.ar",
-  [Enums.MY]: "common.my"
+  [Enums.MY]: "common.my",
+  [Enums.KO]: "common.ko",
+  [Enums.TL]: "common.tl"
 }
 
 export const Labels: Record<Enums, string> = {
@@ -61,7 +66,8 @@ export const Labels: Record<Enums, string> = {
   [Enums.BM]: "Bahasa Melayu",
   [Enums.AR]: "العربية",
   [Enums.KO]: "한국어",
-  [Enums.MY]: "ဗမာစာ"
+  [Enums.MY]: "ဗမာစာ",
+  [Enums.TL]: "Filipino-Tagalog"
 }
 
 export const Abbreviation: Record<Enums, string> = {
@@ -78,5 +84,6 @@ export const Abbreviation: Record<Enums, string> = {
   [Enums.BM]: "BM",
   [Enums.AR]: "AR",
   [Enums.KO]: "KO",
-  [Enums.MY]: "MY"
+  [Enums.MY]: "MY",
+  [Enums.TL]: "TL"
 }
