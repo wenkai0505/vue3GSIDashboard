@@ -175,8 +175,8 @@ export function useCommon() {
     try {
       const now = new Date()
       // 當天也計算在內，因此需扣除一天
-      const startOfDate = genTimeFormat(startOfDay(addDays(now, 1 - 3)), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfDay(now), "yyyy-MM-dd")
+      const startOfDate = format(startOfDay(addDays(now, 1 - 3)), "yyyy-MM-dd")
+      const endOfDate = format(endOfDay(now), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -196,8 +196,8 @@ export function useCommon() {
   function genThisWeek() {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const startOfDate = format(startOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const endOfDate = format(endOfWeek(now, { weekStartsOn: 1 }), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -217,8 +217,8 @@ export function useCommon() {
   function genLastWeek() {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const startOfDate = format(startOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
+      const endOfDate = format(endOfWeek(addWeeks(now, -1), { weekStartsOn: 1 }), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -238,8 +238,8 @@ export function useCommon() {
   function genThisMonth() {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfMonth(now), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfMonth(now), "yyyy-MM-dd")
+      const startOfDate = format(startOfMonth(now), "yyyy-MM-dd")
+      const endOfDate = format(endOfMonth(now), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -259,8 +259,8 @@ export function useCommon() {
   function genLastMonth(useHms = false) {
     try {
       const now = new Date()
-      const startOfDate = genTimeFormat(startOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
-      const endOfDate = genTimeFormat(endOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
+      const startOfDate = format(startOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
+      const endOfDate = format(endOfMonth(addMonths(now, -1)), "yyyy-MM-dd")
       return {
         from: startOfDate,
         to: endOfDate
@@ -501,6 +501,42 @@ export function useCommon() {
     return false
   }
 
+  /**
+   * 將 RFC3339 時間字串轉成指定時區的時間字串
+   * @param rfc3339 - RFC3339 字串，例如 "2025-12-17T10:30:00.000Z"
+   * @param formatStr - 輸出格式，預設 "yyyy-MM-dd HH:mm:ss"
+   * @returns 轉換後的時間字串
+   */
+  function formatRFC3339ToTimezone(rfc3339: string, formatStr = "yyyy-MM-dd HH:mm:ss"): string {
+    // 解析 RFC3339
+    const date = parseISO(rfc3339)
+    // 取得本地時區偏移（分鐘）
+    const localOffset = -date.getTimezoneOffset() // getTimezoneOffset 返回的是相反值
+    // 計算需要調整的分鐘數
+    const timezoneStore = useTimeZoneStore()
+    const diffMinutes = timezoneStore.isClientTimezone ? timezoneStore.utcOffset * 60 - localOffset : 0 - localOffset
+    // 調整時間
+    const convertedDate = addMinutes(date, diffMinutes)
+    return format(convertedDate, formatStr)
+  }
+
+  function localDateAttachTimezone(value: number | string, formatStr = "yyyy-MM-dd'T'HH:mm:ss"): string {
+    const date = new Date(value)
+    const stringDate = format(date, formatStr)
+    let suffix = ""
+    const timezoneStore = useTimeZoneStore()
+    if (timezoneStore.isUTC0Timezone) {
+      suffix = "Z"
+    } else {
+      const sign = timezoneStore.utcOffset < 0 ? "-" : "+"
+      const offsetHours = Math.abs(timezoneStore.utcOffset)
+      const hours = Math.floor(offsetHours)
+      const minutes = (offsetHours * 60) % 60
+      suffix = `${sign}${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`
+    }
+    return `${stringDate}${suffix}`
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -529,6 +565,8 @@ export function useCommon() {
     isValidDateFormat,
     formatDate,
     parseDate,
-    isBase64Image
+    isBase64Image,
+    formatRFC3339ToTimezone,
+    localDateAttachTimezone
   }
 }
