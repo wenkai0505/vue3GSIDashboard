@@ -109,7 +109,7 @@
         </template>
       </q-select>
     </div>
-    <div class="entrance-link" v-if="entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT">
+    <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_code"
         :options="filterGameList"
