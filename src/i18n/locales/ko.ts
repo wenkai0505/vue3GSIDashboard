@@ -421,7 +421,7 @@ export default {
     "completed": "완료",
     "waiting": "대기 중",
     "unknown": "알 수 없음",
-    "deposit_order_count_setting": "입금 주문 건수 설정 (0은 제한 없음)",
+    "deposit_order_count_setting": "입금 주문 건수 설정 (0은 제한 없음을 의미)",
     "validate": {
       "noDataAvailable": "데이터가 없습니다",
       "mustNotBeEmpty": "비어 있을 수 없습니다",
