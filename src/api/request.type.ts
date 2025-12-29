@@ -2207,6 +2207,7 @@ export type PutSettings = {
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   withdraw_kyc_verify: number
+  max_pending_deposit: number
 }
 
 export type ProductManage = BaseRequest & {
