@@ -79,7 +79,12 @@
       <div class="col-12 col-md-6 column" style="display: flex; flex-direction: column">
         <q-card class="q-mb-md rankCard" style="width: 100%; flex-shrink: 0">
           <div class="col-12 h-100 q-pa-md text-grey-8 text-bold">
-            GSC+{{ t("table_header.quota") }}：{{ moneyFormat(gscpBalance) }}
+            <div v-if="gscpBalance.length > 0">
+              <div v-for="(item, index) in gscpBalance" :key="item.currency_id" :class="{ 'q-mt-sm': index > 0 }">
+                GSC+ {{ item.currency_code }} {{ t("table_header.quota") }}：{{ moneyFormat(item.current_balance) }}
+              </div>
+            </div>
+            <div v-else>GSC+{{ t("table_header.quota") }}：0</div>
           </div>
         </q-card>
         <q-card class="q-mb-md rankCard" style="width: 100%; flex: 1; display: flex; flex-direction: column">
@@ -421,7 +426,7 @@
   })
 
   const isLoading = ref(false)
-  const gscpBalance = ref<string>("0")
+  const gscpBalance = ref<Response.GscpBalanceItem[]>([])
 
   // 获取 GSCP 余额
   async function fetchGscpBalance() {
@@ -438,19 +443,13 @@
         currency_id: statisticsCurrency.value
       })
       if (code === 0 && data && data.length > 0) {
-        // 找到匹配当前幣別的余额
-        const balanceItem = data.find((item) => item.currency_id === parseInt(statisticsCurrency.value))
-        if (balanceItem) {
-          gscpBalance.value = balanceItem.current_balance
-        } else {
-          gscpBalance.value = "0"
-        }
+        gscpBalance.value = data
       } else {
-        gscpBalance.value = "0"
+        gscpBalance.value = []
       }
     } catch (error) {
       console.error("Failed to fetch GSCP balance:", error)
-      gscpBalance.value = "0"
+      gscpBalance.value = []
     }
   }
 
