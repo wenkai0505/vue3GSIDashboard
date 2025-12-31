@@ -454,9 +454,28 @@
         }
       : undefined
 
+    // 將原始日期時間資料也加入到 query 中，格式為 ISO 8601 (yyyy-MM-dd'T'HH:mm:ss)
+    const dateTimeRawData =
+      props.configs.useDatePicker ||
+      props.configs.useDateType ||
+      props.configs.useBetReportDateType ||
+      props.configs.useReceiveDateType ||
+      props.configs.useMultiDateType ||
+      props.configs.useDatePickerSingle
+        ? {
+            startDateTime: dateTimeSelector.from
+              ? `${dateTimeSelector.from}T${dateTimeSelector.fromHms || "00:00:00"}`
+              : undefined,
+            endDateTime: dateTimeSelector.to
+              ? `${dateTimeSelector.to}T${dateTimeSelector.toHms || "23:59:59"}`
+              : undefined
+          }
+        : {}
+
     const query = Object.assign({}, null, {
       ...cacheQuery,
-      ..._pagination
+      ..._pagination,
+      ...dateTimeRawData
     })
 
     hardCodeQuery(query)

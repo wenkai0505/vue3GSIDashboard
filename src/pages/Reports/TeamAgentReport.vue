@@ -349,8 +349,8 @@
         timeout: 2000
       })
     }
-    queryForm.start = localDateAttachTimezone(queryForm.start)
-    queryForm.end = localDateAttachTimezone(queryForm.end)
+    queryForm.start = localDateAttachTimezone(queryForm.startDateTime as any)
+    queryForm.end = localDateAttachTimezone(queryForm.endDateTime as any)
     queryData.value = queryForm
     await Promise.all([search(queryForm), getMemberOverviewPersonalData(queryForm)])
   }
