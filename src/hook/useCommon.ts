@@ -521,8 +521,19 @@ export function useCommon() {
   }
 
   function localDateAttachTimezone(value: number | string, formatStr = "yyyy-MM-dd'T'HH:mm:ss"): string {
-    const date = new Date(value)
-    const stringDate = format(date, formatStr)
+    // 檢查是否為 ISO 8601 格式（不包含時區信息）
+    const isISO8601 = typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?$/.test(value)
+
+    let stringDate: string
+    if (isISO8601) {
+      // 如果已經是 ISO 8601 格式，直接使用
+      stringDate = value
+    } else {
+      // 否則先轉換格式
+      const date = new Date(value)
+      stringDate = format(date, formatStr)
+    }
+
     let suffix = ""
     const timezoneStore = useTimeZoneStore()
     if (timezoneStore.isUTC0Timezone) {

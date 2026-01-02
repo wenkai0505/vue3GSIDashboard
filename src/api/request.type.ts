@@ -219,6 +219,8 @@ export type GetMemberQuota = BaseRequest & {
   member_account?: string
   start?: string
   end?: string
+  startDateTime?: string // ISO 8601 格式: "yyyy-MM-dd'T'HH:mm:ss" (例如: "2024-01-01T00:00:00")
+  endDateTime?: string // ISO 8601 格式: "yyyy-MM-dd'T'HH:mm:ss" (例如: "2024-01-31T23:59:59")
   modify_type?: number
   modify_reason?: number
   currency?: string
@@ -370,6 +372,8 @@ export type GetMemberOverviewList = BaseRequest & {
   offset: number
   size: number
   agentAccount: string
+  startDateTime?: string // ISO 8601 格式: "yyyy-MM-dd'T'HH:mm:ss" (例如: "2024-01-01T00:00:00")
+  endDateTime?: string // ISO 8601 格式: "yyyy-MM-dd'T'HH:mm:ss" (例如: "2024-01-31T23:59:59")
 }
 
 export type GetDepositReportList = BaseRequest & {

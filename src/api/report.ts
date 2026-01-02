@@ -46,8 +46,6 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
 
 // 代理報表自身資料
 export const getMemberOverviewPersonal = async (params: Request.GetMemberOverviewPersonal) => {
-  const { formatDate } = useCommon()
-
   const payload = {
     currency_id: params.currency,
     start_time: params.start,
@@ -781,7 +779,6 @@ export const getMemberBetReportList = async (params: Request.GetMemberBetReportL
 }
 
 export const getMemberBetReportExport = async (params: Request.GetMemberBetReportList) => {
-  debugger
   const { localDateAttachTimezone } = useCommon()
   const payload = {
     member_account: params.memberAccount,
