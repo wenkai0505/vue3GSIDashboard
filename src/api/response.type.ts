@@ -3227,6 +3227,7 @@ export type GetVoiceBotLanguageList = VoiceBotLanguageItem[]
 export type GscpBalanceItem = {
   currency_id: number
   current_balance: string
+  currency_code: string
 }
 
 export type GetGscpBalance = GscpBalanceItem[]
